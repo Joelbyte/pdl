@@ -1240,7 +1240,13 @@ scorched(D) :- playing, \+ descending, hpos1(HX, HY), step(DX, DY), X is HX + DX
 dmg_taken(D) :- aggregate_all(sum(X), hero_hit(_, X), D).
 
 :- table hd(_, _, min), mbest(_, min), claim(_, _, min).
-hd(X, Y, 0) :- playing, \+ descending, hpos1(X, Y).
+% (the distances from the hero, out to 24 steps: worked out only on a move that uses them - a
+% monster awake, Lydia dodging or catching up, a summoned ally - not on the quiet ones)
+hd_need :- mon(_, _, _, _, _, 1).   % (a monster awake: it may step this turn)
+hd_need :- l_in_danger.
+hd_need :- lmode(ally), l_far.
+hd_need :- s_active(_).
+hd(X, Y, 0) :- hd_need, playing, \+ descending, hpos1(X, Y).
 hd(X, Y, N) :- hd(A, B, M), M < 24, nb(A, B, X, Y), N is M + 1.
 mover(Id) :- acting(Id), \+ thrown(Id, _, _), \+ strikes_hero(Id), \+ strikes_an_ally(Id), mon(Id, K, _, _, _, _), \+ anchored(K).
 occ_id(Id, X, Y) :- alive(Id), body(Id, X, Y), \+ thrown(Id, _, _).

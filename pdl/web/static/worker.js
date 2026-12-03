@@ -20,8 +20,11 @@ async function init({ root, pyodide, roots }) {
   py.unpackArchive(zip, "zip", { extractDir: "/pdl" });
   py.globals.set("ROOTS", py.toPy(roots));
   py.runPython(`
-import json, os, sys
+import gc, json, os, sys
 sys.path.insert(0, "/pdl")
+# (the collector less often: the engine keeps tens of thousands of small tuples - its host copies
+# of relations, pdl/small.py - which each young collection would scan again; a fifth off a step)
+gc.set_threshold(50000, 20, 20)
 import pdl.numpy_torch
 sys.modules["torch"] = pdl.numpy_torch          # (no PyTorch in the browser: NumPy instead)
 from pdl.web.server import Workspace, api

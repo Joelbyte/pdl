@@ -329,7 +329,7 @@ class Stratum:
     """A stratum compiled for the small path: per predicate of the stratum, the functions of
     the rule variants that read it; the relations and indexes they use."""
 
-    def __init__(self, engine, scc, rules):
+    def __init__(self, engine, scc, rules, full: bool = False):
         self.e = engine
         self.scc = list(scc)
         self.preds = set(scc)
@@ -341,15 +341,21 @@ class Stratum:
         self.sets = {}        # pred -> the name of its row set (a negation of a full atom)
         self.consts = {}      # id -> name (constants as globals: no rebuilding)
         self.variants = {p: [] for p in scc}
+        self.full = []        # (full: per rule, its whole body over the full relations - a first pass:
+                              # (function, its output list's name, its head's pid, the rule))
+        self.kept = {}        # (output name -> (the rule's key, its rows): Engine._rule_key)
         src = []
         for r in rules:
             for i, lit in enumerate(r.body):
                 if isinstance(lit, Atom) and lit.pred in self.preds:
                     src.append(self._variant(r, i, len(src)))
+            if full:
+                src.append(self._variant(r, None, len(src), rule=r))
         src.extend(self._adders())
         exec(compile("\n".join(src), f"<small {','.join(self.scc)}>", "exec"), self.ns)
         for p, names in self.variants.items():
             self.variants[p] = [self.ns[n] for n in names]
+        self.full = [(self.ns[n], o, pid, r) for n, o, pid, r in self.full]
         self.code = "\n".join(src)
 
     # -- names in the generated code
@@ -406,8 +412,9 @@ class Stratum:
                 self.ns[name] = _setop(op, off)
         return name
 
-    # -- one rule variant: rule r, its body atom i reading the new tuple
-    def _variant(self, r, i, k) -> str:
+    # -- one rule variant: rule r, its body atom i reading the new tuple (i None: no new tuple,
+    # the whole body over the full relations - the rule's first pass)
+    def _variant(self, r, i, k, rule=None) -> str:
         names = {}
 
         def v(name):
@@ -455,8 +462,11 @@ class Stratum:
                     seen.add(t.name)
             bound.update(seen)
 
-        delta = r.body[i]
-        match_atom(delta, "t", True)
+        delta = r.body[i] if i is not None else None
+        if delta is not None:
+            match_atom(delta, "t", True)
+        else:
+            out[0] = f"def V{k}(d):"
         rest = [lit for j, lit in enumerate(r.body) if j != i]
         while rest:
             lit = self._next(rest, bound)
@@ -499,8 +509,12 @@ class Stratum:
         for t in r.head.args:
             if isinstance(t, Var) and t.name not in bound:
                 raise _Unplannable(f"{r}: head variable {t.name} unbound")
-        line(f"A_{self._pid(r.head.pred)}(({''.join(expr(t) + ', ' for t in r.head.args)}), d)")
-        self.variants[delta.pred].append(f"V{k}")
+        if delta is None:   # (a first pass: into its own list - kept for the next run, see run_full)
+            line(f"O{k}.append(({''.join(expr(t) + ', ' for t in r.head.args)}))")
+            self.full.append((f"V{k}", f"O{k}", self._pid(r.head.pred), rule))
+        else:
+            line(f"A_{self._pid(r.head.pred)}(({''.join(expr(t) + ', ' for t in r.head.args)}), d)")
+            self.variants[delta.pred].append(f"V{k}")
         return "\n".join(out)
 
     def _key(self, terms, expr) -> str:
@@ -679,11 +693,136 @@ class Stratum:
         return (top - depth0 + 1 if processed else 0), new, left   # (levels: tensor iterations)
 
 
-def compile_stratum(engine, scc, rules) -> Stratum | None:
-    """The stratum compiled for the small path, or None if it cannot run there."""
+    # -- a whole stratum here (its first pass too: Engine._eval_small_first)
+    def _host(self, pred, cols=None, comps=(), as_set=False):
+        """A relation read, not written, by the stratum, on the host: its rows (a list), its
+        row set, or its index on cols (and parts of terms): kept on the engine for the next run
+        while the relation is the same object (unchanged relations are reused from run to run)."""
+        rel = self.e.rels.get(pred)
+        memo = self.e.__dict__.setdefault("_small_host", {})
+        m = memo.get(pred)
+        if m is None or m[0] is not rel or (rel is not None and m[1] != len(rel)):
+            rows = [tuple(x) for x in rel.rows.cpu().tolist()] if rel is not None and len(rel) else []
+            m = memo[pred] = [rel, len(rel) if rel is not None else 0, rows, None, {}]
+        if as_set:
+            if m[3] is None:
+                m[3] = set(m[2])
+            return m[3]
+        if cols is None:
+            return m[2]
+        key = (tuple(cols), tuple(comps))
+        ix = m[4].get(key)
+        if ix is None:
+            ix = m[4][key] = self._make_index(m[2], cols, comps)
+        return ix
+
+    def _make_index(self, rows, cols, comps):
+        ix = {}
+        if not comps and len(cols) == 1:
+            c = cols[0]
+            for t in rows:
+                ix.setdefault(t[c], []).append(t)
+            return ix
+        apart = self.terms.apart
+        for t in rows:
+            key = [t[c] for c in cols]
+            for c, code, k in comps:
+                a = apart(t[c])
+                if a is None or a[0] != code:
+                    break
+                key.append(a[1][k])
+            else:
+                ix.setdefault(key[0] if len(key) == 1 else tuple(key), []).append(t)
+        return ix
+
+    def reads_rows(self) -> int:
+        """The rows of the relations it reads that are not on the host yet (what a first pass
+        here would copy over)."""
+        memo = self.e.__dict__.get("_small_host", {})
+        n = 0
+        for p in {q for q, _, _ in self.indexes} | set(self.lists) | set(self.sets) | self.preds:
+            rel = self.e.rels.get(p)
+            if rel is None:
+                continue
+            m = memo.get(p)
+            if p in self.preds or m is None or m[0] is not rel or m[1] != len(rel):
+                n += len(rel)
+        return n
+
+    def run_full(self, limit, budget: int):
+        """The stratum from its base facts to the fixpoint, a tuple at a time: each rule's first
+        pass over the full relations, then the new tuples expanded. Returns (the levels, {pred:
+        new rows}), or None if it derived more than budget rows (then: tensors)."""
+        e, ns = self.e, self.ns
+        own = {}
+        for p in self.preds:   # (the stratum's own relations: its base facts, written as it runs)
+            rel = e.rels.get(p)
+            own[p] = [tuple(x) for x in rel.rows.cpu().tolist()] if rel is not None and len(rel) else []
+        self.terms.begin()
+        try:
+            for p in set(self.sets) | self.preds:
+                ns[self._set(p)] = set(own[p]) if p in self.preds else self._host(p, as_set=True)
+            for p, name in self.lists.items():
+                ns[name] = list(own[p]) if p in self.preds else self._host(p)
+            for (p, cols, comps), name in self.indexes.items():
+                ns[name] = self._make_index(own[p], cols, comps) if p in self.preds else self._host(p, cols, comps)
+            work = deque()
+            ns["WORK"] = work
+            new = {p: [] for p in self.scc}
+            for p in self.scc:
+                ns[f"NEW_{self._pid(p)}"] = new[p]
+            for p in self.scc:   # (base facts: expanded as derived ones are)
+                pid = self._pid(p)
+                work.extend((pid, t, 1) for t in own[p])
+            # (a rule none of whose inputs changed since its last first pass: the rows it gave -
+            # a stratum that does not recurse, Engine._rule_key)
+            keep = e.rule_reuse and not any(self.variants.values())
+            for f, o, pid, r in self.full:
+                k = e._rule_key(r) if keep else None
+                got = self.kept.get(o) if keep else None
+                if got is not None and got[0] == k:
+                    rows = got[1]
+                    e.rules_reused += 1
+                else:
+                    rows = ns[o] = []
+                    f(0)
+                    if keep:
+                        self.kept[o] = (k, rows)
+                add = ns[f"A_{pid}"]
+                for h in rows:
+                    add(h, 0)
+                if sum(len(x) for x in new.values()) > budget:
+                    return None
+            variants = [self.variants[p] for p in self.scc]
+            top, count = 1, 0
+            while work:
+                pid, t, d = work.popleft()
+                if not variants[pid]:
+                    continue
+                if d > top:
+                    top = d
+                    e._tick()
+                    if limit is not None and d > limit:
+                        raise RuntimeError(f"no fixpoint for {self.scc} after {d} iterations "
+                                           "(diverging arithmetic, max over a growing cycle, or terms that "
+                                           "keep growing: bound the recursion, or evaluate on demand?)")
+                    if sum(len(x) for x in new.values()) > budget:
+                        return None
+                for f in variants[pid]:
+                    f(t, d)
+            return top, new
+        finally:
+            self.terms.flush()
+            for name in [k for k in ns if k[:1] in ("L", "S") and k[1:].isdigit() or k.startswith("IX")]:
+                ns[name] = None   # (no copies kept here: the engine keeps the host ones)
+
+
+def compile_stratum(engine, scc, rules, full: bool = False) -> Stratum | None:
+    """The stratum compiled for the small path, or None if it cannot run there (full: also
+    its rules' first passes, for Stratum.run_full)."""
     if not eligible(engine, scc, rules):
         return None
     try:
-        return Stratum(engine, scc, rules)
+        return Stratum(engine, scc, rules, full)
     except _Unplannable:
         return None

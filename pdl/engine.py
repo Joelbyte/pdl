@@ -1427,6 +1427,10 @@ class Engine:
         self.trace = bool(os.environ.get("PDL_TRACE"))   # (print per-iteration delta sizes)
         # tiny deltas a tuple at a time (pdl/small.py); PDL_SMALL=0: always tensor iterations
         self.small = os.environ.get("PDL_SMALL", "1") != "0"
+        self.small_first = os.environ.get("PDL_SMALL_FIRST", "1") != "0"   # (see _eval_small_first)
+        self.rule_reuse = os.environ.get("PDL_RULE_REUSE", "1") != "0"     # (see _rule_reuse_ok)
+        self._kept_rows, self._rule_reads_memo, self._reuse_ctx, self.rules_reused = {}, {}, False, 0
+        self.small_first_strata = 0
         self.small_steps = 0          # derivation steps the small path ran (in the last run)
         # a min / max stratum whose inputs changed a little starts from its last table (see
         # _eval_min_incremental); PDL_INCREMENTAL=0: always from scratch
@@ -2295,6 +2299,9 @@ class Engine:
                    torch.empty((0, self.arity.get(q, self.arity.get(p, 1))), dtype=I64, device=self.device))
                for p, q in moves.items()}
         for p, ids in new.items():
+            if p in self._carried_rows and (p in self._volatile) == volatile and self._same_carried(p, ids):
+                continue   # (a state that stayed as it was - a game's gold on a step: its version too,
+                           # so what reads only such states is not run again)
             self._replace_facts(p, ids, check=False, volatile=volatile)
             self._carried_rows.add(p)
             q = moves[p]
@@ -2303,6 +2310,16 @@ class Engine:
                 self._carried_tables[p] = (t, self.base[p][0] if self.base.get(p) else None)
             else:
                 self._carried_tables.pop(p, None)
+
+    def _same_carried(self, pred: str, ids: torch.Tensor) -> bool:
+        """Are the rows carried into pred (on the host: a GPU's would cost a read each step) the
+        rows it has now?"""
+        if ids.device.type != "cpu":
+            return False
+        old = self.base.get(pred)
+        if not old:
+            return len(ids) == 0 and pred in self._fact_version
+        return len(old) == 1 and old[0].device.type == "cpu" and old[0].shape == ids.shape and bool(torch.equal(old[0], ids))
 
     def _replace_facts(self, pred: str, ids: torch.Tensor, check: bool = True, volatile: bool = False,
                        version=None):
@@ -4070,6 +4087,8 @@ class Engine:
         self._pending = {}
         self.stats = []
         self.incremental_strata = 0
+        self.small_first_strata = 0
+        self.rules_reused = 0
         self.ivm_strata = 0
         self.same_strata = 0   # (strata evaluated again whose rows came out as before: see _same_result)
         self._ivm_deltas = {}   # p -> (its last relation, this run's, rows gone, rows new): see _rows_delta
@@ -4080,12 +4099,36 @@ class Engine:
         self._dense_finite = []   # (dense float sums: are they finite? read once, at the end)
         self._dense_no = set()    # (rules the dense path declined in this run: not tried again)
         needed = self._needed()
+        # (only what changed is looked at again: a stratum whose cached result held for its inputs
+        # at the last run - "valid" - and none of whose inputs changed since is that result, no key
+        # made; dirty: the predicates whose facts, volatility or result changed since that run)
+        seen, valid, dirty = cache.pop("seen", None), set(), set()
+        fv = self._fact_version
+        clean = frozenset()
+        if seen is not None and self.memo and seen[2] == (frozenset(self.clp), frozenset(self.wclp)):
+            dirty = {p for p, _ in fv.items() ^ seen[0].items()} | (self._volatile ^ seen[1])
+            clean = seen[3]
+        facts_then = dict(fv)
         for scc, fs, rules, reads, inputs in plan:
             self._tick()
+            fresh = fs in clean and not reads & dirty
             if needed is not None and not needed & fs:   # (nothing wanted reads it: not run)
                 for p in scc:
                     self.rels[p] = self._base_relation(p)
+                if fresh:   # (its cached result still holds: valid for the next run that wants it)
+                    valid.add(fs)
                 continue
+            if fresh:   # (valid, nothing it reads changed: its relations, as in the last run)
+                hit = cache["strata"][fs]
+                for p in scc:
+                    self.rels[p] = hit[1][p]
+                self.cached_strata += 1
+                self.stats.append(StratumStats(list(scc), 0, 0.0, _Sizes(
+                    {p: self.rels[p] if self.rels[p]._lazy_count is not None else len(self.rels[p]) for p in scc})))
+                valid.add(fs)
+                continue
+            was = {p: (self._out_version.get(p), p in self._volatile) for p in scc}
+            valid.add(fs)
             key = self._stratum_inputs(scc, rules, inputs)
             hit = cache["strata"].get(fs)
             alts = cache.setdefault("alt", {}).setdefault(fs, {})
@@ -4105,6 +4148,7 @@ class Engine:
                 self.cached_strata += 1
                 self.stats.append(StratumStats(list(scc), 0, 0.0, _Sizes(
                     {p: self.rels[p] if self.rels[p]._lazy_count is not None else len(self.rels[p]) for p in scc})))
+                dirty.update(p for p in scc if len(hit) <= 4 or was[p] != (self._out_version.get(p), p in self._volatile))
                 continue
             for p in scc:   # (evaluated: from its base facts)
                 if p in later:
@@ -4146,6 +4190,7 @@ class Engine:
             vol = bool(ins & self._volatile)   # (from a simulation's state)
             for p in scc:
                 (self._volatile.add if vol else self._volatile.discard)(p)
+            dirty.update(p for p in scc if was[p] != (self._out_version.get(p), p in self._volatile))
             cache["strata"][fs] = (key, {p: self.rels[p] for p in scc},
                                    {q: self.rels[q] for q in ins if q in self.rels},
                                    self._min_graphs.pop(fs, None), {p: self._out_version[p] for p in scc}, vol)
@@ -4155,6 +4200,8 @@ class Engine:
         if self._min_bits > self.codec.B:   # (a stratum asked for wider keys and was retried:
             self._widen_codec(self._min_bits)  # the width the next run starts with, so it can reuse this)
         cache["codec"] = self.codec
+        if fv == facts_then:   # (the facts as the strata saw them: what the next run compares with)
+            cache["seen"] = (facts_then, set(self._volatile), (frozenset(self.clp), frozenset(self.wclp)), frozenset(valid))
         if self._res is not None:  # results are back in self.rels: free the GPU hash tables
             r = self._res
             self.resident_info = {k: getattr(r, k, 0) for k in
@@ -5456,7 +5503,13 @@ class Engine:
             self._check_minmax_rules(scc, rules)
         if self._res is not None and self._eval_gpu(scc, rules, t0):
             return
-        iters = self._eval_tensor_path(scc, rules)
+        iters = self._eval_small_first(scc, rules)
+        if iters is None:
+            t1 = time.perf_counter()
+            iters = self._eval_tensor_path(scc, rules)
+            m = self.__dict__.get("_small_first", {}).get(frozenset(scc))
+            if m is not None:
+                m[3] = time.perf_counter() - t1   # (what tensors took: the small path must do better)
         for p in preds & self.agg.keys():  # drop superseded values: one row per group
             self.rels[p].set_base(*self._dedup(self._best_merged(p)[0]))
         for p in preds & self.clp.keys():  # an antichain: drop constraints entailed by others
@@ -5467,6 +5520,81 @@ class Engine:
         if self.device.type == "mps" and not self._in_stages:   # (a stage's: no timing)
             torch.mps.synchronize()
         self._stratum_done(scc, iters, t0)
+
+    # A stratum on the CPU whose relations are small - most of a game's, each step - runs a tuple
+    # at a time (pdl/small.py: each rule's first pass, then its new tuples expanded): a tensor
+    # iteration costs dozens of array operations however few its rows, a tuple a few dict
+    # lookups. Relations it reads that did not change stay on the host from run to run. More
+    # rows than SMALL_FIRST_ROWS to copy or derive, or slower than tensors were: tensors (for
+    # a while). PDL_SMALL_FIRST=0: never.
+    SMALL_FIRST_ROWS = 50_000
+    SMALL_FIRST_WAIT = 64      # (runs on tensors after the small path did worse)
+
+    def _eval_small_first(self, scc, rules) -> int | None:
+        """The stratum on the small path, from its base facts: the iterations, or None (it
+        stays on the tensor path)."""
+        if not (self.small and self.small_first and self.device.type == "cpu" and not self._in_stages):
+            return None
+        from . import small as small_path
+        fs, key = frozenset(scc), (tuple(id(r) for r in rules), self.symbols.off)
+        memo = self.__dict__.setdefault("_small_first", {})
+        m = memo.get(fs)
+        if m is None or m[0] != key:   # [key, its compiled stratum (None: not here), runs to wait, tensor s, small s]
+            m = memo[fs] = [key, small_path.compile_stratum(self, scc, rules, full=True), 0, None, None]
+        st = m[1]
+        if st is None:
+            return None
+        if m[3] is None:   # (its first evaluation on tensors: what the small path must beat)
+            return None
+        if m[2] > 0:
+            m[2] -= 1
+            return None
+        if st.reads_rows() > self.SMALL_FIRST_ROWS:
+            return None
+        cap = self.max_iterations if self._max_iterations_given or self.max_iterations is None \
+            else 100 * self.max_iterations
+        t = time.perf_counter()
+        res = st.run_full(cap, self.SMALL_FIRST_ROWS)
+        took = time.perf_counter() - t
+        if res is None:   # (too many rows: tensors, from scratch)
+            m[2] = self.SMALL_FIRST_WAIT
+            return None
+        levels, new = res
+        if any(new.values()):
+            self._small_insert(scc, new)
+            self.small_steps += sum(len(r) for r in new.values())
+        if took > 1.25 * m[3] and took > 0.0002:
+            m[2] = self.SMALL_FIRST_WAIT   # (done, but slower than tensors were: tensors for a while)
+        m[4] = took
+        self.small_first_strata += 1
+        return levels
+
+    # Per rule: a stratum evaluated again (one of its inputs changed) need not run every rule -
+    # a rule none of whose body's predicates changed gives the rows it gave (a page's union of
+    # many rules, each reading its own facts: most of them, each step). Plain strata that do not
+    # recurse, on the CPU; rows kept per rule up to RULE_REUSE_ROWS. PDL_RULE_REUSE=0: never.
+    RULE_REUSE_ROWS = 100_000
+
+    def _rule_reuse_ok(self, scc, rules) -> bool:
+        if not (self.rule_reuse and self.memo and self.device.type == "cpu" and not self.fused):
+            return False
+        preds = set(scc)
+        if preds & (self.agg.keys() | self.sums.keys() | self.clp.keys() | self.wclp.keys()):
+            return False
+        return not any(id(r) in self.clp_rules or self._rule_reads(r) & preds for r in rules)
+
+    def _rule_reads(self, r) -> frozenset:
+        """The predicates a rule's body reads (atoms, negations, collections' goals)."""
+        m = self._rule_reads_memo.get(id(r))
+        if m is None or m[0] is not r:
+            m = self._rule_reads_memo[id(r)] = (r, frozenset(self._reads([], [r])))
+        return m[1]
+
+    def _rule_key(self, r) -> tuple:
+        """What a rule's rows depend on: the versions of what its body reads (and the integers'
+        offset: the rows are ids)."""
+        return (self.symbols.off,) + tuple((q, self._content_version(q), self._out_version.get(q, 0))
+                                           for q in sorted(self._rule_reads(r)))
 
     def _stratum_done(self, scc, iters: int, t0: float):
         """Record a finished stratum's statistics (Engine.stats)."""
@@ -5521,7 +5649,11 @@ class Engine:
                     self._move(scc, rules, {}, torch.device("cpu"))
             # iteration 0: everything reads the full relations; base facts count as initial delta
             base_delta = {p: self._init_best(p) if p in self.agg else self.rels[p].rows for p in preds}
-            new = self._collect_rekeyed(scc, rules, lambda r: [None], self.rels, {})
+            self._reuse_ctx = self._rule_reuse_ok(scc, rules)
+            try:
+                new = self._collect_rekeyed(scc, rules, lambda r: [None], self.rels, {})
+            finally:
+                self._reuse_ctx = False
             delta = {p: torch.cat([base_delta[p], new[p]]) for p in preds}
             iters = 1 + self._semi_naive(scc, rules, delta, placed=placed)[0]
             if placed and self.device != self.main_device:
@@ -7022,7 +7154,17 @@ class Engine:
                     self._out[p][1].zero_()
             rows_out, used, plain = {}, set(), []
             live_out = {}   # pred -> [(rows, live mask or None)] of the rules run together
+            reuse = self._reuse_ctx
+            keys = {}
             for r in rules:
+                if reuse:   # (its inputs as they were: the rows it gave then - see _rule_reuse_ok)
+                    keys[id(r)] = k = self._rule_key(r)
+                    got = self._kept_rows.get(id(r))
+                    if got is not None and got[0] is r and got[1] == k:
+                        if got[2] is not None:
+                            rows_out.setdefault(r.head.pred, []).append(got[2])
+                        self.rules_reused += 1
+                        continue
                 for v in variants(r):
                     plan = self.clp_rules.get(id(r))
                     if plan is not None:  # join, then the constraint step
@@ -7037,6 +7179,10 @@ class Engine:
                     plain.append(self._eval_rule_g(r, v, full, delta, eager=self.device.type == "cpu"))
             # the remaining rules together (their host reads batched: see drive)
             for r, res in zip(plain[0::2], drive(plain[1::2], self.device)):
+                if reuse:
+                    rows = None if res is None else res[0] if res[1] is None else res[0][res[1]]
+                    if rows is None or len(rows) <= self.RULE_REUSE_ROWS:
+                        self._kept_rows[id(r)] = (r, keys[id(r)], rows)
                 if res is not None:
                     live_out.setdefault(r.head.pred, []).append(res)
             used = [p for p in preds if p in used and p in self._out]
