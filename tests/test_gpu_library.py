@@ -126,11 +126,11 @@ def test_translation(pl):
 
 
 def test_knapsack_example():
-    """examples/prolog/knapsack/knapsack.pl, its bound/3 on the GPU through library(gpu)."""
+    """examples/lp/knapsack_bound/knapsack_bound.pl, its bound/3 on the GPU through library(gpu)."""
     code = textwrap.dedent("""
         from pdl import swi
         j = swi.init_prolog()
-        j.consult("examples/prolog/knapsack/knapsack.pl")
+        j.consult("examples/lp/knapsack_bound/knapsack_bound.pl")
         r = j.query_once("knapsack([3,4,5,2], [4,5,7,3], 9, [1-3], Xs, V)")
         print(r["Xs"], r["V"])
     """)

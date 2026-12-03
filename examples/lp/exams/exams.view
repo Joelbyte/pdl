@@ -9,6 +9,8 @@
 % Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: a slot is a
 % number, not a hue - each exam in the conflict graph carries its slot's number, so two that clash
 % show the same one - the timetable a row a slot; what is broken drawn hot and thick, marked "!".
+% (The Prolog program needs SWI-Prolog on your own machine: pdl-swipl
+% examples/lp/exams/exams.pl. This page needs none.)
 :- use_view(plato).
 :- include('exams.lp').
 

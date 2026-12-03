@@ -9,6 +9,8 @@
 % lines in three tones by length (short bright, long dim), the distances from the start a sparse
 % dither under them, the tour in bright lines, the start and the sites 16 x 16 dot pictures
 % (route_dots.py: a depot; a flag with the site's place in the tour) on cleared ground.
+% (The Prolog program needs SWI-Prolog on your own machine: pdl-swipl
+% examples/lp/route/route.pl. This page needs none.)
 :- use_view(plato).
 :- program(rt, 'route.lp', [], []).
 

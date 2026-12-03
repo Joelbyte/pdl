@@ -1,21 +1,23 @@
-% knapsack.view - the page of knapsack.lp (and of knapsack.pl, which runs it from SWI-Prolog):
-% 0/1 knapsack with conflicts, and how knapsack.lp's (max, +) table bounds the search.
-% knapsack.pl gives knapsack.lp the items and the capacity, reads its table bound(I, C) (the
+% knapsack_bound.view - the page of knapsack_bound.lp (and of knapsack_bound.pl, which runs it from SWI-Prolog):
+% 0/1 knapsack with conflicts, and how knapsack_bound.lp's (max, +) table bounds the search.
+% knapsack_bound.pl gives knapsack_bound.lp the items and the capacity, reads its table bound(I, C) (the
 % best value of items I..N within capacity C, the conflicts ignored) and lets fastfd's branch
 % and bound search the choices, a branch dying as soon as its value so far plus the bound of
 % what is left cannot reach the best. A view cannot run fastfd, so here the rules search
 % instead: every feasible choice, item by item (a tree, a row an item, out to the left and in
 % to the right; up to 12 items, 2^12 leaves), its best leaf the optimum - then which branches
-% knapsack.lp's bound would keep once the optimum is known, and which it cuts. The items are
-% knapsack.lp's input (the view's state, as the page edits them); the conflicts are the view's.
+% knapsack_bound.lp's bound would keep once the optimum is known, and which it cuts. The items are
+% knapsack_bound.lp's input (the view's state, as the page edits them); the conflicts are the view's.
 % Click two items for a conflict, a branch or a cell of the table to see the bound at work.
 % Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: the tree's
 % kinds told by tone and line - the optimum's branch hot and dithered, kept ones outlined, cut ones
 % dim and dashed, refused ones dotted (a conflict dash-dot) - over a sparse dither of every feasible
 % branch; the table its numbers alone, brighter as they are larger (a dither only once the
 % capacity is too wide for numbers).
+% (The Prolog program needs SWI-Prolog on your own machine: pdl-swipl
+% examples/lp/knapsack_bound/knapsack_bound.pl. This page needs none.)
 :- use_view(plato).
-:- include('knapsack.lp').
+:- include('knapsack_bound.lp').
 
 % ================================================================ the state
 % the instance: ten of the twelve items (spare/3: the start, and the ones "More items" adds)
@@ -27,8 +29,8 @@ item(1, 5, 14). item(2, 3, 9). item(3, 7, 20). item(4, 4, 13). item(5, 6, 15).
 item(6, 2, 5). item(7, 8, 21). item(8, 3, 8). item(9, 9, 22). item(10, 4, 10).
 cap(20).
 conflict(1, 3). conflict(2, 4). conflict(4, 7).
-:- state item/3, cap/1.     % (knapsack.lp's inputs: the view gives them)
-:- state conflict/2.        % conflict(I, J), I < J: not both (knapsack.pl's Conflicts)
+:- state item/3, cap/1.     % (knapsack_bound.lp's inputs: the view gives them)
+:- state conflict/2.        % conflict(I, J), I < J: not both (knapsack_bound.pl's Conflicts)
 :- state pick/1.            % an item clicked: the first of a pair
 :- state sel/2.             % sel(D, M): a branch of the tree clicked (depth D, choices M)
 :- state selc/2.            % selc(D, C): a cell of the table clicked (row D: bound(D + 1, C))
@@ -103,7 +105,7 @@ opt(M) :- n_items(N), best(V), nd(N, M, _, V, _).
 in_opt(I) :- opt(M), n_items(N), item(I, _, _), (M >> (N - I)) /\ 1 =:= 1.
 on_path(D, M1) :- opt(M), n_items(N), between(0, N, D), M1 is M >> (N - D).
 used(W) :- opt(M), n_items(N), nd(N, M, R, _, _), cap(K), W is K - R.
-% the bound at work (knapsack.pl's P + bound(I, R) #>= Value): from the root, a branch that
+% the bound at work (knapsack_bound.pl's P + bound(I, R) #>= Value): from the root, a branch that
 % could still reach the best is kept and its feasible children looked at; one that cannot is
 % cut, and nothing below it is looked at (with the best known: a search that has found it).
 % With S carried down, a branch is kept when no branch on its way, itself included, falls short.
@@ -130,7 +132,7 @@ cut_n(K) :- aggregate_all(count, cut(_, _), K).
 conflicts_n(K) :- aggregate_all(count, conflict(_, _), K).
 relaxed(B) :- cap(K), bound(1, K, B).
 
-% the bound's own choice: knapsack.lp's table walked from a cell - from bound(1, cap), from the
+% the bound's own choice: knapsack_bound.lp's table walked from a cell - from bound(1, cap), from the
 % branch clicked (bound(D + 1, R)) or from the cell clicked: an item is taken where leaving it
 % would give less (the conflicts ignored)
 sel_shown :- sel(D, M), shown(D, M).
@@ -146,7 +148,7 @@ by_bound(I) :- rtake(I, _).
 % ================================================================ the picture
 plato_theme(plato1).   % (one bit a dot: the tree and the table are lines, characters and sparse dither)
 title("Knapsack with conflicts").
-subtitle("knapsack.lp's (max, +) table bounds what the items left can add, conflicts ignored; the search keeps a branch only while its value so far plus that bound can still reach the best.").
+subtitle("knapsack_bound.lp's (max, +) table bounds what the items left can add, conflicts ignored; the search keeps a branch only while its value so far plus that bound can still reach the best.").
 status(T) :- n_items(N), cap(K), conflicts_n(Q), best(V), relaxed(B), kept_n(KN), feasible(F),
     atomics_to_string([N, " items · capacity ", K, " · ", Q, " conflicts · best ", V, " (bound ", B,
                        ") · kept ", KN, " of ", F, " branches"], T).   % (short: it fits 800 px; the panels say the rest)
@@ -285,7 +287,7 @@ meter(best, 3, 2, F, hot) :- used(W), cap(K), F is W / max(1, K).
 span_best(best, 3, 3, plain, T) :- used(W), cap(K), atomics_to_string([W, " of ", K], T).
 span_best(best, 4, 1, key, "bound(1, cap)").
 span_best(best, 4, 2, strong, B) :- relaxed(B).
-span_best(best, 4, 3, note, "the relaxation: the conflicts ignored, as knapsack.lp's table has it") :- relaxed(B), best(B).
+span_best(best, 4, 3, note, "the relaxation: the conflicts ignored, as knapsack_bound.lp's table has it") :- relaxed(B), best(B).
 span_best(best, 4, 3, note, T) :- relaxed(B), best(V), B > V, G is B - V,
     atomics_to_string(["the conflicts cost ", G, ": the bound is loose by that much"], T).
 span_best(best, 5, 1, key, "search").

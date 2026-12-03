@@ -231,7 +231,7 @@ def models():
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
     found = {p.stem: model_atoms(p)
-             for p in sorted(q for q in (ROOT / "examples" / "lp").glob("*/*.lp") if q.stem == q.parent.name)}   # (each example: lp/NAME/NAME.lp)
+             for p in sorted(q for q in (ROOT / "examples" / "lp").glob("*/*.lp") if q.stem == q.parent.name and not q.with_suffix(".pl").is_file())}   # (each example: lp/NAME/NAME.lp; not one SWI-Prolog feeds)
     for name, atoms in snippet_models().items():
         if name in found:
             raise SystemExit(f"snippet {name}: examples/lp/{name} has that name too (one model each)")

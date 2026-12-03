@@ -117,7 +117,10 @@ and derives a **scene**; `pdl/web/static/view.js`, which knows no app, draws it.
   (`seated(N) :- seats(S), in_browser, N is min(S, 13).`). A view's `%! local_only NAME` line
   leaves its program beside NAME out there: its answers are none and what the view gives it goes
   nowhere, so the page says what needs pdl on one's own machine (the pocket cube: the cube turns,
-  its distances and Solve need the search over every position, which does not fit).
+  its distances and Solve need the search over every position, which does not fit). `%! in_browser
+  NAME FILE` runs FILE for NAME there instead - a smaller version (Ember Vaults' characters: their
+  rules without the case memory, bench/talk_site.py) - and `%! local_files F ...` leaves files only
+  the local programs read out of the site's `pdl.zip`, which every page's visitor downloads.
 - **Programs beside.** `:- program(trainer, 'neural_2_step.lp', [w - w1, b - b1]).` runs
   another program in an engine of its own, its names apart: the view reads its `p` as
   `trainer:p`, and a view rule with the head `trainer:q` gives it `q`'s facts (when it derives
@@ -159,8 +162,8 @@ and derives a **scene**; `pdl/web/static/view.js`, which knows no app, draws it.
   `d/3` is demand-only too: its page restates it bottom-up over the subterms of the one term it
   is given, as the lesson's simplifier works, and its test checks it against the program's
   own answers.) The
-  SWI-Prolog programs in `examples/prolog` keep their Datalog in `.lp` files their pages include
-  too: `exams`, `route`, `constraints` (the knapsack table and the link graph), `knapsack` (the
+  SWI-Prolog programs (`examples/lp`, `examples/algebra/04_maltsev`) keep their Datalog in `.lp` files their pages
+  include too: `exams`, `route`, `knapsack_bound` (the
   bound table, the optimum, and the branches the bound keeps or cuts) and `maltsev` (a relation
   clicked tuple by tuple, the identities' classes, and a witness found by rules - or the rows
   that rule one out). The tests

@@ -9,21 +9,21 @@
 
       GPU (Datalog): the identities as equivalence classes of entries (label propagation:
           the least code of a class names it) with their fixed values - the text file
-          maltsev.lp - and every constraint scope - one per choice of n rows of R, |R|^n of
+          04_maltsev.lp - and every constraint scope - one per choice of n rows of R, |R|^n of
           them, deduplicated as a set.
       Prolog (CLP(FD)): one variable per class, tuples_in/2 per scope, and search - with
           library(fastfd) (a C solver, clpfd-compatible) by default, or library(clpfd):
           set_mc_solver(clpfd, [ff]).
 
     The scope rules depend on the arities, so Prolog writes them (metaprogramming) and adds
-    them to maltsev.lp's. The page, maltsev.view, runs maltsev.lp with the scope rules of one
+    them to 04_maltsev.lp's. The page, maltsev.view, runs 04_maltsev.lp with the scope rules of one
     fixed family (a ternary operation, a binary or ternary relation, D = 2 or 3) and searches
     with rules: click a relation's tuples, choose the identities, see a witness at once.
 
         ?- has_polymorphism(minority, 3, [[[0,1],[1,2],[2,0]]], W).
         W = [[m, [0,0,0], 0], [m, [1,0,0], 1], ...].
 
-    Start with  pdl-swipl examples/prolog/maltsev/maltsev.pl  (or python -m pdl.swi ...).
+    Start with  pdl-swipl examples/algebra/04_maltsev/maltsev.pl  (or python -m pdl.swi ...).
 */
 %! app maltsev.view
 :- use_module(library(gpu)).
@@ -98,10 +98,10 @@ relation_pred(I, Name) :- format(atom(Name), 'mc_r~w', [I]).
 scope_pred(I, F, Name) :- format(atom(Name), 'mc_scope_~w_~w', [I, F]).
 
 % ----------------------------------------------------------------------------- the GPU program
-% The classes: the text file maltsev.lp, beside this one (mc_link/2, mc_rep/2 - the least code
+% The classes: the text file 04_maltsev.lp, beside this one (mc_link/2, mc_rep/2 - the least code
 % of a class -, mc_fixed/2, mc_clash/0, mc_class/1, from mc_entry/1, mc_eqv/2, mc_fix/2).
 :- dynamic mc_classes_file/1.
-:- prolog_load_context(directory, Dir), directory_file_path(Dir, 'maltsev.lp', F),
+:- prolog_load_context(directory, Dir), directory_file_path(Dir, '04_maltsev.lp', F),
    retractall(mc_classes_file(_)), assertz(mc_classes_file(F)).
 
 % The scopes: a clause list, built as terms (no program text, nothing parsed).

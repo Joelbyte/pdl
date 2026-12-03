@@ -1,11 +1,11 @@
-% maltsev.view - the page of maltsev.lp (and of maltsev.pl, which runs it from SWI-Prolog): does a
+% maltsev.view - the page of 04_maltsev.lp (and of maltsev.pl, which runs it from SWI-Prolog): does a
 % structure - one relation R on {0, .., D-1} - have a ternary polymorphism m satisfying a strong
 % Maltsev condition (minority, majority, Maltsev, a weak near-unanimity operation)? maltsev.pl
 % splits the work: the GPU groups the operation's entries into classes by the identities
-% (maltsev.lp's label propagation) and finds every constraint scope - one per choice of three
+% (04_maltsev.lp's label propagation) and finds every constraint scope - one per choice of three
 % rows of R, deduplicated - and CLP(FD) searches. maltsev.pl writes the scope rules for each
 % arity (metaprogramming); here the family is fixed - a ternary symbol, D = 2 or 3, R binary or
-% ternary - so the view gives maltsev.lp its entries and identities (mc_entry/1, mc_eqv/2,
+% ternary - so the view gives 04_maltsev.lp its entries and identities (mc_entry/1, mc_eqv/2,
 % mc_fix/2: its inputs, the view's state), finds the same scopes as maltsev.pl's scope_rule/7
 % does for n = 3 (a row at a time), and searches with rules instead of CLP(FD): each free
 % class's domain pruned by its own scopes, the scopes that cannot fail dropped, then the free
@@ -16,8 +16,10 @@
 % Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: R's tuples
 % framed bright, the rest faint; a free class told by its letter (a, b, ...), not a hue - its
 % entries outlined, the class touched framed hot - and the problem's classes a graph in lines.
+% (The Prolog program needs SWI-Prolog on your own machine: pdl-swipl
+% examples/algebra/04_maltsev/maltsev.pl. This page needs none.)
 :- use_view(plato).
-:- include('maltsev.lp').
+:- include('04_maltsev.lp').
 
 % ================================================================ the state
 cond(maltsev).       % the identities: minority, majority, maltsev, wnu3 (maltsev.pl's condition/3)
@@ -27,7 +29,7 @@ r2(0, 1). r2(1, 2). r2(2, 0).    % R when binary (a directed 3-cycle) ...
 :- state r3/3.                   % ... and when ternary (each kept while the other is shown)
 chosen(c3).          % the ready structure shown (until R is edited)
 :- state sel/1.      % sel(R): the class touched (its least entry)
-:- state mc_entry/1, mc_eqv/2, mc_fix/2.   % (maltsev.lp's inputs: the view gives them, below)
+:- state mc_entry/1, mc_eqv/2, mc_fix/2.   % (04_maltsev.lp's inputs: the view gives them, below)
 
 % the conditions: Id, name, its identities, key (maltsev.pl's ternary ones)
 cdef(minority, "Minority", "m(x,x,y) ≈ m(x,y,x) ≈ m(y,x,x) ≈ y", m).
@@ -84,7 +86,7 @@ add dom(D) :- dom_ev(D).
 del dom(D) :- dom_ev(_), dom(D).
 add ar(K) :- ar_ev(K).
 del ar(K) :- ar_ev(_), ar(K).
-% the next condition and domain (this step's choice, else the state): maltsev.lp's inputs follow them
+% the next condition and domain (this step's choice, else the state): 04_maltsev.lp's inputs follow them
 nc(C) :- cond_ev(C).
 nc(C) :- cond(C), \+ cond_ev(_).
 nd(D) :- dom_ev(D).
@@ -131,7 +133,7 @@ del sel(R) :- sel(R), pressed(escape).
 del sel(R) :- sel(R), cond_ev(_).
 del sel(R) :- sel(R), dom_ev(_).
 
-% ================================================================ maltsev.lp's inputs
+% ================================================================ 04_maltsev.lp's inputs
 % the entries of m: code X + D Y + D^2 Z for m(X, Y, Z), as maltsev.pl's entry_code/4 (offset 0)
 nv(X) :- nd(D), D1 is D - 1, between(0, D1, X).
 code(X, Y, Z, E) :- nd(D), nv(X), nv(Y), nv(Z), E is X + D * Y + D * D * Z.
@@ -315,7 +317,7 @@ cname(N) :- cond(C), cdef(C, N, _, _).
 
 plato_theme(plato1).   % (one bit a dot: classes by letter, the rest lines and characters)
 title("Strong Maltsev conditions").
-subtitle("Does R have a ternary polymorphism m with these identities? maltsev.lp groups m's entries into classes, every three rows of R make a scope, and a search over the free classes decides - as maltsev.pl does with CLP(FD).").
+subtitle("Does R have a ternary polymorphism m with these identities? 04_maltsev.lp groups m's entries into classes, every three rows of R make a scope, and a search over the free classes decides - as maltsev.pl does with CLP(FD).").
 status(T) :- cname(N), dom_text(DT), nrows(K), nclass(C), nfree(F), triples(Tr), nscopes(S),
     atomics_to_string([N, " on ", DT, " · ", K, " tuples · ", F, " free of ", C, " classes · ",
                        Tr, " row triples → ", S, " scopes"], T).   % (short enough for 800 px: R's arity is on its button, the verdict in the answer)
@@ -483,7 +485,7 @@ upto(J, L) :- fv(R1, 0), name_of(R1, A), fv(RJ, J), J > 0, name_of(RJ, B), atomi
 upto(0, L) :- fv(R, 0), name_of(R, L).
 span(answer, 4, 1, key, "entries") :- nfree(_).
 span(answer, 4, 2, plain, T) :- dom(D), nclass(C), nfree(F), N is D * D * D,
-    atomics_to_string([N, " → ", C, " classes (maltsev.lp), ", F, " free"], T).
+    atomics_to_string([N, " → ", C, " classes (04_maltsev.lp), ", F, " free"], T).
 span(answer, 5, 1, key, "scopes").
 span(answer, 5, 2, plain, T) :- triples(Tr), nscopes(S), atomics_to_string([Tr, " row triples → ", S, " distinct"], T).
 span(answer, 6, 1, note, "click a tuple of R to add or remove it; click an entry of m to see its class") :- \+ sel(_).

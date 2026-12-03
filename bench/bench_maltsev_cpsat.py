@@ -1,5 +1,5 @@
 """Benchmark: deciding strong Maltsev conditions with OR-tools' CP-SAT, against the GPU
-pipeline of examples/prolog/maltsev/maltsev.pl, on the instances of bench_maltsev.py. Writes
+pipeline of examples/algebra/04_maltsev/maltsev.pl, on the instances of bench_maltsev.py. Writes
 bench/results_maltsev_cpsat.md.
 
   GPU + fastfd    maltsev.pl: PLATO Datalog builds the indicator CSP (classes of operation

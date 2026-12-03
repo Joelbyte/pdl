@@ -1,4 +1,4 @@
-Deciding strong Maltsev conditions (`bench_maltsev_cpsat.py`), wall seconds. GPU + fastfd: the whole pipeline of `examples/prolog/maltsev/maltsev.pl`. CP-SAT (OR-tools 9.15): the indicator CSP built directly in Python (build + solve). GPU + CP-SAT: the instance built by the GPU, read from the engine and given to CP-SAT (GPU, reading and model building + solve). clingo: from `results_maltsev.md`. Every answer agrees; CP-SAT's witnesses are checked.
+Deciding strong Maltsev conditions (`bench_maltsev_cpsat.py`), wall seconds. GPU + fastfd: the whole pipeline of `examples/algebra/04_maltsev/maltsev.pl`. CP-SAT (OR-tools 9.15): the indicator CSP built directly in Python (build + solve). GPU + CP-SAT: the instance built by the GPU, read from the engine and given to CP-SAT (GPU, reading and model building + solve). clingo: from `results_maltsev.md`. Every answer agrees; CP-SAT's witnesses are checked.
 
 | condition | structure | answer | GPU + fastfd | CP-SAT (build + 1 worker) | CP-SAT (all cores) | GPU + CP-SAT (1 worker) | GPU + CP-SAT (all cores) | clingo |
 |---|---|---|---|---|---|---|---|---|

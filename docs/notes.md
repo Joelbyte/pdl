@@ -902,7 +902,7 @@ What is left: about 600 rule evaluations a token at a few tenths of a millisecon
 llm.lp's top five guesses at every position (80 ms, over rows - a chat needs only the next
 piece). On the GPU (MPS) a token is 3.6 s: per-operation overhead, so the CPU is the device.
 
-The real model (`examples/gpu/smollm/smollm.lp`, `smollm.py`): SmolLM2-135M-Instruct's weights read
+The real model (`examples/gpu/llm/smollm.lp`, `smollm.py`): SmolLM2-135M-Instruct's weights read
 from its safetensors (bfloat16 to float32) into tables in 0.9 s; its pieces and logits those
 of Hugging Face's tokenizer and Llama (relative error 2·10⁻⁶) on the CPU and on MPS. With the
 key-value cache carried, a piece is one position:
@@ -2086,10 +2086,10 @@ sources together form one program, so an instance can be a file or a list the pr
   `#domain`, `#show`, `#const`.
 * **Checking:** `tests/test_gpu_sources.py` compares eight clause-list programs with SWI's own
   moded tabling of the same clauses, and mixes files, inline text and lists.
-* **Examples:** [`exams.pl`](../examples/prolog/exams/exams.pl) (rules in [`exams.lp`](../examples/prolog/exams/exams.lp),
-  the instance as a list), [`route.pl`](../examples/prolog/route/route.pl) (a rules file, the data
-  loaded in bulk), [`knapsack.pl`](../examples/prolog/knapsack/knapsack.pl) (rules and instance as
-  lists), and [`maltsev.pl`](../examples/prolog/maltsev/maltsev.pl) (a clause list built as terms).
+* **Examples:** [`exams.pl`](../examples/lp/exams/exams.pl) (rules in [`exams.lp`](../examples/lp/exams/exams.lp),
+  the instance as a list), [`route.pl`](../examples/lp/route/route.pl) (a rules file, the data
+  loaded in bulk), [`knapsack.pl`](../examples/lp/knapsack_bound/knapsack_bound.pl) (rules and instance as
+  lists), and [`maltsev.pl`](../examples/algebra/04_maltsev/maltsev.pl) (a clause list built as terms).
 
 | predicate | meaning |
 |---|---|
@@ -2132,7 +2132,7 @@ the command line accepts.
   (`#= #\= #< #> #=< #>=`), for example `N #= M + 1`. A constrained variable never occurs
   inside a term (two sorts, checked by the parser).
 
-See [`examples/prolog/constraints/constraints.pl`](../examples/prolog/constraints/constraints.pl).
+See [`examples/lp/knapsack/constraints.pl`](../examples/lp/knapsack/constraints.pl).
 
 **Demand-driven evaluation and `gpu_batch/1`.** With the option `demand(true)`, derived
 predicates are answered on demand rather than from the complete model.
@@ -2210,7 +2210,7 @@ Point queries from Prolog ([`bench/results_demand.md`](../bench/results_demand.m
 **Applications: Prolog search over PLATO Datalog.** There are two patterns, each with a tested
 example.
 
-* **The GPU builds, Prolog searches:** [`examples/prolog/maltsev/maltsev.pl`](../examples/prolog/maltsev/maltsev.pl)
+* **The GPU builds, Prolog searches:** [`examples/algebra/04_maltsev/maltsev.pl`](../examples/algebra/04_maltsev/maltsev.pl)
   decides strong Maltsev conditions. The question is whether a structure has polymorphisms
   satisfying given height-1 identities (minority, majority, Maltsev, Siggers, ternary WNU,
   Jónsson terms), and is answered by `has_polymorphism(siggers, D, Relations, Witness)`.
@@ -2348,7 +2348,7 @@ searching the instance the GPU built:
   cuts make even Pisinger's strongly correlated instances, designed against relaxation
   bounds, take milliseconds. The dynamic program's pseudo-polynomial table cannot compete
   with that.
-* **Combined, with side constraints** ([`examples/prolog/knapsack/knapsack.pl`](../examples/prolog/knapsack/knapsack.pl)).
+* **Combined, with side constraints** ([`examples/lp/knapsack_bound/knapsack_bound.pl`](../examples/lp/knapsack_bound/knapsack_bound.pl)).
   Conflicts (pairs of items not both taken) break the dynamic program but not its use as
   a bound. The GPU computes `bound(I, C)`, the best value of items I..n within capacity C
   without the conflicts. fastfd's branch and bound then requires
@@ -2368,7 +2368,7 @@ searching the instance the GPU built:
   is deriving large tables (all states, all pairs, all scopes), as in the Maltsev
   instances, not proving optimality with bounds.
 
-* **Prolog searches, the GPU answers on demand:** [`examples/prolog/route/route.pl`](../examples/prolog/route/route.pl)
+* **Prolog searches, the GPU answers on demand:** [`examples/lp/route/route.pl`](../examples/lp/route/route.pl)
   finds the cheapest order to visit sites on a large road grid. The (min, +) distances from
   the sites come from one `gpu_batch/1` round with magic sets, and Prolog enumerates the
   orders. It is checked against Dijkstra (`tests/test_paradigm.py`).

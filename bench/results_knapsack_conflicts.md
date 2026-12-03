@@ -1,4 +1,4 @@
-0/1 knapsack with n/2 random conflicting pairs (`bench_knapsack_conflicts.py`), wall seconds, 120 s limit. GPU bound + fastfd: `examples/prolog/knapsack/knapsack.pl` (the GPU's dynamic program without the conflicts bounds fastfd's branch and bound through element/3). Every solution is checked for feasibility, and all solvers that finish agree on the optimum.
+0/1 knapsack with n/2 random conflicting pairs (`bench_knapsack_conflicts.py`), wall seconds, 120 s limit. GPU bound + fastfd: `examples/lp/knapsack_bound/knapsack_bound.pl` (the GPU's dynamic program without the conflicts bounds fastfd's branch and bound through element/3). Every solution is checked for feasibility, and all solvers that finish agree on the optimum.
 
 | instance | items | conflicts | capacity | optimum | GPU bound + fastfd | fastfd alone | CP-SAT, 1 worker | CP-SAT, all cores |
 |---|---|---|---|---|---|---|---|---|

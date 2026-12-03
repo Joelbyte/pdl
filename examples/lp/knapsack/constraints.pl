@@ -1,5 +1,5 @@
 % library(gpu): GPU-evaluated programs in pdl's own syntax, queried from Prolog.
-% Start with:   pdl-swipl examples/prolog/constraints/constraints.pl     (or python -m pdl.swi ...)
+% Start with:   pdl-swipl examples/lp/knapsack/constraints.pl     (or python -m pdl.swi ...)
 %! app constraints.view
 :- use_module(library(gpu)).
 :- use_module(library(clpfd)).

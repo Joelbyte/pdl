@@ -9,7 +9,7 @@
 
         ?- timetable(T, Slots).
 
-    Start with  pdl-swipl examples/prolog/exams/exams.pl  (or python -m pdl.swi ...).
+    Start with  pdl-swipl examples/lp/exams/exams.pl  (or python -m pdl.swi ...).
 */
 %! app exams.view
 :- use_module(library(gpu)).

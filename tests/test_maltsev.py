@@ -1,4 +1,4 @@
-"""examples/prolog/maltsev/maltsev.pl: deciding strong Maltsev conditions (PLATO Datalog builds the
+"""examples/algebra/04_maltsev/maltsev.pl: deciding strong Maltsev conditions (PLATO Datalog builds the
 indicator CSP, Prolog's CLP(FD) searches). Existence is compared with a clingo
 guess-and-check encoding of the same question; every witness is checked directly."""
 import itertools
@@ -13,7 +13,7 @@ janus_swi = pytest.importorskip("janus_swi")
 from pdl import swi  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EX = os.path.join(HERE, "..", "examples", "prolog", "maltsev", "maltsev.pl")
+EX = os.path.join(HERE, "..", "examples", "algebra", "04_maltsev", "maltsev.pl")
 
 # the identities of maltsev.pl's conditions: (symbols, identities over variable names);
 # a side is (symbol, variables) or a variable

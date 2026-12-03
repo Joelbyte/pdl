@@ -30,6 +30,12 @@
      att_shift - att_shift1, gseen - gseen1, bq - bq1, swore - swore1]).
 :- program(brannoc, 'brannoc.lp', mind, [heard, pc]).   % (the shopkeeper: built when play begins)
 :- program(lydia, 'lydia.lp', mind, [heard, pc]).       % (the samurai: built when Lydia is on the level)
+% In a visitor's browser (the static site) the characters talk by their rules alone: no case
+% memory, a smaller intent reader (bench/talk_site.py writes these files from the full ones), and
+% the site leaves the large files out. On your own machine the full programs run.
+%! in_browser brannoc brannoc_site.lp
+%! in_browser lydia lydia_site.lp
+%! local_files brannoc_memory.lp lydia_memory.lp brannoc_weights.lp lydia_weights.lp talk_weights.lp
 :- cast(npc, [brannoc, lydia]).
 % (a character answers in the page's next request: the line typed shows at once, a cursor where
 % the answer will be - pdl/web/server.py)

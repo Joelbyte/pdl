@@ -37,6 +37,18 @@ CELL_CAP = 200000        # ... a large relation: rows x columns at most this man
 BIG_ROWS = 50000         # relations with more rows: described from their tensors on the device
 DEVICE_HINT = re.compile(r"^%!\s*device\s+(\w+)", re.M)
 LOCAL_ONLY = re.compile(r"^%!\s*local_only\s+([a-z]\w*)\s*$", re.M)   # (a program beside left out in a browser: too large there)
+BROWSER_FILE = re.compile(r"^%!\s*in_browser\s+([a-z]\w*)\s+(\S+)\s*$", re.M)   # (... or run from a smaller file there)
+LOCAL_FILES = re.compile(r"^%!\s*local_files\s+(.+?)\s*$", re.M)   # (files only the local programs read: not on the site)
+IN_BROWSER = sys.platform == "emscripten"   # (Pyodide, the static site: no threads, no processes)
+
+
+def _start(th: threading.Thread) -> None:
+    """Start a thread - in a browser, where none can be started, do its work here and now (it is
+    then over: is_alive() is False, so a run apart reads as ended and its answers are taken)."""
+    if IN_BROWSER:
+        th.run()
+    else:
+        th.start()
 QUERIES_OFF = re.compile(r"^%!\s*queries\s+off\s*$", re.M)   # (the page asks the queries itself: none listed beside the source)
 NODE_SAMPLE = 4000       # values per relation looked at when grouping graphs
 POINTS = (0, 40)         # integer points of a constrained relation over two variables
@@ -756,7 +768,7 @@ def _apart(sub):
         sub["ran_now"] = True
     sub["stale"] = sub["pending"] = False
     th = sub["thread"] = threading.Thread(target=work, daemon=True, name="program beside, apart")
-    th.start()
+    _start(th)
 
 
 def _running_apart(sub) -> bool:
@@ -1073,10 +1085,13 @@ class Workspace:
         subs = {}
         old = self.sessions.get(keep) if keep else None
         own = DEVICE_HINT.search(view_text)   # (the page's choice, else the view's `%! device`, else its own, else the server's)
-        local = set(LOCAL_ONLY.findall(view_text)) if sys.platform == "emscripten" else set()
+        local = set(LOCAL_ONLY.findall(view_text)) if IN_BROWSER else set()
+        swap = dict(BROWSER_FILE.findall(view_text)) if IN_BROWSER else {}   # (%! in_browser NAME FILE)
         for nm, d in meta["programs"].items():   # (the programs beside: each in an engine of its own)
             if nm in local:   # (%! local_only NAME, in the visitor's browser: not run - its answers are
                 continue      # none, and what the view gives it goes nowhere; the page says why: in_browser)
+            if nm in swap:   # (in the visitor's browser: the program's smaller version - a character's rules,
+                d = dict(d, file=swap[nm])   # without the case memory the site leaves out)
             dom = {}   # (its :- domain: the engine's; an edited text keeps its directives, the engine reads them)
             text = sources[d["file"]] if sources and d["file"] in sources else \
                 _with_domain(read(f":- include('{d['file']}').", base=str(path.parent)), dom)
@@ -1110,7 +1125,7 @@ class Workspace:
         try:
             text, sdev, dom = sub["text"], sub["device"], sub["domain"]
             se = None
-            if background and sdev == "cpu" and os.environ.get("PDL_WORKERS", "4") != "0":   # (a large one: an engine
+            if background and sdev == "cpu" and not IN_BROWSER and os.environ.get("PDL_WORKERS", "4") != "0":   # (a large one: an engine
                 from .worker import EngineProxy                                             # in a process of its own)
                 try:
                     se = EngineProxy(text, sdev, _negatives(text, dom, sdev), dom,
@@ -1168,7 +1183,7 @@ class Workspace:
         if not sub["ready"].is_set():
             b = sub.pop("builder", None)
             if b:   # (not started yet: now)
-                b.start()
+                _start(b)
             self.lock.release()
             try:
                 sub["ready"].wait()
@@ -1289,7 +1304,10 @@ class Workspace:
         for sub in subs:   # (wanted in this step: built from now, the step answered - not during it)
             b = sub.pop("builder", None) if sub.get("wanted") else None
             if b:   # (a moment on: this answer is sent first)
-                threading.Timer(0.2, b.start).start()
+                if IN_BROWSER:   # (no thread: built now, and the page asks again for the step)
+                    _start(b)
+                else:
+                    threading.Timer(0.2, b.start).start()
                 res["later"] = True
                 return res
         # (a program beside still being built in the background - a character's talk, seconds - does
@@ -1863,7 +1881,7 @@ class Server(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 
-GROUPS = ("tour", "playground", "algebra", "lp", "gpu", "simulation", "games", "prolog")
+GROUPS = ("tour", "playground", "algebra", "lp", "gpu", "simulation", "games")
 
 
 def example_roots(here: bool = False) -> list:
@@ -1879,10 +1897,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="pdl web", description="programs as interactive pages: "
                                  "the model as pictures beside the source, redrawn when a file changes")
     ap.add_argument("paths", nargs="*", help="directories of programs, or files (default: the tour, the "
-                    "playground, order theory, the small LP examples, the GPU examples, the simulations, the "
-                    "games and pdl from SWI-Prolog: examples/tour, examples/playground, "
-                    "examples/algebra, examples/lp, examples/gpu, examples/simulation, examples/games, "
-                    "examples/prolog)")
+                    "playground, universal algebra, the small LP examples, the GPU examples, the simulations, the "
+                    "games: examples/tour, examples/playground, "
+                    "examples/algebra, examples/lp, examples/gpu, examples/simulation, examples/games)")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--device", default="cpu", choices=["auto", "cpu", "mps", "cuda"],
                     help="where programs run (default: the CPU - small programs answer fastest there; "

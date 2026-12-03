@@ -1,4 +1,4 @@
-"""examples/gpu/smollm/smollm.lp: SmolLM2-135M-Instruct in Datalog. Its pieces are Hugging Face's
+"""examples/gpu/llm/smollm.lp: SmolLM2-135M-Instruct in Datalog. Its pieces are Hugging Face's
 tokenizer's and its logits its Llama's (smollm.py's references) - if the model is downloaded
 (SMOLLM_DIR, else ~/.cache/pdl-models/SmolLM2-135M-Instruct; skipped without it)."""
 import os
@@ -15,7 +15,7 @@ DIR = Path(os.environ.get("SMOLLM_DIR", "~/.cache/pdl-models/SmolLM2-135M-Instru
 def model():
     if not (DIR / "model.safetensors").exists():
         pytest.skip(f"no model in {DIR}")
-    sys.path.insert(0, str(ROOT / "examples" / "gpu" / "smollm"))
+    sys.path.insert(0, str(ROOT / "examples" / "gpu" / "llm"))
     import smollm
     m = smollm.load(DIR)
     return smollm, m

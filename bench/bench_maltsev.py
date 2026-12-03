@@ -1,5 +1,5 @@
 """Benchmark: deciding strong Maltsev conditions on larger structures, with
-examples/prolog/maltsev/maltsev.pl (PLATO Datalog builds the indicator CSP, CLP(FD) searches) against
+examples/algebra/04_maltsev/maltsev.pl (PLATO Datalog builds the indicator CSP, CLP(FD) searches) against
 clingo (guess and check, the same encoding as tests/test_maltsev.py). Writes
 bench/results_maltsev.md.
 

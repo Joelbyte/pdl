@@ -409,8 +409,8 @@ def test_consult_file_with_directives(pl, tmp_path):
 
 
 def test_manual_prolog_example(pl):
-    """examples/prolog/constraints/constraints.pl (the manual's listing): its documented answers."""
-    pl.consult(os.path.join(HERE, "..", "examples", "prolog", "constraints", "constraints.pl"))
+    """examples/lp/knapsack/constraints.pl (the manual's listing): its documented answers."""
+    pl.consult(os.path.join(HERE, "..", "examples", "lp", "knapsack", "constraints.pl"))
     r = once(pl, "at(busy, 6, _R), fd_inf(_R, Lo), fd_sup(_R, Hi)")
     assert (r["Lo"], r["Hi"]) == (2, 5)
     assert not truth(pl, "finished(_T), _T #< 3")

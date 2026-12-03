@@ -18,12 +18,12 @@
         ?- knapsack([3,4,5], [4,5,7], 8, [1-3], Xs, V).        % items 1 and 3 conflict
         Xs = [0, 1, 0]... (the optimum)
 
-    The bound's rules are the text file knapsack.lp; each instance is a list of facts (the
+    The bound's rules are the text file knapsack_bound.lp; each instance is a list of facts (the
     items and the capacity), built here.
 
-    Start with  pdl-swipl examples/prolog/knapsack/knapsack.pl  (or python -m pdl.swi ...).
+    Start with  pdl-swipl examples/lp/knapsack_bound/knapsack_bound.pl  (or python -m pdl.swi ...).
 */
-%! app knapsack.view
+%! app knapsack_bound.view
 :- use_module(library(gpu)).
 :- use_module('../../../fastfd/fastfd').
 :- use_module(library(lists)).
@@ -61,11 +61,11 @@ conflicts([C|Cs], Xs) :-
     nth1(I, Xs, A), nth1(J, Xs, B), A + B #=< 1,
     conflicts(Cs, Xs).
 
-% bound(I, C) for I = 1..N (lists indexed by C + 1), from the GPU: knapsack.lp's table
+% bound(I, C) for I = 1..N (lists indexed by C + 1), from the GPU: knapsack_bound.lp's table
 gpu_bounds(Ws, Us, K, Bounds) :-
     length(Ws, N),
     findall(item(I, W, U), ( nth1(I, Ws, W), nth1(I, Us, U) ), Items),
-    gpu_program(kbound, ['knapsack.lp', [cap(K)|Items]]),
+    gpu_program(kbound, ['knapsack_bound.lp', [cap(K)|Items]]),
     findall(I-C-B, bound(I, C, B), Triples0),
     msort(Triples0, Triples),
     group_rows(Triples, 1, N, Bounds).

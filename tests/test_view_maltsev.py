@@ -1,4 +1,4 @@
-"""examples/prolog/maltsev/maltsev.view: the page of maltsev.lp (and maltsev.pl) - ternary polymorphisms
+"""examples/algebra/04_maltsev/maltsev.view: the page of 04_maltsev.lp (and maltsev.pl) - ternary polymorphisms
 satisfying a strong Maltsev condition, for a binary or ternary relation on {0, 1} or {0, 1, 2}.
 The page is driven as pdl/web/static/view.js drives it (tests/test_views_misc.py's Page), and
 its answers are checked against a search written here in Python: existence, and every witness
@@ -11,7 +11,7 @@ from pathlib import Path
 from test_views_misc import Page, one, t
 
 ROOT = Path(__file__).resolve().parents[1]
-EX = ROOT / "examples" / "prolog"
+EX = ROOT / "examples" / "algebra"
 
 # maltsev.pl's ternary conditions: (left side, right side), a side a word over x, y (a term m(...)) or a variable
 IDS = {"minority": [("xxy", "y"), ("xyx", "y"), ("yxx", "y")],
@@ -86,7 +86,7 @@ def check_witness(cond, D, R, table):
 
 class Maltsev(Page):
     def __init__(self):
-        super().__init__("prolog", "maltsev.view")
+        super().__init__("algebra", "maltsev.view")
 
     def the(self, pred):   # (a state of one row, one column)
         ((v,),) = self.tuples(pred)
@@ -187,6 +187,6 @@ def test_a_class_touched():
 
 
 def test_maltsev_pl_and_lp_name_the_page():
-    for f in ("maltsev.pl", "maltsev.lp"):
-        assert re.search(r"^%! app maltsev\.view$", (EX / "maltsev" / f).read_text(), re.M), f
-    assert ":- include('maltsev.lp')." in (EX / "maltsev" / "maltsev.view").read_text()
+    for f in ("maltsev.pl", "04_maltsev.lp"):
+        assert re.search(r"^%! app maltsev\.view$", (EX / "04_maltsev" / f).read_text(), re.M), f
+    assert ":- include('04_maltsev.lp')." in (EX / "04_maltsev" / "maltsev.view").read_text()

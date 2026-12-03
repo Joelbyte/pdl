@@ -9,7 +9,7 @@
 
     The program is the text file route.lp; the roads are loaded in bulk with gpu_load/3.
 
-    Start with  pdl-swipl examples/prolog/route/route.pl  (or python -m pdl.swi ...).
+    Start with  pdl-swipl examples/lp/route/route.pl  (or python -m pdl.swi ...).
 */
 %! app route.view
 :- use_module(library(gpu)).

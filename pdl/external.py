@@ -127,7 +127,10 @@ def resident(key, make, wait: bool = True):
         fut = _RESIDENT.get(key)
         if fut is None:
             fut = _RESIDENT[key] = Future()
-            threading.Thread(target=_make, args=(fut, make), daemon=True, name=f"resident {key}").start()
+            if sys.platform == "emscripten":   # (a browser: no threads - made here and now)
+                _make(fut, make)
+            else:
+                threading.Thread(target=_make, args=(fut, make), daemon=True, name=f"resident {key}").start()
     return fut.result() if wait else None
 
 

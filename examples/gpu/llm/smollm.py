@@ -1,11 +1,11 @@
 """SmolLM2-135M-Instruct (https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct, Apache
 2.0) run by smollm.lp: the model's files read into the engine, and a conversation.
 
-    python examples/gpu/smollm/smollm.py DIR                 chat (DIR: the downloaded model.safetensors,
+    python examples/gpu/llm/smollm.py DIR                 chat (DIR: the downloaded model.safetensors,
                                                       tokenizer.json, config.json)
-    python examples/gpu/smollm/smollm.py DIR --check         smollm.lp against the references below:
+    python examples/gpu/llm/smollm.py DIR --check         smollm.lp against the references below:
                                                       its pieces and its logits on a prompt
-    python examples/gpu/smollm/smollm.py DIR --say "Hi!"     one reply, then the time it took
+    python examples/gpu/llm/smollm.py DIR --say "Hi!"     one reply, then the time it took
 
 The weights are bfloat16 in model.safetensors (read here without the safetensors package: a
 header of JSON, then the arrays) and become float32 tables (Engine.set_table) - no row of ids

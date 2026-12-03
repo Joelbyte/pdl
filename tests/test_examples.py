@@ -34,8 +34,9 @@ def test_example(name, device, capsys):
     assert model(capsys, name, device) == set(EXPECTED[name])
 
 
-def test_every_example_is_checked():
-    assert sorted(EXPECTED) == sorted(d + ".lp" for d in os.listdir(EX) if os.path.isfile(os.path.join(EX, d, d + ".lp")))
+def test_every_example_is_checked():   # (but those whose facts SWI-Prolog or their page gives: NAME.pl beside)
+    assert sorted(EXPECTED) == sorted(d + ".lp" for d in os.listdir(EX) if os.path.isfile(os.path.join(EX, d, d + ".lp"))
+                                      and not os.path.isfile(os.path.join(EX, d, d + ".pl")))
 
 
 @pytest.mark.parametrize("name", sorted(SNIPPET_MODELS))

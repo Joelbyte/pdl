@@ -3,8 +3,8 @@ loadable characters each ('#' a lit dot). A site's flag carries its place in the
 lit in the cloth (site1 .. site6; site0: a site the tour has not placed yet). Write them into
 the view (between its @dots markers) with
 
-    python -m pdl.dots write examples/prolog/route/route_dots.py examples/prolog/route/route.view
-    python3 -m pdl.dots preview examples/prolog/route/route_dots.py route.png
+    python -m pdl.dots write examples/lp/route/route_dots.py examples/lp/route/route.view
+    python3 -m pdl.dots preview examples/lp/route/route_dots.py route.png
 """
 NOTE = "(made by route_dots.py: python -m pdl.dots write route_dots.py route.view)"
 

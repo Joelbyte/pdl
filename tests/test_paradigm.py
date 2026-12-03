@@ -9,7 +9,7 @@ import pytest
 janus_swi = pytest.importorskip("janus_swi")
 from pdl import swi  # noqa: E402
 
-EX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "examples", "prolog")
+EX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "examples", "lp")
 
 
 @pytest.fixture(scope="module")
@@ -59,10 +59,10 @@ def test_best_route(pl, n, sites):
 
 
 def test_knapsack_with_conflicts():
-    """examples/prolog/knapsack/knapsack.pl: the GPU dynamic-programming bound + fastfd's branch and
+    """examples/lp/knapsack_bound/knapsack_bound.pl: the GPU dynamic-programming bound + fastfd's branch and
     bound, and fastfd alone, against brute force on random instances with conflicts."""
     j = swi.init_prolog()
-    j.consult(os.path.join(EX, "knapsack", "knapsack.pl"), module="knapsack_ex")    # (fastfd's #= stays out of user)
+    j.consult(os.path.join(EX, "knapsack_bound", "knapsack_bound.pl"), module="knapsack_ex")    # (fastfd's #= stays out of user)
     import random
     rng = random.Random(5)
     for _ in range(10):

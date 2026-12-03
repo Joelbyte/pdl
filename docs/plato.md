@@ -276,7 +276,7 @@ From Python: `pdl.slides.page(...)` and `project(...)` (the module's docstring h
 - **Write names yourself where lines are dense.** A point's `label` and `sublabel`, and
   `edge_mark`, are placed by the renderer without avoiding lines, and `mark/2` is drawn on the
   node. On a ring or a tree, write names with `text/5` outside the ring or beside the bracket
-  (tour 01-10, prolog/exams).
+  (tour 01-10, lp/exams).
 - **Order of drawing.** `z` orders points only; boxes, lines and texts are each drawn in the
   order their rows arrive, which a page cannot count on. A `bg` plate covers the lines under it,
   but not reliably another box: to clear ground over a box, use a point (a node with
@@ -311,7 +311,7 @@ From Python: `pdl.slides.page(...)` and `project(...)` (the module's docstring h
 | [`gpu/pocket_cube`](../examples/gpu/pocket_cube) | colours that are content, as six patterns - in 3D and on a net |
 | [`gpu/philosophers`](../examples/gpu/philosophers) | figures in three poses, the state as heat |
 | [`lp/delivery`](../examples/lp/delivery) | a van figure driving its route a road a tick |
-| [`prolog/route`](../examples/prolog/route) | a tile-like map: a depot and numbered flags as dot pictures on cleared plates |
+| [`lp/route`](../examples/lp/route) | a tile-like map: a depot and numbered flags as dot pictures on cleared plates |
 | [`simulation/wildfire`](../examples/simulation/wildfire), [`squads`](../examples/simulation/squads) | terrain as textures, squads as shapes instead of hues |
 | [`tour/02_rules`](../examples/tour/02_rules) | a family as a bracket tree, a relation as a grid beside it |
 | [`gpu/alignment`](../examples/gpu/alignment), [`tour/16_tables`](../examples/tour/16_tables) | plain `plato`: a graded heat map that one bit would lose |

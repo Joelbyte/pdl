@@ -14,7 +14,7 @@ or a timer's step over its period, is listed under its view. First steps (openin
 | gpu/graph500/graph500.view | 10 | 9 | 31 | 3 | 575 (result of button) | 2 | 1 | 0 |
 | gpu/pocket_cube/cube.view | 14 | 24 | 66 | 12 | 440 (result of first) | 1 | 0 | 0 |
 | swarm3d/flow/flow.view | 14 | 223 | 119 | 9 | 267 (result of slider) | 17 | 0 | 0 |
-| prolog/route/route.view | 8 | 34 | 38 | 2 | 144 (result of slider) | 2 | 2 | 0 |
+| lp/route/route.view | 8 | 34 | 38 | 2 | 144 (result of slider) | 2 | 2 | 0 |
 | gpu/flow_field/flow.view | 8 | 1081 | 42 | 2 | 135 (alarm) | 5 | 0 | 0 |
 | gpu/llm/llm.view | 1221 | 432 | 79 | 68 | 125 (button again) | 41 | 0 | 0 |
 | swarm3d/fire/fire.view | 11 | 10 | 47 | 6 | 113 (result of first) | 3 | 1 | 0 |
@@ -25,9 +25,9 @@ or a timer's step over its period, is listed under its view. First steps (openin
 | algebra/01_divisors/divisors.view | 10 | 15 | 21 | 12 | 68 (button) | 0 | 0 | 0 |
 | games/vaults/vaults.view | 30 | 19 | 52 | 25 | 64 (button) | 0 | 0 | 0 |
 | tour/18_puzzle/18_puzzle.view | 6 | 151 | 39 | 9 | 61 (slider) | 0 | 0 | 0 |
-| prolog/knapsack/knapsack.view | 18 | 73 | 98 | 27 | 56 (slider) | 0 | 0 | 0 |
+| lp/knapsack_bound/knapsack_bound.view | 18 | 73 | 98 | 27 | 56 (slider) | 0 | 0 | 0 |
 | lp/tsp/tsp.view | 8 | 27 | 22 | 2 | 54 (button again) | 0 | 0 | 0 |
-| prolog/maltsev/maltsev.view | 27 | 115 | 64 | 17 | 50 (press) | 0 | 0 | 0 |
+| algebra/04_maltsev/maltsev.view | 27 | 115 | 64 | 17 | 50 (press) | 0 | 0 | 0 |
 | tour/24_functional/24_functional.view | 9 | 27 | 14 | 25 | 50 (slider) | 0 | 0 | 0 |
 | swarm3d/swarm/swarm.view | 9 | 42 | 81 | 24 | 47 (tick) | 0 | 0 | 0 |
 | games/siege/siege.view | 18 | 8 | 72 | 2 | 40 (key) | 0 | 2 | 0 |
@@ -36,9 +36,9 @@ or a timer's step over its period, is listed under its view. First steps (openin
 | gpu/neural_step/neural_step.view | 14 | 39 | 45 | 13 | 20 (hover) | 0 | 1 | 0 |
 | tour/15_finite_domains/15_finite_domains.view | 6 | 40 | 32 | 8 | 18 (button) | 0 | 0 | 0 |
 | lp/walk/walk.view | 7 | 29 | 53 | 8 | 17 (button) | 0 | 0 | 0 |
-| prolog/exams/exams.view | 8 | 18 | 52 | 4 | 14 (cell) | 0 | 0 | 0 |
+| lp/exams/exams.view | 8 | 18 | 52 | 4 | 14 (cell) | 0 | 0 | 0 |
 | tour/16_tables/16_tables.view | 8 | 34 | 41 | 11 | 14 (button again) | 0 | 0 | 0 |
-| prolog/constraints/constraints.view | 13 | 45 | 91 | 9 | 14 (button) | 0 | 0 | 0 |
+| lp/knapsack/constraints.view | 13 | 45 | 91 | 9 | 14 (button) | 0 | 0 | 0 |
 | lp/critical/critical.view | 6 | 15 | 27 | 12 | 13 (slider again) | 0 | 0 | 0 |
 | lp/tables/tables.view | 8 | 23 | 38 | 8 | 13 (button again) | 0 | 0 | 0 |
 | lp/knapsack/knapsack.view | 7 | 15 | 34 | 11 | 13 (slider) | 0 | 0 | 0 |
@@ -137,7 +137,7 @@ or a timer's step over its period, is listed under its view. First steps (openin
 - 202 ms, 1 runs, 1 KB: result of drag `{}`
 - 202 ms, 1 runs, 1 KB: result of press `{}`
 
-### prolog/route/route.view
+### lp/route/route.view
 
 - 144 ms, 2 runs, 8 KB: result of slider `{}`
 - 138 ms, 2 runs, 8 KB: result of slider again `{}`

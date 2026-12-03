@@ -1,6 +1,6 @@
-"""The page of examples/prolog/knapsack/knapsack.pl (knapsack.view, over knapsack.lp): opened as pdl web
+"""The page of examples/lp/knapsack_bound/knapsack_bound.pl (knapsack_bound.view, over knapsack_bound.lp): opened as pdl web
 opens it, a few steps taken as the page takes them, and the scene checked against brute force
-and against knapsack.pl's bound - the (max, +) table, the optimum under the conflicts, and the
+and against knapsack_bound.pl's bound - the (max, +) table, the optimum under the conflicts, and the
 branches the bound keeps and cuts."""
 import itertools
 import re
@@ -20,7 +20,7 @@ def brute(ws, us, k, cs):   # (the best value: every choice tried)
                if sum(w for w, x in zip(ws, xs) if x) <= k and all(not (xs[a - 1] and xs[b - 1]) for a, b in cs))
 
 
-def bound_table(ws, us, k):   # (knapsack.pl's bound: items I..N within C, the conflicts ignored)
+def bound_table(ws, us, k):   # (knapsack_bound.pl's bound: items I..N within C, the conflicts ignored)
     n = len(ws)
     b = {(n + 1, c): 0 for c in range(k + 1)}
     for i in range(n, 0, -1):
@@ -60,7 +60,7 @@ def check(p, a):
 
 
 def test_knapsack_view():
-    p = Page("prolog", "knapsack.view")
+    p = Page("lp", "knapsack_bound.view")
     a = p.step()
     assert one(a, "title") == "Knapsack with conflicts"
     assert check(p, a) == 56 and "best 56 (bound 57)" in one(a, "status")
@@ -87,7 +87,7 @@ def test_knapsack_view():
 
 
 def test_knapsack_view_branch_and_cell():
-    p = Page("prolog", "knapsack.view")
+    p = Page("lp", "knapsack_bound.view")
     p.step()
     (tw,), = p.tuples("view:tw")
     a = p.step(down=[["search", -2.0 - tw + 0.5, 0.5]])                        # (the root: kept)
@@ -110,8 +110,8 @@ def test_knapsack_view_branch_and_cell():
 
 
 def test_knapsack_view_is_knapsack_pl_page():
-    for f in ("knapsack.pl", "knapsack.lp"):
-        assert re.search(r"^%! app knapsack\.view$", (EX / "prolog" / "knapsack" / f).read_text(), re.M), f
-    assert "gpu_program(kbound, ['knapsack.lp'" in (EX / "prolog" / "knapsack" / "knapsack.pl").read_text()
-    a = Page("prolog", "knapsack.view").step()
+    for f in ("knapsack_bound.pl", "knapsack_bound.lp"):
+        assert re.search(r"^%! app knapsack_bound\.view$", (EX / "lp" / "knapsack_bound" / f).read_text(), re.M), f
+    assert "gpu_program(kbound, ['knapsack_bound.lp'" in (EX / "lp" / "knapsack_bound" / "knapsack_bound.pl").read_text()
+    a = Page("lp", "knapsack_bound.view").step()
     assert a.get("title") and a.get("subtitle") and a.get("status") and a.get("node/4") and a.get("cells")

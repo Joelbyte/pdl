@@ -1062,8 +1062,8 @@ and changed with \code{gpu\_assert/2} and \code{gpu\_retract/2}. Changes take ef
 next call, incrementally for insertions. Every call sees the snapshot current when it
 started (ISO's logical update view).
 
-\par\noindent{\scriptsize\color{black!55}\texttt{examples/prolog/constraints/constraints.pl}}\nopagebreak
-\lstinputlisting[language=Prolog]{../../examples/prolog/constraints/constraints.pl}
+\par\noindent{\scriptsize\color{black!55}\texttt{examples/lp/knapsack/constraints.pl}}\nopagebreak
+\lstinputlisting[language=Prolog]{../../examples/lp/knapsack/constraints.pl}
 
 
 \subsection{\texttt{library(fastfd)}: a clpfd-compatible solver}\label{sec:fastfd}
@@ -1225,12 +1225,12 @@ Run starts a session on the new rules, and the game plays on by them from the cu
   rounds, the nearest centre a $\min$ aggregate and the means sums, with farthest-point
   seeding; it stops when a round repeats the last.
 \item \textbf{Deciding strong Maltsev conditions}
-  (\code{examples/prolog/maltsev/maltsev.pl}): the GPU builds the constraint problem bottom-up from a finite structure, and
+  (\code{examples/algebra/04\_maltsev/maltsev.pl}): the GPU builds the constraint problem bottom-up from a finite structure, and
   \code{library(fastfd)} searches it.
-\item \textbf{Branch and bound with DP bounds} (\code{examples/lp/knapsack/knapsack.lp}):
-  knapsack is one weighted stratum, every stage's table at once; with side constraints, its
-  table bounds fastfd's search.
-\item \textbf{Search with demand-driven subqueries} (\code{examples/prolog/route/route.pl}):
+\item \textbf{Branch and bound with DP bounds} (\code{examples/lp/knapsack/knapsack.lp},
+  \code{examples/lp/knapsack\_bound/knapsack\_bound.pl}): knapsack is one weighted stratum, every
+  stage's table at once; with side constraints, its table bounds fastfd's search.
+\item \textbf{Search with demand-driven subqueries} (\code{examples/lp/route/route.pl}):
   Prolog enumerates visiting orders of a few sites on a large road network, and one batched GPU
   round answers the $(\min,+)$ distances, restricted by magic sets.
 \item \textbf{Interpreters} (\code{examples/tour/23\_interpreter.lp}, \code{24\_functional.lp}):

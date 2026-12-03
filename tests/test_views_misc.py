@@ -119,7 +119,7 @@ def best_tour(side, start, sites):   # (route.pl's grid and its search, in Pytho
 
 
 def test_route():
-    p = Page("prolog", "route.view")
+    p = Page("lp", "route.view")
     a = p.step()
     assert one(a, "title") == "Route"
     sites = sorted(r[1][1] for r in a["node/4"] if isinstance(r[1], tuple) and r[1][0] == "s")   # (not their plates)
@@ -139,12 +139,12 @@ def test_route():
 
 
 def test_route_view_is_route_pl_page():
-    assert re.search(r"^%! app route\.view$", (EX / "prolog" / "route" / "route.pl").read_text(), re.M)
-    assert re.search(r"^%! app exams\.view$", (EX / "prolog" / "exams" / "exams.pl").read_text(), re.M)
+    assert re.search(r"^%! app route\.view$", (EX / "lp" / "route" / "route.pl").read_text(), re.M)
+    assert re.search(r"^%! app exams\.view$", (EX / "lp" / "exams" / "exams.pl").read_text(), re.M)
 
 
 def test_exams():
-    p = Page("prolog", "exams.view")
+    p = Page("lp", "exams.view")
     a = p.step()
     slot = {r[1][1]: r[3] for r in a["node/4"] if r[1][0] == "t"}   # (a row a slot: Y)
     assert slot == {"algebra": 1, "programming": 2, "analysis": 3, "databases": 4, "physics": 5}   # (first fit)
@@ -292,8 +292,8 @@ def test_lamplight_the_plato_guides_example():
     assert {r[1]: (r[2], r[3]) for r in a["node/4"]}["walker"] == (1.5, 0.5) and "step 1" in one(a, "status")
 
 
-@pytest.mark.parametrize("folder, view", [("algebra", "divisors.view"), ("prolog", "route.view"), ("prolog", "exams.view"),
-                                          ("prolog", "constraints.view"), ("prolog", "knapsack.view"), ("prolog", "maltsev.view"),
+@pytest.mark.parametrize("folder, view", [("algebra", "divisors.view"), ("lp", "route.view"), ("lp", "exams.view"),
+                                          ("lp", "knapsack_bound.view"), ("algebra", "maltsev.view"),
                                           ("simulation", "wildfire.view"), ("simulation", "squads.view"), ("simulation", "flocks.view"),
                                           ("playground", "start.view"), ("playground", "debug_me.view"),
                                           ("playground", "lamplight.view")])

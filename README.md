@@ -130,13 +130,12 @@ shares with another is kept in one of them and named from the other by a relativ
 | directory | what |
 |---|---|
 | [`examples/tour`](examples/tour) | the language step by step |
-| [`examples/algebra`](examples/algebra) | orders and algebra: lattices as Hasse diagrams; Post's lattice (every Boolean clone, its co-clone, the clone some functions generate, the co-clone of some relations) modulo pp-interpretations and pp-constructions; and the algebra toolbox - relations or operations on up to four elements, the Maltsev conditions their clone satisfies, what follows (types, the complexity of CSP(Γ)), a base - each task under a time limit, on PLATO-style pages |
+| [`examples/algebra`](examples/algebra) | orders and algebra: lattices as Hasse diagrams; Post's lattice (every Boolean clone, its co-clone, the clone some functions generate, the co-clone of some relations) modulo pp-interpretations and pp-constructions; and the algebra toolbox - relations or operations on up to four elements, the Maltsev conditions their clone satisfies, what follows (types, the complexity of CSP(Γ)), a base - each task under a time limit, on PLATO-style pages; and strong Maltsev conditions decided by a search in rules (from SWI-Prolog on your own machine: `04_maltsev/maltsev.pl`) |
 | [`examples/playground`](examples/playground) | your own programs in `pdl web`, with tools for debugging: a program map, a rule profile, why and why-not explanations, and a run's changes; an exercise with two bugs |
-| [`examples/lp`](examples/lp) | larger programs that combine semirings, constraints and negation: a critical path, a delivery plan, knapsack, the travelling salesman, a random walk (the manual's other examples are marked lines of the tour's lessons) |
-| [`examples/gpu`](examples/gpu) | problems usually solved with GPU assistance: the 2x2x2 cube, read alignment, Graph500, Chomp, k-means, a neural network, a language model |
+| [`examples/lp`](examples/lp) | larger programs that combine semirings, constraints and negation: a critical path, a delivery plan, knapsack, the travelling salesman, a random walk (the manual's other examples are marked lines of the tour's lessons); and three run from SWI-Prolog on your own machine, Prolog searching and pdl computing (`route`, `exams`, `knapsack_bound`: each `NAME.pl` beside its `NAME.lp`; their pages run only the Datalog) |
+| [`examples/gpu`](examples/gpu) | problems usually solved with GPU assistance: the 2x2x2 cube, read alignment, Graph500, Chomp, k-means, a neural network, language models (a small story model with a page, and a chat model run from Python) |
 | [`examples/simulation`](examples/simulation) | worlds run tick by tick, with pages to watch and draw on: Fire (a fluid with heat and combustion), Life, a flow field of thousands of units, a wildfire, squads walking their flow fields, flocks |
 | [`examples/games`](examples/games) | King's Siege, a real-time strategy game, and Ember Vaults, a dungeon crawl whose levels are made from data (`vaults/levels.lp`: each level's world, parameters and constraints) - with their rules in pdl and their own pages |
-| [`examples/prolog`](examples/prolog) | pdl under Prolog search: strong Maltsev conditions, timetabling, routing |
 | [`examples/python`](examples/python) | larger programs built and run from Python: colouring, Fischer's protocol, knapsack |
 
 ## The web pages, and GitHub Pages
@@ -169,8 +168,9 @@ In the browser pdl has one Python of a few GB at most, no GPU, and no SWI-Prolog
 - the queries of the SWI-Prolog examples (`.pl` files) need a local SWI-Prolog with
   `library(gpu)`; their pages, which run the `.lp` programs, work.
 
-A view tells the two apart by `in_browser` (it holds in the browser only), and a `%! local_only
-NAME` line leaves its program beside NAME out there ([docs/pages.md](docs/pages.md)).
+A view tells the two apart by `in_browser` (it holds in the browser only); a `%! local_only
+NAME` line leaves its program beside NAME out there, `%! in_browser NAME FILE` runs a smaller
+FILE for it there, and `%! local_files` keeps large files off the site ([docs/pages.md](docs/pages.md)).
 
 ## Tests and benchmarks
 

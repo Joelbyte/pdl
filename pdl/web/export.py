@@ -24,7 +24,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from .server import APP_TYPES, STATIC, Workspace
+from .server import APP_TYPES, LOCAL_FILES, STATIC, Workspace
 
 PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
 USE_PYTHON = re.compile(r":-\s*use_python\(\s*'([^']+)'")
@@ -83,7 +83,11 @@ def export(out: Path, roots: list[Path], device: str = "cpu", pyodide: str = PYO
             z.write(f, Path("pdl") / f.relative_to(PACKAGE))
         python = set()
         for (d, _), r in zip(ws.sources, rels):
+            local = {(v.parent / n).resolve() for v in d.rglob("*.view")   # (%! local_files: read only by the local
+                     for line in LOCAL_FILES.findall(v.read_text(errors="replace")) for n in line.split()}   # programs)
             for f in sorted(d.rglob("*")):
+                if f.resolve() in local:
+                    continue
                 parts = f.relative_to(d).parts[:-1]
                 if any(q.startswith(".") or q == "__pycache__" or q.endswith("_trials") for q in parts):
                     continue   # (working folders: trials, caches - not the pages' data)

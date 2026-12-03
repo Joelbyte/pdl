@@ -1,5 +1,5 @@
 """Benchmark: 0/1 knapsack with conflicts (pairs of items not both taken), where the plain
-dynamic program no longer applies. examples/prolog/knapsack/knapsack.pl: the GPU computes the dynamic
+dynamic program no longer applies. examples/lp/knapsack_bound/knapsack_bound.pl: the GPU computes the dynamic
 program of the relaxation without conflicts as a bound, fastfd's branch and bound searches
 with it; against fastfd alone and OR-tools' CP-SAT. Writes bench/results_knapsack_conflicts.md.
 
@@ -73,7 +73,7 @@ def prolog(j, pred, ws, us, K, cs):
 
 def main():
     j = swi.init_prolog()
-    j.consult(str(ROOT / "examples" / "prolog" / "knapsack" / "knapsack.pl"))
+    j.consult(str(ROOT / "examples" / "lp" / "knapsack_bound" / "knapsack_bound.pl"))
     j.query_once("knapsack([3,4],[5,6],5,[],_,_)")                    # (warm up)
     cases = [("uncorrelated", n, 0) for n in (30, 60, 100, 200)] + \
             [("strongly correlated", n, 1) for n in (20, 30, 40, 50)]
