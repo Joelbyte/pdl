@@ -45,7 +45,7 @@ def fresh(src, facts):
 
 ARITY = {"e": 2, "blocked": 1, "w": 2, "v": 2, "m": 3, "off": 1, "item": 3, "sel": 1, "tag": 2}
 
-MIXED = """
+MIXED = r"""
 :- dynamic item/3, sel/1, tag/2.
 :- use_module(library(aggregate)).
 kind(K) :- item(_, K, _).

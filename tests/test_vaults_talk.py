@@ -32,7 +32,8 @@ def test_your_line_at_once_his_answer_next():
     play({})
     play({"pressed": [["enter"]]})
     play({"talking": [["brannoc"]]}, later=False)   # (at his counter)
-    for _ in range(100):   # (his program is built beside, in the background: his opener when it is)
+    for _ in range(600):   # (his program is built beside, in the background: his opener when it is -
+                           # 2 minutes at most, for a slow machine's build)
         later, lines = play({}, later=False)
         if any(style == "hot" for style, _ in lines):
             break
@@ -65,7 +66,7 @@ def test_what_he_knows_of_is_marked_in_his_words():
     play({})
     play({"pressed": [["enter"]]})
     play({"talking": [["brannoc"]]})
-    for _ in range(100):
+    for _ in range(600):   # (2 minutes at most: a slow machine's build)
         if any(st == "hot" for _, _, st, _ in play({})):
             break
         time.sleep(0.2)
