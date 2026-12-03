@@ -62,7 +62,7 @@ def said(ws, info):
 def test_the_browser_runs_the_smaller_file(small, monkeypatch):
     ws = server.Workspace([small], "cpu")
     assert said(ws, ws.open_view("pal/pal.view")) == [["big"]]   # (on your own machine: the full program)
-    monkeypatch.setattr(server, "IN_BROWSER", True)
+    monkeypatch.setattr("sys.platform", "emscripten")
     ws = server.Workspace([small], "cpu")
     assert said(ws, ws.open_view("pal/pal.view")) == [["small"]]
 

@@ -718,10 +718,39 @@ function drawCellsOneBit() {   // (each layer's cells as dither, the cells' edge
 // onto the page), effects; and how many figures, how many rendered on the GPU, drawn from a still
 // picture, fields made, batches copied. ?bloom=0: the page without its bloom (the blurred canvas
 // under the drawing), to see what that costs - the browser's compositor, not the frame's script.
+// The meter also times the steps (the rules' answers to keys, clicks and the clock), over the last
+// 20 of each kind: how long one waited in the queue, its round trip, and where that went - Python's
+// run (set, run, read), its answer made JSON and read back, the hand-over to the browser's worker
+// (the static site) or the network (a server), and the page's own build of the scene. Every step's
+// times are kept in window.pdlSteps too (the last 500: copy(pdlSteps) in the console).
 const NOBLOOM = Q.get("bloom") === "0";
 const perf = {
   on: Q.get("perf") === "1", n: { figs: 0, gl: 0, still: 0, fields: 0, flushes: 0, copy: 0 }, ms: {}, frames: 0, worst: 0, gapWorst: 0,
-  since: performance.now(), el: null, t: 0,
+  since: performance.now(), el: null, t: 0, steps: [], queued: new WeakMap(),
+  step(rec) {   // (a step's times, from pump)
+    if (!this.on) return;
+    this.steps.push(rec);
+    if (this.steps.length > 500) this.steps.shift();
+    window.pdlSteps = this.steps;
+  },
+  stepText() {
+    const now = performance.now(), last = this.steps.filter((r) => now - r.at < 10000), out = [];
+    const env = (pdl.static ? "in this browser (Pyodide)" : "on a server") + ` · ${navigator.hardwareConcurrency || "?"} cores` +
+      (navigator.deviceMemory ? ` · ${navigator.deviceMemory} GB` : "");
+    out.push(`steps ${(last.length / 10).toFixed(1)}/s (last 10 s)   queue ${queue.length}   pdl ${env}`);
+    for (const kind of ["pressed", "ticked", "rest", "other"]) {
+      const rs = this.steps.filter((r) => r.kind === kind).slice(-20);
+      if (!rs.length) continue;
+      const m = (f) => (rs.reduce((a, r) => a + (f(r) || 0), 0) / rs.length).toFixed(0);
+      const w = rs[0].worker;
+      out.push(`${kind.padEnd(7)} n ${String(rs.length).padStart(2)}  wait ${m((r) => r.wait)}  total ${m((r) => r.total)} ms = ` +
+        `python ${m((r) => r.python)} (set ${m((r) => r.set)} run ${m((r) => r.run)} read ${m((r) => r.read)})` +
+        (w ? ` + json ${m((r) => r.worker && r.worker.dumps + r.worker.parse)} + hand-over ${m((r) => r.worker && r.worker.roundtrip - r.worker.handle)}` :
+             ` + network ${m((r) => r.total - r.python)}`) +
+        ` + page ${m((r) => r.page)}   worst ${Math.max(...rs.map((r) => r.total + r.page)).toFixed(0)}`);
+    }
+    return out.join("\n");
+  },
   add(k, t0) { const t = performance.now(); if (this.on) this.ms[k] = (this.ms[k] || 0) + t - t0; return t; },
   frame(now, gap) { this.t = now; if (this.frames) this.gapWorst = Math.max(this.gapWorst, gap); },
   done(t0) {
@@ -736,7 +765,8 @@ const perf = {
     const f = this.frames, r = (v) => (v / f).toFixed(1), nn = this.n;
     this.el.textContent = `${(1000 * f / el).toFixed(0)} fps   draw ${r(this.ms.frame)} ms (worst ${this.worst.toFixed(1)}, gap worst ${this.gapWorst.toFixed(0)})` +
       `\nslides ${r(this.ms.slides || 0)}  cells ${r(this.ms.cells || 0)}  points ${r(this.ms.points || 0)} (copies ${r(nn.copy)})  effects ${r(this.ms.effects || 0)}` +
-      `\nfigures ${r(nn.figs)}: gpu ${r(nn.gl)}, still ${r(nn.still)}; batches ${r(nn.flushes)}; fields made ${nn.fields}   bloom ${NOBLOOM ? "off" : "on"}`;
+      `\nfigures ${r(nn.figs)}: gpu ${r(nn.gl)}, still ${r(nn.still)}; batches ${r(nn.flushes)}; fields made ${nn.fields}   bloom ${NOBLOOM ? "off" : "on"}` +
+      "\n" + this.stepText();
     this.frames = 0; this.worst = 0; this.gapWorst = 0; this.ms = {}; for (const k in nn) nn[k] = 0; this.since = performance.now();
   },
 };
@@ -2190,6 +2220,9 @@ window.addEventListener("keydown", (ev) => {
   // (a key held: one step waiting at most, none piling up, and none sooner than a move's time
   // after the last - a held key walks at the pace of the tween)
   if (ev.repeat && (queue.some((q) => q.pressed) || performance.now() - lastPress < S.tween * 0.95)) return;
+  // (a key tapped again while its last press still waits: dropped - on a slow machine taps would
+  // pile up and the moves land seconds late; one waits at most, other keys each still count)
+  if (queue.some((q) => q.pressed && q.pressed[0][0] === k)) return;
   lastPress = performance.now();
   foresee(k);
   step({ pressed: [[k]] });
@@ -2384,6 +2417,7 @@ function show(next) {
 }
 function step(events = {}) {
   if (!V) return;
+  if (perf.on && !perf.queued.has(events)) perf.queued.set(events, performance.now());   // (?perf=1: its wait in the queue)
   const last = queue[queue.length - 1], kind = Object.keys(events)[0];
   if (last && Object.keys(last).length === 1 && Object.keys(last)[0] === kind) {   // (merged with the one waiting)
     if (kind === "drag") { last.drag.push(...events.drag); return; }
@@ -2414,6 +2448,7 @@ async function pump() {
   busy = true;
   const events = queue.shift();
   if (Object.keys(events)[0] === "ticked") lastTick = performance.now();
+  const tStart = performance.now(), waited = perf.queued.get(events);
   try {
     const facts = Object.assign({ now: [[Math.round(performance.now())]], seed: [[Math.floor(Math.random() * 2147483647)]] }, events);
     delete facts.__rest;
@@ -2427,10 +2462,19 @@ async function pump() {
       const mine = queue.findIndex((q) => Object.keys(q)[0] === "ticked");   // a program beside being built
       queue.splice(mine < 0 ? queue.length : mine, 0, { __rest: true });     // must not hold a key up)
     }
+    const tGot = performance.now();
     const scene = build(A);
     show(scene);
     if (window.pdlSound) pdlSound.scene(scene.sounds, scene.music, scene.levels);   // (static/sound.js)
     clocks();
+    if (perf.on) {   // (?perf=1: this step's times - see perf.stepText)
+      const k = Object.keys(events)[0], ms = a.ms || {};
+      perf.step({ at: tStart, kind: events.__rest ? "rest" : k === "pressed" || k === "ticked" ? k : "other",
+                  key: k === "pressed" ? events.pressed[0][0] : undefined, wait: waited === undefined ? 0 : tStart - waited,
+                  total: tGot - tStart, python: ms.worker ? ms.worker.api : (ms.set || 0) + (ms.run || 0) + (ms.read || 0),
+                  set: ms.set, run: ms.run, read: ms.read, steps: ms.steps, worker: ms.worker, later: !!a.later,
+                  page: performance.now() - tGot, queue: queue.length });
+    }
   } catch (e) { $("status").textContent = "error: " + e.message; console.error(e); }
   busy = false;
   pump();

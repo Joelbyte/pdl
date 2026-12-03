@@ -121,6 +121,11 @@ and derives a **scene**; `pdl/web/static/view.js`, which knows no app, draws it.
   NAME FILE` runs FILE for NAME there instead - a smaller version (Ember Vaults' characters: their
   rules without the case memory, bench/talk_site.py) - and `%! local_files F ...` leaves files only
   the local programs read out of the site's `pdl.zip`, which every page's visitor downloads.
+- **Where the time goes.** `?perf=1` after a page's address shows a meter: frames a second and
+  the drawing's cost, and each kind of step (keys, the clock, clicks) over its last 20 - its wait in
+  the queue, its round trip, and how that splits into Python's run (set, run, read), JSON, the
+  hand-over to the browser's worker (or the network) and the page's own build. `copy(pdlSteps)` in
+  the browser's console copies every step's times.
 - **Programs beside.** `:- program(trainer, 'neural_2_step.lp', [w - w1, b - b1]).` runs
   another program in an engine of its own, its names apart: the view reads its `p` as
   `trainer:p`, and a view rule with the head `trainer:q` gives it `q`'s facts (when it derives

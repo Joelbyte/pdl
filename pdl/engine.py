@@ -819,6 +819,15 @@ MAX_RUNS = fused.MAX_RUNS  # sorted runs per relation (the fused kernels have th
 GROWTH = 8                 # consecutive runs differ in size by at least this factor
 
 
+def _surely_empty(r) -> bool:
+    """A rule's input that has no rows, known without a device read (a dense table not counted
+    yet, or anything else: not known - False)."""
+    if isinstance(r, Relation):
+        return r._lazy_count is None and r._count == 0
+    shape = getattr(r, "shape", None)
+    return shape is not None and len(shape) > 0 and shape[0] == 0
+
+
 class Run:
     """An immutable sorted chunk of a relation: rows, sorted packed full-row keys, and
     per-column-set indexes (sorted keys + rows in that order)."""
@@ -3086,6 +3095,10 @@ class Engine:
         rows after each narrowing instead (a rule run alone, or on the CPU), so later steps
         work on fewer rows."""
         atoms = [i for i, l in enumerate(rule.body) if isinstance(l, Atom)]
+        for i in atoms:   # (a body atom with no rows: no answers - before any planning. Most rules a
+            a = rule.body[i]   # page's step fires are such: what they read did not happen this time)
+            if _surely_empty(at[i] if at is not None and i in at else delta[a.pred] if i == delta_at else full[a.pred]):
+                return None
         pending = [i for i, l in enumerate(rule.body) if not isinstance(l, Atom)]
         checks = []   # key-width checks not read yet (see _checked)
 

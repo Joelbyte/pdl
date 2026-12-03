@@ -39,13 +39,16 @@ DEVICE_HINT = re.compile(r"^%!\s*device\s+(\w+)", re.M)
 LOCAL_ONLY = re.compile(r"^%!\s*local_only\s+([a-z]\w*)\s*$", re.M)   # (a program beside left out in a browser: too large there)
 BROWSER_FILE = re.compile(r"^%!\s*in_browser\s+([a-z]\w*)\s+(\S+)\s*$", re.M)   # (... or run from a smaller file there)
 LOCAL_FILES = re.compile(r"^%!\s*local_files\s+(.+?)\s*$", re.M)   # (files only the local programs read: not on the site)
-IN_BROWSER = sys.platform == "emscripten"   # (Pyodide, the static site: no threads, no processes)
+def in_browser() -> bool:
+    """In a visitor's browser (Pyodide, the static site: no threads, no processes)? Asked each
+    time, not once: a test may play the browser."""
+    return sys.platform == "emscripten"
 
 
 def _start(th: threading.Thread) -> None:
     """Start a thread - in a browser, where none can be started, do its work here and now (it is
     then over: is_alive() is False, so a run apart reads as ended and its answers are taken)."""
-    if IN_BROWSER:
+    if in_browser():
         th.run()
     else:
         th.start()
@@ -1085,8 +1088,8 @@ class Workspace:
         subs = {}
         old = self.sessions.get(keep) if keep else None
         own = DEVICE_HINT.search(view_text)   # (the page's choice, else the view's `%! device`, else its own, else the server's)
-        local = set(LOCAL_ONLY.findall(view_text)) if IN_BROWSER else set()
-        swap = dict(BROWSER_FILE.findall(view_text)) if IN_BROWSER else {}   # (%! in_browser NAME FILE)
+        local = set(LOCAL_ONLY.findall(view_text)) if in_browser() else set()
+        swap = dict(BROWSER_FILE.findall(view_text)) if in_browser() else {}   # (%! in_browser NAME FILE)
         for nm, d in meta["programs"].items():   # (the programs beside: each in an engine of its own)
             if nm in local:   # (%! local_only NAME, in the visitor's browser: not run - its answers are
                 continue      # none, and what the view gives it goes nowhere; the page says why: in_browser)
@@ -1125,7 +1128,7 @@ class Workspace:
         try:
             text, sdev, dom = sub["text"], sub["device"], sub["domain"]
             se = None
-            if background and sdev == "cpu" and not IN_BROWSER and os.environ.get("PDL_WORKERS", "4") != "0":   # (a large one: an engine
+            if background and sdev == "cpu" and not in_browser() and os.environ.get("PDL_WORKERS", "4") != "0":   # (a large one: an engine
                 from .worker import EngineProxy                                             # in a process of its own)
                 try:
                     se = EngineProxy(text, sdev, _negatives(text, dom, sdev), dom,
@@ -1304,7 +1307,7 @@ class Workspace:
         for sub in subs:   # (wanted in this step: built from now, the step answered - not during it)
             b = sub.pop("builder", None) if sub.get("wanted") else None
             if b:   # (a moment on: this answer is sent first)
-                if IN_BROWSER:   # (no thread: built now, and the page asks again for the step)
+                if in_browser():   # (no thread: built now, and the page asks again for the step)
                     _start(b)
                 else:
                     threading.Timer(0.2, b.start).start()

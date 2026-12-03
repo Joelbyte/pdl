@@ -76,7 +76,10 @@
     if (path === "/api/save") throw new Error("this page runs in your browser: edits are not saved (copy the source)");
     await startWorker();
     const id = ++seq;
+    const tSent = performance.now();
     const m = await new Promise((resolve) => { waiting.set(id, resolve); worker.postMessage({ id, method, path, query, body }); });
+    if (m.t && m.body && typeof m.body === "object")   // (the worker's times, and the round trip to it: ?perf=1)
+      Object.defineProperty(m.body, "__t", { value: Object.assign({ roundtrip: performance.now() - tSent }, m.t) });
     if (m.code !== 200) {
       if (m.body && m.body.trace) console.warn("pdl:", m.body.trace);
       throw new Error((m.body && m.body.error) || `error ${m.code}`);
@@ -141,7 +144,7 @@
       for (const k of Object.keys(out))   // (answers sent as columns: all of them, or those named in columns)
         if (isCols(out[k])) out[k] = columns(out[k]);
         else if (out[k] && out[k].diff) for (const d of ["add", "del"]) if (isCols(out[k][d])) out[k][d] = columns(out[k][d]);
-      out.ms = Object.assign({ total: performance.now() - t0 }, r.ms);
+      out.ms = Object.assign({ total: performance.now() - t0 }, r.ms, r.__t ? { worker: r.__t } : {});
       if (r.later) out.later = true;   // (a view's program beside left a long run for the next request)
       return out;
     }

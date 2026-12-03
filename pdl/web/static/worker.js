@@ -29,8 +29,12 @@ os.chdir("/pdl")
 WS = Workspace([os.path.join("/pdl", r) for r in ROOTS], "cpu")
 
 def handle(method, path, query, body):
+    import time
+    t0 = time.perf_counter()
     code, obj = api(WS, method, path, json.loads(query), json.loads(body))
-    return json.dumps({"code": code, "body": obj}, allow_nan=False, default=str)
+    t1 = time.perf_counter()
+    out = json.dumps({"code": code, "body": obj}, allow_nan=False, default=str)
+    return out[:-1] + ', "t": [%.3f, %.3f]}' % ((t1 - t0) * 1000, (time.perf_counter() - t1) * 1000)
 `);
   handle = py.globals.get("handle");
 }
@@ -46,7 +50,12 @@ onmessage = async (e) => {
     }
     return;
   }
+  const t0 = performance.now();
   const r = handle(m.method, m.path, JSON.stringify(m.query || {}), JSON.stringify(m.body || {}));
+  const t1 = performance.now();
   const out = JSON.parse(r);
-  postMessage({ id: m.id, code: out.code, body: out.body });
+  // (the times a step spends here, for the page's ?perf=1 meter: Python's work (api), its answer
+  // turned into JSON there (dumps), the whole call into Python (handle) and the JSON read back)
+  const t = { api: out.t[0], dumps: out.t[1], handle: t1 - t0, parse: performance.now() - t1 };
+  postMessage({ id: m.id, code: out.code, body: out.body, t });
 };
