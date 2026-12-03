@@ -1,0 +1,375 @@
+% things/quest.view - the things of Brannoc's two quests as figures (pdl/views/figure.view;
+% figures.view uses it). Grid 64, y down. His five stolen things (carried back, never used), Corwin's
+% armour and throwing spear (the rewards), Corwin's remains where they lie, and the spear in flight.
+% (Laid out with imagegen_trials/brannoc_quests/quest_things.py, which writes this file.)
+:- use_view(figure).
+
+
+% the copper coil of Brannoc's still: a worm of copper pipe, five turns, the inlet bent over the top,
+% the spout out of the foot; the turns' far sides behind the near (the gaps break them), rivets at the joints
+fig_grid(copper_coil, 64).
+fig_part(copper_coil, back_1, 10, fill). fig_bend(copper_coil, back_1, 50.5, 17, 32, 8.5, 13.5, 21.2, 2.3, 2.3).
+fig_part(copper_coil, back_2, 20, fill). fig_bend(copper_coil, back_2, 50.5, 25.2, 32, 16.7, 13.5, 29.4, 2.3, 2.3).
+fig_part(copper_coil, back_3, 30, fill). fig_bend(copper_coil, back_3, 50.5, 33.4, 32, 24.9, 13.5, 37.6, 2.3, 2.3).
+fig_part(copper_coil, back_4, 40, fill). fig_bend(copper_coil, back_4, 50.5, 41.6, 32, 33.1, 13.5, 45.8, 2.3, 2.3).
+fig_part(copper_coil, back_5, 50, fill). fig_bend(copper_coil, back_5, 50.5, 49.8, 32, 41.3, 13.5, 54, 2.3, 2.3).
+fig_part(copper_coil, turn_1, 60, fill). fig_bend(copper_coil, turn_1, 13.5, 13, 32, 23.5, 50.5, 17, 2.9, 2.9).
+fig_part(copper_coil, shine_1, 70, cut). fig_line(copper_coil, shine_1, 0.55). fig_pt(copper_coil, shine_1, 0, 24, 17.6). fig_pt(copper_coil, shine_1, 1, 32, 18.9). fig_pt(copper_coil, shine_1, 2, 39, 18.4).
+fig_part(copper_coil, turn_2, 80, fill). fig_bend(copper_coil, turn_2, 13.5, 21.2, 32, 31.7, 50.5, 25.2, 2.9, 2.9).
+fig_part(copper_coil, shine_2, 90, cut). fig_line(copper_coil, shine_2, 0.55). fig_pt(copper_coil, shine_2, 0, 24, 25.8). fig_pt(copper_coil, shine_2, 1, 32, 27.1). fig_pt(copper_coil, shine_2, 2, 39, 26.6).
+fig_part(copper_coil, turn_3, 100, fill). fig_bend(copper_coil, turn_3, 13.5, 29.4, 32, 39.9, 50.5, 33.4, 2.9, 2.9).
+fig_part(copper_coil, shine_3, 110, cut). fig_line(copper_coil, shine_3, 0.55). fig_pt(copper_coil, shine_3, 0, 24, 34). fig_pt(copper_coil, shine_3, 1, 32, 35.3). fig_pt(copper_coil, shine_3, 2, 39, 34.8).
+fig_part(copper_coil, turn_4, 120, fill). fig_bend(copper_coil, turn_4, 13.5, 37.6, 32, 48.1, 50.5, 41.6, 2.9, 2.9).
+fig_part(copper_coil, shine_4, 130, cut). fig_line(copper_coil, shine_4, 0.55). fig_pt(copper_coil, shine_4, 0, 24, 42.2). fig_pt(copper_coil, shine_4, 1, 32, 43.5). fig_pt(copper_coil, shine_4, 2, 39, 43).
+fig_part(copper_coil, turn_5, 140, fill). fig_bend(copper_coil, turn_5, 13.5, 45.8, 32, 56.3, 50.5, 49.8, 2.9, 2.9).
+fig_part(copper_coil, shine_5, 150, cut). fig_line(copper_coil, shine_5, 0.55). fig_pt(copper_coil, shine_5, 0, 24, 50.4). fig_pt(copper_coil, shine_5, 1, 32, 51.7). fig_pt(copper_coil, shine_5, 2, 39, 51.2).
+fig_part(copper_coil, spout, 160, join). fig_bend(copper_coil, spout, 13.5, 54, 11, 59.5, 4.5, 60.5, 2.6, 2.1).
+fig_part(copper_coil, spout_end, 170, fill). fig_oval(copper_coil, spout_end, 4.2, 60.5, 1.4, 2.4).
+fig_part(copper_coil, inlet, 180, join). fig_bend(copper_coil, inlet, 13.5, 13, 12.5, 5, 22, 4.5, 2.6, 2.6).
+fig_part(copper_coil, inlet_pipe, 190, fill). fig_limb(copper_coil, inlet_pipe, 22, 4.5, 34, 4.5, 2.6, 2.6, 0).
+fig_part(copper_coil, collar_top, 200, fill). fig_oval(copper_coil, collar_top, 22, 4.5, 1.2, 3.4).
+fig_part(copper_coil, collar_foot, 210, fill). fig_oval(copper_coil, collar_foot, 9.6, 59.6, 2.8, 1.2).
+fig_part(copper_coil, rivet_1, 220, fill). fig_oval(copper_coil, rivet_1, 50.5, 17, 1.1, 1.1).
+fig_part(copper_coil, rivet_2, 230, fill). fig_oval(copper_coil, rivet_2, 50.5, 33.4, 1.1, 1.1).
+fig_part(copper_coil, rivet_3, 240, fill). fig_oval(copper_coil, rivet_3, 50.5, 49.8, 1.1, 1.1).
+
+% the brass tap of his ale cask: the threaded shank on the left (that goes into the cask), the round body,
+% the T of the key on top, the spout curling down; a drop at its lip
+fig_grid(cask_tap, 64).
+fig_part(cask_tap, shank, 10, fill). fig_round(cask_tap, shank, 1).
+    fig_pt(cask_tap, shank, 0, 3, 29.5). fig_pt(cask_tap, shank, 1, 22, 27.5). fig_pt(cask_tap, shank, 2, 22, 40.5). fig_pt(cask_tap, shank, 3, 3, 38.5).
+fig_part(cask_tap, thread_1, 20, cut). fig_line(cask_tap, thread_1, 0.6). fig_pt(cask_tap, thread_1, 0, 6.5, 29.5). fig_pt(cask_tap, thread_1, 1, 5.3, 38.5).
+fig_part(cask_tap, thread_2, 30, cut). fig_line(cask_tap, thread_2, 0.6). fig_pt(cask_tap, thread_2, 0, 10, 29.5). fig_pt(cask_tap, thread_2, 1, 8.8, 38.5).
+fig_part(cask_tap, thread_3, 40, cut). fig_line(cask_tap, thread_3, 0.6). fig_pt(cask_tap, thread_3, 0, 13.5, 29.5). fig_pt(cask_tap, thread_3, 1, 12.3, 38.5).
+fig_part(cask_tap, thread_4, 50, cut). fig_line(cask_tap, thread_4, 0.6). fig_pt(cask_tap, thread_4, 0, 17, 29.5). fig_pt(cask_tap, thread_4, 1, 15.8, 38.5).
+fig_part(cask_tap, flange, 60, fill). fig_round(cask_tap, flange, 1).
+    fig_pt(cask_tap, flange, 0, 21, 23). fig_pt(cask_tap, flange, 1, 26, 23). fig_pt(cask_tap, flange, 2, 26, 45). fig_pt(cask_tap, flange, 3, 21, 45).
+fig_part(cask_tap, body, 70, fill). fig_round(cask_tap, body, 2).
+    fig_pt(cask_tap, body, 0, 27, 22). fig_pt(cask_tap, body, 1, 40, 20). fig_pt(cask_tap, body, 2, 47, 25). fig_pt(cask_tap, body, 3, 49, 34). fig_pt(cask_tap, body, 4, 46, 42). fig_pt(cask_tap, body, 5, 39, 47). fig_pt(cask_tap, body, 6, 28, 46).
+fig_part(cask_tap, body_seam, 80, cut). fig_line(cask_tap, body_seam, 0.6). fig_pt(cask_tap, body_seam, 0, 30, 25). fig_pt(cask_tap, body_seam, 1, 30, 43).
+fig_part(cask_tap, body_shine, 90, cut). fig_line(cask_tap, body_shine, 0.7). fig_pt(cask_tap, body_shine, 0, 36, 25). fig_pt(cask_tap, body_shine, 1, 42, 26.5). fig_pt(cask_tap, body_shine, 2, 45, 30).
+fig_part(cask_tap, spout, 100, join). fig_bend(cask_tap, spout, 44, 41, 51, 44, 51.5, 56, 3.4, 2.4).
+fig_part(cask_tap, lip, 110, fill). fig_oval(cask_tap, lip, 51.5, 57, 3.2, 1.4).
+fig_part(cask_tap, drop, 120, fill). fig_oval(cask_tap, drop, 51.5, 62, 1.2, 1.5).
+fig_part(cask_tap, stem, 130, fill). fig_limb(cask_tap, stem, 36, 21, 36, 12, 2.4, 2.2, 0).
+fig_part(cask_tap, key, 140, join). fig_limb(cask_tap, key, 26, 9.5, 46, 9.5, 2.8, 2.8, 0).
+fig_part(cask_tap, key_end_l, 150, join). fig_oval(cask_tap, key_end_l, 25, 9.5, 3, 3.6).
+fig_part(cask_tap, key_end_r, 160, join). fig_oval(cask_tap, key_end_r, 47, 9.5, 3, 3.6).
+fig_part(cask_tap, key_hole_l, 170, cut). fig_oval(cask_tap, key_hole_l, 25, 9.5, 1, 1).
+fig_part(cask_tap, key_hole_r, 180, cut). fig_oval(cask_tap, key_hole_r, 47, 9.5, 1, 1).
+
+% his tally book: a fat ledger standing a little turned, the spine on the left, the pages' edge showing
+% right and below, a strap and buckle round it, tally marks scored on the cover, a quill pushed in at the top
+fig_grid(tally_book, 64).
+fig_part(tally_book, quill, 10, behind). fig_bend(tally_book, quill, 40, 12, 47, 2, 58, 1, 2.1, 0.4).
+fig_part(tally_book, quill_vane, 20, cut). fig_line(tally_book, quill_vane, 0.45). fig_pt(tally_book, quill_vane, 0, 44, 7.5). fig_pt(tally_book, quill_vane, 1, 51, 2.6). fig_pt(tally_book, quill_vane, 2, 57, 1.4).
+fig_part(tally_book, pages, 30, behind). fig_round(tally_book, pages, 1).
+    fig_pt(tally_book, pages, 0, 19, 9). fig_pt(tally_book, pages, 1, 53, 7). fig_pt(tally_book, pages, 2, 56, 9.5). fig_pt(tally_book, pages, 3, 57, 55). fig_pt(tally_book, pages, 4, 21, 60). fig_pt(tally_book, pages, 5, 18, 58).
+fig_part(tally_book, page_1, 40, cut). fig_line(tally_book, page_1, 0.45). fig_pt(tally_book, page_1, 0, 54, 11). fig_pt(tally_book, page_1, 1, 54.8, 54).
+fig_part(tally_book, page_2, 50, cut). fig_line(tally_book, page_2, 0.45). fig_pt(tally_book, page_2, 0, 23, 57.4). fig_pt(tally_book, page_2, 1, 54, 53.6).
+fig_part(tally_book, cover, 60, fill). fig_round(tally_book, cover, 1).
+    fig_pt(tally_book, cover, 0, 15, 8). fig_pt(tally_book, cover, 1, 51, 6). fig_pt(tally_book, cover, 2, 53, 52). fig_pt(tally_book, cover, 3, 17, 57).
+fig_part(tally_book, spine, 70, join). fig_round(tally_book, spine, 1).
+    fig_pt(tally_book, spine, 0, 9, 9). fig_pt(tally_book, spine, 1, 15, 8). fig_pt(tally_book, spine, 2, 17, 57). fig_pt(tally_book, spine, 3, 11, 58).
+fig_part(tally_book, spine_band_1, 80, cut). fig_line(tally_book, spine_band_1, 0.7). fig_pt(tally_book, spine_band_1, 0, 9.6, 15). fig_pt(tally_book, spine_band_1, 1, 15.4, 14.4).
+fig_part(tally_book, spine_band_2, 90, cut). fig_line(tally_book, spine_band_2, 0.7). fig_pt(tally_book, spine_band_2, 0, 10.6, 50.5). fig_pt(tally_book, spine_band_2, 1, 16.6, 50).
+fig_part(tally_book, tally_1_1, 100, cut). fig_line(tally_book, tally_1_1, 0.6). fig_pt(tally_book, tally_1_1, 0, 23, 13). fig_pt(tally_book, tally_1_1, 1, 23.3, 21).
+fig_part(tally_book, tally_1_2, 110, cut). fig_line(tally_book, tally_1_2, 0.6). fig_pt(tally_book, tally_1_2, 0, 25.2, 13). fig_pt(tally_book, tally_1_2, 1, 25.5, 21).
+fig_part(tally_book, tally_1_3, 120, cut). fig_line(tally_book, tally_1_3, 0.6). fig_pt(tally_book, tally_1_3, 0, 27.4, 13). fig_pt(tally_book, tally_1_3, 1, 27.7, 21).
+fig_part(tally_book, tally_1_4, 130, cut). fig_line(tally_book, tally_1_4, 0.6). fig_pt(tally_book, tally_1_4, 0, 29.6, 13). fig_pt(tally_book, tally_1_4, 1, 29.9, 21).
+fig_part(tally_book, tally_1_x, 140, cut). fig_line(tally_book, tally_1_x, 0.6). fig_pt(tally_book, tally_1_x, 0, 21.8, 20.4). fig_pt(tally_book, tally_1_x, 1, 31, 13.6).
+fig_part(tally_book, tally_2_1, 150, cut). fig_line(tally_book, tally_2_1, 0.6). fig_pt(tally_book, tally_2_1, 0, 36, 12.4). fig_pt(tally_book, tally_2_1, 1, 36.3, 20.4).
+fig_part(tally_book, tally_2_2, 160, cut). fig_line(tally_book, tally_2_2, 0.6). fig_pt(tally_book, tally_2_2, 0, 38.2, 12.4). fig_pt(tally_book, tally_2_2, 1, 38.5, 20.4).
+fig_part(tally_book, tally_2_3, 170, cut). fig_line(tally_book, tally_2_3, 0.6). fig_pt(tally_book, tally_2_3, 0, 40.4, 12.4). fig_pt(tally_book, tally_2_3, 1, 40.7, 20.4).
+fig_part(tally_book, tally_2_4, 180, cut). fig_line(tally_book, tally_2_4, 0.6). fig_pt(tally_book, tally_2_4, 0, 42.6, 12.4). fig_pt(tally_book, tally_2_4, 1, 42.9, 20.4).
+fig_part(tally_book, tally_2_x, 190, cut). fig_line(tally_book, tally_2_x, 0.6). fig_pt(tally_book, tally_2_x, 0, 34.8, 19.8). fig_pt(tally_book, tally_2_x, 1, 44, 13).
+fig_part(tally_book, tally_3_1, 200, cut). fig_line(tally_book, tally_3_1, 0.6). fig_pt(tally_book, tally_3_1, 0, 24, 42). fig_pt(tally_book, tally_3_1, 1, 24.3, 49).
+fig_part(tally_book, tally_3_2, 210, cut). fig_line(tally_book, tally_3_2, 0.6). fig_pt(tally_book, tally_3_2, 0, 26.2, 42). fig_pt(tally_book, tally_3_2, 1, 26.5, 49).
+fig_part(tally_book, tally_3_3, 220, cut). fig_line(tally_book, tally_3_3, 0.6). fig_pt(tally_book, tally_3_3, 0, 28.4, 42). fig_pt(tally_book, tally_3_3, 1, 28.7, 49).
+fig_part(tally_book, strap, 230, cut).
+    fig_pt(tally_book, strap, 0, 15.5, 27.5). fig_pt(tally_book, strap, 1, 52, 25.5). fig_pt(tally_book, strap, 2, 52.4, 32). fig_pt(tally_book, strap, 3, 16, 34).
+fig_part(tally_book, strap_band, 240, join).
+    fig_pt(tally_book, strap_band, 0, 16.5, 28.6). fig_pt(tally_book, strap_band, 1, 51.2, 26.7). fig_pt(tally_book, strap_band, 2, 51.5, 30.9). fig_pt(tally_book, strap_band, 3, 17, 32.8).
+fig_part(tally_book, buckle, 250, fill). fig_round(tally_book, buckle, 1).
+    fig_pt(tally_book, buckle, 0, 37, 25). fig_pt(tally_book, buckle, 1, 45, 24.6). fig_pt(tally_book, buckle, 2, 45.3, 33.4). fig_pt(tally_book, buckle, 3, 37.3, 33.8).
+fig_part(tally_book, buckle_hole, 260, cut). fig_oval(tally_book, buckle_hole, 41.2, 29.2, 1.6, 2.2).
+fig_part(tally_book, buckle_tongue, 270, join). fig_line(tally_book, buckle_tongue, 0.6). fig_pt(tally_book, buckle_tongue, 0, 39.4, 29.3). fig_pt(tally_book, buckle_tongue, 1, 43.4, 29.1).
+
+% the bell over his shop door: a curled iron bracket from the wall, a spring, the brass bell, its clapper
+% below the lip; a band round the shoulder and a shine down its side
+fig_grid(shop_bell, 64).
+fig_part(shop_bell, wall_plate, 10, fill). fig_round(shop_bell, wall_plate, 1).
+    fig_pt(shop_bell, wall_plate, 0, 3, 2). fig_pt(shop_bell, wall_plate, 1, 8, 2). fig_pt(shop_bell, wall_plate, 2, 8, 16). fig_pt(shop_bell, wall_plate, 3, 3, 16).
+fig_part(shop_bell, arm, 20, fill). fig_limb(shop_bell, arm, 8, 7, 37, 7, 2.1, 1.9, 0).
+fig_part(shop_bell, curl, 30, fill). fig_bend(shop_bell, curl, 9, 12, 20, 15, 18, 9.6, 1.4, 1.1).
+fig_part(shop_bell, hook, 40, join). fig_bend(shop_bell, hook, 37, 7, 39.5, 10.5, 34.5, 13, 1.8, 1.5).
+fig_part(shop_bell, spring, 50, fill). fig_line(shop_bell, spring, 1.1).
+    fig_pt(shop_bell, spring, 0, 32.5, 13.5). fig_pt(shop_bell, spring, 1, 35.5, 15). fig_pt(shop_bell, spring, 2, 29, 16.6). fig_pt(shop_bell, spring, 3, 35.5, 18.2). fig_pt(shop_bell, spring, 4, 29, 19.8). fig_pt(shop_bell, spring, 5, 34, 21.2).
+fig_part(shop_bell, bell, 60, fill). fig_round(shop_bell, bell, 2).
+    fig_pt(shop_bell, bell, 0, 28, 22.5). fig_pt(shop_bell, bell, 1, 37.5, 22.5). fig_pt(shop_bell, bell, 2, 41.5, 26.5). fig_pt(shop_bell, bell, 3, 43, 34). fig_pt(shop_bell, bell, 4, 45, 42). fig_pt(shop_bell, bell, 5, 50.5, 48). fig_pt(shop_bell, bell, 6, 51.5, 51). fig_pt(shop_bell, bell, 7, 14, 51). fig_pt(shop_bell, bell, 8, 15, 48). fig_pt(shop_bell, bell, 9, 20.5, 42). fig_pt(shop_bell, bell, 10, 22.5, 34). fig_pt(shop_bell, bell, 11, 24, 26.5).
+fig_part(shop_bell, band_1, 70, cut). fig_line(shop_bell, band_1, 0.7). fig_pt(shop_bell, band_1, 0, 23.2, 30.5). fig_pt(shop_bell, band_1, 1, 42.2, 30.5).
+fig_part(shop_bell, band_2, 80, cut). fig_line(shop_bell, band_2, 0.7). fig_pt(shop_bell, band_2, 0, 17, 46.5). fig_pt(shop_bell, band_2, 1, 48.5, 46.5).
+fig_part(shop_bell, shine, 90, cut). fig_line(shop_bell, shine, 0.9). fig_pt(shop_bell, shine, 0, 37.5, 26). fig_pt(shop_bell, shine, 1, 39.5, 34). fig_pt(shop_bell, shine, 2, 42.5, 43).
+fig_part(shop_bell, crown, 100, fill). fig_oval(shop_bell, crown, 32.8, 22.5, 3.4, 2).
+fig_part(shop_bell, clapper_rod, 110, fill). fig_limb(shop_bell, clapper_rod, 32.8, 50, 32.8, 55, 1, 1, 0).
+fig_part(shop_bell, clapper, 120, fill). fig_oval(shop_bell, clapper, 32.8, 57.5, 3.2, 3.2).
+
+% his honest measure: a straight pewter pint with a thick lip and a heavy handle, the stamp on its side (a
+% ring, a crown in it), two bands, dents of long use
+fig_grid(pewter_measure, 64).
+fig_part(pewter_measure, handle, 10, fill). fig_bend(pewter_measure, handle, 44, 18, 62, 22, 46, 46, 3.2, 2.6).
+fig_part(pewter_measure, handle_thumb, 20, fill). fig_oval(pewter_measure, handle_thumb, 46, 15, 3.4, 2.2).
+fig_part(pewter_measure, body, 30, fill). fig_round(pewter_measure, body, 1).
+    fig_pt(pewter_measure, body, 0, 14, 13). fig_pt(pewter_measure, body, 1, 46, 13). fig_pt(pewter_measure, body, 2, 47.5, 57). fig_pt(pewter_measure, body, 3, 12.5, 57).
+fig_part(pewter_measure, lip, 40, fill). fig_round(pewter_measure, lip, 2).
+    fig_pt(pewter_measure, lip, 0, 11.5, 7.5). fig_pt(pewter_measure, lip, 1, 48.5, 7.5). fig_pt(pewter_measure, lip, 2, 48.5, 13). fig_pt(pewter_measure, lip, 3, 11.5, 13).
+fig_part(pewter_measure, lip_line, 50, cut). fig_line(pewter_measure, lip_line, 0.55). fig_pt(pewter_measure, lip_line, 0, 13, 10.2). fig_pt(pewter_measure, lip_line, 1, 47, 10.2).
+fig_part(pewter_measure, foot, 60, fill). fig_round(pewter_measure, foot, 1).
+    fig_pt(pewter_measure, foot, 0, 10.5, 56.5). fig_pt(pewter_measure, foot, 1, 49.5, 56.5). fig_pt(pewter_measure, foot, 2, 50, 62.5). fig_pt(pewter_measure, foot, 3, 10, 62.5).
+fig_part(pewter_measure, band_1, 70, cut). fig_line(pewter_measure, band_1, 0.7). fig_pt(pewter_measure, band_1, 0, 14.2, 20). fig_pt(pewter_measure, band_1, 1, 45.8, 20).
+fig_part(pewter_measure, band_2, 80, cut). fig_line(pewter_measure, band_2, 0.7). fig_pt(pewter_measure, band_2, 0, 13, 50.5). fig_pt(pewter_measure, band_2, 1, 47, 50.5).
+fig_part(pewter_measure, stamp, 90, cut). fig_oval(pewter_measure, stamp, 29.5, 35, 7.6, 7.6).
+fig_part(pewter_measure, stamp_face, 100, join). fig_oval(pewter_measure, stamp_face, 29.5, 35, 6.1, 6.1).
+fig_part(pewter_measure, crown, 110, cut).
+    fig_pt(pewter_measure, crown, 0, 25.4, 38.4). fig_pt(pewter_measure, crown, 1, 25, 31.6). fig_pt(pewter_measure, crown, 2, 27.4, 34.4). fig_pt(pewter_measure, crown, 3, 29.5, 30.6). fig_pt(pewter_measure, crown, 4, 31.6, 34.4). fig_pt(pewter_measure, crown, 5, 34, 31.6). fig_pt(pewter_measure, crown, 6, 33.6, 38.4).
+fig_part(pewter_measure, dent_1, 120, cut). fig_oval(pewter_measure, dent_1, 41, 28, 1.8, 2.6).
+fig_part(pewter_measure, dent_2, 130, cut). fig_oval(pewter_measure, dent_2, 18, 44, 1.5, 2).
+fig_part(pewter_measure, shine, 140, cut). fig_line(pewter_measure, shine, 0.8). fig_pt(pewter_measure, shine, 0, 41.5, 36). fig_pt(pewter_measure, shine, 1, 42.5, 47).
+
+% Corwin's armour: old warded plate, standing empty - the gorget, a breastplate with a ridge down it, the
+% pauldrons, arms hanging with gauntlets, the faulds and tassets; dents and scores of old blows; ward-marks
+% round the breastplate's edge; and the brothers' mark on the breast: a tower between two crossed keys
+fig_grid(corwin_plate, 64).
+fig_part(corwin_plate, gorget, 10, fill). fig_round(corwin_plate, gorget, 2).
+    fig_pt(corwin_plate, gorget, 0, 24, 3). fig_pt(corwin_plate, gorget, 1, 40, 3). fig_pt(corwin_plate, gorget, 2, 42, 10). fig_pt(corwin_plate, gorget, 3, 22, 10).
+fig_part(corwin_plate, collar_hole, 20, cut). fig_oval(corwin_plate, collar_hole, 32, 4.6, 5.8, 2.2).
+fig_part(corwin_plate, breast, 30, fill). fig_round(corwin_plate, breast, 2).
+    fig_pt(corwin_plate, breast, 0, 19, 12). fig_pt(corwin_plate, breast, 1, 45, 12). fig_pt(corwin_plate, breast, 2, 47, 22). fig_pt(corwin_plate, breast, 3, 45.5, 33). fig_pt(corwin_plate, breast, 4, 41, 40). fig_pt(corwin_plate, breast, 5, 23, 40). fig_pt(corwin_plate, breast, 6, 18.5, 33). fig_pt(corwin_plate, breast, 7, 17, 22).
+fig_part(corwin_plate, ridge, 40, cut). fig_line(corwin_plate, ridge, 0.55). fig_pt(corwin_plate, ridge, 0, 32, 14). fig_pt(corwin_plate, ridge, 1, 32, 38).
+fig_part(corwin_plate, ward_1, 50, cut). fig_line(corwin_plate, ward_1, 0.6). fig_pt(corwin_plate, ward_1, 0, 20.5, 15). fig_pt(corwin_plate, ward_1, 1, 22, 16.5).
+fig_part(corwin_plate, ward_2, 60, cut). fig_line(corwin_plate, ward_2, 0.6). fig_pt(corwin_plate, ward_2, 0, 19.5, 22). fig_pt(corwin_plate, ward_2, 1, 21.3, 22.4).
+fig_part(corwin_plate, ward_3, 70, cut). fig_line(corwin_plate, ward_3, 0.6). fig_pt(corwin_plate, ward_3, 0, 20, 29). fig_pt(corwin_plate, ward_3, 1, 21.6, 28.2).
+fig_part(corwin_plate, ward_4, 80, cut). fig_line(corwin_plate, ward_4, 0.6). fig_pt(corwin_plate, ward_4, 0, 43.5, 15). fig_pt(corwin_plate, ward_4, 1, 42, 16.5).
+fig_part(corwin_plate, ward_5, 90, cut). fig_line(corwin_plate, ward_5, 0.6). fig_pt(corwin_plate, ward_5, 0, 44.5, 22). fig_pt(corwin_plate, ward_5, 1, 42.7, 22.4).
+fig_part(corwin_plate, ward_6, 100, cut). fig_line(corwin_plate, ward_6, 0.6). fig_pt(corwin_plate, ward_6, 0, 44, 29). fig_pt(corwin_plate, ward_6, 1, 42.4, 28.2).
+fig_part(corwin_plate, tower, 110, cut).
+    fig_pt(corwin_plate, tower, 0, 28.5, 23). fig_pt(corwin_plate, tower, 1, 28.5, 18). fig_pt(corwin_plate, tower, 2, 29.9, 18). fig_pt(corwin_plate, tower, 3, 29.9, 19.6). fig_pt(corwin_plate, tower, 4, 31.3, 19.6). fig_pt(corwin_plate, tower, 5, 31.3, 18). fig_pt(corwin_plate, tower, 6, 32.7, 18). fig_pt(corwin_plate, tower, 7, 32.7, 19.6). fig_pt(corwin_plate, tower, 8, 34.1, 19.6). fig_pt(corwin_plate, tower, 9, 34.1, 18). fig_pt(corwin_plate, tower, 10, 35.5, 18). fig_pt(corwin_plate, tower, 11, 35.5, 23). fig_pt(corwin_plate, tower, 12, 34.6, 23). fig_pt(corwin_plate, tower, 13, 34.6, 30). fig_pt(corwin_plate, tower, 14, 29.4, 30). fig_pt(corwin_plate, tower, 15, 29.4, 23).
+fig_part(corwin_plate, key_1, 120, cut). fig_line(corwin_plate, key_1, 0.7). fig_pt(corwin_plate, key_1, 0, 24.5, 33.5). fig_pt(corwin_plate, key_1, 1, 39.5, 20.5).
+fig_part(corwin_plate, key_2, 130, cut). fig_line(corwin_plate, key_2, 0.7). fig_pt(corwin_plate, key_2, 0, 24.5, 20.5). fig_pt(corwin_plate, key_2, 1, 39.5, 33.5).
+fig_part(corwin_plate, dent_1, 140, cut). fig_oval(corwin_plate, dent_1, 40.5, 34.5, 1.7, 1.4).
+fig_part(corwin_plate, score, 150, cut). fig_line(corwin_plate, score, 0.6). fig_pt(corwin_plate, score, 0, 23, 26). fig_pt(corwin_plate, score, 1, 26.5, 31).
+fig_part(corwin_plate, pauldron_l, 160, fill). fig_oval(corwin_plate, pauldron_l, 13.5, 15.5, 7.5, 6.2).
+fig_part(corwin_plate, pauldron_l_lame, 170, cut). fig_line(corwin_plate, pauldron_l_lame, 0.6). fig_pt(corwin_plate, pauldron_l_lame, 0, 7.5, 17.5). fig_pt(corwin_plate, pauldron_l_lame, 1, 12.5, 20.8). fig_pt(corwin_plate, pauldron_l_lame, 2, 19, 20.5).
+fig_part(corwin_plate, pauldron_r, 180, fill). fig_oval(corwin_plate, pauldron_r, 50.5, 15.5, 7.5, 6.2).
+fig_part(corwin_plate, pauldron_r_lame, 190, cut). fig_line(corwin_plate, pauldron_r_lame, 0.6). fig_pt(corwin_plate, pauldron_r_lame, 0, 56.5, 17.5). fig_pt(corwin_plate, pauldron_r_lame, 1, 51.5, 20.8). fig_pt(corwin_plate, pauldron_r_lame, 2, 45, 20.5).
+fig_part(corwin_plate, dent_2, 200, cut). fig_oval(corwin_plate, dent_2, 53, 12.6, 1.4, 1.2).
+fig_part(corwin_plate, arm_l, 210, fill). fig_limb(corwin_plate, arm_l, 11.5, 21.5, 9.5, 41, 3.2, 2.8, 0).
+fig_part(corwin_plate, elbow_l, 220, join). fig_oval(corwin_plate, elbow_l, 10.5, 31.5, 3.6, 2.4).
+fig_part(corwin_plate, arm_r, 230, fill). fig_limb(corwin_plate, arm_r, 52.5, 21.5, 54.5, 41, 3.2, 2.8, 0).
+fig_part(corwin_plate, elbow_r, 240, join). fig_oval(corwin_plate, elbow_r, 53.5, 31.5, 3.6, 2.4).
+fig_part(corwin_plate, gauntlet_l, 250, fill). fig_round(corwin_plate, gauntlet_l, 1).
+    fig_pt(corwin_plate, gauntlet_l, 0, 6, 42). fig_pt(corwin_plate, gauntlet_l, 1, 13, 42). fig_pt(corwin_plate, gauntlet_l, 2, 13.5, 49). fig_pt(corwin_plate, gauntlet_l, 3, 11, 52.5). fig_pt(corwin_plate, gauntlet_l, 4, 7, 52.5). fig_pt(corwin_plate, gauntlet_l, 5, 5.5, 48).
+fig_part(corwin_plate, knuckles_l, 260, cut). fig_line(corwin_plate, knuckles_l, 0.55). fig_pt(corwin_plate, knuckles_l, 0, 6.5, 47.5). fig_pt(corwin_plate, knuckles_l, 1, 12.6, 47.5).
+fig_part(corwin_plate, gauntlet_r, 270, fill). fig_round(corwin_plate, gauntlet_r, 1).
+    fig_pt(corwin_plate, gauntlet_r, 0, 51, 42). fig_pt(corwin_plate, gauntlet_r, 1, 58, 42). fig_pt(corwin_plate, gauntlet_r, 2, 58.5, 48). fig_pt(corwin_plate, gauntlet_r, 3, 57, 52.5). fig_pt(corwin_plate, gauntlet_r, 4, 53, 52.5). fig_pt(corwin_plate, gauntlet_r, 5, 50.5, 49).
+fig_part(corwin_plate, knuckles_r, 280, cut). fig_line(corwin_plate, knuckles_r, 0.55). fig_pt(corwin_plate, knuckles_r, 0, 51.4, 47.5). fig_pt(corwin_plate, knuckles_r, 1, 57.5, 47.5).
+fig_part(corwin_plate, fauld_1, 290, fill). fig_round(corwin_plate, fauld_1, 1).
+    fig_pt(corwin_plate, fauld_1, 0, 22.5, 41.5). fig_pt(corwin_plate, fauld_1, 1, 41.5, 41.5). fig_pt(corwin_plate, fauld_1, 2, 43, 46). fig_pt(corwin_plate, fauld_1, 3, 21, 46).
+fig_part(corwin_plate, fauld_2, 300, fill). fig_round(corwin_plate, fauld_2, 1).
+    fig_pt(corwin_plate, fauld_2, 0, 20.5, 47.2). fig_pt(corwin_plate, fauld_2, 1, 43.5, 47.2). fig_pt(corwin_plate, fauld_2, 2, 45, 51.5). fig_pt(corwin_plate, fauld_2, 3, 19, 51.5).
+fig_part(corwin_plate, tasset_l, 310, fill). fig_round(corwin_plate, tasset_l, 1).
+    fig_pt(corwin_plate, tasset_l, 0, 19, 53). fig_pt(corwin_plate, tasset_l, 1, 30.5, 53). fig_pt(corwin_plate, tasset_l, 2, 30, 62). fig_pt(corwin_plate, tasset_l, 3, 21, 61).
+fig_part(corwin_plate, tasset_r, 320, fill). fig_round(corwin_plate, tasset_r, 1).
+    fig_pt(corwin_plate, tasset_r, 0, 33.5, 53). fig_pt(corwin_plate, tasset_r, 1, 45, 53). fig_pt(corwin_plate, tasset_r, 2, 43, 61). fig_pt(corwin_plate, tasset_r, 3, 34, 62).
+fig_part(corwin_plate, tasset_l_lame, 330, cut). fig_line(corwin_plate, tasset_l_lame, 0.55). fig_pt(corwin_plate, tasset_l_lame, 0, 20.2, 57). fig_pt(corwin_plate, tasset_l_lame, 1, 30.2, 57.4).
+fig_part(corwin_plate, tasset_r_lame, 340, cut). fig_line(corwin_plate, tasset_r_lame, 0.55). fig_pt(corwin_plate, tasset_r_lame, 0, 33.8, 57.4). fig_pt(corwin_plate, tasset_r_lame, 1, 43.8, 57).
+
+% Corwin's throwing spear: lying corner to corner, the head up and right - a long leaf of iron on a socket,
+% the ash shaft with its grip bound in cord at the balance, two feathers tied below the head
+fig_grid(corwin_spear, 64).
+fig_part(corwin_spear, shaft, 10, fill). fig_limb(corwin_spear, shaft, 9.09, 54.91, 39.64, 24.36, 1.95, 2.18, 0).
+fig_part(corwin_spear, butt, 20, join). fig_oval(corwin_spear, butt, 8.67, 55.33, 2.42, 2.42).
+fig_part(corwin_spear, head, 30, fill).
+    fig_pt(corwin_spear, head, 0, 41.33, 22.67). fig_pt(corwin_spear, head, 1, 41.25, 18.34). fig_pt(corwin_spear, head, 2, 44.13, 12.74). fig_pt(corwin_spear, head, 3, 49.73, 9.85). fig_pt(corwin_spear, head, 4, 58.3, 5.7). fig_pt(corwin_spear, head, 5, 54.15, 14.27). fig_pt(corwin_spear, head, 6, 51.26, 19.87). fig_pt(corwin_spear, head, 7, 45.66, 22.75).
+fig_part(corwin_spear, head_rib, 40, cut). fig_line(corwin_spear, head_rib, 0.6). fig_pt(corwin_spear, head_rib, 0, 44.73, 19.27). fig_pt(corwin_spear, head_rib, 1, 55.33, 8.67).
+fig_part(corwin_spear, socket, 50, join). fig_limb(corwin_spear, socket, 37.52, 26.48, 42.61, 21.39, 2.88, 2.53, 0).
+fig_part(corwin_spear, grip, 60, fill). fig_line(corwin_spear, grip, 5.06). fig_pt(corwin_spear, grip, 0, 19.27, 44.73). fig_pt(corwin_spear, grip, 1, 27.76, 36.24).
+fig_part(corwin_spear, cord_1, 70, cut). fig_line(corwin_spear, cord_1, 0.6). fig_pt(corwin_spear, cord_1, 0, 18.59, 41.33). fig_pt(corwin_spear, cord_1, 1, 23.68, 44.39).
+fig_part(corwin_spear, cord_2, 80, cut). fig_line(corwin_spear, cord_2, 0.6). fig_pt(corwin_spear, cord_2, 0, 20.54, 39.38). fig_pt(corwin_spear, cord_2, 1, 25.64, 42.44).
+fig_part(corwin_spear, cord_3, 90, cut). fig_line(corwin_spear, cord_3, 0.6). fig_pt(corwin_spear, cord_3, 0, 22.5, 37.43). fig_pt(corwin_spear, cord_3, 1, 27.59, 40.49).
+fig_part(corwin_spear, cord_4, 100, cut). fig_line(corwin_spear, cord_4, 0.6). fig_pt(corwin_spear, cord_4, 0, 24.45, 35.48). fig_pt(corwin_spear, cord_4, 1, 29.54, 38.53).
+fig_part(corwin_spear, feather_1, 110, fill). fig_bend(corwin_spear, feather_1, 39.38, 28.35, 41.76, 34.12, 39.64, 40.49, 1.72, 0.46).
+fig_part(corwin_spear, feather_2, 120, fill). fig_bend(corwin_spear, feather_2, 41.33, 26.91, 46.42, 31.15, 46.85, 37.52, 1.61, 0.46).
+
+% the spear in flight, one figure a way it flies (fig_moved cannot turn one): spear_fly_e, _se, _s, _sw, _w,
+% _nw, _n, _ne; the spear along the line of flight (the feathers hang below it), speed lines behind.
+% spear_fly(DX, DY, Fig) names them.
+spear_fly(1, 0, spear_fly_e).
+fig_grid(spear_fly_e, 64).
+fig_part(spear_fly_e, shaft, 10, fill). fig_limb(spear_fly_e, shaft, 13.32, 32, 43.56, 32, 1.53, 1.71, 0).
+fig_part(spear_fly_e, butt, 20, join). fig_oval(spear_fly_e, butt, 12.9, 32, 1.89, 1.89).
+fig_part(spear_fly_e, head, 30, fill).
+    fig_pt(spear_fly_e, head, 0, 45.24, 32). fig_pt(spear_fly_e, head, 1, 47.34, 29.4). fig_pt(spear_fly_e, head, 2, 51.54, 27.8). fig_pt(spear_fly_e, head, 3, 55.74, 29.4). fig_pt(spear_fly_e, head, 4, 62.04, 32). fig_pt(spear_fly_e, head, 5, 55.74, 34.6). fig_pt(spear_fly_e, head, 6, 51.54, 36.2). fig_pt(spear_fly_e, head, 7, 47.34, 34.6).
+fig_part(spear_fly_e, head_rib, 40, cut). fig_line(spear_fly_e, head_rib, 0.6). fig_pt(spear_fly_e, head_rib, 0, 48.6, 32). fig_pt(spear_fly_e, head_rib, 1, 59.1, 32).
+fig_part(spear_fly_e, socket, 50, join). fig_limb(spear_fly_e, socket, 41.46, 32, 46.5, 32, 2.25, 1.98, 0).
+fig_part(spear_fly_e, grip, 60, fill). fig_line(spear_fly_e, grip, 3.96). fig_pt(spear_fly_e, grip, 0, 23.4, 32). fig_pt(spear_fly_e, grip, 1, 31.8, 32).
+fig_part(spear_fly_e, cord_1, 70, cut). fig_line(spear_fly_e, cord_1, 0.6). fig_pt(spear_fly_e, cord_1, 0, 24.74, 29.6). fig_pt(spear_fly_e, cord_1, 1, 25.75, 34.4).
+fig_part(spear_fly_e, cord_2, 80, cut). fig_line(spear_fly_e, cord_2, 0.6). fig_pt(spear_fly_e, cord_2, 0, 26.68, 29.6). fig_pt(spear_fly_e, cord_2, 1, 27.68, 34.4).
+fig_part(spear_fly_e, cord_3, 90, cut). fig_line(spear_fly_e, cord_3, 0.6). fig_pt(spear_fly_e, cord_3, 0, 28.61, 29.6). fig_pt(spear_fly_e, cord_3, 1, 29.62, 34.4).
+fig_part(spear_fly_e, cord_4, 100, cut). fig_line(spear_fly_e, cord_4, 0.6). fig_pt(spear_fly_e, cord_4, 0, 30.54, 29.6). fig_pt(spear_fly_e, cord_4, 1, 31.55, 34.4).
+fig_part(spear_fly_e, feather_1, 110, fill). fig_bend(spear_fly_e, feather_1, 41.46, 34.2, 39.78, 39, 35.58, 41.5, 1.35, 0.36).
+fig_part(spear_fly_e, feather_2, 120, fill). fig_bend(spear_fly_e, feather_2, 43.14, 34.5, 43.56, 40, 40.62, 44, 1.26, 0.36).
+fig_part(spear_fly_e, speed_1, 130, fill). fig_line(spear_fly_e, speed_1, 0.8). fig_pt(spear_fly_e, speed_1, 0, 5.09, 27.5). fig_pt(spear_fly_e, speed_1, 1, 0.05, 27.5).
+fig_part(spear_fly_e, speed_2, 140, fill). fig_line(spear_fly_e, speed_2, 0.8). fig_pt(spear_fly_e, speed_2, 0, 6.6, 32). fig_pt(spear_fly_e, speed_2, 1, 1.56, 32).
+fig_part(spear_fly_e, speed_3, 150, fill). fig_line(spear_fly_e, speed_3, 0.8). fig_pt(spear_fly_e, speed_3, 0, 5.09, 36.5). fig_pt(spear_fly_e, speed_3, 1, 0.05, 36.5).
+spear_fly(1, 1, spear_fly_se).
+fig_grid(spear_fly_se, 64).
+fig_part(spear_fly_se, shaft, 10, fill). fig_limb(spear_fly_se, shaft, 15.58, 15.58, 41.24, 41.24, 1.53, 1.71, 0).
+fig_part(spear_fly_se, butt, 20, join). fig_oval(spear_fly_se, butt, 15.23, 15.23, 1.89, 1.89).
+fig_part(spear_fly_se, head, 30, fill).
+    fig_pt(spear_fly_se, head, 0, 42.67, 42.67). fig_pt(spear_fly_se, head, 1, 46.66, 42.24). fig_pt(spear_fly_se, head, 2, 51.58, 44.45). fig_pt(spear_fly_se, head, 3, 53.78, 49.37). fig_pt(spear_fly_se, head, 4, 56.92, 56.92). fig_pt(spear_fly_se, head, 5, 49.37, 53.78). fig_pt(spear_fly_se, head, 6, 44.45, 51.58). fig_pt(spear_fly_se, head, 7, 42.24, 46.66).
+fig_part(spear_fly_se, head_rib, 40, cut). fig_line(spear_fly_se, head_rib, 0.6). fig_pt(spear_fly_se, head_rib, 0, 45.52, 45.52). fig_pt(spear_fly_se, head_rib, 1, 54.43, 54.43).
+fig_part(spear_fly_se, socket, 50, join). fig_limb(spear_fly_se, socket, 39.46, 39.46, 43.74, 43.74, 2.25, 1.98, 0).
+fig_part(spear_fly_se, grip, 60, fill). fig_line(spear_fly_se, grip, 3.96). fig_pt(spear_fly_se, grip, 0, 24.14, 24.14). fig_pt(spear_fly_se, grip, 1, 31.26, 31.26).
+fig_part(spear_fly_se, cord_1, 70, cut). fig_line(spear_fly_se, cord_1, 0.6). fig_pt(spear_fly_se, cord_1, 0, 27.31, 23.24). fig_pt(spear_fly_se, cord_1, 1, 24.1, 28.17).
+fig_part(spear_fly_se, cord_2, 80, cut). fig_line(spear_fly_se, cord_2, 0.6). fig_pt(spear_fly_se, cord_2, 0, 28.95, 24.88). fig_pt(spear_fly_se, cord_2, 1, 25.74, 29.81).
+fig_part(spear_fly_se, cord_3, 90, cut). fig_line(spear_fly_se, cord_3, 0.6). fig_pt(spear_fly_se, cord_3, 0, 30.59, 26.52). fig_pt(spear_fly_se, cord_3, 1, 27.37, 31.45).
+fig_part(spear_fly_se, cord_4, 100, cut). fig_line(spear_fly_se, cord_4, 0.6). fig_pt(spear_fly_se, cord_4, 0, 32.23, 28.16). fig_pt(spear_fly_se, cord_4, 1, 29.01, 33.09).
+fig_part(spear_fly_se, feather_1, 110, fill). fig_bend(spear_fly_se, feather_1, 37.59, 41.33, 32.1, 43.98, 26.41, 42.53, 1.35, 0.36).
+fig_part(spear_fly_se, feather_2, 120, fill). fig_bend(spear_fly_se, feather_2, 38.77, 43.01, 34.46, 48.03, 28.57, 48.93, 1.26, 0.36).
+fig_part(spear_fly_se, speed_1, 130, fill). fig_line(spear_fly_se, speed_1, 0.8). fig_pt(spear_fly_se, speed_1, 0, 12.42, 4.78). fig_pt(spear_fly_se, speed_1, 1, 8.14, 0.5).
+fig_part(spear_fly_se, speed_2, 140, fill). fig_line(spear_fly_se, speed_2, 0.8). fig_pt(spear_fly_se, speed_2, 0, 9.88, 9.88). fig_pt(spear_fly_se, speed_2, 1, 5.61, 5.61).
+fig_part(spear_fly_se, speed_3, 150, fill). fig_line(spear_fly_se, speed_3, 0.8). fig_pt(spear_fly_se, speed_3, 0, 4.78, 12.42). fig_pt(spear_fly_se, speed_3, 1, 0.5, 8.14).
+spear_fly(0, 1, spear_fly_s).
+fig_grid(spear_fly_s, 64).
+fig_part(spear_fly_s, shaft, 10, fill). fig_limb(spear_fly_s, shaft, 32, 13.32, 32, 43.56, 1.53, 1.71, 0).
+fig_part(spear_fly_s, butt, 20, join). fig_oval(spear_fly_s, butt, 32, 12.9, 1.89, 1.89).
+fig_part(spear_fly_s, head, 30, fill).
+    fig_pt(spear_fly_s, head, 0, 32, 45.24). fig_pt(spear_fly_s, head, 1, 34.6, 47.34). fig_pt(spear_fly_s, head, 2, 36.2, 51.54). fig_pt(spear_fly_s, head, 3, 34.6, 55.74). fig_pt(spear_fly_s, head, 4, 32, 62.04). fig_pt(spear_fly_s, head, 5, 29.4, 55.74). fig_pt(spear_fly_s, head, 6, 27.8, 51.54). fig_pt(spear_fly_s, head, 7, 29.4, 47.34).
+fig_part(spear_fly_s, head_rib, 40, cut). fig_line(spear_fly_s, head_rib, 0.6). fig_pt(spear_fly_s, head_rib, 0, 32, 48.6). fig_pt(spear_fly_s, head_rib, 1, 32, 59.1).
+fig_part(spear_fly_s, socket, 50, join). fig_limb(spear_fly_s, socket, 32, 41.46, 32, 46.5, 2.25, 1.98, 0).
+fig_part(spear_fly_s, grip, 60, fill). fig_line(spear_fly_s, grip, 3.96). fig_pt(spear_fly_s, grip, 0, 32, 23.4). fig_pt(spear_fly_s, grip, 1, 32, 31.8).
+fig_part(spear_fly_s, cord_1, 70, cut). fig_line(spear_fly_s, cord_1, 0.6). fig_pt(spear_fly_s, cord_1, 0, 34.4, 24.74). fig_pt(spear_fly_s, cord_1, 1, 29.6, 25.75).
+fig_part(spear_fly_s, cord_2, 80, cut). fig_line(spear_fly_s, cord_2, 0.6). fig_pt(spear_fly_s, cord_2, 0, 34.4, 26.68). fig_pt(spear_fly_s, cord_2, 1, 29.6, 27.68).
+fig_part(spear_fly_s, cord_3, 90, cut). fig_line(spear_fly_s, cord_3, 0.6). fig_pt(spear_fly_s, cord_3, 0, 34.4, 28.61). fig_pt(spear_fly_s, cord_3, 1, 29.6, 29.62).
+fig_part(spear_fly_s, cord_4, 100, cut). fig_line(spear_fly_s, cord_4, 0.6). fig_pt(spear_fly_s, cord_4, 0, 34.4, 30.54). fig_pt(spear_fly_s, cord_4, 1, 29.6, 31.55).
+fig_part(spear_fly_s, feather_1, 110, fill). fig_bend(spear_fly_s, feather_1, 29.8, 41.46, 25, 39.78, 22.5, 35.58, 1.35, 0.36).
+fig_part(spear_fly_s, feather_2, 120, fill). fig_bend(spear_fly_s, feather_2, 29.5, 43.14, 24, 43.56, 20, 40.62, 1.26, 0.36).
+fig_part(spear_fly_s, speed_1, 130, fill). fig_line(spear_fly_s, speed_1, 0.8). fig_pt(spear_fly_s, speed_1, 0, 36.5, 5.09). fig_pt(spear_fly_s, speed_1, 1, 36.5, 0.05).
+fig_part(spear_fly_s, speed_2, 140, fill). fig_line(spear_fly_s, speed_2, 0.8). fig_pt(spear_fly_s, speed_2, 0, 32, 6.6). fig_pt(spear_fly_s, speed_2, 1, 32, 1.56).
+fig_part(spear_fly_s, speed_3, 150, fill). fig_line(spear_fly_s, speed_3, 0.8). fig_pt(spear_fly_s, speed_3, 0, 27.5, 5.09). fig_pt(spear_fly_s, speed_3, 1, 27.5, 0.05).
+spear_fly(-1, 1, spear_fly_sw).
+fig_grid(spear_fly_sw, 64).
+fig_part(spear_fly_sw, shaft, 10, fill). fig_limb(spear_fly_sw, shaft, 48.42, 15.58, 22.76, 41.24, 1.53, 1.71, 0).
+fig_part(spear_fly_sw, butt, 20, join). fig_oval(spear_fly_sw, butt, 48.77, 15.23, 1.89, 1.89).
+fig_part(spear_fly_sw, head, 30, fill).
+    fig_pt(spear_fly_sw, head, 0, 21.33, 42.67). fig_pt(spear_fly_sw, head, 1, 17.34, 42.24). fig_pt(spear_fly_sw, head, 2, 12.42, 44.45). fig_pt(spear_fly_sw, head, 3, 10.22, 49.37). fig_pt(spear_fly_sw, head, 4, 7.08, 56.92). fig_pt(spear_fly_sw, head, 5, 14.63, 53.78). fig_pt(spear_fly_sw, head, 6, 19.55, 51.58). fig_pt(spear_fly_sw, head, 7, 21.76, 46.66).
+fig_part(spear_fly_sw, head_rib, 40, cut). fig_line(spear_fly_sw, head_rib, 0.6). fig_pt(spear_fly_sw, head_rib, 0, 18.48, 45.52). fig_pt(spear_fly_sw, head_rib, 1, 9.57, 54.43).
+fig_part(spear_fly_sw, socket, 50, join). fig_limb(spear_fly_sw, socket, 24.54, 39.46, 20.26, 43.74, 2.25, 1.98, 0).
+fig_part(spear_fly_sw, grip, 60, fill). fig_line(spear_fly_sw, grip, 3.96). fig_pt(spear_fly_sw, grip, 0, 39.86, 24.14). fig_pt(spear_fly_sw, grip, 1, 32.74, 31.26).
+fig_part(spear_fly_sw, cord_1, 70, cut). fig_line(spear_fly_sw, cord_1, 0.6). fig_pt(spear_fly_sw, cord_1, 0, 36.69, 23.24). fig_pt(spear_fly_sw, cord_1, 1, 39.9, 28.17).
+fig_part(spear_fly_sw, cord_2, 80, cut). fig_line(spear_fly_sw, cord_2, 0.6). fig_pt(spear_fly_sw, cord_2, 0, 35.05, 24.88). fig_pt(spear_fly_sw, cord_2, 1, 38.26, 29.81).
+fig_part(spear_fly_sw, cord_3, 90, cut). fig_line(spear_fly_sw, cord_3, 0.6). fig_pt(spear_fly_sw, cord_3, 0, 33.41, 26.52). fig_pt(spear_fly_sw, cord_3, 1, 36.63, 31.45).
+fig_part(spear_fly_sw, cord_4, 100, cut). fig_line(spear_fly_sw, cord_4, 0.6). fig_pt(spear_fly_sw, cord_4, 0, 31.77, 28.16). fig_pt(spear_fly_sw, cord_4, 1, 34.99, 33.09).
+fig_part(spear_fly_sw, feather_1, 110, fill). fig_bend(spear_fly_sw, feather_1, 26.41, 41.33, 31.9, 43.98, 37.59, 42.53, 1.35, 0.36).
+fig_part(spear_fly_sw, feather_2, 120, fill). fig_bend(spear_fly_sw, feather_2, 25.23, 43.01, 29.54, 48.03, 35.43, 48.93, 1.26, 0.36).
+fig_part(spear_fly_sw, speed_1, 130, fill). fig_line(spear_fly_sw, speed_1, 0.8). fig_pt(spear_fly_sw, speed_1, 0, 51.58, 4.78). fig_pt(spear_fly_sw, speed_1, 1, 55.86, 0.5).
+fig_part(spear_fly_sw, speed_2, 140, fill). fig_line(spear_fly_sw, speed_2, 0.8). fig_pt(spear_fly_sw, speed_2, 0, 54.12, 9.88). fig_pt(spear_fly_sw, speed_2, 1, 58.39, 5.61).
+fig_part(spear_fly_sw, speed_3, 150, fill). fig_line(spear_fly_sw, speed_3, 0.8). fig_pt(spear_fly_sw, speed_3, 0, 59.22, 12.42). fig_pt(spear_fly_sw, speed_3, 1, 63.5, 8.14).
+spear_fly(-1, 0, spear_fly_w).
+fig_grid(spear_fly_w, 64).
+fig_part(spear_fly_w, shaft, 10, fill). fig_limb(spear_fly_w, shaft, 50.68, 32, 20.44, 32, 1.53, 1.71, 0).
+fig_part(spear_fly_w, butt, 20, join). fig_oval(spear_fly_w, butt, 51.1, 32, 1.89, 1.89).
+fig_part(spear_fly_w, head, 30, fill).
+    fig_pt(spear_fly_w, head, 0, 18.76, 32). fig_pt(spear_fly_w, head, 1, 16.66, 29.4). fig_pt(spear_fly_w, head, 2, 12.46, 27.8). fig_pt(spear_fly_w, head, 3, 8.26, 29.4). fig_pt(spear_fly_w, head, 4, 1.96, 32). fig_pt(spear_fly_w, head, 5, 8.26, 34.6). fig_pt(spear_fly_w, head, 6, 12.46, 36.2). fig_pt(spear_fly_w, head, 7, 16.66, 34.6).
+fig_part(spear_fly_w, head_rib, 40, cut). fig_line(spear_fly_w, head_rib, 0.6). fig_pt(spear_fly_w, head_rib, 0, 15.4, 32). fig_pt(spear_fly_w, head_rib, 1, 4.9, 32).
+fig_part(spear_fly_w, socket, 50, join). fig_limb(spear_fly_w, socket, 22.54, 32, 17.5, 32, 2.25, 1.98, 0).
+fig_part(spear_fly_w, grip, 60, fill). fig_line(spear_fly_w, grip, 3.96). fig_pt(spear_fly_w, grip, 0, 40.6, 32). fig_pt(spear_fly_w, grip, 1, 32.2, 32).
+fig_part(spear_fly_w, cord_1, 70, cut). fig_line(spear_fly_w, cord_1, 0.6). fig_pt(spear_fly_w, cord_1, 0, 39.26, 29.6). fig_pt(spear_fly_w, cord_1, 1, 38.25, 34.4).
+fig_part(spear_fly_w, cord_2, 80, cut). fig_line(spear_fly_w, cord_2, 0.6). fig_pt(spear_fly_w, cord_2, 0, 37.32, 29.6). fig_pt(spear_fly_w, cord_2, 1, 36.32, 34.4).
+fig_part(spear_fly_w, cord_3, 90, cut). fig_line(spear_fly_w, cord_3, 0.6). fig_pt(spear_fly_w, cord_3, 0, 35.39, 29.6). fig_pt(spear_fly_w, cord_3, 1, 34.38, 34.4).
+fig_part(spear_fly_w, cord_4, 100, cut). fig_line(spear_fly_w, cord_4, 0.6). fig_pt(spear_fly_w, cord_4, 0, 33.46, 29.6). fig_pt(spear_fly_w, cord_4, 1, 32.45, 34.4).
+fig_part(spear_fly_w, feather_1, 110, fill). fig_bend(spear_fly_w, feather_1, 22.54, 34.2, 24.22, 39, 28.42, 41.5, 1.35, 0.36).
+fig_part(spear_fly_w, feather_2, 120, fill). fig_bend(spear_fly_w, feather_2, 20.86, 34.5, 20.44, 40, 23.38, 44, 1.26, 0.36).
+fig_part(spear_fly_w, speed_1, 130, fill). fig_line(spear_fly_w, speed_1, 0.8). fig_pt(spear_fly_w, speed_1, 0, 58.91, 27.5). fig_pt(spear_fly_w, speed_1, 1, 63.95, 27.5).
+fig_part(spear_fly_w, speed_2, 140, fill). fig_line(spear_fly_w, speed_2, 0.8). fig_pt(spear_fly_w, speed_2, 0, 57.4, 32). fig_pt(spear_fly_w, speed_2, 1, 62.44, 32).
+fig_part(spear_fly_w, speed_3, 150, fill). fig_line(spear_fly_w, speed_3, 0.8). fig_pt(spear_fly_w, speed_3, 0, 58.91, 36.5). fig_pt(spear_fly_w, speed_3, 1, 63.95, 36.5).
+spear_fly(-1, -1, spear_fly_nw).
+fig_grid(spear_fly_nw, 64).
+fig_part(spear_fly_nw, shaft, 10, fill). fig_limb(spear_fly_nw, shaft, 48.42, 48.42, 22.76, 22.76, 1.53, 1.71, 0).
+fig_part(spear_fly_nw, butt, 20, join). fig_oval(spear_fly_nw, butt, 48.77, 48.77, 1.89, 1.89).
+fig_part(spear_fly_nw, head, 30, fill).
+    fig_pt(spear_fly_nw, head, 0, 21.33, 21.33). fig_pt(spear_fly_nw, head, 1, 21.76, 17.34). fig_pt(spear_fly_nw, head, 2, 19.55, 12.42). fig_pt(spear_fly_nw, head, 3, 14.63, 10.22). fig_pt(spear_fly_nw, head, 4, 7.08, 7.08). fig_pt(spear_fly_nw, head, 5, 10.22, 14.63). fig_pt(spear_fly_nw, head, 6, 12.42, 19.55). fig_pt(spear_fly_nw, head, 7, 17.34, 21.76).
+fig_part(spear_fly_nw, head_rib, 40, cut). fig_line(spear_fly_nw, head_rib, 0.6). fig_pt(spear_fly_nw, head_rib, 0, 18.48, 18.48). fig_pt(spear_fly_nw, head_rib, 1, 9.57, 9.57).
+fig_part(spear_fly_nw, socket, 50, join). fig_limb(spear_fly_nw, socket, 24.54, 24.54, 20.26, 20.26, 2.25, 1.98, 0).
+fig_part(spear_fly_nw, grip, 60, fill). fig_line(spear_fly_nw, grip, 3.96). fig_pt(spear_fly_nw, grip, 0, 39.86, 39.86). fig_pt(spear_fly_nw, grip, 1, 32.74, 32.74).
+fig_part(spear_fly_nw, cord_1, 70, cut). fig_line(spear_fly_nw, cord_1, 0.6). fig_pt(spear_fly_nw, cord_1, 0, 40.76, 36.69). fig_pt(spear_fly_nw, cord_1, 1, 35.83, 39.9).
+fig_part(spear_fly_nw, cord_2, 80, cut). fig_line(spear_fly_nw, cord_2, 0.6). fig_pt(spear_fly_nw, cord_2, 0, 39.12, 35.05). fig_pt(spear_fly_nw, cord_2, 1, 34.19, 38.26).
+fig_part(spear_fly_nw, cord_3, 90, cut). fig_line(spear_fly_nw, cord_3, 0.6). fig_pt(spear_fly_nw, cord_3, 0, 37.48, 33.41). fig_pt(spear_fly_nw, cord_3, 1, 32.55, 36.63).
+fig_part(spear_fly_nw, cord_4, 100, cut). fig_line(spear_fly_nw, cord_4, 0.6). fig_pt(spear_fly_nw, cord_4, 0, 35.84, 31.77). fig_pt(spear_fly_nw, cord_4, 1, 30.91, 34.99).
+fig_part(spear_fly_nw, feather_1, 110, fill). fig_bend(spear_fly_nw, feather_1, 22.67, 26.41, 20.02, 31.9, 21.47, 37.59, 1.35, 0.36).
+fig_part(spear_fly_nw, feather_2, 120, fill). fig_bend(spear_fly_nw, feather_2, 20.99, 25.23, 15.97, 29.54, 15.07, 35.43, 1.26, 0.36).
+fig_part(spear_fly_nw, speed_1, 130, fill). fig_line(spear_fly_nw, speed_1, 0.8). fig_pt(spear_fly_nw, speed_1, 0, 59.22, 51.58). fig_pt(spear_fly_nw, speed_1, 1, 63.5, 55.86).
+fig_part(spear_fly_nw, speed_2, 140, fill). fig_line(spear_fly_nw, speed_2, 0.8). fig_pt(spear_fly_nw, speed_2, 0, 54.12, 54.12). fig_pt(spear_fly_nw, speed_2, 1, 58.39, 58.39).
+fig_part(spear_fly_nw, speed_3, 150, fill). fig_line(spear_fly_nw, speed_3, 0.8). fig_pt(spear_fly_nw, speed_3, 0, 51.58, 59.22). fig_pt(spear_fly_nw, speed_3, 1, 55.86, 63.5).
+spear_fly(0, -1, spear_fly_n).
+fig_grid(spear_fly_n, 64).
+fig_part(spear_fly_n, shaft, 10, fill). fig_limb(spear_fly_n, shaft, 32, 50.68, 32, 20.44, 1.53, 1.71, 0).
+fig_part(spear_fly_n, butt, 20, join). fig_oval(spear_fly_n, butt, 32, 51.1, 1.89, 1.89).
+fig_part(spear_fly_n, head, 30, fill).
+    fig_pt(spear_fly_n, head, 0, 32, 18.76). fig_pt(spear_fly_n, head, 1, 29.4, 16.66). fig_pt(spear_fly_n, head, 2, 27.8, 12.46). fig_pt(spear_fly_n, head, 3, 29.4, 8.26). fig_pt(spear_fly_n, head, 4, 32, 1.96). fig_pt(spear_fly_n, head, 5, 34.6, 8.26). fig_pt(spear_fly_n, head, 6, 36.2, 12.46). fig_pt(spear_fly_n, head, 7, 34.6, 16.66).
+fig_part(spear_fly_n, head_rib, 40, cut). fig_line(spear_fly_n, head_rib, 0.6). fig_pt(spear_fly_n, head_rib, 0, 32, 15.4). fig_pt(spear_fly_n, head_rib, 1, 32, 4.9).
+fig_part(spear_fly_n, socket, 50, join). fig_limb(spear_fly_n, socket, 32, 22.54, 32, 17.5, 2.25, 1.98, 0).
+fig_part(spear_fly_n, grip, 60, fill). fig_line(spear_fly_n, grip, 3.96). fig_pt(spear_fly_n, grip, 0, 32, 40.6). fig_pt(spear_fly_n, grip, 1, 32, 32.2).
+fig_part(spear_fly_n, cord_1, 70, cut). fig_line(spear_fly_n, cord_1, 0.6). fig_pt(spear_fly_n, cord_1, 0, 29.6, 39.26). fig_pt(spear_fly_n, cord_1, 1, 34.4, 38.25).
+fig_part(spear_fly_n, cord_2, 80, cut). fig_line(spear_fly_n, cord_2, 0.6). fig_pt(spear_fly_n, cord_2, 0, 29.6, 37.32). fig_pt(spear_fly_n, cord_2, 1, 34.4, 36.32).
+fig_part(spear_fly_n, cord_3, 90, cut). fig_line(spear_fly_n, cord_3, 0.6). fig_pt(spear_fly_n, cord_3, 0, 29.6, 35.39). fig_pt(spear_fly_n, cord_3, 1, 34.4, 34.38).
+fig_part(spear_fly_n, cord_4, 100, cut). fig_line(spear_fly_n, cord_4, 0.6). fig_pt(spear_fly_n, cord_4, 0, 29.6, 33.46). fig_pt(spear_fly_n, cord_4, 1, 34.4, 32.45).
+fig_part(spear_fly_n, feather_1, 110, fill). fig_bend(spear_fly_n, feather_1, 34.2, 22.54, 39, 24.22, 41.5, 28.42, 1.35, 0.36).
+fig_part(spear_fly_n, feather_2, 120, fill). fig_bend(spear_fly_n, feather_2, 34.5, 20.86, 40, 20.44, 44, 23.38, 1.26, 0.36).
+fig_part(spear_fly_n, speed_1, 130, fill). fig_line(spear_fly_n, speed_1, 0.8). fig_pt(spear_fly_n, speed_1, 0, 27.5, 58.91). fig_pt(spear_fly_n, speed_1, 1, 27.5, 63.95).
+fig_part(spear_fly_n, speed_2, 140, fill). fig_line(spear_fly_n, speed_2, 0.8). fig_pt(spear_fly_n, speed_2, 0, 32, 57.4). fig_pt(spear_fly_n, speed_2, 1, 32, 62.44).
+fig_part(spear_fly_n, speed_3, 150, fill). fig_line(spear_fly_n, speed_3, 0.8). fig_pt(spear_fly_n, speed_3, 0, 36.5, 58.91). fig_pt(spear_fly_n, speed_3, 1, 36.5, 63.95).
+spear_fly(1, -1, spear_fly_ne).
+fig_grid(spear_fly_ne, 64).
+fig_part(spear_fly_ne, shaft, 10, fill). fig_limb(spear_fly_ne, shaft, 15.58, 48.42, 41.24, 22.76, 1.53, 1.71, 0).
+fig_part(spear_fly_ne, butt, 20, join). fig_oval(spear_fly_ne, butt, 15.23, 48.77, 1.89, 1.89).
+fig_part(spear_fly_ne, head, 30, fill).
+    fig_pt(spear_fly_ne, head, 0, 42.67, 21.33). fig_pt(spear_fly_ne, head, 1, 42.24, 17.34). fig_pt(spear_fly_ne, head, 2, 44.45, 12.42). fig_pt(spear_fly_ne, head, 3, 49.37, 10.22). fig_pt(spear_fly_ne, head, 4, 56.92, 7.08). fig_pt(spear_fly_ne, head, 5, 53.78, 14.63). fig_pt(spear_fly_ne, head, 6, 51.58, 19.55). fig_pt(spear_fly_ne, head, 7, 46.66, 21.76).
+fig_part(spear_fly_ne, head_rib, 40, cut). fig_line(spear_fly_ne, head_rib, 0.6). fig_pt(spear_fly_ne, head_rib, 0, 45.52, 18.48). fig_pt(spear_fly_ne, head_rib, 1, 54.43, 9.57).
+fig_part(spear_fly_ne, socket, 50, join). fig_limb(spear_fly_ne, socket, 39.46, 24.54, 43.74, 20.26, 2.25, 1.98, 0).
+fig_part(spear_fly_ne, grip, 60, fill). fig_line(spear_fly_ne, grip, 3.96). fig_pt(spear_fly_ne, grip, 0, 24.14, 39.86). fig_pt(spear_fly_ne, grip, 1, 31.26, 32.74).
+fig_part(spear_fly_ne, cord_1, 70, cut). fig_line(spear_fly_ne, cord_1, 0.6). fig_pt(spear_fly_ne, cord_1, 0, 23.24, 36.69). fig_pt(spear_fly_ne, cord_1, 1, 28.17, 39.9).
+fig_part(spear_fly_ne, cord_2, 80, cut). fig_line(spear_fly_ne, cord_2, 0.6). fig_pt(spear_fly_ne, cord_2, 0, 24.88, 35.05). fig_pt(spear_fly_ne, cord_2, 1, 29.81, 38.26).
+fig_part(spear_fly_ne, cord_3, 90, cut). fig_line(spear_fly_ne, cord_3, 0.6). fig_pt(spear_fly_ne, cord_3, 0, 26.52, 33.41). fig_pt(spear_fly_ne, cord_3, 1, 31.45, 36.63).
+fig_part(spear_fly_ne, cord_4, 100, cut). fig_line(spear_fly_ne, cord_4, 0.6). fig_pt(spear_fly_ne, cord_4, 0, 28.16, 31.77). fig_pt(spear_fly_ne, cord_4, 1, 33.09, 34.99).
+fig_part(spear_fly_ne, feather_1, 110, fill). fig_bend(spear_fly_ne, feather_1, 41.33, 26.41, 43.98, 31.9, 42.53, 37.59, 1.35, 0.36).
+fig_part(spear_fly_ne, feather_2, 120, fill). fig_bend(spear_fly_ne, feather_2, 43.01, 25.23, 48.03, 29.54, 48.93, 35.43, 1.26, 0.36).
+fig_part(spear_fly_ne, speed_1, 130, fill). fig_line(spear_fly_ne, speed_1, 0.8). fig_pt(spear_fly_ne, speed_1, 0, 4.78, 51.58). fig_pt(spear_fly_ne, speed_1, 1, 0.5, 55.86).
+fig_part(spear_fly_ne, speed_2, 140, fill). fig_line(spear_fly_ne, speed_2, 0.8). fig_pt(spear_fly_ne, speed_2, 0, 9.88, 54.12). fig_pt(spear_fly_ne, speed_2, 1, 5.61, 58.39).
+fig_part(spear_fly_ne, speed_3, 150, fill). fig_line(spear_fly_ne, speed_3, 0.8). fig_pt(spear_fly_ne, speed_3, 0, 12.42, 59.22). fig_pt(spear_fly_ne, speed_3, 1, 8.14, 63.5).
+
+% Corwin's remains, where they lie: a body wrapped head to foot in an old travelling cloak, tied at the
+% chest, the knees and the ankles, the head to the left; one boot showing at the foot; his broken sword
+% laid beside him
+fig_grid(corwin_remains, 64).
+fig_part(corwin_remains, head, 10, fill). fig_oval(corwin_remains, head, 9.5, 34.5, 6.2, 7.4).
+fig_part(corwin_remains, brow_fold, 20, cut). fig_line(corwin_remains, brow_fold, 0.55). fig_pt(corwin_remains, brow_fold, 0, 5.5, 31.5). fig_pt(corwin_remains, brow_fold, 1, 9.5, 29.2). fig_pt(corwin_remains, brow_fold, 2, 13, 30.5).
+fig_part(corwin_remains, shroud, 30, fill). fig_round(corwin_remains, shroud, 2).
+    fig_pt(corwin_remains, shroud, 0, 15, 30). fig_pt(corwin_remains, shroud, 1, 19, 25.5). fig_pt(corwin_remains, shroud, 2, 27, 23.5). fig_pt(corwin_remains, shroud, 3, 34, 24.5). fig_pt(corwin_remains, shroud, 4, 41, 27). fig_pt(corwin_remains, shroud, 5, 48, 29.5). fig_pt(corwin_remains, shroud, 6, 53.5, 31). fig_pt(corwin_remains, shroud, 7, 53.5, 39). fig_pt(corwin_remains, shroud, 8, 48, 41). fig_pt(corwin_remains, shroud, 9, 41, 43.5). fig_pt(corwin_remains, shroud, 10, 34, 45.5). fig_pt(corwin_remains, shroud, 11, 27, 46.5). fig_pt(corwin_remains, shroud, 12, 19, 44.5). fig_pt(corwin_remains, shroud, 13, 15, 40).
+fig_part(corwin_remains, rope_chest, 40, cut). fig_line(corwin_remains, rope_chest, 1.2). fig_pt(corwin_remains, rope_chest, 0, 26.5, 24). fig_pt(corwin_remains, rope_chest, 1, 27.5, 35). fig_pt(corwin_remains, rope_chest, 2, 26.5, 46).
+fig_part(corwin_remains, rope_knees, 50, cut). fig_line(corwin_remains, rope_knees, 1.2). fig_pt(corwin_remains, rope_knees, 0, 42, 27.5). fig_pt(corwin_remains, rope_knees, 1, 42.8, 35.5). fig_pt(corwin_remains, rope_knees, 2, 41.8, 43).
+fig_part(corwin_remains, rope_ankles, 60, cut). fig_line(corwin_remains, rope_ankles, 1.2). fig_pt(corwin_remains, rope_ankles, 0, 50.5, 30). fig_pt(corwin_remains, rope_ankles, 1, 51, 35). fig_pt(corwin_remains, rope_ankles, 2, 50.5, 40.5).
+fig_part(corwin_remains, knot, 70, join). fig_oval(corwin_remains, knot, 28.2, 35, 1.3, 1.3).
+fig_part(corwin_remains, fold_1, 80, cut). fig_line(corwin_remains, fold_1, 0.6). fig_pt(corwin_remains, fold_1, 0, 30.5, 30.5). fig_pt(corwin_remains, fold_1, 1, 38, 31.8). fig_pt(corwin_remains, fold_1, 2, 46, 33.5).
+fig_part(corwin_remains, fold_2, 90, cut). fig_line(corwin_remains, fold_2, 0.6). fig_pt(corwin_remains, fold_2, 0, 30.5, 40.5). fig_pt(corwin_remains, fold_2, 1, 37, 40). fig_pt(corwin_remains, fold_2, 2, 46, 37.6).
+fig_part(corwin_remains, arm_fold, 100, cut). fig_line(corwin_remains, arm_fold, 0.6). fig_pt(corwin_remains, arm_fold, 0, 17.5, 33). fig_pt(corwin_remains, arm_fold, 1, 22.5, 35.5). fig_pt(corwin_remains, arm_fold, 2, 17.5, 38.5).
+fig_part(corwin_remains, boot, 110, fill). fig_round(corwin_remains, boot, 1).
+    fig_pt(corwin_remains, boot, 0, 55.5, 31). fig_pt(corwin_remains, boot, 1, 58, 31). fig_pt(corwin_remains, boot, 2, 59, 24). fig_pt(corwin_remains, boot, 3, 62.5, 23.5). fig_pt(corwin_remains, boot, 4, 63, 38). fig_pt(corwin_remains, boot, 5, 60, 39.5). fig_pt(corwin_remains, boot, 6, 55.5, 39.5).
+fig_part(corwin_remains, sole, 120, cut). fig_line(corwin_remains, sole, 0.6). fig_pt(corwin_remains, sole, 0, 61.6, 27.5). fig_pt(corwin_remains, sole, 1, 61.6, 36.5).
+fig_part(corwin_remains, blade, 130, fill).
+    fig_pt(corwin_remains, blade, 0, 26, 53.6). fig_pt(corwin_remains, blade, 1, 45, 52.6). fig_pt(corwin_remains, blade, 2, 47.5, 54.6). fig_pt(corwin_remains, blade, 3, 44, 55.5). fig_pt(corwin_remains, blade, 4, 46, 57.4). fig_pt(corwin_remains, blade, 5, 26, 57).
+fig_part(corwin_remains, guard, 140, fill). fig_limb(corwin_remains, guard, 24, 50, 24.6, 60.5, 1.4, 1.4, 0).
+fig_part(corwin_remains, grip, 150, fill). fig_limb(corwin_remains, grip, 23.5, 55.3, 15.5, 55.6, 1.4, 1.3, 0).
+fig_part(corwin_remains, pommel, 160, fill). fig_oval(corwin_remains, pommel, 14, 55.6, 2.2, 2.2).
+fig_part(corwin_remains, fuller, 170, cut). fig_line(corwin_remains, fuller, 0.5). fig_pt(corwin_remains, fuller, 0, 28, 55.3). fig_pt(corwin_remains, fuller, 1, 42, 54.6).

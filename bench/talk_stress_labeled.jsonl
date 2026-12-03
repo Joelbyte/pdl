@@ -1,0 +1,807 @@
+{"text": "Hail, shopkeeper. What is this place?", "intent": "ask_about", "context": [], "round": "stress"}
+{"text": "How deep do they go?", "intent": "ask_about", "context": ["P: Tell me of the vaults.", "B: Five levels under the keep, each worse than the last..."], "round": "stress"}
+{"text": "Why is it guarded?", "intent": "ask_about", "context": ["P: What lies at the bottom?", "B: The fifth level is the warden's. Quiet, warm, and the ember glows in the far room..."], "round": "stress"}
+{"text": "Who guards it?", "intent": "ask_about", "context": ["P: What lies at the bottom?", "B: The fifth level is the warden's. Quiet, warm, and the ember glows in the far room. Go down there rested..."], "round": "stress"}
+{"text": "Have you seen him?", "intent": "ask_self", "context": ["P: Who guards it?", "B: The fifth level is the warden's. Quiet, warm, and the ember glows..."], "round": "stress"}
+{"text": "How didst thou lose thine eye?", "intent": "ask_self", "context": ["P: Good morrow. Who art thou?", "B: Brannoc. Delved twenty years, sell now. Less glory, more sleep."], "round": "stress"}
+{"text": "Where did that happen?", "intent": "ask_self", "context": ["P: How didst thou lose thine eye?", "B: Brannoc Ashby. I went down those stairs for twenty years, and came up one eye short..."], "round": "stress"}
+{"text": "Are wraiths the worst thing down there?", "intent": "ask_about", "context": [], "round": "stress"}
+{"text": "What is worse than a wraith?", "intent": "ask_about", "context": ["P: Are wraiths the worst thing down there?", "B: Wraiths drift through the deep levels like cold breath..."], "round": "stress"}
+{"text": "I am sorry for thy loss.", "intent": "sympathy", "context": ["P: What happened to your brother?", "B: Corwin. Braver than me, and less careful. He went to the fifth level and the warden kept him."], "round": "stress"}
+{"text": "Why did he build the vaults?", "intent": "ask_about", "context": ["P: Who was Lord Hathe?", "B: Lord Hathe built the keep and dug for silver under it. He found the ember instead. Nobody saw him again..."], "round": "stress"}
+{"text": "What became of him?", "intent": "ask_about", "context": ["P: Who was Lord Hathe?", "B: ...Nobody saw him again, and his miners ran.", "P: Why did he build the vaults?", "B: Some things just are."], "round": "stress"}
+{"text": "Is he still down there?", "intent": "ask_about", "context": ["P: What became of him?", "B: Five levels under the keep, each worse than the last..."], "round": "stress"}
+{"text": "And the keep? Why is it ruined?", "intent": "ask_about", "context": ["P: Is he still down there?", "B: Five levels under the keep..."], "round": "stress"}
+{"text": "When did that happen?", "intent": "ask_about", "context": ["P: And the keep? Why is it ruined?", "B: Words, yes. Meaning, not so much."], "round": "stress"}
+{"text": "Did thy family serve him?", "intent": "ask_self", "context": ["P: Lord Hathe ...", "B: ..."], "round": "stress"}
+{"text": "Which is the worst?", "intent": "ask_about", "context": ["P: What monsters dwell in the vaults?", "B: Rats and kobolds up here; spiders and skeletons lower; worse below that..."], "round": "stress"}
+{"text": "And the easiest?", "intent": "ask_about", "context": ["P: Which is the worst?", "B: The worst was the day I climbed up alone..."], "round": "stress"}
+{"text": "Where do the spiders live?", "intent": "ask_about", "context": ["P: Where do the spiders live?"], "round": "stress"}
+{"text": "Are they poisonous?", "intent": "ask_about", "context": ["P: Where do the spiders live?", "B: Spiders live on level 2."], "round": "stress"}
+{"text": "Which is stronger, an ogre or a ghoul?", "intent": "ask_about", "context": ["P: What about ghouls?", "B: Ghouls on the fourth level..."], "round": "stress"}
+{"text": "What does it do?", "intent": "ask_about", "context": ["P: What is the ember?", "B: A coal that never cools, on the fifth level. Fools think it grants wishes. I think it should be thrown in the sea."], "round": "stress"}
+{"text": "Why does everyone want it?", "intent": "ask_about", "context": ["P: What is the ember?", "B: ...Fools think it grants wishes...", "P: What does it do?", "B: (same)"], "round": "stress"}
+{"text": "Hast thou ever touched it?", "intent": "ask_self", "context": ["P: Why does everyone want it?", "B: Potion or blade? I won't guess with your gold."], "round": "stress"}
+{"text": "Could I take it?", "intent": "ask_about", "context": ["P: Is it dangerous?", "B: Yes. The ember is dangerous."], "round": "stress"}
+{"text": "What would happen if I did?", "intent": "ask_about", "context": ["P: Could I take it?", "B: Healing or cutting? Both have their uses."], "round": "stress"}
+{"text": "Why is he called Wick?", "intent": "ask_about", "context": ["P: Tell me of thy cat.", "B: That is Wick, under the counter. He came up the stairs one morning, alone and cross, and never left..."], "round": "stress"}
+{"text": "Does he hunt the rats in the vaults?", "intent": "ask_about", "context": ["P: Where is he now?", "B: Wick lives here with me, under the counter mostly."], "round": "stress"}
+{"text": "Dost thou go there often?", "intent": "ask_self", "context": ["P: And where is Hollin?", "B: Hollin is an hour up the road from the keep.", "P: What is there?", "B: Hollin is up the road... One inn, one baker..."], "round": "stress"}
+{"text": "What is on the first level?", "intent": "ask_about", "context": ["P: What should I know before going down?", "B: Five levels under the keep, each worse than the last. The stairs are always in the farthest room."], "round": "stress"}
+{"text": "And the second?", "intent": "ask_about", "context": ["P: What is on the first level?", "B: Every level has its stairs in the room farthest..."], "round": "stress"}
+{"text": "And below that?", "intent": "ask_about", "context": ["P: And the second?", "B: Words, yes. Meaning, not so much."], "round": "stress"}
+{"text": "How many levels have you been down?", "intent": "ask_self", "context": ["P: Where are the ogres?", "B: Ogres live on level 4."], "round": "stress"}
+{"text": "Which level is hardest?", "intent": "ask_about", "context": ["P: How many levels have you been down?", "B: Brannoc Ashby. I went down..."], "round": "stress"}
+{"text": "Was he older than you?", "intent": "ask_about", "context": ["P: Tell me about Corwin.", "B: Corwin. Braver than me, and less careful. He went to the fifth level and the warden kept him."], "round": "stress"}
+{"text": "Why did he go down alone?", "intent": "ask_about", "context": ["P: Was he older than you?", "B: Corwin. Braver than me..."], "round": "stress"}
+{"text": "Didst thou try to save him?", "intent": "ask_self", "context": ["P: Why did he go down alone?", "B: Because that is how the vaults are..."], "round": "stress"}
+{"text": "What was he like?", "intent": "ask_about", "context": ["P: Do you think he still lives?", "B: That I can't tell you."], "round": "stress"}
+{"text": "Thou must miss him.", "intent": "sympathy", "context": ["P: What was he like?", "B: If, if. Ifs are free..."], "round": "stress"}
+{"text": "What is the best blade thou hast?", "intent": "ask_wares", "context": ["P: Greetings, merchant. What dost thou sell?", "B: Red bottles and good steel. All a delver needs, bar luck."], "round": "stress"}
+{"text": "Will it cut through skeletons?", "intent": "ask_about", "context": ["P: What is the best blade thou hast?", "B: Healing potions, and finer blades..."], "round": "stress"}
+{"text": "Is it better than a potion against a wraith?", "intent": "ask_about", "context": ["P: Will it cut through skeletons?", "B: 56 gold buys you 1 finer blade. Shall I wrap it?"], "round": "stress"}
+{"text": "Why?", "intent": "ask_why", "context": ["P: Is it better than a potion against a wraith?", "B: The vaults took my eye and my brother; I charge what..."], "round": "stress"}
+{"text": "How much gold have I left?", "intent": "purse", "context": ["(gold 30)", "P: I shall take a potion then.", "B: 1 healing potion: 14 gold. Fair price for a fair face."], "round": "stress"}
+{"text": "Are they dangerous?", "intent": "ask_about", "context": ["P: What are kobolds?", "B: Kobolds come in packs. Kill one and two more come to see why."], "round": "stress"}
+{"text": "Are they clever?", "intent": "ask_about", "context": ["P: Are they dangerous?", "B: Yes. Kobolds are monsters, and monsters are dangerous."], "round": "stress"}
+{"text": "What do they want?", "intent": "ask_about", "context": ["P: Are they clever?", "B: Dangerous? Things below only wake when they see you..."], "round": "stress"}
+{"text": "Which is worse, a kobold or a rat?", "intent": "ask_about", "context": ["P: And the rats? Are they big?", "B: Rats. Nothing to fear, unless there are ten of them."], "round": "stress"}
+{"text": "I have returned from the second level, sorely wounded.", "intent": "feeling", "context": ["(player at 4/20 hp)"], "round": "stress"}
+{"text": "What should I do?", "intent": "ask_help", "context": ["(player at 4/20 hp)", "P: The spiders nearly had me.", "B: Spiders drop from the ceiling. Look up now and then."], "round": "stress"}
+{"text": "How did one take thine eye?", "intent": "ask_self", "context": ["P: Tell me of the wraiths.", "B: Wraiths drift through the deep levels like cold breath. One took my eye..."], "round": "stress"}
+{"text": "Where was this?", "intent": "ask_self", "context": ["P: How did one take thine eye?", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "Can they be slain with steel?", "intent": "ask_about", "context": ["P: Where was this?", "B: If, if. Ifs are free..."], "round": "stress"}
+{"text": "What else hurts them?", "intent": "ask_about", "context": ["P: Can they be slain with steel?", "B: If, if..."], "round": "stress"}
+{"text": "Are they the ghosts of delvers?", "intent": "ask_about", "context": ["P: What else hurts them?", "B: Still upright..."], "round": "stress"}
+{"text": "Is Corwin one of them now?", "intent": "ask_about", "context": ["P: Are they the ghosts of delvers?", "B: Wraiths drift..."], "round": "stress"}
+{"text": "Is it a man or a beast?", "intent": "ask_about", "context": ["P: What is the warden?", "B: The warden guards the ember. Big, patient, and it does not sleep. That is all I will say to a stranger."], "round": "stress"}
+{"text": "Has anyone ever beaten it?", "intent": "ask_about", "context": ["P: Is it a man or a beast?", "B: (same warden description)"], "round": "stress"}
+{"text": "How big is it?", "intent": "ask_about", "context": ["P: Has anyone ever beaten it?", "B: (same)"], "round": "stress"}
+{"text": "Bigger than an ogre?", "intent": "ask_about", "context": ["P: How big is it?", "B: Aye. The warden is big."], "round": "stress"}
+{"text": "Does it ever leave the fifth level?", "intent": "ask_about", "context": ["P: Bigger than an ogre?", "B: Ogres are big and slow..."], "round": "stress"}
+{"text": "Why not?", "intent": "ask_about", "context": ["P: Does it ever leave the fifth level?", "B: Ogres are big..."], "round": "stress"}
+{"text": "Would it kill me?", "intent": "ask_about", "context": ["P: Why not?", "B: Words, yes. Meaning, not so much."], "round": "stress"}
+{"text": "Is this shop really part of the keep?", "intent": "ask_about", "context": [], "round": "stress"}
+{"text": "What was it before?", "intent": "ask_about", "context": ["P: Is this shop really part of the keep?", "B: ...my shop is the keep's old storeroom..."], "round": "stress"}
+{"text": "Why did you open a shop here, of all places?", "intent": "ask_self", "context": ["P: What was it before?", "B: The keep was a lord's once..."], "round": "stress"}
+{"text": "How long hast thou kept shop?", "intent": "ask_self", "context": ["P: Isn't it dangerous so close to the vaults?", "B: No. My shop is safe enough... not one of them has ever seen this room."], "round": "stress"}
+{"text": "Do monsters ever come up?", "intent": "ask_about", "context": ["P: How long hast thou kept shop?", "B: Brannoc Ashby..."], "round": "stress"}
+{"text": "Hail! I seek the ember.", "intent": "boast", "context": [], "round": "stress"}
+{"text": "Where exactly is it?", "intent": "ask_about", "context": ["P: Hail! I seek the ember.", "B: Healing or cutting?"], "round": "stress"}
+{"text": "What will I meet on the way?", "intent": "ask_about", "context": ["P: How do I get there?", "B: The stairs are in the farthest room. Don't wander, head out."], "round": "stress"}
+{"text": "Which of those should I fear most?", "intent": "ask_help", "context": ["P: What will I meet on the way?", "B: You are an adventurer."], "round": "stress"}
+{"text": "And if I fail?", "intent": "ask_about", "context": ["P: Hast thou any advice for the warden?", "B: The warden guards the ember... That is all I will say to a stranger."], "round": "stress"}
+{"text": "Who raised them?", "intent": "ask_about", "context": ["P: Pray tell, what are skeletons doing down there?", "B: Skeletons start on the third level. They don't tire and they don't bleed..."], "round": "stress"}
+{"text": "Were they Lord Hathe's miners?", "intent": "ask_about", "context": ["P: Who raised them?", "B: We grew up on a goat farm two valleys over..."], "round": "stress"}
+{"text": "Why did the miners run?", "intent": "ask_about", "context": ["P: Were they Lord Hathe's miners?", "B: We grew up on a goat farm..."], "round": "stress"}
+{"text": "Where did they go?", "intent": "ask_about", "context": ["P: Why did the miners run?", "B: Words, yes..."], "round": "stress"}
+{"text": "Do the folk of Hollin speak of it?", "intent": "ask_about", "context": ["P: Where did they go?", "B: Lord Hathe built the keep..."], "round": "stress"}
+{"text": "What do they say of thee?", "intent": "ask_self", "context": ["P: Do the folk of Hollin speak of it?", "B: Hollin is up the road... a great many opinions about me..."], "round": "stress"}
+{"text": "And thine eye, doth it pain thee still?", "intent": "ask_how", "context": ["P: How fares thee, old man?", "B: Well enough, for a man who sells to the brave."], "round": "stress"}
+{"text": "What was the worst thing thou ever saw?", "intent": "ask_self", "context": [], "round": "stress"}
+{"text": "Worse than the warden?", "intent": "ask_self", "context": ["P: What was the worst thing thou ever saw?", "B: The worst was the day I climbed up alone..."], "round": "stress"}
+{"text": "What was the best day of thy life?", "intent": "ask_self", "context": ["P: What was the worst thing thou ever saw?", "B: ...", "P: Worse than the warden?", "B: ..."], "round": "stress"}
+{"text": "I slew an ogre on the fourth level today!", "intent": "boast", "context": [], "round": "stress"}
+{"text": "Aye, with one of thy blades.", "intent": "boast", "context": ["P: I slew an ogre on the fourth level today!", "B: Ogres are big and slow..."], "round": "stress"}
+{"text": "Art thou proud of me?", "intent": "ask_self", "context": ["P: Aye, with one of thy blades.", "B: 56 gold buys you 1 finer blade..."], "round": "stress"}
+{"text": "What should I fight next?", "intent": "ask_help", "context": ["P: Art thou proud of me?", "B: They call me Brannoc..."], "round": "stress"}
+{"text": "Tell me about them.", "intent": "ask_about", "context": ["P: What should I fight next?", "B: The stairs are in the farthest room..."], "round": "stress"}
+{"text": "Are they worse than the ogres?", "intent": "ask_about", "context": ["P: Tell me about them.", "B: If, if..."], "round": "stress"}
+{"text": "Is it the one from the stair?", "intent": "ask_about", "context": ["P: Brannoc, what is that lamp on thy counter?", "B: Keep your light low and steady... Corwin's lantern hangs over my door now."], "round": "stress"}
+{"text": "Why dost thou keep it?", "intent": "ask_about", "context": ["P: Is it the one from the stair?", "B: Say which. I don't sell maybes."], "round": "stress"}
+{"text": "Where did Wick come from, then?", "intent": "ask_self", "context": ["P: Why dost thou keep it?", "B: The keep was a lord's once..."], "round": "stress"}
+{"text": "Is he magic?", "intent": "ask_about", "context": ["P: From the vaults? How could a cat survive down there?", "B: That is Wick, under the counter..."], "round": "stress"}
+{"text": "Wick, come here, kitty!", "intent": "ask_about", "context": ["P: Is he magic?", "B: Five levels under the keep..."], "round": "stress"}
+{"text": "Nice to meet you, Brannoc. How are you today?", "intent": "ask_how", "context": ["P: Hello there!", "B: Another one bound for the stairs... I'm Brannoc.", "P: What is your name?", "B: Brannoc Ashby, trader. I used to be the one buying."], "round": "stress"}
+{"text": "Tell me about Corwin.", "intent": "ask_about", "context": ["P: Do you have any family?", "B: Corwin. Braver than me, and less careful. He went to the fifth level and the warden kept him."], "round": "stress"}
+{"text": "I'm sorry. I lost a sister too.", "intent": "sympathy", "context": ["P: Tell me about Corwin.", "B: Corwin. Braver than me, and less careful. ... the warden kept him."], "round": "stress"}
+{"text": "What's her name?", "intent": "ask_about", "context": ["P: Hi! Is that your cat?", "B: That is Wick, under the counter. He came up the stairs one morning... He kills more rats than any delver I have sold to."], "round": "stress"}
+{"text": "Wick? That's a lovely name. Why Wick?", "intent": "ask_about", "context": ["B: That is Wick ... (said twice already)"], "round": "stress"}
+{"text": "Does she catch the rats?", "intent": "ask_about", "context": ["(cat description given three times)"], "round": "stress"}
+{"text": "How old is she?", "intent": "ask_about", "context": ["P: Does she catch the rats?", "B: That is Wick ... He kills more rats than any delver..."], "round": "stress"}
+{"text": "I have a dog back home. His name is Pip.", "intent": "tell_self", "context": ["P: How old is she?", "B: Rats. Nothing to fear, unless there are ten of them."], "round": "stress"}
+{"text": "Do you like dogs?", "intent": "ask_self", "context": ["P: I have a dog back home. His name is Pip.", "B: Ashby. Brannoc Ashby..."], "round": "stress"}
+{"text": "Can I pet Wick?", "intent": "ask_about", "context": ["(cat talk)"], "round": "stress"}
+{"text": "I am a knight from the south.", "intent": "tell_self", "context": ["P: Good morning, shopkeeper.", "B: Another one bound for the stairs. Sit a moment first. I'm Brannoc."], "round": "stress"}
+{"text": "What should I watch out for?", "intent": "ask_help", "context": ["P: I am a bit scared to go down there, to be honest.", "B: Afraid? Every day for twenty years. Fear kept me alive down there..."], "round": "stress"}
+{"text": "What do the people there think of you?", "intent": "ask_self", "context": ["P: Do you like living in Hollin?", "B: Hollin is up the road, past the broken gate. One inn, one baker... and a great many opinions about me. They buy my carvings and avoid my stairs. Sensible folk."], "round": "stress"}
+{"text": "Do you like living in Hollin?", "intent": "ask_self", "context": ["P: Where do you live?", "B: I live here, in the back, behind the counter."], "round": "stress"}
+{"text": "Hey Brannoc! What happened to your eye?", "intent": "ask_self", "context": [], "round": "stress"}
+{"text": "That must have hurt.", "intent": "sympathy", "context": ["P: What happened to your eye?", "B: ...came up one eye short..."], "round": "stress"}
+{"text": "Were you scared?", "intent": "ask_self", "context": ["P: That must have hurt.", "B: I count the stairs some nights. Old habit."], "round": "stress"}
+{"text": "Would you ever go back down?", "intent": "ask_self", "context": ["P: Do you still have nightmares about it?", "B: I dream of the fifth level, warm and quiet..."], "round": "stress"}
+{"text": "Why not?", "intent": "ask_self", "context": ["P: Would you ever go back down?", "B: Five levels under the keep, each worse than the last..."], "round": "stress"}
+{"text": "Hello! Lovely shop you have.", "intent": "praise", "context": [], "round": "stress"}
+{"text": "How long have you had it?", "intent": "ask_self", "context": ["P: Hello! Lovely shop you have.", "B: Another one bound for the stairs... I'm Brannoc."], "round": "stress"}
+{"text": "What was this place before?", "intent": "ask_about", "context": ["P: How long have you had it?", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "Do you ever get lonely?", "intent": "ask_self", "context": ["P: Do you get many customers?", "B: Delvers, mostly: knights, barbarians, the odd wizard, once a lost goat..."], "round": "stress"}
+{"text": "I get lonely too sometimes.", "intent": "feeling", "context": ["P: Do you ever get lonely?", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "What do you do for fun?", "intent": "ask_self", "context": ["P: I get lonely too sometimes.", "B: A potion or a blade?..."], "round": "stress"}
+{"text": "Hi Brannoc, why did Corwin go down there?", "intent": "ask_about", "context": [], "round": "stress"}
+{"text": "Did you try to stop him?", "intent": "ask_self", "context": ["P: Why did Corwin go down there?", "B: Corwin. Braver than me... the warden kept him."], "round": "stress"}
+{"text": "Is it your fault?", "intent": "ask_self", "context": ["P: Did you try to stop him?", "B: Five levels under the keep..."], "round": "stress"}
+{"text": "I'm sure he was very brave.", "intent": "sympathy", "context": ["P: Is it your fault?", "B: That, I don't know..."], "round": "stress"}
+{"text": "When did it happen?", "intent": "ask_about", "context": ["P: I'm sure he was very brave.", "B: Afraid? Every day for twenty years..."], "round": "stress"}
+{"text": "Have you ever been to the fifth level?", "intent": "ask_self", "context": ["P: When did it happen?", "B: Brannoc Ashby..."], "round": "stress"}
+{"text": "Ugh, hi. I'm back. That was rough.", "intent": "feeling", "context": ["(player hp 4/20, hurt)"], "round": "stress"}
+{"text": "A kobold bit me. Hard.", "intent": "feeling", "context": ["(hp 4/20)", "P: Ugh, hi. I'm back. That was rough.", "B: Another one bound for the stairs..."], "round": "stress"}
+{"text": "Ha, you should see the kobold.", "intent": "boast", "context": ["P: A kobold bit me. Hard.", "B: Kobolds come in packs. Kill one and two more come to see why."], "round": "stress"}
+{"text": "What do you recommend?", "intent": "ask_help", "context": ["(hp 4/20)", "P: Ha, you should see the kobold.", "B: Kobolds come in packs..."], "round": "stress"}
+{"text": "Are we friends now?", "intent": "ask_self", "context": ["P: Thanks, you are a good friend.", "B: Well now. Corwin had a tongue like yours."], "round": "stress"}
+{"text": "Mine is apple pie. Is there a baker in Hollin?", "intent": "ask_about", "context": ["P: What's your favourite food?", "B: Stew, mostly. Turnips from Hollin and whatever bread the baker sends down..."], "round": "stress"}
+{"text": "Do you have a favourite colour?", "intent": "ask_self", "context": ["P: Mine is apple pie. Is there a baker in Hollin?", "B: Stew, mostly..."], "round": "stress"}
+{"text": "I'm a wizard, actually.", "intent": "tell_self", "context": ["P: What do you think about wizards?", "B: Wizards come in with clean robes and leave with singed ones..."], "round": "stress"}
+{"text": "Can you do magic?", "intent": "ask_self", "context": ["P: I'm a wizard, actually.", "B: Words, yes. Meaning, not so much."], "round": "stress"}
+{"text": "Ha! That's good.", "intent": "praise", "context": ["P: Tell me a joke!", "B: A kobold walks into my shop. Two more come in to see why... Corwin told it better; he did the faces."], "round": "stress"}
+{"text": "I'm sorry about your brother.", "intent": "sympathy", "context": ["P: How are you feeling?", "B: Better than most who went down. Worse than some who didn't.", "P: Why are you tired?", "B: I am always a little tired - the stairs are long, even in memory."], "round": "stress"}
+{"text": "Do you have any other family? Parents?", "intent": "ask_self", "context": ["P: I'm sorry about your brother.", "B: Corwin. Braver than me, and less careful..."], "round": "stress"}
+{"text": "Hi there! My name is Elsa.", "intent": "tell_self", "context": [], "round": "stress"}
+{"text": "What's my name?", "intent": "offworld", "context": ["P: Hi there! My name is Elsa.", "B: Ah, a customer... Brannoc. Delved twenty years..."], "round": "stress"}
+{"text": "Is that a blade on the wall? It's beautiful.", "intent": "ask_about", "context": ["P: Is it dangerous down there?", "B: Dangerous? Things below only wake when they see you..."], "round": "stress"}
+{"text": "Please? I lost my sister in those vaults.", "intent": "haggle", "context": ["(gold 5)", "P: How much for it?", "B: 56 gold buys you 1 finer blade.", "P: I only have five gold. Could you lower the price, for a friend?", "B: Too low. 51 gold, and that's me being kind."], "round": "stress"}
+{"text": "Okay. Thank you anyway, Brannoc.", "intent": "thanks", "context": ["(gold 5)", "B: Too low. 51 gold, and that's me being kind.", "P: Please? I lost my sister in those vaults.", "B: Five levels under the keep..."], "round": "stress"}
+{"text": "Hello again, Brannoc!", "intent": "greet", "context": [], "round": "stress"}
+{"text": "Do you remember me?", "intent": "ask_self", "context": ["P: Hello again, Brannoc!", "B: Another one bound for the stairs... I'm Brannoc."], "round": "stress"}
+{"text": "What's the weather like up in Hollin?", "intent": "small_talk", "context": ["P: Do you remember me?", "B: Potions and blades..."], "round": "stress"}
+{"text": "Are wraiths ghosts?", "intent": "ask_about", "context": ["P: Do you believe in ghosts?", "B: Wraiths drift through the deep levels like cold breath. One took my eye..."], "round": "stress"}
+{"text": "Which one took your eye?", "intent": "ask_about", "context": ["P: Are wraiths ghosts?", "B: Wraiths drift ... One took my eye..."], "round": "stress"}
+{"text": "Do you hate them?", "intent": "ask_self", "context": ["P: Which one took your eye?", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "Do you want revenge?", "intent": "ask_self", "context": ["P: Do you hate them?", "B: Healing potions, and finer blades..."], "round": "stress"}
+{"text": "Hi! How old are you?", "intent": "ask_self", "context": [], "round": "stress"}
+{"text": "You don't look a day over forty.", "intent": "praise", "context": ["P: How old are you?", "B: Aye. I am old."], "round": "stress"}
+{"text": "Where did you grow up?", "intent": "ask_self", "context": ["P: You don't look a day over forty.", "B: Lost an eye, not my ears..."], "round": "stress"}
+{"text": "Was Corwin older or younger than you?", "intent": "ask_about", "context": ["P: Where did you grow up?", "B: I live here, in the back, behind the counter."], "round": "stress"}
+{"text": "Did you two delve together?", "intent": "ask_self", "context": ["P: Was Corwin older or younger than you?", "B: Corwin. Braver than me..."], "round": "stress"}
+{"text": "What was your best day down there?", "intent": "ask_self", "context": ["P: Did you two delve together?", "B: Brannoc Ashby..."], "round": "stress"}
+{"text": "Hello. You look sad today.", "intent": "ask_how", "context": [], "round": "stress"}
+{"text": "Want to talk about it?", "intent": "sympathy", "context": ["P: Hello. You look sad today.", "B: Ah, a customer... That I can't tell you."], "round": "stress"}
+{"text": "I understand. My father went into the vaults and never came back either.", "intent": "feeling", "context": ["P: Want to talk about it?", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "Thank you. That means a lot.", "intent": "thanks", "context": ["P: My father went into the vaults and never came back either.", "B: Off you go. Look up for spiders, down for rats."], "round": "stress"}
+{"text": "Do you think I should go down there?", "intent": "ask_help", "context": ["P: Thank you. That means a lot.", "B: A potion or a blade?..."], "round": "stress"}
+{"text": "Can I come visit you again?", "intent": "promise", "context": ["P: You're kind, Brannoc.", "B: Well now. Corwin had a tongue like yours."], "round": "stress"}
+{"text": "Ashby, nice. Where does that name come from?", "intent": "ask_self", "context": ["P: Tell me about yourself.", "B: ...Brannoc Ashby. I went down those stairs for twenty years...", "P: What's your last name?", "B: Brannoc Ashby, trader. I used to be the one buying."], "round": "stress"}
+{"text": "What did you do before you were a delver?", "intent": "ask_self", "context": ["P: Where does that name come from?", "B: I live here, in the back, behind the counter."], "round": "stress"}
+{"text": "What was the scariest monster you ever met?", "intent": "ask_self", "context": ["P: What did you do before you were a delver?", "B: Brannoc Ashby..."], "round": "stress"}
+{"text": "Scarier than an ogre?", "intent": "ask_self", "context": ["P: What was the scariest monster you ever met?", "B: Rats and kobolds up here..."], "round": "stress"}
+{"text": "What's an ogre like?", "intent": "ask_about", "context": ["P: Scarier than an ogre?", "B: Ogres are big and slow, and they hit like a falling door..."], "round": "stress"}
+{"text": "Do they smell bad?", "intent": "ask_about", "context": ["P: What's an ogre like?", "B: Ogres are big and slow..."], "round": "stress"}
+{"text": "I brought you something. An apple from Hollin.", "intent": "small_talk", "context": ["P: Morning! Busy day?", "B: Ah, a customer. Mind the doorframe. Well enough, for a man who sells to the brave."], "round": "stress"}
+{"text": "Do you like apples?", "intent": "ask_self", "context": ["P: I brought you something. An apple from Hollin.", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "Does Wick like apples?", "intent": "ask_about", "context": ["P: Do you like apples?", "B: Brannoc Ashby..."], "round": "stress"}
+{"text": "Is Wick a good cat?", "intent": "ask_about", "context": ["P: What does Wick eat then?", "B: Wick kills more rats than any delver I have sold to."], "round": "stress"}
+{"text": "Who would you be without Wick?", "intent": "ask_self", "context": ["P: Is Wick a good cat?", "B: That is Wick, under the counter..."], "round": "stress"}
+{"text": "Hi Brannoc. I am a knight, and I will bring back the ember.", "intent": "boast", "context": [], "round": "stress"}
+{"text": "And I'll look for Corwin while I'm down there.", "intent": "promise", "context": ["P: I am a knight, and I will bring back the ember.", "B: Another one bound for the stairs..."], "round": "stress"}
+{"text": "What did he look like? So I can recognise him.", "intent": "ask_about", "context": ["P: And I'll look for Corwin while I'm down there.", "B: Corwin. Braver than me..."], "round": "stress"}
+{"text": "Did he carry anything special?", "intent": "ask_about", "context": ["P: What did he look like?", "B: Brannoc Ashby..."], "round": "stress"}
+{"text": "I promise I'll try.", "intent": "promise", "context": ["P: Did he carry anything special?", "B: Healing potions, and finer blades..."], "round": "stress"}
+{"text": "Why do you sell blades if you don't go down anymore?", "intent": "ask_self", "context": ["P: I promise I'll try.", "B: Words, yes. Meaning, not so much."], "round": "stress"}
+{"text": "What's your opinion of knights?", "intent": "ask_self", "context": ["P: Why do you sell blades...?", "B: Potions and blades..."], "round": "stress"}
+{"text": "Am I brave?", "intent": "ask_self", "context": ["P: What's your opinion of knights?", "B: Brannoc. Delved twenty years..."], "round": "stress"}
+{"text": "what does the potion do?", "intent": "ask_about", "context": ["P: hello there", "B: Another one bound for the stairs... I'm Brannoc.", "P: what do you sell?", "B: Potions and blades. I'd sell luck too, if I had any left."], "round": "stress"}
+{"text": "is it safe?", "intent": "ask_about", "context": ["P: what does the potion do?", "B: 14 gold buys you 1 healing potion. Shall I wrap it?"], "round": "stress"}
+{"text": "why?", "intent": "ask_help", "context": ["P: I'm a wizard, which is better for me, a potion or a blade?", "B: Wizards come in with clean robes and leave with singed ones... Carry a blade as well, just in case."], "round": "stress"}
+{"text": "fine, 25?", "intent": "haggle", "context": ["P: how much is a blade?", "B: 56 gold...", "P: that's too much", "B: 51 gold", "P: I'll give you 20", "B: No. But 49 gold for 1 finer blade"], "round": "stress"}
+{"text": "help, I'm hurt", "intent": "feeling", "context": [], "round": "stress"}
+{"text": "what should I buy?", "intent": "ask_help", "context": ["P: help, I'm hurt", "B: ...14 gold buys you 1 healing potion. Shall I wrap it?"], "round": "stress"}
+{"text": "how many do I need?", "intent": "ask_help", "context": ["P: what should I buy?", "B: The stairs are in the farthest room..."], "round": "stress"}
+{"text": "do they taste bad?", "intent": "ask_about", "context": ["P: I'll take two", "B: I'll let 2 healing potions go for 28 gold. Yes or no?"], "round": "stress"}
+{"text": "what's in them?", "intent": "ask_about", "context": ["P: do they taste bad?", "B: Brannoc Ashby. One eye, one shop, one brother gone."], "round": "stress"}
+{"text": "how much for a shield?", "intent": "ask_price", "context": ["P: hello", "B: Another one bound for the stairs... I'm Brannoc."], "round": "stress"}
+{"text": "what about armour?", "intent": "ask_price", "context": ["P: how much for a shield?", "B: Say which. I don't sell maybes."], "round": "stress"}
+{"text": "where can I buy a shield then?", "intent": "ask_about", "context": ["P: do you sell food?", "B: Healing potions, and finer blades..."], "round": "stress"}
+{"text": "can I get three for 35?", "intent": "haggle", "context": ["P: ok, how much is a potion?", "B: 14 gold buys you 1 healing potion."], "round": "stress"}
+{"text": "actually, make it a potion instead", "intent": "buy", "context": ["P: I want a blade", "B: 56 gold buys you 1 finer blade. Shall I wrap it?"], "round": "stress"}
+{"text": "how much is that?", "intent": "ask_price", "context": ["P: actually, make it a potion instead", "B: Lower? For you, 13 gold...", "P: no wait, two potions", "B: For you: 2 healing potions, 28 gold. Do we have a deal?"], "round": "stress"}
+{"text": "sorry. ok I'll take the potions", "intent": "accept", "context": ["P: no wait, two potions", "B: 2 healing potions, 28 gold. Do we have a deal?", "P: tell me about the warden first", "B: ...", "P: and your brother?", "B: Corwin... the warden kept him."], "round": "stress"}
+{"text": "what if I sell you something?", "intent": "purse", "context": ["P: how much is a blade?", "B: 56 gold...", "P: I have 30 gold. can you go lower?", "B: Too low. 51 gold, and that's me being kind."], "round": "stress"}
+{"text": "how did you lose your eye?", "intent": "ask_self", "context": ["P: what if I sell you something?", "B: Brannoc Ashby. Delver, once. Shopkeeper, now."], "round": "stress"}
+{"text": "that sounds awful", "intent": "sympathy", "context": ["P: how did you lose your eye?", "B: ...came up one eye short..."], "round": "stress"}
+{"text": "are your potions safe to drink?", "intent": "ask_about", "context": ["P: hello", "B: Another one bound for the stairs... I'm Brannoc."], "round": "stress"}
+{"text": "what's the blade made of?", "intent": "ask_about", "context": ["P: are your potions safe to drink?", "B: Dangerous? Things below only wake..."], "round": "stress"}
+{"text": "is it sharp?", "intent": "ask_about", "context": ["P: what's the blade made of?", "B: 56 gold buys you 1 finer blade."], "round": "stress"}
+{"text": "which is better for a wizard?", "intent": "ask_help", "context": ["P: is it sharp?", "B: For you: 1 finer blade, 56 gold. Do we have a deal?"], "round": "stress"}
+{"text": "I can't really swing a sword", "intent": "decline", "context": ["P: which is better for a wizard?", "B: Let's not insult each other. 51 gold..."], "round": "stress"}
+{"text": "please, I'm hurt and I only have 5 gold", "intent": "purse", "context": [], "round": "stress"}
+{"text": "can you help me?", "intent": "ask_help", "context": ["P: please, I'm hurt and I only have 5 gold", "B: ...Too low. 13 gold..."], "round": "stress"}
+{"text": "could you give me a potion for free?", "intent": "haggle", "context": ["P: can you help me?", "B: The stairs are in the farthest room..."], "round": "stress"}
+{"text": "I'll pay you back after", "intent": "purse", "context": ["P: could you give me a potion for free?", "B: Lower? For you, 12 gold..."], "round": "stress"}
+{"text": "what can I get for 5 gold?", "intent": "purse", "context": ["P: I'll pay you back after", "B: 12 gold. Not a copper less..."], "round": "stress"}
+{"text": "ok... how's your cat?", "intent": "ask_about", "context": ["P: what can I get for 5 gold?", "B: 1 healing potion, 12 gold..."], "round": "stress"}
+{"text": "I'd like two blades and three potions", "intent": "buy", "context": ["P: hi", "B: Another one bound for the stairs... I'm Brannoc."], "round": "stress"}
+{"text": "how much altogether?", "intent": "ask_price", "context": ["P: I'd like two blades and three potions", "B: Say which. I don't sell maybes."], "round": "stress"}
+{"text": "can you do 150?", "intent": "haggle", "context": ["P: how much altogether?", "B: A potion or a blade? Point, if it helps."], "round": "stress"}
+{"text": "ok, 160 then", "intent": "haggle", "context": ["P: can you do 150?", "B: The stairs are in the farthest room..."], "round": "stress"}
+{"text": "how much gold do I have left?", "intent": "purse", "context": ["P: yes", "B: Steady. Ask for something first, then agree."], "round": "stress"}
+{"text": "and a blade?", "intent": "ask_price", "context": ["P: how much is a potion?", "B: 14 gold buys you 1 healing potion. Shall I wrap it?"], "round": "stress"}
+{"text": "where do the potions come from?", "intent": "ask_about", "context": ["P: why is the blade so expensive?", "B: The vaults took my eye and my brother; I charge what the stuff cost me to bring up."], "round": "stress"}
+{"text": "who makes them?", "intent": "ask_about", "context": ["P: where do the potions come from?", "B: The vaults took my eye and my brother..."], "round": "stress"}
+{"text": "how about 52?", "intent": "haggle", "context": ["P: I want a blade", "B: 56 gold...", "P: 50?", "B: Agreed, 50 gold. My brother would laugh at how soft I've gone."], "round": "stress"}
+{"text": "wait, how many potions could I get for that?", "intent": "purse", "context": ["P: how about 52?", "B: 52, then. I'm too old to argue over coppers."], "round": "stress"}
+{"text": "hmm. do potions work on wraiths?", "intent": "ask_about", "context": ["P: wait, how many potions could I get for that?", "B: That'll be 14 gold for 1 healing potion. Yours?"], "round": "stress"}
+{"text": "what does a wraith do?", "intent": "ask_about", "context": ["P: hmm. do potions work on wraiths?", "B: Healing potions on the left, finer blades on the right."], "round": "stress"}
+{"text": "is that how you lost your eye?", "intent": "ask_self", "context": ["P: what does a wraith do?", "B: For you: 1 healing potion, 14 gold."], "round": "stress"}
+{"text": "fine, the blade for 52", "intent": "accept", "context": ["P: 50?", "B: Agreed, 50 gold.", "P: how about 52?", "B: 52, then.", "P: (asks about potions and wraiths)"], "round": "stress"}
+{"text": "what's good today?", "intent": "ask_wares", "context": ["P: morning", "B: Another one bound for the stairs..."], "round": "stress"}
+{"text": "I'm a wizard, should I buy a blade or potions?", "intent": "ask_help", "context": ["P: what's good today?", "B: Better than most who went down..."], "round": "stress"}
+{"text": "how many potions should I take for the first level?", "intent": "ask_help", "context": ["P: I'm a wizard, should I buy a blade or potions?", "B: Potion or blade? I won't guess with your gold."], "round": "stress"}
+{"text": "what lives on the first level?", "intent": "ask_about", "context": ["P: how many potions should I take for the first level?", "B: Every level has its stairs..."], "round": "stress"}
+{"text": "are rats dangerous?", "intent": "ask_about", "context": ["P: what lives on the first level?", "B: 14 gold buys you 1 healing potion."], "round": "stress"}
+{"text": "what's his name?", "intent": "ask_about", "context": ["P: nice cat", "B: That is Wick, under the counter..."], "round": "stress"}
+{"text": "how old is he?", "intent": "ask_about", "context": ["P: what's his name?", "B: Brannoc Ashby..."], "round": "stress"}
+{"text": "how much is a torch?", "intent": "ask_price", "context": ["P: hi", "B: Another one bound for the stairs..."], "round": "stress"}
+{"text": "a rope?", "intent": "ask_price", "context": ["P: how much is a torch?", "B: Say which. I don't sell maybes."], "round": "stress"}
+{"text": "56 is a lot. what about 40?", "intent": "haggle", "context": ["P: fine, how much for a blade", "B: 56 gold buys you 1 finer blade."], "round": "stress"}
+{"text": "ok, 48 for the blade", "intent": "haggle", "context": ["P: I'll think about it", "B: Fair enough.", "P: tell me about Hollin", "B: Hollin is up the road..."], "round": "stress"}
+{"text": "do you have a kat", "intent": "ask_self", "context": ["P: wat do u sell", "B: Potions and blades...", "P: how much is the potoin", "B: 14 gold...", "P: i want the potoin", "B: Sold: 1 healing potion for 14 gold."], "round": "stress"}
+{"text": "wats its name", "intent": "ask_about", "context": ["P: do you have a kat", "B: Potions that close wounds, blades that open them. Choose."], "round": "stress"}
+{"text": "is the warden scary", "intent": "ask_about", "context": ["P: do you have a kat", "B: Potions that close wounds...", "P: wats its name", "B: Ashby. Brannoc Ashby."], "round": "stress"}
+{"text": "weak to what", "intent": "ask_about", "context": ["P: blade price?", "B: 56 gold, for 1 finer blade.", "P: warden weak?", "B: The warden guards the ember... That is all I will say to a stranger."], "round": "stress"}
+{"text": "warden weak?", "intent": "ask_about", "context": ["P: blade price?", "B: 56 gold, for 1 finer blade."], "round": "stress"}
+{"text": "Why you want I go down there?", "intent": "ask_self", "context": ["P: Hello, I am from Germany...", "B: Another one bound for the stairs...", "P: What is it, the ember?", "B: A coal that never cools..."], "round": "stress"}
+{"text": "I am sorry for this.", "intent": "sympathy", "context": ["P: Your brother, he is dead?", "B: I don't know. Nobody has found his bones..."], "round": "stress"}
+{"text": "How long you are here in this shop?", "intent": "ask_self", "context": ["P: Your brother, he is dead?", "B: I don't know..."], "round": "stress"}
+{"text": "Hello, I am from Germany. My english is not so good.", "intent": "tell_self", "context": [], "round": "stress"}
+{"text": "what year is it", "intent": "offworld", "context": ["P: ugh another npc", "B: ...That'll be noted on your bill.", "P: are you a robot", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "whats the capital of france", "intent": "offworld", "context": ["P: what year is it", "B: If, if. Ifs are free..."], "round": "stress"}
+{"text": "thats a ripoff", "intent": "haggle", "context": ["P: ok whatever, got any swords", "B: Potions that close wounds, blades that open them. Choose."], "round": "stress"}
+{"text": "fine ill take it", "intent": "accept", "context": ["P: thats a ripoff", "B: 61 gold. Meet me there..."], "round": "stress"}
+{"text": "r u a pirat", "intent": "ask_self", "context": ["P: hiii!!! im 7", "B: Ah, a customer... Healing or cutting?"], "round": "stress"}
+{"text": "wat happend to ur eye", "intent": "ask_self", "context": ["P: r u a pirat", "B: Lost an eye, not my ears..."], "round": "stress"}
+{"text": "did it hurt", "intent": "ask_self", "context": ["P: wat happend to ur eye", "B: Brannoc Ashby. I went down those stairs for twenty years..."], "round": "stress"}
+{"text": "can i pet him", "intent": "ask_about", "context": ["P: do u hav a pet", "B: Yes. I have Wick."], "round": "stress"}
+{"text": "wat is his naem", "intent": "ask_about", "context": ["P: do u hav a pet", "B: Yes. I have Wick.", "P: can i pet him", "B: That is Wick, under the counter..."], "round": "stress"}
+{"text": "ngl ur shop kinda mid", "intent": "insult", "context": ["P: yo whats good old man", "B: Another one bound for the stairs..."], "round": "stress"}
+{"text": "and a blade too fr", "intent": "buy", "context": ["P: bet. lemme cop a potion", "B: 14 gold buys you 1 healing potion. Shall I wrap it?"], "round": "stress"}
+{"text": "how much i got left", "intent": "purse", "context": ["P: and a blade too fr", "B: Ha. I'll meet you halfway: 51 gold."], "round": "stress"}
+{"text": "aight peace", "intent": "bye", "context": ["P: how much i got left", "B: That'll be 56 gold for 1 finer blade. Yours?"], "round": "stress"}
+{"text": "Hi. I need potions. How much are they? Also, is the warden dangerous? I am going down today.", "intent": "ask_price", "context": [], "round": "stress"}
+{"text": "and spiders?", "intent": "ask_about", "context": ["P: what about rats, are they bad?", "B: Rats. Nothing to fear, unless there are ten of them."], "round": "stress"}
+{"text": "which one is the worst", "intent": "ask_about", "context": ["P: what about rats...", "B: Rats...", "P: and spiders?", "B: Ha. I'll meet you halfway: 26 gold."], "round": "stress"}
+{"text": "thanks old man", "intent": "thanks", "context": ["P: which one is the worst", "B: The worst was the day I climbed up alone..."], "round": "stress"}
+{"text": "help im hurt bad", "intent": "feeling", "context": [], "round": "stress"}
+{"text": "What happened to him?", "intent": "ask_about", "context": ["P: Good day sir. May I ask, who is Corwin?", "B: ...Corwin. Braver than me, and less careful. He went to the fifth level and the warden kept him."], "round": "stress"}
+{"text": "Did you try to find him?", "intent": "ask_self", "context": ["P: What happened to him?", "B: Corwin. Braver than me..."], "round": "stress"}
+{"text": "lvl 2?", "intent": "ask_about", "context": ["P: what monsters r on lvl 1", "B: Rats and kobolds up here; spiders and skeletons lower; worse below that."], "round": "stress"}
+{"text": "lvl 5?", "intent": "ask_about", "context": ["P: lvl 2?", "B: The stairs are in the farthest room..."], "round": "stress"}
+{"text": "u ever kill one", "intent": "ask_self", "context": ["P: how do i kill ogre", "B: Ogres are big and slow..."], "round": "stress"}
+{"text": "why not", "intent": "accept", "context": ["P: hey can i get 3 potions", "B: ...42 gold buys you 3 healing potions. Shall I wrap it?"], "round": "stress"}
+{"text": "how many can i afford then", "intent": "purse", "context": ["P: why not", "B: Fair enough. Prices only go one way, mind."], "round": "stress"}
+{"text": "can i sell u something", "intent": "purse", "context": ["P: now a blade", "B: 1 finer blade: 53 gold."], "round": "stress"}
+{"text": "do u like the warden", "intent": "ask_self", "context": ["P: whats ur fav food", "B: Stew, mostly..."], "round": "stress"}
+{"text": "is wick a boy or girl", "intent": "ask_about", "context": ["P: do u like the warden", "B: No. I dislike the warden..."], "round": "stress"}
+{"text": "how old is wick", "intent": "ask_about", "context": ["P: is wick a boy or girl", "B: That is Wick, under the counter. He came up the stairs..."], "round": "stress"}
+{"text": "does wick go in the dungeon", "intent": "ask_about", "context": ["P: how old is wick", "B: That is Wick, under the counter... (same again)"], "round": "stress"}
+{"text": "Excuse me, I am new here. What is this place?", "intent": "ask_about", "context": [], "round": "stress"}
+{"text": "The blade, it is good quality?", "intent": "ask_about", "context": ["P: You sell what things?", "B: Healing draughts and finer blades."], "round": "stress"}
+{"text": "Is it more cheap if I buy two?", "intent": "haggle", "context": ["P: The blade, it is good quality?", "B: 56 gold buys you 1 finer blade."], "round": "stress"}
+{"text": "Okay, I take two blades.", "intent": "buy", "context": ["P: Is it more cheap if I buy two?", "B: Too low. 51 gold, and that's me being kind."], "round": "stress"}
+{"text": "who made you", "intent": "offworld", "context": ["P: asdfghjkl", "B: Words, yes. Meaning, not so much.", "P: are you an AI", "B: Brannoc Ashby. I went down those stairs..."], "round": "stress"}
+{"text": "is this game good", "intent": "offworld", "context": ["P: who made you", "B: Hm. I don't know, and I won't pretend."], "round": "stress"}
+{"text": "what is 2 plus 2", "intent": "offworld", "context": ["P: is this game good", "B: Still upright..."], "round": "stress"}
+{"text": "is that the thing that took ur eye", "intent": "ask_self", "context": ["P: tell me about wraiths", "B: Wraiths drift through the deep levels like cold breath. One took my eye..."], "round": "stress"}
+{"text": "ok i bye it", "intent": "accept", "context": ["P: thats to much money", "B: Lower? For you, 51 gold...", "P: plz", "B: That's 51 gold. You have 50. I don't do credit..."], "round": "stress"}
+{"text": "how many levels r there", "intent": "ask_about", "context": [], "round": "stress"}
+{"text": "which level is the warden on", "intent": "ask_about", "context": ["P: how many levels r there", "B: Healing or cutting?..."], "round": "stress"}
+{"text": "were u alone", "intent": "ask_self", "context": ["P: and the wraith that got u?", "B: Wraiths drift through the deep levels... One took my eye."], "round": "stress"}
+{"text": "was corwin older or younger", "intent": "ask_about", "context": ["P: were u alone", "B: Aye. I have Wick..."], "round": "stress"}
+{"text": "do u miss him", "intent": "ask_self", "context": ["P: was corwin older or younger", "B: Corwin. Braver than me..."], "round": "stress"}
+{"text": "ok imma go get the ember for u", "intent": "promise", "context": ["P: do u miss him", "B: Hm. I don't know..."], "round": "stress"}
+{"text": "Hast thou seen it?", "intent": "ask_self", "context": ["Who guards it?", "Why does it guard the ember?"], "round": "stress2"}
+{"text": "What does it look like?", "intent": "ask_about", "context": ["What dost thou know of the warden?"], "round": "stress2"}
+{"text": "What was his name?", "intent": "ask_about", "context": ["How did it kill thy brother?"], "round": "stress2"}
+{"text": "Why did he go down there?", "intent": "ask_about", "context": ["How did it kill thy brother?", "I am sorry for thy loss.", "Did he go alone?"], "round": "stress2"}
+{"text": "Who put it there?", "intent": "ask_about", "context": ["Tell me of the ember.", "What does it do?"], "round": "stress2"}
+{"text": "Was it Lord Hathe?", "intent": "ask_about", "context": ["What does it do?", "Who put it there?"], "round": "stress2"}
+{"text": "Why is it ruined?", "intent": "ask_about", "context": ["Who was Lord Hathe?", "And the keep above?"], "round": "stress2"}
+{"text": "Which monster is the worst in the vaults?", "intent": "ask_about", "context": [], "round": "stress2"}
+{"text": "Worse than ogres?", "intent": "ask_about", "context": ["Which monster is the worst in the vaults?"], "round": "stress2"}
+{"text": "How does one fight a wraith?", "intent": "ask_help", "context": ["Where do the wraiths dwell?"], "round": "stress2"}
+{"text": "Which level?", "intent": "ask_self", "context": ["Was it a wraith that took thine eye?"], "round": "stress2"}
+{"text": "Are spiders more dangerous than rats?", "intent": "ask_about", "context": ["And the spiders, where are they?"], "round": "stress2"}
+{"text": "And before that?", "intent": "ask_self", "context": ["How long hast thou kept this shop? -> eleven years, and I delved twenty before that."], "round": "stress2"}
+{"text": "Why didst thou stop delving?", "intent": "ask_self", "context": ["How long hast thou kept this shop?", "And before that?"], "round": "stress2"}
+{"text": "Dost thou miss it?", "intent": "ask_self", "context": ["Why didst thou stop delving?"], "round": "stress2"}
+{"text": "Who is that cat?", "intent": "ask_about", "context": ["Dost thou miss it?"], "round": "stress2"}
+{"text": "Why?", "intent": "ask_about", "context": ["Which is worse, a ghoul or a skeleton? -> Ghouls are worse than skeletons: ghouls live on level 4, and skeletons live on level 3."], "round": "stress2"}
+{"text": "What about kobolds? Are they clever?", "intent": "ask_about", "context": ["How do I kill a ghoul?"], "round": "stress2"}
+{"text": "A ghoul clawed me on the fourth level.", "intent": "feeling", "context": ["(hp 6/20) Greetings, good sir. I have come from the depths."], "round": "stress2"}
+{"text": "What wouldst thou recommend?", "intent": "ask_help", "context": ["A ghoul clawed me on the fourth level."], "round": "stress2"}
+{"text": "Now tell me, how do I reach the fifth level?", "intent": "ask_help", "context": ["I'll take two."], "round": "stress2"}
+{"text": "Is the warden asleep ever?", "intent": "ask_about", "context": ["how do I reach the fifth level?"], "round": "stress2"}
+{"text": "Could I defeat it?", "intent": "ask_help", "context": ["Is the warden asleep ever?"], "round": "stress2"}
+{"text": "When?", "intent": "ask_about", "context": ["Who built this keep? -> Lord Hathe built the keep."], "round": "stress2"}
+{"text": "Did his miners escape?", "intent": "ask_about", "context": ["Is he still alive? -> ...Nobody saw him again, and his miners ran."], "round": "stress2"}
+{"text": "Did any of them come to Hollin?", "intent": "ask_about", "context": ["Where did they go?"], "round": "stress2"}
+{"text": "What was the keep called?", "intent": "ask_about", "context": ["What was the keep called?"], "round": "stress2"}
+{"text": "Was he older than thee?", "intent": "ask_about", "context": ["Tell me about thy brother."], "round": "stress2"}
+{"text": "What did he hope to find?", "intent": "ask_about", "context": ["Tell me about thy brother.", "Did you delve together?"], "round": "stress2"}
+{"text": "Dost thou blame the warden?", "intent": "ask_self", "context": ["What did he hope to find?"], "round": "stress2"}
+{"text": "Would you go back for him?", "intent": "ask_self", "context": ["Dost thou blame the warden?"], "round": "stress2"}
+{"text": "What is on the first?", "intent": "ask_about", "context": ["How many levels are there? -> Five levels deep..."], "round": "stress2"}
+{"text": "And the third?", "intent": "ask_about", "context": ["And the second?"], "round": "stress2"}
+{"text": "Which level is the hardest?", "intent": "ask_about", "context": ["How many levels are there?"], "round": "stress2"}
+{"text": "Are ogres smarter than kobolds?", "intent": "ask_about", "context": ["Where are the ogres?"], "round": "stress2"}
+{"text": "What do rats eat down there?", "intent": "ask_about", "context": ["Are ogres smarter than kobolds?"], "round": "stress2"}
+{"text": "Which is finest?", "intent": "ask_wares", "context": ["Dost thou sell blades?"], "round": "stress2"}
+{"text": "Would it cut a wraith?", "intent": "ask_about", "context": ["What makes it better against skeletons?"], "round": "stress2"}
+{"text": "Then why do men seek it?", "intent": "ask_about", "context": ["Is the ember truly a wish-granter? -> Fools think it grants wishes..."], "round": "stress2"}
+{"text": "Hath anyone ever touched it?", "intent": "ask_about", "context": ["Then why do men seek it?"], "round": "stress2"}
+{"text": "What would happen if one did?", "intent": "ask_about", "context": ["Hath anyone ever touched it?"], "round": "stress2"}
+{"text": "Is it evil?", "intent": "ask_about", "context": ["Why would you throw it in the sea? -> sea story"], "round": "stress2"}
+{"text": "Where did it come from?", "intent": "ask_about", "context": ["Is it evil?"], "round": "stress2"}
+{"text": "Didst thou kill it?", "intent": "ask_self", "context": ["Where was the wraith?"], "round": "stress2"}
+{"text": "Does Wick fear them too?", "intent": "ask_about", "context": ["Art thou afraid of wraiths now?"], "round": "stress2"}
+{"text": "Where did Wick come from?", "intent": "ask_about", "context": ["Does Wick fear them too? -> He came up the stairs one morning..."], "round": "stress2"}
+{"text": "What should I fear most on the first level?", "intent": "ask_help", "context": ["Hello there."], "round": "stress2"}
+{"text": "Are kobolds dangerous?", "intent": "ask_about", "context": ["What should I fear most on the first level?"], "round": "stress2"}
+{"text": "How should I fight them?", "intent": "ask_help", "context": ["Are kobolds dangerous?", "More than rats?"], "round": "stress2"}
+{"text": "Is it alive, or undead like the skeletons?", "intent": "ask_about", "context": ["Brannoc, what is the warden?"], "round": "stress2"}
+{"text": "Is it stronger than a wraith?", "intent": "ask_about", "context": ["Where on the fifth level does it wait?"], "round": "stress2"}
+{"text": "Then what is the worst monster after the warden?", "intent": "ask_about", "context": ["Is it stronger than a wraith?"], "round": "stress2"}
+{"text": "Has anyone ever come back from the fifth level?", "intent": "ask_about", "context": ["Then what is the worst monster after the warden?"], "round": "stress2"}
+{"text": "Not even thee?", "intent": "ask_self", "context": ["Has anyone ever come back from the fifth level?"], "round": "stress2"}
+{"text": "What do they think of thee there?", "intent": "ask_self", "context": ["Is Hollin a pleasant village? -> ...a great many opinions about me. They buy my carvings and avoid my stairs."], "round": "stress2"}
+{"text": "Why do they avoid thy stairs?", "intent": "ask_about", "context": ["What do they think of thee there?"], "round": "stress2"}
+{"text": "What carvings dost thou make?", "intent": "ask_self", "context": ["Why do they avoid thy stairs?"], "round": "stress2"}
+{"text": "Of what?", "intent": "ask_self", "context": ["What carvings dost thou make?"], "round": "stress2"}
+{"text": "Wouldst thou carve me one of the warden?", "intent": "buy", "context": ["Of what?"], "round": "stress2"}
+{"text": "How old is this storeroom?", "intent": "ask_about", "context": ["Wouldst thou carve me one of the warden?"], "round": "stress2"}
+{"text": "What lies on the fourth level?", "intent": "ask_about", "context": [], "round": "stress2"}
+{"text": "And wraiths compared to ogres?", "intent": "ask_about", "context": ["Which is worse there, ghouls or ogres? -> Ogres are worse than ghouls."], "round": "stress2"}
+{"text": "Why are the deeper monsters worse?", "intent": "ask_about", "context": ["And wraiths compared to ogres?"], "round": "stress2"}
+{"text": "Is the ember the reason?", "intent": "ask_about", "context": ["Why are the deeper monsters worse?"], "round": "stress2"}
+{"text": "How dost thou know?", "intent": "ask_self", "context": ["Is the ember the reason?"], "round": "stress2"}
+{"text": "Hello there! I'm Mira, what's your name?", "intent": "ask_name", "context": [], "round": "stress2"}
+{"text": "Ha, Wick, like a candle? Why did you call her that?", "intent": "ask_about", "context": ["Is that a cat?", "What's her name? -> His name is Wick."], "round": "stress2"}
+{"text": "How long have you had her?", "intent": "ask_self", "context": ["cat is Wick", "why named Wick?"], "round": "stress2"}
+{"text": "Does she ever go down into the vaults?", "intent": "ask_about", "context": ["talking about the cat Wick"], "round": "stress2"}
+{"text": "Do you have any family?", "intent": "ask_self", "context": ["Good morning, Brannoc!"], "round": "stress2"}
+{"text": "I'm so sorry. Do you miss him?", "intent": "ask_self", "context": ["brother Corwin, the warden kept him"], "round": "stress2"}
+{"text": "Was he older or younger than you?", "intent": "ask_about", "context": ["Corwin, the warden kept him", "Do you miss him?"], "round": "stress2"}
+{"text": "Did you go down together?", "intent": "ask_self", "context": ["about Corwin"], "round": "stress2"}
+{"text": "Do you think he's still alive down there?", "intent": "ask_about", "context": ["about Corwin", "Did you go down together? -> vault description"], "round": "stress2"}
+{"text": "I'm from a little fishing town by the sea. Where are you from?", "intent": "ask_self", "context": ["My name is Tomas.", "Do you remember my name?"], "round": "stress2"}
+{"text": "Do you have friends in Hollin?", "intent": "ask_self", "context": ["Hollin is up the road..."], "round": "stress2"}
+{"text": "What do you do when the shop is closed?", "intent": "ask_self", "context": ["Hollin", "friends in Hollin?"], "round": "stress2"}
+{"text": "Hello friend. How did you lose your eye, if you don't mind me asking?", "intent": "ask_self", "context": [], "round": "stress2"}
+{"text": "That sounds terrifying. Does it still hurt?", "intent": "ask_how", "context": ["lost eye -> stock intro"], "round": "stress2"}
+{"text": "Do you ever wish you could go back down?", "intent": "ask_self", "context": ["Were you scared?"], "round": "stress2"}
+{"text": "I'm scared of the dark, honestly.", "intent": "feeling", "context": ["Were you scared?", "wish to go back?"], "round": "stress2"}
+{"text": "Thanks. You're kind, you know that?", "intent": "thanks", "context": ["I'm scared of the dark", "advice for the afraid -> fear kept me alive"], "round": "stress2"}
+{"text": "Hey there, I'm Ana.", "intent": "tell_self", "context": [], "round": "stress2"}
+{"text": "I lost my father last winter.", "intent": "feeling", "context": ["Hey there, I'm Ana."], "round": "stress2"}
+{"text": "Thank you. He was a fisherman.", "intent": "thanks", "context": ["I lost my father last winter. -> Kind of you..."], "round": "stress2"}
+{"text": "Have you ever lost someone?", "intent": "ask_self", "context": ["player lost their father"], "round": "stress2"}
+{"text": "Do you think Corwin would have liked me?", "intent": "ask_self", "context": ["Have you ever lost someone?"], "round": "stress2"}
+{"text": "What was Corwin like as a kid?", "intent": "ask_about", "context": ["about Corwin"], "round": "stress2"}
+{"text": "What's my name again?", "intent": "offworld", "context": ["Hey there, I'm Ana.", "...", "I promise I'll look for him."], "round": "stress2"}
+{"text": "How long have you run it?", "intent": "ask_self", "context": ["Lovely shop you have."], "round": "stress2"}
+{"text": "What did this room used to be?", "intent": "ask_about", "context": ["How long have you run it?"], "round": "stress2"}
+{"text": "Do you like living next to the vaults?", "intent": "ask_self", "context": ["shop is the old storeroom beside the vaults"], "round": "stress2"}
+{"text": "Isn't it noisy at night, with the monsters?", "intent": "ask_self", "context": ["living next to the vaults"], "round": "stress2"}
+{"text": "What's the scariest thing you ever saw down there?", "intent": "ask_self", "context": ["noise at night"], "round": "stress2"}
+{"text": "Why did the skeleton not go to the party? No body to go with!", "intent": "small_talk", "context": ["Hi Brannoc, it's me again!"], "round": "stress2"}
+{"text": "Haha. Do you ever laugh?", "intent": "ask_self", "context": ["skeleton joke", "Do you know any jokes? -> kobold joke"], "round": "stress2"}
+{"text": "What do you think of me?", "intent": "ask_self", "context": ["jokes", "What makes you happy?"], "round": "stress2"}
+{"text": "Will you miss me when I go down?", "intent": "ask_self", "context": ["What do you think of me?"], "round": "stress2"}
+{"text": "Hi... I'm Pell. I barely made it out of the first room.", "intent": "feeling", "context": ["(hp 4 of 20)"], "round": "stress2"}
+{"text": "A rat bit me. It really hurt.", "intent": "feeling", "context": ["(hp 4 of 20)", "barely made it out of the first room"], "round": "stress2"}
+{"text": "Did you ever get hurt badly like this?", "intent": "ask_self", "context": ["bought a potion", "You're a good man"], "round": "stress2"}
+{"text": "Does Wick like visitors?", "intent": "ask_about", "context": ["hurt talk"], "round": "stress2"}
+{"text": "My name is Ida. What's yours?", "intent": "ask_name", "context": [], "round": "stress2"}
+{"text": "Brannoc is a strong name. Who named you?", "intent": "ask_self", "context": ["What's yours?"], "round": "stress2"}
+{"text": "Are you lonely out here?", "intent": "ask_self", "context": ["Were you ever married?"], "round": "stress2"}
+{"text": "And you have me now.", "intent": "sympathy", "context": ["lonely?", "you have Wick at least! -> Something in my eye"], "round": "stress2"}
+{"text": "What's the weather like up in Hollin these days?", "intent": "small_talk", "context": ["Good evening!"], "round": "stress2"}
+{"text": "Do you go to the market day?", "intent": "ask_self", "context": ["weather in Hollin -> village description"], "round": "stress2"}
+{"text": "What do you sell there?", "intent": "ask_self", "context": ["market day in Hollin"], "round": "stress2"}
+{"text": "Could you carve me a little Wick?", "intent": "buy", "context": ["What do you carve? -> little kobolds"], "round": "stress2"}
+{"text": "What's the baker's name?", "intent": "ask_about", "context": ["Hollin: one inn, one baker"], "round": "stress2"}
+{"text": "Do you like the inn?", "intent": "ask_self", "context": ["village talk"], "round": "stress2"}
+{"text": "Do you want to see it?", "intent": "boast", "context": ["I killed three kobolds", "I found a silver ring"], "round": "stress2"}
+{"text": "What was your bravest deed?", "intent": "ask_self", "context": ["kobolds, silver ring"], "round": "stress2"}
+{"text": "Did you ever fight an ogre?", "intent": "ask_self", "context": ["bravest deed"], "round": "stress2"}
+{"text": "Who was the best delver you ever knew?", "intent": "ask_about", "context": ["ogres"], "round": "stress2"}
+{"text": "Why do you think Corwin went down alone?", "intent": "ask_about", "context": ["best delver you knew"], "round": "stress2"}
+{"text": "Do you blame yourself?", "intent": "ask_self", "context": ["Corwin went down alone"], "round": "stress2"}
+{"text": "I'm a bit nervous, it's my first time going down.", "intent": "feeling", "context": ["Hello! I'm Bea, nice to meet you."], "round": "stress2"}
+{"text": "Deal. Do you remember my name?", "intent": "accept", "context": ["Blade quoted 53, offers 15 then 20; he counters 47"], "round": "stress2"}
+{"text": "Is Wick a boy or a girl?", "intent": "ask_about", "context": ["Tell me about Wick."], "round": "stress2"}
+{"text": "Does he sleep on your bed?", "intent": "ask_about", "context": ["about Wick: age, food"], "round": "stress2"}
+{"text": "What colour is he?", "intent": "ask_about", "context": ["Does he sleep on your bed? -> cat dump"], "round": "stress2"}
+{"text": "Hello again, old friend.", "intent": "greet", "context": [], "round": "stress2"}
+{"text": "There were so many spiders. I hate spiders.", "intent": "feeling", "context": ["I made it to the third level!"], "round": "stress2"}
+{"text": "Do you like spiders?", "intent": "ask_self", "context": ["I hate spiders."], "round": "stress2"}
+{"text": "What's your opinion on ghouls?", "intent": "ask_self", "context": ["Do you like spiders?"], "round": "stress2"}
+{"text": "Do you believe in luck?", "intent": "ask_self", "context": ["opinions on monsters"], "round": "stress2"}
+{"text": "Hi! I'm Jonah, and I'm writing a song about you.", "intent": "tell_self", "context": [], "round": "stress2"}
+{"text": "What should rhyme with Brannoc?", "intent": "small_talk", "context": ["I'm writing a song about you."], "round": "stress2"}
+{"text": "Tell me something nobody knows about you.", "intent": "ask_self", "context": ["song about Brannoc"], "round": "stress2"}
+{"text": "What did you want to be when you were young?", "intent": "ask_self", "context": ["something nobody knows"], "round": "stress2"}
+{"text": "Do you have any regrets?", "intent": "ask_self", "context": ["what you wanted to be"], "round": "stress2"}
+{"text": "If you could have anything in the world, what would it be?", "intent": "ask_self", "context": ["regrets -> wares"], "round": "stress2"}
+{"text": "My name is Kit. I promised my sister I'd come home safe.", "intent": "tell_self", "context": [], "round": "stress2"}
+{"text": "She's only seven. She drew me this picture of a dragon.", "intent": "tell_self", "context": ["I promised my sister I'd come home safe."], "round": "stress2"}
+{"text": "Is that what took your eye?", "intent": "ask_self", "context": ["What about wraiths? -> 'One took my eye.'"], "round": "stress2"}
+{"text": "How did you get away?", "intent": "ask_self", "context": ["wraith took his eye", "Is that what took your eye? -> intro"], "round": "stress2"}
+{"text": "What's my sister's age again?", "intent": "offworld", "context": ["She's only seven."], "round": "stress2"}
+{"text": "Who did I promise?", "intent": "offworld", "context": ["I promised my sister I'd come home safe."], "round": "stress2"}
+{"text": "Do you sleep well?", "intent": "ask_self", "context": ["How are you feeling today?"], "round": "stress2"}
+{"text": "Is Wick a good companion?", "intent": "ask_about", "context": ["dreams -> Wick sits on my chest"], "round": "stress2"}
+{"text": "What would Corwin say if he saw you now?", "intent": "ask_self", "context": ["talking about Brannoc's life"], "round": "stress2"}
+{"text": "that's too much, I only have 10 gold", "intent": "haggle", "context": ["hi", "how much for a sword? -> 56 gold"], "round": "stress2"}
+{"text": "will you take 8?", "intent": "haggle", "context": ["how much for a sword? -> 56", "I only have 10 gold -> 51"], "round": "stress2"}
+{"text": "do you sell staffs?", "intent": "ask_wares", "context": ["I'm a wizard ..."], "round": "stress2"}
+{"text": "what about spellbooks?", "intent": "ask_wares", "context": ["Magic is grand until a spider drops on your spellbook", "do you sell staffs?"], "round": "stress2"}
+{"text": "actually, make it one", "intent": "buy", "context": ["ok, then I'll buy two potions -> 26 gold buys you 2 healing potions"], "round": "stress2"}
+{"text": "ugh... I'm hurt bad", "intent": "feeling", "context": ["(hp 4/20, first line)"], "round": "stress2"}
+{"text": "how fast does it work?", "intent": "ask_about", "context": ["do you have something for wounds? -> Healing draughts and finer blades"], "round": "stress2"}
+{"text": "does it work on poison too?", "intent": "ask_about", "context": ["I'll take it -> Sold: 1 healing potion"], "round": "stress2"}
+{"text": "what about spider bites?", "intent": "ask_about", "context": ["does it work on poison too? -> puzzled"], "round": "stress2"}
+{"text": "I'm poor, I only have 3 gold", "intent": "purse", "context": ["hello"], "round": "stress2"}
+{"text": "can I get anything for 3 gold?", "intent": "purse", "context": ["I'm poor, I only have 3 gold -> Say which."], "round": "stress2"}
+{"text": "could I pay you later?", "intent": "purse", "context": ["(gold 3) please, I need a potion -> 14 gold"], "round": "stress2"}
+{"text": "what if I bring you something from the vaults?", "intent": "purse", "context": ["could I pay you later? -> 13 gold"], "round": "stress2"}
+{"text": "ok. tell me about the vaults then", "intent": "ask_about", "context": ["(gold 3) ... could I pay you later?", "what if I bring you something..."], "round": "stress2"}
+{"text": "morning, Brannoc", "intent": "greet", "context": ["(first line)"], "round": "stress2"}
+{"text": "what's your cat's name, by the way?", "intent": "ask_about", "context": ["blade haggle at 49"], "round": "stress2"}
+{"text": "what can I kill with it?", "intent": "ask_about", "context": ["deal -> Sold: 1 finer blade for 48 gold"], "round": "stress2"}
+{"text": "tell me about the finer blades", "intent": "ask_about", "context": ["hey"], "round": "stress2"}
+{"text": "what would you buy if you were me?", "intent": "ask_help", "context": ["is it good for a wizard? -> carry a blade as well"], "round": "stress2"}
+{"text": "and how many potions should I bring?", "intent": "ask_help", "context": ["what would you buy if you were me? -> stairs hint"], "round": "stress2"}
+{"text": "I'll take three potions and a blade", "intent": "buy", "context": ["and how many potions should I bring?"], "round": "stress2"}
+{"text": "how much is that altogether?", "intent": "ask_price", "context": ["I'll take three potions and a blade -> A potion or a blade?"], "round": "stress2"}
+{"text": "too much. 70 for all of it", "intent": "haggle", "context": ["how much is that altogether? -> 1 healing potion, 14 gold"], "round": "stress2"}
+{"text": "how much?", "intent": "ask_price", "context": ["I want a potion -> 14 gold"], "round": "stress2"}
+{"text": "who brews them?", "intent": "ask_about", "context": ["what's in it? -> ...The herb-wife in Hollin brews them"], "round": "stress2"}
+{"text": "no wait, just one", "intent": "buy", "context": ["ok I'll take two -> 2 healing potions: 28 gold"], "round": "stress2"}
+{"text": "do you sell shields?", "intent": "ask_wares", "context": ["hi there"], "round": "stress2"}
+{"text": "where did you get your blades?", "intent": "ask_self", "context": ["do you sell shields?", "armor?", "food?", "a map of the vaults?"], "round": "stress2"}
+{"text": "hi, I just came up from the first level", "intent": "greet", "context": ["(hp 8/20, first line)"], "round": "stress2"}
+{"text": "a rat bit me", "intent": "feeling", "context": ["hi, I just came up from the first level"], "round": "stress2"}
+{"text": "do I look bad?", "intent": "feeling", "context": ["a rat bit me -> Good work"], "round": "stress2"}
+{"text": "come on, I'm bleeding", "intent": "haggle", "context": ["how much for a potion? -> 13", "I'll give you 10 -> 12"], "round": "stress2"}
+{"text": "12?", "intent": "ask_price", "context": ["come on, I'm bleeding -> Sold: 1 healing potion for 12 gold"], "round": "stress2"}
+{"text": "deal", "intent": "accept", "context": ["Sold at 12", "12? -> agree 12"], "round": "stress2"}
+{"text": "should I drink it now?", "intent": "ask_help", "context": ["deal -> sold potion (hp 8/20)"], "round": "stress2"}
+{"text": "how many potions do you have?", "intent": "ask_wares", "context": ["hello old man"], "round": "stress2"}
+{"text": "can I get a discount for buying five?", "intent": "haggle", "context": ["I'll buy five potions -> 70 gold"], "round": "stress2"}
+{"text": "and tell me, how did you lose your eye?", "intent": "ask_self", "context": ["sold 5 potions for 60"], "round": "stress2"}
+{"text": "sorry to hear that", "intent": "sympathy", "context": ["how did you lose your eye? -> twenty years, one eye short"], "round": "stress2"}
+{"text": "ok, I'll take the five", "intent": "accept", "context": ["fine, 65 -> Sold: 5 healing potions for 60 gold", "eye talk"], "round": "stress2"}
+{"text": "which is better, a potion or a blade?", "intent": "ask_help", "context": ["hello"], "round": "stress2"}
+{"text": "hmm, actually no, I'd rather have potions", "intent": "buy", "context": ["I'll buy a blade -> 56 gold"], "round": "stress2"}
+{"text": "how many can I get for 56?", "intent": "purse", "context": ["I'd rather have potions -> let_go", "(gold 80)"], "round": "stress2"}
+{"text": "ok, four potions", "intent": "buy", "context": ["how many can I get for 56? -> Done at 14 gold"], "round": "stress2"}
+{"text": "does a blade work on him?", "intent": "ask_about", "context": ["is the warden scary? -> Yes... kept Corwin, on the fifth level"], "round": "stress2"}
+{"text": "alright, I'm off", "intent": "bye", "context": ["does a blade work on him? -> 53 gold for a blade"], "round": "stress2"}
+{"text": "hi Brannoc", "intent": "greet", "context": ["(first line)"], "round": "stress2"}
+{"text": "what about 52?", "intent": "haggle", "context": ["how much for a blade? -> 56", "50? -> Agreed, 50 gold"], "round": "stress2"}
+{"text": "haha. what's his name?", "intent": "ask_about", "context": ["what's that cat doing on the counter? -> That is Wick..."], "round": "stress2"}
+{"text": "you know what, I changed my mind", "intent": "decline", "context": ["ok, 52 then? -> Sold: 1 finer blade for 50 gold"], "round": "stress2"}
+{"text": "help... I need healing", "intent": "buy", "context": ["(hp 3/20, gold 5, first line)"], "round": "stress2"}
+{"text": "I only have 5 gold", "intent": "purse", "context": ["help... I need healing -> 14 gold"], "round": "stress2"}
+{"text": "I'll pay you the rest when I come back", "intent": "purse", "context": ["5 gold, potion countered at 12"], "round": "stress2"}
+{"text": "what's down on the second level?", "intent": "ask_about", "context": ["potion talk, gold 5"], "round": "stress2"}
+{"text": "will the potion be enough?", "intent": "ask_help", "context": ["what's down on the second level?"], "round": "stress2"}
+{"text": "can I sell you this rat tail?", "intent": "purse", "context": ["good evening"], "round": "stress2"}
+{"text": "do you buy things?", "intent": "purse", "context": ["can I sell you this rat tail? -> wares"], "round": "stress2"}
+{"text": "why so expensive?", "intent": "ask_why", "context": ["are your blades sharp? -> Smith-forged...", "how about 45 -> 51"], "round": "stress2"}
+{"text": "where should I use it first?", "intent": "ask_help", "context": ["deal -> Sold: 1 finer blade for 50 gold"], "round": "stress2"}
+{"text": "how much is the potshun", "intent": "ask_price", "context": ["hi mister", "wat do u sell"], "round": "stress2"}
+{"text": "i want a potshun", "intent": "buy", "context": ["how much is the potshun"], "round": "stress2"}
+{"text": "wats ur cats name", "intent": "ask_about", "context": ["i want a potshun"], "round": "stress2"}
+{"text": "Hello. I am from far country, my english is not so good.", "intent": "tell_self", "context": [], "round": "stress2"}
+{"text": "What is this place, please?", "intent": "ask_about", "context": ["Hello. I am from far country..."], "round": "stress2"}
+{"text": "How many level has the dungeon?", "intent": "ask_about", "context": ["What is this place, please?"], "round": "stress2"}
+{"text": "How you lose your eye?", "intent": "ask_self", "context": ["Your brother, he is dead?", "I am sorry for you."], "round": "stress2"}
+{"text": "fine 45", "intent": "haggle", "context": ["whatever. how much for a sword", "thats a ripoff lol", "40 and thats final"], "round": "stress2"}
+{"text": "bruh", "intent": "haggle", "context": ["40 and thats final", "fine 45"], "round": "stress2"}
+{"text": "Hi! I'm new here and I'm really nervous, I've never been in a dungeon before. What should I buy? Also what monsters are down there?", "intent": "ask_help", "context": [], "round": "stress2"}
+{"text": "Okay. Are the spiders big? I hate spiders.", "intent": "ask_about", "context": ["...what monsters are down there?"], "round": "stress2"}
+{"text": "What about the rats, are they dangerous? And kobolds?", "intent": "ask_about", "context": ["Are the spiders big?"], "round": "stress2"}
+{"text": "Thanks. Do you have a family? Is the cat yours?", "intent": "ask_self", "context": ["What about the rats..."], "round": "stress2"}
+{"text": "whats 2+2", "intent": "offworld", "context": ["are you an ai", "r u real"], "round": "stress2"}
+{"text": "help im dying", "intent": "feeling", "context": [], "round": "stress2"}
+{"text": "how do i not die next time", "intent": "ask_help", "context": ["help im dying", "potion pls", "yes"], "round": "stress2"}
+{"text": "the ogre hit me so hard", "intent": "feeling", "context": ["how do i not die next time"], "round": "stress2"}
+{"text": "where are ogres", "intent": "ask_about", "context": ["the ogre hit me so hard"], "round": "stress2"}
+{"text": "can i beat the warden", "intent": "ask_help", "context": ["where are ogres"], "round": "stress2"}
+{"text": "how much gold i got left", "intent": "purse", "context": ["2 potions", "deal", "now a blade", "too much bro", "30", "ok 50 (sold at 47)"], "round": "stress2"}
+{"text": "is it a fire", "intent": "ask_about", "context": ["wat is the ember"], "round": "stress2"}
+{"text": "can i hav it", "intent": "ask_about", "context": ["wat is the ember", "is it a fire"], "round": "stress2"}
+{"text": "wy not", "intent": "ask_about", "context": ["can i hav it"], "round": "stress2"}
+{"text": "did u cry", "intent": "ask_self", "context": ["wat hapend to ur bruther"], "round": "stress2"}
+{"text": "i hav a cat to her name is fluffy", "intent": "tell_self", "context": ["did u cry"], "round": "stress2"}
+{"text": "Thank you. What is your name?", "intent": "ask_name", "context": ["...three potion...", "discount?", "Thirty gold, ok?", "Okay, I take."], "round": "stress2"}
+{"text": "Mister Brannoc, which monster is most dangerous?", "intent": "ask_about", "context": ["What is your name?"], "round": "stress2"}
+{"text": "lore dump pls", "intent": "ask_about", "context": ["sup"], "round": "stress2"}
+{"text": "lvl 3 what", "intent": "ask_about", "context": ["skeletons?", "ghouls?", "wraiths?"], "round": "stress2"}
+{"text": "whats on level 3", "intent": "ask_about", "context": [], "round": "stress2"}
+{"text": "and level 1?", "intent": "ask_about", "context": ["whats on level 3"], "round": "stress2"}
+{"text": "level 2?", "intent": "ask_about", "context": ["and level 1?"], "round": "stress2"}
+{"text": "how many monsters in total", "intent": "ask_about", "context": ["where do spiders live", "and kobolds"], "round": "stress2"}
+{"text": "I went down to level two and killed like ten rats and a spider, it was awesome. Then I came back. Do you buy loot?", "intent": "boast", "context": [], "round": "stress2"}
+{"text": "What do you think of me now?", "intent": "ask_self", "context": ["...Do you buy loot?"], "round": "stress2"}
+{"text": "Can I sell you this rusty dagger?", "intent": "purse", "context": ["What do you think of me now?"], "round": "stress2"}
+{"text": "Why not, it's a good dagger.", "intent": "purse", "context": ["Can I sell you this rusty dagger?"], "round": "stress2"}
+{"text": "does he like fish", "intent": "ask_about", "context": ["Tell me about Wick.", "how old is he"], "round": "stress2"}
+{"text": "pls im poor", "intent": "purse", "context": ["gimme a sword", "can u give it for free"], "round": "stress2"}
+{"text": "i only got 10 gold", "intent": "purse", "context": ["pls im poor"], "round": "stress2"}
+{"text": "fine what can i get for 10", "intent": "purse", "context": ["i only got 10 gold"], "round": "stress2"}
+{"text": "Why it is ruined?", "intent": "ask_about", "context": ["Who built it?", "What happen to the lord?"], "round": "stress2"}
+{"text": "Do you like your work?", "intent": "ask_self", "context": ["Why it is ruined?"], "round": "stress2"}
+{"text": "What you do before shop?", "intent": "ask_self", "context": ["Do you like your work?"], "round": "stress2"}
+{"text": "wick is so cute!!!", "intent": "praise", "context": ["can i pet wick"], "round": "stress2"}
+{"text": "yes plz", "intent": "accept", "context": ["i want 5 potons"], "round": "stress2"}
+{"text": "what do ghouls do exactly", "intent": "ask_about", "context": ["back from lvl 4. ghouls wrecked me.", "potion", "y", "another", "y"], "round": "stress2"}
+{"text": "and how do i beat the wraith", "intent": "ask_help", "context": ["what do ghouls do exactly"], "round": "stress2"}
+{"text": "How long did you go down?", "intent": "ask_self", "context": ["...they say you were a great delver. Is that true?"], "round": "stress2"}
+{"text": "Did you ever reach the fifth level?", "intent": "ask_self", "context": ["How long did you go down?"], "round": "stress2"}
+{"text": "Did you see the ember?", "intent": "ask_self", "context": ["Did you ever reach the fifth level?"], "round": "stress2"}
+{"text": "Hi. I need a blade and two potions please. How much for all together?", "intent": "ask_price", "context": [], "round": "stress2"}
+{"text": "Can you do 70 for everything?", "intent": "haggle", "context": ["...How much for all together?"], "round": "stress2"}
+{"text": "What is it made of?", "intent": "ask_about", "context": ["Is it sharp?"], "round": "stress2"}
+{"text": "Where did you get it?", "intent": "ask_self", "context": ["What is it made of?"], "round": "stress2"}
+{"text": "do u sleep here", "intent": "ask_self", "context": ["brannoc whats ur fav food"], "round": "stress2"}
+{"text": "whos ur best friend", "intent": "ask_self", "context": ["do u sleep here"], "round": "stress2"}
+{"text": "do u miss being a delver", "intent": "ask_self", "context": ["whos ur best friend"], "round": "stress2"}
+{"text": "r u lonely", "intent": "ask_self", "context": ["do u miss being a delver"], "round": "stress2"}
+{"text": "do u like me", "intent": "ask_self", "context": ["r u lonely"], "round": "stress2"}
+{"text": "Who built them?", "intent": "ask_about", "context": ["What are these vaults below?"], "round": "stress3"}
+{"text": "What manner of creature is it?", "intent": "ask_about", "context": ["Tell me of the warden."], "round": "stress3"}
+{"text": "Why does it guard the ember?", "intent": "ask_about", "context": ["Tell me of the warden.", "What manner of creature is it?"], "round": "stress3"}
+{"text": "Is it stronger than an ogre?", "intent": "ask_about", "context": ["Tell me of the warden.", "Hast thou seen it with thine own eye?"], "round": "stress3"}
+{"text": "How might one defeat it?", "intent": "ask_help", "context": ["Tell me of the warden.", "Is it stronger than an ogre?"], "round": "stress3"}
+{"text": "Who lived there?", "intent": "ask_about", "context": ["Tell me about the keep. -> The keep was a lord's once..."], "round": "stress3"}
+{"text": "What did he seek beneath it?", "intent": "ask_about", "context": ["Tell me about the keep.", "Who lived there?"], "round": "stress3"}
+{"text": "Did he find any?", "intent": "ask_about", "context": ["...the lord dug too deep", "What did he seek beneath it?"], "round": "stress3"}
+{"text": "What dost thou think of him?", "intent": "ask_self", "context": ["The keep was a lord's once...", "Did he find any?"], "round": "stress3"}
+{"text": "Was he a good lord?", "intent": "ask_about", "context": ["What dost thou think of him?"], "round": "stress3"}
+{"text": "Where did his miners go?", "intent": "ask_about", "context": ["Tell me about the keep.", "Was he a good lord?"], "round": "stress3"}
+{"text": "Is any of his silver still down there?", "intent": "ask_about", "context": ["What did he seek beneath it?", "Where did his miners go?"], "round": "stress3"}
+{"text": "Greetings, Brannoc. I seek knowledge of the ember.", "intent": "ask_about", "context": [], "round": "stress3"}
+{"text": "Why dost thou want it thrown in the sea?", "intent": "ask_self", "context": ["Does it truly grant wishes? -> ...I think it should be thrown in the sea."], "round": "stress3"}
+{"text": "Hast thou ever seen it?", "intent": "ask_self", "context": ["Why dost thou want it thrown in the sea?"], "round": "stress3"}
+{"text": "What did it look like?", "intent": "ask_about", "context": ["Hast thou ever seen it?"], "round": "stress3"}
+{"text": "Is it dangerous to touch?", "intent": "ask_about", "context": ["What did it look like?"], "round": "stress3"}
+{"text": "Who found it first?", "intent": "ask_about", "context": ["Is it dangerous to touch?"], "round": "stress3"}
+{"text": "Could I carry it out?", "intent": "ask_about", "context": ["Who found it first?"], "round": "stress3"}
+{"text": "On which level?", "intent": "ask_self", "context": ["How didst thou lose thine eye? -> Ask me that over an ale some day."], "round": "stress3"}
+{"text": "Did you kill it?", "intent": "ask_self", "context": ["How didst thou lose thine eye?", "On which level?"], "round": "stress3"}
+{"text": "How do I fight one?", "intent": "ask_help", "context": ["Are wraiths worse than ghouls? -> Wraiths are worse than ghouls."], "round": "stress3"}
+{"text": "Why are they so cold?", "intent": "ask_about", "context": ["Are wraiths worse than ghouls?", "How do I fight one?"], "round": "stress3"}
+{"text": "Do you still go down?", "intent": "ask_self", "context": ["Did you kill it?"], "round": "stress3"}
+{"text": "Didst thou go looking for him?", "intent": "ask_self", "context": ["Tell me of Corwin.", "Is he still alive?"], "round": "stress3"}
+{"text": "What did you find?", "intent": "ask_self", "context": ["Didst thou go looking for him?"], "round": "stress3"}
+{"text": "Where is the lantern now?", "intent": "ask_about", "context": ["What did you find?"], "round": "stress3"}
+{"text": "Would you have me bring it back?", "intent": "promise", "context": ["Where is the lantern now?"], "round": "stress3"}
+{"text": "Which monster is the biggest?", "intent": "ask_about", "context": [], "round": "stress3"}
+{"text": "And the smallest?", "intent": "ask_about", "context": ["Which monster is the biggest?", "Bigger than an ogre?"], "round": "stress3"}
+{"text": "Is a spider more dangerous than a kobold?", "intent": "ask_about", "context": ["Which is the weakest? -> Rats"], "round": "stress3"}
+{"text": "Which undead is the worst?", "intent": "ask_about", "context": ["Is a spider more dangerous than a kobold?"], "round": "stress3"}
+{"text": "What lives on the third level?", "intent": "ask_about", "context": ["Which undead is the worst?"], "round": "stress3"}
+{"text": "And on the fourth?", "intent": "ask_about", "context": ["What lives on the third level?"], "round": "stress3"}
+{"text": "What was this place before it was thy shop?", "intent": "ask_about", "context": [], "round": "stress3"}
+{"text": "How long hast thou kept it?", "intent": "ask_self", "context": ["What was this place before it was thy shop? -> ...The shop is eleven years old..."], "round": "stress3"}
+{"text": "Why do the monsters never come up here?", "intent": "ask_about", "context": ["Where is Hollin?", "Is it safe there?"], "round": "stress3"}
+{"text": "Does he hunt the rats?", "intent": "ask_about", "context": ["What of thy cat? -> ...He kills more rats than any delver I have sold to."], "round": "stress3"}
+{"text": "From its side, thou sayest? Why?", "intent": "ask_help", "context": ["Thou hast a fine shop.", "I shall buy a potion (quoted 14)", "I am sorry about thy brother."], "round": "stress3"}
+{"text": "Doth it have any other weakness?", "intent": "ask_help", "context": ["what knowest thou of the warden's weakness?", "From its side, thou sayest? Why?"], "round": "stress3"}
+{"text": "Now, what knowest thou of the warden's weakness?", "intent": "ask_help", "context": ["Thou hast a fine shop.", "I shall buy a potion", "I am sorry about thy brother."], "round": "stress3"}
+{"text": "Hast thou ever seen one?", "intent": "ask_self", "context": ["Are there dragons in the vaults? -> None in these vaults..."], "round": "stress3"}
+{"text": "Where did you read of them?", "intent": "ask_self", "context": ["Are there dragons in the vaults?", "Hast thou ever seen one?"], "round": "stress3"}
+{"text": "Why does each level get worse?", "intent": "ask_about", "context": ["Is there treasure below?"], "round": "stress3"}
+{"text": "Why are they always so far?", "intent": "ask_about", "context": ["How do I find the stairs? -> ...the room farthest from where you came down."], "round": "stress3"}
+{"text": "I barely escaped the ogres. They nearly crushed me.", "intent": "feeling", "context": ["(player hp 4/20)"], "round": "stress3"}
+{"text": "Why are they so strong?", "intent": "ask_about", "context": ["I barely escaped the ogres."], "round": "stress3"}
+{"text": "Are they faster than ghouls?", "intent": "ask_about", "context": ["Why are they so strong?"], "round": "stress3"}
+{"text": "Are ghouls undead?", "intent": "ask_about", "context": ["What do ghouls eat? -> Ghouls on the fourth level. Hungry things..."], "round": "stress3"}
+{"text": "And ogres, are they undead too?", "intent": "ask_about", "context": ["Are ghouls undead?"], "round": "stress3"}
+{"text": "What should I do now?", "intent": "ask_help", "context": ["(player hp 4/20)", "And ogres, are they undead too?"], "round": "stress3"}
+{"text": "Hello, Brannoc. Thank you for keeping this shop.", "intent": "thanks", "context": [], "round": "stress3"}
+{"text": "Why should I strike from its side?", "intent": "ask_help", "context": ["Is the warden slow? -> Aye. It is slow to turn - strike from its side, never its front."], "round": "stress3"}
+{"text": "Does the warden ever leave the fifth level?", "intent": "ask_about", "context": ["Is the warden slow?", "Why should I strike from its side?"], "round": "stress3"}
+{"text": "More than the wraith that took thine eye?", "intent": "ask_self", "context": ["Dost thou fear it?"], "round": "stress3"}
+{"text": "Where does the warden sleep?", "intent": "ask_about", "context": [], "round": "stress3"}
+{"text": "Did Corwin teach you?", "intent": "ask_self", "context": ["Who are you, anyway?", "How did you become a delver?"], "round": "stress3"}
+{"text": "What is the most dangerous thing you ever faced?", "intent": "ask_self", "context": ["How did you become a delver?"], "round": "stress3"}
+{"text": "Was it worse than the ogres?", "intent": "ask_self", "context": ["What is the most dangerous thing you ever faced? -> The warden"], "round": "stress3"}
+{"text": "Why did Lord Hathe dig so deep?", "intent": "ask_about", "context": [], "round": "stress3"}
+{"text": "Did he find silver?", "intent": "ask_about", "context": ["Why did Lord Hathe dig so deep?"], "round": "stress3"}
+{"text": "Where is he now?", "intent": "ask_about", "context": ["Did he find silver?"], "round": "stress3"}
+{"text": "Did the warden take him too?", "intent": "ask_about", "context": ["Where is he now?", "Is he dead?"], "round": "stress3"}
+{"text": "Who was greedier, Hathe or the fools who seek the ember?", "intent": "ask_about", "context": ["Did the warden take him too?"], "round": "stress3"}
+{"text": "Why do fools seek it?", "intent": "ask_about", "context": ["Who was greedier...?"], "round": "stress3"}
+{"text": "How long have you been running this shop?", "intent": "ask_self", "context": ["Hello there! I'm Mira", "What's your name?"], "round": "stress3"}
+{"text": "Do you like it here?", "intent": "ask_self", "context": ["What's your name?", "How long have you been running this shop?"], "round": "stress3"}
+{"text": "What did you do before?", "intent": "ask_self", "context": ["Do you like it here?"], "round": "stress3"}
+{"text": "That sounds dangerous. Were you ever hurt?", "intent": "ask_self", "context": ["What did you do before?", "(twenty years delving, one eye short)"], "round": "stress3"}
+{"text": "Does it still hurt?", "intent": "ask_how", "context": ["Were you ever hurt?", "Oh no, I'm so sorry about your eye."], "round": "stress3"}
+{"text": "Where did you find her?", "intent": "ask_self", "context": ["Is that a cat behind the counter?", "What's its name? -> Wick", "How old is she?"], "round": "stress3"}
+{"text": "I have a dog back home called Pip. I miss him.", "intent": "feeling", "context": ["Does she catch the rats?"], "round": "stress3"}
+{"text": "Haha, she just sneezed on me.", "intent": "small_talk", "context": ["Can I pet Wick?"], "round": "stress3"}
+{"text": "Hi! Do you have any family?", "intent": "ask_self", "context": [], "round": "stress3"}
+{"text": "Do you think he might still be alive?", "intent": "ask_about", "context": ["Was he older or younger?"], "round": "stress3"}
+{"text": "What did he look like, so I'd know him?", "intent": "ask_about", "context": ["I promise I'll look for him down there.", "Don't promise me Corwin. Promise me you."], "round": "stress3"}
+{"text": "Do you go there often?", "intent": "ask_self", "context": ["Tell me about the village up the road. -> Hollin... one inn, one baker..."], "round": "stress3"}
+{"text": "Who lives there?", "intent": "ask_about", "context": ["Tell me about the village -> one inn, one baker..."], "round": "stress3"}
+{"text": "Is there a tavern? I could use a drink later.", "intent": "ask_about", "context": ["Who lives there?"], "round": "stress3"}
+{"text": "What's your favourite drink?", "intent": "ask_self", "context": ["Is there a tavern?"], "round": "stress3"}
+{"text": "Ha! Mine is apple cider.", "intent": "small_talk", "context": ["What's your favourite drink? -> Strange talk..."], "round": "stress3"}
+{"text": "What should I be most afraid of?", "intent": "ask_help", "context": ["Hi, I'm Tomas.", "I'm a bit scared... first time going down."], "round": "stress3"}
+{"text": "Were you scared your first time?", "intent": "ask_self", "context": ["I'm a bit scared... first time.", "Everyone feels that, the first few times."], "round": "stress3"}
+{"text": "What's my biggest fear, do you think?", "intent": "offworld", "context": ["I'm a bit scared, first time going down", "Do you remember my name? -> Tomas"], "round": "stress3"}
+{"text": "Hey there. Tell me about yourself.", "intent": "ask_self", "context": [], "round": "stress3"}
+{"text": "What was it like down there with a wraith?", "intent": "ask_self", "context": ["How did you lose your eye?"], "round": "stress3"}
+{"text": "Why did you stop delving?", "intent": "ask_self", "context": ["Do you still have nightmares about it? -> (good answer about dreaming of level 5)"], "round": "stress3"}
+{"text": "Why did you open a shop?", "intent": "ask_self", "context": ["Why did you stop delving?"], "round": "stress3"}
+{"text": "What's the best thing about your life now?", "intent": "ask_self", "context": ["Why did you open a shop?"], "round": "stress3"}
+{"text": "And the worst?", "intent": "ask_self", "context": ["What's the best thing about your life now?"], "round": "stress3"}
+{"text": "Ugh, I made it back up. Barely.", "intent": "feeling", "context": ["(player hp 6/20, gold 50)"], "round": "stress3"}
+{"text": "A spider got me on level two.", "intent": "feeling", "context": ["Ugh, I made it back up. Barely. (gold 50)"], "round": "stress3"}
+{"text": "I lost my friend Ellis down there. He didn't make it.", "intent": "feeling", "context": ["A spider got me on level two."], "round": "stress3"}
+{"text": "I don't know what to do now.", "intent": "feeling", "context": ["I lost my friend Ellis down there."], "round": "stress3"}
+{"text": "Thank you. You understand, don't you? Because of Corwin.", "intent": "thanks", "context": ["I lost my friend Ellis.", "I don't know what to do now."], "round": "stress3"}
+{"text": "Who's there? It's me, Lena, the baker's daughter from Hollin!", "intent": "tell_self", "context": ["Knock knock!"], "round": "stress3"}
+{"text": "My dad says hello.", "intent": "greet", "context": ["It's me, Lena, the baker's daughter from Hollin!"], "round": "stress3"}
+{"text": "Do you like bread?", "intent": "ask_self", "context": ["My dad says hello."], "round": "stress3"}
+{"text": "What's your favourite food then?", "intent": "ask_self", "context": ["Do you like bread?"], "round": "stress3"}
+{"text": "Do you have any friends?", "intent": "ask_self", "context": ["What do you think of the people in Hollin?"], "round": "stress3"}
+{"text": "Can I be your friend?", "intent": "ask_self", "context": ["Do you have any friends?"], "round": "stress3"}
+{"text": "Are you proud of me?", "intent": "ask_self", "context": ["Hello! I'm Rowan.", "I just killed three kobolds and a giant rat! -> Good work..."], "round": "stress3"}
+{"text": "Haha, what did one kobold say to the other?", "intent": "small_talk", "context": ["Are you proud of me?"], "round": "stress3"}
+{"text": "I'm going to find the ember someday.", "intent": "boast", "context": ["What did one kobold say to the other?"], "round": "stress3"}
+{"text": "And I'll bring Corwin back, I swear it.", "intent": "promise", "context": ["I'm going to find the ember someday."], "round": "stress3"}
+{"text": "What would you do if he came back?", "intent": "ask_self", "context": ["And I'll bring Corwin back, I swear it."], "round": "stress3"}
+{"text": "Nice shop. Was it always a shop?", "intent": "ask_about", "context": [], "round": "stress3"}
+{"text": "Do you ever get lonely here?", "intent": "ask_self", "context": ["Why is it ruined?"], "round": "stress3"}
+{"text": "Me too, a bit tired. Long walk from Hollin.", "intent": "feeling", "context": ["How are you feeling today? -> Fine. The eye aches when it rains...", "(player at full hp)"], "round": "stress3"}
+{"text": "Brannoc, can I ask you something personal?", "intent": "ask_self", "context": [], "round": "stress3"}
+{"text": "Do you look like your mother or your father?", "intent": "ask_self", "context": ["What were your parents like? -> Mother kept goats... Father went to sea..."], "round": "stress3"}
+{"text": "My mum died last winter. I still think about her.", "intent": "feeling", "context": ["Do you look like your mother or your father?"], "round": "stress3"}
+{"text": "Thank you. What's your happiest memory?", "intent": "ask_self", "context": ["My mum died last winter."], "round": "stress3"}
+{"text": "Hi Brannoc, it's Sam again.", "intent": "greet", "context": [], "round": "stress3"}
+{"text": "Remember me? I promised to come back.", "intent": "ask_self", "context": ["Hi Brannoc, it's Sam again."], "round": "stress3"}
+{"text": "I came back from level three!", "intent": "boast", "context": ["Remember me? I promised to come back."], "round": "stress3"}
+{"text": "I saw skeletons. Lots of them.", "intent": "boast", "context": ["I came back from level three!"], "round": "stress3"}
+{"text": "Have you ever been to level five yourself?", "intent": "ask_self", "context": ["I saw skeletons."], "round": "stress3"}
+{"text": "Would you go back down if you could?", "intent": "ask_self", "context": ["What's the warden like?", "Do you hate it, for taking Corwin? -> Aye."], "round": "stress3"}
+{"text": "Good evening! Lovely weather today, isn't it?", "intent": "small_talk", "context": [], "round": "stress3"}
+{"text": "What's the strangest thing anyone ever bought from you?", "intent": "ask_self", "context": ["Who's your best customer?"], "round": "stress3"}
+{"text": "Do you like your job?", "intent": "ask_self", "context": ["What's the strangest thing anyone ever bought?"], "round": "stress3"}
+{"text": "If you weren't a shopkeeper, what would you be?", "intent": "ask_self", "context": ["Do you like your job?"], "round": "stress3"}
+{"text": "Maybe I could fix your doorframe!", "intent": "promise", "context": ["Ah, a customer. Mind the doorframe.", "I'm Kit, by the way. I'm a carpenter."], "round": "stress3"}
+{"text": "Does he ever go down into the vaults?", "intent": "ask_about", "context": ["Is Wick a good cat? -> (description)", "What does he eat? -> rats"], "round": "stress3"}
+{"text": "Do you love him?", "intent": "ask_self", "context": ["Does he ever go down into the vaults?"], "round": "stress3"}
+{"text": "I brought him a fish!", "intent": "small_talk", "context": ["Do you love him?"], "round": "stress3"}
+{"text": "What's your favourite thing about him?", "intent": "ask_self", "context": ["I brought him a fish!"], "round": "stress3"}
+{"text": "I'm saving up to buy my sister a birthday present.", "intent": "tell_self", "context": ["Hello, friend! I'm Ada."], "round": "stress3"}
+{"text": "She's turning ten. She wants a sword, can you believe it?", "intent": "tell_self", "context": ["I'm saving up to buy my sister a birthday present."], "round": "stress3"}
+{"text": "Too much for me. Could you give me a discount, for my sister?", "intent": "haggle", "context": ["(gold 30)", "How much is a blade? -> 56 gold"], "round": "stress3"}
+{"text": "What did you and Corwin do on your birthdays?", "intent": "ask_self", "context": ["Too much for me. Could you give me a discount, for my sister?"], "round": "stress3"}
+{"text": "What would you say to my sister if she wanted to be a delver?", "intent": "ask_help", "context": ["What did you and Corwin do on your birthdays?"], "round": "stress3"}
+{"text": "Thanks. You're a good listener.", "intent": "thanks", "context": ["What would you say to my sister...?"], "round": "stress3"}
+{"text": "I'm scared I won't make it next time.", "intent": "feeling", "context": ["(hp 4/20) I'm Bea. I don't feel so good.", "An ogre hit me on level four. -> potion, 14 gold"], "round": "stress3"}
+{"text": "Do you think I'm brave?", "intent": "ask_self", "context": ["I'm scared I won't make it next time."], "round": "stress3"}
+{"text": "My father was a delver too. He never came back.", "intent": "feeling", "context": ["Do you think I'm brave?"], "round": "stress3"}
+{"text": "Do you think the warden has him too, like Corwin?", "intent": "ask_about", "context": ["My father was a delver too. He never came back."], "round": "stress3"}
+{"text": "Why do people keep going down there?", "intent": "ask_about", "context": ["Do you think the warden has him too?"], "round": "stress3"}
+{"text": "Thank you. I feel better already.", "intent": "thanks", "context": ["(bought a potion)"], "round": "stress3"}
+{"text": "My name is Pell, and I fear spiders more than anything.", "intent": "tell_self", "context": ["Do you have a lucky charm? -> (good answer)"], "round": "stress3"}
+{"text": "What do you fear?", "intent": "ask_self", "context": ["My name is Pell, and I fear spiders more than anything."], "round": "stress3"}
+{"text": "Ha, we're a pair then.", "intent": "small_talk", "context": ["What do you fear?"], "round": "stress3"}
+{"text": "Morning, Brannoc! How did you sleep?", "intent": "ask_how", "context": [], "round": "stress3"}
+{"text": "Isn't it cold at night?", "intent": "ask_self", "context": ["Do you live here in the shop? -> Yes, in the back"], "round": "stress3"}
+{"text": "What do you do in the evenings?", "intent": "ask_self", "context": ["Isn't it cold at night?"], "round": "stress3"}
+{"text": "Do you still think about Corwin every day?", "intent": "ask_self", "context": ["What do you do in the evenings?"], "round": "stress3"}
+{"text": "What was Corwin's favourite thing?", "intent": "ask_about", "context": ["I'm sure he'd be proud of you."], "round": "stress3"}
+{"text": "Tell me a story about you two.", "intent": "ask_self", "context": ["What was Corwin's favourite thing?"], "round": "stress3"}
+{"text": "I'm a wizard, which is better for me, a potion or a blade?", "intent": "ask_help", "context": ["hi"], "round": "stress3"}
+{"text": "could you give me a potion for 5?", "intent": "haggle", "context": ["(gold 5)", "I only have 5 gold, what can I afford?", "Not even a potion"], "round": "stress3"}
+{"text": "please, I'm really poor", "intent": "purse", "context": ["I only have 5 gold", "could you give me a potion for 5?", "13 gold"], "round": "stress3"}
+{"text": "what about a discount?", "intent": "haggle", "context": ["(gold 5)", "please, I'm really poor"], "round": "stress3"}
+{"text": "is it safe if I drink both at once?", "intent": "ask_about", "context": ["(hp 4/20) ugh, I'm hurt bad", "...", "I'll buy two", "2 healing potions, 28 gold. Do we have a deal?"], "round": "stress3"}
+{"text": "what happens if I drink too many?", "intent": "ask_about", "context": ["I'll buy two", "is it safe if I drink both at once?", "Too low. 26 gold"], "round": "stress3"}
+{"text": "what about shields?", "intent": "ask_wares", "context": ["do you sell armour?", "Potions and blades."], "round": "stress3"}
+{"text": "bows?", "intent": "ask_wares", "context": ["do you sell armour?", "what about shields?"], "round": "stress3"}
+{"text": "where can I get armour?", "intent": "ask_about", "context": ["food then? I'm hungry", "(talks about his stew)"], "round": "stress3"}
+{"text": "is it better than my dagger?", "intent": "ask_about", "context": ["what does the blade do?", "Smith-forged, a hand longer..."], "round": "stress3"}
+{"text": "45, final offer", "intent": "haggle", "context": ["I'd like a blade", "56 gold", "40", "Too low. 51 gold"], "round": "stress3"}
+{"text": "I'll have one for 10", "intent": "haggle", "context": ["do you sell potions?", "..."], "round": "stress3"}
+{"text": "ok 12", "intent": "haggle", "context": ["I'll have one for 10", "14 gold buys you 1 healing potion. Shall I wrap it?"], "round": "stress3"}
+{"text": "I'm sorry. does it still hurt?", "intent": "ask_how", "context": ["how did you lose your eye?", "That's a longer story than I have breath for..."], "round": "stress3"}
+{"text": "help, a rat bit me", "intent": "feeling", "context": ["(hp 6/20, gold 10)"], "round": "stress3"}
+{"text": "can I pay later?", "intent": "purse", "context": ["help, a rat bit me", "Here - a potion, 14 gold. Pay me when your hands stop shaking.", "I only have 10 gold"], "round": "stress3"}
+{"text": "would a potion help against wraiths?", "intent": "ask_about", "context": ["I'm a wizard. do you sell staffs or scrolls?", "what would you recommend for a wizard then?"], "round": "stress3"}
+{"text": "what does work against wraiths?", "intent": "ask_help", "context": ["would a potion help against wraiths?", "13 gold..."], "round": "stress3"}
+{"text": "how many potions should I take for the whole dungeon?", "intent": "ask_help", "context": ["would a potion help against wraiths?", "what does work against wraiths?"], "round": "stress3"}
+{"text": "ok, three potions please", "intent": "buy", "context": ["how many potions should I take for the whole dungeon?"], "round": "stress3"}
+{"text": "that's 42? how about 35", "intent": "haggle", "context": ["ok, three potions please", "I didn't follow that."], "round": "stress3"}
+{"text": "what's the cheapest thing you have?", "intent": "ask_price", "context": ["hi"], "round": "stress3"}
+{"text": "and the most expensive?", "intent": "ask_price", "context": ["what's the cheapest thing you have?", "Potions and blades."], "round": "stress3"}
+{"text": "is it magic?", "intent": "ask_about", "context": ["is it sharp?", "56 gold..."], "round": "stress3"}
+{"text": "do many delvers come back?", "intent": "ask_about", "context": ["one potion please", "hm, how's business?", "Tired. Missing my brother. Open for business."], "round": "stress3"}
+{"text": "I have 46 left, would you take that?", "intent": "haggle", "context": ["(gold 60) bought potion for 14", "how much is the blade now?", "1 finer blade, 53 gold"], "round": "stress3"}
+{"text": "does he catch the rats?", "intent": "ask_about", "context": ["how's Wick?", "...He kills more rats than any delver I have sold to."], "round": "stress3"}
+{"text": "can I buy him?", "intent": "buy", "context": ["how's Wick?", "does he catch the rats?"], "round": "stress3"}
+{"text": "how much for the cat?", "intent": "ask_price", "context": ["can I buy him?", "A potion or a blade?"], "round": "stress3"}
+{"text": "please... I'm dying", "intent": "feeling", "context": ["(hp 3/20, gold 0)"], "round": "stress3"}
+{"text": "I have no gold at all", "intent": "purse", "context": ["please... I'm dying", "Here - a potion, 14 gold. Pay me when your hands stop shaking."], "round": "stress3"}
+{"text": "I'll pay you back, I promise", "intent": "purse", "context": ["I have no gold at all"], "round": "stress3"}
+{"text": "please", "intent": "haggle", "context": ["Here - a potion, 14 gold. Pay me when your hands stop shaking.", "I'll pay you back, I promise"], "round": "stress3"}
+{"text": "are spiders poisonous?", "intent": "ask_about", "context": ["what was that spider doing on level two?", "Spiders drop from the ceiling. Look up now and then."], "round": "stress3"}
+{"text": "ok, 180 for everything", "intent": "haggle", "context": ["five potions (70) and two blades (112)", "can I get a discount?", "102 gold for 2 finer blades"], "round": "stress3"}
+{"text": "fine, deal", "intent": "accept", "context": ["ok, 180 for everything", "Sold: 2 finer blades for 102 gold."], "round": "stress3"}
+{"text": "how much do I have left?", "intent": "purse", "context": ["(gold 200) bought 2 blades for 102"], "round": "stress3"}
+{"text": "ok, a blade then", "intent": "buy", "context": ["I want to sell you a rat tail I found", "I sell; I don't buy.", "do you buy things?", "Keep it."], "round": "stress3"}
+{"text": "how about half price?", "intent": "haggle", "context": ["ok, a blade then", "Agreed to what?"], "round": "stress3"}
+{"text": "no wait, I changed my mind, a potion instead", "intent": "buy", "context": ["how about half price?", "56 gold..."], "round": "stress3"}
+{"text": "yes, I'll take it", "intent": "accept", "context": ["is it safe for a wizard?", "Aye. A potion is safe to drink..."], "round": "stress3"}
+{"text": "how much is the poshun", "intent": "ask_price", "context": ["hiii mister", "wat do u sell -> Potions and blades."], "round": "stress3"}
+{"text": "i want 1 poshun pls", "intent": "buy", "context": ["how much is the poshun -> Potion or blade?"], "round": "stress3"}
+{"text": "potion x3", "intent": "buy", "context": [], "round": "stress3"}
+{"text": "gold?", "intent": "purse", "context": ["potion x3 / y -> sold 1", "blade / y -> sold blade 53"], "round": "stress3"}
+{"text": "lvl5 boss weakness", "intent": "ask_help", "context": ["blade bought", "gold? -> re-quote 49"], "round": "stress3"}
+{"text": "ur shop kinda mid ngl", "intent": "insult", "context": ["yo old man -> I'm Brannoc."], "round": "stress3"}
+{"text": "bro what happened to ur eye lmao", "intent": "ask_self", "context": ["ur shop kinda mid ngl"], "round": "stress3"}
+{"text": "thats crazy. did it hurt", "intent": "ask_self", "context": ["what happened to ur eye -> (wrong answer)"], "round": "stress3"}
+{"text": "whatever. gimme a sword for free", "intent": "haggle", "context": ["did it hurt -> I don't know"], "round": "stress3"}
+{"text": "cmon ur rich", "intent": "haggle", "context": ["gimme a sword for free -> 56 gold"], "round": "stress3"}
+{"text": "fine. wats the cheapest thing", "intent": "ask_price", "context": ["gimme a sword for free -> 56 gold", "cmon ur rich"], "round": "stress3"}
+{"text": "Hi! I just came out of the first room and a rat bit me and I'm bleeding a bit. Do you have anything? I only have 50 gold.", "intent": "buy", "context": [], "round": "stress3"}
+{"text": "How much does the potion heal?", "intent": "ask_about", "context": ["offered 3 potions for 42"], "round": "stress3"}
+{"text": "OK I'll buy one. Also, is there a doctor in the village?", "intent": "buy", "context": ["quote 3 potions for 42"], "round": "stress3"}
+{"text": "How far is it?", "intent": "ask_about", "context": ["What's the village called? -> Hollin is up the road..."], "round": "stress3"}
+{"text": "Thanks. Do you live there too?", "intent": "ask_self", "context": ["Hollin talk", "How far is it?"], "round": "stress3"}
+{"text": "are you real", "intent": "offworld", "context": ["are you a robot -> You've lost me..."], "round": "stress3"}
+{"text": "whats 2 plus 2", "intent": "offworld", "context": ["who made you -> spider-bite joke"], "round": "stress3"}
+{"text": "do u like pizza", "intent": "offworld", "context": ["are you a robot", "whats 2 plus 2"], "round": "stress3"}
+{"text": "ok what do you like then", "intent": "ask_self", "context": ["tell me a joke -> kobold joke"], "round": "stress3"}
+{"text": "are they scary", "intent": "ask_about", "context": ["wat about skelitons -> Skeletons start on the third level..."], "round": "stress3"}
+{"text": "i hav a woodin sword", "intent": "tell_self", "context": ["are they scary"], "round": "stress3"}
+{"text": "can i pet ur cat", "intent": "ask_about", "context": ["i hav a woodin sword -> blade quote"], "round": "stress3"}
+{"text": "wats his naim", "intent": "ask_about", "context": ["can i pet ur cat -> That is Wick..."], "round": "stress3"}
+{"text": "Now, how much gold I have still?", "intent": "purse", "context": ["haggled blade 56 -> 49", "OK I accept -> Sold: 1 finer blade for 49 gold."], "round": "stress3"}
+{"text": "You were delver before? How many years?", "intent": "ask_self", "context": ["Why not?"], "round": "stress3"}
+{"text": "hp?", "intent": "ask_about", "context": ["sup", "ogres where -> level 4"], "round": "stress3"}
+{"text": "best weapon vs wraith", "intent": "ask_help", "context": ["ogres where", "hp?"], "round": "stress3"}
+{"text": "spiders lvl?", "intent": "ask_about", "context": ["ghouls lvl? -> Ghouls on the fourth level..."], "round": "stress3"}
+{"text": "Hello! Lovely shop. Was it always a shop? It looks really old.", "intent": "ask_about", "context": [], "round": "stress3"}
+{"text": "Do you have any advice for me?", "intent": "ask_help", "context": ["Are you going to find your brother?", "I'll look for him -> Promise me you."], "round": "stress3"}
+{"text": "pleeease", "intent": "haggle", "context": ["can i get a potion -> 14 gold", "i only got 10 -> Not even a potion"], "round": "stress3"}
+{"text": "ok what if i bring you a rat tail", "intent": "purse", "context": ["can i pay later -> re-quote"], "round": "stress3"}
+{"text": "can u give me a discount if i find corwin", "intent": "haggle", "context": ["fine whats the ember worth -> ember description"], "round": "stress3"}
+{"text": "Thank you. Where are the stairs?", "intent": "ask_about", "context": ["I am hurt -> potion quote", "Yes I buy it -> sold"], "round": "stress3"}
+{"text": "And what monster is on first level?", "intent": "ask_about", "context": ["Where are the stairs? -> Where? That I couldn't tell you."], "round": "stress3"}
+{"text": "on which level was it?", "intent": "ask_self", "context": ["how you lose your eye? -> evasive"], "round": "stress3"}
+{"text": "i want a blade AND 2 potions", "intent": "buy", "context": [], "round": "stress3"}
+{"text": "how much all together", "intent": "ask_price", "context": ["i want a blade AND 2 potions -> Healing or cutting?"], "round": "stress3"}
+{"text": "wait how much do i have left", "intent": "purse", "context": ["how much all together -> clarify", "ok deal -> Now tell me what you want."], "round": "stress3"}
+{"text": "helo i am 7", "intent": "tell_self", "context": [], "round": "stress3"}
+{"text": "r u scard of spiders", "intent": "ask_self", "context": ["my mom says dungeons are bad -> his parents story"], "round": "stress3"}
+{"text": "do u hav a mom", "intent": "ask_self", "context": ["my mom says dungeons are bad -> 'Mother kept goats and opinions...'"], "round": "stress3"}
+{"text": "wat is ur faverit color", "intent": "ask_self", "context": ["do u hav a mom"], "round": "stress3"}
+{"text": "i like bloo", "intent": "small_talk", "context": ["wat is ur faverit color -> his name"], "round": "stress3"}
+{"text": "can u be my frend", "intent": "ask_self", "context": ["i like bloo -> unrelated"], "round": "stress3"}
+{"text": "Morning. Two potions please, and do you know if the warden can be killed? Corwin was your brother right?", "intent": "buy", "context": [], "round": "stress3"}
+{"text": "I see. Can I have the potions now?", "intent": "buy", "context": ["Can I have the potions now?"], "round": "stress3"}
+{"text": "brannoc is a weird name", "intent": "insult", "context": ["whats ur name again -> Brannoc Ashby, trader."], "round": "stress3"}
+{"text": "y not", "intent": "ask_self", "context": ["u got a wife? -> That is a long story, and you haven't even bought a potion yet."], "round": "stress3"}
+{"text": "no cap?", "intent": "ask_about", "context": ["whats the ember do fr -> ember description"], "round": "stress3"}
+{"text": "Sword is better or potion?", "intent": "ask_help", "context": ["Potion, how much? -> 14", "And sword? -> 56"], "round": "stress3"}
+{"text": "OK, two potion.", "intent": "buy", "context": ["I have 50. What you recommend? -> That buys 3 healing potions, for 42 gold. Want it?"], "round": "stress3"}
+{"text": "Where you buy potions? You make yourself?", "intent": "ask_self", "context": ["OK, two potion. -> You've lost me"], "round": "stress3"}
+{"text": "boss?", "intent": "ask_about", "context": ["how many levels -> Five levels deep"], "round": "stress3"}
+{"text": "why did corwin go down there", "intent": "ask_about", "context": ["can i beat it -> That I can't tell you."], "round": "stress3"}
+{"text": "gg", "intent": "bye", "context": ["is he dead -> I don't know...", "sorry -> Something in my eye..."], "round": "stress3"}
+{"text": "WHY IS HE UNDER THE COUNTER", "intent": "ask_about", "context": ["WHAT IS THE CAT DOING -> That is Wick, under the counter..."], "round": "stress3"}
+{"text": "lol does he bite", "intent": "ask_about", "context": ["WHY IS HE UNDER THE COUNTER -> puzzled"], "round": "stress3"}
+{"text": "can i buy wick", "intent": "buy", "context": ["what does he eat -> rats"], "round": "stress3"}
+{"text": "plz i give 50 gold", "intent": "haggle", "context": ["can i buy wick -> clarify"], "round": "stress3"}
+{"text": "ok fine. what time is it", "intent": "offworld", "context": ["plz i give 50 gold -> Say which."], "round": "stress3"}
+{"text": "Yeah it was fun. I found a ring, want to buy it?", "intent": "purse", "context": ["back from level 2 -> Corwin used to come up bragging too..."], "round": "stress3"}
+{"text": "Ok. How's Wick today?", "intent": "ask_about", "context": ["ring offer -> Say which."], "round": "stress3"}
+{"text": "Is there a market day soon?", "intent": "ask_about", "context": ["Any news from Hollin? -> Hollin description"], "round": "stress3"}
+{"text": "Can I buy a carving?", "intent": "buy", "context": ["What do you carve? -> Little kobolds with fierce faces..."], "round": "stress3"}

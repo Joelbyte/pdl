@@ -1,0 +1,186 @@
+% graph500.view - the Graph500 kernels' page, as rules. graph500.lp makes an R-MAT graph
+% (Graph500's generator: a few vertices of huge degree) and runs the kernels graph libraries
+% are measured with: breadth-first search from the hub, shortest paths, components,
+% triangles. It runs beside the page at the scale the view gives it (scale(10): about 1,000
+% vertices and 30,000 edges, small enough to draw; its own 14 has 12,565 and 424,700) - a new
+% scale runs it again (0.1-0.3 s). The view lays the vertices out in rings by BFS level, the
+% hub in the middle, each ring in the order of the ring before (a vertex next to its parent:
+% the BFS tree fans out), and draws the tree's edges; the other components outside. Beside,
+% the vertices per level and the degree distribution (log-log: R-MAT's skew). Click a
+% vertex: its edges, its way back to the hub, its degree, level, distance and component.
+% Drawn in PLATO IV's look (the PLATO kit, docs/plato.md), one bit a dot: the graph in lines and
+% lit dots (a ring is a level, so the levels need no colours of their own), the hub white-hot,
+% the other components dim; the charts' bars in fill patterns.
+:- use_view(plato).
+plato_theme(plato1).
+:- program(g, 'graph500.lp', [], []).
+% (no `%! device` here: graph500.lp runs on its own, the GPU, and the view on the server's device, the CPU by
+% default: a click takes some 12 ms there, 150 ms on the GPU)
+
+% ================================================================ the state
+scale(10).             % the program's scale/1
+:- state picked/1.     % the vertex clicked
+
+'g:scale'(S) :- scale(S).
+add scale(S) :- clicked(scales, S).
+del scale(S0) :- clicked(scales, _), scale(S0).
+del picked(V) :- clicked(scales, _), picked(V).
+pointer(graph).
+% the vertex nearest the press (within reach), else none
+:- table nearest(min).
+nearest(K) :- down(graph, X, Y), at(V, VX, VY), K is round(((VX - X) ** 2 + (VY - Y) ** 2) * 100000) * 10000 + V.
+hit(V) :- nearest(K), K // 10000 < 2500, V is K mod 10000.
+add picked(V) :- hit(V).
+del picked(V0) :- down(graph, _, _), picked(V0).
+del picked(V0) :- pressed(escape), picked(V0).
+key(escape).
+
+panel(scales, "", 1).  bar(scales).
+span(scales, 1, 0, key, "scale").
+button(scales, 1, S, S, S) :- member(S, [6, 8, 10, 12]).
+on(scales, S) :- scale(S).
+tip(scales, 0, "2^scale vertices, 16 edges each before duplicates go (graph500.lp's own: 14)").
+
+% ================================================================ the layout: rings by BFS level
+level(V, D) :- g:bfs(V, D).
+:- table parent(_, min).
+parent(V, P) :- level(V, D), D > 0, g:e(P, V), level(P, D0), D0 =:= D - 1.
+% each ring in its parent's order: key(D, V, Q) and rank(D, V, R) (from 1), level by level
+key(1, V, V) :- level(V, 1).
+key(D1, V, Q) :- rank(D, P, R), D1 is D + 1, child(P, V), Q is R * 100000 + V.   % (V < 2^17)
+child(P, V) :- parent(V, P).
+:- table rank(_, _, sum).
+rank(D, V, N) :- key(D, V, _), N = 1.
+rank(D, V, N) :- key(D, V, Q), key(D, _, Q2), Q2 < Q, N = 1.
+:- table ring(_, sum).
+ring(D, N) :- level(_, D), N = 1.
+% the other components: a ring of their own, outside
+:- table depth_max(max).
+depth_max(D) :- level(_, D).
+stray(V) :- g:vertex(V), \+ level(V, _).
+:- table stray_rank(_, sum), strays(sum).
+stray_rank(V, N) :- stray(V), N = 1.
+stray_rank(V, N) :- stray(V), stray(W), W < V, N = 1.
+strays(N) :- stray(_), N = 1.
+at(V, 0, 0) :- level(V, 0).
+at(V, X, Y) :- rank(D, V, R), ring(D, N), A is pi / 2 - 2 * pi * (R - 0.5) / N, X is D * cos(A), Y is D * sin(A).
+at(V, X, Y) :- stray_rank(V, R), strays(N), depth_max(M), A is pi / 2 - 2 * pi * (R - 0.5) / N,
+    X is (M + 1) * cos(A), Y is (M + 1) * sin(A).
+% the way from the vertex picked back to the hub
+way(V) :- picked(V).
+way(P) :- way(V), parent(V, P).
+
+% ================================================================ the picture
+title("Graph500").
+subtitle("An R-MAT graph and the kernels graph libraries are measured with - BFS, shortest paths, components, triangles - a few rules each (graph500.lp).").
+status(T) :- scale(S), g:vertices(N), g:edges(E), depth_max(D),
+    atomics_to_string(["scale ", S, " · ", N, " vertices · ", E, " directed edges · ", D, " BFS levels · click a vertex"], T).
+status("graph500.lp is generating the graph…") :- \+ g:vertices(_).
+region(graph, X0, R, R, X0) :- depth_max(M), R is M + 1.4, X0 is -R.
+region_order(graph, 0).
+% the rings, the tree's edges, the vertices (bigger: higher degree), the hub
+arc(graph, ring_line(D), 0, 0, D, 0, 359.9) :- ring(D, _), D > 0.
+style(ring_line(D), tone, faint) :- ring(D, _).
+style(ring_line(D), dash, [2, 4]) :- ring(D, _).
+style(ring_line(D), glow, false) :- ring(D, _).
+line(graph, tree(D), X0, Y0, X1, Y1) :- parent(V, P), level(V, D), \+ past_hub(V, _, _), at(V, X1, Y1), at(P, X0, Y0).
+style(tree(D), tone, faint) :- ring(D, _).
+style(tree(D), width, 0.6) :- ring(D, _).
+style(tree(D), glow, false) :- ring(D, _).
+% a tree edge whose straight line would pass through the hub goes round it: by a point a little
+% way out from the hub, on the side the line passed (QX, QY)
+near_hub(V, FX, FY, F, NX, NY, R) :- parent(V, P), level(V, D), D >= 2, at(V, X1, Y1), at(P, X0, Y0), region_width(W),
+    DX is X1 - X0, DY is Y1 - Y0, L2 is DX * DX + DY * DY, L2 > 0, T is -(X0 * DX + Y0 * DY) / L2, T > 0, T < 1,
+    FX is X0 + T * DX, FY is Y0 + T * DY, F is sqrt(FX * FX + FY * FY), F < 0.05 * W,
+    R is 0.06 * W, L is sqrt(L2), NX is -DY / L, NY is DX / L.
+past_hub(V, QX, QY) :- near_hub(V, FX, FY, F, _, _, R), F > 0.000001, QX is FX / F * R, QY is FY / F * R.
+past_hub(V, QX, QY) :- near_hub(V, _, _, F, NX, NY, R), F =< 0.000001, QX is NX * R, QY is NY * R.
+polyline(graph, detour(V), 0, X, Y) :- past_hub(V, _, _), parent(V, P), at(P, X, Y).
+polyline(graph, detour(V), 1, QX, QY) :- past_hub(V, QX, QY).
+polyline(graph, detour(V), 2, X, Y) :- past_hub(V, _, _), at(V, X, Y).
+style(detour(V), tone, faint) :- past_hub(V, _, _).
+style(detour(V), width, 0.6) :- past_hub(V, _, _).
+style(detour(V), glow, false) :- past_hub(V, _, _).
+% the vertices: lit dots, bigger for a higher degree (a level's dots on its ring)
+arc(graph, dots(D), X, Y, Rd, 0, 359.9) :- level(V, D), at(V, X, Y), g:degree(V, K), Rd is 0.012 + 0.012 * log(K + 1).
+arc(graph, dots(stray), X, Y, Rd, 0, 359.9) :- stray(V), at(V, X, Y), g:degree(V, K), Rd is 0.012 + 0.012 * log(K + 1).
+level_tone(0, hot).
+level_tone(D, line) :- ring(D, _), D > 0.
+level_tone(stray, dim).
+style(dots(D), tone, T) :- level_tone(D, T), dot_kind(D).
+style(dots(D), fill, T) :- level_tone(D, T), dot_kind(D).
+style(dots(D), fill_alpha, 1) :- dot_kind(D).
+style(dots(D), width, 0.5) :- dot_kind(D).
+dot_kind(D) :- ring(D, _).
+dot_kind(stray) :- stray(_).
+node(graph, hub, 0, 0) :- level(_, 0).
+% its name written on a plate of its own beside it (a label would sit on the spokes to the first ring;
+% boxes and text are drawn after every line and arc); its number and degree: the kernels panel
+box(graph, hub_plate, X0, Y0, X1, Y1) :- level(_, 0), region_width(W), X0 is 0.033 * W, X1 is 0.104 * W, Y1 is 0.022 * W, Y0 is -Y1.
+style(hub_plate, tone, bg).  style(hub_plate, fill, bg).  style(hub_plate, fill_alpha, 1).  style(hub_plate, glow, false).
+text(graph, hub_name, X, 0, "hub") :- level(_, 0), region_width(W), X is 0.038 * W.
+style(hub_name, tone, hot).  style(hub_name, size, 16).
+region_width(W) :- depth_max(M), W is 2 * (M + 1.4).
+color(hub, hot).  size(hub, 1.2).  halo(hub).
+% the vertex picked: its edges, its way back
+node(graph, pick, X, Y) :- picked(V), at(V, X, Y).
+color(pick, hot).  size(pick, 0.9).  pulse(pick).
+% (no label: it would sit on the rings and edges; the panel shows the vertex's number, large)
+line(graph, its_edges, X0, Y0, X1, Y1) :- picked(V), at(V, X0, Y0), g:e(V, W), at(W, X1, Y1).
+style(its_edges, tone, mid).  style(its_edges, width, 0.7).  style(its_edges, glow, false).
+line(graph, its_way, X0, Y0, X1, Y1) :- way(V), parent(V, P), at(V, X0, Y0), at(P, X1, Y1).
+style(its_way, tone, hot).  style(its_way, width, 2).
+% vertices per BFS level (log scale)
+% (the charts: a bar 0.7 log10(N + 1) high - flat, so that their numbers can be large; small
+% beside the graph, their text large)
+region(levels, -0.7, 3.6, 7.7, -0.9).  region_order(levels, 1).  region_scale(levels, 0.7).
+box(levels, bar(D), X0, 0, X1, H) :- ring(D, N), X0 is D + 0.12, X1 is D + 0.88, H is 0.7 * log(N + 1) / log(10).
+style(bar(D), tone, line) :- ring(D, _).
+style(bar(D), fill, s1) :- ring(D, _).
+text(levels, count(D), X, Y, N) :- ring(D, N), X is D + 0.5, Y is 0.7 * log(N + 1) / log(10) + 0.3.
+style(count(D), anchor, middle) :- ring(D, _).
+style(count(D), size, 24) :- ring(D, _).
+text(levels, level_label, -0.6, 3.3, "vertices per BFS level (log)").
+style(level_label, tone, mid).  style(level_label, size, 24).
+text(levels, lvl(D), X, -0.55, D) :- ring(D, _), X is D + 0.5.
+style(lvl(D), anchor, middle) :- ring(D, _).
+style(lvl(D), tone, dim) :- ring(D, _).
+style(lvl(D), size, 24) :- ring(D, _).
+% the degree distribution: vertices by degree, in powers of two (log-log)
+:- table by_degree(_, sum).
+by_degree(B, N) :- g:degree(_, K), B is floor(log(K) / log(2)), N = 1.
+region(degrees, -0.7, 3.6, 13.7, -0.9).  region_order(degrees, 2).  region_scale(degrees, 0.7).
+box(degrees, dbar(B), X0, 0, X1, H) :- by_degree(B, N), X0 is B + 0.12, X1 is B + 0.88, H is 0.7 * log(N + 1) / log(10).
+style(dbar(B), tone, line) :- by_degree(B, _).
+style(dbar(B), fill, s2) :- by_degree(B, _).
+text(degrees, dcount(B), X, Y, N) :- by_degree(B, N), B mod 2 =:= 0, X is B + 0.5, Y is 0.7 * log(N + 1) / log(10) + 0.5.
+style(dcount(B), anchor, middle) :- by_degree(B, _).
+style(dcount(B), size, 24) :- by_degree(B, _).
+text(degrees, degree_label, -0.6, 3.3, "vertices by degree (log-log)").
+style(degree_label, tone, mid).  style(degree_label, size, 24).
+text(degrees, dlow(B), X, -0.55, L) :- by_degree(B, _), B mod 2 =:= 0, X is B + 0.5, L is 1 << B.
+style(dlow(B), anchor, middle) :- by_degree(B, _).
+style(dlow(B), tone, dim) :- by_degree(B, _).
+style(dlow(B), size, 24) :- by_degree(B, _).
+
+% ================================================================ the panels
+panel(kernels, "The kernels", 1).
+span(kernels, 1, 1, key, "BFS").
+span(kernels, 1, 2, strong, T) :- g:reached(N), g:depth(D), atomics_to_string([N, " reached in ", D, " levels"], T).
+span(kernels, 2, 1, key, "shortest paths").
+span(kernels, 2, 2, strong, T) :- g:farthest(D), atomics_to_string(["the farthest at ", D, " (weights 1-10)"], T).
+span(kernels, 3, 1, key, "components").
+span(kernels, 3, 2, strong, T) :- g:components(N), g:giant(K), atomics_to_string([N, ", the giant one ", K, " vertices"], T).
+span(kernels, 4, 1, key, "triangles").
+span(kernels, 4, 2, strong, N) :- g:triangles(N).
+span(kernels, 5, 1, key, "the hub").
+span(kernels, 5, 2, strong, T) :- g:root(V), g:top(D), atomics_to_string(["vertex ", V, ", degree ", D], T).
+panel(vertex, "The vertex clicked", 2).
+span(vertex, 1, 1, note, "click a vertex (esc: none)") :- \+ picked(_).
+span(vertex, 1, 1, big, V) :- picked(V).
+span(vertex, 2, 1, key, "degree").  span(vertex, 2, 2, strong, K) :- picked(V), g:degree(V, K).
+span(vertex, 3, 1, key, "BFS level").  span(vertex, 3, 2, strong, D) :- picked(V), level(V, D).
+span(vertex, 3, 2, dim, "not reached") :- picked(V), \+ level(V, _).
+span(vertex, 4, 1, key, "distance").  span(vertex, 4, 2, strong, D) :- picked(V), g:sssp(V, D).
+span(vertex, 5, 1, key, "component").  span(vertex, 5, 2, strong, L) :- picked(V), g:cc(V, L).
+tip(vertex, 5, "the component's smallest vertex (connected components: every vertex takes the smallest label it reaches)").

@@ -1,0 +1,522 @@
+[
+ {
+  "rec": "corwin_laughed",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Corwin laughed at everything down there, the warden included. He said thank you to kobolds. They never once said it back.",
+   "He told the kobold joke better than I do. He did the faces. I only do the words, and the words were never the funny part.",
+   "Polite to kobolds, Corwin was. Thanked them. I never knew what for, and I don't think they did either."
+  ]
+ },
+ {
+  "rec": "corwin_heard_bell",
+  "how": "told:corwin",
+  "needs": {
+   "trust": 3
+  },
+  "tell": [
+   "Corwin swore he heard a bell on the fifth level. Faint and sweet, he said, somewhere under the warden's hall.",
+   "Once, coming back up, my brother told me he'd heard a bell ringing below the warden's hall. I've told that to one other soul.",
+   "A bell, on the fifth level, faint and sweet. That's what Corwin said he heard. He wasn't a man who heard things, as a rule."
+  ]
+ },
+ {
+  "rec": "bell_was_heat",
+  "how": "own",
+  "needs": {
+   "told": [
+    "corwin_heard_bell"
+   ]
+  },
+  "tell": [
+   "I put Corwin's bell down to the heat. The fifth level does that to your ears, I told him. I'm less sure now.",
+   "The heat, I said. Warm rock rings in your head after a while. He let me think I'd won the argument.",
+   "Heat plays tricks down there. That was my answer to his bell, and I gave it quick, the way you do when you'd rather not think further."
+  ]
+ },
+ {
+  "rec": "mother_ashby_what",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Our mother had goats and opinions. More of the second, and the goats knew better than to argue.",
+   "Goats and opinions, that was our mother. She'd have had words for the pair of us going down those stairs.",
+   "Mother? Goats and opinions. She had plenty of both, and gave the opinions away free."
+  ]
+ },
+ {
+  "rec": "wick_cross",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Wick is cross with everyone. Me included, and I feed him.",
+   "That's Wick. He's mine, or I'm his. Either way he's cross about it.",
+   "Don't take it to heart. Wick is cross with the whole world, and I've been in it longest."
+  ]
+ },
+ {
+  "rec": "wick_rats",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Wick kills more rats than any delver I've sold to. I've thought of putting him on the slate.",
+   "Most of my customers come back with rat bites. Wick comes back with rats.",
+   "Best ratter in the valley, and he works for scraps. Some of my customers could learn from him."
+  ]
+ },
+ {
+  "rec": "wick_kind",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "He's cross, but he lends the warm end of the bench to tired folk. Sit, if he allows it.",
+   "When I dream badly, Wick sits on my chest till I wake. He'd deny it.",
+   "For all his temper, Wick knows a tired customer and a bad night when he meets one. Kinder than he lets on."
+  ]
+ },
+ {
+  "rec": "wick_came_up",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "He came up the stairs one morning, alone and cross, and never left. Which stairs, I couldn't rightly say.",
+   "One morning there he was, coming up the stairs like he owned them. He stayed. I wasn't consulted.",
+   "Which stairs did he come up? I'll leave that to you. He came up cross, and he's stayed cross."
+  ]
+ },
+ {
+  "rec": "wick_from_vaults",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "The children say Wick came up from the vaults, and that's why nothing scares him. I don't argue with children or cats.",
+   "Delvers swear he came up from the deep levels. I neither agree nor argue. Ask him.",
+   "Came up from the vaults, the children say, so he fears nothing. Could be. He's certainly never feared me."
+  ]
+ },
+ {
+  "rec": "wick_fur_stone",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "Lydia noticed Wick's fur smells of warm stone. I'd never thought about it. Now I can't stop.",
+   "Warm stone, that's what he smells of. The samurai pointed it out. I'd been too close to notice.",
+   "Sniff him if you dare. Warm stone, faintly. Lydia caught it in one visit, and I've lived with him for years."
+  ]
+ },
+ {
+  "rec": "wick_age",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "How old is Wick? He won't say, and I didn't ask.",
+   "Older than he looks, younger than he acts, or the other way round. He's never said.",
+   "I've never asked his age. Some things a cat keeps to himself, and I've learned not to pry."
+  ]
+ },
+ {
+  "rec": "wick_sat_lydia",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Wick sat on Lydia's feet. Just walked over and sat, as if they'd agreed on it beforehand.",
+   "The samurai stood at my counter and Wick settled on those boots like a warm stone. Nobody moved till he did.",
+   "Lydia bowed to the cat, and the cat sat on Lydia's feet. Fair trade, I suppose."
+  ]
+ },
+ {
+  "rec": "wick_never_before",
+  "how": "own",
+  "needs": {
+   "told": [
+    "wick_sat_lydia"
+   ]
+  },
+  "tell": [
+   "He's never sat on anyone's feet before. Not mine, not anyone's.",
+   "All the years I've had him, Wick never did that for a soul. I took note.",
+   "Never once sat on a customer, that cat. Cats know things. Or he wanted warm feet."
+  ]
+ },
+ {
+  "rec": "potion_from_herbwife",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "The potions I brew myself, in the still, from the deep forest's fruit. Red, bitter, tastes like a boot, and closes a wound quick.",
+   "Drink it fast and don't smell it. I brew them myself, and I've never cared much for taste.",
+   "Healing potion, out of my own still. Tastes like a boot. A boot that saves your life, mind."
+  ]
+ },
+ {
+  "rec": "herbwife_name",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Maudie Fenn, though nobody called her anything but the herb-wife. Small, round, and she saw everything.",
+   "Green-stained fingers, a kitchen full of drying bundles, and eyes sharp as a skewer. That was the herb-wife, last I saw her.",
+   "Her name's Maudie Fenn. Small and round and sharp-eyed. Don't let the size fool you."
+  ]
+ },
+ {
+  "rec": "herbwife_scolds",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "The herb-wife knew my mother, so she scolded me as if I were ten. I was near forty. She didn't care.",
+   "Every time I went up the hill Maudie told me off. Our mother's friends never stop being our mother's friends.",
+   "She knew our mother. So to her I'm still a boy with mud on him, and she says so."
+  ]
+ },
+ {
+  "rec": "song_bell",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "The herb-wife knew the old songs about Lord Hathe. One's about a bell that went down singing.",
+   "There was a song in Hollin about the bell that went down singing. Maudie knew it, if you asked nicely.",
+   "Old folk in Hollin sang of Lord Hathe, and one verse has a bell going down singing. I used to think it was only a song."
+  ]
+ },
+ {
+  "rec": "herbwife_mint",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "The herb-wife used to tie mint on every cork, for luck. I threw it away. Now I tie a leaf from the deep forest on mine. Habit.",
+   "Maudie tied mint to her corks for luck, back when. I threw it out. These days I tie a forest leaf on my own. Don't tell her.",
+   "The mint was the herb-wife's habit, back when. Luck, she said. Nonsense, I said. Now I tie a leaf from the deep forest on every cork anyway."
+  ]
+ },
+ {
+  "rec": "herbwife_wants",
+  "how": "told:herbwife",
+  "needs": {},
+  "tell": [
+   "Maudie wanted me up the hill living like a person. She'd never come near the keep herself.",
+   "The herb-wife wanted the vaults quiet and me out of them. She was half right.",
+   "She wouldn't come near the keep, and every time I saw her she told me to come up the hill and live like a person."
+  ]
+ },
+ {
+  "rec": "blade_from_smith",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "The finer blades come down with delvers, and stay when the delvers don't go on. A hand longer than usual, and they hold an edge.",
+   "Good steel, not magic. Delvers bring it down, the dead leave it behind, and I sell it to folk who want a hand more reach.",
+   "No enchantments on those, only good steel that keeps its edge. Down there, that's what you want."
+  ]
+ },
+ {
+  "rec": "smith_name",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The smith was Garrow. Broad, slow to speak, soot to the elbows.",
+   "Garrow says one word where most say ten, and he's black to the elbows with soot.",
+   "Broad man, slow-spoken, sooty as a chimney. That's Garrow, and you'll not hurry him."
+  ]
+ },
+ {
+  "rec": "smith_grandfather",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Garrow's grandfather dug for Lord Hathe. One of the miners who ran.",
+   "His grandfather was one of Hathe's miners. Ran when the lord didn't come back up. Sensible man.",
+   "There's a miner in Garrow's blood. His grandfather dug under the keep for Lord Hathe, and left it quick."
+  ]
+ },
+ {
+  "rec": "smith_grudge",
+  "how": "told:smith",
+  "needs": {},
+  "tell": [
+   "Garrow won't come within a mile of the keep. His family never forgave it.",
+   "The smith's people have held a grudge against this hill since his grandfather's day. Can't say I blame them.",
+   "Garrow forges my blades and won't bring them here himself. A mile off is as close as he comes."
+  ]
+ },
+ {
+  "rec": "buckle_made",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "Garrow made Lydia a new buckle for one of those western boots, and wouldn't take a coin for it.",
+   "The samurai's boot had Garrow's buckle on it. New. The smith wouldn't be paid, I'm told.",
+   "Lydia came down the stairs with a new buckle from Garrow, free of charge. He never did that for me."
+  ]
+ },
+ {
+  "rec": "buckle_why",
+  "how": "told:lydia",
+  "needs": {
+   "told": [
+    "buckle_made"
+   ]
+  },
+  "tell": [
+   "Garrow's reason: anyone walking toward the keep needs their coin more than he does. He's not wrong.",
+   "He said anyone headed for the keep needs the money more. Grim, but kindly meant.",
+   "That's Garrow. Thinks folk walking toward this hill need every coin they've got. Most of them do."
+  ]
+ },
+ {
+  "rec": "lydia_who",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "A samurai, from Oshiren. Thirty or so, I'd guess. Came a long way.",
+   "Lydia's from a land called Oshiren. A samurai, which as I understand it is a sort of sworn sword.",
+   "Samurai from Oshiren. Not old, not young. Younger than me, anyway, which is most people."
+  ]
+ },
+ {
+  "rec": "oshiren_where",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "Oshiren is far to the east, a year's sailing. Islands in the mist, by Lydia's telling.",
+   "A year at sea to get here, from islands somewhere east. I've never been past the coast road.",
+   "East, past the sea I've never seen, a year's sailing. Mist-wrapped islands. Sounds damp."
+  ]
+ },
+ {
+  "rec": "lydia_hunts_bell",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "That one's down there hunting a bell. The Rain Bell. One bell, nothing else.",
+   "A bronze bell is what the samurai's after. Came all the way from Oshiren for it.",
+   "Lydia's hunting the Rain Bell. Asked me about it straight out. I went quiet, which is an answer of sorts."
+  ]
+ },
+ {
+  "rec": "lydia_manner",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Cautious, quiet, patient. And something pressing underneath, I'd say. You can see it in the eyes.",
+   "The samurai doesn't waste words or move without thinking. But there's a hurry in there, held down tight.",
+   "Quiet as a cellar and twice as careful. Something's driving that one, though. I didn't ask what."
+  ]
+ },
+ {
+  "rec": "bell_looks",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "Bronze, the size of a lantern, green with age. Raindrops on the sides and one heron. That's how Lydia put it.",
+   "A bronze bell with a heron on it, gone green. Size of Corwin's lantern, near enough.",
+   "Old bronze gone green, raindrops cast falling down its sides, a single heron. I'd know it if I saw it."
+  ]
+ },
+ {
+  "rec": "miners_heat",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Hathe's miners couldn't bear the heat of the deep in the end. I don't blame them. I've felt it.",
+   "The deeper they dug, the warmer it got, till the miners couldn't stand it. The fifth level still breathes like an oven.",
+   "In the end the heat beat Hathe's miners. Rock warm to the hand, air thick as soup. I know the feeling."
+  ]
+ },
+ {
+  "rec": "hathe_carried_bell",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Old folk say Lord Hathe carried a bell down himself. The miners heard it ring below them, then stop.",
+   "Hathe took a bell down into the deep with his own hands, so the story goes. Then nobody saw him again.",
+   "The lord went down with a bell. The ringing stopped. So did Hathe. That's the Hollin version."
+  ]
+ },
+ {
+  "rec": "bell_near_warden",
+  "how": "told:lydia",
+  "needs": {
+   "told": [
+    "corwin_heard_bell"
+   ]
+  },
+  "tell": [
+   "Lydia thinks the bell lies near the warden's hall, maybe among the things it keeps. Corwin's ears would agree.",
+   "Among the warden's keepings, the samurai reckons. That's where things that go down that far end up.",
+   "Near the warden's hall, Lydia believes. I'd have said that's a bad place to look for anything. I still say it."
+  ]
+ },
+ {
+  "rec": "bell_where_unknown",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Where's the bell exactly? I don't know. Nobody does. Somewhere below, past where sense goes.",
+   "If I knew where that bell lay, I'd have told Lydia. I don't.",
+   "Down there somewhere. That's all anyone can tell you about the bell, and anyone who says more is selling something."
+  ]
+ },
+ {
+  "rec": "lydia_wants_only_bell",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "Lydia wants the bell and nothing else. Not the ember, not gold. Not even my jar, which is a first.",
+   "I mentioned the jar under the counter. The samurai didn't so much as glance at it. Only the bell.",
+   "Gold, the ember, my reward money: none of it. Just one old bell. I liked that."
+  ]
+ },
+ {
+  "rec": "lydia_desperate",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Lydia wasted no time in here, but didn't rush either. A delver who dies on the second level gets nothing done.",
+   "In a hurry, that one, but careful about it. Whatever the hurry is, I wasn't told.",
+   "Some come in rushing and go down rushing. Lydia hurried slow, if you follow. That's how you come back."
+  ]
+ },
+ {
+  "rec": "lydia_build",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Middle height, slender, still as a post. Masked over nose and mouth, so you only see the eyes. Dark, steady eyes.",
+   "Black hair tied high, a mask below the eyes, and a thin white scar across the back of the left hand.",
+   "Very still, the samurai. Doesn't fidget. You get a pair of dark eyes over a mask, and that's your lot."
+  ]
+ },
+ {
+  "rec": "lydia_armour_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Dark lacquered armour laced with faded blue cord, over grey travelling clothes. Not made anywhere near here.",
+   "Armour like a beetle's back, dark and glossy, tied with old blue cord. Lydia wears it like a second skin.",
+   "Faded blue lacing on dark lacquer. Some house's colour, I'd guess. Plain grey clothes under it."
+  ]
+ },
+ {
+  "rec": "lydia_gear",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Two swords at the left hip, one iron star at the right, and a little black case on the belt. Smelled of cedar smoke.",
+   "Western boots, one with Garrow's buckle. Odd under that armour, but sensible.",
+   "Two swords, a throwing star, a lacquer case, and a whiff of temple smoke. I've had stranger customers. Not many."
+  ]
+ },
+ {
+  "rec": "lydia_visit_shop",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A samurai came through three days before you. Lydia, by name.",
+   "Three days back, Lydia came under my doorframe. Remembered to duck, too, which is more than most.",
+   "You're not the first stranger this week. Lydia was in, three days before you. A polite one."
+  ]
+ },
+ {
+  "rec": "lydia_bought_potion",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "One potion, no haggling, paid in a silver coin with a square hole in it. It's nailed up by the slate.",
+   "Never seen a coin like it: square hole, foreign silver. I nailed it up instead of spending it.",
+   "Lydia bought one healing potion and paid in Oshiren silver. Didn't haggle. I almost felt cheated of the sport."
+  ]
+ },
+ {
+  "rec": "lydia_bowed_wick",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Lydia bowed to Wick on the way in. The cat allowed it.",
+   "First customer who ever bowed to my cat. Wick took it as his due.",
+   "A proper bow, to Wick. Not to me, mind. No complaint; he's the senior partner."
+  ]
+ },
+ {
+  "rec": "lydia_promise",
+  "how": "seen",
+  "needs": {
+   "told": [
+    "corwin_heard_bell"
+   ]
+  },
+  "tell": [
+   "Lydia promised to look for Corwin, and give him a message if found: your brother waited.",
+   "For the bell story, the samurai offered a promise: to look for my brother and tell him I waited. I hadn't asked.",
+   "Your brother waited. That's the message Lydia carries down for Corwin. I'd not thought anyone would offer."
+  ]
+ },
+ {
+  "rec": "lydia_on_slate",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "LYDIA is on my slate now, in my leaning letters. That one means to wipe it off in person.",
+   "I wrote the name up by the door. Lydia said the wiping would be done in person. I hope so.",
+   "There's a new name on the slate. I'd like to see it come off, by its owner's own hand."
+  ]
+ },
+ {
+  "rec": "sea_honest",
+  "how": "told:lydia",
+  "needs": {},
+  "tell": [
+   "Lydia told me about the sea. Very large, very cold, very honest. It would hold the ember.",
+   "I've never seen the sea. The samurai crossed a year of it. Says it's honest, and would hold the ember.",
+   "Very large, very cold, very honest. That's the sea, I'm told by one who crossed it. Big enough for a coal."
+  ]
+ },
+ {
+  "rec": "brannoc_liked_sea",
+  "how": "own",
+  "needs": {
+   "told": [
+    "sea_honest"
+   ]
+  },
+  "tell": [
+   "I liked that, about the sea being honest. More than I let on.",
+   "Honest, and cold enough to hold the ember. I've been turning that over since. Don't tell anyone.",
+   "It would hold the ember, the sea would. I nodded as if it were nothing. It wasn't nothing."
+  ]
+ },
+ {
+  "rec": "lydia_polite",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Polite, quiet, in a hurry and careful about it. Rare combination.",
+   "Best manners I've had across the counter this year. Quiet, too. Hurrying, but not foolishly.",
+   "Polite to me, polite to the cat. Quiet. In a hurry, and careful with it. I could use more customers like that."
+  ]
+ },
+ {
+  "rec": "lydia_falls",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "If Lydia doesn't come back up, the name stays on the slate. Like Corwin's.",
+   "Names come off when folk come up. If that one falls down there, it stays. I've one like that already.",
+   "The vaults don't give second chances. If the samurai falls, the name stays up. That's what the slate is for."
+  ]
+ },
+ {
+  "rec": "lydia_success_unknown",
+  "how": "own",
+  "needs": {
+   "told": [
+    "lydia_promise"
+   ]
+  },
+  "tell": [
+   "Will Lydia find the bell? Or Corwin? I don't know. The slate will tell me.",
+   "Whether that one finds the bell, or finds my brother, nobody can say yet. I keep the lamp lit either way.",
+   "I've stopped guessing what comes up those stairs. Lydia might bring a bell, or news, or nothing."
+  ]
+ }
+]

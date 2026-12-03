@@ -1,0 +1,138 @@
+% 01_facts.view - the page of 01_facts.lp, as rules: its facts drawn as a family tree
+% (parent/2: a bracket from parent down to child; age/2: the size of a person, and the line under
+% their name), and its queries as buttons. Choose a query: its answers light up in the tree (the
+% parent facts it uses lit too), and the panel prints them as the toplevel does. The age query
+% takes its bound from a slider; a click on a person lists the facts about them.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: the tree in
+% plain lines as PLATO's lessons drew one, every name written beside its mark where no line runs.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('01_facts.lp').
+
+% ================================================================ the state
+query(q1).            % the query chosen
+limit(20).            % the bound of age(P, A), A < N
+:- state who/1.       % the person clicked
+
+add query(Q) :- clicked(queries, Q).
+del query(_) :- clicked(queries, _).
+add limit(N) :- slid(queries, limit, N).
+del limit(_) :- slid(queries, limit, _).
+add query(q6) :- slid(queries, limit, _).
+del query(_) :- slid(queries, limit, _).
+add who(X) :- clicked(node, X), person(X).
+del who(_) :- clicked(node, _).
+
+% ================================================================ the queries and their answers
+% q(Id, Order, Text); lit(Id, Person): an answer's person; uses(Id, A, B): a parent fact it uses;
+% says(Id, Text): the answer as the toplevel prints it
+q(q1, 1, "?- parent(tom, X).").
+q(q2, 2, "?- parent(X, ann).").
+q(q3, 3, "?- parent(bob, jim).").
+q(q4, 4, "?- parent(tom, Y), parent(Y, Z).").
+q(q5, 5, "?- parent(X, _).").
+q(q6, 6, T) :- limit(N), atomics_to_string(["?- age(P, A), A < ", N, "."], T).
+q(q7, 7, "?- aggregate_all(count, parent(_, _), N).").
+q(q8, 8, "?- findall(C, parent(bob, C), L).").
+q(q9, 9, "?- aggregate_all(max(A), age(_, A), Oldest).").
+
+lit(q1, X) :- parent(tom, X).
+uses(q1, tom, X) :- parent(tom, X).
+lit(q2, X) :- parent(X, ann).
+uses(q2, X, ann) :- parent(X, ann).
+lit(q4, Y) :- parent(tom, Y), parent(Y, _).
+lit(q4, Z) :- parent(tom, Y), parent(Y, Z).
+uses(q4, tom, Y) :- parent(tom, Y), parent(Y, _).
+uses(q4, Y, Z) :- parent(tom, Y), parent(Y, Z).
+lit(q5, X) :- parent(X, _).
+lit(q6, P) :- limit(N), age(P, A), A < N.
+uses(q7, A, B) :- parent(A, B).
+lit(q8, C) :- parent(bob, C).
+uses(q8, bob, C) :- parent(bob, C).
+lit(q9, P) :- aggregate_all(max(A), age(_, A), M), age(P, M).
+asked(q3, bob). asked(q3, jim).
+
+line_of(q1, S) :- parent(tom, X), atomics_to_string(["X = ", X], S).
+line_of(q2, S) :- parent(X, ann), atomics_to_string(["X = ", X], S).
+line_of(q4, S) :- parent(tom, Y), parent(Y, Z), atomics_to_string(["Y = ", Y, ", Z = ", Z], S).
+line_of(q5, S) :- parent(X, _), atomics_to_string(["X = ", X], S).
+line_of(q6, S) :- limit(N), age(P, A), A < N, atomics_to_string(["P = ", P, ", A = ", A], S).
+says(Q, T) :- q(Q, _, _), Q \== q3, Q \== q7, Q \== q8, Q \== q9, findall(S, line_of(Q, S), L), L \== [],
+    atomic_list_concat(L, " ; ", J), atomics_to_string([J, "."], T).
+says(Q, "false.") :- q(Q, _, _), Q \== q3, Q \== q7, Q \== q8, Q \== q9, \+ line_of(Q, _).
+says(q3, "true.") :- parent(bob, jim).
+says(q3, "false.") :- \+ parent(bob, jim).
+says(q7, T) :- aggregate_all(count, parent(_, _), N), atomics_to_string(["N = ", N, "."], T).
+says(q8, T) :- findall(C, parent(bob, C), L), atomic_list_concat(L, ", ", J), atomics_to_string(["L = [", J, "]."], T).
+says(q9, T) :- aggregate_all(max(A), age(_, A), M), atomics_to_string(["Oldest = ", M, "."], T).
+
+% ================================================================ the tree: a row a generation
+% Generations in rows (two units apart), each leaf a column of its own in the order of a depth-first
+% walk (by the path of names from the root), a parent over the middle of its leaves. A parent fact
+% is a bracket: down from the parent to a bar, along it, down to the child. Each name, and the age
+% under it, is written to the right of its mark, where no line runs.
+person(X) :- age(X, _).
+depth(X, 0) :- person(X), \+ parent(_, X).
+depth(X, D) :- parent(P, X), depth(P, D0), D is D0 + 1.
+path_of(X, T) :- depth(X, 0), atom_string(X, T).
+path_of(X, T) :- parent(P, X), path_of(P, T0), atomics_to_string([T0, "/", X], T).
+leaf(X) :- person(X), \+ parent(X, _).
+leaf_slot(X, I) :- leaf(X), path_of(X, T), aggregate_all(count, (leaf(Y), path_of(Y, U), U @< T), I).
+below(X, Y) :- parent(X, Y).
+below(X, Z) :- below(X, Y), parent(Y, Z).
+:- table lo_leaf(_, min), hi_leaf(_, max).
+lo_leaf(X, I) :- leaf_slot(X, I).
+lo_leaf(X, I) :- below(X, Y), leaf_slot(Y, I).
+hi_leaf(X, I) :- leaf_slot(X, I).
+hi_leaf(X, I) :- below(X, Y), leaf_slot(Y, I).
+at(X, PX, PY) :- depth(X, D), lo_leaf(X, A), hi_leaf(X, B), PX is A + B, PY is 2 * D.
+:- table widest(max), deepest(max).
+widest(X) :- at(_, X, _).
+deepest(Y) :- at(_, _, Y).
+region(tree, -0.8, -0.9, X1, Y1) :- widest(W), deepest(D), X1 is W + 1.6, Y1 is D + 1.1.
+node(tree, X, PX, PY) :- at(X, PX, PY).
+size(X, S) :- age(X, A), S is 0.9 + A / 150.
+fill(X) :- query(Q), lit(Q, X).
+frame(X) :- query(Q), asked(Q, X).
+dim(X) :- query(Q), Q \== q3, Q \== q7, person(X), \+ lit(Q, X).
+cursor(X) :- who(X).
+% the name and the age, to the right of the mark (age/2: the length of the line under the name)
+text(tree, name(X), PX, PY, X) :- at(X, X0, PY), PX is X0 + 0.42.
+text(tree, aged(X), PX, PY, T) :- at(X, X0, Y0), age(X, A), PX is X0 + 0.42, PY is Y0 + 0.42, atomics_to_string(["age ", A], T).
+line(tree, ageline(X), X0, Y, X1, Y) :- at(X, PX, Y0), age(X, A), X0 is PX + 0.42, X1 is X0 + min(1.4, A / 60), Y is Y0 + 0.64.
+style(name(X), tone, hi) :- person(X), \+ dim(X).
+style(name(X), tone, dim) :- dim(X).
+style(name(X), size, 21) :- person(X).
+style(aged(X), tone, mid) :- person(X), \+ dim(X).
+style(aged(X), tone, dim) :- dim(X).
+style(aged(X), size, 16) :- person(X).
+style(ageline(X), tone, mid) :- person(X), \+ dim(X).
+style(ageline(X), tone, dim) :- dim(X).
+% the parent facts: a bracket each (the bar half way between the rows); those the query uses, lit
+bracket(P, C, X0, Y0, X0, Y1) :- parent(P, C), at(P, X0, Y0), Y1 is Y0 + 1.
+bracket(P, C, X0, Y1, X1, Y1) :- parent(P, C), at(P, X0, Y0), at(C, X1, _), Y1 is Y0 + 1, X0 =\= X1.
+bracket(P, C, X1, Y1, X1, Y2) :- parent(P, C), at(P, _, Y0), at(C, X1, Y2), Y1 is Y0 + 1.
+line(tree, pe(P, C), X0, Y0, X1, Y1) :- bracket(P, C, X0, Y0, X1, Y1).
+style(pe(P, C), tone, dim) :- parent(P, C).
+line(tree, used, X0, Y0, X1, Y1) :- query(Q), uses(Q, A, B), bracket(A, B, X0, Y0, X1, Y1).
+style(used, tone, hot).  style(used, width, 2).
+
+% ================================================================ the panels
+title("Facts and queries").
+subtitle("parent/2 and age/2: six people, eleven facts; a query asks for the values that make it true.").
+status("choose a query: its answers light up · slide the age bound · click a person: their facts").
+
+panel(queries, "Queries", 1).
+button(queries, O, 1, Q, T) :- q(Q, O, T).
+on(queries, Q) :- query(Q).
+range(queries, 6, 2, limit, 1, 80, N) :- limit(N).
+span(queries, 10, 1, key, "answer") :- query(_).
+span(queries, 11, 1, strong, T) :- query(Q), says(Q, T).
+
+panel(person, "Person", 2).
+span(person, 1, 1, note, "click a person") :- \+ who(_).
+span(person, 1, 1, big, X) :- who(X).
+span(person, 2, 1, plain, T) :- who(X), age(X, A), atomics_to_string(["age(", X, ", ", A, ")."], T).
+span(person, l(3, P), 1, plain, T) :- who(X), parent(P, X), atomics_to_string(["parent(", P, ", ", X, ")."], T).
+span(person, l(4, C), 1, plain, T) :- who(X), parent(X, C), atomics_to_string(["parent(", X, ", ", C, ")."], T).
+span(person, l(5, 0), 1, note, "no facts name a parent of theirs") :- who(X), \+ parent(_, X).

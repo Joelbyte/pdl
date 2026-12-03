@@ -1,0 +1,216 @@
+% fire.view - Fire's page, as rules. The physics is fire.lp (lattice Boltzmann), run beside the
+% page a few steps at a tick, its state carried (f, g, fuel); this view gives it what you do -
+% fuel, sparks, walls, smoke sources, wind, a scene - and draws heat, smoke, wood, walls, the
+% flow and embers carried by it.
+% Drawn as a PLATO lesson on fluids (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot:
+% heat and smoke are densities, and a density in one bit is a share of lit dots - heat as dispersed
+% dots, smoke as dashes in rows, each cell the one that is stronger there; wood and walls fill
+% patterns; flames, flickering figures, on what burns; the flow in plain lines.
+:- use_view(plato).
+:- program(sim, 'fire.lp', [f - f1, g - g1, fuel - fuel1], [spark, add_fuel, clear]).
+
+% ================================================================ the state
+tool(fuel).            % fuel, torch, wall, smoke, erase
+speed(2).              % steps a tick
+windv(0).              % the wind slider (-100..100)
+scene_now(campfire).
+:- state booted/0.     % (the first step: the campfire)
+:- state wall/2.       % walls drawn (and a scene's)
+:- state puff/2.       % smoke sources
+:- state on/1.         % on(flow | paused)
+:- state steps/1.
+
+% ================================================================ steps
+timer(loop, 40) :- \+ on(paused).
+run(sim, K, 35) :- ticked(loop), speed(K).   % (up to K steps a tick, within 35 ms: a frame each tick, smoothly)
+add steps(N) :- ran(sim, K), steps(N0), N is N0 + K.
+add steps(K) :- ran(sim, K), \+ steps(_).
+del steps(_) :- ran(sim, _).
+del steps(_) :- scene(_).
+
+% scenes: the lattice at rest (reset), then its walls, smoke sources, wind, fuel and sparks
+add booted :- \+ booted, lattice(_, _).          % (once the lattice is known: the scene is laid out on it)
+scene(campfire) :- \+ booted, lattice(_, _).
+scene(S) :- clicked(scenes, S).
+reset(sim) :- scene(_).
+run(sim, 1, 81) :- scene(_).
+add scene_now(S) :- scene(S).
+del scene_now(_) :- scene(_).
+del wall(_, _) :- scene(_).
+del puff(_, _) :- scene(_).
+add wall(X, Y) :- scene(chimney), chimney_wall(X, Y).
+add wall(X, Y) :- scene(tunnel), tunnel_wall(X, Y).
+add puff(2, Y) :- scene(tunnel), lattice(_, H), T is H - 5, between(4, T, Y), Y mod 4 =:= 0.
+add windv(13) :- scene(tunnel).
+add windv(0) :- scene(S), S \== tunnel.
+del windv(_) :- scene(_).
+lattice(W, H) :- sim:size(W, H).
+mid(C) :- lattice(W, _), C is W // 2.
+'sim:add_fuel'(X, Y, 1.0) :- scene(campfire), mid(C), between(1, 6, Y), A is C - 9 + Y, B is C + 9 - Y, between(A, B, X).
+'sim:spark'(X, 1, 0.8) :- scene(campfire), mid(C), A is C - 6, B is C + 6, between(A, B, X).
+chimney_wall(X, Y) :- mid(C), lattice(_, H), T is H - 9, between(5, T, Y), X is C - 12 + min(7, max(0, Y - 20) // 2).
+chimney_wall(X, Y) :- mid(C), lattice(_, H), T is H - 9, between(5, T, Y), X is C + 12 - min(7, max(0, Y - 20) // 2).
+'sim:add_fuel'(X, Y, 1.0) :- scene(chimney), mid(C), between(1, 3, Y), A is C - 11, B is C - 4, between(A, B, X).
+'sim:add_fuel'(X, Y, 1.0) :- scene(chimney), mid(C), between(1, 3, Y), A is C + 4, B is C + 11, between(A, B, X).
+'sim:spark'(X, 2, 0.8) :- scene(chimney), mid(C), A is C - 10, B is C + 10, between(A, B, X).
+tunnel_wall(X, Y) :- lattice(W, H), OX is W * 3 // 10, OY is H // 2, R is max(3, H // 10),
+    A is OX - R, B is OX + R, C is OY - R, D is OY + R, between(A, B, X), between(C, D, Y),
+    (X - OX) * (X - OX) + (Y - OY) * (Y - OY) =< R * R.
+% the physics: the scene's (the wind tunnel: less viscous, vortices shed behind the obstacle).
+% Given in the steps where fire.lp runs (stepping): in the others none is given, and it keeps
+% what it has - a wall drawn, a slider moved, is a step of the page alone, shown at once
+stepping :- run(sim, _, _).
+'sim:omega'(1.94) :- stepping, scene_now(tunnel).
+'sim:omega'(1.85) :- stepping, scene_now(S), S \== tunnel.
+'sim:relax'(heat, 1.8, 0.985) :- stepping.
+'sim:relax'(smoke, 1.97, 0.997) :- stepping, scene_now(tunnel).
+'sim:relax'(smoke, 1.95, 0.996) :- stepping, scene_now(S), S \== tunnel.
+'sim:wind'(V) :- stepping, windv(W), V is W * 0.00002.
+'sim:block'(X, Y) :- stepping, wall(X, Y).
+'sim:block'(-1, -1) :- stepping.          % (always a row: the last wall erased is given as none)
+'sim:puff'(X, Y, E) :- stepping, puff(X, Y), puff_e(E).
+'sim:puff'(-1, -1, 0.0) :- stepping.
+puff_e(0.3) :- scene_now(tunnel).
+puff_e(0.08) :- scene_now(S), S \== tunnel.
+
+% ================================================================ what you do: tools on the lattice
+pointer(map).
+point(X, Y) :- down(map, A, B), X is floor(A), Y is floor(B).
+point(X, Y) :- drag(map, A, B), X is floor(A), Y is floor(B).
+near(DX, DY, D) :- between(-2, 2, DX), between(-2, 2, DY), D is sqrt(DX * DX + DY * DY).
+brushed(X, Y, R, D) :- point(X0, Y0), lattice(W, H), near(DX, DY, D), member(R, [1, 2]), D =< R + 0.3,
+    X is X0 + DX, Y is Y0 + DY, X >= 0, X < W, Y > 0, Y < H - 1.
+painted :- point(_, _).
+% (a stroke waits for the simulation's next step - shown at once, given to it at its tick; the
+% page answers a stroke with no physics step of its own: drawing keeps up with the hand)
+:- state brush_fuel/2.
+:- state brush_spark/3.
+:- state brush_clear/2.
+add brush_fuel(X, Y) :- tool(fuel), brushed(X, Y, 1, _), \+ wall(X, Y).
+add brush_spark(X, Y, E) :- tool(torch), brushed(X, Y, 2, D), E is 0.5 * (1 - D / 3).
+add brush_clear(X, Y) :- tool(wall), brushed(X, Y, 1, _).
+add brush_clear(X, Y) :- tool(erase), brushed(X, Y, 1, _).
+del brush_fuel(X, Y) :- ran(sim, _), brush_fuel(X, Y).
+del brush_spark(X, Y, E) :- ran(sim, _), brush_spark(X, Y, E).
+del brush_clear(X, Y) :- ran(sim, _), brush_clear(X, Y).
+run(sim, 1, 82) :- painted, on(paused).   % (paused: a step for the stroke)
+'sim:add_fuel'(X, Y, 1.0) :- brush_fuel(X, Y).
+'sim:spark'(X, Y, E) :- brush_spark(X, Y, E).
+'sim:clear'(X, Y) :- brush_clear(X, Y).
+add wall(X, Y) :- tool(wall), brushed(X, Y, 1, _).
+add puff(X, Y) :- tool(smoke), point(X, Y).
+del wall(X, Y) :- tool(erase), brushed(X, Y, 1, _).
+del puff(X, Y) :- tool(erase), brushed(X, Y, 1, _).
+% the tools, the toggles, the scenes, the sliders
+tool_def(1, fuel, "Fuel", '1'). tool_def(2, torch, "Torch", '2'). tool_def(3, wall, "Wall", '3').
+tool_def(4, smoke, "Smoke", '4'). tool_def(5, erase, "Erase", '5').
+key(K) :- tool_def(_, _, _, K).
+key(v). key(space).
+add tool(T) :- tool_def(_, T, _, K), pressed(K).
+add tool(T) :- clicked(tools, T), tool_def(_, T, _, _).
+del tool(_) :- tool_def(_, _, _, K), pressed(K).
+del tool(_) :- clicked(tools, T), tool_def(_, T, _, _).
+flip(flow) :- pressed(v).
+flip(paused) :- pressed(space).
+flip(T) :- clicked(tools, T), member(T, [flow, paused]).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T).
+add windv(V) :- slid(controls, wind, V).
+del windv(_) :- slid(controls, wind, _).
+add speed(V) :- slid(controls, speed, V).
+del speed(_) :- slid(controls, speed, _).
+
+panel(tools, "", 1).  bar(tools).
+button(tools, 1, I, T, L) :- tool_def(I, T, L, _).
+button_note(tools, T, K) :- tool_def(_, T, _, K).
+on(tools, T) :- tool(T).
+button(tools, 1, 7, flow, "Flow").  button_note(tools, flow, "v").
+button(tools, 1, 8, paused, "Pause") :- \+ on(paused).
+button(tools, 1, 8, paused, "Resume") :- on(paused).
+button_note(tools, paused, "space").
+on(tools, T) :- on(T).
+panel(scenes, "", 2).  bar(scenes).
+button(scenes, 1, 1, campfire, "Campfire"). button(scenes, 1, 2, chimney, "Chimney").
+button(scenes, 1, 3, tunnel, "Wind tunnel"). button(scenes, 1, 4, empty, "Clear").
+on(scenes, S) :- scene_now(S).
+panel(controls, "", 3).  bar(controls).
+span(controls, 1, 1, key, "wind").  range(controls, 1, 2, wind, -100, 100, V) :- windv(V).
+span(controls, 1, 3, key, "speed").  range(controls, 1, 4, speed, 1, 6, V) :- speed(V).
+
+% ================================================================ the picture (y up: the floor at the bottom)
+% plato1, one bit a dot: the rasters are the science, and dither shows a density as a share of lit
+% dots, with two textures to tell heat from smoke where they meet (in PLATO's orange shades, two
+% layers of light would blur into one glow)
+plato_theme(plato1).
+title("Fire").
+subtitle("A fluid with heat, buoyancy and combustion. Every step of the physics is a Datalog evaluation (fire.lp, lattice Boltzmann).").
+status(T) :- lattice(W, H), steps(N), atomics_to_string([W, "×", H, " lattice · step ", N, " · click and drag: the tool"], T).
+status(T) :- lattice(W, H), \+ steps(_), atomics_to_string([W, "×", H, " lattice"], T).
+region(map, 0, H, W, 0) :- lattice(W, H).
+point_size(map, 1).    % (a figure of size 1: a cell wide)
+% heat: dispersed dots (ordered dither), at most 0.8 (a flame stands on it), added as light;
+% smoke: dashes growing into rows (signed's texture below 0: smoke is given as minus its density).
+% One texture a cell: the stronger of the two, and neither on wood
+heat_v(X, Y, V) :- sim:amount(heat, X, Y, A), A > 0.002, V is min(0.8, A * 0.27).
+smoke_v(X, Y, V) :- sim:amount(smoke, X, Y, A), A > 0, V is min(1, sqrt(A) * 1.1) * 0.34.
+smoky(X, Y) :- smoke_v(X, Y, S), heat_v(X, Y, H), S > H.
+hot(X, Y) :- heat_v(X, Y, _), \+ smoky(X, Y).
+cells(map, heat, X, Y, V) :- heat_v(X, Y, V), \+ smoky(X, Y), \+ wood_at(X, Y).
+ramp(heat, glow).  style(heat, blend, add).
+cells(map, smoke, X, Y, V) :- smoke_v(X, Y, S), \+ hot(X, Y), \+ wood_at(X, Y), V is 0 - S.
+ramp(smoke, signed).
+% wood (the next state): hatched; nearly spent, sparse dots (what burns: the flames, below)
+wood_at(X, Y) :- wood_q(X, Y, _).
+wood_at(X, Y) :- brush_fuel(X, Y).
+wood_q(X, Y, Q) :- sim:fuel1(X, Y, Q), \+ brush_clear(X, Y).
+cells(map, wood, X, Y, s2) :- wood_q(X, Y, Q), Q >= 0.3.
+cells(map, wood, X, Y, s6) :- wood_q(X, Y, Q), Q < 0.3.
+cells(map, wood, X, Y, s2) :- brush_fuel(X, Y), \+ sim:fuel1(X, Y, _).   % (a stroke not given yet: shown at once)
+% a torch's stroke, before its heat: at once, as heat
+cells(map, sparks, X, Y, V) :- brush_spark(X, Y, E), V is min(0.8, E * 1.6).
+ramp(sparks, glow).  style(sparks, blend, add).
+% walls: solid (the lattice's own floor and ceiling, and those drawn: at once), a thick one's
+% inside a checker - an outline round a block, as PLATO drew it, not a slab of light
+cells(map, walls, X, Y, s0) :- sim:wall(X, Y), X >= 0, rim(Y).
+rim(0).
+rim(Y) :- lattice(_, H), Y is H - 1.
+cells(map, walls, X, Y, s0) :- wall(X, Y), \+ wall_inside(X, Y).
+cells(map, walls, X, Y, s1) :- wall_inside(X, Y).
+wall_inside(X, Y) :- wall(X, Y), A is X - 1, wall(A, Y), B is X + 1, wall(B, Y), C is Y - 1, wall(X, C), D is Y + 1, wall(X, D).
+arc(map, source, A, B, 0.32, 0, 359.9) :- puff(X, Y), A is X + 0.5, B is Y + 0.5.
+style(source, tone, s2).  style(source, width, 0.6).   % (one bit: a dotted ring)
+% the flames: a figure on top of what burns, one for every four columns, flickering (still when paused)
+flame_col(B) :- sim:burn(X, _, _), B is X // 4.
+:- table flame_top(_, max).
+flame_top(B, Y) :- sim:burn(X, Y, _), B is X // 4.
+node(map, flame(B), X, Y) :- flame_top(B, T), X is B * 4 + 2, Y is T + 2.6.
+glyph(flame(B), flame) :- flame_col(B).
+size(flame(B), 5) :- flame_col(B).
+style(flame(B), tone, line) :- flame_col(B).
+style(flame(B), fig_loop, flicker) :- flame_col(B), \+ on(paused).
+% the flame: a tongue of fire, hollow at its heart; flame_f1, flame_f2 its tip blown aside
+fig_grid(F, 16) :- flame_pose(F).
+fig_part(F, tongue, 1, fill) :- flame_pose(F).
+fig_round(F, tongue, 2) :- flame_pose(F).
+fig_part(F, heart, 2, cut) :- flame_pose(F).
+fig_oval(F, heart, 8, 11.6, 1.3, 2.1) :- flame_pose(F).
+flame_pose(flame). flame_pose(flame_f1). flame_pose(flame_f2).
+fig_pt(F, tongue, I, X, Y) :- tongue(F, I, X, Y).
+tongue(flame, 0, 3.6, 12). tongue(flame, 1, 4.4, 8). tongue(flame, 2, 6.4, 4.4). tongue(flame, 3, 7.1, 7.2).
+tongue(flame, 4, 8.4, 0.8). tongue(flame, 5, 10, 5.4). tongue(flame, 6, 11.2, 3.4). tongue(flame, 7, 12.4, 8).
+tongue(flame, 8, 12.4, 12). tongue(flame, 9, 10.4, 15.2). tongue(flame, 10, 5.6, 15.2).
+tongue(flame_f1, I, X, Y) :- tongue(flame, I, X0, Y0), X is X0 - max(0, 9 - Y0) * 0.22 + 0.3 * (I mod 2), Y is Y0 + 0.4 * (I mod 2).
+tongue(flame_f2, I, X, Y) :- tongue(flame, I, X0, Y0), X is X0 + max(0, 9 - Y0) * 0.22 - 0.3 * (I mod 2), Y is Y0 + 0.4 * (I mod 2).
+% embers: carried by the flow (lattice units: cells a step; about 25 steps a second), rising
+swarm(map, embers, 400).
+swarm_field(embers, X, Y, VX, VY) :- sim:u(X, Y, _, UX, UY), VX is UX * 25, VY is UY * 25.
+swarm_source(embers, X, Y, W) :- sim:burn(X, Y, B), W is B * 400.
+swarm_life(embers, 2).  swarm_drift(embers, 0, 0.6).  swarm_jitter(embers, 1).  swarm_wrap(embers).
+swarm_still(embers) :- on(paused).   % (paused: the embers hang where they are)
+% the flow (V): a plain line from every third cell where the air moves (still air: none, not a dot)
+line(map, flowline, A, B, C, D) :- on(flow), sim:u(X, Y, _, UX, UY), X mod 3 =:= 1, Y mod 3 =:= 2, UX * UX + UY * UY > 0.00001,
+    A is X + 0.5, B is Y + 0.5, C is A + UX * 30, D is B + UY * 30.
+style(flowline, tone, line).  style(flowline, width, 0.5).  style(flowline, glow, false).
+% the frame: dotted at the sides, where the air wraps round (floor and ceiling are walls)
+box(map, frame, 0, 0, W, H) :- lattice(W, H).
+style(frame, tone, line).  style(frame, width, 0.4).  style(frame, dash, [1, 4]).

@@ -1,0 +1,193 @@
+% wildfire.view - the page of wildfire.lp, a wildfire forecast, as rules. terrain.lp makes the
+% demo's terrain (a 64 x 64 sample of its world, about 0.1 s: it runs beside the page, and New
+% map gives it another piece) and the view gives it to wildfire.lp as terrain/4, its input; a
+% click lights a fire (ignite/2, the other input). wildfire.lp then forecasts the whole
+% fire in one run - when each cell burns, stage after stage until it is out - and the view plays
+% the forecast back a tick at a time: cells burn for 3 ticks, then lie burnt
+% (and burn no more: the next fire finds them ash). Forest burns on (70% a neighbour), grass
+% fires die out (40%).
+% Drawn with the PLATO kit (pdl/views/plato.view; docs/plato.md), one bit a dot: the ground's
+% kinds are textures (grass a few dots, forest hatched, water rows, rock columns; ash bare), the
+% fire a flickering raster that thins as a cell burns down, the forecast and the contours lines,
+% where the fire started a flame (a figure, its flicker loop); a key beside the map.
+:- use_view(plato).
+:- include('wildfire.lp').
+:- program(tr, 'terrain.lp', [], []).
+
+% ================================================================ the state
+:- state terrain/4.     % wildfire.lp's input: terrain.lp's ground, ash where a fire has been (kind 4)
+:- state ignite/2.      % wildfire.lp's other input: where the fire starts
+tick(0).                % the fire's tick shown
+speed(120).             % ms a tick (0.12 s)
+want_map.               % (the map to be made: at the start, and after New map)
+:- state on/1.          % on(paused), on(forecast)
+:- state fires/1.       % fires(N): fires lit so far
+
+% the map: terrain.lp's ground, once it is there (map_origin/2, its parameter, moves it)
+map_origin(0, 0).
+'tr:map_origin'(X, Y) :- map_origin(X, Y).
+map_side(S) :- tr:map_side(S).
+% its ground, once it is the one at the origin given (its probe/5 at cell 0, 0 is the origin / 40:
+% after New map, the new piece's comes a moment later)
+current_map :- map_origin(OX, OY), tr:probe(h, 0, 0, U, V), OX =:= round(U * 40), OY =:= round(V * 40).
+ground(X, Y, K, L) :- current_map, tr:ground(X, Y, K, L).
+add terrain(X, Y, K, L) :- want_map, ground(X, Y, K, L).
+del want_map :- want_map, ground(_, _, _, _).
+add want_map :- clicked(controls, map).
+del terrain(X, Y, K, L) :- clicked(controls, map), terrain(X, Y, K, L).
+del terrain(X, Y, K, L) :- clicked(controls, regrow), terrain(X, Y, 4, L), ground(X, Y, K, _).
+add terrain(X, Y, K, L) :- clicked(controls, regrow), terrain(X, Y, 4, L), ground(X, Y, K, _).
+add map_origin(X, Y) :- clicked(controls, map), map_origin(X0, Y0), seed(S), X is (X0 + 61 + S mod 97) mod 512, Y is (Y0 + 37 + S mod 89) mod 512.
+del map_origin(_, _) :- clicked(controls, map).
+del ignite(X, Y) :- clicked(controls, map), ignite(X, Y).
+del ignite(X, Y) :- clicked(controls, regrow), ignite(X, Y).
+
+% a click: a new fire there; what the last one burnt so far is ash (kind 4: nothing burns it)
+pointer(map).
+light(X, Y) :- down(map, A, B), X is floor(A), Y is floor(B), terrain(X, Y, K, _), K < 2.
+burnt_now(X, Y) :- fire_time(X, Y, T0), tick(T), T0 =< T.
+del terrain(X, Y, K, L) :- light(_, _), burnt_now(X, Y), terrain(X, Y, K, L), K < 2.
+add terrain(X, Y, 4, L) :- light(_, _), burnt_now(X, Y), terrain(X, Y, K, L), K < 2.
+del ignite(X, Y) :- light(_, _), ignite(X, Y).
+add ignite(X, Y) :- light(X, Y).
+add tick(0) :- light(_, _).
+del tick(_) :- light(_, _).
+add fires(N) :- light(_, _), fires(N0), N is N0 + 1.
+add fires(1) :- light(_, _), \+ fires(_).
+del fires(N) :- light(_, _), fires(N).
+
+% the clock: a tick while the fire burns
+:- table out_at(max).
+out_at(T) :- fire_time(_, _, T0), T is T0 + 3.
+running :- out_at(E), tick(T), T < E, \+ on(paused).
+timer(fire, Ms) :- running, speed(Ms).
+add tick(T1) :- ticked(fire), tick(T), T1 is T + 1.
+del tick(T) :- ticked(fire), tick(T).
+add tick(T) :- clicked(controls, step), tick(T0), T is T0 + 1.
+del tick(T) :- clicked(controls, step), tick(T).
+add speed(V) :- slid(controls, speed, V).
+del speed(_) :- slid(controls, speed, _).
+flip(paused) :- pressed(space).
+flip(forecast) :- pressed(f).
+flip(T) :- clicked(controls, T), member(T, [paused, forecast]).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T).
+key(space). key(f).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: the ground's kinds are fill patterns, the fire dither - no shade carries a value here)
+title("Wildfire").
+subtitle("wildfire.lp forecasts a fire in one run, a stage a tick until it is out; the page plays it back. Forest burns on, grass fires die out.").
+:- table cells_kind(_, sum).
+cells_kind(K, 1) :- terrain(_, _, K, _).
+:- table burnt_count(sum), forecast_cells(sum).
+burnt_count(1) :- burnt_now(_, _).
+forecast_cells(1) :- fire_time(_, _, _).
+status("click the map (forest or grass): a fire starts there") :- \+ ignite(_, _), \+ want_map.
+status("making the map…") :- want_map.
+status(T) :- ignite(_, _), tick(K), out_at(E), K < E, burnt_count(B), forecast_cells(F),
+    atomics_to_string(["tick ", K, " · ", B, " cells reached of the ", F, " forecast · out at tick ", E], T).
+status(T) :- ignite(_, _), tick(K), out_at(E), K >= E, forecast_cells(F),
+    atomics_to_string(["out at tick ", E, ": ", F, " cells burnt · click: another fire (the ash will not burn)"], T).
+status("the spark found nothing to burn: try forest") :- ignite(_, _), \+ fire_time(_, _, _).
+region(map, 0, 0, S, S) :- map_side(S).
+% the ground, quiet: each kind a texture of its own in one bit - grass a few dots (the orange at
+% alpha 0.07: 7% of the dots lit), forest hatched /, water rows, rock columns (series fills:
+% patterns fixed to the page, so a wood is one hatched patch) - and ash bare, dark. Nothing else lies on a square: a cell on fire shows the fire instead.
+% (Every value in these rasters is a name - a series or a tone - never a number: a layer that mixes
+% the two can keep stale cells when the page patches it.)
+kind_tex(0, grass, line).  kind_tex(1, forest, s2).  kind_tex(2, water, s4).  kind_tex(3, rock, s5).
+cells(map, L, X, Y, V) :- terrain(X, Y, K, _), kind_tex(K, L, V), \+ burnt_now(X, Y).
+style(grass, alpha, 0.07).
+% the height: contour lines every 2 m (4 levels), faint, along the cells' edges (not over water)
+dry(X, Y, B) :- terrain(X, Y, K, L), K =\= 2, B is L // 4.
+line(map, contour, X1, Y, X1, Y1) :- dry(X, Y, B), X1 is X + 1, dry(X1, Y, B1), B1 =\= B, Y1 is Y + 1.
+line(map, contour, X, Y1, X1, Y1) :- dry(X, Y, B), Y1 is Y + 1, dry(X, Y1, B1), B1 =\= B, X1 is X + 1.
+style(contour, tone, faint).  style(contour, width, 0.9).  style(contour, glow, false).
+% the fire: a burning cell lit through (the line's orange), then mid, then dim over its 3 ticks,
+% flickering as flames do (one bit: fewer dots lit, then more)
+fire_tone(0, line).  fire_tone(1, mid).  fire_tone(2, dim).
+cells(map, fire, X, Y, V) :- fire_time(X, Y, T0), tick(T), T0 =< T, K is T - T0, fire_tone(K, V).
+style(fire, blend, add).  style(fire, flicker, 0.35).
+% the forecast (F): where the fire will be, as lines on the ground - its edge (hi), and inside it
+% where it will have reached every 8 ticks (mid, dashed): the lines stay put, the fire eats them
+fband(X, Y, B) :- on(forecast), fire_time(X, Y, T0), tick(T), T0 > T, B is T0 // 8.
+nb4(1, 0).  nb4(-1, 0).  nb4(0, 1).  nb4(0, -1).
+fedge(X, Y, X2, Y2, hi) :- fband(X, Y, _), nb4(DX, DY), X2 is X + DX, Y2 is Y + DY, \+ fband(X2, Y2, _).
+fedge(X, Y, X2, Y2, mid) :- fband(X, Y, B), nb4(DX, DY), X2 is X + DX, Y2 is Y + DY, fband(X2, Y2, B2), B2 > B.
+line(map, forecast(Tn), A, B, C, D) :- fedge(X, Y, X2, Y2, Tn), X2 =\= X, A is max(X, X2), B = Y, C = A, D is Y + 1.
+line(map, forecast(Tn), A, B, C, D) :- fedge(X, Y, X2, Y2, Tn), Y2 =\= Y, B is max(Y, Y2), A = X, C is X + 1, D = B.
+style(forecast(T), tone, T) :- member(T, [hi, mid]).
+style(forecast(hi), width, 2).  style(forecast(mid), width, 1.2).  style(forecast(mid), dash, [2, 2]).
+% sparks rising from what burns, carried off by a breeze
+swarm(map, embers, 300).
+swarm_source(embers, X, Y, 1) :- fire_time(X, Y, T0), tick(T), T0 =< T, T < T0 + 3.
+swarm_life(embers, 1.2).  swarm_drift(embers, 1.6, -1.1).  swarm_jitter(embers, 2).
+swarm_still(embers) :- on(paused).   % (paused: the embers hang where they are)
+style(embers, tone, hot).  style(embers, width, 1.5).
+% where the fire started: a flame (a figure, below), flickering
+node(map, spark, PX, PY) :- ignite(X, Y), PX is X + 0.5, PY is Y + 0.5.
+glyph(spark, blaze).  size(spark, 1.5).  style(spark, fig_loop, flicker).
+point_size(map, 2.4).
+box(map, frame, 0, 0, S, S) :- map_side(S).
+style(frame, tone, dim).  style(frame, width, 0.4).
+% the flame: a tongue of fire leaning one way and the other (frames blaze_f1, blaze_f2), its core cut out
+fig_grid(blaze, 16).
+fig_part(blaze, body, 1, fill).    fig_limb(blaze, body, 8, 11.5, 8.6, 1.2, 4.2, 0.3, 0.25).
+fig_part(blaze, tongue, 2, join).  fig_bend(blaze, tongue, 5.2, 11, 2.6, 8, 3.4, 4.6, 1.8, 0.3).
+fig_part(blaze, core, 3, cut).     fig_limb(blaze, core, 8, 12.8, 8.4, 8.2, 1.6, 0.35, 0.3).
+fig_part(blaze, base, 4, fill).    fig_limb(blaze, base, 4, 15.2, 12, 15.2, 0.6, 0.6, 0).
+fig_like(blaze_f1, blaze).  fig_drop(blaze_f1, body).  fig_drop(blaze_f1, tongue).
+fig_part(blaze_f1, body1, 1, fill).    fig_limb(blaze_f1, body1, 8, 11.5, 6.8, 1.6, 4.2, 0.3, 0.3).
+fig_part(blaze_f1, tongue1, 2, join).  fig_bend(blaze_f1, tongue1, 10.6, 11, 13, 8.4, 12.8, 5.4, 1.7, 0.3).
+fig_like(blaze_f2, blaze).  fig_drop(blaze_f2, body).
+fig_part(blaze_f2, body2, 1, fill).    fig_limb(blaze_f2, body2, 8, 11.5, 8, 0.6, 4.4, 0.3, 0.15).
+
+% ---------------------------------------------------------------- the key, beside the map
+% each kind's own pattern on a swatch, its name, and how many cells it has now
+region(key, 0, 0, 30, S) :- map_side(S).
+region_order(map, 1).  region_order(key, 2).
+legend(1, 1, "forest: catches 70%").
+legend(2, 0, "grass: catches 40%").
+legend(3, 2, "water").
+legend(4, 3, "rock").
+legend(5, 4, "ash: will not burn").
+swatch(O, X, Y) :- between(1, 7, O), between(0, 3, X), Y0 is 6 * O - 4, Y1 is Y0 + 2, between(Y0, Y1, Y).
+cells(key, L, X, Y, V) :- legend(O, K, _), kind_tex(K, L, V), swatch(O, X, Y).
+box(key, kash, 0, 26, 4, 29).   % (ash: bare ground)
+style(kash, tone, faint).  style(kash, width, 0.9).  style(kash, glow, false).
+text(key, kname(O), 5, Y, W) :- legend(O, _, W), Y is 6 * O - 3.2.
+text(key, kcount(O), 5, Y, T) :- legend(O, K, _), cells_kind(K, N), Y is 6 * O - 0.8, atomics_to_string([N, " cells"], T).
+cells(key, kfire, X, Y, V) :- swatch(6, X, Y), K is X mod 3, fire_tone(K, V).
+style(kfire, blend, add).  style(kfire, flicker, 0.35).
+text(key, kname(6), 5, 32.8, "on fire, 3 ticks").
+line(key, forecast(hi), 0, 38, 4, 38) :- on(forecast).
+line(key, forecast(mid), 0, 40, 4, 40) :- on(forecast).
+text(key, kname(7), 5, 37.8, "forecast: its edge") :- on(forecast).
+text(key, kcount(7), 5, 40.2, "dashed: 8 ticks apart") :- on(forecast).
+line(key, kcontour, 0, 45, 4, 45).
+style(kcontour, tone, faint).  style(kcontour, width, 0.9).  style(kcontour, glow, false).
+text(key, kname(8), 5, 45, "contour: every 2 m").
+style(kname(O), tone, line) :- between(1, 8, O).
+style(kname(O), size, 16) :- between(1, 8, O).
+style(kcount(O), tone, dim) :- between(1, 7, O).
+style(kcount(O), size, 16) :- between(1, 7, O).
+
+% ================================================================ the panels
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, paused, "Pause") :- \+ on(paused).
+button(controls, 1, 1, paused, "Play") :- on(paused).
+button_note(controls, paused, "space").
+button(controls, 1, 2, step, "Step").
+button(controls, 1, 3, forecast, "Forecast").  button_note(controls, forecast, "f").
+on(controls, forecast) :- on(forecast).
+tip(controls, forecast, "every cell the fire will reach: wildfire.lp's whole answer, ahead of the clock").
+span(controls, 1, 4, key, "tick").
+range(controls, 1, 5, speed, 40, 400, V) :- speed(V).
+span(controls, 1, 6, plain, T) :- speed(V), atomics_to_string([V, " ms"], T).
+button(controls, 2, 1, regrow, "Regrow").
+tip(controls, regrow, "the ash grows back").
+button(controls, 2, 2, map, "New map").
+tip(controls, map, "another piece of the world").
+panel(legend, "How it burns", 2).
+span(legend, 1, 1, note, "a cell burns for 3 ticks; each burning cell lights each flammable neighbour with the cell pair's own coin (a hash), so a forecast is the same every time").

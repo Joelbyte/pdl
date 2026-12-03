@@ -1,0 +1,131 @@
+% neural_3_descent.view - part 3's page: a whole training run. neural_3_descent.lp trains the
+% network in one fixpoint, a step of gradient descent a stage, and keeps every step: the
+% weights w/5, the loss loss/2, the points right nright/2. It runs beside the page, once (about
+% 5 s on the CPU; 30 s on the GPU, where its thousand small stages cost more), and the view
+% reads it. It draws the loss and the points right step by step, and the network's boundary at
+% the step chosen: the view includes neural.lp, which evaluates the network on a grid and finds
+% its contour lines, and gives it that step's weights (its w/4, b/3: the view's state). Choose
+% the step with the slider, a click on the curves, ← →, or Play.
+% Drawn in PLATO IV's look (the PLATO kit, docs/plato.md), one bit a dot, as part 1 is: the arms
+% as the signed ramp's two dithers (arm 1 dots, arm 0 dashes), the contour lines at 0.3 and 0.7
+% dashed and dotted, the boundary white-hot; the loss a solid line, the points right a dashed one.
+%! device cpu
+:- use_view(plato).
+plato_theme(plato1).
+:- include('neural.lp').
+:- program(descent, 'neural_3_descent.lp', [], []).
+
+% ================================================================ the state
+:- state w/4.          % the weights neural.lp evaluates (a parameter: its own, until a step's are loaded)
+:- state b/3.
+at_step(0).            % the step chosen
+:- state loaded/1.     % the step whose weights w/4 and b/3 hold
+:- state playing/0.
+
+% a step's weights, from the run, once it has them
+load(T) :- at_step(T), \+ loaded(T), descent:w(T, 1, 0, 0, _).
+del w(L, I, J, W) :- load(_), w(L, I, J, W).
+add w(L, I, J, W) :- load(T), descent:w(T, L, I, J, W).
+del b(L, J, B) :- load(_), b(L, J, B).
+add b(L, J, B) :- load(T), descent:b(T, L, J, B).
+add loaded(T) :- load(T).
+del loaded(T0) :- load(_), loaded(T0).
+
+% ================================================================ what you do
+:- table final(max).
+final(T) :- descent:last(T).
+key(arrowleft). key(arrowright). key(space). key(home). key('end').
+go(T) :- slid(controls, step, T).
+go(T) :- pressed(arrowright), at_step(T0), final(M), T is min(M, T0 + 10).
+go(T) :- pressed(arrowleft), at_step(T0), T is max(0, T0 - 10).
+go(0) :- pressed(home).
+go(M) :- pressed('end'), final(M).
+go(T) :- down(curves, X, _), final(M), T is max(0, min(M, round(X * M / 4))).
+go(T) :- drag(curves, X, _), final(M), T is max(0, min(M, round(X * M / 4))).
+go(T) :- ticked(play), at_step(T0), final(M), T0 < M, T is min(M, T0 + 15).
+go(0) :- clicked(controls, play), \+ playing, at_step(M), final(M).
+pointer(curves).
+add at_step(T) :- go(T).
+del at_step(T0) :- go(_), at_step(T0).
+flip :- clicked(controls, play).
+flip :- pressed(space).
+add playing :- flip, \+ playing.
+del playing :- flip, playing.
+del playing :- playing, at_step(M), final(M).
+timer(play, 120) :- playing.
+
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, play, "Play") :- \+ playing.
+button(controls, 1, 1, play, "Pause") :- playing.
+button_note(controls, play, "space").
+span(controls, 1, 2, key, "step").
+range(controls, 1, 3, step, 0, M, T) :- final(M), at_step(T).
+span(controls, 1, 4, strong, Tx) :- at_step(T), final(M), atomics_to_string([T, " of ", M], Tx).
+tip(controls, step, "← →: 10 steps · home, end · or click the curves").
+
+% ================================================================ the panels
+panel(run_stats, "The run", 1).
+span(run_stats, 1, 1, key, "steps").  span(run_stats, 1, 2, strong, M) :- final(M).
+span(run_stats, 2, 1, key, "learnt").
+span(run_stats, 2, 2, hi, "every point right") :- descent:learnt.
+span(run_stats, 2, 2, hot, "the bound reached first") :- final(_), \+ descent:learnt.
+span(run_stats, 3, 1, key, "loss").
+span(run_stats, 3, 2, strong, Tx) :- final(M), descent:loss(0, E0), descent:loss(M, E1), A is round(E0 * 1000) / 1000, B is round(E1 * 1000) / 1000,
+    atomics_to_string([A, " → ", B], Tx).
+span(run_stats, 4, 1, note, "neural_3_descent.lp is training (a fixpoint of every step)…") :- \+ final(_).
+panel(here, "At the step chosen", 2).
+span(here, 1, 1, key, "loss").
+span(here, 1, 2, strong, Tx) :- at_step(T), descent:loss(T, E), Er is round(E * 10000) / 10000, atomics_to_string([Er], Tx).
+span(here, 2, 1, key, "right").
+span(here, 2, 2, strong, Tx) :- at_step(T), descent:nright(T, K), atomics_to_string([K, " of 160"], Tx).
+meter(here, 2, 3, F, line) :- at_step(T), descent:nright(T, K), F is K / 160.
+
+% ================================================================ the picture
+title("Gradient descent").
+subtitle("A whole training run as one fixpoint: a step of gradient descent a stage, every step kept (part 3: neural_3_descent.lp); the boundary drawn by neural.lp.").
+status(Tx) :- at_step(T), descent:loss(T, E), descent:nright(T, K), Er is round(E * 1000) / 1000,
+    atomics_to_string(["step ", T, " · loss ", Er, " · ", K, " of 160 points right · ← →, or click the curves"], Tx).
+status("neural_3_descent.lp is training…") :- \+ final(_).
+% ---------------------------------------------------------------- the field at the step chosen (grid units, as neural.view)
+region(field, 0, 41, 41, 0).  region_order(field, 0).
+grid(K, O) :- res(R), extent(E), K is R / (2 * E), O is R / 2 + 0.5.
+% the two arms: dots where the network says arm 1, dashes where arm 0, as many as it is sure (at
+% most 8 % of the dots: dashes, not rows - the lines on it stay clear)
+cells(field, arms, GX, GY, V) :- loaded(_), field(GX, GY, U), V is 0.16 * (U - 0.5).
+ramp(arms, signed).
+line(field, level(K), A, B, C, D) :- loaded(_), member(K, [3, 5, 7]), grid(Gk, Go), contour(K, X1, Y1, X2, Y2),
+    A is X1 * Gk + Go, B is Y1 * Gk + Go, C is X2 * Gk + Go, D is Y2 * Gk + Go.
+style(level(5), tone, hot).  style(level(5), width, 1.8).
+style(level(K), tone, mid) :- member(K, [3, 7]).
+style(level(3), dash, [4, 3]).  style(level(7), dash, [1, 3]).
+style(level(K), glow, false) :- member(K, [3, 7]).
+box(field, frame, 0.5, 0.5, 40.5, 40.5).
+style(frame, tone, dim).  style(frame, glow, false).
+arc(field, dot0, A, B, 0.28, 0, 359.9) :- grid(Gk, Go), train(_, X, Y, 0), A is X * Gk + Go, B is Y * Gk + Go.
+style(dot0, tone, hi).  style(dot0, fill, hi).  style(dot0, fill_alpha, 1).  style(dot0, glow, false).
+line(field, cross1, A0, B0, A1, B1) :- grid(Gk, Go), train(_, X, Y, 1), A is X * Gk + Go, B is Y * Gk + Go, A0 is A - 0.28, B0 is B - 0.28, A1 is A + 0.28, B1 is B + 0.28.
+line(field, cross1, A0, B1, A1, B0) :- grid(Gk, Go), train(_, X, Y, 1), A is X * Gk + Go, B is Y * Gk + Go, A0 is A - 0.28, B0 is B - 0.28, A1 is A + 0.28, B1 is B + 0.28.
+style(cross1, tone, hi).  style(cross1, width, 1.3).  style(cross1, glow, false).
+arc(field, miss, A, B, 0.75, 0, 359.9) :- loaded(_), grid(Gk, Go), wrong(S), train(S, X, Y, _), A is X * Gk + Go, B is Y * Gk + Go.
+style(miss, tone, hot).  style(miss, width, 1.3).
+% ---------------------------------------------------------------- the curves: the loss (solid), the points right (dashed)
+region(curves, -0.1, 1.3, 4.1, -0.28).  region_order(curves, 1).
+:- table loss_top(max).
+loss_top(E) :- descent:loss(_, E).
+polyline(curves, loss_curve, T, X, Y) :- descent:loss(T, E), final(M), loss_top(Top), X is 4 * T / M, Y is E / Top.
+polyline(curves, right_curve, T, X, Y) :- descent:nright(T, K), final(M), X is 4 * T / M, Y is K / 160.
+style(loss_curve, tone, hi).  style(loss_curve, width, 1.4).
+style(right_curve, tone, line).  style(right_curve, width, 1.4).  style(right_curve, dash, [5, 3]).
+line(curves, half, 0, 0.5, 4, 0.5).
+style(half, tone, faint).  style(half, dash, [2, 4]).  style(half, glow, false).
+line(curves, axis, 0, 0, 4, 0).
+style(axis, tone, dim).  style(axis, glow, false).
+line(curves, now, X, -0.05, X, 1.05) :- at_step(T), final(M), X is 4 * T / M.
+style(now, tone, hot).  style(now, width, 1.2).
+% (short, and large: the run's losses are in the panel)
+text(curves, loss_label, 0, 1.2, "loss (solid)") :- loss_top(_).
+text(curves, right_label, 4, 1.2, "right of 160 (dashed)").
+style(loss_label, tone, hi).  style(loss_label, size, 17).
+style(right_label, tone, line).  style(right_label, anchor, end).  style(right_label, size, 17).
+text(curves, step_label, 4, -0.17, Tx) :- final(M), atomics_to_string(["step ", M], Tx).
+style(step_label, tone, mid).  style(step_label, anchor, end).  style(step_label, size, 17).

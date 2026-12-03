@@ -1,0 +1,187 @@
+[
+ {
+  "id": 0,
+  "better": "B",
+  "why": "B answers 'weren't there' directly; A repeats lantern line"
+ },
+ {
+  "id": 1,
+  "better": "A",
+  "why": "B's two sleep questions get resting advice"
+ },
+ {
+  "id": 3,
+  "better": "B",
+  "why": "A says 'never fought one' and stairs line; B one meta break"
+ },
+ {
+  "id": 4,
+  "better": "A",
+  "why": "A answers 'how do you know'; B drifts to brothers, drips"
+ },
+ {
+  "id": 5,
+  "better": "A",
+  "why": "A answers silver/ember/miners; B jumps to skeletons"
+ },
+ {
+  "id": 6,
+  "better": "A",
+  "why": "B answers 'you said vaults' with stairs line"
+ },
+ {
+  "id": 7,
+  "better": "A",
+  "why": "A answers whether rats are dangerous"
+ },
+ {
+  "id": 8,
+  "better": "A",
+  "why": "A names the herb-wife; B never says who"
+ },
+ {
+  "id": 9,
+  "better": "same",
+  "why": "both off-topic on 'tell me about her'"
+ },
+ {
+  "id": 10,
+  "better": "B",
+  "why": "A breaks into third-person meta question"
+ },
+ {
+  "id": 11,
+  "better": "B",
+  "why": "B: lamp kept lit, hope for Corwin; A self-intro"
+ },
+ {
+  "id": 12,
+  "better": "A",
+  "why": "B says 'I don't know' about the fifth he saw"
+ },
+ {
+  "id": 14,
+  "better": "A",
+  "why": "B repeats slate blurb; A at least deflects"
+ },
+ {
+  "id": 15,
+  "better": "A",
+  "why": "A gives the guards legend, sets up next question"
+ },
+ {
+  "id": 16,
+  "better": "A",
+  "why": "B answers ember questions about Corwin"
+ },
+ {
+  "id": 17,
+  "better": "B",
+  "why": "B says what he did with the comb"
+ },
+ {
+  "id": 18,
+  "better": "A",
+  "why": "B's ember line is robotic repetition"
+ },
+ {
+  "id": 20,
+  "better": "same",
+  "why": "both miss the bell, both answer who told"
+ },
+ {
+  "id": 21,
+  "better": "A",
+  "why": "B 'Tired. Missing my brother.' to ogre hits"
+ },
+ {
+  "id": 22,
+  "better": "A",
+  "why": "A answers 'how long'; canon reason for shop"
+ },
+ {
+  "id": 23,
+  "better": "B",
+  "why": "B gives canon 'vaults fall silent' cleanly"
+ },
+ {
+  "id": 24,
+  "better": "A",
+  "why": "B ends 'Skeletons live on level 3' to bones"
+ },
+ {
+  "id": 25,
+  "better": "B",
+  "why": "A doubles stairs line; both poor"
+ },
+ {
+  "id": 26,
+  "better": "same",
+  "why": "both give stairs line for the leg"
+ },
+ {
+  "id": 27,
+  "better": "same",
+  "why": "both misread age and 'what did he say'"
+ },
+ {
+  "id": 28,
+  "better": "A",
+  "why": "B doubles stairs line twice"
+ },
+ {
+  "id": 29,
+  "better": "B",
+  "why": "A says he's seen the sea, contradicting"
+ },
+ {
+  "id": 30,
+  "better": "B",
+  "why": "B: Wick wakes him; A 'I don't know'"
+ },
+ {
+  "id": 31,
+  "better": "A",
+  "why": "A answers warden sleep questions; B scrambled"
+ },
+ {
+  "id": 32,
+  "better": "B",
+  "why": "B roughly answers who figured stairs out"
+ },
+ {
+  "id": 33,
+  "better": "A",
+  "why": "B talks warden fatigue to 'nothing else?'"
+ },
+ {
+  "id": 34,
+  "better": "same",
+  "why": "A blank non-answers; B answers wrong question"
+ },
+ {
+  "id": 35,
+  "better": "A",
+  "why": "A canon 'deep's welcome, a lure'"
+ },
+ {
+  "id": 36,
+  "better": "B",
+  "why": "B responds to Wick sitting on feet"
+ },
+ {
+  "id": 37,
+  "better": "B",
+  "why": "B answers Hathe theory; A drifts to bio, ale"
+ },
+ {
+  "id": 38,
+  "better": "A",
+  "why": "A answers 'below fifth' directly; B more drift"
+ },
+ {
+  "id": 39,
+  "better": "A",
+  "why": "A answers 'and then?'; B drifts to breathing"
+ }
+]

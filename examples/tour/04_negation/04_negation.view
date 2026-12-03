@@ -1,0 +1,97 @@
+% 04_negation.view - the page of 04_negation.lp, as rules: the graph, what is reached from the
+% start, and what the negations derive from that - unreachable, sink, source, dangerous (a
+% reached sink) and safe (reached, not dangerous: two negations deep, a third stratum).
+% edge/2 and start/1, facts in the program, are the view's state here (parameters): click a
+% node to make it the start, toggle an edge in the panel, and watch the strata follow.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: the names
+% and their kinds outside the ring, clear of every chord; a dangerous node hot.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('04_negation.lp').
+
+% ================================================================ the state
+:- state start/1.     % (the program's start(a), until a click)
+:- state edge/2.      % (the program's five edges, until a toggle)
+
+add start(X) :- clicked(node, X), spot(X).
+del start(_) :- clicked(node, X), spot(X).
+add edge(A, B) :- clicked(edges, e(A, B)), \+ edge(A, B).
+del edge(A, B) :- clicked(edges, e(A, B)), edge(A, B).
+add edge(A, B) :- clicked(edges, restore), first(A, B).
+del edge(A, B) :- clicked(edges, restore), edge(A, B), \+ first(A, B).
+
+% the edges that can be toggled: the program's, and a few more
+first(a, b). first(b, c). first(c, a). first(c, d). first(e, f).
+may(A, B) :- first(A, B).
+may(d, e). may(f, c). may(b, a). may(d, b).
+spot(X) :- may(X, _).
+spot(X) :- may(_, X).
+
+% ================================================================ the graph
+:- table spots(sum).
+spots(N) :- spot(_), N = 1.
+rank(X, I) :- spot(X), aggregate_all(count, (spot(Y), Y @< X), I).
+region(graph, -1.9, -1.5, 1.9, 1.5).
+node(graph, X, PX, PY) :- rank(X, I), spots(N), A is 2 * pi * I / N - pi / 2, PX is cos(A), PY is sin(A).
+% the names outside the ring, clear of every chord: to the side a point is on (its kind under it)
+ring(X, A) :- rank(X, I), spots(N), A is 2 * pi * I / N - pi / 2.
+side(X, start) :- ring(X, A), cos(A) > 0.3.
+side(X, end) :- ring(X, A), cos(A) < -0.3.
+side(X, middle) :- ring(X, A), abs(cos(A)) =< 0.3.
+name_at(X, TX, TY, SY) :- ring(X, A), side(X, S), S \== middle, TX is 1.2 * cos(A), TY is 1.2 * sin(A) - 0.05, SY is TY + 0.14.
+name_at(X, TX, TY, SY) :- ring(X, A), side(X, middle), sin(A) < 0, TX is cos(A), TY is sin(A) - 0.4, SY is TY + 0.14.
+name_at(X, TX, TY, SY) :- ring(X, A), side(X, middle), sin(A) >= 0, TX is cos(A), TY is sin(A) + 0.24, SY is TY + 0.14.
+text(graph, name(X), TX, TY, X) :- name_at(X, TX, TY, _).
+text(graph, kind(X), TX, SY, K) :- name_at(X, TX, _, SY), kind(X, K).
+style(name(X), anchor, S) :- side(X, S).
+style(kind(X), anchor, S) :- side(X, S).
+style(name(X), size, 17) :- spot(X).
+style(kind(X), size, 13) :- spot(X).
+style(name(X), tone, hot) :- start(X).
+style(name(X), tone, hi) :- spot(X), reach(X), \+ start(X).
+style(name(X), tone, dim) :- spot(X), \+ reach(X).
+style(kind(X), tone, T) :- spot(X), kind(X, _), kind_tone(X, T).
+kind_tone(X, hot) :- dangerous(X).
+kind_tone(X, mid) :- safe(X).
+kind_tone(X, dim) :- unreachable(X).
+kind(X, "safe") :- safe(X).
+kind(X, "dangerous") :- dangerous(X).
+kind(X, "unreachable") :- unreachable(X).
+size(X, 1.4) :- spot(X).
+fill(X) :- reach(X).
+dim(X) :- spot(X), \+ reach(X).
+style(X, tone, hot) :- dangerous(X).
+halo(X) :- sink(X).
+frame(X) :- source(X).
+cursor(X) :- start(X).
+edge_style(A, B, arrow) :- edge(A, B).
+edge_style(A, B, lit) :- edge(A, B), reach(A).
+
+% ================================================================ the panels
+title("Negation").
+subtitle("\\+ p(X): a negated predicate is computed first, in an earlier stratum - reach, then the negations of it, then safe.").
+status("click a node: the start · toggle edges in the panel · filled: reached, ring: a sink, dashed box: a source").
+
+panel(strata, "Strata", 1).
+row(1, 1, reach, "reach(X)").
+row(2, 2, unreachable, "unreachable(X) :- node(X), \\+ reach(X)").
+row(3, 2, sink, "sink(X) :- node(X), \\+ edge(X, _)").
+row(4, 2, source, "source(X) :- node(X), \\+ edge(_, X)").
+row(5, 2, dangerous, "dangerous(X) :- reach(X), sink(X)").
+row(6, 3, safe, "safe(X) :- reach(X), \\+ dangerous(X)").
+holds(reach, X) :- reach(X).
+holds(unreachable, X) :- unreachable(X).
+holds(sink, X) :- sink(X).
+holds(source, X) :- source(X).
+holds(dangerous, X) :- dangerous(X).
+holds(safe, X) :- safe(X).
+span(strata, O, 1, key, T) :- row(O, S, _, _), atomics_to_string(["stratum ", S], T).
+span(strata, O, 2, plain, R) :- row(O, _, _, R).
+span(strata, O, 3, strong, L) :- row(O, _, P, _), findall(X, holds(P, X), L), L \== [].
+span(strata, O, 3, note, "none") :- row(O, _, P, _), \+ holds(P, _).
+span(strata, 9, 1, note, T) :- start(X), atomics_to_string(["start(", X, ") - click a node to start there"], T).
+
+panel(edges, "Edges", 2).
+button(edges, 1, e(A, B), e(A, B), T) :- may(A, B), atomics_to_string([A, " → ", B], T).
+on(edges, e(A, B)) :- edge(A, B).
+button(edges, 2, 1, restore, "The program's edges").

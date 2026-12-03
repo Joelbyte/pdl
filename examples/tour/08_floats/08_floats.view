@@ -1,0 +1,208 @@
+% 08_floats.view - the page of 08_floats.lp, as rules: two semirings over floats. Above, the
+% Markov chain of step/3: each state filled by prob/2, the probability of reaching it (sum,
+% *), each arrow as wide as the probability that flows along it; three sliders set the
+% chain's branching (step/3 is the view's state, a parameter), and the program sums again.
+% Below, the unreliable links of link/3: each node shows best/3 from s, the most reliable
+% route's probability (max, *, the Viterbi semiring); click a node: its route is lit.
+% Beside the chain's exact sums, a walker: one random walk at a time from start to where it
+% ends (lit), the ends tallied, so their observed shares come towards prob/2.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: each state a
+% disc dithered as densely as prob/2 says it is reached; names, values and chances placed clear of
+% the arrows.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('08_floats.lp').
+
+% ================================================================ the state
+:- state step/3.
+target(t).             % the node whose most reliable route is lit
+
+% a slider sets a branch: K% one way, the rest the other
+branch(1, start, a, b, "start → a").
+branch(2, a, win, b, "a → win").
+branch(3, b, win, lose, "b → win").
+set(X, Y, Z, P) :- slid(chain, branch(K), V), branch(K, X, Y, Z, _), P is V / 100.
+del step(X, Y, Q) :- set(X, _, _, _), step(X, Y, Q).
+add step(X, Y, P) :- set(X, Y, _, P), P > 0.
+add step(X, Z, P1) :- set(X, _, Z, P), P < 1, P1 is 1 - P.
+add target(X) :- clicked(node, r(X)).
+del target(_) :- clicked(node, r(_)).
+
+% ================================================================ the walker
+:- state walking/0.    % the walker runs
+speed(slow).           % slow: a walk every 700 ms; fast: every 40 ms
+:- state walked/2.     % walked(K, X): the last walk, its K-th state
+:- state tally/2.      % tally(End, N): walks that ended in End
+:- state walks/1.
+new_chain :- slid(chain, _, _).
+new_chain :- clicked(walker, clear).
+del tally(E, N) :- new_chain, tally(E, N).
+del walks(N) :- new_chain, walks(N).
+del walked(K, X) :- new_chain, walked(K, X).
+add walking :- clicked(walker, go), \+ walking.
+del walking :- clicked(walker, go), walking.
+add walking :- pressed(space), \+ walking.
+del walking :- pressed(space), walking.
+add speed(fast) :- clicked(walker, speed), speed(slow).
+add speed(slow) :- clicked(walker, speed), speed(fast).
+del speed(S) :- clicked(walker, speed), speed(S).
+period(slow, 700). period(fast, 40).
+timer(walk, Ms) :- walking, speed(S), period(S, Ms).
+walk_now :- ticked(walk).
+walk_now :- clicked(walker, once).
+walk_now :- pressed(w).
+key(space). key(w).
+% one walk from start, a random number a step: the next state is the one whose share of
+% [0, 1) holds it (shares in the order of the states' names)
+lo(X, Y, L) :- step(X, Y, _), aggregate_all(sum(Q), (step(X, Y2, Q), Y2 @< Y), L).
+last_out(X, Y) :- step(X, Y, _), \+ later_out(X, Y).
+later_out(X, Y) :- step(X, Y, _), step(X, Y2, _), Y2 @> Y.
+roll(K, R) :- walk_now, seed(S), between(0, 8, K), R is (((S + K * 7919) * 1103515245 + 12345) mod 2147483648) / 2147483648.
+walk_at(0, start) :- walk_now.
+walk_at(K1, Y) :- walk_at(K, X), roll(K, R), lo(X, Y, L), step(X, Y, Q), R >= L, R < L + Q, K1 is K + 1.
+walk_at(K1, Y) :- walk_at(K, X), roll(K, R), last_out(X, Y), lo(X, Y, L), step(X, Y, Q), R >= L + Q, K1 is K + 1.
+absorbing(X) :- spot(X, _, _), \+ step(X, _, _).
+ended(E) :- walk_at(_, E), absorbing(E).
+add walked(K, X) :- walk_at(K, X).
+del walked(K, X) :- walk_now, walked(K, X).
+add tally(E, N1) :- ended(E), tally(E, N), N1 is N + 1.
+add tally(E, 1) :- ended(E), \+ tally(E, _).
+del tally(E, N) :- ended(E), tally(E, N).
+add walks(N1) :- ended(_), walks(N), N1 is N + 1.
+add walks(1) :- ended(_), \+ walks(_).
+del walks(N) :- ended(_), walks(N).
+walk_count(W) :- walks(W).
+walk_count(0) :- \+ walks(_).
+seen(E, F) :- tally(E, N), walks(W), F is N / W.
+walk_edge(X, Y) :- walked(K, X), walked(K1, Y), K1 =:= K + 1.
+
+% ================================================================ the chain
+spot(start, 0, 1). spot(a, 1, 0.3). spot(b, 1, 1.7). spot(win, 2, 0.6). spot(lose, 2, 1.4).
+region(chain, -0.75, -0.3, 2.75, 2.25).
+region_order(chain, 0).
+node(chain, c(X), PX, PY) :- spot(X, PX, PY).
+reached(X, P) :- prob(X, P).
+reached(X, 0) :- spot(X, _, _), \+ prob(X, _).
+% each state a disc dithered as densely as it is likely to be reached (its point, small, in the
+% middle); its name and prob/2 written outside it, on the side no arrow comes from
+size(c(X), 0.8) :- spot(X, _, _).
+arc(chain, disc(X), PX, PY, 0.17, 0, 359.9) :- spot(X, PX, PY).
+style(disc(X), tone, line) :- spot(X, _, _).
+style(disc(X), fill, line) :- spot(X, _, _).
+style(disc(X), fill_alpha, A) :- reached(X, P), A is 0.04 + 0.8 * P.
+dir(start, w). dir(a, n). dir(b, s). dir(win, e). dir(lose, e).
+dir(s, w). dir(t, e).
+put(w, -0.3, -0.05, 0.11, end). put(e, 0.3, -0.05, 0.11, start).
+put(n, 0, -0.42, 0.13, middle). put(s, 0, 0.3, 0.13, middle).
+text(chain, cname(X), TX, TY, X) :- spot(X, PX, PY), dir(X, D), put(D, DX, DY, _, _), TX is PX + DX, TY is PY + DY.
+text(chain, cval(X), TX, TY, T) :- spot(X, PX, PY), dir(X, D), put(D, DX, DY, DV, _), TX is PX + DX, TY is PY + DY + DV,
+    reached(X, P), R is round(P * 1000) / 1000, atomics_to_string([R], T).
+style(cname(X), anchor, A) :- dir(X, D), put(D, _, _, _, A).
+style(cval(X), anchor, A) :- dir(X, D), put(D, _, _, _, A).
+style(cname(X), size, 17) :- spot(X, _, _).
+style(cval(X), size, 15) :- spot(X, _, _).
+style(cname(X), tone, hi) :- spot(X, _, _), X \== win.
+style(cname(win), tone, hot).
+style(cval(X), tone, line) :- spot(X, _, _).
+% each step's chance beside its arrow, a third of the way along, to its left
+arrow_ends(chain, cw(X, Y), X1, Y1, X2, Y2) :- step(X, Y, _), spot(X, X1, Y1), spot(Y, X2, Y2).
+arrow_ends(route, rw(X, Y), X1, Y1, X2, Y2) :- link(X, Y, _), place(X, X1, Y1), place(Y, X2, Y2).
+% (a weight beside its arc, 0.4 along it, on its left - or on its right where the left is near
+% another arc: b -> lose, under b -> win)
+mark_at(R, Id, TX, TY) :- arrow_ends(R, Id, X1, Y1, X2, Y2), side_of(Id, S), DX is X2 - X1, DY is Y2 - Y1, L is sqrt(DX * DX + DY * DY),
+    TX is X1 + 0.4 * DX + S * 0.17 * DY / L, TY is Y1 + 0.4 * DY - S * 0.17 * DX / L.
+side_of(cw(X, Y), -1) :- step(X, Y, _), right_side(X, Y).
+side_of(cw(X, Y), 1) :- step(X, Y, _), \+ right_side(X, Y).
+side_of(rw(X, Y), 1) :- link(X, Y, _).
+right_side(b, lose).
+text(chain, cw(X, Y), TX, TY, Q) :- mark_at(chain, cw(X, Y), TX, TY), step(X, Y, Q0), Q is round(Q0 * 100) / 100.
+text(route, rw(X, Y), TX, TY, P) :- mark_at(route, rw(X, Y), TX, TY), link(X, Y, P).
+style(Id, anchor, middle) :- mark_at(_, Id, _, _).
+style(Id, size, 14) :- mark_at(_, Id, _, _).
+style(Id, tone, mid) :- mark_at(_, Id, _, _).
+% (the arcs as lines from rim to rim, their heads on the rim: an edge would run on through the
+% discs to the points' centres, its head hidden under the point)
+rim(chain, 0.2).  rim(route, 0.075).
+line(R, Id, A1, B1, A2, B2) :- arrow_ends(R, Id0, X1, Y1, X2, Y2), arc_line(Id0, Id), rim(R, M), DX is X2 - X1, DY is Y2 - Y1,
+    L is sqrt(DX * DX + DY * DY), A1 is X1 + M * DX / L, B1 is Y1 + M * DY / L, A2 is X2 - M * DX / L, B2 is Y2 - M * DY / L.
+arc_line(cw(X, Y), cl(X, Y)) :- step(X, Y, _).
+arc_line(rw(X, Y), rl(X, Y)) :- link(X, Y, _).
+arrow(cl(X, Y)) :- step(X, Y, _).
+style(cl(X, Y), width, W) :- step(X, Y, Q), reached(X, P), W is 0.4 + 4 * P * Q.
+style(cl(X, Y), tone, line) :- step(X, Y, _), \+ walk_edge(X, Y).
+style(cl(X, Y), tone, hot) :- walk_edge(X, Y).
+cursor(c(X)) :- walked(K, X), \+ walked_more(K).
+walked_more(K) :- walked(K, _), walked(K2, _), K2 > K.
+effect(w(N), burst, c(E)) :- walks(N), walked(_, E), absorbing(E).
+
+% ================================================================ the reliable route
+place(s, 0, 1). place(a, 1, 0.3). place(b, 1, 1.7). place(t, 2, 1).
+region(route, -0.75, -0.3, 2.75, 2.25).
+region_order(route, 1).
+node(route, r(X), PX, PY) :- place(X, PX, PY).
+text(route, rname(X), TX, TY, X) :- place(X, PX, PY), dir(X, D), put(D, DX, DY, _, _), TX is PX + DX, TY is PY + DY.
+text(route, rval(X), TX, TY, T) :- place(X, PX, PY), dir(X, D), put(D, DX, DY, DV, _), TX is PX + DX, TY is PY + DY + DV,
+    best(s, X, P), R is round(P * 1000) / 1000, atomics_to_string([R], T).
+style(rname(X), anchor, A) :- dir(X, D), put(D, _, _, _, A), place(X, _, _).
+style(rval(X), anchor, A) :- dir(X, D), put(D, _, _, _, A), place(X, _, _).
+style(rname(X), size, 17) :- place(X, _, _).
+style(rval(X), size, 15) :- place(X, _, _).
+style(rname(X), tone, hot) :- target(X).
+style(rname(X), tone, hi) :- place(X, _, _), \+ target(X).
+style(rval(X), tone, line) :- place(X, _, _).
+size(r(X), 1.5) :- place(X, _, _).
+cursor(r(X)) :- target(X).
+arrow(rl(X, Y)) :- link(X, Y, _).
+style(rl(X, Y), tone, mid) :- link(X, Y, _), \+ route_arc(X, Y).
+style(rl(X, Y), width, 0.8) :- link(X, Y, _), \+ route_arc(X, Y).
+style(rl(X, Y), tone, hot) :- route_arc(X, Y).
+style(rl(X, Y), width, 1.3) :- route_arc(X, Y).
+% the route: back from the target, along links whose product gives best/3
+on_route(X) :- target(X).
+on_route(X) :- on_route(Y), Y \== s, link(X, Y, P2), via(X, P1), best(s, Y, P), abs(P1 * P2 - P) < 0.00001.
+via(s, 1.0).
+via(X, P) :- best(s, X, P).
+route_arc(X, Y) :- on_route(X), on_route(Y), link(X, Y, P2), via(X, P1), best(s, Y, P), abs(P1 * P2 - P) < 0.00001.
+fill(r(X)) :- on_route(X).
+
+% ================================================================ the panels
+title("Floats and probabilities").
+subtitle("floats in the sum-product semiring (where a random walk ends) and the Viterbi semiring (the most reliable route).").
+status(T) :- prob(win, W), prob(lose, L), Wr is round(W * 1000) / 1000, Lr is round(L * 1000) / 1000, walk_count(N),
+    atomics_to_string(["prob(win) = ", Wr, ", prob(lose) = ", Lr, " · random walks so far: ", N,
+        " · slide a branch · Walk (w), Walk on (space) · click a node below: its best route"], T).
+
+panel(chain, "The chain", 1).
+span(chain, 1, 1, strong, "prob(Y, P) :- prob(X, P0), step(X, Y, Q), P is P0 * Q.").
+span(chain, 2, 1, note, ":- table prob(_, sum): a sum over every way to arrive").
+span(chain, b(K), 1, key, L) :- branch(K, _, _, _, L).
+range(chain, b(K), 2, branch(K), 0, 100, V) :- branch(K, X, Y, _, _), step(X, Y, Q), V is round(Q * 100).
+range(chain, b(K), 2, branch(K), 0, 100, 0) :- branch(K, X, Y, _, _), \+ step(X, Y, _).
+span(chain, b(K), 3, plain, T) :- branch(K, X, Y, _, _), step(X, Y, Q), V is round(Q * 100), atomics_to_string([V, "%"], T).
+span(chain, b(K), 3, plain, "0%") :- branch(K, X, Y, _, _), \+ step(X, Y, _).
+
+panel(walker, "", 2).  bar(walker).
+button(walker, 1, 1, once, "Walk").  button_note(walker, once, "w").
+button(walker, 1, 2, go, "Walk on") :- \+ walking.
+button(walker, 1, 2, go, "Stop") :- walking.
+button_note(walker, go, "space").
+button(walker, 1, 3, speed, "Fast") :- speed(slow).
+button(walker, 1, 3, speed, "Slow") :- speed(fast).
+button(walker, 1, 4, clear, "Clear").
+
+panel(ends, "Where the walks end", 3).
+span(ends, 0, 1, note, "prob/2, exact, against the walks' share").
+span(ends, e(E, 1), 1, strong, E) :- absorbing(E).
+span(ends, e(E, 1), 2, key, "prob") :- absorbing(E).
+span(ends, e(E, 1), 3, hot, T) :- absorbing(E), reached(E, P), Pr is round(P * 1000) / 1000, atomics_to_string([Pr], T).
+meter(ends, e(E, 1), 4, P, line) :- absorbing(E), reached(E, P).
+span(ends, e(E, 2), 1, key, "walks") :- absorbing(E).
+span(ends, e(E, 2), 2, plain, T) :- absorbing(E), tally(E, N), seen(E, F), Fr is round(F * 1000) / 1000, atomics_to_string([N, " · ", Fr], T).
+span(ends, e(E, 2), 2, plain, "0") :- absorbing(E), \+ tally(E, _).
+meter(ends, e(E, 2), 3, F, mid) :- absorbing(E), seen(E, F).
+
+panel(route, "The route", 4).
+span(route, 1, 1, strong, "best(X, Z, P) :- best(X, Y, P1), link(Y, Z, P2), P is P1 * P2.").
+span(route, 2, 1, note, ":- table best(_, _, max): the best product").
+span(route, 3, 1, plain, T) :- target(X), best(s, X, P), findall(PX-Y, (on_route(Y), place(Y, PX, _)), L0), msort(L0, L1),
+    pairs_values(L1, L), atomic_list_concat(L, " → ", J), atomics_to_string(["best(s, ", X, ", ", P, "): ", J], T).

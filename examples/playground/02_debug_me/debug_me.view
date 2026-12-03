@@ -1,0 +1,138 @@
+% debug_me.view - the page of 02_debug_me.lp, as rules: the courses and their prerequisites (the
+% facts), and what the program's rules derive about them - who is missing a prerequisite, who
+% can take what, what each course needs. It fixes nothing: it draws the program's answers as
+% they are, beside the facts they come from, so a wrong rule shows - a course marked "missing"
+% though every arrow into it comes from a course passed, a course that "needs" itself. Fix
+% the rules in the program, Run, and watch the marks change.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: each course a
+% box with its mark, its name and the rules' words for it; each prerequisite a square line up into
+% the course that requires it, routed clear of every box.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('02_debug_me.lp').
+
+% ================================================================ the state
+:- state who/1.          % the student shown (the first, at the start)
+:- state sel/1.          % the course touched
+lens(rules).             % the table shown: the rows of missing/2, can_take/2 or needs/2
+add who(S) :- \+ who(_), student(S), \+ earlier_student(S).
+earlier_student(S) :- student(S), student(T), T @< S.
+add who(S) :- clicked(students, S).
+del who(_) :- clicked(students, _).
+add sel(C) :- clicked(node, C), course(C).
+del sel(_) :- clicked(node, _).
+add lens(L) :- chose(table, L).
+del lens(_) :- chose(table, _).
+
+% ================================================================ the courses, as the facts have them
+% a row a level of prerequisites (from requires/2 alone: the facts, not the rules), the lowest at the
+% bottom, the courses of a row spread evenly across it (by name); each course a box: its mark (the
+% point you touch), its name, and what the rules say of it. A requires/2 fact is a line drawn as
+% PLATO drew one, straight and square: up from the prerequisite's box, along a lane just under the
+% course's row, up into the course's box - clear of the boxes and their words (a course's lanes:
+% the farthest prerequisite's the highest, so they do not cross).
+:- table level(_, max), top(max), row_count(_, sum), widest_row(max).
+level(C, 0) :- course(C).
+level(C, L) :- requires(C, P), level(P, L0), L is L0 + 1, L < 40.
+top(L) :- level(_, L).
+row_count(L, 1) :- level(_, L).
+widest_row(N) :- row_count(_, N).
+slot(C, I) :- level(C, L), aggregate_all(count, (level(D, L), D @< C), I).
+at(C, X, Y) :- level(C, L), slot(C, I), row_count(L, N), widest_row(M), X is 4 * M * (I + 0.5) / N, Y is 1.6 * L.
+region(plan, 0, Y0, X1, -0.6) :- top(T), Y0 is 1.6 * T + 0.6, widest_row(M), X1 is 4 * M.
+region_order(plan, 0).
+box(plan, card(C), X0, Y0, X1, Y1) :- at(C, X, Y), X0 is X - 1.7, X1 is X + 1.7, Y0 is Y - 0.4, Y1 is Y + 0.4.
+style(card(C), tone, dim) :- course(C), \+ dim(C).
+style(card(C), tone, faint) :- dim(C).
+node(plan, C, X, Y) :- at(C, X0, Y), X is X0 - 1.4.
+size(C, 1.3) :- course(C).
+text(plan, name(C), X, Y, C) :- at(C, X0, Y0), X is X0 - 1.1, Y is Y0 + 0.14.
+style(name(C), tone, hi) :- course(C), \+ dim(C).
+style(name(C), tone, dim) :- dim(C).
+style(name(C), size, 17) :- course(C).
+text(plan, said(C), X, Y, T) :- at(C, X0, Y0), X is X0 - 1.1, Y is Y0 - 0.17, aggregate_all(set(W), says(C, W), L), L \== [],
+    atomic_list_concat(L, " · ", T).
+style(said(C), tone, hot) :- missing_now(C).
+style(said(C), tone, mid) :- course(C), \+ missing_now(C).
+style(said(C), size, 14) :- course(C).
+missing_now(C) :- who(S), missing(S, C).
+% the requires/2 facts: up from P, along C's lane, up into C (an arrow at the end)
+far(C, P, D) :- requires(C, P), at(C, XC, _), at(P, XP, _), D is abs(XP - XC).
+lane(C, P, Y) :- far(C, P, D), at(C, _, YC), aggregate_all(count, (far(C, _, E), E > D), K), Y is YC - 0.6 - 0.15 * K.
+% (each prerequisite comes into its course at a place of its own along the card's lower edge, in the
+% order of their columns: two arrows into one point could not be told apart)
+arrive(C, P, XA) :- requires(C, P), at(C, XC, _), at(P, XP, _), aggregate_all(count, requires(C, _), N),
+    aggregate_all(count, (requires(C, Q), at(Q, XQ, _), (XQ < XP ; (XQ =:= XP, Q @< P))), I), XA is XC + 0.35 * (I - (N - 1) / 2).
+leg(P, C, XP, Y0, XP, Y1) :- lane(C, P, Y1), at(P, XP, YP), Y0 is YP + 0.4.
+leg(P, C, XP, Y, XA, Y) :- lane(C, P, Y), at(P, XP, _), arrive(C, P, XA), XP =\= XA.
+line(plan, req(P, C), X0, Y0, X1, Y1) :- leg(P, C, X0, Y0, X1, Y1).
+line(plan, into(P, C), XA, Y, XA, Y1) :- lane(C, P, Y), arrive(C, P, XA), at(C, _, YC), Y1 is YC - 0.4.
+arrow(into(P, C)) :- requires(C, P).
+style(req(P, C), tone, mid) :- requires(C, P), \+ lit_req(P, C).
+style(into(P, C), tone, mid) :- requires(C, P), \+ lit_req(P, C).
+style(req(P, C), tone, hot) :- lit_req(P, C).
+style(into(P, C), tone, hot) :- lit_req(P, C).
+lit_req(P, C) :- who(S), requires(C, P), passed(S, P).
+
+% what the program derives for the student shown
+fill(C) :- who(S), passed(S, C).
+halo(C) :- who(S), can_take(S, C).
+pulse(C) :- who(S), can_take(S, C).
+says(C, "passed") :- who(S), passed(S, C).
+says(C, "can take") :- who(S), can_take(S, C).
+says(C, "missing") :- who(S), missing(S, C).   % (missing/2: a prerequisite missing)
+% and for the course touched: what needs/2 says it needs
+says(C, "needed") :- sel(D), needs(D, C), C \== D.
+says(D, "needs itself") :- sel(D), needs(D, D).
+color(C, hot) :- who(S), missing(S, C).
+cursor(C) :- sel(C).
+frame(C) :- sel(D), needs(D, C).
+dim(C) :- sel(D), course(C), C \== D, \+ needs(D, C).
+
+% ================================================================ the page
+title("Planning courses").
+subtitle("02_debug_me.lp has two wrong rules. The arrows are the facts (requires/2); the marks are what the rules derive. Where do they disagree?").
+status(T) :- who(S), aggregate_all(count, can_take(S, _), K), aggregate_all(count, missing(S, _), M),
+    atomics_to_string([S, ": can_take/2 has ", K, " rows, missing/2 has ", M, " · touch a course: what needs/2 says it needs"], T).
+status("no student: passed/2 has no rows") :- \+ who(_).
+panel(students, "", 1).  bar(students).
+span(students, 1, 0, key, "student").
+button(students, 1, S, S, S) :- student(S).
+on(students, S) :- who(S).
+% the student: passed, can take, missing, as the program has them
+panel(student, "Student", 2).
+span(student, 1, 1, big, S) :- who(S).
+q(2, "passed(S, C)", passed).
+q(3, "can_take(S, C)", can_take).
+q(4, "missing(S, C)", missing).
+holds_for(passed, S, C) :- passed(S, C).
+holds_for(can_take, S, C) :- can_take(S, C).
+holds_for(missing, S, C) :- missing(S, C).
+span(student, O, 1, key, Q) :- who(_), q(O, Q, _).
+span(student, O, 2, plain, L) :- who(S), q(O, _, R), aggregate_all(set(C), holds_for(R, S, C), L), L \== [].
+span(student, O, 2, note, "no rows") :- who(S), q(O, _, R), \+ holds_for(R, S, _).
+span(student, 5, 1, note, "missing(S, C): S has not passed some prerequisite of C - does that match the arrows and the filled courses?") :- who(_).
+% the course touched: requires (the facts) and needs (the rule)
+panel(course, "Course", 3).
+span(course, 0, 1, note, "touch a course: what it requires (facts) and what needs/2 derives") :- \+ sel(_).
+span(course, 1, 1, big, C) :- sel(C).
+span(course, 2, 1, key, "requires(C, P)") :- sel(_).
+span(course, 2, 2, plain, L) :- sel(C), aggregate_all(set(P), requires(C, P), L), L \== [].
+span(course, 2, 2, note, "nothing") :- sel(C), \+ requires(C, _).
+span(course, 3, 1, key, "needs(C, P)") :- sel(_).
+span(course, 3, 2, plain, L) :- sel(C), aggregate_all(set(P), needs(C, P), L), L \== [].
+span(course, 3, 2, note, "nothing") :- sel(C), \+ needs(C, _).
+span(course, 4, 1, note, "framed: what needs/2 says - compare it with the arrows that lead, step by step, into this course") :- sel(_).
+% a derived relation, every row
+panel(table, "Rows", 4).
+option(table, 1, rules, "choose a relation").
+option(table, 1, missing, "missing/2").
+option(table, 1, can_take, "can_take/2").
+option(table, 1, needs, "needs/2").
+on(table, L) :- lens(L).
+row_of(missing, A, B) :- missing(A, B).
+row_of(can_take, A, B) :- can_take(A, B).
+row_of(needs, A, B) :- needs(A, B).
+span(table, r(A, B), 1, plain, T) :- lens(L), row_of(L, A, B), atomics_to_string([L, "(", A, ", ", B, ")"], T).
+span(table, z, 1, note, "no rows") :- lens(L), L \== rules, \+ row_of(L, _, _).
+span(table, z, 1, note, "the rows the program derives: compare them with the answers written under its queries") :- lens(rules).

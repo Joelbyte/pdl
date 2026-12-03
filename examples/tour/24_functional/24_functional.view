@@ -1,0 +1,134 @@
+% 24_functional.view - the page of 24_functional.lp, as rules: a small functional language
+% whose big-step semantics, read bottom-up, evaluates every call that is needed once, all
+% the calls of one depth together. Choose a function and its arguments: main/2 (facts in the
+% program, the view's state here - a parameter) becomes that one call, and the graph is its
+% calls as the program evaluates them (frame/3): each distinct call once, a row per depth of
+% the call tree, labelled with its value. A naive evaluator would make a call once per path
+% to it: the panel counts both (naive fib(25): 242,785 calls; here 26). Click a call: its body's
+% calls are lit, and how many times a naive evaluator would make it.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: calls as
+% points with their values, edges in lines, those of the call not chosen dim.
+:- use_view(plato).
+:- include('24_functional.lp').
+plato_theme(plato1).   % (one bit a dot: a graph of points, lines and words)
+
+% ================================================================ the state
+main(m, call(sum, [1, 16])).   % (replaces the program's six: only the call chosen is evaluated)
+fn(sum).
+a1(16).
+a2(0).
+:- state pick/1.
+
+def(fib, 10, 0). def(sum, 16, 0). def(seq, 12, 0). def(gcd, 1071, 462). def(pow, 3, 13).
+rng(fib, 1, 25, 0, 0). rng(sum, 1, 64, 0, 0). rng(seq, 1, 40, 0, 0). rng(gcd, 1, 2000, 1, 2000). rng(pow, 2, 9, 0, 30).
+arg_name(fib, "n", ""). arg_name(sum, "hi (lo = 1)", ""). arg_name(seq, "hi (lo = 1)", ""). arg_name(gcd, "a", "b"). arg_name(pow, "x", "k").
+add fn(F) :- clicked(funs, F).
+del fn(_) :- clicked(funs, _).
+add a1(A) :- clicked(funs, F), def(F, A, _).
+del a1(_) :- clicked(funs, _).
+add a2(B) :- clicked(funs, F), def(F, _, B).
+del a2(_) :- clicked(funs, _).
+add a1(A) :- slid(args, a1, A).
+del a1(_) :- slid(args, a1, _).
+add a2(B) :- slid(args, a2, B).
+del a2(_) :- slid(args, a2, _).
+del pick(_) :- clicked(funs, _).
+del pick(_) :- slid(args, _, _).
+add pick(C) :- clicked(node, C), in_dag(C).
+del pick(_) :- clicked(node, _).
+% main/2 follows what is chosen (a run later)
+target(call(fib, [N])) :- fn(fib), a1(N).
+target(call(sum, [1, N])) :- fn(sum), a1(N).
+target(call(seq, [1, N])) :- fn(seq), a1(N).
+target(call(gcd, [A, B])) :- fn(gcd), a1(A), a2(B).
+target(call(pow, [X, K])) :- fn(pow), a1(X), a2(K).
+add main(m, C) :- target(C), \+ main(m, C).
+del main(m, C0) :- target(C), main(m, C0), C0 \== C.
+
+% ================================================================ the calls: frames reachable from main's
+root(c(F, Vs)) :- main(m, call(F, As)), evals(As, [], Vs).
+callee(c(F, Vs), c(G, Ws)) :- frame(F, Vs, Bind), need(call(G, As), Bind), evals(As, Bind, Ws), frame(G, Ws, _).
+in_dag(C) :- root(C).
+in_dag(C2) :- in_dag(C), callee(C, C2).
+:- table depth(_, max).   % (the longest way down: a call sits below every call that makes it)
+depth(C, 0) :- root(C).
+depth(C2, D) :- depth(C, D0), callee(C, C2), D is D0 + 1.
+:- table rows(max).
+rows(D) :- depth(_, D).
+value(c(F, Vs), V) :- in_dag(c(F, Vs)), frame(F, Vs, Bind), fun(F, _, B), eval(B, Bind, V).
+% a naive evaluator makes a call once per path to it from main's
+:- table naive(_, sum).
+naive(C, 1) :- root(C).
+naive(C2, N) :- naive(C, N), callee(C, C2).
+:- table naive_total(sum), distinct(sum).
+naive_total(N) :- naive(_, N).
+distinct(N) :- in_dag(_), N = 1.
+call_text(c(F, Vs), T) :- in_dag(c(F, Vs)), atomic_list_concat(Vs, ", ", J), atomics_to_string([F, "(", J, ")"], T).
+
+% ================================================================ the picture
+region(calls, 0, -0.6, 14, H) :- rows(D), H is D + 0.6.   % (wide: a row of calls side by side, their names apart)
+layer(calls, C, D, Vs) :- depth(C, D), C = c(_, Vs).
+% (a chain of calls - fib, seq, gcd, pow: a row a call - zigzags, so that a call that skips a
+% row (fib(n) to fib(n - 2)) runs straight down its side, clear of the row between and its name)
+:- table widest(max).
+widest(N) :- row_calls(_, N).
+% (its names outward, away from the edges between the two sides: words of the region, set by hand)
+chain(C, D, Sd) :- depth(C, D), row_calls(D, 1), widest(W), W =< 2, Sd is 2 * (D mod 2) - 1.
+node(calls, C, X, D) :- chain(C, D, Sd), X is 7 + 1.5 * Sd.
+text(calls, cname(C), X, Y, T) :- chain(C, D, Sd), call_text(C, T), X is 7 + 1.85 * Sd, Y is D + 0.05.
+text(calls, cval(C), X, Y, T) :- chain(C, D, Sd), value(C, V), atomics_to_string(["= ", V], T), X is 7 + 1.85 * Sd, Y is D + 0.33.
+style(cname(C), anchor, A) :- chain(C, _, Sd), side_anchor(Sd, A).
+style(cval(C), anchor, A) :- chain(C, _, Sd), side_anchor(Sd, A).
+style(cname(C), tone, hi) :- chain(C, _, _).  style(cname(C), size, 10) :- chain(C, _, _).
+style(cval(C), tone, mid) :- chain(C, _, _).  style(cval(C), size, 8) :- chain(C, _, _).
+side_anchor(-1, end). side_anchor(1, start).
+% (a row's names as its width allows: up to 4 calls, each call and its value; up to 8, the value
+% alone - the call is the tree's; more, none, and a line under the tree says so - click a call
+% for its name and value)
+:- table row_calls(_, sum).
+row_calls(D, 1) :- depth(_, D).
+label(C, T) :- depth(C, D), row_calls(D, N), N =< 4, \+ chain(C, _, _), value(C, _), call_text(C, T).
+sublabel(C, T) :- depth(C, D), row_calls(D, N), N =< 4, \+ chain(C, _, _), value(C, V), atomics_to_string(["= ", V], T).
+label(C, T) :- depth(C, D), row_calls(D, N), N > 4, N =< 8, value(C, V), atomics_to_string(["= ", V], T).
+crowded(D, N) :- row_calls(D, N), N > 8.
+:- table first_crowded(min).
+first_crowded(D) :- crowded(D, _).
+text(calls, crowd, 7, Y, T) :- first_crowded(D), rows(R), Y is R + 0.42,
+    atomics_to_string(["from depth ", D, " down, rows of more than 8 calls: click a call for its name and value"], T).
+style(crowd, anchor, middle).  style(crowd, tone, mid).  style(crowd, size, 9).
+dot(C) :- in_dag(C), \+ callee(C, _).
+cursor(C) :- pick(C).
+fill(C2) :- pick(C), callee(C, C2).
+edge(A, B) :- in_dag(A), callee(A, B).
+edge_style(A, B, arrow) :- in_dag(A), callee(A, B).
+edge_style(A, B, lit) :- pick(A), callee(A, B).
+style(e(A, B), tone, dim) :- in_dag(A), callee(A, B), \+ pick(A).
+
+% ================================================================ the panels
+title("A functional language").
+subtitle("big-step semantics as rules: every needed call evaluated once, all calls of a depth at once - shared and parallel for free.").
+status(T) :- root(R), value(R, V), call_text(R, T0), distinct(N), naive_total(M), rows(D),
+    atomics_to_string([T0, " = ", V, " · ", N, " distinct calls (a naive evaluator: ", M, ") · call tree ", D, " deep · click a call"], T).
+
+panel(funs, "Function", 1).
+button(funs, 1, I, F, F) :- fun_order(F, I).
+fun_order(fib, 1). fun_order(sum, 2). fun_order(seq, 3). fun_order(gcd, 4). fun_order(pow, 5).
+on(funs, F) :- fn(F).
+span(funs, 2, 1, note, T) :- fn(F), fun(F, Ps, B), term_to_atom(Ps, PA), term_to_atom(B, BA), atomics_to_string(["fun(", F, ", ", PA, ", ", BA, ")"], T).
+
+panel(args, "Arguments", 2).
+span(args, 1, 1, key, N) :- fn(F), arg_name(F, N, _).
+range(args, 1, 2, a1, Lo, Hi, A) :- fn(F), rng(F, Lo, Hi, _, _), a1(A).
+span(args, 1, 3, plain, A) :- a1(A).
+span(args, 2, 1, key, N) :- fn(F), arg_name(F, _, N), N \== "".
+range(args, 2, 2, a2, Lo, Hi, B) :- fn(F), rng(F, _, _, Lo, Hi), Hi > 0, a2(B).
+span(args, 2, 3, plain, B) :- fn(F), rng(F, _, _, _, Hi), Hi > 0, a2(B).
+span(args, 3, 1, strong, T) :- root(R), value(R, V), call_text(R, T0), atomics_to_string([T0, " = ", V], T).
+span(args, 4, 1, plain, T) :- distinct(N), naive_total(M), atomics_to_string([N, " distinct calls, each evaluated once; a naive evaluator makes ", M], T).
+
+panel(call, "Call", 3).
+span(call, 1, 1, note, "click a call") :- \+ pick(_).
+span(call, 1, 1, big, T) :- pick(C), call_text(C, T).
+span(call, 2, 1, plain, T) :- pick(C), value(C, V), atomics_to_string(["value ", V], T).
+span(call, 3, 1, plain, T) :- pick(C), depth(C, D), naive(C, N), atomics_to_string(["depth ", D, " · a naive evaluator calls it ", N, " times"], T).
+span(call, 4, 1, key, T) :- pick(C), findall(S, (callee(C, X), call_text(X, S)), L), L \== [], atomic_list_concat(L, ", ", J), atomics_to_string(["calls: ", J], T).

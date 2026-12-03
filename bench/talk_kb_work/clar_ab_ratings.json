@@ -1,0 +1,20 @@
+[
+{"id":1,"better":"B","why":"B answers the last question while A deflects with a request to rephrase."},
+{"id":3,"better":"B","why":"A's clarification reply names the game's rules and is garbled; B answers plainly."},
+{"id":5,"better":"B","why":"B answers why he dug and what the miners did; A's miner answer drifts."},
+{"id":7,"better":"B","why":"B answers the rats question and gives fuller second-level detail."},
+{"id":8,"better":"A","why":"A's reply to 'does she come down' stays on topic; B's is a non sequitur."},
+{"id":10,"better":"A","why":"A's final reply is consistent with earlier; B's clarification question is confused."},
+{"id":14,"better":"A","why":"B's last reply is an off-topic non sequitur; A's is in character."},
+{"id":15,"better":"B","why":"B answers where skeletons come from; A's answer is vague and odd."},
+{"id":17,"better":"A","why":"A stays coherent about the comb for three turns before derailing; B derails earlier."},
+{"id":20,"better":"A","why":"A's bell replies are evasive but do not assert an invented bell as B does."},
+{"id":21,"better":"A","why":"A answers how hard ogres hit and the trick; B's replies are off-topic."},
+{"id":22,"better":"B","why":"A contradicts itself on who went with him; B is mostly coherent."},
+{"id":28,"better":"A","why":"B loops the stairs line repeatedly and ignores the questions."},
+{"id":31,"better":"A","why":"A's warden answer is good; B's replies are more muddled."},
+{"id":32,"better":"A","why":"B repeats the stairs line and ignores 'always?'."},
+{"id":33,"better":"A","why":"A answers the counts and the last find; B gives off-topic replies."},
+{"id":35,"better":"A","why":"B's last reply is irrelevant; A's is vague but fits."},
+{"id":39,"better":"B","why":"A contradicts 'never go down again'; B stays consistent."}
+]

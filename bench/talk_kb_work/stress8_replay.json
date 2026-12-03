@@ -1,0 +1,2356 @@
+[
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is the ember?",
+   "Is it alive?"
+  ],
+  "said": "What does it look like?",
+  "reply": "What colour? Ember colour. Red where it's split, black where it isn't, and the flame on top goldish.",
+  "problem": "Opens by restating the question as one about colour; misses the cradle and the shape the lore gives.",
+  "category": "misread",
+  "should": "A lump of black coal split by light, a small flame standing on top, sitting in a squat iron cradle on three feet. Pretty, if you like things that keep brothers.",
+  "now": "What colour? Ember colour. Red where it's split, black where it isn't, and the flame on top goldish."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is the ember?",
+   "Is it alive?",
+   "What does it look like?",
+   "How hot is it?"
+  ],
+  "said": "What happens if someone takes it?",
+  "reply": "What comes after it's lifted, nobody's told. I'd like to be alive to hear it.",
+  "problem": "Skips the one certain fact: when the ember is lifted the vaults fall silent.",
+  "category": "dodge",
+  "should": "When it is lifted from its cradle, the vaults fall silent. That much is known. What comes after, nobody has told.",
+  "now": "When it is lifted from its cradle, the vaults fall silent. That much is known. What comes after, nobody has told."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is the ember?",
+   "Is it alive?",
+   "What does it look like?",
+   "How hot is it?",
+   "What happens if someone takes it?",
+   "Why the sea?"
+  ],
+  "said": "How do you know all this?",
+  "reply": "Nobody told me that. I was there for all of it. It should be thrown into the sea, where nothing can wish on it.",
+  "problem": "Claims he was there for all of it, but Hathe found the ember before Brannoc was born; the answer is confused and repeats the sea line.",
+  "category": "misread",
+  "should": "Twenty years delving with Corwin, all five levels mapped. I have seen it with my own eye. The Hathe part is Hollin's telling, from their grandparents.",
+  "now": "Nobody told me that. I was there for all of it. It should be thrown into the sea, where nothing can wish on it."
+ },
+ {
+  "persona": "A_lore",
+  "context": [],
+  "said": "Tell me about the warden.",
+  "reply": "Ah, a customer. Mind the doorframe. What kind of creature? Nobody's sure. Hollin has stories. I have one eye and no answer.",
+  "problem": "Answers a narrower question (what kind of creature it is) instead of describing the warden.",
+  "category": "misread",
+  "should": "Set to guard the ember, and it has not slept. Huge, patient, horned plate and a long polearm, and it never leaves the fifth level.",
+  "now": "Ah, a customer. Mind the doorframe. What kind of creature? Nobody's sure. Hollin has stories. I have one eye and no answer."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about the warden.",
+   "What does it look like?"
+  ],
+  "said": "How hard does it hit?",
+  "reply": "Dangerous enough that I turned back on the stairs, and I'd fought ogres for twenty years.",
+  "problem": "Says nothing about how it strikes; the lore says it reaches two squares out every way and is by far the strongest thing below.",
+  "category": "dodge",
+  "should": "Harder than anything else down there. That polearm reaches two squares out, every way. An ogre is a falling door; the warden is the whole house.",
+  "now": "Harder than anything else down there. That polearm reaches two squares out, every way. An ogre is a falling door; the warden is the whole house."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about the warden.",
+   "What does it look like?",
+   "How hard does it hit?",
+   "Does it ever sleep?"
+  ],
+  "said": "Who put it there?",
+  "reply": "The miners struck it looking for silver. The smith in Hollin had a grandfather among them. That family still won't come near the keep.",
+  "problem": "Answers who found the ember, not who set the warden to guard it.",
+  "category": "offtopic",
+  "should": "Nobody knows. Hollin says Hathe set it there, or the ember made it from its own heat, or that it is Hathe grown into his armour. Take your pick.",
+  "now": "Delvers, mostly: knights, barbarians, the odd wizard, once a lost goat. The careful ones come back for more potions. The bold ones come back once, if that."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Who was Corwin?",
+   "What was he like?",
+   "What happened to him?",
+   "Where are his bones?",
+   "Do you think he is alive?"
+  ],
+  "said": "What did he sound like?",
+  "reply": "The elder by two years and louder by twenty. Brave, kind, laughed at everything, the warden included. Said thank you even to kobolds.",
+  "problem": "Gives his character again rather than his voice: the laugh heard two rooms off, the singing on the stairs.",
+  "category": "misread",
+  "should": "Loud. A laugh you could hear two rooms off, and he sang all the way down the stairs. Said the monsters liked it. They didn't.",
+  "now": "Louder than me by twenty years. Warm and cheerful, a laugh that went ahead of him down the stairs. He told the kobold joke better, because he did the faces."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Who built the keep?",
+   "What was he looking for?",
+   "What happened to him?",
+   "When was that?"
+  ],
+  "said": "What became of his miners?",
+  "reply": "Down the stairs after the ember, and never up again. His miners waited a while, then ran. Dead or kept, I couldn't tell you.",
+  "problem": "Opens and closes about Hathe's fate, so it reads as if the miners went down and were kept; the lore says they ran and never came back.",
+  "category": "misread",
+  "should": "They waited for him a while, then ran, and never came back. The smith's grandfather was one of them. That family still won't come near the keep.",
+  "now": "Down the stairs after the ember, and never up again. His miners waited a while, then ran. Dead or kept, I couldn't tell you."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Who built the keep?",
+   "What was he looking for?",
+   "What happened to him?",
+   "When was that?",
+   "What became of his miners?",
+   "What does the keep look like now?"
+  ],
+  "said": "Are his guards still down there?",
+  "reply": "Something we call the warden. Horned armour, a long blade on a pole, and flames round its feet. It doesn't share.",
+  "problem": "His = Hathe's guards; Hollin's legend is that the skeletons of the third level are Hathe's guards. He answers about the warden instead.",
+  "category": "misread",
+  "should": "Some in Hollin say the skeletons on the third level are his guards, still at their posts. Nobody can prove it, and they don't answer questions.",
+  "now": "Some say Hathe set it there for his treasure. Some say the ember made it. Nobody I'd trust says they know."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Who built the keep?",
+   "What was he looking for?",
+   "What happened to him?",
+   "When was that?",
+   "What became of his miners?",
+   "What does the keep look like now?",
+   "Are his guards still down there?"
+  ],
+  "said": "Did he have any family?",
+  "reply": "My brother Corwin, elder by two years. We delved together twenty years. He went down to the fifth and didn't come up.",
+  "problem": "He = Lord Hathe, but he talks about his own brother.",
+  "category": "misread",
+  "should": "Hathe? None I ever heard of. Nobody came looking for him, and nobody claims the keep. That tells you something.",
+  "now": "My brother Corwin, elder by two years. We delved together twenty years. He went down to the fifth and didn't come up."
+ },
+ {
+  "persona": "A_lore",
+  "context": [],
+  "said": "What lives on the first level?",
+  "reply": "Ah, a customer. Mind the doorframe. Rats and kobolds. Nuisances, mostly; a good place to learn. Rats alone are nothing, ten of them is another matter, and kobolds come in packs.",
+  "problem": "Leaves out the fire beetles, which live on the first level too.",
+  "category": "dodge",
+  "should": "Giant rats, kobolds and fire beetles. A good place to learn. Rats never come alone, kobolds come with spear and shield, and beetles glow as they creep.",
+  "now": "Ah, a customer. Mind the doorframe. Giant rats, kobolds and fire beetles. A good place to learn. Rats never come alone, kobolds bring spear and shield, and beetles glow as they creep."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What lives on the first level?"
+  ],
+  "said": "How do the rats fight?",
+  "reply": "Step on one, aye. For ten, back into a corridor and let them queue. Or borrow Wick; he's killed more than any delver I know.",
+  "problem": "Opens with a stray yes-answer and gives advice on fighting rats rather than how rats fight.",
+  "category": "misread",
+  "should": "Quick teeth, and never alone. They come at you in a crowd. Back into a corridor so they have to queue.",
+  "now": "Bite and swarm. One is nothing; ten is a bad afternoon. Make them come at you one at a time."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What lives on the first level?",
+   "How do the rats fight?",
+   "And the kobolds?",
+   "What do fire beetles do?"
+  ],
+  "said": "What happens if I hit one?",
+  "reply": "You've lost me. Ask about the vaults, or my wares, or me.",
+  "problem": "One = the fire beetle just discussed; he gives up instead of following the pronoun.",
+  "category": "misread",
+  "should": "A fire beetle? Strike it and stand back. They are hot inside, and they don't mind sharing it.",
+  "now": "You've lost me. Ask about the vaults, or my wares, or me."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What lives on the first level?",
+   "How do the rats fight?",
+   "And the kobolds?",
+   "What do fire beetles do?",
+   "What happens if I hit one?"
+  ],
+  "said": "Which of them is worst?",
+  "reply": "The warden is the worst of them: the warden lives on level 5.",
+  "problem": "Them = the first-level creatures; he names the warden.",
+  "category": "misread",
+  "should": "Of the first level? Kobolds. Spear and shield and spite, and they bring friends. Rats are a nuisance; beetles you can see coming.",
+  "now": "The warden is the worst of them: the warden lives on level 5."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is new on the second level?"
+  ],
+  "said": "How do the spiders move?",
+  "reply": "Up. Always up. Second level, mostly. Take the plume off your helm; they find it.",
+  "problem": "Does not say how they move; the lore says they drop from the ceiling and leap crookedly, like a knight on a chessboard.",
+  "category": "misread",
+  "should": "They drop from the ceiling, then leap crooked, the way a knight moves on a chessboard. Never quite where you are looking.",
+  "now": "Down from the ceiling first, then sideways and crooked, like a chess knight. Look up before you walk in anywhere."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is new on the second level?",
+   "How do the spiders move?",
+   "Where do they come from?",
+   "How hard do they bite?",
+   "What was your best find down there?",
+   "Who did you give it to?"
+  ],
+  "said": "Is she still alive?",
+  "reply": "They bite, and it smarts. A potion closes it up while you watch. Better still, look up and don't get bitten.",
+  "problem": "She = his mother, just mentioned; he answers about spider bites.",
+  "category": "offtopic",
+  "should": "My mother? Goats and opinions, two valleys over. That is all I will tell a stranger about her.",
+  "now": "I don't know. Nobody has found his bones, and I tell myself that means something."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about the skeletons."
+  ],
+  "said": "How do they shoot?",
+  "reply": "Third level is where the skeletons start. Before that, it's all things that bleed.",
+  "problem": "Asked how they shoot; he says where they start.",
+  "category": "misread",
+  "should": "Along the diagonals, like a bishop. Old archers that never laid down their bows. Stay off their slant and close in.",
+  "now": "On the slant, corner to corner, always. Step off their diagonal and they can't touch you. Then get close."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about the skeletons.",
+   "How do they shoot?",
+   "Do they bleed?"
+  ],
+  "said": "How do I beat one?",
+  "reply": "The stairs are in the farthest room. Don't wander, head out.",
+  "problem": "Generic stairs hint instead of how to beat a skeleton.",
+  "category": "offtopic",
+  "should": "Break them; don't poke them. A heavy blade, close in, and stay off the diagonals while you get there.",
+  "now": "The stairs are in the farthest room. Don't wander, head out."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about the skeletons.",
+   "How do they shoot?",
+   "Do they bleed?",
+   "How do I beat one?"
+  ],
+  "said": "Whose bones are they?",
+  "reply": "I never asked, and they never said. I don't look too closely. I'd rather not know if I knew any of them.",
+  "problem": "Misses the Hollin legend that they are Lord Hathe's own guards.",
+  "category": "dodge",
+  "should": "Some in Hollin say they are Lord Hathe's guards, still at their posts. Nobody can prove it. I don't look too closely.",
+  "now": "I never asked, and they never said. I don't look too closely. I'd rather not know if I knew any of them."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about the skeletons.",
+   "How do they shoot?",
+   "Do they bleed?",
+   "How do I beat one?",
+   "Whose bones are they?"
+  ],
+  "said": "Do they ever get tired?",
+  "reply": "Hm? Say it another way - I'm old, not deaf, but close.",
+  "problem": "Plain follow-up he answered two lines earlier; he claims not to understand.",
+  "category": "misread",
+  "should": "Never. They don't tire and they don't bleed. You will tire long before they do.",
+  "now": "Hm? Say it another way - I'm old, not deaf, but close."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about the skeletons.",
+   "How do they shoot?",
+   "Do they bleed?",
+   "How do I beat one?",
+   "Whose bones are they?",
+   "Do they ever get tired?"
+  ],
+  "said": "What else is on the third level?",
+  "reply": "The stairs down are always in the room farthest from where you came in. The vaults like you to earn them.",
+  "problem": "Asked which other creatures are on the third level; he talks about stairs.",
+  "category": "offtopic",
+  "should": "The old crowd from above: spiders, kobolds, rats and beetles. Ghouls start lower, by my count, though some swear they have met them there.",
+  "now": "The stairs down are always in the room farthest from where you came in. The vaults like you to earn them."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What waits on the fourth level?",
+   "How big are the ogres?",
+   "How hard do they hit?"
+  ],
+  "said": "How often?",
+  "reply": "The ogre. It hits like a falling door. The ghoul's claws are worse in their own way; they leave you weak a while.",
+  "problem": "How often = how often an ogre strikes; the lore says every other turn. He compares ogres and ghouls instead.",
+  "category": "misread",
+  "should": "Every other turn. Big and slow, so it winds up between blows. That breath between is yours.",
+  "now": "Every second turn. It swings, then it has to haul that arm back. Strike while it's hauling."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What waits on the fourth level?",
+   "How big are the ogres?",
+   "How hard do they hit?",
+   "How often?"
+  ],
+  "said": "How do I get past one?",
+  "reply": "The stairs are in the farthest room. Don't wander, head out.",
+  "problem": "Generic stairs hint instead of the ogre advice in the lore.",
+  "category": "offtopic",
+  "should": "Make it chase you through a doorway. It fills four squares and the door doesn't. Then strike between its swings.",
+  "now": "The stairs are in the farthest room. Don't wander, head out."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is a wraith?"
+  ],
+  "said": "What does one look like?",
+  "reply": "Hm? Say it another way - I'm old, not deaf, but close.",
+  "problem": "Plain follow-up about a wraith's look; he claims not to understand.",
+  "category": "misread",
+  "should": "Like cold breath with a shape to it. You feel the chill before you see much. I saw enough of one, close up.",
+  "now": "Hm? Say it another way - I'm old, not deaf, but close."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is a wraith?",
+   "What does one look like?"
+  ],
+  "said": "What happens if one touches you?",
+  "reply": "Keep your light low and steady. It shows you the room, but it shows the room you, too. Corwin's lantern hangs over my door now.",
+  "problem": "Spell-mending turned touches into torches; he answers about light.",
+  "category": "offtopic",
+  "should": "You go cold. The longer it lingers, the colder you get. One touched my face, and the eye went dark for good.",
+  "now": "Keep your light low and steady. It shows you the room, but it shows the room you, too. Corwin's lantern hangs over my door now."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is a wraith?",
+   "What does one look like?",
+   "What happens if one touches you?",
+   "Where do they live?"
+  ],
+  "said": "How do I fight one?",
+  "reply": "The stairs are in the farthest room. Don't wander, head out.",
+  "problem": "Generic stairs hint instead of the wraith advice.",
+  "category": "offtopic",
+  "should": "Fast. Don't let it linger; every breath it stays, you get colder. Hit hard and keep hitting.",
+  "now": "The stairs are in the farthest room. Don't wander, head out."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is a wraith?",
+   "What does one look like?",
+   "What happens if one touches you?",
+   "Where do they live?",
+   "How do I fight one?"
+  ],
+  "said": "Did one ever hurt you?",
+  "reply": "Hm. Some things I keep in the back room with the old gear.",
+  "problem": "Refuses a question he answered freely in his first line of this talk (a wraith took his eye).",
+  "category": "dodge",
+  "should": "One took my eye, on the fourth level. Touched my face and it went cold and dark. I count myself lucky.",
+  "now": "Hm. Some things I keep in the back room with the old gear."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is a wraith?",
+   "What does one look like?",
+   "What happens if one touches you?",
+   "Where do they live?",
+   "How do I fight one?",
+   "Did one ever hurt you?"
+  ],
+  "said": "Does the eye still hurt?",
+  "reply": "I never fought one, so I won't pretend to know.",
+  "problem": "Nonsense: claims he never fought one, right after saying a wraith took his eye.",
+  "category": "misread",
+  "should": "Not hurt, exactly. Cold, some days, in the damp. The other one does the work for both.",
+  "now": "I never fought one, so I won't pretend to know."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about this shop.",
+   "Who painted the sign?",
+   "Why do the letters lean?",
+   "What is the slate by the door for?"
+  ],
+  "said": "Whose name has been there longest?",
+  "reply": "Besides me? The walls; they were the keep's storeroom. Of my own things, my old shield propping up the counter, and Corwin's lantern over the door.",
+  "problem": "Asked whose name is longest on the slate; he lists the oldest things in the shop.",
+  "category": "offtopic",
+  "should": "Corwin's. Eleven years on that slate. It comes off when he comes up.",
+  "now": "The warden is all. A name is for something you can talk to. It isn't that."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about this shop.",
+   "Who painted the sign?",
+   "Why do the letters lean?",
+   "What is the slate by the door for?",
+   "Whose name has been there longest?",
+   "What is under the counter?"
+  ],
+  "said": "Is that a cat?",
+  "reply": "A he. Wick's a tom, and acts like it.",
+  "problem": "Asked whether it is a cat; he answers whether it is male.",
+  "category": "misread",
+  "should": "Aye, that's Wick. Cross with everyone, me included, and kills more rats than any delver I've sold to.",
+  "now": "A he. Wick's a tom, and acts like it."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Tell me about this shop.",
+   "Who painted the sign?",
+   "Why do the letters lean?",
+   "What is the slate by the door for?",
+   "Whose name has been there longest?",
+   "What is under the counter?",
+   "Is that a cat?"
+  ],
+  "said": "Where did he come from?",
+  "reply": "Up the stairs from the vaults, one morning, on his own four feet. Walked in, sat under the counter, and that was that.",
+  "problem": "States as fact that Wick came from the vaults; the lore keeps which stairs unsaid, and Brannoc neither agrees nor argues.",
+  "category": "misread",
+  "should": "Came up the stairs one morning, alone and cross, and never left. Which stairs, he won't say. The children have opinions.",
+  "now": "The children swear he came up from the vaults. I neither agree nor argue. He arrived one morning, cross, and stayed."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is Hollin like?",
+   "How far is it?"
+  ],
+  "said": "What do they think of you up there?",
+  "reply": "The first level, mostly, with a few strays on the second. I took a kobold blade in the arm on the second; the scar still itches.",
+  "problem": "Asked what Hollin thinks of him; he answers where kobolds live.",
+  "category": "offtopic",
+  "should": "A great many opinions, none of them kind enough to repeat. They buy my carvings and avoid my stairs. Sensible folk.",
+  "now": "An hour up the road. That's Hollin. Close enough to send bread, far enough not to visit."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is Hollin like?",
+   "How far is it?",
+   "What do they think of you up there?",
+   "Who sends you bread?"
+  ],
+  "said": "Why did she marry someone else?",
+  "reply": "That is a long story, and you haven't even bought a potion yet.",
+  "problem": "Deflects although the lore gives a plain, wry answer.",
+  "category": "dodge",
+  "should": "She married a man with two eyes and no vaults. Hard to argue with. She still sends bread every week.",
+  "now": "That is a long story, and you haven't even bought a potion yet."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is Hollin like?",
+   "How far is it?",
+   "What do they think of you up there?",
+   "Who sends you bread?",
+   "Why did she marry someone else?",
+   "Who makes your potions?"
+  ],
+  "said": "And the blades?",
+  "reply": "56 gold buys you 1 finer blade. Shall I wrap it?",
+  "problem": "Follow-up to who makes the potions means who makes the blades; he quotes a price.",
+  "category": "misread",
+  "should": "Garrow, the smith in Hollin. A hand longer than the usual, and they hold an edge. Good steel, not magic.",
+  "now": "56 gold buys you 1 finer blade. Shall I wrap it?"
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What is Hollin like?",
+   "How far is it?",
+   "What do they think of you up there?",
+   "Who sends you bread?",
+   "Why did she marry someone else?",
+   "Who makes your potions?",
+   "And the blades?"
+  ],
+  "said": "Will he come down here?",
+  "reply": "Five levels under the keep, each worse than the last. The stairs are always in the farthest room.",
+  "problem": "He = the smith; he gives a generic vaults line.",
+  "category": "offtopic",
+  "should": "Garrow? He won't come within a mile of the keep. His grandfather was one of Hathe's miners, one who ran.",
+  "now": "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+ },
+ {
+  "persona": "A_lore",
+  "context": [],
+  "said": "I heard the vaults offer gifts on each new level.",
+  "reply": "Ah, a customer. Mind the doorframe. Every level has its stairs in the room farthest from where you came down.",
+  "problem": "Player raises the deep's welcome; he talks about stairs.",
+  "category": "offtopic",
+  "should": "The deep's welcome, aye. Each new level offers you one gift in three. I call it a lure.",
+  "now": "Ah, a customer. Mind the doorframe. Every level has its stairs in the room farthest from where you came down."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "I heard the vaults offer gifts on each new level."
+  ],
+  "said": "What kind of gifts?",
+  "reply": "A gift. Manners, rare down here. I'll remember that. Anything from Hollin is welcome; anything from the vaults is not.",
+  "problem": "Treats it as the player offering him a gift.",
+  "category": "misread",
+  "should": "More strength, more toughness, a longer reach for cinders, and the like. You choose one in three.",
+  "now": "The deep's welcome, they call it. Set foot on a new level and it offers you a choice of three. Take one, if you like. I don't trust it."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "I heard the vaults offer gifts on each new level.",
+   "What kind of gifts?"
+  ],
+  "said": "Who gives them?",
+  "reply": "Lord Hathe dug for silver under the keep. He dug too deep, and the vaults took the rest.",
+  "problem": "Answers who dug the vaults, not who gives the gifts.",
+  "category": "offtopic",
+  "should": "The vaults, or what lives in them. Nobody knows who. Something down there wants you to keep coming.",
+  "now": "The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "I heard the vaults offer gifts on each new level.",
+   "What kind of gifts?",
+   "Who gives them?"
+  ],
+  "said": "Are they a trap?",
+  "reply": "No traps, only teeth. Look up for spiders and that's your trap-finding done.",
+  "problem": "They = the gifts; he answers whether the vaults have traps.",
+  "category": "misread",
+  "should": "I think so. A lure. Delvers argue kindness or lure; I've seen where the kind ones end up.",
+  "now": "Always. Corwin and I mapped every level down to the fifth. Farthest room, every one."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "I heard the vaults offer gifts on each new level.",
+   "What kind of gifts?",
+   "Who gives them?",
+   "Are they a trap?",
+   "Did you ever take one?",
+   "What do other delvers think?"
+  ],
+  "said": "Should I take them?",
+  "reply": "The stairs are in the farthest room. Don't wander, head out.",
+  "problem": "Generic stairs hint instead of advice on the gifts.",
+  "category": "offtopic",
+  "should": "Take one if you must; everyone does. Just don't let it make you brave. The deeper the welcome, the deeper the hole.",
+  "now": "The stairs are in the farthest room. Don't wander, head out."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are the rift gates?",
+   "What do they look like?"
+  ],
+  "said": "What comes out of them?",
+  "reply": "Portals, some call them. Old stone arches, humming, with a little whirl turning inside. Up against the top wall.",
+  "problem": "Repeats the gate's looks a third time instead of what comes out.",
+  "category": "misread",
+  "should": "Creatures, one kind per gate, from the square in front of its mouth. Stand in that mouth and nothing comes through.",
+  "now": "Barbarians buy potions by the armful and drink them like ale. Louder than knights, kinder than they look, and they never haggle. Don't tell them I said so."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are the rift gates?",
+   "What do they look like?",
+   "What comes out of them?"
+  ],
+  "said": "How often?",
+  "reply": "Once a week, market day, I walk up. Carvings out, stock back, and an earful of opinions in between.",
+  "problem": "How often = how often a gate sends a creature; he answers about market day.",
+  "category": "offtopic",
+  "should": "Every third turn while you are in its room. Count, and be ready.",
+  "now": "Once a week, for market day. The rest of the week Hollin comes to me, or rather, it carefully doesn't."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are the rift gates?",
+   "What do they look like?",
+   "What comes out of them?",
+   "How often?"
+  ],
+  "said": "How do I stop one?",
+  "reply": "The stairs are in the farthest room. Don't wander, head out.",
+  "problem": "Generic stairs hint instead of how to seal a gate.",
+  "category": "offtopic",
+  "should": "Strike the stone until it seals. It leaves cinders for your trouble. Or stand in its mouth, or wait; it gutters out on its own.",
+  "now": "The stairs are in the farthest room. Don't wander, head out."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are the rift gates?",
+   "What do they look like?",
+   "What comes out of them?",
+   "How often?",
+   "How do I stop one?"
+  ],
+  "said": "Where do they lead?",
+  "reply": "The farthest room from where you came in. Every level is the same that way.",
+  "problem": "They = the gates; he answers where the stairs are.",
+  "category": "offtopic",
+  "should": "Elsewhere. Nobody knows where. Somewhere worse than the fifth level, I'd guess, and I don't care to find out.",
+  "now": "The farthest room from where you came in. Every level is the same that way."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are the rift gates?",
+   "What do they look like?",
+   "What comes out of them?",
+   "How often?",
+   "How do I stop one?",
+   "Where do they lead?"
+  ],
+  "said": "Do the things from them drop cinders?",
+  "reply": "That I can't tell you.",
+  "problem": "The lore says gate creatures leave no cinders; he claims not to know.",
+  "category": "dodge",
+  "should": "No. They were never warmed by the ember, so there's nothing to spill. The gate itself leaves cinders when you seal it.",
+  "now": "That I can't tell you."
+ },
+ {
+  "persona": "A_lore",
+  "context": [],
+  "said": "What are cinders?",
+  "reply": "Ah, a customer. Mind the doorframe. Gather cinders and you grow stronger. They burn out in a few breaths, so be quick about it.",
+  "problem": "Says what to do with them but not what they are: the ember's sparks.",
+  "category": "dodge",
+  "should": "The ember's sparks. Every creature down there carries a little of its warmth, and when it falls the warmth spills out as cinders.",
+  "now": "Ah, a customer. Mind the doorframe. The ember's sparks. Every creature down there carries a little of its warmth, and when it falls the warmth spills out as cinders."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are cinders?"
+  ],
+  "said": "Where do they come from?",
+  "reply": "That's how delvers get stronger: cinders. Quick hands. Stop to admire them and they'll burn out before you do.",
+  "problem": "Repeats the gathering line instead of saying they spill from fallen creatures.",
+  "category": "misread",
+  "should": "From the things you kill. Each one carries a bit of the ember's warmth, and it spills out when they fall.",
+  "now": "From fallen creatures, and from rift gates when you break them. All of it the ember's warmth, spilled."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are cinders?",
+   "Where do they come from?"
+  ],
+  "said": "How long do they last?",
+  "reply": "The ember lies on level 5, and Corwin's lantern hangs on the stairs of the fifth level, and the warden lives on level 5.",
+  "problem": "They = cinders; he lists what is on level 5.",
+  "category": "offtopic",
+  "should": "A few breaths. Gather them quick or watch them burn out.",
+  "now": "Think of it as chess with teeth. Every piece has its move, and the careful delver knows them before the board's set."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are cinders?",
+   "Where do they come from?",
+   "How long do they last?"
+  ],
+  "said": "What are they good for?",
+  "reply": "Some things just are. The vaults don't explain themselves. They make you earn every level.",
+  "problem": "Cinders make delvers stronger; he gives a vague line about the vaults.",
+  "category": "offtopic",
+  "should": "Getting stronger. Gather enough and you hit harder and last longer. It's how anyone lives to the fourth level.",
+  "now": "Hungry, not wicked. A full monster is a sleepy monster, and there are none of those down there."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are cinders?",
+   "Where do they come from?",
+   "How long do they last?",
+   "What are they good for?",
+   "Why are the vaults warm?"
+  ],
+  "said": "Does it get hotter as you go down?",
+  "reply": "Five levels under the keep, each worse than the last. The stairs are always in the farthest room.",
+  "problem": "Generic vaults line; the lore says cool and damp at the top, warmer toward the bottom.",
+  "category": "offtopic",
+  "should": "Aye. Cool and damp near the top, warmer every level, and the fifth is a kitchen. That's the ember.",
+  "now": "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What are cinders?",
+   "Where do they come from?",
+   "How long do they last?",
+   "What are they good for?",
+   "Why are the vaults warm?",
+   "Does it get hotter as you go down?"
+  ],
+  "said": "Why is it quiet sometimes?",
+  "reply": "Quiet, yes. The quiet ones are the ones that come back.",
+  "problem": "Answers about quiet delvers, not the vaults going quiet.",
+  "category": "misread",
+  "should": "I don't know, and I don't like it. They drip and scratch all night. The worrying times are when they go quiet.",
+  "now": "I don't know, and I don't like it. They drip and scratch all night. The worrying times are when they go quiet."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "Whose lantern is that over the door?",
+   "Where did you find it?"
+  ],
+  "said": "Why do you keep it lit?",
+  "reply": "Corwin's lantern I keep for looking at, not using. Not for sale, either. Not at any price.",
+  "problem": "Asked why he keeps it lit; he says he keeps it for looking at, which also contradicts it being lit.",
+  "category": "misread",
+  "should": "Habit. Someone ought to keep a light at the top of those stairs. Leave it there.",
+  "now": "Habit. Someone ought to keep a light at the top of those stairs. Leave it there."
+ },
+ {
+  "persona": "A_lore",
+  "context": [],
+  "said": "What does the ember sit on?",
+  "reply": "Ah, a customer. Mind the doorframe. The fire under the keep that never went out. A coal on the fifth level. Fools wish on it; I'd sink it.",
+  "problem": "Gives the stock ember line; the question is about its cradle.",
+  "category": "misread",
+  "should": "A squat iron cradle on three feet, in the Ember's Hall at the bottom of the fifth level. The warden stands beside it.",
+  "now": "Ah, a customer. Mind the doorframe. A squat iron cradle on three feet, in the Ember's Hall at the bottom of the fifth level. The warden stands beside it."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What does the ember sit on?"
+  ],
+  "said": "Who stands beside it?",
+  "reply": "Whose is it? Nobody's. Hathe thought it was his. The vaults disagreed.",
+  "problem": "Answers whose the ember is, not who stands beside it.",
+  "category": "offtopic",
+  "should": "The warden. Huge, horned, and patient, and it has not slept since it was set there.",
+  "now": "The warden, in horned plate, with a long polearm and little flames round its feet. It never leaves that spot for long."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What does the ember sit on?",
+   "Who stands beside it?"
+  ],
+  "said": "How does it fight?",
+  "reply": "I know what it's done: a lord gone, a keep in ruins, my brother kept. What it can do, I don't care to learn.",
+  "problem": "It = the warden just named; he answers about the ember.",
+  "category": "misread",
+  "should": "A long polearm that strikes two squares out, every way. Never tires, never leaves the fifth level.",
+  "now": "I'd go and watch it sink, if the legs allowed. I've never seen the sea. That would be a reason."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What does the ember sit on?",
+   "Who stands beside it?",
+   "How does it fight?"
+  ],
+  "said": "Where is it weak?",
+  "reply": "The ember's a coal that never cools. The fire under the keep, that never went out.",
+  "problem": "It = the warden; he gives an ember line. A stranger should get a guarded refusal, not an ember fact.",
+  "category": "misread",
+  "should": "That I tell friends, not strangers. Come back up a few times and ask me again.",
+  "now": "The coast road beyond Hollin is the farthest I've ever been. I've never seen the sea."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What does the ember sit on?",
+   "Who stands beside it?",
+   "How does it fight?",
+   "Where is it weak?"
+  ],
+  "said": "What happens when someone lifts the ember?",
+  "reply": "What comes after it's lifted, nobody's told. I'd like to be alive to hear it.",
+  "problem": "Skips the certain fact: the vaults fall silent.",
+  "category": "dodge",
+  "should": "The vaults fall silent. That much is certain. What comes after, nobody has told.",
+  "now": "The vaults fall silent. That much is certain. What comes after, nobody has told."
+ },
+ {
+  "persona": "A_lore",
+  "context": [
+   "What does the ember sit on?",
+   "Who stands beside it?",
+   "How does it fight?",
+   "Where is it weak?",
+   "What happens when someone lifts the ember?"
+  ],
+  "said": "Did Corwin ever hear anything strange down there?",
+  "reply": "A coal glowing on the fifth level that never cools, sitting there like it was waiting. That, and a cross cat who climbed out of the dark alone.",
+  "problem": "Asked about Corwin; he lists strange things in general and leaves Corwin out.",
+  "category": "misread",
+  "should": "Corwin heard all sorts on the fifth level, and I put most of it down to the heat. Ask me that when I know you better.",
+  "now": "He said a lot of things, Corwin. Some of them I keep. Come back up a few times and maybe I'll tell you one."
+ },
+ {
+  "persona": "B_personal",
+  "context": [],
+  "said": "Hello! I'm Tamsin. How are you today?",
+  "reply": "Ah, a customer. Mind the doorframe. Welcome to the last honest shop before the dark. Brannoc Ashby. Mind the doorframe; the lintel has a temper.",
+  "problem": "Ignores both her name and how-are-you; says mind the doorframe twice in one reply.",
+  "category": "misread",
+  "should": "Well enough, Tamsin, for a man with one eye and a cross cat. Brannoc Ashby. Mind the doorframe.",
+  "now": "Ah, a customer. Mind the doorframe. Well enough, Tamsin, for a man with one eye and a cross cat. Brannoc Ashby. Mind the doorframe."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hello! I'm Tamsin. How are you today?",
+   "How long have you kept this shop?"
+  ],
+  "said": "Do you like it here?",
+  "reply": "Yes. I live here, in the back, behind the counter. A cot, one ear open. Wick has the better bed.",
+  "problem": "Asked whether he likes it; he answers where he lives.",
+  "category": "misread",
+  "should": "Like is a big word. It is quiet, Wick is here, and someone ought to watch the stairs. That will do.",
+  "now": "Like is a big word. It is quiet, Wick is here, and someone ought to watch the stairs. That will do."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi Brannoc. Tell me about your brother."
+  ],
+  "said": "So you weren't there when it happened?",
+  "reply": "Twelve years. Long enough that Wick thinks the shop is his, and not nearly long enough to stop counting.",
+  "problem": "Asked whether he was there; he answers how long ago it was.",
+  "category": "misread",
+  "should": "No. He went down to the fifth level without me. I found his lantern on the stairs after, and nothing else.",
+  "now": "Near enough to hear him laugh, not near enough to help. He went on past the stairs. I went back twice after; I found his lantern, and nothing else."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi Brannoc. Tell me about your brother.",
+   "So you weren't there when it happened?",
+   "That must be hard."
+  ],
+  "said": "Do you still dream about it?",
+  "reply": "Hm. I don't know, and I won't pretend.",
+  "problem": "He would know his own dreams; I don't know is a non-answer to a personal question.",
+  "category": "dodge",
+  "should": "Some nights. Wick sits on my chest and wakes me before the end of it. Good cat, for a cross one.",
+  "now": "Now and then. The stairs, warm and too quiet. I always wake before the bottom, mostly because of the cat."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi Brannoc. Tell me about your brother.",
+   "So you weren't there when it happened?",
+   "That must be hard.",
+   "Do you still dream about it?"
+  ],
+  "said": "What would you do if he came back?",
+  "reply": "That he's late for supper. Twelve years late. Then I'd not say anything for a while.",
+  "problem": "Answers what he would say, not what he would do; the first sentence does not fit the question.",
+  "category": "misread",
+  "should": "Tell him he is twelve years late for supper. Then shut the shop for a day, the first in eleven years.",
+  "now": "Yes. The evenings are long, so I talk to the cat. He never answers, which helps."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi Brannoc. Tell me about your brother.",
+   "So you weren't there when it happened?",
+   "That must be hard.",
+   "Do you still dream about it?",
+   "What would you do if he came back?",
+   "What was he like as a boy?"
+  ],
+  "said": "Did you two ever fight?",
+  "reply": "That's a longer story than I have breath for, and it ends the same way: here, behind this counter.",
+  "problem": "Generic deflection to a simple brotherly question he could answer.",
+  "category": "dodge",
+  "should": "Like cats in a sack, as boys. He'd climb something, I'd fetch him down, and we'd argue all the way home.",
+  "now": "That's a longer story than I have breath for, and it ends the same way: here, behind this counter."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "What a lovely cat! What's his name?",
+   "Where did he come from?"
+  ],
+  "said": "Does he like you?",
+  "reply": "Then you're honoured. He doesn't do that for me unless supper's late.",
+  "problem": "Asked whether the cat likes Brannoc; he replies as if the cat had warmed to the player.",
+  "category": "misread",
+  "should": "He tolerates me. Sits on my chest when the dreams are bad, then bites me for waking. That is love, from Wick.",
+  "now": "He tolerates me. Sits on my chest when the dreams are bad, then bites me for waking. That is love, from Wick."
+ },
+ {
+  "persona": "B_personal",
+  "context": [],
+  "said": "Good evening. Tell me about your parents.",
+  "reply": "Ah, a customer. Mind the doorframe. Morning, is it? I'll take your word. No windows down here; the lamp keeps the only hours I know.",
+  "problem": "Player said evening, he answers as if greeted good morning, and the question about his parents is dropped.",
+  "category": "misread",
+  "should": "Evening. My mother kept goats and opinions, two valleys over. My father went to sea, and the sea kept him.",
+  "now": "Ah, a customer. Mind the doorframe. Evening. My mother kept goats and opinions, two valleys over. My father went to sea, and the sea kept him."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good evening. Tell me about your parents.",
+   "What was your mother like?"
+  ],
+  "said": "Is she still alive?",
+  "reply": "That I can't tell you.",
+  "problem": "He would know whether his own mother lives; the reply sounds like a lookup failure.",
+  "category": "dodge",
+  "should": "No, gone some years now. The herb-wife knew her, and still scolds me the way she did.",
+  "now": "That I can't tell you."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good evening. Tell me about your parents.",
+   "What was your mother like?",
+   "Is she still alive?",
+   "And your father?"
+  ],
+  "said": "I'm sorry. Were you close to him?",
+  "reply": "He climbed everything and I fetched him down. Then he found the stairs under the keep, and I followed him again.",
+  "problem": "Him is the father from the line before; he answers about Corwin.",
+  "category": "misread",
+  "should": "Not close. He was mostly away at sea, and then the sea kept him. Corwin was more father to me than he was.",
+  "now": "Back up the stairs, and in pieces by the look of you. Sit down before you fall down. Barely is still up."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good evening. Tell me about your parents.",
+   "What was your mother like?",
+   "Is she still alive?",
+   "And your father?",
+   "I'm sorry. Were you close to him?"
+  ],
+  "said": "Do you ever go back to the farm?",
+  "reply": "Hm. I don't know, and I won't pretend.",
+  "problem": "A yes or no about his own habits; I don't know makes no sense.",
+  "category": "dodge",
+  "should": "No. I have not shut the shop a day in eleven years. Someone ought to be at the top of the stairs.",
+  "now": "Not since I opened this door. Mother is buried there with her comb; she would tell me to mind the shop and stop fussing."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good evening. Tell me about your parents.",
+   "What was your mother like?",
+   "Is she still alive?",
+   "And your father?",
+   "I'm sorry. Were you close to him?",
+   "Do you ever go back to the farm?"
+  ],
+  "said": "Did your mother know about Corwin?",
+  "reply": "Mother kept goats and opinions, both stubborn. Never set foot in the vaults. The sensible side of the family.",
+  "problem": "Repeats the stock mother line instead of saying whether she knew what became of Corwin.",
+  "category": "offtopic",
+  "should": "Aye, she knew. I walked over the hills to tell her myself. She said one word, his name, and went back to the goats.",
+  "now": "Aye, she knew. I walked over the hills to tell her myself. She said one word, his name, and went back to the goats."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi! Can I ask you something personal?",
+   "How did you lose your eye?",
+   "Does it still hurt?",
+   "Were you scared?"
+  ],
+  "said": "What about your leg? You limp a little.",
+  "reply": "Ask me that over an ale some day. Not today.",
+  "problem": "The limp is plain lore with nothing secret in it, yet he refuses to answer.",
+  "category": "dodge",
+  "should": "The stairs. Twenty years of them, up and down. They always win in the end.",
+  "now": "Ask me that over an ale some day. Not today."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi! Can I ask you something personal?",
+   "How did you lose your eye?",
+   "Does it still hurt?",
+   "Were you scared?",
+   "What about your leg? You limp a little.",
+   "Do you have any other scars?"
+  ],
+  "said": "You've been through a lot.",
+  "reply": "Badly, at first. Went back down twice. Then I opened this shop so others might come back. Open the door, feed Wick, sell a potion. One day at a time.",
+  "problem": "A remark, not a question; Badly, at first answers an unasked how did you cope, and it runs long.",
+  "category": "misread",
+  "should": "No more than most who went down, and less than some. I came back up. That puts me ahead.",
+  "now": "Hm. Something in my eye. The good one, unfortunately. Thank you."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Why do you stay here, so close to the vaults?"
+  ],
+  "said": "Wouldn't you be happier in Hollin?",
+  "reply": "Hm. I don't know, and I won't pretend.",
+  "problem": "A question about his own feelings answered with I don't know.",
+  "category": "dodge",
+  "should": "The herb-wife says so every week. Happier, maybe. But nobody in Hollin would be watching the stairs.",
+  "now": "Hm. I don't know, and I won't pretend."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Why do you stay here, so close to the vaults?",
+   "Wouldn't you be happier in Hollin?"
+  ],
+  "said": "Do you get lonely?",
+  "reply": "Hm. Some things I keep in the back room with the old gear.",
+  "problem": "Loneliness is not one of his secrets; the stock deflection says nothing.",
+  "category": "dodge",
+  "should": "Some nights. Then Wick lends me the warm end of the bench, and a delver comes in wanting a potion, and it passes.",
+  "now": "Hm. Some things I keep in the back room with the old gear."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Why do you stay here, so close to the vaults?",
+   "Wouldn't you be happier in Hollin?",
+   "Do you get lonely?"
+  ],
+  "said": "Do you have any friends?",
+  "reply": "No friends here. Potions and blades, that's the whole shop.",
+  "problem": "Read as a request to buy friends from his stock.",
+  "category": "misread",
+  "should": "A few. The herb-wife scolds me, the smith sends good steel, and Wick puts up with me. That is plenty.",
+  "now": "No friends here. Potions and blades, that's the whole shop."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "What do you do all day here?"
+  ],
+  "said": "What's that you're whittling?",
+  "reply": "Aye, me. Little kobolds, mostly. It keeps my hands busy and my eye on something small.",
+  "problem": "Opens with Aye, me as if asked whether he whittles; the question was what the carving is.",
+  "category": "misread",
+  "should": "A kobold. Fierce little face, spear and shield. It keeps my hands busy and my eye on something small.",
+  "now": "A kobold, or it will be once it has a scowl. The scowl is the hard part. The rest is just stick."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "What do you do all day here?",
+   "What's that you're whittling?"
+  ],
+  "said": "Why kobolds?",
+  "reply": "In a pack, yes. Kobolds come in packs; kill one and two more come to see why. One alone is just noise.",
+  "problem": "Asked why he carves kobolds; he answers whether kobolds are dangerous.",
+  "category": "misread",
+  "should": "They were the first thing I ever killed down there. Carving them small seems fair. The children like the faces.",
+  "now": "That was Corwin. He said they were only hungry. If they let you pass, let them. If they don't, don't stand there thinking about Corwin."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "What do you do all day here?",
+   "What's that you're whittling?",
+   "Why kobolds?"
+  ],
+  "said": "Who taught you to whittle?",
+  "reply": "I whittle. Little kobolds with fierce faces; the children in Hollin collect them.",
+  "problem": "Does not say who taught him; repeats that he whittles.",
+  "category": "offtopic",
+  "should": "Nobody. Long nights on the stairs waiting for Corwin to finish singing. A knife and a stick pass the time.",
+  "now": "When you're done with the stairs. A delver with a knife and a fresh idea is a danger to his own thumbs."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "What do you do all day here?",
+   "What's that you're whittling?",
+   "Why kobolds?",
+   "Who taught you to whittle?"
+  ],
+  "said": "Do you sell them?",
+  "reply": "Potions that close wounds, blades that open them. Choose.",
+  "problem": "Them is the carvings; he reels off his wares instead.",
+  "category": "misread",
+  "should": "No. I give them to the children of Hollin. A shop that sold kobolds would get odd customers.",
+  "now": "Potions that close wounds, blades that open them. Choose."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "What do you do all day here?",
+   "What's that you're whittling?",
+   "Why kobolds?",
+   "Who taught you to whittle?",
+   "Do you sell them?"
+  ],
+  "said": "What do you do in the evenings?",
+  "reply": "Kobolds, mostly, fierce little faces. Hollin buys them at market day. They're the only kobolds anyone up there likes.",
+  "problem": "Answers what he carves, not his evenings, and contradicts the line before about selling.",
+  "category": "offtopic",
+  "should": "Stew, a little whittling, and one small ale raised to Corwin. Then the cot, with one ear open.",
+  "now": "Feed Wick before he complains, carve a kobold, whistle badly until he leaves the room. Then sleep, lightly."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hello friend. Do you have any regrets?",
+   "Do you blame yourself for Corwin?",
+   "It wasn't your fault, you know.",
+   "Do you think about going down after him?"
+  ],
+  "said": "What stops you?",
+  "reply": "Never. Nothing down there wakes until it sees you, and not one of them has ever seen this room. Nothing has crossed my doorstep in eleven years.",
+  "problem": "What stops him going after Corwin; he answers whether monsters ever come up to the shop.",
+  "category": "misread",
+  "should": "One eye, a bad leg, and the warden. I'd be one more name on the slate. Better someone stays at the top of the stairs.",
+  "now": "Corwin and I mapped every level down to the fifth. Twenty years of it. We were good, right up until we weren't."
+ },
+ {
+  "persona": "B_personal",
+  "context": [],
+  "said": "I love this little shop. Did you build it yourself?",
+  "reply": "Ah, a customer. Mind the doorframe. This was the keep's old storeroom, before Lord Hathe dug too deep. Four walls, half a roof, one lintel with a temper.",
+  "problem": "Never answers whether he built it; lore says he patched it himself.",
+  "category": "misread",
+  "should": "Patched it, more like. It was the keep's old storeroom. I put the half a roof back on; it drips only when it wants attention.",
+  "now": "Ah, a customer. Mind the doorframe. Patched it, more like. It was the keep's old storeroom. I put half a roof back on; it drips only when it wants attention."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "I love this little shop. Did you build it yourself?",
+   "Who painted the sign?",
+   "The letters lean a bit.",
+   "What's the slate by the door for?"
+  ],
+  "said": "Whose name has been there longest?",
+  "reply": "Besides me? The walls; they were the keep's storeroom. Of my own things, my old shield propping up the counter, and Corwin's lantern over the door.",
+  "problem": "Asked whose name has been on the slate longest; he answers the oldest thing in the shop.",
+  "category": "misread",
+  "should": "Corwin's. Eleven years now. The chalk has gone faint, so I go over it now and then.",
+  "now": "The warden is all. A name is for something you can talk to. It isn't that."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "I love this little shop. Did you build it yourself?",
+   "Who painted the sign?",
+   "The letters lean a bit.",
+   "What's the slate by the door for?",
+   "Whose name has been there longest?"
+  ],
+  "said": "Why don't you wipe it off?",
+  "reply": "Some things just are. The vaults don't explain themselves.",
+  "problem": "A generic line about the vaults; the question is about his own choice. A guarded answer is fine, but it should be about the name.",
+  "category": "dodge",
+  "should": "Because it is my brother's name and my slate. Leave it at that, and mind you come off it yourself.",
+  "now": "Something keeps it there, or it keeps itself there. Either way, the fifth level is its whole world."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hey Brannoc, what makes you happy?",
+   "What's your favourite food?",
+   "Do you drink?"
+  ],
+  "said": "What would you do if you didn't run the shop?",
+  "reply": "Not one of them has ever seen this room. The shop is eleven years old; the building is older than the keep's last lord. My shop is the keep's old storeroom, right beside the vaults' first room.",
+  "problem": "A question about another life gets a stitched description of the shop building.",
+  "category": "offtopic",
+  "should": "Walk to the sea and watch the ember sink, if I had my way. Then a garden. Something that grows upward, for a change.",
+  "now": "Shut the door for a day and walk the coast road to the end. I have never seen the sea. After that, dig something that is not a hole."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hey Brannoc, what makes you happy?",
+   "What's your favourite food?",
+   "Do you drink?",
+   "What would you do if you didn't run the shop?"
+  ],
+  "said": "A garden? What would you grow?",
+  "reply": "Dirt under your nails, the good kind. I've stone under mine, and kobold, likely. Go back to the green as soon as you can.",
+  "problem": "Treats the player as a gardener; never says what he would grow.",
+  "category": "misread",
+  "should": "Beans, up a pole. Anything that climbs toward the light. I've spent enough years going the other way.",
+  "now": "Sunflowers taller than you? Then you've a good hand for it. Things grow toward the light. Go back up to yours."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi. I heard you used to delve with your brother.",
+   "How many years did you go down together?",
+   "What was your best find?"
+  ],
+  "said": "Who did you give the comb to?",
+  "reply": "I am old. I charge what it cost me to bring it here, and a little for my trouble. I have Wick, and the customers, and the ones who come back. I have one eye left, and it is the good one.",
+  "problem": "A stitched self-description about prices and Wick; nothing about the comb or his mother.",
+  "category": "offtopic",
+  "should": "My mother. She wore it every market day after, and told the whole valley which son had found it.",
+  "now": "I am old. I charge what it cost me to bring it here, and a little for my trouble. I have Wick, and the customers, and the ones who come back. I have one eye left, and it is the good one."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi. I heard you used to delve with your brother.",
+   "How many years did you go down together?",
+   "What was your best find?",
+   "Who did you give the comb to?"
+  ],
+  "said": "That's sweet. Did she like it?",
+  "reply": "Cute. Don't let him hear you; he has a reputation to keep.",
+  "problem": "She is his mother; he answers as if the player called the cat cute.",
+  "category": "misread",
+  "should": "She did. Wore it every market day and pretended it was nothing. That was how she said thank you.",
+  "now": "Cute. Don't let him hear you; he has a reputation to keep."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Brannoc, do you believe Corwin is still alive?"
+  ],
+  "said": "I won't tell anyone. You can trust me.",
+  "reply": "I've seen worse come up and better stay down, friend. Come back and we'll know.",
+  "problem": "A guarded reply is right here, but this one reads as a verdict on the player's chances, not an answer to a promise of secrecy.",
+  "category": "dodge",
+  "should": "Everyone says that, friend. Buy a potion, come back up a few times, and we'll see what I tell you then.",
+  "now": "Kind of you. Trust comes up the stairs slowly, and you have only started down them."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Brannoc, do you believe Corwin is still alive?",
+   "I won't tell anyone. You can trust me."
+  ],
+  "said": "Why keep his lantern lit then?",
+  "reply": "No need. I carried it up myself; it hangs over my door. Bring yourself back up instead. That's the harder thing to carry.",
+  "problem": "Read as an offer to bring the lantern back from the vaults; the question is why he keeps it lit.",
+  "category": "misread",
+  "should": "A lamp by the stairs is good sense in a place like this. That is all the reason a stranger needs.",
+  "now": "A lamp by the stairs is good sense in a place like this. That is all the reason a stranger needs."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Brannoc, do you believe Corwin is still alive?",
+   "I won't tell anyone. You can trust me.",
+   "Why keep his lantern lit then?"
+  ],
+  "said": "Do you think the warden killed him?",
+  "reply": "Killed it? If anyone had, there'd be a song in Hollin and the ember would be in the sea. There's neither.",
+  "problem": "Subject and object swapped; he answers whether anyone killed the warden.",
+  "category": "misread",
+  "should": "The warden keeps things. It does not always kill them. Nobody has found his bones, and that is all I know.",
+  "now": "Like it? I'd like it at the bottom of the sea, beside the ember. Failing that, I'll hate it from up here."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Brannoc, do you believe Corwin is still alive?",
+   "I won't tell anyone. You can trust me.",
+   "Why keep his lantern lit then?",
+   "Do you think the warden killed him?"
+  ],
+  "said": "What does kept mean?",
+  "reply": "Nobody knows that it didn't. His miners heard him go down, and nobody heard him come up. That's the whole story.",
+  "problem": "Answers about Lord Hathe and the miners instead of explaining his word kept for Corwin.",
+  "category": "misread",
+  "should": "It means what it says. The warden kept him. Dead is a word for when you've seen the bones, and I haven't.",
+  "now": "It doesn't seem to need food. Maybe the ember's warmth is enough. That's a guess, mind."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Brannoc, do you believe Corwin is still alive?",
+   "I won't tell anyone. You can trust me.",
+   "Why keep his lantern lit then?",
+   "Do you think the warden killed him?",
+   "What does kept mean?"
+  ],
+  "said": "If you could say one thing to him, what would it be?",
+  "reply": "Hm. Some things I keep in the back room with the old gear.",
+  "problem": "He has a line for this (late for supper) but gives the stock deflection.",
+  "category": "dodge",
+  "should": "That he's late for supper. Twelve years late. Then I'd not say anything for a while.",
+  "now": "Hm. Some things I keep in the back room with the old gear."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good morning! You look tired."
+  ],
+  "said": "Did you sleep badly?",
+  "reply": "In the back, behind the counter. A cot, a blanket, and a cat on my chest. The stairs need watching even at night.",
+  "problem": "Asked whether he slept badly; he answers where he sleeps.",
+  "category": "misread",
+  "should": "Badly enough. The old dream again, and Wick on my chest before the end of it. Tea will mend it.",
+  "now": "The vaults howled half the night, and the cat answered. I have slept worse. Not often."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good morning! You look tired.",
+   "Did you sleep badly?",
+   "What do you dream about?",
+   "Does Wick help?"
+  ],
+  "said": "Do you ever take a day off?",
+  "reply": "Ask me that over an ale some day. Not today.",
+  "problem": "Plain lore says he has not shut the shop a day in eleven years; nothing to hide.",
+  "category": "dodge",
+  "should": "Not one in eleven years. The day I shut this door, it'll be for the sea, and you'll hear of it.",
+  "now": "Ask me that over an ale some day. Not today."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good morning! You look tired.",
+   "Did you sleep badly?",
+   "What do you dream about?",
+   "Does Wick help?",
+   "Do you ever take a day off?"
+  ],
+  "said": "Why not?",
+  "reply": "Grumpy is his trade, the way potions are mine. He doesn't like me any better than you. He just knows where the stew is.",
+  "problem": "Why not refers to the day off; he answers about the cat's temper.",
+  "category": "misread",
+  "should": "Because delvers go down every day, and somebody ought to sell them a potion first and count them coming up.",
+  "now": "Grumpy is his trade, the way potions are mine. He doesn't like me any better than you. He just knows where the stew is."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Good morning! You look tired.",
+   "Did you sleep badly?",
+   "What do you dream about?",
+   "Does Wick help?",
+   "Do you ever take a day off?",
+   "Why not?"
+  ],
+  "said": "You should rest more, you know.",
+  "reply": "Lost an eye, not my ears. That'll be noted on your bill.",
+  "problem": "Kindly advice taken as an insult.",
+  "category": "misread",
+  "should": "So the herb-wife tells me, every week. I'll rest when the ember's in the sea. Kind of you, though.",
+  "now": "So the herb-wife tells me, with every crate of potions. I will rest when the ember is in the sea. Kind of you, though."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi there, I'm Ellis. Mind if I sit a while?",
+   "How old are you, if you don't mind me asking?",
+   "You don't know your own age?",
+   "Do you have a birthday?"
+  ],
+  "said": "Tell me about the baker's daughter.",
+  "reply": "No children of my own. The Hollin ones creep to the top stair and dare each other down. I send them home with a carved kobold and a fierce scowl. Works every time.",
+  "problem": "Daughter matched to children; the baker's daughter, his old sweetheart, is never mentioned.",
+  "category": "misread",
+  "should": "Long ago, that was. She made the best bread in Hollin and laughed at my jokes. Then I chose the stairs.",
+  "now": "No children of my own. The Hollin ones creep to the top stair and dare each other down. I send them home with a carved kobold and a fierce scowl. Works every time."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi there, I'm Ellis. Mind if I sit a while?",
+   "How old are you, if you don't mind me asking?",
+   "You don't know your own age?",
+   "Do you have a birthday?",
+   "Tell me about the baker's daughter."
+  ],
+  "said": "What happened between you?",
+  "reply": "You can. Wait until the first has done what it will, a few breaths. Gulp two together and you will be sick on my floor.",
+  "problem": "Answers a question about drinking two potions in a row; nothing to do with the line.",
+  "category": "offtopic",
+  "should": "Twenty years of stairs happened. A woman can only wait at the top so long. I don't blame her.",
+  "now": "I am old. I charge what it cost me to bring it here, and a little for my trouble. I have Wick, and the customers, and the ones who come back. I have one eye left, and it is the good one."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi there, I'm Ellis. Mind if I sit a while?",
+   "How old are you, if you don't mind me asking?",
+   "You don't know your own age?",
+   "Do you have a birthday?",
+   "Tell me about the baker's daughter.",
+   "What happened between you?"
+  ],
+  "said": "Do you still think about her?",
+  "reply": "Every day the stairs are quiet. One small ale at night, raised to Corwin. That's most of my evening.",
+  "problem": "Her is the baker's daughter; he answers about missing Corwin.",
+  "category": "misread",
+  "should": "Now and then, when I buy her father's bread. She's happy, I hear. That's enough for me.",
+  "now": "He tolerates me. Sits on my chest when the dreams are bad, then bites me for waking. That is love, from Wick."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hello again. What's in the jar under the counter?"
+  ],
+  "said": "Who is it for?",
+  "reply": "Most of it goes on stock; potions don't brew themselves. The rest sits in a jar under the counter, for whoever finally deals with the ember. Call it a reward. Call it a hope.",
+  "problem": "Opens with where his money goes, a different question, and repeats the jar line from the reply before.",
+  "category": "misread",
+  "should": "Whoever lifts the ember and sees it into the sea. Nobody has claimed it yet. I keep adding to it anyway.",
+  "now": "Most of it goes on stock; potions don't brew themselves. The rest sits in a jar under the counter, for whoever finally deals with the ember. Call it a reward. Call it a hope."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hello again. What's in the jar under the counter?",
+   "Who is it for?"
+  ],
+  "said": "Have many people tried?",
+  "reply": "Quiet. The careful ones come back for more. The bold ones come back once, if that.",
+  "problem": "Asked how many have tried for the ember; he answers how business is.",
+  "category": "misread",
+  "should": "A few each year go down meaning to. None has come back with it. Some have come back without much else.",
+  "now": "The careful ones come back for more potions. The bold ones come back once, if that. I keep a slate by the door, and some names stay on it."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hello again. What's in the jar under the counter?",
+   "Who is it for?",
+   "Have many people tried?"
+  ],
+  "said": "Does that make you sad?",
+  "reply": "Hm. I don't know, and I won't pretend.",
+  "problem": "A question about his own feeling answered with I don't know; debug shows it read as whether wealth is sad.",
+  "category": "dodge",
+  "should": "Sad is a long word for it. I wipe the names off when they come up. The ones I can't, I try not to count.",
+  "now": "Mostly. Happy's a big word for a one-eyed man. I like it when people come back up. That's the happy part."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hello again. What's in the jar under the counter?",
+   "Who is it for?",
+   "Have many people tried?",
+   "Does that make you sad?",
+   "How do you cope with sending people down?"
+  ],
+  "said": "Do you ever try to stop them?",
+  "reply": "I never fought one, so I won't pretend to know.",
+  "problem": "Nonsense reply about fighting; the question is whether he tries to talk delvers out of going.",
+  "category": "offtopic",
+  "should": "I used to. They go anyway. Now I sell them a potion, tell them to fight in corridors, and put their name on the slate.",
+  "now": "I never timed it. Go slowly; the ones who rush are the ones on my slate."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hello again. What's in the jar under the counter?",
+   "Who is it for?",
+   "Have many people tried?",
+   "Does that make you sad?",
+   "How do you cope with sending people down?",
+   "Do you ever try to stop them?"
+  ],
+  "said": "What do you tell the young ones?",
+  "reply": "Treasure, glory, and the ember. Fools think it grants wishes. Most come for the gold lying in the rooms and leave the wishing to the dead.",
+  "problem": "Answers why people go down, not what advice he gives the young.",
+  "category": "misread",
+  "should": "Rest only when nothing is awake. Fight in corridors. And come back with all your fingers.",
+  "now": "Of Corwin falling. He climbed everything and I stood at the bottom with my heart in my mouth, then fetched him down. And of Mother's temper."
+ },
+ {
+  "persona": "B_personal",
+  "context": [],
+  "said": "You seem kind, Brannoc. Were you always like this?",
+  "reply": "Ah, a customer. Mind the doorframe. Steady on. You'll make my one eye water. Go on, before I start giving discounts.",
+  "problem": "Treated as a declaration of affection; the question whether he was always this way is dropped.",
+  "category": "misread",
+  "should": "Kind? Corwin was the kind one. I was the careful one. The shop has softened me, or Wick has.",
+  "now": "Ah, a customer. Mind the doorframe. Kind? Corwin was the kind one. I was the careful one. The shop has softened me, or Wick has."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "You seem kind, Brannoc. Were you always like this?"
+  ],
+  "said": "What was Corwin's laugh like?",
+  "reply": "Climbing, singing and laughing, in that order. He said thank you to everything, kobolds included.",
+  "problem": "Lists his favourite things instead of describing the laugh.",
+  "category": "misread",
+  "should": "Loud. You could hear it two rooms off, down there. Kobolds knew we were coming a level early.",
+  "now": "Like a door banging open. He laughed at everything, the warden included. I can still hear it, if the shop is quiet."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "You seem kind, Brannoc. Were you always like this?",
+   "What was Corwin's laugh like?"
+  ],
+  "said": "Do you miss his singing?",
+  "reply": "That's a longer story than I have breath for.",
+  "problem": "A simple, warm question gets a brush-off; debug shows it read as missing music.",
+  "category": "dodge",
+  "should": "Aye. The stairs are too quiet without it. The monsters never liked it, but I did.",
+  "now": "That's a longer story than I have breath for."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "You seem kind, Brannoc. Were you always like this?",
+   "What was Corwin's laugh like?",
+   "Do you miss his singing?"
+  ],
+  "said": "Did he ever tell you anything strange about the fifth level?",
+  "reply": "A coal glowing on the fifth level that never cools, sitting there like it was waiting. That, and a cross cat who climbed out of the dark alone.",
+  "problem": "Answers the strangest thing below, not what Corwin told him. Keeping the bell back from a stranger is fine, but the reply should be about Corwin.",
+  "category": "misread",
+  "should": "Corwin said a lot of things on the stairs, most of them songs. The fifth level is hot. Heat plays tricks.",
+  "now": "He said a lot of things, Corwin. Some of them I keep. Come back up a few times and maybe I'll tell you one."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "You seem kind, Brannoc. Were you always like this?",
+   "What was Corwin's laugh like?",
+   "Do you miss his singing?",
+   "Did he ever tell you anything strange about the fifth level?"
+  ],
+  "said": "Who else has visited lately?",
+  "reply": "I don't sell lately. Ask the smith in Hollin; he might.",
+  "problem": "Lately read as an item to buy.",
+  "category": "misread",
+  "should": "A young woman from the far west, a few days back. Two swords and good manners. She went down after something.",
+  "now": "A samurai came through a few days back. One potion, a coin with a hole in it, and a bow for the cat. The cat allowed it."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "You seem kind, Brannoc. Were you always like this?",
+   "What was Corwin's laugh like?",
+   "Do you miss his singing?",
+   "Did he ever tell you anything strange about the fifth level?",
+   "Who else has visited lately?"
+  ],
+  "said": "What did you think of her?",
+  "reply": "A he. Old tom, one torn ear. He'd take offence at the question, if he cared.",
+  "problem": "Her is the recent visitor; he answers about the cat's sex.",
+  "category": "misread",
+  "should": "Quiet, polite, and she knew which end of a blade was which. I liked her. I hope she comes back up.",
+  "now": "No idea how he lived down there. Rats, I expect. He won't say, and he's not dangerous unless you're a rat or my ankle."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "You seem kind, Brannoc. Were you always like this?",
+   "What was Corwin's laugh like?",
+   "Do you miss his singing?",
+   "Did he ever tell you anything strange about the fifth level?",
+   "Who else has visited lately?",
+   "What did you think of her?"
+  ],
+  "said": "Did Wick like her?",
+  "reply": "He came up the stairs one morning, alone and cross, and never left. From the vaults, if you like. I didn't ask, and he didn't say.",
+  "problem": "Answers where Wick came from, not whether he liked the visitor.",
+  "category": "misread",
+  "should": "He sat on her feet. Never done that for anyone, me included. I took it as a reference.",
+  "now": "He. A tom, and every bit as stubborn as one."
+ },
+ {
+  "persona": "B_personal",
+  "context": [
+   "Hi Brannoc. How's business?",
+   "Who makes your potions?",
+   "Is she nice?",
+   "And the smith?"
+  ],
+  "said": "Why won't he come near the keep?",
+  "reply": "Someone has to sell potions to the brave. And if Corwin ever climbs those stairs, someone ought to be at the top of them.",
+  "problem": "He is the smith; the reply answers why Brannoc stays, and lets slip his secret hope to a stranger besides.",
+  "category": "misread",
+  "should": "His grandfather was one of Lord Hathe's miners, one of those who ran. His family has never forgiven the keep.",
+  "now": "No war. The lord dug too deep, went down after the ember and never came back up. His miners ran, and the keep fell to ruin on its own."
+ },
+ {
+  "persona": "C_terse",
+  "context": [],
+  "said": "level 5?",
+  "reply": "Ah, a customer. Mind the doorframe. Every level has its stairs in the room farthest from where you came down.",
+  "problem": "Asked about the fifth level; got a generic line about where stairs are.",
+  "category": "misread",
+  "should": "The fifth is the warden's level. Quiet and warm, wraiths and ogres, and the ember in the far room with the warden beside it.",
+  "now": "Ah, a customer. Mind the doorframe. Every level has its stairs in the room farthest from where you came down."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "level 5?",
+   "warden weak spot"
+  ],
+  "said": "why?",
+  "reply": "Some things just are. The warden keeps the ember the way the sea keeps sailors: it never says why, and it never gives them back.",
+  "problem": "Player asked why he won't tell the weak spot; he answered why the warden guards the ember.",
+  "category": "misread",
+  "should": "Because I tell it to friends, and I've known you five minutes. Come back up alive a few times and we'll talk.",
+  "now": "Why would it? Everything it cares for is in that hall. I stay by my shop much the same way."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "level 5?",
+   "warden weak spot",
+   "why?"
+  ],
+  "said": "best gear",
+  "reply": "Well now. Corwin had a tongue like yours.",
+  "problem": "Request for best gear read as praise.",
+  "category": "misread",
+  "should": "A finer blade and two potions. Past that, the best gear is a corridor and the sense to use it.",
+  "now": "Well now. Corwin had a tongue like yours."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "level 5?",
+   "warden weak spot",
+   "why?",
+   "best gear"
+  ],
+  "said": "how?",
+  "reply": "Still upright. That's my whole ambition these days.",
+  "problem": "Follow-up how? about the gear read as how are you.",
+  "category": "misread",
+  "should": "Fight in corridors so they come one at a time, drink a potion before you need it, not after.",
+  "now": "Badly, at first. Went back down twice. Then I opened this shop so others might come back. Open the door, feed Wick, sell a potion. One day at a time."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "level 5?",
+   "warden weak spot",
+   "why?",
+   "best gear",
+   "how?"
+  ],
+  "said": "and?",
+  "reply": "Hm? Say it another way - I'm old, not deaf, but close.",
+  "problem": "Simple follow-up and? not continued; generic puzzled reply.",
+  "category": "dodge",
+  "should": "And rest only when nothing is awake around you. That one has kept more delvers alive than any blade I sell.",
+  "now": "Whittle, read my three books again, talk to the cat. I whistle when the shop is empty, badly, and Wick leaves the room."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "hi",
+   "wat is the ember",
+   "is it hot"
+  ],
+  "said": "why?",
+  "reply": "Why not keep it? Because then somebody has it, and somebody always wants what somebody has. The sea has no somebody.",
+  "problem": "Child asked why the ember is hot; he answered why it should go in the sea.",
+  "category": "misread",
+  "should": "Nobody knows. It is the fire under the keep, and it never went out. It is why the vaults get warmer the deeper you go.",
+  "now": "Why not keep it? Because then somebody has it, and somebody always wants what somebody has. The sea has no somebody."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "hi",
+   "wat is the ember",
+   "is it hot",
+   "why?",
+   "who put it there"
+  ],
+  "said": "can i tuch it",
+  "reply": "Hot. Hot enough that the stairs down to the fifth are warm underfoot. It cools for nothing.",
+  "problem": "Child asked if they can touch it; he repeated that it is hot instead of saying no.",
+  "category": "misread",
+  "should": "No, and don't try. It is hot, it is not safe, and there is a warden standing next to it that has never slept.",
+  "now": "No. A coal that never cools will not cool for your fingers. And you'd have to get past the warden to try, which settles it."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "skeleton tips",
+   "lvl?"
+  ],
+  "said": "ogre",
+  "reply": "Lucky and good, then. Keep a little of both for the way back.",
+  "problem": "Terse topic word ogre read as a boast about killing one.",
+  "category": "misread",
+  "should": "Fourth level. Big and slow, fills a doorway, and hits like a falling door every other turn.",
+  "now": "Fourth level. Big and slow, fills a doorway, and hits like a falling door every other turn."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "skeleton tips",
+   "lvl?",
+   "ogre",
+   "how beat",
+   "wraith"
+  ],
+  "said": "since when?",
+  "reply": "When? That I couldn't tell you.",
+  "problem": "Asked since when he has lost the eye (after he said a wraith took it); he dodged, though he knows it was in his delving years.",
+  "category": "dodge",
+  "should": "Years back, in my delving days, on the fourth level. Corwin was still beside me then. He laughed about the patch for a year.",
+  "now": "When? That I couldn't tell you."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "skeleton tips",
+   "lvl?",
+   "ogre",
+   "how beat",
+   "wraith",
+   "since when?"
+  ],
+  "said": "ghoul lvl",
+  "reply": "Quicker than they look, ghouls. You were quicker. Well done.",
+  "problem": "Asked what level ghouls are on; read as a boast about killing one.",
+  "category": "misread",
+  "should": "The fourth, by my count, though some say they start on the third. Long arms and hungry. Don't let them reach you.",
+  "now": "The fourth, by my count, though some say they start on the third. Long arms and hungry. Don't let them reach you."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "wat happend to ur eye",
+   "did it hurt",
+   "really?"
+  ],
+  "said": "do u have a brother",
+  "reply": "My brother. He got me up the stairs and laughed about the patch for a year. I let him.",
+  "problem": "Asked if he has a brother; answer stays on the eye story and never says yes or names Corwin.",
+  "category": "misread",
+  "should": "Aye. Corwin, two years older and louder by twenty. He found the stairs under the keep and led the way down.",
+  "now": "My brother. He got me up the stairs and laughed about the patch for a year. I let him."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "wat happend to ur eye",
+   "did it hurt",
+   "really?",
+   "do u have a brother",
+   "were is he"
+  ],
+  "said": "why?",
+  "reply": "Twelve years ago, Corwin took the stairs down to the fifth. I've counted the years since. I'm better at those than my own.",
+  "problem": "Asked why Corwin is there; answered when.",
+  "category": "misread",
+  "should": "He went down to the fifth level and the warden kept him. He laughed at everything, the warden included. It did not laugh back.",
+  "now": "Twelve years ago, Corwin took the stairs down to the fifth. I've counted the years since. I'm better at those than my own."
+ },
+ {
+  "persona": "C_terse",
+  "context": [],
+  "said": "Excuse me, who is the warden?",
+  "reply": "Ah, a customer. Mind the doorframe. What kind of creature? Nobody's sure. Hollin has stories. I have one eye and no answer.",
+  "problem": "Asked who the warden is; he only says nobody knows what it is, leaving out what he does know.",
+  "category": "dodge",
+  "should": "The guard of the ember, on the fifth level. Huge, in horned plate, with a long blade and flames at its feet. It has never slept.",
+  "now": "Ah, a customer. Mind the doorframe. Set to guard the ember, and it has not slept. Huge, patient, horned plate and a long polearm, and it never leaves the fifth level."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "Excuse me, who is the warden?",
+   "Where he is staying?"
+  ],
+  "said": "He is very strong?",
+  "reply": "That I can't tell you.",
+  "problem": "Asked if the warden is strong; he claims not to know, though it is by far the strongest thing in the vaults.",
+  "category": "dodge",
+  "should": "Strongest thing in the vaults, by a long road. It strikes two squares out, every way, and it never tires.",
+  "now": "Dangerous enough that I turned back on the stairs, and I'd fought ogres for twenty years."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "Excuse me, who is the warden?",
+   "Where he is staying?",
+   "He is very strong?",
+   "Somebody kill him already?"
+  ],
+  "said": "Who else?",
+  "reply": "Maybe nobody. Maybe it was always there, like the stone. That's a guess, and a poor one.",
+  "problem": "Follow-up who else (who else tried to kill it) answered as who made the warden.",
+  "category": "misread",
+  "should": "My brother tried. A few I sold blades to tried. The warden kept them all. Their names are why I keep a slate.",
+  "now": "I sat on the top stair until the lamp burned out. Then I went down for him, twice, and found his lantern. After that, I opened a shop."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "fastest way down"
+  ],
+  "said": "skip lvl 1?",
+  "reply": "Hm? Say it another way - I'm old, not deaf, but close.",
+  "problem": "Short question about skipping level 1 not understood.",
+  "category": "dodge",
+  "should": "No skipping. The stairs down are in the room farthest from where you came down, and you walk every level to reach them.",
+  "now": "Hm? Say it another way - I'm old, not deaf, but close."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "fastest way down",
+   "skip lvl 1?"
+  ],
+  "said": "portals",
+  "reply": "You've lost me. Ask about the vaults, or my wares, or me.",
+  "problem": "Topic word portals not recognised at all.",
+  "category": "dodge",
+  "should": "Rift gates. Old stone arches that hum and send out a creature every third turn. Stand in the mouth, or break the stone.",
+  "now": "Rift gates. Old stone arches against the top wall that hum, with a little whirl turning inside. They send out a creature every third turn."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "fastest way down",
+   "skip lvl 1?",
+   "portals"
+  ],
+  "said": "close how",
+  "reply": "Under the old keep. Step out my door and the first room is right there. Mind the rats.",
+  "problem": "Asked how to close a portal; answered where the vaults are.",
+  "category": "misread",
+  "should": "Strike the stone till it breaks; it leaves cinders. Stand in its mouth meanwhile and nothing comes through.",
+  "now": "Hit the stone, and keep hitting, until it seals. Stand in its mouth meanwhile and nothing comes through."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "fastest way down",
+   "skip lvl 1?",
+   "portals",
+   "close how",
+   "rest where"
+  ],
+  "said": "why not",
+  "reply": "That's how delvers get stronger: cinders. Quick hands. Stop to admire them and they'll burn out before you do.",
+  "problem": "Asked why not rest in an open room; got a line about gathering cinders.",
+  "category": "offtopic",
+  "should": "Because whatever wakes finds you lying in the middle with nothing at your back. In a corridor they come one at a time.",
+  "now": "That's how delvers get stronger: cinders. Quick hands. Stop to admire them and they'll burn out before you do."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "hi mister",
+   "is ur shop old",
+   "who bilt it",
+   "do you sleep here"
+  ],
+  "said": "is it scary at nite",
+  "reply": "A knight. Take the plume off your helm; the spiders find it.",
+  "problem": "Child misspelled night as nite; read as the knight player class.",
+  "category": "misread",
+  "should": "Scary? The vaults drip and scratch all night. Wick doesn't mind, so I don't either. Mostly.",
+  "now": "Scary? The vaults drip and scratch all night. Wick doesn't mind, so I don't either. Mostly."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "hi mister",
+   "is ur shop old",
+   "who bilt it",
+   "do you sleep here",
+   "is it scary at nite",
+   "wat noises"
+  ],
+  "said": "my mum says dont go down",
+  "reply": "No need. I carried it up myself; it hangs over my door. Bring yourself back up instead. That's the harder thing to carry.",
+  "problem": "Child says mum told them not to go down; reply is about the lantern.",
+  "category": "misread",
+  "should": "Your mum is a wise woman. Here, take a carved kobold and go home to her. The stairs will still be here when you're grown.",
+  "now": "Your mum is a wise woman. Here, take a carved kobold and go home to her. The stairs will still be here when you're grown."
+ },
+ {
+  "persona": "C_terse",
+  "context": [],
+  "said": "Good day. What you were before shop?",
+  "reply": "Ah, a customer. Mind the doorframe. The keep's old storeroom, back when Lord Hathe still had a keep worth stocking. I patched the roof myself; it drips only when it wants attention.",
+  "problem": "Asked what he was before the shop; answered what the shop building was before.",
+  "category": "misread",
+  "should": "A delver. Twenty years down those stairs with my brother Corwin. He carried the lantern; I carried the rope and the sense.",
+  "now": "Ah, a customer. Mind the doorframe. Not one of them has ever seen this room. The shop is eleven years old; the building is older than the keep's last lord. My shop is the keep's old storeroom, right beside the vaults' first room."
+ },
+ {
+  "persona": "C_terse",
+  "context": [],
+  "said": "cinders?",
+  "reply": "Ah, a customer. Mind the doorframe. cinders. No. Twenty years down there and that never came up.",
+  "problem": "Claims never to have heard of cinders, a core thing he knows and mentions elsewhere.",
+  "category": "dodge",
+  "should": "The ember's sparks. Everything down there carries a little of its warmth, and spills it as cinders when it falls. Gather them quick.",
+  "now": "Ah, a customer. Mind the doorframe. The ember's sparks. Every creature down there carries a little of its warmth, and when it falls the warmth spills out as cinders."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "cinders?"
+  ],
+  "said": "what for",
+  "reply": "Say which. I don't sell maybes.",
+  "problem": "Asked what cinders are for; read as a price question.",
+  "category": "misread",
+  "should": "For growing stronger. Gather them and you come back up harder than you went down. That is the whole trade of delving.",
+  "now": "Say which. I don't sell maybes."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "cinders?",
+   "what for"
+  ],
+  "said": "how many",
+  "reply": "Two each at the least: one to drink and one for the way up. More if you're going past the second level.",
+  "problem": "Asked how many cinders; got advice about how many potions.",
+  "category": "offtopic",
+  "should": "Depends what you kill. Every creature drops some. Rift gates leave some too when you break them. Things from the gates leave none.",
+  "now": "More than I ever stopped to count. I counted the ones who came back up with me instead."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "cinders?",
+   "what for",
+   "how many"
+  ],
+  "said": "burn out?",
+  "reply": "Held it? Hathe might have. Nobody saw him again, so he never said.",
+  "problem": "Asked whether cinders burn out; got a line about holding the ember.",
+  "category": "offtopic",
+  "should": "Aye, in a few breaths. Gather them quickly, or they're gone before you are.",
+  "now": "I count the stairs some nights. Old habit."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "cinders?",
+   "what for",
+   "how many",
+   "burn out?"
+  ],
+  "said": "and?",
+  "reply": "Fifth level. The rock warms with every level down, and by the fifth the walls feel like a baker's oven door.",
+  "problem": "Follow-up and? answered with where the ember is; unrelated to the cinder thread.",
+  "category": "offtopic",
+  "should": "And things that come through a rift gate leave none. They were never warmed by the ember. They belong to elsewhere.",
+  "now": "You've lost me. Ask about the vaults, or my wares, or me."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "cinders?",
+   "what for",
+   "how many",
+   "burn out?",
+   "and?"
+  ],
+  "said": "beetles",
+  "reply": "Hm? Say it another way - I'm old, not deaf, but close.",
+  "problem": "Topic word beetles not understood.",
+  "category": "dodge",
+  "should": "Fire beetles, first level. They glow as they creep. Strike one and stand back.",
+  "now": "Big beetles that glow as they creep, so at least you see them coming. Strike, then stand back."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "cinders?",
+   "what for",
+   "how many",
+   "burn out?",
+   "and?",
+   "beetles"
+  ],
+  "said": "stand back why",
+  "reply": "Taken back, then. I've been called worse by better, and forgiven most of them.",
+  "problem": "Asked why stand back from a beetle; read as taking back an insult.",
+  "category": "misread",
+  "should": "Because they burn when struck. Hit it, step away, let it cool its temper on the air instead of your face.",
+  "now": "Because they burn when struck. Hit it, step away, and let it cool its temper on the air instead of your face."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "hathe?",
+   "who",
+   "where now",
+   "really?",
+   "his miners?",
+   "why run"
+  ],
+  "said": "skeletons his guards?",
+  "reply": "Skeletons start on the third level. They don't tire and they don't bleed. A heavy blade does better than a quick one; break them, don't poke them.",
+  "problem": "Asked about the legend that skeletons are Hathe's guards; got generic skeleton facts.",
+  "category": "misread",
+  "should": "Some in Hollin say so: his old guards, still at their posts. Nobody can prove it, and they never answer when asked.",
+  "now": "Skeletons start on the third level. They don't tire and they don't bleed. A heavy blade does better than a quick one; break them, don't poke them."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "is ur cat nice",
+   "can i pet him",
+   "wear did he come from",
+   "how old is he",
+   "does he catch rats"
+  ],
+  "said": "wats his favrit food",
+  "reply": "Stew and the baker's bread. Plain food. Nothing from the vaults, ever.",
+  "problem": "Child asked about the cat's favourite food; got Brannoc's own food.",
+  "category": "misread",
+  "should": "Rats, mostly, which he catches himself. And whatever falls off my plate, which he considers his by right.",
+  "now": "Stew and the baker's bread. Plain food. Nothing from the vaults, ever."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "Sorry, my english is not good. The spider, how it move?"
+  ],
+  "said": "Like the horse in chess?",
+  "reply": "Stubborn, is she? Mother would have liked her. We only had goats; I've never had a beast I could ride. Lucky you.",
+  "problem": "Non-native speaker asked if the spider moves like the chess knight (horse); read as talk about a pet pony.",
+  "category": "misread",
+  "should": "Aye, just like the horse. Two one way, one the other, and it can jump over things to do it.",
+  "now": "Yes, the very same. If you play chess, you'll see it coming. If you don't, learn on the second level and learn quick."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "Sorry, my english is not good. The spider, how it move?",
+   "Like the horse in chess?",
+   "Where they are hiding?"
+  ],
+  "said": "What I do when it jump?",
+  "reply": "On the second level the cave spiders join the rats, kobolds and beetles. That's where it stops being easy.",
+  "problem": "Asked what to do when a spider jumps; got where spiders live.",
+  "category": "misread",
+  "should": "Back into a corridor where it can't leap round you, and strike it as it lands. Look up before you go into any room.",
+  "now": "Get your back to a wall in a narrow place, so it has fewer squares to land on. Then hit it the moment it comes down."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "lantern?"
+  ],
+  "said": "whose",
+  "reply": "Hm? Say it another way - I'm old, not deaf, but close.",
+  "problem": "Short follow-up whose about the lantern not understood.",
+  "category": "dodge",
+  "should": "Corwin's, my brother's. He held it high on every stair for twenty years. I found it on the fifth-level stairs, and nothing else.",
+  "now": "My brother's. Corwin carried it down the stairs singing. I carried it back up, quietly."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "lantern?",
+   "whose",
+   "why lit"
+  ],
+  "said": "how long",
+  "reply": "Eleven years. First day I sold one potion and gave away two. Business has improved, slightly.",
+  "problem": "Asked how long the lamp has been lit; answer drifts to the shop's first day of trade.",
+  "category": "misread",
+  "should": "Since the day I opened, eleven years back. It hasn't gone out once. Oil is cheaper than giving up.",
+  "now": "Eleven years, the whole life of the shop. I trim it every morning before I trim my beard."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "lantern?",
+   "whose",
+   "why lit",
+   "how long"
+  ],
+  "said": "who else knows",
+  "reply": "knows? Never met it, never sold it.",
+  "problem": "Follow-up who else knows (why he keeps the lamp lit) treated the word knows as an unknown topic.",
+  "category": "dodge",
+  "should": "Wick, and now you. Hollin thinks it's an old man's habit. Let them.",
+  "now": "Wick, and now you. Hollin thinks it's an old man's habit. Let them."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "lantern?",
+   "whose",
+   "why lit",
+   "how long",
+   "who else knows",
+   "slate?"
+  ],
+  "said": "whose name",
+  "reply": "Warden, because it wards. Whoever named it first didn't waste words, and I respect that.",
+  "problem": "Asked whose name is on the slate; answered how the warden got its name.",
+  "category": "misread",
+  "should": "Corwin Ashby. My brother. It has been there eleven years, and it comes off when he comes up.",
+  "now": "Wick. He doesn't answer to it, but he doesn't answer to anything."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "i want to kill the warden",
+   "wats it look like"
+  ],
+  "said": "is it a ded person",
+  "reply": "Made of stone? No: plate and horns, and fire round its feet. What's under the plate, nobody's looked.",
+  "problem": "Child asked if it is a dead person; reply opens as if asked whether it is made of stone.",
+  "category": "misread",
+  "should": "Nobody knows what is inside that armour. Some in Hollin whisper it is old Lord Hathe. I don't, and I won't guess.",
+  "now": "Nobody knows what is inside that armour. Some in Hollin whisper it is old Lord Hathe. I don't, and I won't guess."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "i want to kill the warden",
+   "wats it look like",
+   "is it a ded person",
+   "how big",
+   "can it walk up the stairs"
+  ],
+  "said": "i am not scared",
+  "reply": "Nervous is healthy. Go slow, look up, carry two potions, and come back up the moment it feels wrong.",
+  "problem": "Child says I am not scared; reply treats it as being nervous.",
+  "category": "misread",
+  "should": "Not scared? Then you haven't been down yet. Be a little scared. It keeps your eyes open, and you want both of them.",
+  "now": "Nightmares? I have them too. I count the stairs and wake before the fifth. Wick sits on my chest till I stop."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "What you want to do with the ember?",
+   "Why the sea?"
+  ],
+  "said": "Where is the sea?",
+  "reply": "Never seen it. Father sailed on it and it kept him. One day I mean to stand on a beach and throw something very warm into it.",
+  "problem": "Asked where the sea is; never says, though he knows the coast road.",
+  "category": "dodge",
+  "should": "Past Hollin, down the coast road to Saltmere where the foreign ships come in. The coast road is as far as I've been.",
+  "now": "Past Hollin, down the coast road to Saltmere, where the foreign ships come in. The coast road is as far as I've been."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "What you want to do with the ember?",
+   "Why the sea?",
+   "Where is the sea?"
+  ],
+  "said": "You go there sometime?",
+  "reply": "I'd like that. Bring a story from Hollin or from below, and come in on your own feet.",
+  "problem": "Asked if he will go to the sea some day; read as the player offering to visit.",
+  "category": "misread",
+  "should": "One day. When the ember goes in, I'll shut the shop, the first day in eleven years, and walk there to watch it sink.",
+  "now": "Aye, once. With the ember, to watch it go under. Then back, and maybe a garden."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "What you want to do with the ember?",
+   "Why the sea?",
+   "Where is the sea?",
+   "You go there sometime?"
+  ],
+  "said": "Why not?",
+  "reply": "Because that is how the vaults are, and have always been.",
+  "problem": "Asked why he has not gone to the sea; generic stock answer about the vaults.",
+  "category": "dodge",
+  "should": "Someone has to keep the lamp lit and the slate by the door. If Corwin climbs those stairs, someone ought to be at the top.",
+  "now": "The shop. Eleven years and not one day shut. Someone has to mind the lamp and the slate by the door."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "What you want to do with the ember?",
+   "Why the sea?",
+   "Where is the sea?",
+   "You go there sometime?",
+   "Why not?",
+   "Your father?"
+  ],
+  "said": "What happen to him?",
+  "reply": "Somewhere on the fifth level, with the warden. That's where it kept him. Nobody has found his bones.",
+  "problem": "Asked what happened to his father; got the answer about Corwin.",
+  "category": "misread",
+  "should": "The sea kept him. He sailed out when we were small and never came home. The sea keeps sailors; the vaults keep delvers.",
+  "now": "Somewhere on the fifth level, with the warden. That's where it kept him. Nobody has found his bones."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "who makes ur potions"
+  ],
+  "said": "her name?",
+  "reply": "Her name is the herb-wife in Hollin.",
+  "problem": "Asked the herb-wife's name; gave her title as a name, though she is Maudie Fenn.",
+  "category": "dodge",
+  "should": "Maudie Fenn, though nobody calls her that. She knew my mother and still scolds me like I'm ten.",
+  "now": "Maudie Fenn. Small, round, sharp-eyed, green to the knuckles. Everyone says the herb-wife, and she answers to it."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "who makes ur potions",
+   "her name?",
+   "where she live",
+   "blades?"
+  ],
+  "said": "who",
+  "reply": "You've lost me. Ask about the vaults, or my wares, or me.",
+  "problem": "Follow-up who (makes the blades) not understood.",
+  "category": "dodge",
+  "should": "Garrow, the smith in Hollin. Good steel, a hand longer than usual. Not magic, but it holds an edge.",
+  "now": "You've lost me. Ask about the vaults, or my wares, or me."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "who makes ur potions",
+   "her name?",
+   "where she live",
+   "blades?",
+   "who"
+  ],
+  "said": "why not come here",
+  "reply": "56 gold, friend, and your purse says 50. Come back richer.",
+  "problem": "Asked why the smith will not come here; read as trying to buy a blade.",
+  "category": "misread",
+  "should": "His grandfather was one of Hathe's miners, one who ran. The family has never forgiven the keep. He won't come within a mile.",
+  "now": "56 gold, friend, and your purse says 50. Come back richer."
+ },
+ {
+  "persona": "C_terse",
+  "context": [],
+  "said": "gift on new level?",
+  "reply": "Ah, a customer. Mind the doorframe. For me? Well. Nobody brings the shopkeeper anything. Thank you; I'll have it with my stew, if it came from up the road and not down the stairs.",
+  "problem": "Asked about the gift offered on each new level; read as the player giving him a gift.",
+  "category": "misread",
+  "should": "The deep's welcome, they call it. One gift in three each new level. Take it, but I think it's a lure, not a kindness.",
+  "now": "Ah, a customer. Mind the doorframe. The deep's welcome, aye. Each new level offers you one gift in three. Some call it a kindness. I call it a lure."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "gift on new level?"
+  ],
+  "said": "pick which",
+  "reply": "A long walk, every level. Take the corridors and fight one thing at a time on the way.",
+  "problem": "Asked which gift to pick; got a line about the walk to the stairs.",
+  "category": "offtopic",
+  "should": "Toughness, if you're asking me. Strength wins fights; toughness gets you back up the stairs.",
+  "now": "A long walk, every level. Take the corridors and fight one thing at a time on the way."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "gift on new level?",
+   "pick which"
+  ],
+  "said": "lure?",
+  "reply": "Every level, every time. Twenty years I went down them. If they ever moved closer, they never told me.",
+  "problem": "Asked whether the gift is a lure; answered about the stairs.",
+  "category": "offtopic",
+  "should": "I think so. Something down there wants you deeper. Free gifts at the top of a hole make me count my fingers.",
+  "now": "Every level, every time. Twenty years I went down them. If they ever moved closer, they never told me."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "gift on new level?",
+   "pick which",
+   "lure?"
+  ],
+  "said": "why?",
+  "reply": "Some things just are. The vaults don't explain themselves. They make you earn every level.",
+  "problem": "Why? about the lure answered as why the stairs are far.",
+  "category": "offtopic",
+  "should": "Because each gift asks you down one more level. A kindness would ask you to go home.",
+  "now": "Some things just are. The vaults don't explain themselves. They make you earn every level."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "gift on new level?",
+   "pick which",
+   "lure?",
+   "why?",
+   "anyone else down there now"
+  ],
+  "said": "who?",
+  "reply": "The lord of the keep had it dug. Five levels of greed, one shovel at a time.",
+  "problem": "Asked who is down there now; answered who dug the vaults.",
+  "category": "misread",
+  "should": "A samurai came through three days back and went down. One potion, paid in a coin with a hole in it, and a bow for the cat.",
+  "now": "The lord dug them, looking for silver. What moved in afterward, nobody invited."
+ },
+ {
+  "persona": "C_terse",
+  "context": [
+   "gift on new level?",
+   "pick which",
+   "lure?",
+   "why?",
+   "anyone else down there now",
+   "who?"
+  ],
+  "said": "when?",
+  "reply": "Eleven years ago, near enough.",
+  "problem": "Asked when they went down; answer gives the slate's eleven years, not the recent visitor.",
+  "category": "misread",
+  "should": "Three days ago. That name is still on my slate. I'd like to see it come off.",
+  "now": "Nobody ever told me when, and I never found out."
+ }
+]

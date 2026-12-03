@@ -1,0 +1,76 @@
+% inventory.view - an inventory as games have it: a grid of cells, an item's icon in each, a
+% count on a stack, one item chosen by a click (a view library: :- use_view(inventory).; it
+% uses sketch.view, whose sketches are the icons).
+%
+%   inventory(R, Id, X, Y, Cols, Rows, Cell)   a grid in region R: Cols x Rows cells, Cell units
+%                                              a side, its top left corner at X, Y
+%   stow(Id, K, Item, Count)                   item K of it (K = 1, 2, ... in reading order): a
+%                                              sketch's name (drawn scaled to fit its cell, by its
+%                                              sketch_bounds), and how many (more than one: shown)
+%   inv_selected(Id, K, Item)                  the one chosen: a click on its cell (again: none)
+%   inv_picture(Item, File)                    a picture for the item (a square image): drawn
+%                                              in its cell in place of the sketch
+%   inv_glyph(Item, Glyph)                     a symbol for the item: a glyph (glyph_path/2, or
+%                                              a picture of dots, dots/3) in its cell in place of
+%                                              the sketch, lit or dim as the cell is
+%
+% What a choice does is the view's: say, wear/3 rules that put the chosen item on a doll
+% (sketch.view), or a description beside the grid.
+:- use_view(sketch).
+:- dynamic inventory/7, stow/4, inv_picture/2, inv_glyph/2.
+:- state inv_pick/2.
+
+% the cells: a frame each, the chosen one bright with corner marks
+inv_cell(Id, K, X, Y, C) :- inventory(_, Id, X0, Y0, Cols, Rows, C), N is Cols * Rows, between(1, N, K),
+    X is X0 + ((K - 1) mod Cols) * C, Y is Y0 + ((K - 1) // Cols) * C.
+box(R, invc(Id, K), A, B, D, E) :- inventory(R, Id, _, _, _, _, _), inv_cell(Id, K, X, Y, C),
+    A is X + 0.08 * C, B is Y + 0.08 * C, D is X + 0.92 * C, E is Y + 0.92 * C.
+style(invc(Id, K), tone, hot) :- inv_pick(Id, K), inv_cell(Id, K, _, _, _).
+style(invc(Id, K), tone, dim) :- inv_cell(Id, K, _, _, _), \+ inv_pick(Id, K).
+style(invc(Id, K), width, W) :- inv_cell(Id, K, _, _, C), W is 0.03 * C.
+style(invc(Id, K), glow, false) :- inv_cell(Id, K, _, _, _), \+ inv_pick(Id, K).
+style(invc(Id, K), round, R) :- inv_cell(Id, K, _, _, C), R is 0.08 * C.
+inv_corner(1, 0, 0, 1, 0). inv_corner(2, 0, 0, 0, 1). inv_corner(3, 1, 0, -1, 0). inv_corner(4, 1, 0, 0, 1).
+inv_corner(5, 0, 1, 1, 0). inv_corner(6, 0, 1, 0, -1). inv_corner(7, 1, 1, -1, 0). inv_corner(8, 1, 1, 0, -1).
+line(R, invm(Id, M), X1, Y1, X2, Y2) :- inventory(R, Id, _, _, _, _, _), inv_pick(Id, K), inv_cell(Id, K, X, Y, C),
+    inv_corner(M, CX, CY, DX, DY), X1 is X + CX * C, Y1 is Y + CY * C, X2 is X1 + DX * 0.22 * C, Y2 is Y1 + DY * 0.22 * C.
+style(invm(Id, M), tone, hot) :- inv_pick(Id, _), inv_corner(M, _, _, _, _).
+style(invm(Id, M), width, W) :- inventory(_, Id, _, _, _, _, C), inv_corner(M, _, _, _, _), W is 0.05 * C.
+
+% the icons: each item's sketch scaled to fit 70% of its cell, centred; lit when chosen or
+% none is, dim beside a chosen one
+draw(R, invi(Id, K), Item, IX, IY, Sc, L) :- inventory(R, Id, _, _, _, _, _), stow(Id, K, Item, _), \+ inv_picture(Item, _), \+ inv_glyph(Item, _),
+    inv_cell(Id, K, X, Y, C), sketch_bounds(Item, X0, Y0, X1, Y1), W is max(X1 - X0, Y1 - Y0),
+    Sc is 0.7 * C / max(1, W), IX is X + C / 2 - (X0 + X1) / 2 * Sc, IY is Y + C / 2 - (Y0 + Y1) / 2 * Sc,
+    inv_look(Id, K, L).
+draw_min_width(invi(Id, K), W) :- inventory(_, Id, _, _, _, _, C), stow(Id, K, _, _), W is 0.045 * C.   % (a long thin thing, a sword, scaled small: still seen)
+% (a picture, if the item has one: filling the cell inside its frame, faint beside a chosen one)
+slide(R, invp(Id, K), A, B, D, E, F) :- inventory(R, Id, _, _, _, _, _), stow(Id, K, Item, _), inv_picture(Item, F),
+    inv_cell(Id, K, X, Y, C), A is X + 0.12 * C, B is Y + 0.12 * C, D is X + 0.88 * C, E is Y + 0.88 * C.
+style(invp(Id, K), alpha, 0.38) :- inv_picture(Item, _), stow(Id, K, Item, _), inv_look(Id, K, dim).
+% (a symbol, if the item has one: a point at the cell's middle, 70% of it - its region's points
+% a unit wide - its tone the cell's)
+point_size(R, 1) :- inventory(R, _, _, _, _, _, _), inv_glyph(_, _).
+node(R, invg(Id, K), CX, CY) :- inventory(R, Id, _, _, _, _, _), stow(Id, K, Item, _), \+ inv_picture(Item, _), inv_glyph(Item, _),
+    inv_cell(Id, K, X, Y, C), CX is X + C / 2, CY is Y + C / 2.
+glyph(invg(Id, K), G) :- stow(Id, K, Item, _), \+ inv_picture(Item, _), inv_glyph(Item, G).
+size(invg(Id, K), S) :- stow(Id, K, Item, _), inv_glyph(Item, _), inventory(_, Id, _, _, _, _, C), S is 0.7 * C.
+style(invg(Id, K), tone, hot) :- stow(Id, K, Item, _), inv_glyph(Item, _), inv_look(Id, K, lit).
+style(invg(Id, K), tone, dim) :- stow(Id, K, Item, _), inv_glyph(Item, _), inv_look(Id, K, dim).
+inv_look(Id, K, lit) :- stow(Id, K, _, _), \+ inv_pick(Id, _).
+inv_look(Id, K, lit) :- inv_pick(Id, K).
+inv_look(Id, K, dim) :- stow(Id, K, _, _), inv_pick(Id, J), J \== K.
+text(R, invn(Id, K), TX, TY, N) :- inventory(R, Id, _, _, _, _, _), stow(Id, K, _, N), N > 1,
+    inv_cell(Id, K, X, Y, C), TX is X + 0.86 * C, TY is Y + 0.8 * C.
+style(invn(Id, K), anchor, end) :- stow(Id, K, _, N), N > 1.
+style(invn(Id, K), size, S) :- stow(Id, K, _, N), N > 1, inventory(_, Id, _, _, _, _, C), S is 0.3 * C.
+style(invn(Id, K), tone, hot) :- stow(Id, K, _, N), N > 1.
+
+% choosing: a click on a stocked cell chooses it, a click on the chosen one lets it go
+pointer(R) :- inventory(R, _, _, _, _, _, _).
+inv_hit(Id, K) :- inventory(R, Id, X0, Y0, Cols, Rows, C), down(R, PX, PY),
+    I is floor((PX - X0) / C), J is floor((PY - Y0) / C), I >= 0, I < Cols, J >= 0, J < Rows,
+    K is J * Cols + I + 1, stow(Id, K, _, _).
+add inv_pick(Id, K) :- inv_hit(Id, K), \+ inv_pick(Id, K).
+del inv_pick(Id, K0) :- inv_hit(Id, _), inv_pick(Id, K0).
+inv_selected(Id, K, Item) :- inv_pick(Id, K), stow(Id, K, Item, _).

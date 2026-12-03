@@ -1,0 +1,93 @@
+% 14_octagons.view - the page of 14_octagons.lp, as rules: octagon constraints, bounds
+% +-X +-Y =< c. Each relation is one stored constraint over (X, Y); the view probes it at
+% every integer point of a grid (split(; X, Y) with X, Y given: the program answers by its
+% constraint) and draws the points it holds, the chosen relation lit and the others faint:
+% split (X + Y = 10, both >= 0), moved (one unit from Y to X while Y >= 4), small (X when Y >= 7
+% after the move: a strip below), the loop's invariant (I + J = 10, found by widening) and
+% where it stops. Click a point: which relations hold there, and where a move takes it.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: the chosen
+% relation's points dithered dense, every other relation's sparse (the dots of all of them join),
+% the axes and the line X + Y = 10 in lines, the point and its move hot.
+:- use_view(plato).
+:- include('14_octagons.lp').
+plato_theme(plato1).   % (one bit a dot: the relations are dither, lit and faint)
+
+% ================================================================ the state
+rel(split).            % the relation lit
+:- state at_pt/2.      % the point clicked
+
+add rel(R) :- clicked(rels, R).
+del rel(_) :- clicked(rels, _).
+pointer(plane).
+add at_pt(X, Y) :- down(plane, A, B), X is floor(A), Y is floor(B), g(X), g(Y).
+del at_pt(_, _) :- down(plane, _, _).
+
+% ================================================================ the relations, point by point
+g(X) :- between(-1, 11, X).
+holds(split, X, Y) :- g(X), g(Y), split(; X, Y).
+holds(moved, X, Y) :- g(X), g(Y), moved(; X, Y).
+holds(loop, X, Y) :- g(X), g(Y), loop(; X, Y).
+holds(stop, X, Y) :- g(X), g(Y), stop(; X, Y).
+holds_small(X) :- g(X), small(; X).
+rel_of(split, 1, "split(X, Y)", "{10 =:= X + Y, X >= 0, Y >= 0}").
+rel_of(moved, 2, "moved(X, Y)", "split(X0, Y0), {Y0 >= 4, X =:= X0 + 1, Y =:= Y0 - 1}").
+rel_of(small, 3, "small(X)", "moved(X, Y), {Y >= 7}").
+rel_of(loop, 4, "loop(I, J)", "(0, 10), then (+1, -1) while I < J").
+rel_of(stop, 5, "stop(I, J)", "loop(I, J), {I >= J}").
+tone_of(R, line) :- rel_of(R, _, _, _).
+
+% ================================================================ the plane (y up)
+region(plane, -3.4, 12.3, 12.3, -3.2).
+cells(plane, R, X, Y, A) :- holds(R, X, Y), rel(S), alpha(R, S, A).
+cells(plane, small, X, -2, A) :- holds_small(X), rel(S), alpha(small, S, A).
+alpha(R, R, 0.75) :- tone_of(R, _).
+alpha(R, S, 0.14) :- tone_of(R, _), rel(S), R \== S.
+ramp(R, tint(T)) :- tone_of(R, T).
+style(R, blend, add) :- tone_of(R, _).
+line(plane, axis, 0, 0, 11, 0).
+line(plane, axis, 0, 0, 0, 11).
+style(axis, tone, dim).
+line(plane, diag, 0, 11, 11, 0).     % (X + Y = 10, through the cells' middles)
+style(diag, tone, faint).  style(diag, dash, [0.2, 0.2]).
+text(plane, tx(K), X, -0.7, K) :- between(0, 5, H), K is 2 * H, X is K + 0.5.
+text(plane, ty(K), -0.5, Y, K) :- between(0, 5, H), K is 2 * H, Y is K + 0.5.
+style(tx(K), anchor, middle) :- between(0, 5, H), K is 2 * H.
+style(ty(K), anchor, end) :- between(0, 5, H), K is 2 * H.
+style(tx(K), tone, mid) :- between(0, 5, H), K is 2 * H.
+style(ty(K), tone, mid) :- between(0, 5, H), K is 2 * H.
+text(plane, xname, 11.6, 0.5, "X").
+text(plane, yname, 0.5, 11.8, "Y").
+text(plane, strip, -0.4, -1.5, "small(X)").
+style(xname, tone, hi).  style(yname, tone, hi).  style(strip, tone, mid).
+style(tx(K), size, 19) :- between(0, 5, H), K is 2 * H.
+style(ty(K), size, 19) :- between(0, 5, H), K is 2 * H.
+style(xname, size, 20).  style(yname, size, 20).  style(strip, size, 19).  style(strip, anchor, end).
+box(plane, pick, X, Y, X1, Y1) :- at_pt(X, Y), X1 is X + 1, Y1 is Y + 1.
+style(pick, tone, hot).  style(pick, width, 1.4).
+% a move from the point clicked: (+1, -1), when moved holds there
+line(plane, step, X0, Y0, X1, Y1) :- at_pt(X, Y), holds(split, X, Y), X2 is X + 1, Y2 is Y - 1, holds(moved, X2, Y2),
+    X0 is X + 0.5, Y0 is Y + 0.5, X1 is X2 + 0.5, Y1 is Y2 + 0.5.
+arrow(step).
+style(step, tone, hot).  style(step, width, 1.5).
+
+% ================================================================ the panels
+title("Octagons").
+subtitle("constraints +-X +-Y =< c: one stored tuple holds X + Y = 10, which difference bounds cannot.").
+status(T) :- rel(R), aggregate_all(count, holds(R, _, _), N), N > 0,
+    atomics_to_string([R, ": ", N, " integer points on the grid · choose a relation · click a point"], T).
+status(T) :- rel(small), aggregate_all(count, holds_small(_), N), atomics_to_string(["small: ", N, " integer values of X · choose a relation · click a point"], T).
+
+panel(rels, "Relations", 1).
+button(rels, O, 1, R, H) :- rel_of(R, O, H, _).
+on(rels, R) :- rel(R).
+span(rels, O, 2, note, B) :- rel_of(R, O, _, B).
+span(rels, 8, 1, note, "moved keeps X + Y = 10: the bounds of a sum survive the step, as an octagon stores them").
+
+panel(point, "Point", 2).
+span(point, 1, 1, note, "click a point of the plane") :- \+ at_pt(_, _).
+span(point, 1, 1, strong, T) :- at_pt(X, Y), atomics_to_string(["X = ", X, ", Y = ", Y], T).
+span(point, 2, 1, plain, L) :- at_pt(X, Y), findall(R, holds(R, X, Y), L), L \== [].
+span(point, 2, 1, note, "no relation holds here") :- at_pt(X, Y), \+ holds(_, X, Y).
+span(point, 3, 1, plain, T) :- at_pt(X, Y), holds(split, X, Y), X2 is X + 1, Y2 is Y - 1, holds(moved, X2, Y2),
+    atomics_to_string(["moved: to (", X2, ", ", Y2, ")"], T).
+span(point, 3, 1, note, "Y < 4: no move from here") :- at_pt(X, Y), holds(split, X, Y), Y < 4.

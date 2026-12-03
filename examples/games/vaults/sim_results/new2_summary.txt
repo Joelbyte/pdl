@@ -1,0 +1,10 @@
+bot reckless, rules vaults_new2.lp (new), 60 games, 196s
+hero       games  won dead timeout  depth  rooms rooms@death  kills  turns
+knight        20    0   20       0   1.25   5.05        5.05    5.8     99
+wizard        20    0   20       0   1.05   4.10        4.10    4.2     51
+barbarian     20    0   20       0   1.15   4.75        4.75    5.3     85
+bot careful, rules vaults_new2.lp (new), 60 games, 2090s
+hero       games  won dead timeout  depth  rooms rooms@death  kills  turns
+knight        20    0    0      20   2.50  12.55         nan   31.2    900
+wizard        20    0   13       7   3.15  16.05       19.15   40.9    680
+barbarian     20    0    5      15   2.35  12.00       20.80   29.1    847

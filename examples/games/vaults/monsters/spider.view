@@ -1,0 +1,101 @@
+% monsters/spider.view - the cave spider as a figure (pdl/views/figure.view; figures.view uses it). Grid 64,
+% y down, seen from the front and a little above, so all eight legs show.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the cave spider
+% of the deep dark: eight legs, and patience. The abdomen a great egg behind and above, banded and
+% marked; the head before it (its gap), its cluster of eyes, the fangs hanging under the jaws.
+% Each leg a high arch: the femur up from the hip to the knee, the shin down and out to its point.
+fig_grid(spider, 64).
+% the legs, the rear pair first (the rest stand in front of them): left, then right, the mirror
+fig_part(spider, femur_l4, 10, fill). fig_bend(spider, femur_l4, 25, 27, 20, 12.5, 15, 4, 1.7, 1.35).
+fig_part(spider, shin_l4, 12, join). fig_bend(spider, shin_l4, 15, 4, 7.5, 16, 5, 28, 1.25, 0.55).
+fig_part(spider, femur_r4, 15, fill). fig_bend(spider, femur_r4, 39, 27, 44, 12.5, 49, 4, 1.7, 1.35).
+fig_part(spider, shin_r4, 17, join). fig_bend(spider, shin_r4, 49, 4, 56.5, 16, 59, 28, 1.25, 0.55).
+fig_part(spider, femur_l3, 20, fill). fig_bend(spider, femur_l3, 24, 32, 15.5, 21.5, 7, 17, 1.7, 1.35).
+fig_part(spider, shin_l3, 22, join). fig_bend(spider, shin_l3, 7, 17, 2.25, 34, 2.5, 51, 1.25, 0.55).
+fig_part(spider, femur_r3, 25, fill). fig_bend(spider, femur_r3, 40, 32, 48.5, 21.5, 57, 17, 1.7, 1.35).
+fig_part(spider, shin_r3, 27, join). fig_bend(spider, shin_r3, 57, 17, 61.75, 34, 61.5, 51, 1.25, 0.55).
+fig_part(spider, femur_l2, 30, fill). fig_bend(spider, femur_l2, 25, 37, 18, 29, 11, 27, 1.7, 1.35).
+fig_part(spider, shin_l2, 32, join). fig_bend(spider, shin_l2, 11, 27, 6.25, 43, 6.5, 59, 1.25, 0.55).
+fig_part(spider, femur_r2, 35, fill). fig_bend(spider, femur_r2, 39, 37, 46, 29, 53, 27, 1.7, 1.35).
+fig_part(spider, shin_r2, 37, join). fig_bend(spider, shin_r2, 53, 27, 57.75, 43, 57.5, 59, 1.25, 0.55).
+% the front pair, nearest: shorter, the feet low before the body
+fig_part(spider, femur_l1, 40, fill). fig_bend(spider, femur_l1, 27, 41, 23, 35, 19, 35, 1.7, 1.35).
+fig_part(spider, shin_l1, 42, join). fig_bend(spider, shin_l1, 19, 35, 15.25, 48, 16.5, 61, 1.25, 0.55).
+fig_part(spider, femur_r1, 45, fill). fig_bend(spider, femur_r1, 37, 41, 41, 35, 45, 35, 1.7, 1.35).
+fig_part(spider, shin_r1, 47, join). fig_bend(spider, shin_r1, 45, 35, 48.75, 48, 47.5, 61, 1.25, 0.55).
+% the abdomen: a great egg behind the head; its bands and the mark down its back
+fig_part(spider, abdomen, 100, fill). fig_oval(spider, abdomen, 32, 21, 13.5, 11.5).
+fig_part(spider, band_1, 110, cut). fig_line(spider, band_1, 0.55). fig_pt(spider, band_1, 0, 21.5, 15). fig_pt(spider, band_1, 1, 26, 11.2). fig_pt(spider, band_1, 2, 32, 10). fig_pt(spider, band_1, 3, 38, 11.2). fig_pt(spider, band_1, 4, 42.5, 15).
+fig_part(spider, band_2, 112, cut). fig_line(spider, band_2, 0.55). fig_pt(spider, band_2, 0, 19.5, 22). fig_pt(spider, band_2, 1, 25, 17.5). fig_pt(spider, band_2, 2, 32, 16.2). fig_pt(spider, band_2, 3, 39, 17.5). fig_pt(spider, band_2, 4, 44.5, 22).
+fig_part(spider, mark, 114, cut). fig_line(spider, mark, 0.7). fig_pt(spider, mark, 0, 28, 22.5). fig_pt(spider, mark, 1, 32, 25.5). fig_pt(spider, mark, 2, 36, 22.5).
+fig_part(spider, mark_2, 116, cut). fig_line(spider, mark_2, 0.7). fig_pt(spider, mark_2, 0, 29.2, 27.4). fig_pt(spider, mark_2, 1, 32, 29.6). fig_pt(spider, mark_2, 2, 34.8, 27.4).
+% the head: a round shield before the abdomen (its gap); a brow line low across it
+fig_part(spider, head, 120, fill). fig_round(spider, head, 3).
+    fig_pt(spider, head, 0, 22.5, 37). fig_pt(spider, head, 1, 24, 31). fig_pt(spider, head, 2, 28.5, 27.5). fig_pt(spider, head, 3, 35.5, 27.5). fig_pt(spider, head, 4, 40, 31). fig_pt(spider, head, 5, 41.5, 37). fig_pt(spider, head, 6, 38.5, 41.5). fig_pt(spider, head, 7, 32, 43). fig_pt(spider, head, 8, 25.5, 41.5).
+fig_part(spider, brow, 122, cut). fig_line(spider, brow, 0.5). fig_pt(spider, brow, 0, 25, 38.6). fig_pt(spider, brow, 1, 32, 40.4). fig_pt(spider, brow, 2, 39, 38.6).
+% the jaws under the head, stout, apart from it and from each other (their gaps)
+fig_part(spider, jaw_l, 124, fill). fig_round(spider, jaw_l, 2).
+    fig_pt(spider, jaw_l, 0, 26.5, 42). fig_pt(spider, jaw_l, 1, 31.4, 43.4). fig_pt(spider, jaw_l, 2, 31.2, 47.5). fig_pt(spider, jaw_l, 3, 29, 49.5). fig_pt(spider, jaw_l, 4, 26.8, 47.5).
+fig_part(spider, jaw_r, 126, fill). fig_round(spider, jaw_r, 2).
+    fig_pt(spider, jaw_r, 0, 37.5, 42). fig_pt(spider, jaw_r, 1, 32.6, 43.4). fig_pt(spider, jaw_r, 2, 32.8, 47.5). fig_pt(spider, jaw_r, 3, 35, 49.5). fig_pt(spider, jaw_r, 4, 37.2, 47.5).
+% the eyes, high on the head: two great ones in the middle, a smaller pair either side, two tiny above
+fig_part(spider, eye_l, 130, cut). fig_oval(spider, eye_l, 30, 33, 1.55, 1.65).
+fig_part(spider, eye_r, 132, cut). fig_oval(spider, eye_r, 34, 33, 1.55, 1.65).
+fig_part(spider, eye_l2, 134, cut). fig_oval(spider, eye_l2, 26.6, 34, 0.95, 1).
+fig_part(spider, eye_r2, 136, cut). fig_oval(spider, eye_r2, 37.4, 34, 0.95, 1).
+fig_part(spider, eye_l3, 138, cut). fig_oval(spider, eye_l3, 30.8, 29.6, 0.65, 0.65).
+fig_part(spider, eye_r3, 140, cut). fig_oval(spider, eye_r3, 33.2, 29.6, 0.65, 0.65).
+% the fangs: curved, hanging from the jaws, points turned in
+fig_part(spider, fang_l, 150, join). fig_bend(spider, fang_l, 28.4, 48, 27.4, 52, 30.6, 54.2, 1.2, 0.3).
+fig_part(spider, fang_r, 152, join). fig_bend(spider, fang_r, 35.6, 48, 36.6, 52, 33.4, 54.2, 1.2, 0.3).
+% the palps: two short feelers either side of the jaws, bent down
+fig_part(spider, palp_l, 160, fill). fig_bend(spider, palp_l, 23.5, 41, 19.5, 43, 21, 48, 1.3, 0.8).
+fig_part(spider, palp_r, 162, fill). fig_bend(spider, palp_r, 40.5, 41, 44.5, 43, 43, 48, 1.3, 0.8).
+
+% ---------------------------------------------------------------- the poses
+% the coil: gathered to leap - the front legs raised high, reaching, the palps up, the fangs spread
+% crouched: the whole spider pressed down (fig_moved), its new parts drawn so too
+fig_moved(spider_coil, spider, 0, 4.5, 1, 0.92).
+fig_drop(spider_coil, femur_l1). fig_drop(spider_coil, shin_l1). fig_drop(spider_coil, femur_r1). fig_drop(spider_coil, shin_r1). fig_drop(spider_coil, fang_l). fig_drop(spider_coil, fang_r). fig_drop(spider_coil, palp_l). fig_drop(spider_coil, palp_r). fig_drop(spider_coil, femur_l2). fig_drop(spider_coil, shin_l2). fig_drop(spider_coil, femur_r2). fig_drop(spider_coil, shin_r2).
+fig_part(spider_coil, p_femur_l2, 30, fill). fig_bend(spider_coil, p_femur_l2, 25, 38.54, 19, 32.56, 13, 32.1, 1.63, 1.3).
+fig_part(spider_coil, p_shin_l2, 32, join). fig_bend(spider_coil, p_shin_l2, 13, 32.1, 9, 44.98, 11, 57.86, 1.2, 0.53).
+fig_part(spider_coil, p_femur_r2, 35, fill). fig_bend(spider_coil, p_femur_r2, 39, 38.54, 45, 32.56, 51, 32.1, 1.63, 1.3).
+fig_part(spider_coil, p_shin_r2, 37, join). fig_bend(spider_coil, p_shin_r2, 51, 32.1, 55, 44.98, 53, 57.86, 1.2, 0.53).
+fig_part(spider_coil, p_femur_l1, 170, fill). fig_bend(spider_coil, p_femur_l1, 25, 40.38, 17.5, 30.26, 10, 27.5, 1.63, 1.3).
+fig_part(spider_coil, p_shin_l1, 172, join). fig_bend(spider_coil, p_shin_l1, 10, 27.5, 19, 17.38, 20, 7.26, 1.2, 0.53).
+fig_part(spider_coil, p_femur_r1, 175, fill). fig_bend(spider_coil, p_femur_r1, 39, 40.38, 46.5, 30.26, 54, 27.5, 1.63, 1.3).
+fig_part(spider_coil, p_shin_r1, 177, join). fig_bend(spider_coil, p_shin_r1, 54, 27.5, 45, 17.38, 44, 7.26, 1.2, 0.53).
+fig_part(spider_coil, p_fang_l, 150, join). fig_bend(spider_coil, p_fang_l, 28.2, 48.66, 24.8, 50.96, 26, 54.64, 1.15, 0.29).
+fig_part(spider_coil, p_fang_r, 152, join). fig_bend(spider_coil, p_fang_r, 35.8, 48.66, 39.2, 50.96, 38, 54.64, 1.15, 0.29).
+fig_part(spider_coil, p_palp_l, 160, fill). fig_bend(spider_coil, p_palp_l, 23.5, 40.38, 19.5, 40.38, 19.5, 45.44, 1.25, 0.77).
+fig_part(spider_coil, p_palp_r, 162, fill). fig_bend(spider_coil, p_palp_r, 40.5, 40.38, 44.5, 40.38, 44.5, 45.44, 1.25, 0.77).
+% the strike: the lunge - the front legs flung wide to seize, the fangs thrust down and out, the
+% palps forward; over it, the marks of its rush (speed lines above the abdomen, it came down on you)
+% lunging: the whole spider larger, nearer (fig_moved), its new parts drawn so too
+fig_moved(spider_strike, spider, -1.6, -1.2, 1.05, 1.04).
+fig_drop(spider_strike, femur_l1). fig_drop(spider_strike, shin_l1). fig_drop(spider_strike, femur_r1). fig_drop(spider_strike, shin_r1). fig_drop(spider_strike, fang_l). fig_drop(spider_strike, fang_r). fig_drop(spider_strike, palp_l). fig_drop(spider_strike, palp_r).
+fig_part(spider_strike, p_femur_l1, 170, fill). fig_bend(spider_strike, p_femur_l1, 24.65, 40.4, 17.82, 35.72, 11, 41.44, 1.78, 1.41).
+fig_part(spider_strike, p_shin_l1, 172, join). fig_bend(spider_strike, p_shin_l1, 11, 41.44, 7.85, 47.16, 1.55, 52.88, 1.31, 0.57).
+fig_part(spider_strike, p_femur_r1, 175, fill). fig_bend(spider_strike, p_femur_r1, 39.35, 40.4, 46.17, 35.72, 53, 41.44, 1.78, 1.41).
+fig_part(spider_strike, p_shin_r1, 177, join). fig_bend(spider_strike, p_shin_r1, 53, 41.44, 56.15, 47.16, 62.45, 52.88, 1.31, 0.57).
+fig_part(spider_strike, p_fang_l, 150, join). fig_bend(spider_strike, p_fang_l, 28.43, 48.72, 27.17, 54.96, 30.95, 59.64, 1.41, 0.31).
+fig_part(spider_strike, p_fang_r, 152, join). fig_bend(spider_strike, p_fang_r, 35.57, 48.72, 36.83, 54.96, 33.05, 59.64, 1.41, 0.31).
+fig_part(spider_strike, p_palp_l, 160, fill). fig_bend(spider_strike, p_palp_l, 23.07, 41.96, 19.4, 47.68, 24.12, 51.32, 1.36, 0.84).
+fig_part(spider_strike, p_palp_r, 162, fill). fig_bend(spider_strike, p_palp_r, 40.92, 41.96, 44.6, 47.68, 39.88, 51.32, 1.36, 0.84).
+fig_part(spider_strike, p_speed_1, 190, fill). fig_line(spider_strike, p_speed_1, 0.84). fig_pt(spider_strike, p_speed_1, 0, 23.6, 5.04). fig_pt(spider_strike, p_speed_1, 1, 20.97, -0.16).
+fig_part(spider_strike, p_speed_2, 192, fill). fig_line(spider_strike, p_speed_2, 0.84). fig_pt(spider_strike, p_speed_2, 0, 32, 4.52). fig_pt(spider_strike, p_speed_2, 1, 32, -0.58).
+fig_part(spider_strike, p_speed_3, 194, fill). fig_line(spider_strike, p_speed_3, 0.84). fig_pt(spider_strike, p_speed_3, 0, 40.4, 5.04). fig_pt(spider_strike, p_speed_3, 1, 43.02, -0.16).
+% the step: the other phase of its walk - left front, right second, left third and right rear
+% lifted and carried on, the others planted; rest and step in turn, it scuttles
+fig_like(spider_step, spider).
+fig_drop(spider_step, femur_l1). fig_drop(spider_step, shin_l1). fig_drop(spider_step, femur_r2). fig_drop(spider_step, shin_r2). fig_drop(spider_step, femur_l3). fig_drop(spider_step, shin_l3). fig_drop(spider_step, femur_r4). fig_drop(spider_step, shin_r4).
+fig_part(spider_step, p_femur_l1, 40, fill). fig_bend(spider_step, p_femur_l1, 27, 41, 22, 32.5, 17, 30, 1.7, 1.35).
+fig_part(spider_step, p_shin_l1, 42, join). fig_bend(spider_step, p_shin_l1, 17, 30, 11.5, 42.5, 11, 55, 1.25, 0.55).
+fig_part(spider_step, p_femur_r2, 35, fill). fig_bend(spider_step, p_femur_r2, 39, 37, 45.5, 26, 52, 21, 1.7, 1.35).
+fig_part(spider_step, p_shin_r2, 37, join). fig_bend(spider_step, p_shin_r2, 52, 21, 59.25, 37, 61.5, 53, 1.25, 0.55).
+fig_part(spider_step, p_femur_l3, 20, fill). fig_bend(spider_step, p_femur_l3, 24, 32, 17, 19, 10, 12, 1.7, 1.35).
+fig_part(spider_step, p_shin_l3, 22, join). fig_bend(spider_step, p_shin_l3, 10, 12, 6.5, 28.5, 8, 45, 1.25, 0.55).
+fig_part(spider_step, p_femur_r4, 15, fill). fig_bend(spider_step, p_femur_r4, 39, 27, 43, 11.5, 47, 2, 1.7, 1.35).
+fig_part(spider_step, p_shin_r4, 17, join). fig_bend(spider_step, p_shin_r4, 47, 2, 52, 12, 52, 22, 1.25, 0.55).

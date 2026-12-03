@@ -1,0 +1,12 @@
+lp_oath_help ally
+lp_fight_what_happened ally fight part
+lp_fight_losing ally fight part
+lp_player_why_help ally fight part
+lp_fight_tactics ally fight
+lf_now_run fight ally
+lf_now_hurry fight ally
+lf_hurt_heal_me ally fight
+lf_hurt_potion_for_me ally fight
+lt_soc_sorry_hit fight ally
+lt_pl_q_remember ally part
+lt_soc_good_night ally

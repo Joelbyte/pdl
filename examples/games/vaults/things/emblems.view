@@ -1,0 +1,143 @@
+% things/emblems.view - the gifts' emblems as figures (pdl/views/figure.view): one for each gift
+% offered at a new level (emblem/2 in vaults.view), and the level's star. Grid 64, y down; each a
+% bold Game & Watch icon, centred, filling the box, to read at 20-30 px: a few solid segments, the
+% details cut out of them, separate things apart by the gap.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- em_might
+% heavier blows: a clenched fist seen from the front, knuckles up - four fingers parted by cuts,
+% the thumb folded across them (a segment of its own), a cuffed wrist below
+fig_grid(em_might, 64).
+fig_part(em_might, fist, 10, fill). fig_round(em_might, fist, 2).
+    fig_pt(em_might, fist, 0, 12, 15). fig_pt(em_might, fist, 1, 17, 8). fig_pt(em_might, fist, 2, 47, 8). fig_pt(em_might, fist, 3, 52, 15). fig_pt(em_might, fist, 4, 53, 32). fig_pt(em_might, fist, 5, 48, 44). fig_pt(em_might, fist, 6, 16, 44). fig_pt(em_might, fist, 7, 11, 32).
+fig_part(em_might, finger_1, 20, cut). fig_line(em_might, finger_1, 1.6). fig_pt(em_might, finger_1, 0, 21.5, 9). fig_pt(em_might, finger_1, 1, 21.5, 26).
+fig_part(em_might, finger_2, 30, cut). fig_line(em_might, finger_2, 1.6). fig_pt(em_might, finger_2, 0, 32, 9). fig_pt(em_might, finger_2, 1, 32, 26).
+fig_part(em_might, finger_3, 40, cut). fig_line(em_might, finger_3, 1.6). fig_pt(em_might, finger_3, 0, 42.5, 9). fig_pt(em_might, finger_3, 1, 42.5, 26).
+% the knuckles' row, the thumb across the curled fingers
+fig_part(em_might, knuckles, 50, cut). fig_line(em_might, knuckles, 1.2). fig_pt(em_might, knuckles, 0, 12, 17). fig_pt(em_might, knuckles, 1, 52, 17).
+fig_part(em_might, thumb, 60, fill). fig_limb(em_might, thumb, 14, 33, 40, 29, 5, 4.2, 0).
+fig_part(em_might, wrist, 70, fill). fig_limb(em_might, wrist, 32, 47.5, 32, 61, 8.5, 8, 0).
+fig_part(em_might, cuff, 80, cut). fig_line(em_might, cuff, 1.6). fig_pt(em_might, cuff, 0, 22, 53.5). fig_pt(em_might, cuff, 1, 42, 53.5).
+
+% ---------------------------------------------------------------- em_tough
+% toughness, hit points: a heart, a gleam cut in its left lobe and a cross (more life) in it
+fig_grid(em_tough, 64).
+fig_part(em_tough, lobe_l, 10, fill). fig_oval(em_tough, lobe_l, 20.5, 21, 13, 13).
+fig_part(em_tough, lobe_r, 20, join). fig_oval(em_tough, lobe_r, 43.5, 21, 13, 13).
+fig_part(em_tough, point, 30, join). fig_round(em_tough, point, 2).
+    fig_pt(em_tough, point, 0, 8, 25). fig_pt(em_tough, point, 1, 32, 20). fig_pt(em_tough, point, 2, 56, 25). fig_pt(em_tough, point, 3, 53, 36). fig_pt(em_tough, point, 4, 32, 60). fig_pt(em_tough, point, 5, 11, 36).
+fig_part(em_tough, gleam, 40, cut). fig_bend(em_tough, gleam, 12, 24, 12, 13, 22, 12, 1.4, 0.9).
+fig_part(em_tough, cross_h, 50, cut). fig_line(em_tough, cross_h, 4). fig_pt(em_tough, cross_h, 0, 24, 30). fig_pt(em_tough, cross_h, 1, 40, 30).
+fig_part(em_tough, cross_v, 60, cut). fig_line(em_tough, cross_v, 4). fig_pt(em_tough, cross_v, 0, 32, 22). fig_pt(em_tough, cross_v, 1, 32, 38).
+
+% ---------------------------------------------------------------- em_pull
+% cinder pull: an open hand, palm out, and three cinders drawn in to it from round about, each
+% with its streak behind it (thin, tapering away from the hand)
+fig_grid(em_pull, 64).
+fig_part(em_pull, palm, 10, fill). fig_round(em_pull, palm, 2).
+    fig_pt(em_pull, palm, 0, 21, 39). fig_pt(em_pull, palm, 1, 43, 39). fig_pt(em_pull, palm, 2, 45, 50). fig_pt(em_pull, palm, 3, 40, 59). fig_pt(em_pull, palm, 4, 24, 59). fig_pt(em_pull, palm, 5, 19, 50).
+fig_part(em_pull, finger_1, 20, join). fig_limb(em_pull, finger_1, 24.5, 42, 21, 26, 3, 2.7, 0).
+fig_part(em_pull, finger_2, 30, join). fig_limb(em_pull, finger_2, 29.5, 41, 28.5, 22.5, 3.1, 2.8, 0).
+fig_part(em_pull, finger_3, 40, join). fig_limb(em_pull, finger_3, 34.5, 41, 36, 23.5, 3, 2.7, 0).
+fig_part(em_pull, finger_4, 50, join). fig_limb(em_pull, finger_4, 39.5, 43, 43, 29, 2.7, 2.4, 0).
+fig_part(em_pull, thumb, 60, join). fig_limb(em_pull, thumb, 22, 52, 12.5, 43, 3.2, 2.8, 0).
+fig_part(em_pull, crease, 70, cut). fig_line(em_pull, crease, 1.2). fig_pt(em_pull, crease, 0, 24, 48). fig_pt(em_pull, crease, 1, 32, 51). fig_pt(em_pull, crease, 2, 40, 48).
+fig_part(em_pull, cinder_1, 80, fill). 
+    fig_pt(em_pull, cinder_1, 0, 6, 17.1). fig_pt(em_pull, cinder_1, 1, 12.4, 18.4). fig_pt(em_pull, cinder_1, 2, 13, 24.9). fig_pt(em_pull, cinder_1, 3, 6.6, 23.6).
+fig_part(em_pull, streak_1, 90, fill). fig_limb(em_pull, streak_1, 5, 16, -0.3, 10.1, 2, 0.5, 0).
+fig_part(em_pull, cinder_2, 100, fill). 
+    fig_pt(em_pull, cinder_2, 0, 32, 5.8). fig_pt(em_pull, cinder_2, 1, 35.9, 11). fig_pt(em_pull, cinder_2, 2, 32, 16.2). fig_pt(em_pull, cinder_2, 3, 28.1, 11).
+fig_part(em_pull, streak_2, 110, fill). fig_limb(em_pull, streak_2, 32, 4.3, 32, -3.7, 2, 0.5, 0).
+fig_part(em_pull, cinder_3, 120, fill). 
+    fig_pt(em_pull, cinder_3, 0, 58, 17.1). fig_pt(em_pull, cinder_3, 1, 57.4, 23.6). fig_pt(em_pull, cinder_3, 2, 51, 24.9). fig_pt(em_pull, cinder_3, 3, 51.6, 18.4).
+fig_part(em_pull, streak_3, 130, fill). fig_limb(em_pull, streak_3, 59, 16, 64.3, 10.1, 2, 0.5, 0).
+
+% ---------------------------------------------------------------- em_bulwark
+% the bulwark: a great heater shield, front on, filling the box - a rim and a band cut in it, two
+% rivets, a boss standing out of its middle (a segment of its own)
+fig_grid(em_bulwark, 64).
+fig_part(em_bulwark, shield, 10, fill). fig_round(em_bulwark, shield, 2).
+    fig_pt(em_bulwark, shield, 0, 7, 5). fig_pt(em_bulwark, shield, 1, 32, 8.5). fig_pt(em_bulwark, shield, 2, 57, 5). fig_pt(em_bulwark, shield, 3, 56, 30). fig_pt(em_bulwark, shield, 4, 47, 48). fig_pt(em_bulwark, shield, 5, 32, 61). fig_pt(em_bulwark, shield, 6, 17, 48). fig_pt(em_bulwark, shield, 7, 8, 30).
+fig_part(em_bulwark, rim, 20, cut). fig_line(em_bulwark, rim, 1.4).
+    fig_pt(em_bulwark, rim, 0, 12, 10.5). fig_pt(em_bulwark, rim, 1, 32, 13.5). fig_pt(em_bulwark, rim, 2, 52, 10.5). fig_pt(em_bulwark, rim, 3, 51.5, 30). fig_pt(em_bulwark, rim, 4, 43.5, 45). fig_pt(em_bulwark, rim, 5, 32, 55.5). fig_pt(em_bulwark, rim, 6, 20.5, 45). fig_pt(em_bulwark, rim, 7, 12.5, 30). fig_pt(em_bulwark, rim, 8, 12, 10.5).
+fig_part(em_bulwark, band, 30, cut). fig_line(em_bulwark, band, 1.4). fig_pt(em_bulwark, band, 0, 32, 14). fig_pt(em_bulwark, band, 1, 32, 55).
+fig_part(em_bulwark, rivet_l, 40, cut). fig_oval(em_bulwark, rivet_l, 18, 18, 1.8, 1.8).
+fig_part(em_bulwark, rivet_r, 50, cut). fig_oval(em_bulwark, rivet_r, 46, 18, 1.8, 1.8).
+fig_part(em_bulwark, boss, 60, fill). fig_oval(em_bulwark, boss, 32, 30, 7.5, 7.5).
+fig_part(em_bulwark, boss_eye, 70, cut). fig_oval(em_bulwark, boss_eye, 32, 30, 2.2, 2.2).
+
+% ---------------------------------------------------------------- em_slam
+% shield slam: a smaller shield tipped forward, driven to the right, speed lines behind it and
+% the blow's burst before it - five tapering rays from where it strikes
+fig_grid(em_slam, 64).
+fig_part(em_slam, shield, 10, fill). fig_round(em_slam, shield, 2).
+    fig_pt(em_slam, shield, 0, 18.5, 7.4). fig_pt(em_slam, shield, 1, 32, 14.5). fig_pt(em_slam, shield, 2, 47.1, 16.7). fig_pt(em_slam, shield, 3, 41, 33.7). fig_pt(em_slam, shield, 4, 31.8, 44.3). fig_pt(em_slam, shield, 5, 20.1, 51.1). fig_pt(em_slam, shield, 6, 14.7, 38.8). fig_pt(em_slam, shield, 7, 13.4, 24.7).
+fig_part(em_slam, rim, 20, cut). fig_line(em_slam, rim, 1.2).
+    fig_pt(em_slam, rim, 0, 20.5, 12.8). fig_pt(em_slam, rim, 1, 30.8, 18.3). fig_pt(em_slam, rim, 2, 42.3, 19.9). fig_pt(em_slam, rim, 3, 37.7, 32.6). fig_pt(em_slam, rim, 4, 30.2, 41.2). fig_pt(em_slam, rim, 5, 21.7, 46.3). fig_pt(em_slam, rim, 6, 17.8, 37.2). fig_pt(em_slam, rim, 7, 16.8, 25.8). fig_pt(em_slam, rim, 8, 20.5, 12.8).
+fig_part(em_slam, boss, 30, fill). fig_oval(em_slam, boss, 27.2, 29.2, 4.6, 4.6).
+fig_part(em_slam, speed_1, 40, fill). fig_line(em_slam, speed_1, 1.6). fig_pt(em_slam, speed_1, 0, 1.5, 22). fig_pt(em_slam, speed_1, 1, 6.7, 21).
+fig_part(em_slam, speed_2, 50, fill). fig_line(em_slam, speed_2, 1.6). fig_pt(em_slam, speed_2, 0, 1.5, 35). fig_pt(em_slam, speed_2, 1, 8, 34).
+fig_part(em_slam, speed_3, 60, fill). fig_line(em_slam, speed_3, 1.6). fig_pt(em_slam, speed_3, 0, 1.5, 48). fig_pt(em_slam, speed_3, 1, 6.7, 47).
+fig_part(em_slam, ray_1, 70, fill). fig_limb(em_slam, ray_1, 47, 30.1, 51.5, 13, 2.6, 0.6, 0).
+fig_part(em_slam, ray_2, 80, fill). fig_limb(em_slam, ray_2, 48.5, 31.6, 59.1, 21.2, 2.6, 0.6, 0).
+fig_part(em_slam, ray_3, 90, fill). fig_limb(em_slam, ray_3, 49, 34, 64, 34, 2.6, 0.6, 0).
+fig_part(em_slam, ray_4, 100, fill). fig_limb(em_slam, ray_4, 48.5, 36.4, 59.1, 46.8, 2.6, 0.6, 0).
+fig_part(em_slam, ray_5, 110, fill). fig_limb(em_slam, ray_5, 47, 37.9, 51.5, 55, 2.6, 0.6, 0).
+
+% ---------------------------------------------------------------- em_whirl
+% fury, the whirlwind: an axe swung round, tipped on its side in the middle, and its sweep - three
+% arcs circling it, each thick at its leading end and thinning behind (turning clockwise)
+fig_grid(em_whirl, 64).
+fig_part(em_whirl, haft, 10, fill). fig_line(em_whirl, haft, 4). fig_pt(em_whirl, haft, 0, 18.5, 48.1). fig_pt(em_whirl, haft, 1, 42.9, 19).
+fig_part(em_whirl, head, 20, join). fig_round(em_whirl, head, 1).
+    fig_pt(em_whirl, head, 0, 44.3, 14.9). fig_pt(em_whirl, head, 1, 47.3, 20). fig_pt(em_whirl, head, 2, 56.5, 19.9). fig_pt(em_whirl, head, 3, 52.1, 30.6). fig_pt(em_whirl, head, 4, 42.4, 36.8). fig_pt(em_whirl, head, 5, 40.8, 27.7). fig_pt(em_whirl, head, 6, 35.7, 25.3).
+fig_part(em_whirl, spike, 30, join). fig_pt(em_whirl, spike, 0, 42.5, 18). fig_pt(em_whirl, spike, 1, 35.2, 15.8). fig_pt(em_whirl, spike, 2, 38.3, 22.9).
+fig_part(em_whirl, edge, 40, cut). fig_line(em_whirl, edge, 1.1). fig_pt(em_whirl, edge, 0, 53.3, 22.5). fig_pt(em_whirl, edge, 1, 50.3, 29.1). fig_pt(em_whirl, edge, 2, 44.3, 33.2).
+fig_part(em_whirl, grip, 50, cut). fig_line(em_whirl, grip, 1). fig_pt(em_whirl, grip, 0, 21.1, 41.1). fig_pt(em_whirl, grip, 1, 24.9, 44.3).
+fig_part(em_whirl, sweep_1, 60, fill). fig_bend(em_whirl, sweep_1, 58.6, 39.1, 62.7, 12.4, 36.8, 4.9, 0.7, 4.2).
+fig_part(em_whirl, sweep_2, 70, fill). fig_bend(em_whirl, sweep_2, 12.6, 51.4, 33.6, 68.4, 53.1, 49.7, 0.7, 4.2).
+fig_part(em_whirl, sweep_3, 80, fill). fig_bend(em_whirl, sweep_3, 24.9, 5.4, -0.3, 15.2, 6.2, 41.4, 0.7, 4.2).
+
+% ---------------------------------------------------------------- em_thirst
+% bloodthirst: two fangs hanging from an upper jaw, and a drop of blood falling between them, a
+% gleam cut in the drop
+fig_grid(em_thirst, 64).
+fig_part(em_thirst, jaw, 10, fill). fig_bend(em_thirst, jaw, 6, 8, 32, 22, 58, 8, 4, 4).
+fig_part(em_thirst, fang_l, 20, join). fig_bend(em_thirst, fang_l, 17.5, 13, 18, 26, 25, 37, 4.6, 0.4).
+fig_part(em_thirst, fang_r, 30, join). fig_bend(em_thirst, fang_r, 46.5, 13, 46, 26, 39, 37, 4.6, 0.4).
+fig_part(em_thirst, drop, 40, fill). fig_oval(em_thirst, drop, 32, 50, 10, 10).
+fig_part(em_thirst, drop_top, 50, join). fig_pt(em_thirst, drop_top, 0, 32, 27). fig_pt(em_thirst, drop_top, 1, 41.5, 47). fig_pt(em_thirst, drop_top, 2, 22.5, 47).
+fig_part(em_thirst, gleam, 60, cut). fig_bend(em_thirst, gleam, 26, 48, 25.5, 54, 30, 56.5, 1.2, 0.8).
+
+% ---------------------------------------------------------------- em_well
+% the deep well: a well - its pitched roof, two posts and the winch's bar, the bucket on its rope
+% and the stone curb below, its courses cut in
+fig_grid(em_well, 64).
+fig_part(em_well, roof, 10, fill). fig_pt(em_well, roof, 0, 4, 18). fig_pt(em_well, roof, 1, 32, 3). fig_pt(em_well, roof, 2, 60, 18).
+fig_part(em_well, shingle, 20, cut). fig_line(em_well, shingle, 1.3). fig_pt(em_well, shingle, 0, 16, 14.5). fig_pt(em_well, shingle, 1, 32, 7). fig_pt(em_well, shingle, 2, 48, 14.5).
+fig_part(em_well, post_l, 30, fill). fig_limb(em_well, post_l, 13, 20, 13, 40, 2.6, 2.6, 0).
+fig_part(em_well, post_r, 40, fill). fig_limb(em_well, post_r, 51, 20, 51, 40, 2.6, 2.6, 0).
+fig_part(em_well, bar, 50, fill). fig_limb(em_well, bar, 16.5, 24, 47.5, 24, 1.6, 1.6, 0).
+fig_part(em_well, rope, 60, fill). fig_line(em_well, rope, 1). fig_pt(em_well, rope, 0, 32, 26). fig_pt(em_well, rope, 1, 32, 30).
+fig_part(em_well, bucket, 70, fill). fig_round(em_well, bucket, 1).
+    fig_pt(em_well, bucket, 0, 25, 30.5). fig_pt(em_well, bucket, 1, 39, 30.5). fig_pt(em_well, bucket, 2, 37.5, 38.5). fig_pt(em_well, bucket, 3, 26.5, 38.5).
+fig_part(em_well, curb, 80, fill). fig_round(em_well, curb, 1).
+    fig_pt(em_well, curb, 0, 5, 42). fig_pt(em_well, curb, 1, 59, 42). fig_pt(em_well, curb, 2, 59, 46). fig_pt(em_well, curb, 3, 56, 61). fig_pt(em_well, curb, 4, 8, 61). fig_pt(em_well, curb, 5, 5, 46).
+fig_part(em_well, course_1, 90, cut). fig_line(em_well, course_1, 1.4). fig_pt(em_well, course_1, 0, 5, 47). fig_pt(em_well, course_1, 1, 59, 47).
+fig_part(em_well, course_2, 100, cut). fig_line(em_well, course_2, 1.4). fig_pt(em_well, course_2, 0, 7, 54). fig_pt(em_well, course_2, 1, 57, 54).
+fig_part(em_well, joint_1, 110, cut). fig_line(em_well, joint_1, 1.4). fig_pt(em_well, joint_1, 0, 20, 47). fig_pt(em_well, joint_1, 1, 20, 54).
+fig_part(em_well, joint_2, 120, cut). fig_line(em_well, joint_2, 1.4). fig_pt(em_well, joint_2, 0, 32, 42). fig_pt(em_well, joint_2, 1, 32, 47).
+fig_part(em_well, joint_3, 130, cut). fig_line(em_well, joint_3, 1.4). fig_pt(em_well, joint_3, 0, 44, 47). fig_pt(em_well, joint_3, 1, 44, 54).
+fig_part(em_well, joint_4, 140, cut). fig_line(em_well, joint_4, 1.4). fig_pt(em_well, joint_4, 0, 26, 54). fig_pt(em_well, joint_4, 1, 26, 61).
+fig_part(em_well, joint_5, 150, cut). fig_line(em_well, joint_5, 1.4). fig_pt(em_well, joint_5, 0, 38, 54). fig_pt(em_well, joint_5, 1, 38, 61).
+
+% ---------------------------------------------------------------- em_level
+% a new level: a five-pointed star, bevelled - cuts from its heart to each inner corner
+fig_grid(em_level, 64).
+fig_part(em_level, star, 10, fill). 
+    fig_pt(em_level, star, 0, 32, 3). fig_pt(em_level, star, 1, 39.3, 23.9). fig_pt(em_level, star, 2, 61.5, 24.4). fig_pt(em_level, star, 3, 43.9, 37.9). fig_pt(em_level, star, 4, 50.2, 59.1). fig_pt(em_level, star, 5, 32, 46.5). fig_pt(em_level, star, 6, 13.8, 59.1). fig_pt(em_level, star, 7, 20.1, 37.9). fig_pt(em_level, star, 8, 2.5, 24.4). fig_pt(em_level, star, 9, 24.7, 23.9).
+fig_part(em_level, facet_1, 20, cut). fig_line(em_level, facet_1, 1.3). fig_pt(em_level, facet_1, 0, 32, 34). fig_pt(em_level, facet_1, 1, 39.3, 23.9).
+fig_part(em_level, facet_2, 30, cut). fig_line(em_level, facet_2, 1.3). fig_pt(em_level, facet_2, 0, 32, 34). fig_pt(em_level, facet_2, 1, 43.9, 37.9).
+fig_part(em_level, facet_3, 40, cut). fig_line(em_level, facet_3, 1.3). fig_pt(em_level, facet_3, 0, 32, 34). fig_pt(em_level, facet_3, 1, 32, 46.5).
+fig_part(em_level, facet_4, 50, cut). fig_line(em_level, facet_4, 1.3). fig_pt(em_level, facet_4, 0, 32, 34). fig_pt(em_level, facet_4, 1, 20.1, 37.9).
+fig_part(em_level, facet_5, 60, cut). fig_line(em_level, facet_5, 1.3). fig_pt(em_level, facet_5, 0, 32, 34). fig_pt(em_level, facet_5, 1, 24.7, 23.9).

@@ -1,0 +1,1930 @@
+{
+ "character": "lydia",
+ "self": "lydia",
+ "topics": {
+  "self": "lydia",
+  "name": "ship_lydia",
+  "treasure": "rain_bell",
+  "oath": "twin_stick",
+  "homeland": "oshiren",
+  "sea": "sea",
+  "lord": "ensai",
+  "teacher": "hoyu",
+  "sword": "swords",
+  "shuriken": "star",
+  "stance": "still_water",
+  "brannoc": "brannoc",
+  "corwin": "corwin",
+  "warden": "warden",
+  "ember": "ember",
+  "vaults": "vaults",
+  "hathe": "hathe",
+  "kobold": "kobold",
+  "spider": "spider",
+  "rat": "rat",
+  "stairs": "stairs",
+  "family": "lydia_mother",
+  "face": "lydia_mask"
+ },
+ "knows": [
+  {
+   "rec": "bell_looks",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "The bell is bronze. The size of a lantern. Green with age. Raindrops cast on it, and one heron.",
+    "A bell like a lantern of bronze, green now. Rain falling down its sides. A heron among the drops.",
+    "Old bronze, gone green. Raindrops and a heron. I have never seen the bell. I know it anyway."
+   ]
+  },
+  {
+   "rec": "bell_in_shrine",
+   "how": "told:ensai",
+   "needs": {},
+   "tell": [
+    "Three hundred years the bell hung in the shrine above my lord's valley.",
+    "The bell hung in the shrine, above Lord Ensai's valley. Three centuries. Then it did not.",
+    "House Ensai kept the bell in the shrine for three hundred years. My lord's grandfather lost it."
+   ]
+  },
+  {
+   "rec": "bell_rain",
+   "how": "told:ensai",
+   "needs": {},
+   "tell": [
+    "The bell was rung once each spring, at planting. A soft rain followed. Every year.",
+    "One ring of the bell at planting. Then rain, gentle, on the terraces. That was its whole work.",
+    "Spring, planting, one stroke of the bell. The rain came after. The valley lived by it."
+   ]
+  },
+  {
+   "rec": "bell_cools",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "They say the bell's ring cools whatever it falls on. Fever. Anger. Fire. They say.",
+    "Old wives say the bell cools fever, and tempers, and flame. I need it to cool one thing only.",
+    "A cooling bell, the stories say. Fever, anger, fire. Lord Hathe believed the last."
+   ]
+  },
+  {
+   "rec": "bell_stolen",
+   "how": "heard",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "A steward named Gensa stole it. Fifty-eight years ago. A faithless man.",
+    "Gensa. A steward of the house. He took the bell from the shrine and ran.",
+    "Stolen by the one paid to guard it. Gensa. Before I was born."
+   ]
+  },
+  {
+   "rec": "gensa_sold_bell",
+   "how": "found",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "Gensa sold it to merchants sailing west. The harbour records say so.",
+    "He sold it to western traders. It is written in the harbour books. I read them all.",
+    "Sold to a ship bound west. I found the line in the records. One line."
+   ]
+  },
+  {
+   "rec": "bell_loss",
+   "how": "seen",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "Thin harvests, more springs than not. Three generations of shame for the house.",
+    "Since the theft, the rain comes late or not at all. The house carries the shame.",
+    "The valley is thinner every year. My lord's house bows lower. I have watched it."
+   ]
+  },
+  {
+   "rec": "harbour_records",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "A season in the harbour records. Dust, ink, and a thief's trail fifty years cold.",
+    "I spent a season reading harbour books. Gensa's trail led west.",
+    "Ledgers, a whole season of them. I followed Gensa to the western merchants."
+   ]
+  },
+  {
+   "rec": "year_at_sea",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "A year at sea. Two storms. We will not discuss the rest.",
+    "A year on a merchant ship. Two storms. I was not a good sailor.",
+    "The sea, a year of it. Two storms. Ask me nothing about my stomach."
+   ]
+  },
+  {
+   "rec": "western_coasts",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Half a year on the western coasts, asking after a bronze bell with a heron on it.",
+    "Port after port. A bronze bell, a heron. Most laughed. One did not.",
+    "Six months asking the same question in harbours. Bell. Bronze. Heron."
+   ]
+  },
+  {
+   "rec": "ledger_found",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "An old trader's ledger in Saltmere gave me a name. Hathe, a lord of the silver hills.",
+    "In Saltmere, an old ledger. One name in it: Hathe. That was enough.",
+    "A trader's book, older than the trader's grandson. It said Hathe. I came."
+   ]
+  },
+  {
+   "rec": "hathe_bought_bell",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "Lord Hathe bought it from foreign traders, in his last weeks. The ledger says so.",
+    "The traders sold it to Hathe. A strange bell, the ledger says. Not so strange to me.",
+    "Bought by the lord of this keep, near his end. Bought, not stolen. Still not his."
+   ]
+  },
+  {
+   "rec": "hathe_hoped_cool",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "He hoped its ring would cool the ember, so his miners could dig past it.",
+    "The deep grew too hot. He thought the bell would cool it. A bell for rain, used on a fire.",
+    "He wanted the ember cooled, to dig past it for silver. So he bought a cooling bell."
+   ]
+  },
+  {
+   "rec": "hathe_carried_bell",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "He carried it down himself. The herb-wife sings of it.",
+    "Lord Hathe took the bell down with his own hands. The bell that went down singing.",
+    "Carried down by the lord of the keep. The songs in Hollin remember."
+   ]
+  },
+  {
+   "rec": "miners_heard_bell",
+   "how": "told:herbwife",
+   "needs": {},
+   "tell": [
+    "The day he vanished, the miners heard it ringing far below. Then it stopped.",
+    "Ringing, far down. Then silence. That is the last of it in the songs.",
+    "They heard the bell below them, the day he went down. Then nothing. Nothing since."
+   ]
+  },
+  {
+   "rec": "song_bell",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "The herb-wife has an old song. The bell that went down singing.",
+    "In Hollin they sing of a bell that went down singing. I heard it at the inn. I listened twice.",
+    "A song about Lord Hathe and a singing bell. Songs are maps, if you listen."
+   ]
+  },
+  {
+   "rec": "corwin_heard_bell",
+   "how": "told:brannoc",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "Corwin swore he heard a bell on the fifth level. Faint and sweet. Under the warden's hall.",
+    "Brannoc's brother heard a bell, deep down. Brannoc told me. He has told no one else.",
+    "A bell, under the warden's hall. Corwin heard it. Brannoc kept that a long time."
+   ]
+  },
+  {
+   "rec": "bell_was_heat",
+   "how": "told:brannoc",
+   "needs": {
+    "trust": 2,
+    "told": [
+     "corwin_heard_bell"
+    ]
+   },
+   "tell": [
+    "Brannoc put it down to the heat. He may be right. I hope not.",
+    "Brannoc thinks it was the heat talking. He does not believe that either.",
+    "The heat, Brannoc says. Heat does not ring."
+   ]
+  },
+  {
+   "rec": "bell_near_warden",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Near the warden's hall, I think. Among what it keeps.",
+    "Deep. Near the warden. It keeps what comes down. The bell came down.",
+    "I think it lies by the warden's hall. I mean to look without being seen."
+   ]
+  },
+  {
+   "rec": "bell_where_unknown",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Where exactly, I do not know. Somewhere below. That is enough to start.",
+    "No one knows the place. I will learn it the hard way.",
+    "Exactly where, no one can say. Not Brannoc. Not the songs. I will find it."
+   ]
+  },
+  {
+   "rec": "lydia_wants_only_bell",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Only the bell. Not the ember. Not gold. Not Brannoc's jar.",
+    "Take the gold. Take the jar. I want the bell, nothing else.",
+    "The bell is not treasure. It is a debt. I take only that."
+   ]
+  },
+  {
+   "rec": "hathe_bought_not_his",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "He bought what was not his to buy, and took it where no one could follow. I am following.",
+    "Lord Hathe bought stolen goods and walked them into the dark. I follow.",
+    "Not his to buy. Not his to carry down. I have come for it."
+   ]
+  },
+  {
+   "rec": "lydia_hunts_bell",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I hunt one thing down here. The Rain Bell.",
+    "One treasure. The Rain Bell. Everything else can stay.",
+    "The Rain Bell. That is why I am here. Only that."
+   ]
+  },
+  {
+   "rec": "lydia_last_quest",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "This is my last road. Without the bell, I die.",
+    "No bell, no life. It is that plain.",
+    "If I go home empty, I do not go home. I do not go anywhere."
+   ]
+  },
+  {
+   "rec": "ensai_torn",
+   "how": "seen",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "My lord would not break the law. He would not lose me without a fight either.",
+    "He was caught between the law and his best sword. He chose both, in a way.",
+    "A fair man in a hard place. He would not break the law. He would not let go."
+   ]
+  },
+  {
+   "rec": "ensai_invoked",
+   "how": "seen",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "He invoked the Long Incense. An old custom. The condemned swear their life to a great deed.",
+    "The Long Incense. One who is condemned swears to a deed, and the debt is paid by it.",
+    "My lord found an older custom than the law. A deed for a life. This deed."
+   ]
+  },
+  {
+   "rec": "incense_lit",
+   "how": "seen",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "The priests lit a stick of incense, to burn three years. My life is bound to it.",
+    "Three years of incense, in the shrine. My life burns with it.",
+    "A stick lit at the shrine. Three years long. I watched them light it."
+   ]
+  },
+  {
+   "rec": "twin_stick_belt",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "Its twin rides at my belt, in this black case. Cut from the same stick.",
+    "This case. Inside, the twin of the stick that burns at home.",
+    "Black lacquer, at my belt. The other half of the incense."
+   ]
+  },
+  {
+   "rec": "twin_shortens",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "The twin does not burn. It only grows shorter, as its sister burns at home.",
+    "No smoke, no flame. It shrinks. I check it every morning.",
+    "It does not burn. It shortens. I know how much is left."
+   ]
+  },
+  {
+   "rec": "bell_over_stick",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "If the bell rings over the twin before it is gone, both go out with honour. I keep my name.",
+    "Ring the bell over the stick in time, and the sentence lifts. Name, swords, all kept.",
+    "One ring over the incense. That is the whole deed. Getting there is the rest."
+   ]
+  },
+  {
+   "rec": "stick_runs_out",
+   "how": "own",
+   "needs": {
+    "trust": 4
+   },
+   "tell": [
+    "If it runs out first, my life goes with it. Wherever I stand.",
+    "When the stick is gone, so am I. Here, at sea, anywhere.",
+    "The stick ends. I end. The place does not matter."
+   ]
+  },
+  {
+   "rec": "stick_midwinter",
+   "how": "own",
+   "needs": {
+    "trust": 4
+   },
+   "tell": [
+    "Midwinter. Forty days, perhaps. It is late autumn.",
+    "It runs out at midwinter. Count forty days. I do.",
+    "Forty days, more or less. Then midwinter."
+   ]
+  },
+  {
+   "rec": "lydia_desperate",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I do not waste time. I do not rush either. A samurai who dies on the second level rings no bells.",
+    "Haste kills. I have little time and none to throw away on a careless death.",
+    "Fast is not the same as quick. I am in a hurry. I am careful about it."
+   ]
+  },
+  {
+   "rec": "kaido_grudge",
+   "how": "own",
+   "needs": {
+    "trust": 3,
+    "told": [
+     "beat_kaido"
+    ]
+   },
+   "tell": [
+    "Kaido Sen never forgave me that bout.",
+    "A rival. Kaido. He lost to me at eighteen and kept the loss ten years.",
+    "Kaido Sen. He nursed a defeat a long time."
+   ]
+  },
+  {
+   "rec": "kaido_truth",
+   "how": "own",
+   "needs": {
+    "trust": 4,
+    "told": [
+     "kaido_grudge"
+    ]
+   },
+   "tell": [
+    "He told the truth. I wish he had told it to me first.",
+    "Kaido told the court a true thing. I would rather he had said it to my face.",
+    "The truth, yes. Told to the wrong people, first."
+   ]
+  },
+  {
+   "rec": "lydia_on_ensai",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "I do not resent my lord. I do not entirely forgive the law.",
+    "He gave me a long road. The law gave me a short one. I forgive one of them.",
+    "My lord, no grudge. The law, some."
+   ]
+  },
+  {
+   "rec": "kind_lord",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "A kind lord gives you a long road.",
+    "Some lords give you an end. Mine gave me a road. A long one.",
+    "Kindness, from a lord, looks like distance. I am grateful."
+   ]
+  },
+  {
+   "rec": "oshiren_laws",
+   "how": "own",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "Our laws are very old. Not always kind.",
+    "Old laws. Older than kindness, some of them.",
+    "The laws at home are old stone. Some of it is sharp."
+   ]
+  },
+  {
+   "rec": "ensai_who",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Lord Ensai. A fair man in a hard place. His valley lies below the shrine.",
+    "My lord. Fair. The valley below the shrine is his.",
+    "Ensai. Fair, and burdened. A good man to serve."
+   ]
+  },
+  {
+   "rec": "lydia_served_ensai",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I served him ten years. He trusted me with the shrine watch.",
+    "Ten years in his service. The shrine watch was mine.",
+    "Ten years. The shrine was in my keeping. The bell was long gone by then."
+   ]
+  },
+  {
+   "rec": "saved_daughter",
+   "how": "own",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "I saved his daughter at the river bridge. Once. It was enough.",
+    "His daughter, at the river bridge. I was there in time.",
+    "The river bridge. His daughter lived. That is all of it."
+   ]
+  },
+  {
+   "rec": "swords_given",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Lord Ensai gave me the swords with his own hands.",
+    "From his hands to mine. Both swords.",
+    "He gave them himself, after the trials. I have not put them down since."
+   ]
+  },
+  {
+   "rec": "autumn_trials",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "At eighteen, at the autumn trials, I cut seven maple leaves before they touched the pond.",
+    "Seven falling leaves. Seven cuts. None reached the water.",
+    "The autumn trials. Maple leaves over the pond. I cut seven."
+   ]
+  },
+  {
+   "rec": "beat_kaido",
+   "how": "own",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "In the final bout I let Kaido Sen strike first, and turned the blow. Still Water.",
+    "Kaido struck. I did not move until I had to. Then it was over.",
+    "My first Still Water before a lord. Kaido Sen learned it the hard way."
+   ]
+  },
+  {
+   "rec": "hoyu_who",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Master Hoyu. Old, half deaf, never wrong. Fond of plums. A small school on Mount Ushen.",
+    "Hoyu keeps a school high on Mount Ushen. He hears nothing and misses nothing.",
+    "An old swordmaster on a mountain. Half deaf. Never wrong. Plums in every pocket."
+   ]
+  },
+  {
+   "rec": "hoyu_taught_wait",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "He taught me to wait. Stand still while others rush. Let the blow come, and turn it.",
+    "Waiting. That was his whole lesson. Seven years of it.",
+    "Others rush. I stand. Hoyu taught me that."
+   ]
+  },
+  {
+   "rec": "hoyu_old",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "He is very old now. I hope he lives to hear the bell.",
+    "Very old. I would like him to hear it ring. He would say I was late.",
+    "If the bell rings in time, I want him alive to complain about my footwork."
+   ]
+  },
+  {
+   "rec": "hoyu_sword_asks",
+   "how": "told:hoyu",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "The sword does not ask who holds it. Neither did Master Hoyu.",
+    "Hoyu said: the sword does not ask who holds it. Neither will I. He never did.",
+    "The sword does not ask. He did not either. Why do you?"
+   ]
+  },
+  {
+   "rec": "hoyu_one_star",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "One star. Master Hoyu's gift. One and no more.",
+    "He gave me a single star. Only one.",
+    "One iron star, from Hoyu. I have never wanted a second."
+   ]
+  },
+  {
+   "rec": "hoyu_star_saying",
+   "how": "told:hoyu",
+   "needs": {},
+   "tell": [
+    "One is enough, if you never leave it behind. A second only teaches you to throw without thinking.",
+    "Hoyu said a second star teaches carelessness. One, and walk.",
+    "One star, and the walk to fetch it. The walk is the lesson."
+   ]
+  },
+  {
+   "rec": "lydia_swords",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Heron is the long one. Wren, the short. Both earned. Neither for sale.",
+    "Heron and Wren. I cut with Heron. Neither is for sale.",
+    "Two swords. Heron, Wren. Earned, both."
+   ]
+  },
+  {
+   "rec": "star_fetch",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "It always comes back to me. I see to that.",
+    "Thrown once, fetched once. Then thrown again.",
+    "The star goes out. I go after it. That is the rhythm."
+   ]
+  },
+  {
+   "rec": "still_water_what",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Still Water. I stand. It strikes. I turn the blow aside and answer.",
+    "I stand quite still in guard. A blow that would land, I turn. Then I cut.",
+    "My own stance. Stillness, a turned blow, a cut back. Patience is a blade too."
+   ]
+  },
+  {
+   "rec": "still_water_saying",
+   "how": "told:hoyu",
+   "needs": {},
+   "tell": [
+    "Still water shows the blade that strikes it. Hoyu's words.",
+    "Hoyu said still water shows the blade. I have found it true.",
+    "Be still, and the blade shows itself. My master's saying."
+   ]
+  },
+  {
+   "rec": "lydia_waits",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I would rather wait for a foe to come into reach than chase one into the open.",
+    "Let them come to me. Chasing is how the brave die.",
+    "I wait. They come. That is my whole plan, most days."
+   ]
+  },
+  {
+   "rec": "lydia_tactics",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The star at range. Heron up close. Still Water when something comes in.",
+    "Throw, cut, stand. In that order, most of the time.",
+    "Star for the far ones. Heron for the near. Stillness for the bold."
+   ]
+  },
+  {
+   "rec": "oshiren_where",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Oshiren. Far east. A year's sailing. Islands in the mist.",
+    "A year east by sea. Mist-wrapped islands. Home.",
+    "Far to the east, across a year of water. Oshiren."
+   ]
+  },
+  {
+   "rec": "oshiren_looks",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Green islands. Cedar forests. Rice terraces. Grey mist in the mornings, and smoky tea.",
+    "Cedar, rice, mist. We drink smoky green tea and write with brushes.",
+    "Terraced valleys, cedar on the hills, mist every morning. I miss the tea."
+   ]
+  },
+  {
+   "rec": "oshiren_seasons",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "We count seasons by the trees. Plum, then cherry, then red maples, then snow.",
+    "Plum, cherry, maple, snow. That is our year.",
+    "The plums flower first. I mean to see them again."
+   ]
+  },
+  {
+   "rec": "oshiren_lords",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Our lords live in wooden castles above their valleys. Their samurai carry two swords.",
+    "Wooden castles, high over the rice. Two swords mark the samurai.",
+    "Lords above, valleys below, two swords between."
+   ]
+  },
+  {
+   "rec": "lydia_mother_what",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "My mother writes. The letters are slow. So are my answers. I send one each spring.",
+    "A widow, in the valley. She writes slowly. I write once a year.",
+    "My mother still lives in the valley. No brothers, no sisters. Just her letters."
+   ]
+  },
+  {
+   "rec": "mother_marriage",
+   "how": "own",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "My mother wanted me to marry into a rice merchant's family. We are both still disappointed.",
+    "A rice merchant's family, she hoped. It did not happen. We are both disappointed.",
+    "Marriage. My mother had plans. The plans had rice in them. Neither of us got our way."
+   ]
+  },
+  {
+   "rec": "father_died",
+   "how": "own",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "My father served House Ensai. He died when I was small. His place in the hall was empty. Someone had to keep it warm. I did.",
+    "A retainer of the house. Dead when I was small. I kept his place warm.",
+    "He died early. The hall kept his place for whoever would fill it. I did."
+   ]
+  },
+  {
+   "rec": "lydia_true_names",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "At home I wore two names. One for the hall. One for my mother's letters.",
+    "... Two names. The hall's, and my mother's. This one is for the road.",
+    "My mother uses one name. The hall used another. The ship gave me a third."
+   ]
+  },
+  {
+   "rec": "name_from_ship",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Lydia was the name of the ship that brought me. It suits me. Ships do not explain themselves.",
+    "A merchant ship out of Saltmere. The Lydia. I took the name off her.",
+    "The ship that carried me west was the Lydia. Now I am."
+   ]
+  },
+  {
+   "rec": "crew_named",
+   "how": "own",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "The crew could not say my name. So they called me by the ship's. It stuck.",
+    "Sailors and foreign names. They gave up and used the ship's.",
+    "My hall name tied their tongues. They called me Lydia instead."
+   ]
+  },
+  {
+   "rec": "lydia_kept_name",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I kept it gladly. A ship's name belongs to no one, and asks no questions.",
+    "A good name. It belongs to nobody. It asks nothing.",
+    "Ships do not explain themselves. Neither do I. The name fits."
+   ]
+  },
+  {
+   "rec": "lydia_build",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "My mask hides my mouth. That is its kindness.",
+    "Cloth, wound tight. It keeps out dust and questions. Most of both.",
+    "A mask, a headband, two eyes. That is all of me you need."
+   ]
+  },
+  {
+   "rec": "lydia_armour_looks",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Lacquered plates, laced in blue. The blue of House Ensai. Faded now.",
+    "The cord is House Ensai's blue. A year of salt has faded it.",
+    "Dark armour, blue cord. My lord's colour."
+   ]
+  },
+  {
+   "rec": "lydia_gear",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Two swords at the left hip. One star at the right. The case at my belt. Western boots.",
+    "Swords, star, case, boots. The boots are new. Western. They pinch.",
+    "All I carry, you can see. Except what is in the case."
+   ]
+  },
+  {
+   "rec": "buckle_made",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The smith in Hollin made a buckle for my boot. He would not take payment.",
+    "Garrow. He mended my boot and refused my coin.",
+    "A new buckle, from the smith in Hollin. Free. I owe him."
+   ]
+  },
+  {
+   "rec": "buckle_why",
+   "how": "told:smith",
+   "needs": {},
+   "tell": [
+    "He said anyone walking toward the keep needs their coin more than he does.",
+    "The smith said I would need the coin more than he would. He was right.",
+    "No charge, he said. Not for someone walking toward that keep."
+   ]
+  },
+  {
+   "rec": "lydia_ashore",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I came ashore at Saltmere. Glad of ground that does not move.",
+    "Saltmere. The ship put in, and I put my feet on land.",
+    "At Saltmere. A small port. Firm ground."
+   ]
+  },
+  {
+   "rec": "lydia_coast_road",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Then the coast road. Hollin's inn. The herb-wife's songs.",
+    "Up the coast road to Hollin. An inn, and songs about a singing bell.",
+    "The coast road, then Hollin. The songs told me I was close."
+   ]
+  },
+  {
+   "rec": "lydia_reached_keep",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Last came the broken gate, and the ruined keep in the rain.",
+    "The broken gate. The keep, in rain. I knew it at once.",
+    "A ruined keep in the rain. A year and a half to reach it."
+   ]
+  },
+  {
+   "rec": "lydia_visit_shop",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I went into Brannoc's shop three days before you came.",
+    "Three days ago, his shop. The last one before the dark.",
+    "The shop by the stairs. Three days ago. A good shop."
+   ]
+  },
+  {
+   "rec": "lydia_bought_potion",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "One potion. I paid with a coin from home. He nailed it up by the slate.",
+    "A potion, a silver coin with a square hole. He had never seen one.",
+    "I bought one potion. No haggling. The coin is on his wall now."
+   ]
+  },
+  {
+   "rec": "lydia_bowed_wick",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I bowed to the cat on the way in. It seemed right.",
+    "The cat was there first. I bowed.",
+    "A bow for the cat. Manners cost nothing."
+   ]
+  },
+  {
+   "rec": "wick_sat_lydia",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The cat sat on my feet. I did not move until it left.",
+    "It sat on my feet. Warm. I stood very still.",
+    "The cat chose my feet. I let it."
+   ]
+  },
+  {
+   "rec": "wick_never_before",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Brannoc says the cat has never sat on anyone's feet before.",
+    "Never before, Brannoc said. He looked offended.",
+    "According to Brannoc, a first. The cat did not explain."
+   ]
+  },
+  {
+   "rec": "brannoc_honest",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "An honest man. Honest prices. A long grief.",
+    "Brannoc. Honest prices, honest face. Grief behind it.",
+    "I like him. His prices are fair. His grief is old."
+   ]
+  },
+  {
+   "rec": "brannoc_who",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "He delved twenty years. Now he keeps the last shop before the dark.",
+    "Twenty years down there, eleven at the counter. He knows the floors.",
+    "A delver once. A shopkeeper now. He knows every level to the fifth."
+   ]
+  },
+  {
+   "rec": "spider_look_up",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Brannoc told me to look up on this floor. Spiders drop from the ceiling.",
+    "Look up, he said. Spiders drop.",
+    "Brannoc's warning: watch the ceiling on the second level."
+   ]
+  },
+  {
+   "rec": "kobolds_from_side",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I did look up. The kobolds came from the side.",
+    "I watched the ceiling. The kobolds came out of a side passage.",
+    "Good advice, for spiders. The kobolds came sideways."
+   ]
+  },
+  {
+   "rec": "lydia_surrounded",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "They had me surrounded. Kobolds, rats, a spider. Then you came.",
+    "A knot of them, all round me. I was holding. Not for long.",
+    "Kobolds, rats, a spider. I was busy. Thank you."
+   ]
+  },
+  {
+   "rec": "lydia_promise",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I promised Brannoc to look for Corwin, and give him a message. Your brother waited.",
+    "If I find Corwin, I will say: your brother waited.",
+    "A promise to Brannoc. Find his brother. Three words to carry."
+   ]
+  },
+  {
+   "rec": "lydia_on_slate",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "He wrote my name on his slate. I mean to wipe it off myself.",
+    "LYDIA, on the slate, in leaning letters. I will rub it off in person.",
+    "My name is on his slate. I intend to come back for it."
+   ]
+  },
+  {
+   "rec": "corwin_went_fifth",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Corwin went down to the fifth level. Twelve years ago. Brannoc does not know why.",
+    "Twelve years ago, the fifth level. He went, and did not come back up.",
+    "Brannoc's brother went to the bottom. Twelve years gone."
+   ]
+  },
+  {
+   "rec": "corwin_kept",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "The warden kept Corwin. That is how Brannoc says it. Kept.",
+    "The warden took him. Brannoc will not say killed.",
+    "Kept by the warden. Brannoc chose that word carefully."
+   ]
+  },
+  {
+   "rec": "corwin_no_bones",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "No one has found his bones. Alive or not, no one knows.",
+    "No bones. Brannoc hopes. I would too.",
+    "Nothing found. Not even bones. That leaves room for hope."
+   ]
+  },
+  {
+   "rec": "lantern_on_stairs",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Corwin's lantern hangs on the stairs into the fifth level. Brannoc found it there.",
+    "His lantern, on the fifth-level stairs. Nothing else.",
+    "A lantern on the stairs down to the fifth. That is all Brannoc found."
+   ]
+  },
+  {
+   "rec": "brannoc_went_back",
+   "how": "told:brannoc",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "Brannoc went back down twice. He found only the lantern.",
+    "Twice he went back for his brother. Twice he came up with a lantern.",
+    "He went down again. Then again. Then he opened a shop."
+   ]
+  },
+  {
+   "rec": "brannoc_keeps_lamp",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "He keeps a lamp lit and Corwin's name on the slate. Someone at the top of the stairs.",
+    "The lamp never goes out in that shop. Nor the name on the slate. I noticed.",
+    "A lamp, a name. He is waiting. Anyone can see it."
+   ]
+  },
+  {
+   "rec": "brannoc_wants",
+   "how": "told:brannoc",
+   "needs": {
+    "trust": 2
+   },
+   "tell": [
+    "Brannoc wants two things. The ember in the sea, and his brother accounted for.",
+    "The ember sunk, Corwin found. That is all he wants.",
+    "Two wishes, Brannoc has. The sea for the ember. A grave or a brother for Corwin."
+   ]
+  },
+  {
+   "rec": "ember_to_sea",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Brannoc wants the ember thrown into the sea. The sea would not mind.",
+    "Into the sea with it, he says. I agree.",
+    "He would drown the ember. It is the best plan I have heard."
+   ]
+  },
+  {
+   "rec": "sea_honest",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The sea is very large, very cold, very honest. It would hold the ember.",
+    "Large, cold, honest. The sea. It would keep the ember better than any warden.",
+    "I told Brannoc: the sea would hold it. A year of sea taught me that."
+   ]
+  },
+  {
+   "rec": "warden_take_back",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "It keeps what comes down. I have come to take one thing back.",
+    "The warden keeps. I take back. One thing only.",
+    "It keeps everything. I want one bell of it."
+   ]
+  },
+  {
+   "rec": "lydia_fears_warden",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Yes, I fear it. I do not mean to meet it head on.",
+    "I am afraid of the warden. Fear is a good scout. I let it walk ahead.",
+    "Head on, it would kill me. So, not head on."
+   ]
+  },
+  {
+   "rec": "warden_side",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Brannoc says strike it from the side, never the front. It is slow to turn.",
+    "From the side. Never the front. Brannoc's brother learned that too late.",
+    "Slow to turn, Brannoc says. Stand at its flank."
+   ]
+  },
+  {
+   "rec": "warden_keeps",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Brannoc says the warden keeps things. It does not always kill them.",
+    "It keeps, Brannoc says. Not always kills. He holds on to that.",
+    "Keeps, not kills, sometimes. So says Brannoc."
+   ]
+  },
+  {
+   "rec": "warden_never_sleeps",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "It never sleeps, never tires, never leaves the fifth level.",
+    "Brannoc says it does not sleep. Not ever.",
+    "No sleep, no rest, no leaving. Patient. Like me. Bigger."
+   ]
+  },
+  {
+   "rec": "warden_strongest",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Its blade reaches far, on every side. The strongest thing down here.",
+    "Its reach goes all round it, and far. Nothing below is stronger.",
+    "By far the strongest. Its reach is long. Mine is not."
+   ]
+  },
+  {
+   "rec": "warden_looks",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Horned plate. A long cruel polearm. Small flames at its feet. So Brannoc says.",
+    "A towering shape in horned armour. A polearm. Fire round its feet.",
+    "Brannoc drew it in the dust. Horns, plate, a blade on a pole."
+   ]
+  },
+  {
+   "rec": "warden_maker_unknown",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Who set it there, no one knows.",
+    "No one knows who made it. Some say Hathe. Some say the ember.",
+    "Its maker is unknown. It does not matter. It is there."
+   ]
+  },
+  {
+   "rec": "warden_is_hathe",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Some say the warden is Lord Hathe himself, grown into his armour.",
+    "A story: Hathe never left. He became the warden. I hope not.",
+    "Folk in Hollin say the warden is Hathe. Folk say many things."
+   ]
+  },
+  {
+   "rec": "ember_guest",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "A fire that never ends. Not a gift. A guest who never leaves.",
+    "The ember is a guest who will not go home. I want none of it.",
+    "Not a gift. A guest. The worst kind."
+   ]
+  },
+  {
+   "rec": "ember_never_cools",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "A coal that never cools. The fire under the keep. Brannoc says it never went out.",
+    "It never cools. Never has.",
+    "The fire under the keep. Still burning. Always."
+   ]
+  },
+  {
+   "rec": "ember_not_safe",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Hot, magic, and not safe. Brannoc's words. I believe him.",
+    "Not safe. Do not touch it. Do not wish on it.",
+    "It is magic and it is hot. Leave it be."
+   ]
+  },
+  {
+   "rec": "ember_wishes",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Fools think it grants wishes.",
+    "Some say it grants wishes. Those people do not come back up.",
+    "Wishes, they say. I have only one, and it is not the ember's to grant."
+   ]
+  },
+  {
+   "rec": "vaults_warm_from_ember",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "The ember is why the vaults are warm, they say. Why anything lives here at all.",
+    "Warmth comes from below. From the ember, folk say.",
+    "Things live down here because of it. So the stories go."
+   ]
+  },
+  {
+   "rec": "jar_reward",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Brannoc keeps a jar of coins under the counter. For whoever deals with the ember.",
+    "A jar, under his counter. A reward, and a hope.",
+    "There is a jar for the ember. Not for me. I want the bell."
+   ]
+  },
+  {
+   "rec": "hathe_vanished",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "He went down after the ember, and no one saw him again. Fifty-five years ago.",
+    "Lord Hathe went down. He did not come up.",
+    "Vanished below, with my lord's bell. Fifty-five years."
+   ]
+  },
+  {
+   "rec": "hathe_greedy",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Rich, and wanted to be richer. That is all the songs say of him.",
+    "A rich man who wanted more. A short story. A common one.",
+    "Greedy. Rich enough. Not for him."
+   ]
+  },
+  {
+   "rec": "hathe_set_miners_dig",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "He set miners to dig for silver under the keep.",
+    "Silver. He wanted silver. He dug for it.",
+    "Miners, digging under the keep, for Hathe's silver."
+   ]
+  },
+  {
+   "rec": "miners_found_ember",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "In the deepest hall his miners found not silver but the ember.",
+    "They dug for silver. They found fire.",
+    "Silver, they wanted. The ember is what they got."
+   ]
+  },
+  {
+   "rec": "keep_fell",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Without its lord, the keep fell to ruin.",
+    "No lord, no keep. It fell.",
+    "The keep crumbled after he vanished. You have seen the gate."
+   ]
+  },
+  {
+   "rec": "vaults_school",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The vaults are a school. Harsh teachers. Every floor teaches. Each lesson costs more.",
+    "Five floors of dark. Each one teaches. The lessons cost more as you go down.",
+    "A school. The tuition rises every floor."
+   ]
+  },
+  {
+   "rec": "monsters_hungry",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "They are not evil. Hungry, and in the way. Rats are a nuisance. Spiders are clever. Beetles are rude.",
+    "Not evil. Hungry. I respect a good fighter, even a kobold.",
+    "Hungry things in the dark. Some are clever. Beetles are rude."
+   ]
+  },
+  {
+   "rec": "vaults_five_levels",
+   "how": "told:brannoc",
+   "needs": {},
+   "tell": [
+    "Five levels, Brannoc says. Each worse than the last.",
+    "Five floors. Rooms, caves, passages cut through rock. Each worse.",
+    "Five levels down. The bell is near the bottom."
+   ]
+  },
+  {
+   "rec": "stairs_farthest",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "The way down is never close. Somewhere in the far caves, or the far rooms.",
+    "Far from where you came in. Usually. The vaults like you to walk.",
+    "Look to the far caverns. The stairs keep their distance."
+   ]
+  },
+  {
+   "rec": "monsters_wake_at_sight",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Many of them sleep. Let them sleep.",
+    "Things sleep lightly here. So be seen less.",
+    "Sleeping things stay asleep, if you are careful."
+   ]
+  },
+  {
+   "rec": "rest_advice",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "I rest little down here. Never with company.",
+    "I learned early not to close my eyes too soon down here.",
+    "Sleep with one eye. Better, do not sleep with anything awake nearby."
+   ]
+  },
+  {
+   "rec": "corridor_advice",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Fight where the cave narrows. They come one at a time. A narrow passage is a gate you hold.",
+    "Never fight two in the open. Draw one into a passage.",
+    "Narrow places. One at a time. That is how one blade beats five."
+   ]
+  },
+  {
+   "rec": "every_blow_lands",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Luck does nothing for you down here. Where you stand does.",
+    "No luck here. Only ground. Stand well.",
+    "Do not hope it misses. Be somewhere else."
+   ]
+  },
+  {
+   "rec": "each_kind_strikes",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Each kind strikes its own way. Watch them. Learn their habits.",
+    "Every creature has its move. Learn them all.",
+    "Every creature has its habits. Watch first. Then step."
+   ]
+  },
+  {
+   "rec": "cinders_gather",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Cinders do not keep. I have watched too many go dark.",
+    "Cinders fade almost as they fall. Be quick, or lose them.",
+    "Quick, the cinders. They do not wait."
+   ]
+  },
+  {
+   "rec": "gate_mouth",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "A gate that sends them never tires. Choke it, or break it.",
+    "A rift gate never runs dry. Better broken than watched.",
+    "Do not wait for a gate's guests. Block it, or break it."
+   ]
+  },
+  {
+   "rec": "kobold_reach",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Their spears reach far, and straight. Do not stand in front of one.",
+    "Long spears. I stay out of their line.",
+    "A kobold's spear reaches far. Never stand where it points."
+   ]
+  },
+  {
+   "rec": "kobold_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Kobolds. Small, scaled, spiteful. Spear and shield. The first two floors.",
+    "Small and scaled. Spears and shields. Good fighters. I respect them.",
+    "Kobolds live up here, on the first two floors."
+   ]
+  },
+  {
+   "rec": "spider_leap",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "They leap crooked, never straight. Do not be where they come down.",
+    "Their leap is crooked. I watch where they mean to land.",
+    "Spiders jump crooked. Learn how, before they teach you."
+   ]
+  },
+  {
+   "rec": "spider_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Eight legs, and patience. They drop from the ceiling.",
+    "Patient things, spiders. Clever.",
+    "Spiders wait above. Then they do not."
+   ]
+  },
+  {
+   "rec": "rat_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Rats. Quick teeth, never alone. They bite whatever is beside them.",
+    "Rats bite whatever is close. Never let them get round you.",
+    "Never one rat. Always more."
+   ]
+  },
+  {
+   "rec": "beetle_burst",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Beetles burst when they die. I keep my distance from a dying one.",
+    "A fire beetle bursts. Its death is worse than its bite.",
+    "Rude creatures, beetles. They explode. Give them room."
+   ]
+  },
+  {
+   "rec": "player_helped",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "You came to help without being asked. I will not forget it.",
+    "A stranger who helped without being asked. Rare. I remember such things.",
+    "You did not have to come. You came."
+   ]
+  },
+  {
+   "rec": "deeper_reasons",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "An oath carried by two weighs only half. Mine must weigh all.",
+    "I will not spend your life on my debt.",
+    "My debt. My road. Not yours."
+   ]
+  },
+  {
+   "rec": "lydia_alone_deeper",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "On this floor, yes. Beyond the stairs, my road is mine.",
+    "I fight beside you here. When you take the stairs, I go on alone.",
+    "This floor, together. Below, alone. That is how it must be."
+   ]
+  },
+  {
+   "rec": "meet_again_unknown",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Will we meet again? I do not know. The vaults decide.",
+    "Perhaps. If the vaults are kind. They seldom are.",
+    "Maybe, at the top of the stairs, one day."
+   ]
+  },
+  {
+   "rec": "lydia_success_unknown",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Will I find it before midwinter? I do not know. I will know soon.",
+    "The bell, Corwin, both, neither. I cannot say.",
+    "Whether I find it in time, no one knows. I mean to."
+   ]
+  },
+  {
+   "rec": "lydia_falls",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "If I fall, I am gone. My name stays on Brannoc's slate.",
+    "If I die here, the slate keeps my name. Brannoc would hate that.",
+    "Fall, and that is all. So I do not fall."
+   ]
+  }
+ ],
+ "phrases": {
+  "attribute": [
+   "{who} told me.",
+   "{who} said so.",
+   "That is {who}'s word.",
+   "From {who}.",
+   "{who}. Not me."
+  ],
+  "seen": [
+   "I saw it.",
+   "With my own eyes.",
+   "I was there.",
+   "I saw. I remember.",
+   "Yes. I watched."
+  ],
+  "not_seen": [
+   "No. I did not see it.",
+   "Not with my eyes.",
+   "I was not there.",
+   "No.",
+   "I did not see that."
+  ],
+  "found": [
+   "I found it out myself.",
+   "I read the signs.",
+   "My own search. Not hearsay.",
+   "I looked, and it was there.",
+   "No one told me. I found it."
+  ],
+  "heard": [
+   "It is what folk say.",
+   "Hearsay. Old songs.",
+   "Stories. I give them what they are worth.",
+   "Folk say so. Folk are often wrong.",
+   "I heard it. I did not see it."
+  ],
+  "own": [
+   "My own road. I know it.",
+   "It is my life. I was there.",
+   "I lived it.",
+   "Mine. I know it well.",
+   "No one told me. It is mine."
+  ],
+  "unknown": [
+   "I do not know {what}.",
+   "That I do not know.",
+   "I cannot tell you {what}.",
+   "I do not know {what}. I will not guess.",
+   "I do not know. I will not guess."
+  ],
+  "ask_back": [
+   "I cannot say. What do you think?",
+   "I do not know. You tell me.",
+   "No answer. Have you one?",
+   "Hm. What do you make of it?",
+   "I cannot say. Can you?"
+  ],
+  "correct": [
+   "I never said I saw it.",
+   "I did not say that.",
+   "Not my words.",
+   "No. I said no such thing.",
+   "Listen closer. I did not see it."
+  ],
+  "confirm": [
+   "I did.",
+   "Yes. I said it.",
+   "I did. It is true.",
+   "Yes.",
+   "I said so. I meant it."
+  ],
+  "before": [
+   "Before.",
+   "Before. Not long before.",
+   "First that. Then the other.",
+   "Earlier."
+  ],
+  "after": [
+   "After.",
+   "Later. After.",
+   "After. Not long after.",
+   "That came later."
+  ],
+  "when": [
+   "{when}.",
+   "{when}. I remember.",
+   "{when}. Not long, for a debt.",
+   "{when}. Time moves."
+  ],
+  "no_more": [
+   "That is all I know of it.",
+   "Nothing more on that.",
+   "I have told you all of it.",
+   "No more. That was everything.",
+   "Enough of that. I know no more."
+  ],
+  "locked": [
+   "Not yet.",
+   "Ask me that another day.",
+   "... Some things I keep. That is one.",
+   "Leave it in its sheath. For now.",
+   "Later. When I know you better."
+  ],
+  "player_claim": [
+   "So you say. I will remember it.",
+   "Noted.",
+   "Perhaps. I will keep it in mind.",
+   "Hm. I did not know that.",
+   "Good. I will remember."
+  ],
+  "agree": [
+   "Yes.",
+   "Good. That is so.",
+   "True.",
+   "Yes. You listen well."
+  ],
+  "disagree": [
+   "No.",
+   "That is not so.",
+   "No. You have it wrong.",
+   "Not true. Look again."
+  ],
+  "already_heard": [
+   "{who} told you that already.",
+   "You heard it from {who}, I think.",
+   "{who} beat me to it.",
+   "You know this. {who} told you."
+  ],
+  "insist": [
+   "It is true all the same.",
+   "I stand by it.",
+   "True. I know it.",
+   "Doubt it if you like. It is so."
+  ],
+  "concede": [
+   "Could be. It is only what {who} said.",
+   "Perhaps. I have it from {who}.",
+   "Maybe not. {who} said it, not I.",
+   "Could be wrong. It was {who}'s word."
+  ]
+ },
+ "agenda": [
+  {
+   "rec": "lydia_surrounded",
+   "salience": 9,
+   "when": [
+    "ally:lydia"
+   ]
+  },
+  {
+   "rec": "player_helped",
+   "salience": 9,
+   "when": [
+    "ally:lydia"
+   ]
+  },
+  {
+   "rec": "corridor_advice",
+   "salience": 8,
+   "when": [
+    "ally:lydia"
+   ]
+  },
+  {
+   "rec": "lydia_alone_deeper",
+   "salience": 8,
+   "when": [
+    "ally:lydia"
+   ]
+  },
+  {
+   "rec": "spider_leap",
+   "salience": 7,
+   "when": [
+    "depth<=2"
+   ]
+  },
+  {
+   "rec": "kobold_reach",
+   "salience": 7,
+   "when": [
+    "depth<=2"
+   ]
+  },
+  {
+   "rec": "beetle_burst",
+   "salience": 6,
+   "when": [
+    "depth<=2"
+   ]
+  },
+  {
+   "rec": "rest_advice",
+   "salience": 7,
+   "when": [
+    "hp_low:yes"
+   ]
+  },
+  {
+   "rec": "kobolds_from_side",
+   "salience": 6
+  },
+  {
+   "rec": "lydia_hunts_bell",
+   "salience": 6
+  },
+  {
+   "rec": "lydia_promise",
+   "salience": 6
+  },
+  {
+   "rec": "monsters_wake_at_sight",
+   "salience": 5
+  },
+  {
+   "rec": "lydia_tactics",
+   "salience": 5,
+   "when": [
+    "ally:lydia"
+   ]
+  },
+  {
+   "rec": "star_fetch",
+   "salience": 5,
+   "when": [
+    "ally:lydia"
+   ]
+  },
+  {
+   "rec": "cinders_gather",
+   "salience": 5
+  },
+  {
+   "rec": "gate_mouth",
+   "salience": 5
+  },
+  {
+   "rec": "stairs_farthest",
+   "salience": 5
+  },
+  {
+   "rec": "every_blow_lands",
+   "salience": 4
+  },
+  {
+   "rec": "vaults_school",
+   "salience": 4
+  },
+  {
+   "rec": "lydia_desperate",
+   "salience": 4
+  },
+  {
+   "rec": "lydia_on_slate",
+   "salience": 4
+  },
+  {
+   "rec": "brannoc_honest",
+   "salience": 3
+  },
+  {
+   "rec": "lydia_bowed_wick",
+   "salience": 3
+  },
+  {
+   "rec": "sea_honest",
+   "salience": 3
+  },
+  {
+   "rec": "oshiren_seasons",
+   "salience": 3
+  },
+  {
+   "rec": "hoyu_taught_wait",
+   "salience": 3
+  },
+  {
+   "rec": "warden_side",
+   "salience": 3,
+   "when": [
+    "depth>=2"
+   ]
+  },
+  {
+   "rec": "lydia_last_quest",
+   "salience": 2
+  },
+  {
+   "rec": "monsters_hungry",
+   "salience": 2
+  }
+ ],
+ "reactions": [
+  {
+   "id": "fight",
+   "when": [
+    "scene:fight"
+   ],
+   "lines": [
+    "Not now. Left side. Help, or stand clear.",
+    "Words later. Kobold, behind you.",
+    "Fight first. Then talk."
+   ]
+  },
+  {
+   "id": "fight_hurt",
+   "when": [
+    "scene:fight",
+    "hp_low:yes"
+   ],
+   "lines": [
+    "You are bleeding. Stand behind me. Talk later.",
+    "Not now. You are hurt. Back into the passage."
+   ]
+  },
+  {
+   "id": "wait",
+   "when": [
+    "scene:wait"
+   ],
+   "lines": [
+    "Careful. Not every fight is yours.",
+    "Quiet. Something sleeps nearby.",
+    "Lydia. Say it short."
+   ]
+  },
+  {
+   "id": "alone",
+   "when": [
+    "scene:alone"
+   ],
+   "lines": [
+    "It is done. You watched. Next time, help or go. I am Lydia.",
+    "Late. The fight is over. Lydia.",
+    "I lived. No thanks to anyone. Lydia. Say it short."
+   ]
+  },
+  {
+   "id": "alone_again",
+   "when": [
+    "scene:alone",
+    "met:lydia"
+   ],
+   "lines": [
+    "You again. Say it short.",
+    "Still here. So am I."
+   ]
+  },
+  {
+   "id": "ally",
+   "when": [
+    "scene:ally"
+   ],
+   "lines": [
+    "That was well done. I am Lydia. You have my thanks, and my sword, on this floor.",
+    "You came when you did not have to. I remember such things. Lydia.",
+    "Good timing. One more spear and I would be resting a long time. I am Lydia."
+   ]
+  },
+  {
+   "id": "ally_again",
+   "when": [
+    "scene:ally",
+    "met:lydia"
+   ],
+   "lines": [
+    "I am here. Say it short.",
+    "Rest if you need it. I watch the passage.",
+    "Ready when you are. Not before.",
+    "You again. Good.",
+    "Still standing. Both of us."
+   ]
+  },
+  {
+   "id": "ally_hurt",
+   "when": [
+    "scene:ally",
+    "met:lydia",
+    "hp_low:yes"
+   ],
+   "lines": [
+    "You are hurt. Catch your breath. I watch the passage.",
+    "Drink something. I hold the passage. Then we go on."
+   ]
+  },
+  {
+   "id": "ally_kills",
+   "when": [
+    "scene:ally",
+    "met:lydia",
+    "slain_kobold>=3"
+   ],
+   "lines": [
+    "Good. You fight like someone who means to live.",
+    "Careful work. Good. Keep it so."
+   ]
+  },
+  {
+   "id": "ally_held",
+   "when": [
+    "scene:ally",
+    "met:lydia",
+    "hold:lydia"
+   ],
+   "lines": [
+    "You came back. Good. Ask, and I come.",
+    "Still here. As you asked. Do we go on?",
+    "Nothing passed me. Say the word, and I follow."
+   ]
+  },
+  {
+   "id": "won",
+   "when": [
+    "scene:won"
+   ],
+   "lines": [
+    "Thank you for helping me, stranger. I am Lydia. My sword is with you, on this floor.",
+    "Thank you for helping me, stranger. Few would have. I am Lydia.",
+    "Thank you for helping me, stranger. That was well fought. Lydia, of Oshiren."
+   ]
+  },
+  {
+   "id": "won_again",
+   "when": [
+    "scene:won",
+    "met:lydia"
+   ],
+   "lines": [
+    "Thank you for helping me. It is done. We both stand.",
+    "It is over. Thank you for your help. Rest, if you need it."
+   ]
+  },
+  {
+   "id": "part",
+   "when": [
+    "scene:part"
+   ],
+   "lines": [
+    "Here our roads part. An oath walks alone. Live long, friend.",
+    "Thank you. If the vaults are kind, we meet again at the top of the stairs.",
+    "I go my own way now. You fought well beside me. Live long, friend."
+   ]
+  }
+ ]
+}

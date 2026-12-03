@@ -1,0 +1,117 @@
+{"text": "how do you make a living", "intent": "ask_self"}
+{"text": "how do you earn money", "intent": "ask_self"}
+{"text": "who pays you", "intent": "ask_self"}
+{"text": "how do you make money down here", "intent": "ask_self"}
+{"text": "where does your money come from", "intent": "ask_self"}
+{"text": "how is business", "intent": "ask_self"}
+{"text": "do you get many customers", "intent": "ask_self"}
+{"text": "who buys from you", "intent": "ask_self"}
+{"text": "how do you pay the bills", "intent": "ask_self"}
+{"text": "dont you want to get out", "intent": "ask_self"}
+{"text": "do you want to leave", "intent": "ask_self"}
+{"text": "do you ever want to leave the vaults", "intent": "ask_self"}
+{"text": "why do you stay here", "intent": "ask_self"}
+{"text": "are you happy down here", "intent": "ask_self"}
+{"text": "are you content here", "intent": "ask_self"}
+{"text": "do you like living here", "intent": "ask_self"}
+{"text": "dont you miss the sun", "intent": "ask_self"}
+{"text": "would you leave if you could", "intent": "ask_self"}
+{"text": "are you trapped down here", "intent": "ask_self"}
+{"text": "why dont you leave", "intent": "ask_self"}
+{"text": "do you ever think about leaving", "intent": "ask_self"}
+{"text": "are you lonely down here", "intent": "ask_self"}
+{"text": "do you brew your own", "intent": "ask_self"}
+{"text": "do you have a still", "intent": "ask_self"}
+{"text": "how do you earn a living down here", "intent": "ask_self"}
+{"text": "who are your customers", "intent": "ask_self"}
+{"text": "do you make a profit", "intent": "ask_self"}
+{"text": "why do you live down here", "intent": "ask_self"}
+{"text": "where does the meat come from", "intent": "ask_about"}
+{"text": "what kind of meat is this", "intent": "ask_about"}
+{"text": "is this rat", "intent": "ask_about"}
+{"text": "is this rat meat", "intent": "ask_about"}
+{"text": "is the stew made of rats", "intent": "ask_about"}
+{"text": "what animal is this", "intent": "ask_about"}
+{"text": "whats in this ale", "intent": "ask_about"}
+{"text": "where do you get your ale", "intent": "ask_about"}
+{"text": "what is this drink made of", "intent": "ask_about"}
+{"text": "where does your water come from", "intent": "ask_about"}
+{"text": "where do the potions come from", "intent": "ask_about"}
+{"text": "what are the potions made of", "intent": "ask_about"}
+{"text": "what happened", "intent": "ask_about"}
+{"text": "what did the kobolds steal", "intent": "ask_about"}
+{"text": "what was stolen", "intent": "ask_about"}
+{"text": "what did they take", "intent": "ask_about"}
+{"text": "tell me about the kobold gang", "intent": "ask_about"}
+{"text": "what happened to your brother", "intent": "ask_about"}
+{"text": "where is corwin", "intent": "ask_about"}
+{"text": "is your brother dead", "intent": "ask_about"}
+{"text": "what really happened to corwin", "intent": "ask_about"}
+{"text": "where are the kobolds", "intent": "ask_about"}
+{"text": "where is the kobold chief", "intent": "ask_about"}
+{"text": "whats wrong", "intent": "ask_about"}
+{"text": "what's missing", "intent": "ask_about"}
+{"text": "how do i get out of here", "intent": "ask_help"}
+{"text": "how do i leave the vaults", "intent": "ask_help"}
+{"text": "is there a way out", "intent": "ask_help"}
+{"text": "how do i escape", "intent": "ask_help"}
+{"text": "where is the exit", "intent": "ask_help"}
+{"text": "how do i get home", "intent": "ask_help"}
+{"text": "how do i get back to the surface", "intent": "ask_help"}
+{"text": "can i go back up the stairs", "intent": "ask_help"}
+{"text": "do you need help", "intent": "ask_help"}
+{"text": "can i help you", "intent": "ask_help"}
+{"text": "do you need a hand", "intent": "ask_help"}
+{"text": "how can i help", "intent": "ask_help"}
+{"text": "any work for me", "intent": "ask_help"}
+{"text": "got any jobs", "intent": "ask_help"}
+{"text": "is there anything i can do for you", "intent": "ask_help"}
+{"text": "do you need help with anything else", "intent": "ask_help"}
+{"text": "anything else i can do", "intent": "ask_help"}
+{"text": "need help with anything more", "intent": "ask_help"}
+{"text": "can i help find your brother", "intent": "ask_help"}
+{"text": "whats in it for me", "intent": "haggle"}
+{"text": "do i get a reward", "intent": "haggle"}
+{"text": "is there a reward", "intent": "haggle"}
+{"text": "what do i get", "intent": "haggle"}
+{"text": "will you pay me", "intent": "haggle"}
+{"text": "how much will you pay", "intent": "haggle"}
+{"text": "make it sixty", "intent": "haggle"}
+{"text": "how about 60", "intent": "haggle"}
+{"text": "i want 100", "intent": "haggle"}
+{"text": "seventy and we have a deal", "intent": "haggle"}
+{"text": "thats not enough", "intent": "haggle"}
+{"text": "could you do 65 please", "intent": "haggle"}
+{"text": "double it", "intent": "haggle"}
+{"text": "fifty is too little", "intent": "haggle"}
+{"text": "come on give me more", "intent": "haggle"}
+{"text": "ill do it", "intent": "accept"}
+{"text": "deal", "intent": "accept"}
+{"text": "ok ill get it back", "intent": "accept"}
+{"text": "consider it done", "intent": "accept"}
+{"text": "ill find it", "intent": "accept"}
+{"text": "yes ill help", "intent": "accept"}
+{"text": "agreed", "intent": "accept"}
+{"text": "fine thirty it is", "intent": "accept"}
+{"text": "ill bring him home", "intent": "accept"}
+{"text": "yes i will", "intent": "accept"}
+{"text": "no thanks", "intent": "decline"}
+{"text": "not interested", "intent": "decline"}
+{"text": "find someone else", "intent": "decline"}
+{"text": "too dangerous for me", "intent": "decline"}
+{"text": "i wont do it", "intent": "decline"}
+{"text": "no way", "intent": "decline"}
+{"text": "ill pass", "intent": "decline"}
+{"text": "i found your coil", "intent": "tell_self"}
+{"text": "here it is", "intent": "tell_self"}
+{"text": "i have your bell", "intent": "tell_self"}
+{"text": "i got your tap back", "intent": "tell_self"}
+{"text": "here you go", "intent": "tell_self"}
+{"text": "i brought your book back", "intent": "tell_self"}
+{"text": "i found your brother", "intent": "tell_self"}
+{"text": "i brought corwin home", "intent": "tell_self"}
+{"text": "i have his body", "intent": "tell_self"}
+{"text": "not yet", "intent": "tell_self"}
+{"text": "no luck yet", "intent": "tell_self"}
+{"text": "i havent found it", "intent": "tell_self"}
+{"text": "still looking", "intent": "tell_self"}

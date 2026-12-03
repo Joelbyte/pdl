@@ -1,0 +1,6151 @@
+{
+ "character": "brannoc",
+ "self": "brannoc",
+ "topics": {
+  "self": "brannoc",
+  "brother": "corwin",
+  "corwin_person": "corwin",
+  "cat": "wick",
+  "lord": "hathe",
+  "village": "hollin",
+  "neighbours": "hollin_folk",
+  "children": "hollin_children",
+  "sweetheart": "baker_daughter",
+  "heroes": "delvers",
+  "customers": "delvers",
+  "ember": "ember",
+  "warden": "warden",
+  "vaults": "vaults",
+  "deep": "level_5",
+  "keep": "keep",
+  "stairs": "stairs",
+  "monsters": "monsters",
+  "rat": "rat",
+  "kobold": "kobold",
+  "spider": "spider",
+  "skeleton": "skeleton",
+  "ghoul": "ghoul",
+  "ogre": "ogre",
+  "wraith": "wraith",
+  "sea": "sea",
+  "eye": "brannoc_eye",
+  "sign": "sign",
+  "light": "lantern",
+  "prize": "comb",
+  "music": "old_songs",
+  "opened": "shop",
+  "building": "shop",
+  "torch": "torch"
+ },
+ "knows": [
+  {
+   "rec": "keep_on_hill",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The keep sits on a bare hill above the valley, and has done since before I was born. Ruined, but it still looks down on everyone.",
+    "Up on the hill, over the valley. Nothing grows near it worth mentioning. I live in its old storeroom, so I can't be too rude about it.",
+    "You walked past it to get here. The bare hill, the broken walls. That's the keep, and under it is where my trade begins."
+   ]
+  },
+  {
+   "rec": "hathe_built_keep",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Lord Hathe built the keep. Long before my time, so I have it from the old folk, but nobody argues the point.",
+    "A lord called Hathe raised it. Good walls, once. He was better at building up than at knowing when to stop digging down.",
+    "Hathe's keep, it was. His name is about all of him that stayed above ground."
+   ]
+  },
+  {
+   "rec": "hathe_greedy",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Hathe was rich, and it wasn't enough. That's the whole story, really. The rest is just how deep it went.",
+    "Rich as a lord can be, and he wanted more. Hollin told it that way, and Hollin was hard to please.",
+    "He had plenty and wanted plenty more. I have met that sort in my shop. They don't buy rope."
+   ]
+  },
+  {
+   "rec": "hathe_set_miners_dig",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "He set miners to dig for silver under the keep. They were good at it. That was the trouble.",
+    "Silver was what Hathe wanted, so he put men to digging under his own floor. Folk have done stupider things. Not many.",
+    "Hathe's miners went down looking for silver. Every hall you walk through down there, somebody swung a pick for it."
+   ]
+  },
+  {
+   "rec": "rock_warmer_deeper",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "The deeper the miners dug, the warmer the rock got. A sensible man would have taken the hint.",
+    "Warm rock, the further down they went. Miners know that's wrong. They kept going anyway, because a lord was paying.",
+    "Rock is meant to be cold underground. Hathe's got warmer with every level. I've felt it myself, and I didn't like it either."
+   ]
+  },
+  {
+   "rec": "miners_found_ember",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "In the deepest hall they didn't find silver. They found the ember. Worst bargain anyone ever dug up.",
+    "They went looking for silver and found a coal that never cools. I'd have filled the hole back in.",
+    "Down in the last hall the miners broke through to the ember. That's where the trouble starts, and it hasn't stopped since."
+   ]
+  },
+  {
+   "rec": "hathe_vanished",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Hathe went down after the ember, and nobody saw him again. Fifty-five years back, near enough, before I was born.",
+    "He went down himself to fetch it. Nobody saw him come up. The vaults don't hand back lords any easier than delvers.",
+    "Lord Hathe followed his ember into the dark and that was the end of him, as far as anyone knows. Greed walks you a long way down."
+   ]
+  },
+  {
+   "rec": "miners_ran",
+   "how": "heard",
+   "needs": {
+    "told": [
+     "hathe_vanished"
+    ]
+   },
+   "tell": [
+    "His miners waited for him, then they ran, and never came back. I don't blame them.",
+    "They gave him a while. Then they ran. Not one of them came back for wages, which tells you something.",
+    "The miners had the sense their master lacked. They waited, they ran, and they kept running."
+   ]
+  },
+  {
+   "rec": "keep_fell",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "With no lord in it, the keep fell to ruin. Walls don't keep themselves.",
+    "Nobody stayed to mend it once Hathe was gone. Fifty-odd winters did the rest.",
+    "A keep needs a lord, or at least somebody with a ladder. It got neither, and now it gets me."
+   ]
+  },
+  {
+   "rec": "keep_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Half a roof, broken walls, leaves heaped in the courtyard every autumn. And the gate on the Hollin road, broken, like everything else.",
+    "It looks like what it is: a lord's house that lost its lord. The courtyard fills with leaves each autumn and nobody sweeps them.",
+    "Broken gate on the road, broken walls, half a roof. My half of the roof is the better half, mostly."
+   ]
+  },
+  {
+   "rec": "hathe_greedy_verdict",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "A greedy man who dug where he should have stopped. That's my verdict, and it was most of Hollin's.",
+    "What do I think of Hathe? He dug where he should have stopped. I've paid for it, and so did my brother.",
+    "Greedy. There's no kinder word that's also true. He dug past where any sane man would stop."
+   ]
+  },
+  {
+   "rec": "miners_heard_bell",
+   "how": "heard",
+   "needs": {
+    "told": [
+     "hathe_vanished"
+    ]
+   },
+   "tell": [
+    "Old folk in Hollin used to say the miners heard a bell ringing far below on the day Hathe vanished. Then it stopped. Grandmothers' tales, but they all told it the same.",
+    "There's a story of a bell. The day Hathe went down, the miners heard it ringing under their feet. Then nothing. I don't laugh at that one.",
+    "Hollin said a bell rang deep down when Hathe disappeared, and then went quiet. Make of it what you like. Hollin did."
+   ]
+  },
+  {
+   "rec": "who_dug_vaults",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "There's a room down there of bare stone and old dust, and someone built it long ago. Whether Hathe's miners dug it all or broke into something older, nobody knows.",
+    "Most of it is miners' work. Then there's a room that's older than picks ought to be. I stood in it once and didn't stay.",
+    "Did the miners dig every hall? Maybe. Maybe they broke into something already waiting. Nobody can say, and I'm not going back to ask."
+   ]
+  },
+  {
+   "rec": "vaults_five_levels",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Five levels under the keep, each worse than the last. Rooms joined by passages cut through the rock.",
+    "Five of them. Corwin and I mapped every one. The fifth is where the maps stop being useful.",
+    "Rooms and passages, five levels down, and every level teaches you the one above was easy."
+   ]
+  },
+  {
+   "rec": "monsters_wake_at_sight",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Things sleep in the rooms down there, and they sleep light. Go quiet, and don't be seen till you mean it.",
+    "Most of them sleep, and not one has ever come looking for this room. That's why my shop's safe. Knock on wood.",
+    "Nothing down there stirs until it lays eyes on you. A quiet room isn't empty. It's waiting for you to walk in."
+   ]
+  },
+  {
+   "rec": "stairs_farthest",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The stairs down are never anywhere near where you came in. The vaults like you to earn them.",
+    "Looking for the stairs? Keep walking. They're never close to where you came down, not once in twenty years.",
+    "The stairs down are always at the far end of things. Twenty years, and they never once did me a favour."
+   ]
+  },
+  {
+   "rec": "rest_advice",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "I never shut my eyes down there till it was quiet. Not nearly quiet. Quiet.",
+    "Sleep down there when every room near you is quiet, and not a minute before. I've known men who napped early. I've known them, past tense.",
+    "Tired? Everyone's tired down there. Sleep when it's safe, not when you want to. The vaults don't wait for you to finish yawning."
+   ]
+  },
+  {
+   "rec": "corridor_advice",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "I always kept to the narrow places. A room is where you get surrounded.",
+    "Find a passage and let them come to you. Single file is the only fair fight down there.",
+    "One at a time, in a corridor. If you remember one thing I tell you, remember that. Then buy a potion."
+   ]
+  },
+  {
+   "rec": "vaults_warmer_deeper",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Cool and damp near the top, warmer as you go down. By the fifth you'll want to take your coat off. Don't.",
+    "The first level smells like a wet cellar. The bottom smells like an oven left on. In between, it warms by degrees.",
+    "It gets warmer the deeper you go. Most holes in the ground do the opposite. That ought to worry people more than it does."
+   ]
+  },
+  {
+   "rec": "vaults_noises",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "They drip and scratch all night, and something far below howls now and then. It's when they go quiet that you worry.",
+    "Noise down there is normal. Silence isn't. If the dripping stops, look round.",
+    "I can hear it from my cot some nights, the scratching and the odd howl. The quiet nights are the ones I don't sleep."
+   ]
+  },
+  {
+   "rec": "every_blow_lands",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Nobody gets lucky down there. Not them, not you. A fight comes down to where you stand.",
+    "Luck doesn't live in the vaults. Get close and you'll get hurt. Stand somewhere better.",
+    "Down there nothing glances off. It's all a matter of footing. I believe in luck, mind, but only up here."
+   ]
+  },
+  {
+   "rec": "each_kind_strikes",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Each kind of creature has its own way of coming at you. Learn their habits and you'll live longer than most.",
+    "A kobold doesn't hit like a spider, and a skeleton doesn't hit like either. Learn them all. It's cheaper than potions.",
+    "Every beast down there has its habits, same as people. The careful delver learns them before he needs them."
+   ]
+  },
+  {
+   "rec": "deeps_welcome",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The first time you go down somewhere new, the vaults offer you a gift. More strength, a tougher hide, that sort of thing.",
+    "Every time you go deeper, something down there offers you a gift. The vaults are generous like that, which is what worries me.",
+    "You'll be offered something on every new level. Strength, toughness, reach. Take it, by all means. Just don't thank it."
+   ]
+  },
+  {
+   "rec": "gifts_kind_or_lure",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Delvers call those gifts the deep's welcome, and argue whether it's a kindness or a lure. They argue it in my shop, usually.",
+    "Some say the deep's welcome is the vaults being kind. Others say it's bait. Both sides have buried friends.",
+    "Kindness or lure: that's the argument every delver has about the gifts, sooner or later. Usually later, and lower down."
+   ]
+  },
+  {
+   "rec": "gifts_lure",
+   "how": "own",
+   "needs": {
+    "told": [
+     "deeps_welcome"
+    ]
+   },
+   "tell": [
+    "The deep's welcome is a lure. Nothing down there gives you anything for free. It wants you one level further.",
+    "A lure, I say. A gift on every level, and every level deeper. Work it out.",
+    "I took the gifts too, mind. Took them all the way to the fifth. That's how I know they're bait."
+   ]
+  },
+  {
+   "rec": "rat_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Giant rats, the first two levels. Quick teeth, never alone, and they bite whatever's beside them.",
+    "Rats, of the cellars. One's nothing. Ten is a bad afternoon. They live up top, on the first and second.",
+    "You'll meet rats first. Never one at a time, and they'll bite whatever's next to them, friend or foe. Keep your back to a wall."
+   ]
+  },
+  {
+   "rec": "kobold_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Kobolds on the first two levels: small, scaled and spiteful, with spear and shield.",
+    "Small, scaly and mean, carrying a spear and a shield and a grudge. First and second levels. I carve them for the children, fiercer than life.",
+    "Kobolds live near the top. Small things, but the spite comes in a full-sized helping. One left me this scar on my arm."
+   ]
+  },
+  {
+   "rec": "kobold_reach",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A kobold's spear reaches further than you'd think. Don't stand where it points; get in close and it's done.",
+    "Never stand square in front of a kobold, just out of reach. That's where the spear goes. Come at it from the side.",
+    "Their spears are longer than they are. Get off the line it points along, close up, and it's just a small angry lizard."
+   ]
+  },
+  {
+   "rec": "kobold_reinforce",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Kill one kobold and its cousins come to see why. They're nosy, and they hold a grudge.",
+    "Kobolds come in packs. You kill one, and its cousins turn up to complain.",
+    "Never assume a kobold is alone. Kill one and more come looking. Count your potions before you start."
+   ]
+  },
+  {
+   "rec": "beetle_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Fire beetles, on the first four levels. They glow as they creep, so at least you see them coming.",
+    "The glowing things crawling about the first few levels are fire beetles. Down to the fourth. Handy light, until it isn't.",
+    "Beetles that glow. First level to the fourth. Corwin used to say they saved on lamp oil. He didn't mean it kindly."
+   ]
+  },
+  {
+   "rec": "beetle_burst",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A fire beetle bursts when it dies. Don't be leaning over it when it does.",
+    "Beetles go off when they die, and they take your eyebrows with them. Ask anyone who's stood too close.",
+    "Kill a fire beetle from as far back as you can manage. It bursts. I have one eye left, and I mean to keep it."
+   ]
+  },
+  {
+   "rec": "spider_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "On the second level the cave spiders join the rats, kobolds and beetles. That's where it stops being easy.",
+    "Spiders start on the second level. Everything from the first is still there too. The vaults only add, they never subtract.",
+    "Second level, you get spiders as well as the rest. Bound for the second? Look up now and then."
+   ]
+  },
+  {
+   "rec": "spider_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Cave spiders, of the deep dark: eight legs and patience. They drop from the ceiling.",
+    "Eight legs, and more patience than I ever had. They wait up on the ceiling and come down on your head.",
+    "Spiders down there aren't the kind you shoo out of a window. They sit in the dark above you and drop when you pass."
+   ]
+  },
+  {
+   "rec": "spider_leap",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Spiders leap crooked, sideways and over. Never quite where you were looking.",
+    "Watch a spider's jump. Sideways, odd, never straight at you. Don't trust the gap between you.",
+    "They don't come at you straight. They hop sideways and over, like they're dancing. Ugly dancers."
+   ]
+  },
+  {
+   "rec": "spider_look_up",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Look up now and then. Spiders drop from the ceiling. I tell everyone bound for the second level.",
+    "My advice for the second level: look up. Only now and then, mind. The other things come from the side.",
+    "Mind the ceiling on the second level. Spiders drop. That's what I tell everyone, and some of them even listen."
+   ]
+  },
+  {
+   "rec": "comb_found",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Best haul of my life: a silver comb, off a sleeping kobold on the second level. I gave it to my mother.",
+    "A silver comb, pinched from a kobold that was fast asleep. Second level. Mother kept her hair in it and her opinions out of it, mostly.",
+    "Twenty years of delving, and the best thing I found was a comb. Silver. It went to my mother, which was the only place it could go."
+   ]
+  },
+  {
+   "rec": "skeleton_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Skeletons begin on the third level. From there down you'll never be short of them.",
+    "Third level is where the skeletons start. Before that, it's all things that bleed.",
+    "Skeletons: third level and below. That's where the vaults stop pretending to be a cellar."
+   ]
+  },
+  {
+   "rec": "skeleton_what",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Skeletons are old archers that never laid down their bows. They shoot from angles you don't expect.",
+    "Old bowmen, still shooting. Crooked shots, never straight at you. Keep your head down.",
+    "Bones with bows. They never put them down, and they still shoot crooked. Mind where you stand."
+   ]
+  },
+  {
+   "rec": "skeleton_tireless",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Skeletons don't tire and they don't bleed. Break them, don't poke them.",
+    "A heavy blade or a blunt one. You can't wear a skeleton down, so smash it.",
+    "They'll outlast you if you let them. No tiring, no bleeding. Break them quick and move on."
+   ]
+  },
+  {
+   "rec": "skeletons_hathe_guards",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Some in Hollin used to say the skeletons are Lord Hathe's own guards, still at their posts. Nobody can prove it.",
+    "There's a tale they're Hathe's guards, still standing watch. Loyal past dying. I've never asked one.",
+    "Hollin said the skeletons were Hathe's men. Could be. They certainly act like they're still being paid."
+   ]
+  },
+  {
+   "rec": "ghoul_where_claim",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Ghouls start on the fourth level. Long arms, always hungry. Keep a potion close; their claws leave you weak.",
+    "Fourth level is where I met ghouls. You'll know them: long arms, and a hunger that doesn't stop for manners.",
+    "Ghouls, fourth level down. That's how I remember it, and I remember it more than I'd like."
+   ]
+  },
+  {
+   "rec": "ogre_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Ogres begin on the fourth level. Big and slow, and one fills a passage by itself.",
+    "Fourth level brings ogres. Wide as a cart and twice as slow. You'll see one before it sees you, if you're lucky.",
+    "An ogre takes up half a room. Hard to miss. That's the good news about ogres. There isn't much other news."
+   ]
+  },
+  {
+   "rec": "ogre_strikes",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "An ogre hits like a falling door, but it takes its time about it. Make it chase you through a doorway.",
+    "That club comes down like a door off its hinges, and it's slow coming up again. Use that. And lead it through a doorway.",
+    "Ogres are slow but they hit hard. Get a doorway between you and it, so it has to squeeze. Then you've got a fair fight."
+   ]
+  },
+  {
+   "rec": "level4_roamers",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "On the fourth level you'll find ghouls, skeletons and spiders roaming as well as ogres. And it's warmer.",
+    "The fourth is busy. Ghouls, skeletons, spiders, ogres. It's warmer too, which sounds nice until you're there.",
+    "Fourth level: everything from above that's still worth worrying about, plus ghouls and ogres, and the air getting warm."
+   ]
+  },
+  {
+   "rec": "eye_lost",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "A wraith touched my face, and the eye went cold and dark. I still have the other. It's the good one.",
+    "The eye? A wraith. One touch, cold as a well in winter, and it never saw again.",
+    "I fought a wraith and lived. It cost me an eye. That's all the winning there was."
+   ]
+  },
+  {
+   "rec": "eye_on_fourth",
+   "how": "own",
+   "needs": {
+    "told": [
+     "eye_lost"
+    ]
+   },
+   "tell": [
+    "It was on the fourth level. A wraith, where I didn't expect one, and it took my eye.",
+    "Fourth level, where it happened. I lost count of my age there and my eye along with it.",
+    "Folk say wraiths keep to the fifth. The one that touched me was on the fourth. I know where I was standing."
+   ]
+  },
+  {
+   "rec": "wraith_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Wraiths drift on the fifth level, like cold breath. Fight them fast. The longer they linger, the colder you get.",
+    "On the fifth you'll meet wraiths. Don't trade blows slowly with them. Quick, or not at all.",
+    "A wraith is cold breath with a grudge. Fifth level, mostly. Kill it fast, before the chill reaches your bones."
+   ]
+  },
+  {
+   "rec": "level5_warden",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The fifth is the warden's level. Quiet and warm, with wraiths, ghouls, ogres and skeletons for company.",
+    "It's quiet on the fifth. Warm, too. That's the worst of it: the place feels almost kind, and it's full of wraiths and ogres.",
+    "The fifth belongs to the warden. Everything else down there is just keeping the chairs warm."
+   ]
+  },
+  {
+   "rec": "embers_hall_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "There are no stairs down from the fifth. Its farthest room is the Ember's Hall, the deepest room, where the fire under the keep burns.",
+    "The fifth is the bottom. Go to the farthest room and you're in the Ember's Hall. Then there's nowhere further to go, except up.",
+    "No stairs below the fifth. Just the Ember's Hall at the far end, warm as a forge. I saw it once, and turned back."
+   ]
+  },
+  {
+   "rec": "ember_in_hall",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The ember rests in its cradle in the Ember's Hall, and the warden stands beside it.",
+    "Where's the ember? In its cradle, in the deepest hall, with the warden right beside it. Plan accordingly.",
+    "It sits in its cradle in the deepest hall, and the warden stands beside it. Nobody gets one without the other."
+   ]
+  },
+  {
+   "rec": "lantern_on_stairs",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "I found Corwin's lantern on the stairs that come down into the fifth level. Hanging there. Nothing else.",
+    "His lantern hangs on the stairs into the fifth. That's where I found it, and that's all I found.",
+    "On the fifth-level stairs there's a lantern. It was Corwin's. He always held it high, and now it hangs there instead."
+   ]
+  },
+  {
+   "rec": "ember_never_cools",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The ember's a coal that never cools. The fire under the keep, that never went out.",
+    "A coal that never cools. Fifty-odd years since Hathe's miners found it, and it hasn't so much as dimmed.",
+    "It's the fire under the keep, and it has never once gone out. I've had hearths I wished were half so loyal. Not that one."
+   ]
+  },
+  {
+   "rec": "ember_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A lump of black coal split by light, with a small flame standing on top. It sits in a squat iron cradle on three feet.",
+    "Looks like nothing much. Black coal with cracks of light in it, a little flame on top, in an iron cradle on three legs.",
+    "I saw it once, from far off. Black, split with light, a small flame on top, sitting in its squat cradle like a kettle on a hob."
+   ]
+  },
+  {
+   "rec": "ember_not_safe",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "It's hot, it's magic, and it's not safe. Any one of those would be enough.",
+    "Not safe. Not to hold, not to want, not to stand near. I don't know what it is, but I know that much.",
+    "The ember is hot and magic and dangerous. Folk hear the first two and forget the third."
+   ]
+  },
+  {
+   "rec": "ember_wishes",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Fools think the ember grants wishes. I've buried a few who thought so.",
+    "There's talk it grants wishes. There's talk about a lot of things. Hathe wished, and look where he is.",
+    "Wishes, they say. A coal that grants wishes. If it did, you'd think the vaults would be a nicer place."
+   ]
+  },
+  {
+   "rec": "ember_to_sea",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "It should be thrown into the sea, where nothing can wish on it.",
+    "Put it at the bottom of the sea. Let the fish make what they like of it. Nobody else should get the chance.",
+    "I've never seen the sea, but I know what it's for. Drowning that ember."
+   ]
+  },
+  {
+   "rec": "jar_reward",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Under the counter there's a jar of coins for whoever finally deals with the ember. Call it a reward.",
+    "That jar? For the one who deals with the ember, at last. A reward, and a hope at once. Don't tell Wick, he thinks it's his.",
+    "I keep a jar under the counter. It fills slowly. It goes to whoever puts an end to that coal."
+   ]
+  },
+  {
+   "rec": "vaults_warm_from_ember",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Folk say the ember's the reason the vaults are warm, and the reason anything lives down there at all.",
+    "They say it warms the whole place, and everything that lives there lives off it. I wouldn't bet against that.",
+    "The story goes that without the ember the vaults would be cold and empty. Sounds like a good reason to drown it."
+   ]
+  },
+  {
+   "rec": "cinders_sparks",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Folk say cinders are the ember's sparks. Every creature down there carries a bit of its warmth, and spills it out as cinders when it falls.",
+    "Cinders, they say, are the ember's warmth coming back out of whatever you've just killed. Sounds right to me.",
+    "The story is every creature in the vaults has a little of the ember in it. Kill one, and out it comes as cinders."
+   ]
+  },
+  {
+   "rec": "cinders_gather",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Delvers swear cinders make them stronger. They don't last, though. Dawdle and they're gone.",
+    "Cinders don't wait for you. Stop to look and they're gone, and your strength with them, like a candle.",
+    "That's how delvers get stronger: cinders. Quick hands. Stop to admire them and they'll burn out before you do."
+   ]
+  },
+  {
+   "rec": "rift_no_cinders",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Things that come through a rift gate leave no cinders, they say, because the ember never warmed them. They belong to elsewhere.",
+    "Kill something that came out of a gate, and you get nothing for it. Never warmed by the ember, so the story goes.",
+    "Gate-born things leave no cinders. Folk say they belong somewhere else entirely. Fine. They can go back there."
+   ]
+  },
+  {
+   "rec": "ember_breathing",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Hollin children used to say if you listened at the top stair on a winter night, you could hear the ember breathing.",
+    "There's a children's tale: put your ear to my top stair in winter and the ember breathes at you. They dare each other to try.",
+    "On winter nights, so the children say, the ember breathes, and you can hear it from the top stair."
+   ]
+  },
+  {
+   "rec": "ember_breathing_drafts",
+   "how": "own",
+   "needs": {
+    "told": [
+     "ember_breathing"
+    ]
+   },
+   "tell": [
+    "That breathing at the top stair is the drafts. And Wick.",
+    "Breathing ember? It's the wind in the old stairs, and a cat who snores. I've lived here eleven years; I'd know.",
+    "The children hear the ember breathe. I hear drafts and Wick. One of us is right, and it's the one who lives here."
+   ]
+  },
+  {
+   "rec": "warden_set_guard",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The warden was set to guard the ember, and it has not slept.",
+    "Set to guard it, and it's done nothing else since. Never slept. I've watched.",
+    "It guards the ember. That's all it does, and it does it better than anything I've ever met."
+   ]
+  },
+  {
+   "rec": "warden_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A towering shape in horned plate armour, with a long cruel-bladed polearm, and small flames lick round its feet.",
+    "Horned armour, taller than a door, and a polearm with a blade you don't want to look at twice. Little flames at its feet.",
+    "You'll know it. Horns, plate, a long blade on a pole, fire round its boots. Nothing else down there looks like that."
+   ]
+  },
+  {
+   "rec": "warden_never_sleeps",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Big, patient, and it does not sleep. Never tires, never leaves the fifth level.",
+    "The warden never sleeps and never leaves the fifth. If you're waiting for it to nod off, pack for a long wait.",
+    "It doesn't tire. It doesn't sleep. It doesn't come up. That last one's the only comfort I've got."
+   ]
+  },
+  {
+   "rec": "warden_strongest",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Its blade reaches further than you'd believe, all the way round, and it's by far the strongest thing in the vaults.",
+    "Nothing down there comes close to the warden. That blade on a pole sweeps all round it. There's no safe side up close.",
+    "Strongest thing in the vaults, by a long way. Long reach, and on every side. Keep your distance till you're sure."
+   ]
+  },
+  {
+   "rec": "corwin_went_fifth",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "About twelve years ago Corwin went down to the fifth level. He'd been before. That time was different.",
+    "Corwin went to the fifth, twelve years back near enough. He went laughing. He always did.",
+    "Twelve years ago, Corwin took the stairs down to the fifth. I've counted the years since. I'm better at those than my own."
+   ]
+  },
+  {
+   "rec": "corwin_kept",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "The warden kept him. I went down after; I found his lantern on the stairs, and nothing else.",
+    "Corwin? The warden kept him, on the fifth level. Kept. I choose that word.",
+    "Twelve years ago the warden kept my brother. I went looking. The vaults gave me back a lantern."
+   ]
+  },
+  {
+   "rec": "warden_keeps",
+   "how": "own",
+   "needs": {
+    "told": [
+     "corwin_kept"
+    ]
+   },
+   "tell": [
+    "The warden keeps things. It does not always kill them. That's why I say kept.",
+    "Kept, not killed. I know the difference, and I'm careful with it. The warden keeps things.",
+    "Folk say the warden killed Corwin. I say it kept him. It keeps things; it doesn't always kill them."
+   ]
+  },
+  {
+   "rec": "corwin_no_bones",
+   "how": "found",
+   "needs": {},
+   "tell": [
+    "Nobody has found Corwin's bones. Whether he's alive, nobody knows.",
+    "I looked, twice. No bones. Make of that what you will. I don't know, and I won't pretend.",
+    "There are no bones of his, not that anyone's found. So I can't tell you he's dead, and I can't tell you he isn't."
+   ]
+  },
+  {
+   "rec": "warden_side",
+   "how": "seen",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "Since you've been decent: the warden is slow to turn. Strike from its side, never its front. Corwin learned that too late.",
+    "Between us: get to its side. It's slow to turn. That's how I learned it, and how Corwin didn't.",
+    "Never face the warden head on. It turns slowly; take its side and keep it. I tell friends. You'll do."
+   ]
+  },
+  {
+   "rec": "warden_maker_unknown",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Who set the warden to guard the ember, nobody knows. Plenty say they do.",
+    "Who put it there? Nobody can tell you. Hollin had three answers, which means it had none.",
+    "That I can't tell you. Someone or something set it to guard the ember. I've never met anyone who knows which."
+   ]
+  },
+  {
+   "rec": "warden_set_by_hathe",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Some say Lord Hathe set the warden there, to keep his treasure. It would be like him.",
+    "One story has it Hathe put the warden down there to guard what he'd found. Nobody's proved it.",
+    "Hathe set it there, some say, to keep his treasure safe. If so, it's kept it fifty years past him."
+   ]
+  },
+  {
+   "rec": "warden_made_by_ember",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Another story says the ember made the warden out of the deep's own heat, to keep itself.",
+    "Some folk say the ember made its own guard, out of heat and rock. I don't know. I'd rather not.",
+    "There's talk the ember built the warden itself, to keep itself. A coal that hires its own doorman. Maybe."
+   ]
+  },
+  {
+   "rec": "warden_is_hathe",
+   "how": "heard",
+   "needs": {
+    "told": [
+     "hathe_vanished"
+    ]
+   },
+   "tell": [
+    "Some whisper the warden is Lord Hathe himself, grown into his armour. Nobody can prove it.",
+    "The worst of the stories: that the warden is Hathe, still down there, grown into his armour.",
+    "Hollin used to whisper the warden is Hathe. Went down for his treasure and never left it. I don't repeat that one at night."
+   ]
+  },
+  {
+   "rec": "gate_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A rift gate's an old stone arch set in the wall of a room, opened onto elsewhere. It hums, and a little vortex turns in it.",
+    "Portals, some call them. Old stone arches, humming, with a little whirl turning inside. Built into a wall.",
+    "You'll hear it before you see it. An arch of old stone, a hum, and a small vortex spinning where the doorway ought to be."
+   ]
+  },
+  {
+   "rec": "gate_spawns",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A rift gate keeps sending creatures out, always the same kind, one after another, out of its mouth.",
+    "A gate keeps sending. Give it a little while and another of the same kind steps out in front of it.",
+    "Leave a gate open and it'll keep feeding you creatures, one after another. The vaults have a sense of humour."
+   ]
+  },
+  {
+   "rec": "gate_mouth",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Corwin used to stand square in a gate's mouth. Said nothing cared to come through with him in the way.",
+    "Here's a trick Corwin had: stand right in the gate's way. Nothing much likes coming out past you.",
+    "The gate's mouth is the safest spot in that room, odd as it sounds. Nothing wants to come through you."
+   ]
+  },
+  {
+   "rec": "gate_sealed",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Break a gate's stone and it closes, and leaves cinders. Left alone, it gutters out by itself after a while.",
+    "Gates can be broken, if you've the arm for it, and they pay in cinders. Or wait, and it goes out on its own, eventually.",
+    "Gates don't last. Break the stone and it seals, cinders and all. Ignore it and it gutters out, but not before it's sent you company."
+   ]
+  },
+  {
+   "rec": "gate_no_rest",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "You can't rest in a room with an open gate. The hum keeps you awake.",
+    "Don't bother lying down near a gate. That hum gets inside your head. Seal it or move on.",
+    "No sleep with a gate open. I've tried. The humming alone is worse than Corwin's singing."
+   ]
+  },
+  {
+   "rec": "elsewhere_unknown",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Where elsewhere is, nobody knows. The gates open onto it, and that's all anyone can tell you.",
+    "Elsewhere? Nobody knows where it is. Not me, not the wise folk, not anyone who came back.",
+    "That I can't tell you. Elsewhere is where the gates go. Nobody's mapped it, and I mapped five levels."
+   ]
+  },
+  {
+   "rec": "elsewhere_unpleasant",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Elsewhere is somewhere even less pleasant than the fifth level. I don't want to find out.",
+    "Wherever it is, it's worse than the fifth. Look what it sends out.",
+    "I've been to the fifth level and I'll tell you this: elsewhere is worse. I'll take it on trust."
+   ]
+  },
+  {
+   "rec": "shop_storeroom",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "This was the keep's old storeroom, right beside the vaults' first room. Nothing from down there has ever crossed my doorstep.",
+    "My shop was Hathe's storeroom once. It sits next to the first room of the vaults, and not one creature has come through that door.",
+    "Old storeroom, beside the first room. Closest you can get to the dark and still have a counter."
+   ]
+  },
+  {
+   "rec": "shop_looks",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Four walls, half a roof and one lintel with a temper. Mind the doorframe.",
+    "I patched it myself. It drips only when it wants attention. Like Wick.",
+    "It's not much: four walls and half a roof. But it's dry, mostly, and it's mine."
+   ]
+  },
+  {
+   "rec": "sign_words",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Ashby's, Last Shop Before The Dark. I painted it with one eye, so the letters lean.",
+    "The sign says Ashby's, Last Shop Before The Dark. The letters lean. So do I.",
+    "Painted it myself. One eye makes for leaning letters. It still says what it needs to: last shop before the dark."
+   ]
+  },
+  {
+   "rec": "slate_what",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Names go on the slate by the door when delvers go down, and come off when they come up. One has been on it eleven years. Corwin's.",
+    "The slate? Down, your name goes on. Up, it comes off. I'd like yours to come off.",
+    "Everyone who goes down gets chalked up. Most come off again. Corwin's has been on there eleven years."
+   ]
+  },
+  {
+   "rec": "shop_fittings",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "My old shield props up the counter, my old rope holds up a shelf, and there's a cot in the back.",
+    "That shield under the counter went down with me for twenty years. Now it holds up the counter. Easier work.",
+    "The rope on that shelf carried my brother and me five levels down. It holds up jars now. There's a cot in the back where I sleep."
+   ]
+  },
+  {
+   "rec": "wick_under_counter",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Wick lives under the counter. Don't reach under without asking.",
+    "The cat's under the counter. Most days, all day. He considers it his shop.",
+    "Under the counter, that's where Wick lives. I just keep the shop around him."
+   ]
+  },
+  {
+   "rec": "shop_sells",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Healing potions, finer blades, torches. I sell. I don't buy.",
+    "Potions, blades and torches, that's all I carry. Don't bring me what you've dragged up. I don't buy.",
+    "Potions from my own still, blades from what delvers trade or leave behind. I sell them on. I don't buy anything back, not even good stories."
+   ]
+  },
+  {
+   "rec": "shop_opened",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I opened the spring after I came up alone. Eleven years ago now.",
+    "Eleven springs this shop's been open. The first one came after the worst winter of my life.",
+    "I came up alone, sat a winter, and opened this place in the spring. Somebody had to sell the potions."
+   ]
+  },
+  {
+   "rec": "hollin_where",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Hollin's an hour's walk up the road from the keep, past the broken gate.",
+    "Up the road, past the broken gate, an hour on foot. I walked it a thousand times. Not any more.",
+    "An hour up the road. That's Hollin. Close enough to see from the gate, too far once you're down the stairs."
+   ]
+  },
+  {
+   "rec": "hollin_what",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "One inn, one baker, one market day, and a great many opinions about me. That's how I left it. Safe. The vaults keep their own.",
+    "Hollin was small and safe when I left it. Nothing comes up out of the vaults. The opinions about me were the only danger.",
+    "It had an inn, a baker and a market day. And views on me, plenty. But nobody there got eaten, so it was a fair trade."
+   ]
+  },
+  {
+   "rec": "carvings_bought",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Delvers get my carvings, little kobolds with fierce faces. For luck. Some come back for a second, which is luck enough.",
+    "I carve kobolds. Fierce ones. Every delver who passes gets one for luck. Free. Cheaper than a funeral.",
+    "The carvings sell better than the potions, some weeks. Little kobolds, fiercer than the real thing. The children love them."
+   ]
+  },
+  {
+   "rec": "children_dare",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Children creep to the top stair and dare each other down. I send them home with a carved kobold and a fierce scowl.",
+    "Hollin children used to dare each other down to the keep's top stair. I did it myself, once. Nobody dares now: these stairs don't go back up.",
+    "The top stair was a dare in Hollin when I was small. Now it's a door that opens one way. Nobody dares that."
+   ]
+  },
+  {
+   "rec": "hollin_sends_food",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I eat what the vaults give. Fruit from the forest deep down, and game I won't name. I don't starve, and I don't complain. Much.",
+    "Fruit from the deep forest, and game. Don't ask which game. I'm not complaining. Wick catches most of it.",
+    "The vaults feed me. Fruit from far below, and meat I don't name. Odd fare, but I don't go hungry."
+   ]
+  },
+  {
+   "rec": "baker_daughter_married",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The baker's daughter was my sweetheart, once. She married a man with two eyes and no vaults. Her bread was the best thing up top.",
+    "Long ago, there was the baker's daughter. She chose a man with both eyes and no stairs. Sensible. I still miss the bread.",
+    "She married well: two eyes, no vaults. I'd have done the same in her place. Her bread I still dream about, some nights."
+   ]
+  },
+  {
+   "rec": "coast_road_farthest",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The coast road beyond Hollin is the farthest I've ever been. I've never seen the sea.",
+    "Never seen the sea. Walked the coast road a way once, and turned back. Vaults I know. Water I don't.",
+    "Fifty-odd years, and the farthest I've been is the coast road past Hollin. The sea I know only from what folk say."
+   ]
+  },
+  {
+   "rec": "coast_road_end",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "The coast road ends at the sea, at a little port called Saltmere. That's where the foreign ships put in.",
+    "Follow the coast road to its end and you'll reach Saltmere, and the sea. So I'm told. I've never got that far.",
+    "Saltmere, at the end of the coast road. Foreign ships come in there. I hear about it; I've never been."
+   ]
+  },
+  {
+   "rec": "father_kept_by_sea",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Our father sailed on the sea, and the sea kept him. Same as the vaults kept Corwin.",
+    "My father went to sea and the sea kept him. Ashbys get kept. I'm trying to break the habit.",
+    "The sea took our father. Kept him, I should say. I've never seen it, and it's had one of mine already."
+   ]
+  },
+  {
+   "rec": "brannoc_born",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I was born on a goat farm two valleys over, about fifty-one years ago.",
+    "Goats. That's where I started, two valleys over. Fifty-one years back, or near it.",
+    "A goat farm, two valleys over. Mother had goats and opinions, and plenty of both."
+   ]
+  },
+  {
+   "rec": "corwin_born",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Corwin was born two years before me. He never let me forget it.",
+    "He came first, Corwin, by two years. Same goat farm. He was louder from the start, I'm told.",
+    "Two years older, my brother. Born on the same farm. He got there first, as with everything."
+   ]
+  },
+  {
+   "rec": "corwin_found_stairs",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "About thirty-one years ago Corwin found the stairs under the keep. I wish he'd found a nice field.",
+    "It was Corwin found the stairs, thirty-odd years back. He came running to fetch me like he'd found treasure.",
+    "Thirty-one years ago, my brother found those stairs. Everything since has been at the bottom of them, one way or another."
+   ]
+  },
+  {
+   "rec": "brothers_delved",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Twenty years we delved, Corwin and I. He led the way down; I carried the rope and the sense. We mapped every level to the fifth.",
+    "Corwin went first, always. I came behind with the rope and the sense. Twenty years, and every level mapped.",
+    "Two brothers, twenty years, five levels. He had the courage. I had the rope. Between us we had one good delver."
+   ]
+  },
+  {
+   "rec": "brannoc_climbed_alone",
+   "how": "own",
+   "needs": {
+    "told": [
+     "corwin_kept"
+    ]
+   },
+   "tell": [
+    "After the warden kept Corwin, I climbed up alone. Longest climb of my life.",
+    "I came up by myself. Two of us went down. I don't recommend counting that way.",
+    "Every stair of the way up, I was alone. That's when the limp started, I think. The stairs always win."
+   ]
+  },
+  {
+   "rec": "brannoc_went_back",
+   "how": "own",
+   "needs": {
+    "told": [
+     "corwin_kept"
+    ]
+   },
+   "tell": [
+    "Twice I went back down. All I found was Corwin's lantern, on the fifth-level stairs.",
+    "I went down after him two more times. The vaults gave me his lantern and kept the rest.",
+    "Twice I went back for him. Found the lantern on the stairs into the fifth. Nothing else, either time."
+   ]
+  },
+  {
+   "rec": "lydia_went_down",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A samurai came through this autumn, bought a potion, and went down. That one's name is on my slate. I'd like to see it come off.",
+    "Lydia went down a few days back. One potion, paid in a coin with a hole in it, and a bow for the cat. The cat allowed it.",
+    "Lydia was here, then took the stairs. Polite, quiet, in a hurry and careful about it. Rare combination. Still on my slate."
+   ]
+  },
+  {
+   "rec": "player_came",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "You came a few days after Lydia went down. Two in one autumn. That's busy, for me.",
+    "Lydia went down, and a few days later in you walked. The stairs are getting popular.",
+    "You're the second this autumn. Lydia was here a few days before you. Mind the doorframe, same as Lydia did."
+   ]
+  },
+  {
+   "rec": "brannoc_who",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Brannoc Ashby. Twenty years delving, eleven keeping the last shop before the dark.",
+    "I used to go down. Now I sell to those who still do. Twenty years one way, eleven the other.",
+    "Who am I? A delver who came up one eye short and opened a shop. It's a living."
+   ]
+  },
+  {
+   "rec": "brannoc_age",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Fifty-one, or fifty-two. I lost count somewhere on the fourth level.",
+    "Fifty-one, I think. Maybe fifty-two. The fourth level took my eye and my arithmetic.",
+    "Old enough. Fifty-one or two. Counting stopped mattering around the fourth level."
+   ]
+  },
+  {
+   "rec": "brannoc_looks",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "One eye, a limp from the stairs, and a kobold scar on my arm. The stairs always win in the end.",
+    "What happened to me? A wraith took the eye, the stairs took the knee, and a kobold left me this on the arm.",
+    "I limp. The stairs did that. Twenty years of them, and they always win. The scar's a kobold. The eye's a wraith."
+   ]
+  },
+  {
+   "rec": "brannoc_whittles",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I'm usually whittling a kobold. Keeps the hands busy and the children happy.",
+    "This? Half a kobold. Give me an hour and it'll be a whole one, and fiercer than you.",
+    "I whittle. Kobolds, mostly. I've looked at enough of them to get the faces right."
+   ]
+  },
+  {
+   "rec": "brannoc_manner",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I'm fair to the polite. The rude pay extra. And I talk to the cat; he doesn't answer, which suits us both.",
+    "Be civil and you'll get a fair price. Be rude and you'll get a fairer one, for me.",
+    "I talk to Wick more than to customers. He's ruder than any of them, and pays nothing at all."
+   ]
+  },
+  {
+   "rec": "brannoc_wants",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I want two things. The ember thrown into the sea, and Corwin accounted for.",
+    "Two things. The ember at the bottom of the sea, and my brother accounted for. That's the whole list.",
+    "What do I want? That coal drowned. And to know what became of Corwin. Not much to ask. Not little either."
+   ]
+  },
+  {
+   "rec": "brannoc_dream_day",
+   "how": "own",
+   "needs": {
+    "told": [
+     "brannoc_wants"
+    ]
+   },
+   "tell": [
+    "If both came true, I'd shut the shop for one day, watch the ember sink in the sea, and fetch my brother home. Then maybe a garden.",
+    "One day closed, the first in eleven years. Walk to the sea, watch it sink. Fetch Corwin. Then grow something that grows upward.",
+    "A garden, after. Something that grows up instead of down. But first the sea, the ember, and my brother home."
+   ]
+  },
+  {
+   "rec": "brannoc_hopes",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "I still hope Corwin's alive. I'm a little ashamed of it. I dream of a lantern coming up the stairs.",
+    "Since you ask, and you've been decent: I think he might be down there yet. Daft, I know. Nobody has found his bones.",
+    "Some nights I dream of a lantern coming up the stairs, held high, the way he held it. Wick wakes me. I'm grateful, mostly."
+   ]
+  },
+  {
+   "rec": "brannoc_keeps_lamp",
+   "how": "own",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "I keep the lamp lit and his name on the slate. If Corwin ever climbs those stairs, someone ought to be at the top of them.",
+    "Why is the lamp always lit? So someone's at the top of the stairs, if Corwin ever comes up them.",
+    "His name stays on the slate and the lamp stays lit. Call it habit. It isn't."
+   ]
+  },
+  {
+   "rec": "corwin_brother",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Corwin, my elder brother. Older by two years and louder by twenty.",
+    "Corwin was the elder. Two years older, and twenty times louder. Braver than me, and less careful.",
+    "My brother. Two years older and twice as loud, at least. He went first, everywhere."
+   ]
+  },
+  {
+   "rec": "corwin_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Tall and quick, Corwin, with a laugh you could hear two rooms off. He always held his lantern high.",
+    "You'd have heard him before you saw him. A laugh two rooms off. Then the lantern, held up high.",
+    "Tall, quick on his feet, laughing. And that lantern up over his head, so the rest of us could see."
+   ]
+  },
+  {
+   "rec": "corwin_sang",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "He sang all the way down the stairs and said the monsters liked it. They didn't.",
+    "Corwin sang on the stairs. Every time. Claimed the monsters enjoyed it. I can tell you they did not.",
+    "He'd sing going down. Loud. Said it put the monsters in a good mood. I said it woke them. I was right."
+   ]
+  },
+  {
+   "rec": "corwin_laughed",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Corwin laughed at everything down there, the warden included. He said thank you to kobolds. They never once said it back.",
+    "He told the kobold joke better than I do. He did the faces. I only do the words, and the words were never the funny part.",
+    "Polite to kobolds, Corwin was. Thanked them. I never knew what for, and I don't think they did either."
+   ]
+  },
+  {
+   "rec": "corwin_heard_bell",
+   "how": "told:corwin",
+   "needs": {
+    "trust": 3
+   },
+   "tell": [
+    "Corwin swore he heard a bell on the fifth level. Faint and sweet, he said, somewhere under the warden's hall.",
+    "Once, coming back up, my brother told me he'd heard a bell ringing below the warden's hall. I've told that to one other soul.",
+    "A bell, on the fifth level, faint and sweet. That's what Corwin said he heard. He wasn't a man who heard things, as a rule."
+   ]
+  },
+  {
+   "rec": "bell_was_heat",
+   "how": "own",
+   "needs": {
+    "told": [
+     "corwin_heard_bell"
+    ]
+   },
+   "tell": [
+    "I put Corwin's bell down to the heat. The fifth level does that to your ears, I told him. I'm less sure now.",
+    "The heat, I said. Warm rock rings in your head after a while. He let me think I'd won the argument.",
+    "Heat plays tricks down there. That was my answer to his bell, and I gave it quick, the way you do when you'd rather not think further."
+   ]
+  },
+  {
+   "rec": "mother_ashby_what",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Our mother had goats and opinions. More of the second, and the goats knew better than to argue.",
+    "Goats and opinions, that was our mother. She'd have had words for the pair of us going down those stairs.",
+    "Mother? Goats and opinions. She had plenty of both, and gave the opinions away free."
+   ]
+  },
+  {
+   "rec": "wick_cross",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Wick is cross with everyone. Me included, and I feed him.",
+    "That's Wick. He's mine, or I'm his. Either way he's cross about it.",
+    "Don't take it to heart. Wick is cross with the whole world, and I've been in it longest."
+   ]
+  },
+  {
+   "rec": "wick_rats",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Wick kills more rats than any delver I've sold to. I've thought of putting him on the slate.",
+    "Most of my customers come back with rat bites. Wick comes back with rats.",
+    "Best ratter in the valley, and he works for scraps. Some of my customers could learn from him."
+   ]
+  },
+  {
+   "rec": "wick_kind",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "He's cross, but he lends the warm end of the bench to tired folk. Sit, if he allows it.",
+    "When I dream badly, Wick sits on my chest till I wake. He'd deny it.",
+    "For all his temper, Wick knows a tired customer and a bad night when he meets one. Kinder than he lets on."
+   ]
+  },
+  {
+   "rec": "wick_came_up",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "He came up the stairs one morning, alone and cross, and never left. Which stairs, I couldn't rightly say.",
+    "One morning there he was, coming up the stairs like he owned them. He stayed. I wasn't consulted.",
+    "Which stairs did he come up? I'll leave that to you. He came up cross, and he's stayed cross."
+   ]
+  },
+  {
+   "rec": "wick_from_vaults",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "The children say Wick came up from the vaults, and that's why nothing scares him. I don't argue with children or cats.",
+    "Delvers swear he came up from the deep levels. I neither agree nor argue. Ask him.",
+    "Came up from the vaults, the children say, so he fears nothing. Could be. He's certainly never feared me."
+   ]
+  },
+  {
+   "rec": "wick_fur_stone",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "Lydia noticed Wick's fur smells of warm stone. I'd never thought about it. Now I can't stop.",
+    "Warm stone, that's what he smells of. The samurai pointed it out. I'd been too close to notice.",
+    "Sniff him if you dare. Warm stone, faintly. Lydia caught it in one visit, and I've lived with him for years."
+   ]
+  },
+  {
+   "rec": "wick_age",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "How old is Wick? He won't say, and I didn't ask.",
+    "Older than he looks, younger than he acts, or the other way round. He's never said.",
+    "I've never asked his age. Some things a cat keeps to himself, and I've learned not to pry."
+   ]
+  },
+  {
+   "rec": "wick_sat_lydia",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Wick sat on Lydia's feet. Just walked over and sat, as if they'd agreed on it beforehand.",
+    "The samurai stood at my counter and Wick settled on those boots like a warm stone. Nobody moved till he did.",
+    "Lydia bowed to the cat, and the cat sat on Lydia's feet. Fair trade, I suppose."
+   ]
+  },
+  {
+   "rec": "wick_never_before",
+   "how": "own",
+   "needs": {
+    "told": [
+     "wick_sat_lydia"
+    ]
+   },
+   "tell": [
+    "He's never sat on anyone's feet before. Not mine, not anyone's.",
+    "All the years I've had him, Wick never did that for a soul. I took note.",
+    "Never once sat on a customer, that cat. Cats know things. Or he wanted warm feet."
+   ]
+  },
+  {
+   "rec": "potion_from_herbwife",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The potions I brew myself, in the still, from the deep forest's fruit. Red, bitter, tastes like a boot, and closes a wound quick.",
+    "Drink it fast and don't smell it. I brew them myself, and I've never cared much for taste.",
+    "Healing potion, out of my own still. Tastes like a boot. A boot that saves your life, mind."
+   ]
+  },
+  {
+   "rec": "herbwife_name",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Maudie Fenn, though nobody called her anything but the herb-wife. Small, round, and she saw everything.",
+    "Green-stained fingers, a kitchen full of drying bundles, and eyes sharp as a skewer. That was the herb-wife, last I saw her.",
+    "Her name's Maudie Fenn. Small and round and sharp-eyed. Don't let the size fool you."
+   ]
+  },
+  {
+   "rec": "herbwife_scolds",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The herb-wife knew my mother, so she scolded me as if I were ten. I was near forty. She didn't care.",
+    "Every time I went up the hill Maudie told me off. Our mother's friends never stop being our mother's friends.",
+    "She knew our mother. So to her I'm still a boy with mud on him, and she says so."
+   ]
+  },
+  {
+   "rec": "song_bell",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "The herb-wife knew the old songs about Lord Hathe. One's about a bell that went down singing.",
+    "There was a song in Hollin about the bell that went down singing. Maudie knew it, if you asked nicely.",
+    "Old folk in Hollin sang of Lord Hathe, and one verse has a bell going down singing. I used to think it was only a song."
+   ]
+  },
+  {
+   "rec": "herbwife_mint",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The herb-wife used to tie mint on every cork, for luck. I threw it away. Now I tie a leaf from the deep forest on mine. Habit.",
+    "Maudie tied mint to her corks for luck, back when. I threw it out. These days I tie a forest leaf on my own. Don't tell her.",
+    "The mint was the herb-wife's habit, back when. Luck, she said. Nonsense, I said. Now I tie a leaf from the deep forest on every cork anyway."
+   ]
+  },
+  {
+   "rec": "herbwife_wants",
+   "how": "told:herbwife",
+   "needs": {},
+   "tell": [
+    "Maudie wanted me up the hill living like a person. She'd never come near the keep herself.",
+    "The herb-wife wanted the vaults quiet and me out of them. She was half right.",
+    "She wouldn't come near the keep, and every time I saw her she told me to come up the hill and live like a person."
+   ]
+  },
+  {
+   "rec": "blade_from_smith",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "The finer blades come down with delvers, and stay when the delvers don't go on. A hand longer than usual, and they hold an edge.",
+    "Good steel, not magic. Delvers bring it down, the dead leave it behind, and I sell it to folk who want a hand more reach.",
+    "No enchantments on those, only good steel that keeps its edge. Down there, that's what you want."
+   ]
+  },
+  {
+   "rec": "smith_name",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "The smith was Garrow. Broad, slow to speak, soot to the elbows.",
+    "Garrow says one word where most say ten, and he's black to the elbows with soot.",
+    "Broad man, slow-spoken, sooty as a chimney. That's Garrow, and you'll not hurry him."
+   ]
+  },
+  {
+   "rec": "smith_grandfather",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Garrow's grandfather dug for Lord Hathe. One of the miners who ran.",
+    "His grandfather was one of Hathe's miners. Ran when the lord didn't come back up. Sensible man.",
+    "There's a miner in Garrow's blood. His grandfather dug under the keep for Lord Hathe, and left it quick."
+   ]
+  },
+  {
+   "rec": "smith_grudge",
+   "how": "told:smith",
+   "needs": {},
+   "tell": [
+    "Garrow won't come within a mile of the keep. His family never forgave it.",
+    "The smith's people have held a grudge against this hill since his grandfather's day. Can't say I blame them.",
+    "Garrow forges my blades and won't bring them here himself. A mile off is as close as he comes."
+   ]
+  },
+  {
+   "rec": "buckle_made",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "Garrow made Lydia a new buckle for one of those western boots, and wouldn't take a coin for it.",
+    "The samurai's boot had Garrow's buckle on it. New. The smith wouldn't be paid, I'm told.",
+    "Lydia came down the stairs with a new buckle from Garrow, free of charge. He never did that for me."
+   ]
+  },
+  {
+   "rec": "buckle_why",
+   "how": "told:lydia",
+   "needs": {
+    "told": [
+     "buckle_made"
+    ]
+   },
+   "tell": [
+    "Garrow's reason: anyone walking toward the keep needs their coin more than he does. He's not wrong.",
+    "He said anyone headed for the keep needs the money more. Grim, but kindly meant.",
+    "That's Garrow. Thinks folk walking toward this hill need every coin they've got. Most of them do."
+   ]
+  },
+  {
+   "rec": "lydia_who",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "A samurai, from Oshiren. Thirty or so, I'd guess. Came a long way.",
+    "Lydia's from a land called Oshiren. A samurai, which as I understand it is a sort of sworn sword.",
+    "Samurai from Oshiren. Not old, not young. Younger than me, anyway, which is most people."
+   ]
+  },
+  {
+   "rec": "oshiren_where",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "Oshiren is far to the east, a year's sailing. Islands in the mist, by Lydia's telling.",
+    "A year at sea to get here, from islands somewhere east. I've never been past the coast road.",
+    "East, past the sea I've never seen, a year's sailing. Mist-wrapped islands. Sounds damp."
+   ]
+  },
+  {
+   "rec": "lydia_hunts_bell",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "That one's down there hunting a bell. The Rain Bell. One bell, nothing else.",
+    "A bronze bell is what the samurai's after. Came all the way from Oshiren for it.",
+    "Lydia's hunting the Rain Bell. Asked me about it straight out. I went quiet, which is an answer of sorts."
+   ]
+  },
+  {
+   "rec": "lydia_manner",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Cautious, quiet, patient. And something pressing underneath, I'd say. You can see it in the eyes.",
+    "The samurai doesn't waste words or move without thinking. But there's a hurry in there, held down tight.",
+    "Quiet as a cellar and twice as careful. Something's driving that one, though. I didn't ask what."
+   ]
+  },
+  {
+   "rec": "bell_looks",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "Bronze, the size of a lantern, green with age. Raindrops on the sides and one heron. That's how Lydia put it.",
+    "A bronze bell with a heron on it, gone green. Size of Corwin's lantern, near enough.",
+    "Old bronze gone green, raindrops cast falling down its sides, a single heron. I'd know it if I saw it."
+   ]
+  },
+  {
+   "rec": "miners_heat",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Hathe's miners couldn't bear the heat of the deep in the end. I don't blame them. I've felt it.",
+    "The deeper they dug, the warmer it got, till the miners couldn't stand it. The fifth level still breathes like an oven.",
+    "In the end the heat beat Hathe's miners. Rock warm to the hand, air thick as soup. I know the feeling."
+   ]
+  },
+  {
+   "rec": "hathe_carried_bell",
+   "how": "heard",
+   "needs": {},
+   "tell": [
+    "Old folk say Lord Hathe carried a bell down himself. The miners heard it ring below them, then stop.",
+    "Hathe took a bell down into the deep with his own hands, so the story goes. Then nobody saw him again.",
+    "The lord went down with a bell. The ringing stopped. So did Hathe. That's the Hollin version."
+   ]
+  },
+  {
+   "rec": "bell_near_warden",
+   "how": "told:lydia",
+   "needs": {
+    "told": [
+     "corwin_heard_bell"
+    ]
+   },
+   "tell": [
+    "Lydia thinks the bell lies near the warden's hall, maybe among the things it keeps. Corwin's ears would agree.",
+    "Among the warden's keepings, the samurai reckons. That's where things that go down that far end up.",
+    "Near the warden's hall, Lydia believes. I'd have said that's a bad place to look for anything. I still say it."
+   ]
+  },
+  {
+   "rec": "bell_where_unknown",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Where's the bell exactly? I don't know. Nobody does. Somewhere below, past where sense goes.",
+    "If I knew where that bell lay, I'd have told Lydia. I don't.",
+    "Down there somewhere. That's all anyone can tell you about the bell, and anyone who says more is selling something."
+   ]
+  },
+  {
+   "rec": "lydia_wants_only_bell",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "Lydia wants the bell and nothing else. Not the ember, not gold. Not even my jar, which is a first.",
+    "I mentioned the jar under the counter. The samurai didn't so much as glance at it. Only the bell.",
+    "Gold, the ember, my reward money: none of it. Just one old bell. I liked that."
+   ]
+  },
+  {
+   "rec": "lydia_desperate",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Lydia wasted no time in here, but didn't rush either. A delver who dies on the second level gets nothing done.",
+    "In a hurry, that one, but careful about it. Whatever the hurry is, I wasn't told.",
+    "Some come in rushing and go down rushing. Lydia hurried slow, if you follow. That's how you come back."
+   ]
+  },
+  {
+   "rec": "lydia_build",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Middle height, slender, still as a post. Masked over nose and mouth, so you only see the eyes. Dark, steady eyes.",
+    "Black hair tied high, a mask below the eyes, and a thin white scar across the back of the left hand.",
+    "Very still, the samurai. Doesn't fidget. You get a pair of dark eyes over a mask, and that's your lot."
+   ]
+  },
+  {
+   "rec": "lydia_armour_looks",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Dark lacquered armour laced with faded blue cord, over grey travelling clothes. Not made anywhere near here.",
+    "Armour like a beetle's back, dark and glossy, tied with old blue cord. Lydia wears it like a second skin.",
+    "Faded blue lacing on dark lacquer. Some house's colour, I'd guess. Plain grey clothes under it."
+   ]
+  },
+  {
+   "rec": "lydia_gear",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Two swords at the left hip, one iron star at the right, and a little black case on the belt. Smelled of cedar smoke.",
+    "Western boots, one with Garrow's buckle. Odd under that armour, but sensible.",
+    "Two swords, a throwing star, a lacquer case, and a whiff of temple smoke. I've had stranger customers. Not many."
+   ]
+  },
+  {
+   "rec": "lydia_visit_shop",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "A samurai came through three days before you. Lydia, by name.",
+    "Three days back, Lydia came under my doorframe. Remembered to duck, too, which is more than most.",
+    "You're not the first stranger this week. Lydia was in, three days before you. A polite one."
+   ]
+  },
+  {
+   "rec": "lydia_bought_potion",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "One potion, no haggling, paid in a silver coin with a square hole in it. It's nailed up by the slate.",
+    "Never seen a coin like it: square hole, foreign silver. I nailed it up instead of spending it.",
+    "Lydia bought one healing potion and paid in Oshiren silver. Didn't haggle. I almost felt cheated of the sport."
+   ]
+  },
+  {
+   "rec": "lydia_bowed_wick",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Lydia bowed to Wick on the way in. The cat allowed it.",
+    "First customer who ever bowed to my cat. Wick took it as his due.",
+    "A proper bow, to Wick. Not to me, mind. No complaint; he's the senior partner."
+   ]
+  },
+  {
+   "rec": "lydia_promise",
+   "how": "seen",
+   "needs": {
+    "told": [
+     "corwin_heard_bell"
+    ]
+   },
+   "tell": [
+    "Lydia promised to look for Corwin, and give him a message if found: your brother waited.",
+    "For the bell story, the samurai offered a promise: to look for my brother and tell him I waited. I hadn't asked.",
+    "Your brother waited. That's the message Lydia carries down for Corwin. I'd not thought anyone would offer."
+   ]
+  },
+  {
+   "rec": "lydia_on_slate",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "LYDIA is on my slate now, in my leaning letters. That one means to wipe it off in person.",
+    "I wrote the name up by the door. Lydia said the wiping would be done in person. I hope so.",
+    "There's a new name on the slate. I'd like to see it come off, by its owner's own hand."
+   ]
+  },
+  {
+   "rec": "sea_honest",
+   "how": "told:lydia",
+   "needs": {},
+   "tell": [
+    "Lydia told me about the sea. Very large, very cold, very honest. It would hold the ember.",
+    "I've never seen the sea. The samurai crossed a year of it. Says it's honest, and would hold the ember.",
+    "Very large, very cold, very honest. That's the sea, I'm told by one who crossed it. Big enough for a coal."
+   ]
+  },
+  {
+   "rec": "brannoc_liked_sea",
+   "how": "own",
+   "needs": {
+    "told": [
+     "sea_honest"
+    ]
+   },
+   "tell": [
+    "I liked that, about the sea being honest. More than I let on.",
+    "Honest, and cold enough to hold the ember. I've been turning that over since. Don't tell anyone.",
+    "It would hold the ember, the sea would. I nodded as if it were nothing. It wasn't nothing."
+   ]
+  },
+  {
+   "rec": "lydia_polite",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "Polite, quiet, in a hurry and careful about it. Rare combination.",
+    "Best manners I've had across the counter this year. Quiet, too. Hurrying, but not foolishly.",
+    "Polite to me, polite to the cat. Quiet. In a hurry, and careful with it. I could use more customers like that."
+   ]
+  },
+  {
+   "rec": "lydia_falls",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "If Lydia doesn't come back up, the name stays on the slate. Like Corwin's.",
+    "Names come off when folk come up. If that one falls down there, it stays. I've one like that already.",
+    "The vaults don't give second chances. If the samurai falls, the name stays up. That's what the slate is for."
+   ]
+  },
+  {
+   "rec": "lydia_success_unknown",
+   "how": "own",
+   "needs": {
+    "told": [
+     "lydia_promise"
+    ]
+   },
+   "tell": [
+    "Will Lydia find the bell? Or Corwin? I don't know. The slate will tell me.",
+    "Whether that one finds the bell, or finds my brother, nobody can say yet. I keep the lamp lit either way.",
+    "I've stopped guessing what comes up those stairs. Lydia might bring a bell, or news, or nothing."
+   ]
+  },
+  {
+   "rec": "dark_below",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Dark, mostly. The old lord's torches still burn in the cellars. Below that, only what glows by itself: ice, fungus, a few fish, and the ember at the bottom.",
+    "Up here, the wall torches. In the caves, the ice gives a little. The roots have their glowing muck, the lake its fish. The rest is dark you bring your own light to.",
+    "Twenty years I walked it. The deeper you go, the less there is to see by, until the fifth, where you'd rather not see."
+   ]
+  },
+  {
+   "rec": "torch_light",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "Hold it up and you'll see the room round you. Put it away and you see what you saw before: not much.",
+    "A good ring of light, held high. And they last; I dip them thick.",
+    "Up, it lights the room round you. Down, it's a stick. It never goes out, which is more than I can say for most delvers."
+   ]
+  },
+  {
+   "rec": "torch_hand",
+   "how": "seen",
+   "needs": {},
+   "tell": [
+    "It takes a hand. A knight gives up his shield to carry one, and feels the lack. A barbarian hardly notices; she's a hand to spare.",
+    "Mind which hand. A knight with a torch is a knight without his shield, and that's a poor trade in a tight spot. Barbarians don't care.",
+    "A torch is a hand you don't fight with. For a knight that's the shield hand. For a barbarian it's a hand she wasn't using."
+   ]
+  },
+  {
+   "rec": "torch_made",
+   "how": "own",
+   "needs": {},
+   "tell": [
+    "I dip them myself, of an evening, in pitch from the keep's old stores. Wick supervises.",
+    "My own work. Rag, pitch, a good stick. The keep left barrels of pitch behind, and I'm putting them to use.",
+    "Made them myself, here at the counter. Pitch from the old storeroom. They smell, but they burn."
+   ]
+  }
+ ],
+ "phrases": {
+  "attribute": [
+   "{who} told me.",
+   "That's {who}'s word, not mine.",
+   "I had it from {who}.",
+   "From {who}. I wasn't there.",
+   "{who} said so, and I've no cause to doubt it."
+  ],
+  "seen": [
+   "I saw it myself.",
+   "Aye, with my own eye.",
+   "Saw it with my own eye. The one I've still got.",
+   "I was there, more than once.",
+   "I saw it. Twenty years of stairs will show you most things."
+  ],
+  "not_seen": [
+   "No, I didn't see it myself.",
+   "Not with my own eye, no.",
+   "I wasn't there for that.",
+   "Never saw it. But I know it all the same."
+  ],
+  "found": [
+   "I found the signs of it myself.",
+   "Nobody told me. I found it, down there.",
+   "I worked it out the hard way, on the stairs.",
+   "I found what was left. That told me enough.",
+   "My own finding. Paid for in scars."
+  ],
+  "heard": [
+   "It's what folk say.",
+   "That's old Hollin talk. Take it or leave it.",
+   "Rumour. Folk up the hill had plenty of it, and delvers bring the rest.",
+   "I heard it, same as everyone. Proves nothing.",
+   "Village talk. Some of it's even true."
+  ],
+  "own": [
+   "That's my own life you're asking about.",
+   "That's mine to know. I lived it.",
+   "Nobody told me that. I was there for all of it.",
+   "My own business, but I'll tell you."
+  ],
+  "unknown": [
+   "I don't know {what}.",
+   "{what}? That I couldn't tell you.",
+   "Nobody ever told me {what}, and I never found out.",
+   "I never learned {what}. The vaults don't explain themselves."
+  ],
+  "ask_back": [
+   "I couldn't tell you. What do you make of it?",
+   "You tell me. You've younger eyes, and two of them.",
+   "No idea. What's your guess?",
+   "Beats me. What do you think?",
+   "I've wondered that myself. What would you say?"
+  ],
+  "correct": [
+   "I never said that.",
+   "Not me. I'd remember saying that, and I don't.",
+   "I said no such thing. You'll be thinking of someone else.",
+   "That's not what I said. Listen closer.",
+   "Did I? I don't think I did."
+  ],
+  "confirm": [
+   "Aye, I did.",
+   "I did say it, and I meant it.",
+   "Aye. I said it, and I'd say it again.",
+   "That I did. My eye's bad, not my memory.",
+   "Aye. I'll say it again if you like."
+  ],
+  "before": [
+   "Before.",
+   "Before. Years before.",
+   "That came first.",
+   "Before, as I reckon it.",
+   "Before. Well before."
+  ],
+  "after": [
+   "After.",
+   "After. Some while after.",
+   "That came later.",
+   "After, as I reckon it.",
+   "Later. Not by much, as these things go."
+  ],
+  "when": [
+   "{when}.",
+   "{when}, near enough.",
+   "{when}, as I reckon it.",
+   "{when}, give or take.",
+   "{when}. I don't keep a calendar, but I keep that."
+  ],
+  "no_more": [
+   "That's all I know of {what}.",
+   "That's the lot on {what}. I've nothing more.",
+   "I've told you all I have about {what}.",
+   "There's no more to {what}, not from me.",
+   "That's {what}, as far as I know it. The rest is dark."
+  ],
+  "locked": [
+   "Ask me about {what} when I know you better.",
+   "{what}? Not today. Come back with a few more trips behind you.",
+   "Some things about {what} I keep for friends.",
+   "Not about {what}. Not yet.",
+   "I'll tell you more of {what} when you've been decent a while."
+  ],
+  "player_claim": [
+   "Is that so. I'll remember you said it.",
+   "Hm. Your word for it, then.",
+   "Could be. I've heard stranger, and believed less.",
+   "If you say so. I'll not stake my roof on it.",
+   "That's news to me. I'll think on it."
+  ],
+  "agree": [
+   "Aye. That's so.",
+   "Right enough.",
+   "Aye, you've got that right.",
+   "True. I'd not have said it better.",
+   "That's the size of it."
+  ],
+  "disagree": [
+   "No. That's not how it is.",
+   "You've got that wrong, friend.",
+   "No. Whoever told you that was guessing.",
+   "Not so. I'd know.",
+   "That's not right. Ask me, and I'll tell you how it is."
+  ],
+  "already_heard": [
+   "{who} told you that already, I'd wager.",
+   "You'll have had this from {who}. Here it is again.",
+   "{who} beat me to it, I expect.",
+   "I think {who} told you this. Still true.",
+   "Heard it from {who}, did you? Then hear it twice."
+  ],
+  "insist": [
+   "It's true all the same.",
+   "I'll stand by it.",
+   "Say what you like. It's so.",
+   "I know what I know, and that's one of them.",
+   "I didn't learn that from a song. It's so."
+  ],
+  "concede": [
+   "Could be. It's only what {who} said.",
+   "Maybe you're right. I only have it from {who}.",
+   "I won't swear to it. It came from {who}.",
+   "Could be wrong. I wasn't there, and {who} might have been guessing."
+  ]
+ },
+ "agenda": [
+  {
+   "rec": "corridor_advice",
+   "salience": 7,
+   "when": []
+  },
+  {
+   "rec": "stairs_farthest",
+   "salience": 6,
+   "when": []
+  },
+  {
+   "rec": "monsters_wake_at_sight",
+   "salience": 6,
+   "when": [
+    "depth<=1"
+   ]
+  },
+  {
+   "rec": "rest_advice",
+   "salience": 5,
+   "when": []
+  },
+  {
+   "rec": "cinders_gather",
+   "salience": 6,
+   "when": []
+  },
+  {
+   "rec": "every_blow_lands",
+   "salience": 5,
+   "when": []
+  },
+  {
+   "rec": "kobold_reach",
+   "salience": 7,
+   "when": [
+    "depth<=2"
+   ]
+  },
+  {
+   "rec": "kobold_reinforce",
+   "salience": 6,
+   "when": [
+    "depth<=2"
+   ]
+  },
+  {
+   "rec": "beetle_burst",
+   "salience": 6,
+   "when": [
+    "depth<=4"
+   ]
+  },
+  {
+   "rec": "spider_look_up",
+   "salience": 7,
+   "when": [
+    "depth<=3"
+   ]
+  },
+  {
+   "rec": "spider_leap",
+   "salience": 6,
+   "when": [
+    "depth>=2",
+    "depth<=4"
+   ]
+  },
+  {
+   "rec": "gate_mouth",
+   "salience": 7,
+   "when": [
+    "depth>=2"
+   ]
+  },
+  {
+   "rec": "skeleton_tireless",
+   "salience": 8,
+   "when": [
+    "depth>=2"
+   ]
+  },
+  {
+   "rec": "skeleton_what",
+   "salience": 7,
+   "when": [
+    "depth>=2"
+   ]
+  },
+  {
+   "rec": "ogre_strikes",
+   "salience": 9,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "wraith_where",
+   "salience": 9,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "warden_strongest",
+   "salience": 9,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "level5_warden",
+   "salience": 8,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "warden_never_sleeps",
+   "salience": 7,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "embers_hall_where",
+   "salience": 7,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "potion_from_herbwife",
+   "salience": 8,
+   "when": [
+    "hp_low:yes"
+   ]
+  },
+  {
+   "rec": "ember_to_sea",
+   "salience": 9,
+   "when": [
+    "has:ember"
+   ]
+  },
+  {
+   "rec": "ember_never_cools",
+   "salience": 3,
+   "when": []
+  },
+  {
+   "rec": "jar_reward",
+   "salience": 3,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "corwin_kept",
+   "salience": 3,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "warden_keeps",
+   "salience": 3,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "brannoc_went_back",
+   "salience": 3,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "hathe_vanished",
+   "salience": 2,
+   "when": []
+  },
+  {
+   "rec": "miners_heard_bell",
+   "salience": 2,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "slate_what",
+   "salience": 2,
+   "when": []
+  }
+ ],
+ "reactions": [
+  {
+   "id": "plain",
+   "when": [],
+   "lines": [
+    "Ah, a customer. Mind the doorframe.",
+    "Come in. Mind the lintel; it has a temper.",
+    "Last shop before the dark. What'll it be?"
+   ]
+  },
+  {
+   "id": "new_knight",
+   "when": [
+    "class:knight",
+    "depth<=1"
+   ],
+   "lines": [
+    "Plate and a straight back. The kobolds will be impressed. Briefly.",
+    "A knight. Keep your shield up and your speeches short; nothing down there is listening.",
+    "Armour that clean has never been down my stairs. It will be soon."
+   ]
+  },
+  {
+   "id": "new_wizard",
+   "when": [
+    "class:wizard",
+    "depth<=1"
+   ],
+   "lines": [
+    "A wizard. Mind the robes on the stairs; they've tripped better folk than you.",
+    "Books and a staff. Down there it's where you stand that counts, not what you've read.",
+    "Wizards always ask about the ember first. Ask me about the rats instead."
+   ]
+  },
+  {
+   "id": "new_barbarian",
+   "when": [
+    "class:barbarian",
+    "depth<=1"
+   ],
+   "lines": [
+    "Big axe. Good. Fight in the corridors anyway; big isn't the same as many.",
+    "You'll want to charge. Don't. Let them come to you, one at a time.",
+    "A barbarian. Mind my doorframe, and my shelves, and my cat."
+   ]
+  },
+  {
+   "id": "kobold_tally",
+   "when": [
+    "slain_kobold>=3",
+    "depth<=1"
+   ],
+   "lines": [
+    "Kobold on your boots, and more than one by the look. They'll send more; they always do.",
+    "By the look of you, the kobolds have started learning your name.",
+    "You've been at the kobolds. Keep clear of the pointy end and they're half as clever."
+   ]
+  },
+  {
+   "id": "bleeding",
+   "when": [
+    "hp_low:yes",
+    "depth<=3"
+   ],
+   "lines": [
+    "You're bleeding on my floor. Sit, before you fall.",
+    "That's a lot of red for so early on. A potion, and thank me after.",
+    "Easy. Sit on the bench; the cat will move. Probably."
+   ]
+  },
+  {
+   "id": "bleeding_deep",
+   "when": [
+    "hp_low:yes",
+    "depth>=4"
+   ],
+   "lines": [
+    "Up from the deep with that much blood out of you. Sit. Drink. Then talk.",
+    "You look like the ogres took a vote on you. Sit, before the stairs finish the job.",
+    "Deep down and nearly done in. I've worn that face myself. Drink something red."
+   ]
+  },
+  {
+   "id": "back_from_two",
+   "when": [
+    "depth>=2"
+   ],
+   "lines": [
+    "Back from the second. Did you look up?",
+    "You've met the spiders, then. Or they've met you.",
+    "Second level and still breathing. That's a start, not a finish."
+   ]
+  },
+  {
+   "id": "back_from_three",
+   "when": [
+    "depth>=3"
+   ],
+   "lines": [
+    "The third, is it. You've met the bones that shoot. Break them; don't poke them.",
+    "Third level. Warmer down there, isn't it. It only gets warmer.",
+    "You've the look of someone who's been shot at by something with no eyes."
+   ]
+  },
+  {
+   "id": "back_from_four",
+   "when": [
+    "depth>=4"
+   ],
+   "lines": [
+    "Up from the fourth. Not many stand at my counter and say that.",
+    "The fourth. Ogres, and warm stone. Make them chase you through a doorway.",
+    "Fourth level. That's where I left an eye, as I reckon it. You kept both. Good."
+   ]
+  },
+  {
+   "id": "back_from_five",
+   "when": [
+    "depth>=5"
+   ],
+   "lines": [
+    "You've been on the fifth. I can see it on you. Did you see the warden?",
+    "The fifth. Quiet down there, isn't it. Too quiet. Sit a moment.",
+    "Back from the fifth. My brother never managed that. Sit, and tell me what you saw."
+   ]
+  },
+  {
+   "id": "lydia_met",
+   "when": [
+    "met:lydia",
+    "depth>=2"
+   ],
+   "lines": [
+    "So you found the samurai. That one bowed to my cat, and the cat allowed it.",
+    "You met Lydia. That name's on my slate. I'd like to see it come off.",
+    "You've met the samurai. Good. Nobody should be down there alone, whatever they tell you."
+   ]
+  },
+  {
+   "id": "lydia_ally",
+   "when": [
+    "ally:lydia",
+    "met:lydia"
+   ],
+   "lines": [
+    "Two of you going down together. Good. Two come back more often than one.",
+    "You and the samurai, then. Watch each other's sides; the kobolds come from the side.",
+    "Glad you're not alone down there. Bring that name back up for my slate."
+   ]
+  },
+  {
+   "id": "felled_warden",
+   "when": [
+    "slain_warden>=1",
+    "depth>=5"
+   ],
+   "lines": [
+    "You put the warden down. Eleven years I've waited to hear that. Say it again.",
+    "The warden. Down. Give me a moment; my knees have opinions about this.",
+    "Anything of my brother down there? Bones, a boot, anything. No - sit first."
+   ]
+  },
+  {
+   "id": "carrying_ember",
+   "when": [
+    "has:ember",
+    "depth>=5"
+   ],
+   "lines": [
+    "That's the ember in your pack. I can feel it from here. Don't set it on my counter.",
+    "You lifted it. The vaults went quiet, didn't they? Now, about the sea.",
+    "Keep that thing away from the cat, and away from wishing. If the way out's real, the sea's down the coast road."
+   ]
+  },
+  {
+   "id": "ember_bleeding",
+   "when": [
+    "has:ember",
+    "hp_low:yes",
+    "depth>=5"
+   ],
+   "lines": [
+    "You carried the ember up bleeding. Sit down. It can wait; you can't.",
+    "Drink first, then we'll talk about the sea. And don't drip on the jar.",
+    "Half dead and holding the fire under the keep. Corwin would have laughed. Sit."
+   ]
+  }
+ ],
+ "classes": {
+  "brk_shop_what_is_this_place": [
+   "shop_storeroom"
+  ],
+  "brk_shop_what_was_it_before": [
+   "shop_storeroom",
+   "shop_looks"
+  ],
+  "brk_shop_part_of_keep": [
+   "shop_storeroom",
+   "shop_looks"
+  ],
+  "brk_shop_how_long": [
+   "shop_opened",
+   "brannoc_who"
+  ],
+  "brk_shop_why_here": [
+   "brannoc_keeps_lamp"
+  ],
+  "brk_shop_monsters_come_up": [
+   "monsters_wake_at_sight",
+   "shop_storeroom"
+  ],
+  "brk_shop_noise_night": [
+   "vaults_noises"
+  ],
+  "brk_shop_lovely": [
+   "shop_looks"
+  ],
+  "brk_shop_doorframe_fix": [
+   "shop_looks"
+  ],
+  "brk_shop_hardest_part": [
+   "slate_what"
+  ],
+  "brk_shop_many_come_back": [
+   "slate_what"
+  ],
+  "brk_self_if_not_shopkeeper": [
+   "brannoc_wants",
+   "brannoc_dream_day"
+  ],
+  "brk_self_tell_about": [
+   "brannoc_who"
+  ],
+  "brk_self_age": [
+   "brannoc_age"
+  ],
+  "brk_eye_how": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "brk_eye_where": [
+   "eye_on_fourth"
+  ],
+  "brk_eye_did_it_hurt": [
+   "eye_lost"
+  ],
+  "brk_eye_get_away": [
+   "wraith_where"
+  ],
+  "brk_self_pirate": [
+   "eye_lost",
+   "eye_on_fourth",
+   "coast_road_farthest"
+  ],
+  "brk_self_name_ask": [
+   "sign_words"
+  ],
+  "brk_self_name_origin": [
+   "mother_ashby_what",
+   "sign_words",
+   "brannoc_born"
+  ],
+  "brk_self_before_delving": [
+   "corwin_found_stairs",
+   "brannoc_born"
+  ],
+  "brk_self_how_long_delved": [
+   "brothers_delved"
+  ],
+  "brk_self_why_stop": [
+   "brannoc_climbed_alone",
+   "corwin_kept",
+   "brannoc_went_back",
+   "eye_lost"
+  ],
+  "brk_self_still_go_down": [
+   "brannoc_went_back"
+  ],
+  "brk_self_go_back_down": [
+   "brannoc_went_back",
+   "brannoc_keeps_lamp"
+  ],
+  "brk_self_come_with_me": [
+   "brannoc_went_back"
+  ],
+  "brk_self_deepest": [
+   "brothers_delved"
+  ],
+  "brk_self_scariest": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "brk_self_bravest": [
+   "brannoc_went_back",
+   "brothers_delved"
+  ],
+  "brk_self_best_day": [
+   "comb_found"
+  ],
+  "brk_self_worst_day": [
+   "brannoc_climbed_alone",
+   "brannoc_went_back"
+  ],
+  "brk_self_regrets": [
+   "brannoc_climbed_alone"
+  ],
+  "brk_self_fun": [
+   "carvings_bought",
+   "brannoc_whittles"
+  ],
+  "brk_carvings_what": [
+   "carvings_bought",
+   "children_dare"
+  ],
+  "brk_self_sleep": [
+   "brannoc_hopes",
+   "wick_kind"
+  ],
+  "brk_self_live_hollin": [
+   "hollin_where",
+   "carvings_bought"
+  ],
+  "brk_self_food": [
+   "hollin_sends_food"
+  ],
+  "brk_self_wife": [
+   "children_dare"
+  ],
+  "brk_self_family": [
+   "corwin_kept",
+   "corwin_went_fifth"
+  ],
+  "brk_self_parents": [
+   "mother_ashby_what",
+   "father_kept_by_sea"
+  ],
+  "brk_parents_mother_like": [
+   "mother_ashby_what",
+   "comb_found"
+  ],
+  "brk_self_grew_up": [
+   "brannoc_born",
+   "corwin_found_stairs",
+   "coast_road_farthest"
+  ],
+  "brk_self_childhood_dream": [
+   "father_kept_by_sea",
+   "corwin_found_stairs"
+  ],
+  "brk_self_secret": [
+   "coast_road_farthest",
+   "father_kept_by_sea",
+   "ember_to_sea"
+  ],
+  "brk_self_laugh": [
+   "corwin_laughed"
+  ],
+  "brk_self_cope": [
+   "brannoc_went_back",
+   "brannoc_keeps_lamp"
+  ],
+  "brk_self_sing": [
+   "corwin_sang"
+  ],
+  "brk_brother_who": [
+   "corwin_brother",
+   "corwin_kept",
+   "corwin_went_fifth"
+  ],
+  "brk_brother_what_happened": [
+   "corwin_kept",
+   "corwin_no_bones",
+   "brannoc_climbed_alone",
+   "brannoc_went_back"
+  ],
+  "brk_brother_like": [
+   "corwin_brother",
+   "corwin_laughed"
+  ],
+  "brk_brother_older": [
+   "corwin_brother",
+   "corwin_born",
+   "brothers_delved"
+  ],
+  "brk_brother_why_went": [
+   "brannoc_climbed_alone"
+  ],
+  "brk_brother_alone": [
+   "brannoc_climbed_alone",
+   "corwin_went_fifth"
+  ],
+  "brk_brother_search": [
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "brk_brother_found": [
+   "brannoc_went_back",
+   "lantern_on_stairs",
+   "corwin_no_bones"
+  ],
+  "brk_brother_alive": [
+   "corwin_no_bones",
+   "warden_keeps",
+   "brannoc_keeps_lamp"
+  ],
+  "brk_brother_kept_how": [
+   "corwin_no_bones",
+   "warden_keeps",
+   "lantern_on_stairs"
+  ],
+  "brk_brother_when": [
+   "corwin_went_fifth",
+   "shop_opened",
+   "slate_what"
+  ],
+  "brk_brother_boys": [
+   "corwin_found_stairs"
+  ],
+  "brk_brother_delve_together": [
+   "brothers_delved"
+  ],
+  "brk_brother_like_me": [
+   "corwin_laughed"
+  ],
+  "brk_brother_story": [
+   "comb_found",
+   "corwin_sang",
+   "corwin_laughed"
+  ],
+  "brk_brother_fav_thing": [
+   "corwin_laughed",
+   "corwin_sang"
+  ],
+  "brk_brother_carry": [
+   "lantern_on_stairs",
+   "brannoc_went_back"
+  ],
+  "brk_brother_revenge": [
+   "brannoc_wants",
+   "ember_to_sea"
+  ],
+  "brk_lantern_what": [
+   "lantern_on_stairs"
+  ],
+  "brk_lantern_where_found": [
+   "lantern_on_stairs",
+   "brannoc_went_back"
+  ],
+  "brk_cat_have": [
+   "wick_under_counter",
+   "wick_came_up",
+   "wick_rats"
+  ],
+  "brk_cat_age": [
+   "wick_age",
+   "wick_came_up"
+  ],
+  "brk_cat_origin": [
+   "wick_from_vaults",
+   "wick_came_up"
+  ],
+  "brk_cat_vaults": [
+   "wick_from_vaults"
+  ],
+  "brk_cat_rats": [
+   "wick_rats"
+  ],
+  "brk_cat_pet": [
+   "wick_cross"
+  ],
+  "brk_cat_hissed": [
+   "wick_cross"
+  ],
+  "brk_cat_likes_anyone": [
+   "wick_cross"
+  ],
+  "brk_cat_food": [
+   "wick_rats"
+  ],
+  "brk_cat_good": [
+   "wick_cross"
+  ],
+  "brk_cat_under_counter": [
+   "wick_under_counter"
+  ],
+  "brk_cat_magic": [
+   "wick_from_vaults",
+   "wick_came_up"
+  ],
+  "brk_cat_fear_wraith": [
+   "wick_from_vaults"
+  ],
+  "brk_village_like": [
+   "hollin_what",
+   "hollin_where",
+   "carvings_bought"
+  ],
+  "brk_village_far": [
+   "hollin_where"
+  ],
+  "brk_village_who_lives": [
+   "hollin_what",
+   "potion_from_herbwife",
+   "smith_grudge"
+  ],
+  "brk_village_think_of_you": [
+   "carvings_bought",
+   "hollin_what"
+  ],
+  "brk_village_avoid_stairs": [
+   "children_dare"
+  ],
+  "brk_village_monsters_up": [
+   "hollin_what",
+   "monsters_wake_at_sight",
+   "shop_storeroom"
+  ],
+  "brk_village_inn": [
+   "hollin_where",
+   "hollin_what"
+  ],
+  "brk_village_baker": [
+   "hollin_sends_food"
+  ],
+  "brk_lord_who": [
+   "hathe_built_keep",
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "hathe_vanished"
+  ],
+  "brk_lord_why_dig": [
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "hathe_greedy_verdict"
+  ],
+  "brk_lord_silver": [
+   "miners_found_ember",
+   "hathe_vanished",
+   "comb_found"
+  ],
+  "brk_lord_fate": [
+   "hathe_vanished",
+   "miners_ran"
+  ],
+  "brk_lord_still_down": [
+   "hathe_vanished"
+  ],
+  "brk_lord_warden_took": [
+   "hathe_vanished",
+   "corwin_kept"
+  ],
+  "brk_lord_opinion": [
+   "hathe_greedy_verdict"
+  ],
+  "brk_lord_dug_himself": [
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "vaults_five_levels"
+  ],
+  "brk_miners_why_run": [
+   "miners_ran",
+   "hathe_vanished"
+  ],
+  "brk_miners_where": [
+   "miners_ran"
+  ],
+  "brk_keep_ruined": [
+   "keep_fell",
+   "miners_ran",
+   "hathe_vanished"
+  ],
+  "brk_keep_name": [
+   "sign_words"
+  ],
+  "brk_ember_what": [
+   "ember_never_cools",
+   "ember_looks",
+   "ember_not_safe",
+   "vaults_warm_from_ember"
+  ],
+  "brk_ember_do": [
+   "ember_never_cools",
+   "vaults_warm_from_ember",
+   "cinders_sparks",
+   "rock_warmer_deeper"
+  ],
+  "brk_ember_wishes": [
+   "ember_wishes",
+   "ember_to_sea",
+   "gifts_lure"
+  ],
+  "brk_ember_why_want": [
+   "ember_wishes"
+  ],
+  "brk_ember_sea": [
+   "ember_to_sea",
+   "sea_honest",
+   "father_kept_by_sea",
+   "jar_reward"
+  ],
+  "brk_ember_look": [
+   "ember_looks"
+  ],
+  "brk_ember_seen": [
+   "ember_in_hall"
+  ],
+  "brk_ember_touch": [
+   "ember_not_safe",
+   "ember_never_cools",
+   "hathe_vanished"
+  ],
+  "brk_ember_origin": [
+   "miners_found_ember",
+   "who_dug_vaults",
+   "smith_grandfather",
+   "rock_warmer_deeper"
+  ],
+  "brk_ember_take": [
+   "ember_to_sea",
+   "jar_reward"
+  ],
+  "brk_ember_where": [
+   "embers_hall_where",
+   "ember_in_hall",
+   "level5_warden"
+  ],
+  "brk_ember_fire": [
+   "ember_never_cools",
+   "ember_looks",
+   "ember_not_safe"
+  ],
+  "brk_ember_can_i_have": [
+   "ember_in_hall",
+   "shop_sells",
+   "ember_to_sea"
+  ],
+  "brk_ember_evil": [
+   "ember_not_safe",
+   "ember_to_sea"
+  ],
+  "brk_ember_warm": [
+   "rock_warmer_deeper",
+   "vaults_warmer_deeper",
+   "vaults_warm_from_ember"
+  ],
+  "brk_ember_worse_deeper": [
+   "vaults_warm_from_ember",
+   "cinders_sparks",
+   "vaults_five_levels"
+  ],
+  "brk_ember_no_cap": [
+   "ember_never_cools"
+  ],
+  "brk_warden_who_guards": [
+   "warden_set_guard",
+   "ember_in_hall",
+   "warden_never_sleeps",
+   "warden_looks"
+  ],
+  "brk_warden_what": [
+   "warden_looks",
+   "warden_set_guard",
+   "warden_maker_unknown",
+   "corwin_kept"
+  ],
+  "brk_warden_why_guard": [
+   "warden_maker_unknown",
+   "warden_set_guard"
+  ],
+  "brk_warden_look": [
+   "warden_looks"
+  ],
+  "brk_warden_big": [
+   "warden_strongest",
+   "warden_looks"
+  ],
+  "brk_warden_beaten": [
+   "warden_never_sleeps",
+   "jar_reward"
+  ],
+  "brk_warden_can_i_beat": [
+   "warden_strongest",
+   "each_kind_strikes"
+  ],
+  "brk_warden_weak_t0": [
+   "warden_strongest",
+   "warden_never_sleeps"
+  ],
+  "brk_warden_weak_t4": [
+   "warden_side"
+  ],
+  "brk_warden_side_t0": [
+   "warden_strongest"
+  ],
+  "brk_warden_side_t4": [
+   "warden_side",
+   "warden_strongest"
+  ],
+  "brk_warden_other_weakness": [
+   "warden_never_sleeps",
+   "warden_looks"
+  ],
+  "brk_warden_leave": [
+   "warden_never_sleeps",
+   "shop_storeroom"
+  ],
+  "brk_warden_why_not_leave": [
+   "warden_set_guard",
+   "warden_never_sleeps"
+  ],
+  "brk_warden_sleep": [
+   "warden_never_sleeps",
+   "warden_set_guard",
+   "rest_advice",
+   "monsters_wake_at_sight"
+  ],
+  "brk_warden_kill_me": [
+   "warden_keeps",
+   "slate_what"
+  ],
+  "brk_warden_scary": [
+   "warden_never_sleeps",
+   "corwin_kept",
+   "ogre_strikes"
+  ],
+  "brk_warden_fear_more": [
+   "eye_lost",
+   "corwin_kept"
+  ],
+  "brk_warden_weapons": [
+   "blade_from_smith",
+   "warden_strongest",
+   "every_blow_lands"
+  ],
+  "brk_warden_bring": [
+   "blade_from_smith",
+   "cinders_gather",
+   "rest_advice",
+   "warden_strongest"
+  ],
+  "brk_warden_worst": [
+   "warden_strongest",
+   "skeleton_tireless",
+   "ogre_strikes",
+   "kobold_reinforce"
+  ],
+  "brk_warden_after": [
+   "eye_lost"
+  ],
+  "brk_warden_compare": [
+   "ogre_strikes",
+   "warden_strongest",
+   "warden_never_sleeps",
+   "warden_looks"
+  ],
+  "brk_warden_level": [
+   "level5_warden",
+   "embers_hall_where",
+   "ember_in_hall",
+   "warden_never_sleeps"
+  ],
+  "brk_levels_count": [
+   "vaults_five_levels",
+   "level5_warden"
+  ],
+  "brk_levels_lore_dump": [
+   "vaults_five_levels",
+   "miners_found_ember",
+   "stairs_farthest",
+   "monsters_wake_at_sight"
+  ],
+  "brk_level1": [
+   "rat_where",
+   "kobold_where",
+   "shop_storeroom"
+  ],
+  "brk_level2": [
+   "spider_where",
+   "spider_look_up",
+   "spider_looks"
+  ],
+  "brk_level3": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "brk_level4": [
+   "ogre_looks",
+   "eye_on_fourth"
+  ],
+  "brk_level5": [
+   "level5_warden",
+   "embers_hall_where",
+   "ember_in_hall"
+  ],
+  "brk_level_hardest": [
+   "level5_warden"
+  ],
+  "brk_level_start": [
+   "rat_where",
+   "kobold_where",
+   "corridor_advice"
+  ],
+  "brk_monsters_weakest": [
+   "rat_where"
+  ],
+  "brk_monsters_count": [
+   "rat_where",
+   "kobold_where",
+   "spider_where",
+   "skeleton_where"
+  ],
+  "brk_monsters_why_wake": [
+   "monsters_wake_at_sight",
+   "shop_storeroom"
+  ],
+  "brk_wraith_vs_ogre": [
+   "eye_lost"
+  ],
+  "brk_wraith_dangerous": [
+   "eye_lost",
+   "wraith_where"
+  ],
+  "brk_wraith_fight": [
+   "wraith_where",
+   "eye_lost"
+  ],
+  "brk_wraith_where": [
+   "eye_on_fourth"
+  ],
+  "brk_wraith_took_eye": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "brk_ghoul_what": [
+   "ghoul_where_claim"
+  ],
+  "brk_ghoul_beat": [
+   "corridor_advice"
+  ],
+  "brk_ogre_like": [
+   "ogre_looks",
+   "ogre_strikes"
+  ],
+  "brk_ogre_fight": [
+   "ogre_strikes"
+  ],
+  "brk_ogre_killed": [
+   "ogre_strikes"
+  ],
+  "brk_ogre_smart": [
+   "ogre_looks"
+  ],
+  "brk_skeleton_origin": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "brk_skeleton_scary": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "brk_skeleton_blunt": [
+   "skeleton_tireless"
+  ],
+  "brk_skeleton_vs_ogre": [
+   "skeleton_where",
+   "ogre_looks"
+  ],
+  "brk_spider_where": [
+   "spider_where",
+   "spider_look_up"
+  ],
+  "brk_spider_poison": [
+   "spider_look_up"
+  ],
+  "brk_spider_big": [
+   "spider_look_up",
+   "spider_where"
+  ],
+  "brk_spider_advice": [
+   "spider_look_up"
+  ],
+  "brk_spider_like": [
+   "spider_look_up"
+  ],
+  "brk_spider_compare": [
+   "spider_where",
+   "skeleton_where",
+   "vaults_five_levels"
+  ],
+  "brk_kobold_dangerous": [
+   "kobold_reinforce",
+   "corridor_advice"
+  ],
+  "brk_kobold_clever": [
+   "kobold_reinforce"
+  ],
+  "brk_kobold_speak": [
+   "corwin_laughed"
+  ],
+  "brk_kobold_corwin_kind": [
+   "corwin_laughed"
+  ],
+  "brk_kobold_fight": [
+   "corridor_advice",
+   "kobold_reinforce"
+  ],
+  "brk_kobold_where": [
+   "kobold_where"
+  ],
+  "brk_treasure": [
+   "warden_set_guard"
+  ],
+  "brk_stairs_where": [
+   "stairs_farthest",
+   "shop_storeroom"
+  ],
+  "brk_player_will_miss": [
+   "slate_what"
+  ],
+  "brk_player_lost_parent": [
+   "father_kept_by_sea"
+  ],
+  "brk_player_warden_has_them": [
+   "warden_keeps",
+   "corwin_no_bones"
+  ],
+  "brk_player_scared_dark": [
+   "monsters_wake_at_sight"
+  ],
+  "brk_player_advice": [
+   "rest_advice",
+   "stairs_farthest",
+   "corridor_advice"
+  ],
+  "brk_player_why_people_go": [
+   "ember_wishes"
+  ],
+  "brk_player_promise_back": [
+   "slate_what"
+  ],
+  "brk_player_will_get_ember": [
+   "ember_to_sea",
+   "warden_set_guard",
+   "corwin_kept"
+  ],
+  "brk_player_age_seven": [
+   "children_dare"
+  ],
+  "brk_player_kobold_banter": [
+   "kobold_reinforce"
+  ],
+  "brk_player_song_about_you": [
+   "corwin_sang"
+  ],
+  "brk_player_joke_told": [
+   "corwin_laughed",
+   "kobold_reinforce"
+  ],
+  "brk_player_jokes_like": [
+   "kobold_reinforce",
+   "corwin_laughed"
+  ],
+  "brk_world_offworld": [
+   "hollin_where"
+  ],
+  "brk_world_who_made": [
+   "brannoc_born"
+  ],
+  "brk_wares_potion_maker": [
+   "potion_from_herbwife"
+  ],
+  "brk_wares_blade_what": [
+   "blade_from_smith",
+   "smith_grudge"
+  ],
+  "followup_warden_why_guard": [
+   "warden_maker_unknown",
+   "warden_set_guard",
+   "corwin_kept"
+  ],
+  "followup_warden_where": [
+   "level5_warden",
+   "embers_hall_where",
+   "ember_in_hall",
+   "warden_never_sleeps"
+  ],
+  "followup_warden_size": [
+   "warden_strongest",
+   "warden_looks"
+  ],
+  "followup_warden_look": [
+   "warden_looks"
+  ],
+  "followup_warden_sleep": [
+   "warden_never_sleeps",
+   "monsters_wake_at_sight",
+   "ember_in_hall"
+  ],
+  "followup_warden_leave": [
+   "warden_never_sleeps",
+   "shop_storeroom"
+  ],
+  "followup_warden_how_know": [
+   "brannoc_went_back",
+   "lantern_on_stairs",
+   "warden_looks",
+   "brothers_delved"
+  ],
+  "followup_warden_fought": [
+   "brothers_delved",
+   "brannoc_went_back"
+  ],
+  "followup_warden_hate": [
+   "corwin_kept",
+   "warden_never_sleeps"
+  ],
+  "followup_warden_killed": [
+   "warden_keeps",
+   "jar_reward",
+   "warden_never_sleeps"
+  ],
+  "followup_warden_beat": [
+   "warden_strongest",
+   "each_kind_strikes",
+   "rest_advice",
+   "corridor_advice"
+  ],
+  "followup_warden_beat_trusted": [
+   "warden_side"
+  ],
+  "followup_warden_why_side_trusted": [
+   "warden_side"
+  ],
+  "followup_warden_really": [
+   "warden_never_sleeps",
+   "monsters_wake_at_sight"
+  ],
+  "followup_ember_why_sea": [
+   "ember_to_sea",
+   "sea_honest",
+   "father_kept_by_sea",
+   "coast_road_farthest"
+  ],
+  "followup_ember_wishes": [
+   "ember_wishes"
+  ],
+  "followup_ember_where": [
+   "embers_hall_where",
+   "stairs_farthest",
+   "miners_found_ember",
+   "vaults_warmer_deeper"
+  ],
+  "followup_ember_look": [
+   "ember_looks",
+   "ember_never_cools"
+  ],
+  "followup_ember_size": [
+   "ember_looks",
+   "ember_to_sea"
+  ],
+  "followup_ember_hot": [
+   "ember_never_cools",
+   "vaults_warm_from_ember",
+   "rock_warmer_deeper",
+   "ember_to_sea"
+  ],
+  "followup_ember_seen": [
+   "ember_in_hall"
+  ],
+  "followup_ember_origin": [
+   "miners_found_ember",
+   "warden_maker_unknown",
+   "who_dug_vaults"
+  ],
+  "followup_ember_dangerous": [
+   "ember_not_safe",
+   "ember_wishes",
+   "ember_never_cools",
+   "ember_to_sea"
+  ],
+  "followup_ember_take": [
+   "ember_to_sea"
+  ],
+  "followup_ember_really": [
+   "ember_never_cools",
+   "rock_warmer_deeper",
+   "ember_breathing_drafts"
+  ],
+  "followup_ember_and_warden": [
+   "warden_set_guard",
+   "warden_never_sleeps",
+   "warden_maker_unknown",
+   "corwin_kept"
+  ],
+  "followup_brother_alive": [
+   "corwin_no_bones",
+   "corwin_kept"
+  ],
+  "followup_brother_alive_trusted": [
+   "warden_keeps",
+   "corwin_no_bones",
+   "brannoc_keeps_lamp",
+   "slate_what"
+  ],
+  "followup_brother_like": [
+   "corwin_brother",
+   "corwin_laughed"
+  ],
+  "followup_brother_age": [
+   "corwin_brother",
+   "corwin_born"
+  ],
+  "followup_brother_why_go": [
+   "corwin_found_stairs"
+  ],
+  "followup_brother_when": [
+   "brannoc_climbed_alone",
+   "shop_opened",
+   "brannoc_went_back",
+   "slate_what"
+  ],
+  "followup_brother_how_know": [
+   "brannoc_went_back",
+   "lantern_on_stairs",
+   "corwin_no_bones",
+   "warden_keeps"
+  ],
+  "followup_brother_why_not_save": [
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "followup_brother_where": [
+   "corwin_kept",
+   "corwin_no_bones",
+   "lantern_on_stairs"
+  ],
+  "followup_brother_and_then": [
+   "brannoc_went_back",
+   "lantern_on_stairs",
+   "shop_opened",
+   "brannoc_keeps_lamp"
+  ],
+  "followup_brother_and_parents": [
+   "mother_ashby_what",
+   "father_kept_by_sea"
+  ],
+  "followup_cat_name": [
+   "wick_cross"
+  ],
+  "followup_cat_age": [
+   "wick_age",
+   "wick_came_up"
+  ],
+  "followup_cat_from": [
+   "wick_came_up",
+   "wick_from_vaults"
+  ],
+  "followup_cat_vaults": [
+   "wick_from_vaults",
+   "monsters_wake_at_sight"
+  ],
+  "followup_cat_grumpy": [
+   "wick_cross",
+   "wick_from_vaults"
+  ],
+  "followup_cat_pet": [
+   "wick_cross"
+  ],
+  "followup_cat_rats": [
+   "wick_rats"
+  ],
+  "followup_cat_where": [
+   "wick_under_counter"
+  ],
+  "followup_cat_nights": [
+   "wick_kind",
+   "brannoc_hopes"
+  ],
+  "followup_village_where": [
+   "hollin_where"
+  ],
+  "followup_village_size": [
+   "hollin_what"
+  ],
+  "followup_village_safe": [
+   "hollin_what",
+   "monsters_wake_at_sight"
+  ],
+  "followup_village_like_you": [
+   "carvings_bought",
+   "hollin_what",
+   "hollin_sends_food"
+  ],
+  "followup_village_whats_there": [
+   "hollin_what",
+   "potion_from_herbwife",
+   "blade_from_smith"
+  ],
+  "followup_village_why_not_live": [
+   "brannoc_keeps_lamp"
+  ],
+  "followup_village_people": [
+   "potion_from_herbwife",
+   "smith_grudge",
+   "children_dare",
+   "carvings_bought"
+  ],
+  "followup_village_children": [
+   "children_dare",
+   "carvings_bought"
+  ],
+  "followup_village_and_herbwife": [
+   "potion_from_herbwife"
+  ],
+  "followup_village_and_smith": [
+   "blade_from_smith",
+   "smith_grudge"
+  ],
+  "followup_shop_age": [
+   "shop_opened",
+   "shop_storeroom"
+  ],
+  "followup_shop_why_here": [
+   "brannoc_keeps_lamp"
+  ],
+  "followup_shop_safe": [
+   "monsters_wake_at_sight",
+   "shop_storeroom"
+  ],
+  "followup_shop_before": [
+   "shop_storeroom",
+   "shop_looks"
+  ],
+  "followup_shop_roof": [
+   "shop_looks"
+  ],
+  "followup_shop_doorframe": [
+   "shop_looks"
+  ],
+  "followup_shop_sign": [
+   "sign_words"
+  ],
+  "followup_shop_slate": [
+   "slate_what"
+  ],
+  "followup_shop_really": [
+   "monsters_wake_at_sight",
+   "shop_storeroom"
+  ],
+  "followup_self_age": [
+   "brannoc_age"
+  ],
+  "followup_self_why_quit": [
+   "brannoc_climbed_alone",
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "followup_self_how_long": [
+   "brothers_delved",
+   "brannoc_who"
+  ],
+  "followup_self_rich": [
+   "jar_reward"
+  ],
+  "followup_self_why_stay": [
+   "brannoc_keeps_lamp",
+   "brannoc_wants"
+  ],
+  "followup_self_good": [
+   "brothers_delved"
+  ],
+  "followup_self_from": [
+   "brannoc_born",
+   "corwin_found_stairs",
+   "mother_ashby_what"
+  ],
+  "followup_self_hobby": [
+   "brannoc_whittles",
+   "carvings_bought"
+  ],
+  "followup_self_how_know": [
+   "brothers_delved",
+   "brannoc_who"
+  ],
+  "followup_eye_how": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "followup_eye_hurt": [
+   "eye_lost"
+  ],
+  "followup_eye_when": [
+   "eye_on_fourth"
+  ],
+  "followup_eye_see": [
+   "eye_lost"
+  ],
+  "followup_eye_and_wraith": [
+   "wraith_where"
+  ],
+  "followup_eye_really": [
+   "eye_lost"
+  ],
+  "followup_lord_who": [
+   "hathe_built_keep",
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "hathe_vanished"
+  ],
+  "followup_lord_fate": [
+   "hathe_vanished",
+   "miners_ran"
+  ],
+  "followup_lord_why_dig": [
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "hathe_vanished"
+  ],
+  "followup_lord_like": [
+   "hathe_greedy_verdict",
+   "hathe_greedy"
+  ],
+  "followup_lord_miners": [
+   "miners_ran",
+   "keep_fell"
+  ],
+  "followup_lord_and_keep": [
+   "keep_fell",
+   "keep_looks",
+   "shop_storeroom"
+  ],
+  "followup_keep_fate": [
+   "keep_fell",
+   "miners_ran",
+   "hathe_vanished",
+   "miners_found_ember"
+  ],
+  "followup_keep_where": [
+   "shop_storeroom",
+   "hollin_where"
+  ],
+  "followup_keep_old": [
+   "hathe_built_keep",
+   "keep_fell"
+  ],
+  "followup_keep_who_built": [
+   "hathe_built_keep"
+  ],
+  "followup_keep_explore": [
+   "keep_looks"
+  ],
+  "followup_keep_safe": [
+   "shop_storeroom"
+  ],
+  "followup_keep_and_vaults": [
+   "vaults_five_levels",
+   "stairs_farthest",
+   "shop_storeroom"
+  ],
+  "followup_vaults_deep": [
+   "vaults_five_levels",
+   "level5_warden",
+   "ember_in_hall"
+  ],
+  "followup_vaults_who_dug": [
+   "hathe_set_miners_dig"
+  ],
+  "followup_vaults_why_worse": [
+   "vaults_five_levels"
+  ],
+  "followup_vaults_where": [
+   "shop_storeroom",
+   "stairs_farthest"
+  ],
+  "followup_vaults_rooms": [
+   "vaults_five_levels",
+   "monsters_wake_at_sight",
+   "stairs_farthest",
+   "corridor_advice"
+  ],
+  "followup_vaults_treasure": [
+   "comb_found"
+  ],
+  "followup_vaults_noise": [
+   "vaults_noises"
+  ],
+  "followup_vaults_how_know": [
+   "brothers_delved"
+  ],
+  "followup_vaults_danger": [
+   "vaults_five_levels"
+  ],
+  "followup_levels_first": [
+   "rat_where",
+   "kobold_where",
+   "corridor_advice"
+  ],
+  "followup_levels_second": [
+   "spider_where",
+   "spider_look_up"
+  ],
+  "followup_levels_third": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "followup_levels_fourth": [
+   "ogre_strikes",
+   "eye_on_fourth",
+   "ogre_looks"
+  ],
+  "followup_levels_fifth": [
+   "level5_warden",
+   "embers_hall_where"
+  ],
+  "followup_levels_hardest": [
+   "vaults_five_levels",
+   "level5_warden",
+   "rat_where",
+   "kobold_where"
+  ],
+  "followup_levels_count": [
+   "vaults_five_levels",
+   "brothers_delved",
+   "embers_hall_where"
+  ],
+  "followup_lantern_where_found": [
+   "lantern_on_stairs"
+  ],
+  "followup_lantern_how_know": [
+   "brothers_delved"
+  ],
+  "followup_lantern_why_keep": [
+   "brannoc_keeps_lamp"
+  ],
+  "followup_lantern_anything_else": [
+   "corwin_no_bones",
+   "lantern_on_stairs"
+  ],
+  "followup_lantern_lamp": [
+   "brannoc_keeps_lamp"
+  ],
+  "followup_stairs_where": [
+   "stairs_farthest"
+  ],
+  "followup_stairs_how_know": [
+   "stairs_farthest",
+   "brothers_delved"
+  ],
+  "followup_stairs_long": [
+   "brannoc_looks"
+  ],
+  "followup_stairs_safe": [
+   "monsters_wake_at_sight",
+   "rest_advice"
+  ],
+  "followup_rat_where": [
+   "rat_where"
+  ],
+  "followup_rat_beat": [
+   "corridor_advice"
+  ],
+  "followup_rat_and_kobolds": [
+   "kobold_reinforce",
+   "kobold_where",
+   "corridor_advice"
+  ],
+  "followup_kobold_why_more": [
+   "kobold_reinforce"
+  ],
+  "followup_kobold_beat": [
+   "corridor_advice"
+  ],
+  "followup_kobold_look": [
+   "kobold_where",
+   "carvings_bought"
+  ],
+  "followup_kobold_where": [
+   "kobold_where"
+  ],
+  "followup_kobold_loot": [
+   "comb_found"
+  ],
+  "followup_kobold_dangerous": [
+   "kobold_reinforce",
+   "corridor_advice"
+  ],
+  "followup_kobold_and_spiders": [
+   "spider_where",
+   "spider_look_up"
+  ],
+  "followup_brother_kobolds": [
+   "corwin_laughed"
+  ],
+  "followup_spider_where": [
+   "spider_where",
+   "spider_look_up"
+  ],
+  "followup_spider_beat": [
+   "spider_look_up"
+  ],
+  "followup_spider_bite": [
+   "spider_look_up"
+  ],
+  "followup_spider_why_ceiling": [
+   "spider_look_up"
+  ],
+  "followup_spider_and_skeletons": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "followup_skeleton_beat": [
+   "skeleton_tireless"
+  ],
+  "followup_skeleton_why_tire": [
+   "skeleton_tireless"
+  ],
+  "followup_skeleton_where": [
+   "skeleton_where"
+  ],
+  "followup_skeleton_look": [
+   "skeleton_tireless"
+  ],
+  "followup_skeleton_and_ghouls": [
+   "ghoul_where_claim"
+  ],
+  "followup_ghoul_where": [
+   "ghoul_where_claim"
+  ],
+  "followup_ghoul_beat": [
+   "corridor_advice"
+  ],
+  "followup_wraith_where": [
+   "eye_on_fourth"
+  ],
+  "followup_wraith_beat": [
+   "wraith_where"
+  ],
+  "followup_wraith_cold": [
+   "wraith_where",
+   "eye_lost"
+  ],
+  "followup_wraith_why_hate": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "followup_wraith_and_ogres": [
+   "ogre_strikes",
+   "ogre_looks"
+  ],
+  "followup_ogre_beat": [
+   "ogre_strikes"
+  ],
+  "followup_ogre_slow": [
+   "ogre_looks"
+  ],
+  "followup_ogre_hit": [
+   "ogre_strikes"
+  ],
+  "followup_ogre_where": [
+   "ogre_looks"
+  ],
+  "followup_ogre_and_warden": [
+   "warden_strongest",
+   "warden_looks",
+   "level5_warden",
+   "ogre_looks"
+  ],
+  "followup_monsters_why_wake": [
+   "monsters_wake_at_sight"
+  ],
+  "followup_monsters_worst": [
+   "warden_strongest"
+  ],
+  "followup_monsters_come_up": [
+   "monsters_wake_at_sight",
+   "hollin_what",
+   "shop_storeroom"
+  ],
+  "followup_ember_afterward": [
+   "brannoc_dream_day",
+   "jar_reward",
+   "coast_road_farthest"
+  ],
+  "followup_ember_afterward_trusted": [
+   "brannoc_dream_day",
+   "brannoc_wants",
+   "jar_reward",
+   "corwin_no_bones"
+  ],
+  "followup_ember_sea": [
+   "coast_road_farthest",
+   "father_kept_by_sea",
+   "ember_to_sea"
+  ],
+  "followup_warden_origin": [
+   "warden_maker_unknown",
+   "who_dug_vaults"
+  ],
+  "followup_self_future": [
+   "brannoc_dream_day"
+  ],
+  "followup_shop_and_cat": [
+   "wick_under_counter",
+   "wick_came_up"
+  ],
+  "life_who_are_you": [
+   "brannoc_who"
+  ],
+  "life_age": [
+   "brannoc_age"
+  ],
+  "life_when_start_delving": [
+   "corwin_found_stairs",
+   "brannoc_who"
+  ],
+  "life_where_from": [
+   "brannoc_born",
+   "coast_road_farthest"
+  ],
+  "life_childhood": [
+   "mother_ashby_what"
+  ],
+  "life_were_you_delver": [
+   "brothers_delved"
+  ],
+  "life_how_long_delved": [
+   "brannoc_who",
+   "brothers_delved"
+  ],
+  "life_why_start_delving": [
+   "corwin_found_stairs",
+   "brothers_delved"
+  ],
+  "life_delver_good": [
+   "brothers_delved"
+  ],
+  "life_best_haul": [
+   "comb_found"
+  ],
+  "life_comb_followup": [
+   "comb_found"
+  ],
+  "life_how_deep": [
+   "brothers_delved"
+  ],
+  "life_saw_ember": [
+   "ember_in_hall",
+   "ember_looks"
+  ],
+  "life_ember_turned_back": [
+   "brothers_delved"
+  ],
+  "life_still_delve": [
+   "brannoc_went_back"
+  ],
+  "life_come_with_me": [
+   "brannoc_keeps_lamp"
+  ],
+  "life_worst_day": [
+   "brannoc_climbed_alone",
+   "brannoc_went_back"
+  ],
+  "life_scariest": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "life_scars": [
+   "brannoc_looks",
+   "eye_on_fourth",
+   "eye_lost"
+  ],
+  "life_limp": [
+   "brannoc_looks",
+   "eye_lost"
+  ],
+  "life_map": [
+   "brothers_delved",
+   "stairs_farthest"
+  ],
+  "life_old_gear": [
+   "shop_fittings"
+  ],
+  "life_who_led": [
+   "brothers_delved"
+  ],
+  "life_eye_how": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "life_eye_warden": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "life_eye_see": [
+   "eye_lost"
+  ],
+  "life_eye_patch_compliment": [
+   "coast_road_farthest"
+  ],
+  "life_wraith_feel": [
+   "wraith_where",
+   "eye_lost"
+  ],
+  "life_one_eye_life": [
+   "sign_words"
+  ],
+  "life_why_quit": [
+   "brannoc_climbed_alone",
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "life_how_end_up_here": [
+   "brannoc_climbed_alone",
+   "brannoc_went_back"
+  ],
+  "life_why_stay": [
+   "brannoc_keeps_lamp"
+  ],
+  "life_shop_how_long": [
+   "shop_opened",
+   "shop_storeroom"
+  ],
+  "life_shop_building": [
+   "shop_storeroom",
+   "shop_looks"
+  ],
+  "life_roof": [
+   "shop_looks"
+  ],
+  "life_lintel": [
+   "shop_looks"
+  ],
+  "life_shop_safe": [
+   "monsters_wake_at_sight",
+   "shop_storeroom"
+  ],
+  "life_shop_name": [
+   "sign_words"
+  ],
+  "life_sign_painter": [
+   "sign_words"
+  ],
+  "life_sign_leans": [
+   "sign_words"
+  ],
+  "life_neighbours": [
+   "shop_storeroom",
+   "hollin_where"
+  ],
+  "life_slate": [
+   "slate_what"
+  ],
+  "life_slate_corwin": [
+   "slate_what"
+  ],
+  "life_slate_mine": [
+   "slate_what"
+  ],
+  "life_jar": [
+   "jar_reward"
+  ],
+  "life_rich": [
+   "jar_reward"
+  ],
+  "life_noise": [
+   "vaults_noises"
+  ],
+  "life_lamp": [
+   "brannoc_keeps_lamp"
+  ],
+  "life_lantern": [
+   "lantern_on_stairs",
+   "brannoc_went_back"
+  ],
+  "life_brother_who": [
+   "corwin_brother",
+   "corwin_kept",
+   "corwin_went_fifth",
+   "brothers_delved"
+  ],
+  "life_brother_what_happened": [
+   "corwin_kept",
+   "corwin_no_bones",
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "life_brother_alive": [
+   "corwin_no_bones",
+   "warden_keeps",
+   "brannoc_keeps_lamp"
+  ],
+  "life_brother_like": [
+   "corwin_brother",
+   "corwin_laughed"
+  ],
+  "life_brother_older": [
+   "corwin_brother",
+   "corwin_born"
+  ],
+  "life_brother_went_after": [
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "life_brother_stop_looking": [
+   "brannoc_keeps_lamp",
+   "brannoc_went_back"
+  ],
+  "life_brother_warden_kill": [
+   "corwin_kept",
+   "warden_keeps",
+   "corwin_no_bones"
+  ],
+  "life_brother_hope": [
+   "warden_keeps",
+   "brannoc_keeps_lamp",
+   "brannoc_hopes"
+  ],
+  "life_brother_message": [
+   "brannoc_keeps_lamp"
+  ],
+  "life_brother_childhood": [
+   "corwin_found_stairs"
+  ],
+  "life_brother_sing": [
+   "corwin_sang"
+  ],
+  "life_joke": [
+   "kobold_reinforce",
+   "corwin_laughed"
+  ],
+  "life_cat_who": [
+   "wick_under_counter",
+   "wick_came_up",
+   "wick_rats"
+  ],
+  "life_cat_age": [
+   "wick_age",
+   "wick_came_up"
+  ],
+  "life_cat_from": [
+   "wick_came_up",
+   "wick_from_vaults"
+  ],
+  "life_cat_from_vaults": [
+   "wick_from_vaults"
+  ],
+  "life_cat_pet": [
+   "wick_cross"
+  ],
+  "life_cat_grumpy": [
+   "wick_cross",
+   "wick_from_vaults"
+  ],
+  "life_cat_food": [
+   "wick_rats"
+  ],
+  "life_cat_rats": [
+   "wick_rats"
+  ],
+  "life_cat_sleep": [
+   "wick_under_counter",
+   "wick_kind"
+  ],
+  "life_village_what": [
+   "hollin_where",
+   "hollin_what",
+   "carvings_bought"
+  ],
+  "life_village_where": [
+   "hollin_where"
+  ],
+  "life_village_people": [
+   "hollin_what",
+   "carvings_bought",
+   "hollin_sends_food"
+  ],
+  "life_village_live": [
+   "hollin_what",
+   "brannoc_keeps_lamp"
+  ],
+  "life_village_baker": [
+   "hollin_sends_food"
+  ],
+  "life_village_herbwife": [
+   "potion_from_herbwife"
+  ],
+  "life_village_smith": [
+   "blade_from_smith",
+   "smith_grudge"
+  ],
+  "life_village_children": [
+   "children_dare",
+   "carvings_bought"
+  ],
+  "life_village_safe": [
+   "hollin_what",
+   "monsters_wake_at_sight"
+  ],
+  "life_food": [
+   "hollin_sends_food"
+  ],
+  "life_sleep_well": [
+   "wick_kind"
+  ],
+  "life_carving": [
+   "brannoc_whittles",
+   "carvings_bought"
+  ],
+  "life_carving_buyers": [
+   "carvings_bought",
+   "children_dare"
+  ],
+  "life_hobbies": [
+   "brannoc_whittles",
+   "carvings_bought"
+  ],
+  "life_fear_most": [
+   "corwin_kept"
+  ],
+  "life_dreams": [
+   "brannoc_hopes",
+   "wick_kind"
+  ],
+  "life_dreams_wick": [
+   "wick_kind"
+  ],
+  "life_wish": [
+   "brannoc_wants"
+  ],
+  "life_op_kobolds": [
+   "corwin_laughed",
+   "brannoc_looks"
+  ],
+  "life_op_ember": [
+   "jar_reward",
+   "ember_to_sea",
+   "father_kept_by_sea"
+  ],
+  "life_op_ember_why": [
+   "ember_to_sea",
+   "father_kept_by_sea",
+   "vaults_warm_from_ember",
+   "keep_fell"
+  ],
+  "life_op_lord": [
+   "hathe_greedy_verdict",
+   "miners_found_ember"
+  ],
+  "life_op_warden_feel": [
+   "brannoc_wants",
+   "slate_what"
+  ],
+  "life_father": [
+   "father_kept_by_sea"
+  ],
+  "life_father_sea": [
+   "father_kept_by_sea"
+  ],
+  "life_sea": [
+   "coast_road_farthest",
+   "father_kept_by_sea",
+   "ember_to_sea"
+  ],
+  "life_sea_warm": [
+   "ember_to_sea",
+   "ember_never_cools"
+  ],
+  "life_mother": [
+   "mother_ashby_what",
+   "comb_found"
+  ],
+  "life_goats": [
+   "mother_ashby_what",
+   "brannoc_born"
+  ],
+  "life_sweetheart": [
+   "baker_daughter_married"
+  ],
+  "life_sweetheart_more": [
+   "baker_daughter_married"
+  ],
+  "life_children": [
+   "children_dare"
+  ],
+  "life_retire": [
+   "brannoc_wants",
+   "brannoc_keeps_lamp"
+  ],
+  "life_future": [
+   "brannoc_dream_day"
+  ],
+  "life_garden": [
+   "brannoc_dream_day"
+  ],
+  "life_afterward": [
+   "brannoc_dream_day"
+  ],
+  "life_leave": [
+   "brannoc_keeps_lamp"
+  ],
+  "life_proud": [
+   "comb_found",
+   "slate_what"
+  ],
+  "life_name_slate_wipe": [
+   "slate_what"
+  ],
+  "life_cat_job": [
+   "wick_rats",
+   "wick_kind"
+  ],
+  "life_brother_kind": [
+   "corwin_laughed"
+  ],
+  "life_brother_when": [
+   "shop_opened",
+   "slate_what"
+  ],
+  "life_brother_team": [
+   "brothers_delved"
+  ],
+  "life_brother_laugh": [
+   "corwin_laughed"
+  ],
+  "life_wraith_opinion": [
+   "wraith_where",
+   "eye_lost"
+  ],
+  "life_sign_why_dark": [
+   "sign_words",
+   "shop_storeroom",
+   "monsters_wake_at_sight"
+  ],
+  "life_lantern_where_found": [
+   "lantern_on_stairs"
+  ],
+  "lore_vaults_what": [
+   "vaults_five_levels",
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "monsters_wake_at_sight"
+  ],
+  "lore_vaults_where": [
+   "shop_storeroom"
+  ],
+  "lore_vaults_levels": [
+   "vaults_five_levels"
+  ],
+  "lore_vaults_who_dug": [
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "hathe_vanished"
+  ],
+  "lore_vaults_layout": [
+   "vaults_five_levels",
+   "monsters_wake_at_sight",
+   "stairs_farthest",
+   "corridor_advice"
+  ],
+  "lore_vaults_what_lives": [
+   "rat_where",
+   "kobold_where",
+   "spider_where",
+   "skeleton_where"
+  ],
+  "lore_vaults_deeper_worse": [
+   "vaults_five_levels"
+  ],
+  "lore_vaults_map": [
+   "brothers_delved",
+   "stairs_farthest"
+  ],
+  "lore_vaults_bottom": [
+   "embers_hall_where",
+   "ember_in_hall",
+   "level5_warden"
+  ],
+  "lore_vaults_cold": [
+   "vaults_warmer_deeper",
+   "vaults_warm_from_ember",
+   "level5_warden"
+  ],
+  "lore_vaults_noise": [
+   "vaults_noises"
+  ],
+  "lore_vaults_other_people": [
+   "slate_what"
+  ],
+  "lore_vaults_name": [
+   "ember_never_cools",
+   "miners_found_ember"
+  ],
+  "lore_vaults_fu_been": [
+   "brothers_delved",
+   "eye_lost",
+   "corwin_kept"
+  ],
+  "lore_vaults_fu_long": [
+   "stairs_farthest"
+  ],
+  "lore_vaults_fu_why_go": [
+   "ember_wishes"
+  ],
+  "lore_vaults_fu_lost": [
+   "stairs_farthest"
+  ],
+  "lore_level1_what": [
+   "rat_where",
+   "kobold_where",
+   "corridor_advice"
+  ],
+  "lore_level2_what": [
+   "spider_where",
+   "spider_look_up"
+  ],
+  "lore_level3_what": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "lore_level4_what": [
+   "ogre_strikes",
+   "eye_on_fourth"
+  ],
+  "lore_level5_what": [
+   "level5_warden",
+   "embers_hall_where",
+   "corwin_went_fifth"
+  ],
+  "lore_level_hardest": [
+   "level5_warden",
+   "eye_on_fourth"
+  ],
+  "lore_level_rooms_count": [
+   "stairs_farthest"
+  ],
+  "lore_level_first_room": [
+   "rat_where",
+   "shop_storeroom"
+  ],
+  "lore_level1_fu_hard": [
+   "kobold_reinforce",
+   "corridor_advice"
+  ],
+  "lore_level1_fu_below": [
+   "spider_where",
+   "spider_look_up"
+  ],
+  "lore_level2_fu_below": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "lore_level2_fu_hard": [
+   "spider_look_up"
+  ],
+  "lore_level3_fu_below": [
+   "eye_on_fourth"
+  ],
+  "lore_level4_fu_below": [
+   "level5_warden",
+   "embers_hall_where",
+   "lantern_on_stairs"
+  ],
+  "lore_level4_fu_why_bad": [
+   "ogre_strikes"
+  ],
+  "lore_level5_fu_hot": [
+   "vaults_warm_from_ember",
+   "ember_never_cools",
+   "vaults_warmer_deeper"
+  ],
+  "lore_level5_fu_been": [
+   "brannoc_went_back",
+   "lantern_on_stairs",
+   "brannoc_climbed_alone"
+  ],
+  "lore_level5_fu_below": [
+   "vaults_five_levels",
+   "embers_hall_where",
+   "level5_warden"
+  ],
+  "lore_stairs_where": [
+   "stairs_farthest"
+  ],
+  "lore_stairs_safe": [
+   "monsters_wake_at_sight",
+   "lantern_on_stairs"
+  ],
+  "lore_stairs_count": [
+   "brannoc_age"
+  ],
+  "lore_stairs_fu_cant_find": [
+   "stairs_farthest"
+  ],
+  "lore_stairs_fu_far": [
+   "stairs_farthest",
+   "corridor_advice"
+  ],
+  "lore_keep_what": [
+   "hathe_built_keep",
+   "keep_fell",
+   "miners_ran",
+   "shop_storeroom"
+  ],
+  "lore_keep_who_built": [
+   "hathe_built_keep",
+   "hathe_vanished",
+   "hathe_greedy_verdict"
+  ],
+  "lore_keep_why_ruined": [
+   "keep_fell",
+   "hathe_vanished",
+   "miners_ran"
+  ],
+  "lore_keep_where": [
+   "shop_storeroom",
+   "hollin_where"
+  ],
+  "lore_keep_explore": [
+   "keep_looks"
+  ],
+  "lore_keep_fu_when": [
+   "corwin_found_stairs"
+  ],
+  "lore_keep_fu_safe": [
+   "shop_storeroom"
+  ],
+  "lore_lord_who": [
+   "hathe_built_keep",
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "hathe_vanished"
+  ],
+  "lore_lord_fate": [
+   "hathe_vanished",
+   "miners_ran"
+  ],
+  "lore_lord_why_dig": [
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "hathe_greedy"
+  ],
+  "lore_lord_opinion": [
+   "hathe_greedy_verdict"
+  ],
+  "lore_lord_fu_dead": [
+   "hathe_vanished"
+  ],
+  "lore_lord_fu_like": [
+   "hathe_greedy_verdict",
+   "hathe_greedy"
+  ],
+  "lore_lord_fu_silver": [
+   "miners_found_ember"
+  ],
+  "lore_miners_who": [
+   "hathe_set_miners_dig",
+   "miners_ran"
+  ],
+  "lore_miners_fate": [
+   "miners_ran"
+  ],
+  "lore_miners_fu_why": [
+   "miners_ran",
+   "hathe_vanished"
+  ],
+  "lore_history_story": [
+   "hathe_built_keep",
+   "miners_found_ember",
+   "hathe_vanished",
+   "keep_fell"
+  ],
+  "lore_history_first_delvers": [
+   "corwin_found_stairs",
+   "brothers_delved",
+   "hathe_vanished"
+  ],
+  "lore_history_anyone_reached": [
+   "corwin_kept",
+   "hathe_vanished",
+   "jar_reward",
+   "slate_what"
+  ],
+  "lore_ember_what": [
+   "ember_never_cools",
+   "miners_found_ember",
+   "vaults_warm_from_ember",
+   "cinders_sparks"
+  ],
+  "lore_ember_where": [
+   "embers_hall_where",
+   "ember_in_hall",
+   "ember_looks",
+   "vaults_warmer_deeper"
+  ],
+  "lore_ember_wishes": [
+   "ember_wishes",
+   "ember_to_sea",
+   "hathe_vanished"
+  ],
+  "lore_ember_take": [
+   "ember_to_sea",
+   "shop_sells"
+  ],
+  "lore_ember_destroy": [
+   "ember_to_sea",
+   "smith_grudge",
+   "jar_reward"
+  ],
+  "lore_ember_opinion": [
+   "jar_reward",
+   "ember_to_sea",
+   "miners_ran"
+  ],
+  "lore_ember_looks": [
+   "ember_looks"
+  ],
+  "lore_ember_found": [
+   "miners_found_ember",
+   "hathe_vanished",
+   "smith_grandfather",
+   "rock_warmer_deeper"
+  ],
+  "lore_ember_seen": [
+   "ember_in_hall"
+  ],
+  "lore_ember_dangerous": [
+   "ember_not_safe",
+   "ember_never_cools",
+   "jar_reward"
+  ],
+  "lore_ember_why_want": [
+   "ember_wishes",
+   "ember_never_cools"
+  ],
+  "lore_ember_plea_trusted": [
+   "ember_to_sea",
+   "brannoc_dream_day",
+   "jar_reward",
+   "sea_honest"
+  ],
+  "lore_ember_plea_guarded": [
+   "ember_to_sea"
+  ],
+  "lore_ember_fu_hot": [
+   "ember_never_cools",
+   "vaults_warm_from_ember"
+  ],
+  "lore_ember_fu_why_sea": [
+   "ember_to_sea",
+   "sea_honest",
+   "father_kept_by_sea",
+   "coast_road_farthest"
+  ],
+  "lore_ember_fu_alive": [
+   "ember_breathing_drafts",
+   "vaults_warm_from_ember",
+   "ember_never_cools"
+  ],
+  "lore_ember_fu_worth": [
+   "jar_reward",
+   "shop_sells",
+   "ember_to_sea"
+  ],
+  "lore_warden_what": [
+   "warden_set_guard",
+   "warden_never_sleeps",
+   "warden_keeps",
+   "warden_looks"
+  ],
+  "lore_warden_looks": [
+   "warden_looks",
+   "warden_strongest"
+  ],
+  "lore_warden_where": [
+   "level5_warden",
+   "embers_hall_where",
+   "ember_in_hall",
+   "warden_never_sleeps"
+  ],
+  "lore_warden_sleep": [
+   "warden_never_sleeps",
+   "monsters_wake_at_sight",
+   "rest_advice"
+  ],
+  "lore_warden_leave": [
+   "warden_never_sleeps"
+  ],
+  "lore_warden_beaten": [
+   "jar_reward"
+  ],
+  "lore_warden_opinion": [
+   "corwin_kept"
+  ],
+  "lore_warden_why_guard": [
+   "warden_maker_unknown",
+   "warden_set_guard",
+   "corwin_kept"
+  ],
+  "lore_warden_strong": [
+   "warden_strongest",
+   "corwin_kept",
+   "warden_never_sleeps"
+  ],
+  "lore_warden_can_i_win": [
+   "every_blow_lands",
+   "slate_what",
+   "corwin_kept"
+  ],
+  "lore_warden_weakness_trusted": [
+   "warden_side"
+  ],
+  "lore_warden_fu_kill_trusted": [
+   "warden_side",
+   "warden_strongest"
+  ],
+  "lore_warden_fu_kill_guarded": [
+   "warden_strongest"
+  ],
+  "lore_warden_fu_alive": [
+   "warden_looks",
+   "warden_never_sleeps",
+   "corwin_kept"
+  ],
+  "lore_warden_fu_eat": [
+   "warden_keeps"
+  ],
+  "lore_warden_fu_fast": [
+   "warden_never_sleeps",
+   "warden_strongest"
+  ],
+  "lore_warden_fu_corwin": [
+   "corwin_kept",
+   "corwin_no_bones",
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "lore_warden_fu_why_slow_to_turn": [
+   "warden_side"
+  ],
+  "lore_monsters_wake": [
+   "monsters_wake_at_sight",
+   "warden_never_sleeps"
+  ],
+  "lore_monsters_fight": [
+   "corridor_advice"
+  ],
+  "lore_monsters_come_up": [
+   "monsters_wake_at_sight",
+   "shop_storeroom"
+  ],
+  "lore_monsters_friendly": [
+   "corwin_laughed",
+   "wick_came_up"
+  ],
+  "lore_monsters_undead": [
+   "skeleton_where",
+   "ghoul_where_claim"
+  ],
+  "lore_monsters_count": [
+   "kobold_reinforce"
+  ],
+  "lore_monsters_fu_dangerous": [
+   "vaults_five_levels"
+  ],
+  "lore_monsters_fu_where": [
+   "rat_where",
+   "kobold_where",
+   "spider_where",
+   "skeleton_where"
+  ],
+  "lore_rat_what": [
+   "rat_where"
+  ],
+  "lore_rat_fight": [
+   "corridor_advice",
+   "wick_rats"
+  ],
+  "lore_rat_fu_where": [
+   "rat_where"
+  ],
+  "lore_kobold_what": [
+   "kobold_reinforce",
+   "kobold_where",
+   "carvings_bought"
+  ],
+  "lore_kobold_danger": [
+   "kobold_reinforce",
+   "brannoc_looks"
+  ],
+  "lore_kobold_fight": [
+   "corridor_advice"
+  ],
+  "lore_kobold_alone": [
+   "kobold_reinforce"
+  ],
+  "lore_kobold_looks": [
+   "kobold_where",
+   "carvings_bought"
+  ],
+  "lore_kobold_fu_more": [
+   "kobold_reinforce",
+   "corridor_advice"
+  ],
+  "lore_kobold_fu_where": [
+   "kobold_where"
+  ],
+  "lore_kobold_fu_kind": [
+   "corwin_laughed"
+  ],
+  "lore_spider_what": [
+   "spider_look_up",
+   "spider_where"
+  ],
+  "lore_spider_where": [
+   "spider_look_up",
+   "spider_where"
+  ],
+  "lore_spider_danger": [
+   "spider_look_up"
+  ],
+  "lore_spider_fight": [
+   "spider_look_up"
+  ],
+  "lore_spider_fu_look_up": [
+   "spider_look_up"
+  ],
+  "lore_skeleton_what": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "lore_skeleton_fight": [
+   "skeleton_tireless"
+  ],
+  "lore_skeleton_danger": [
+   "skeleton_tireless"
+  ],
+  "lore_skeleton_eat": [
+   "skeleton_tireless"
+  ],
+  "lore_skeleton_fu_tire": [
+   "skeleton_tireless"
+  ],
+  "lore_skeleton_fu_blunt": [
+   "skeleton_tireless"
+  ],
+  "lore_ghoul_what": [
+   "ghoul_where_claim"
+  ],
+  "lore_ghoul_fight": [
+   "corridor_advice"
+  ],
+  "lore_ogre_what": [
+   "ogre_strikes",
+   "ogre_looks"
+  ],
+  "lore_ogre_fight": [
+   "ogre_strikes"
+  ],
+  "lore_ogre_danger": [
+   "ogre_strikes"
+  ],
+  "lore_ogre_fu_door": [
+   "ogre_strikes"
+  ],
+  "lore_ogre_fu_slow": [
+   "ogre_looks",
+   "ogre_strikes"
+  ],
+  "lore_wraith_what": [
+   "eye_lost",
+   "wraith_where"
+  ],
+  "lore_wraith_danger": [
+   "eye_lost",
+   "eye_on_fourth",
+   "wraith_where"
+  ],
+  "lore_wraith_fight": [
+   "wraith_where"
+  ],
+  "lore_wraith_eye": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "lore_wraith_eat": [
+   "wraith_where",
+   "eye_lost"
+  ],
+  "lore_wraith_fu_cold": [
+   "wraith_where",
+   "eye_lost"
+  ],
+  "lore_cmp_worst": [
+   "warden_strongest",
+   "warden_never_sleeps",
+   "corwin_kept",
+   "eye_lost"
+  ],
+  "lore_cmp_worst_besides_warden": [
+   "ogre_strikes",
+   "eye_lost"
+  ],
+  "lore_cmp_easiest": [
+   "rat_where",
+   "kobold_where"
+  ],
+  "lore_cmp_ogre_warden": [
+   "ogre_strikes",
+   "warden_strongest",
+   "warden_never_sleeps"
+  ],
+  "lore_cmp_rat_kobold": [
+   "kobold_reinforce",
+   "kobold_where",
+   "rat_where",
+   "corridor_advice"
+  ],
+  "lore_cmp_ogre_wraith": [
+   "eye_lost",
+   "wraith_where"
+  ],
+  "lore_cmp_spider_kobold": [
+   "spider_where"
+  ],
+  "lore_cmp_undead_worst": [
+   "eye_lost"
+  ],
+  "lore_treasure_best": [
+   "comb_found"
+  ],
+  "lore_treasure_silver": [
+   "hathe_set_miners_dig",
+   "miners_found_ember"
+  ],
+  "lore_treasure_fu_worth": [
+   "slate_what"
+  ],
+  "lore_treasure_fu_dead_owners": [
+   "slate_what"
+  ],
+  "lore_light_monsters": [
+   "monsters_wake_at_sight"
+  ],
+  "lore_light_fu_low": [
+   "monsters_wake_at_sight"
+  ],
+  "lore_rest_when": [
+   "rest_advice",
+   "corridor_advice"
+  ],
+  "lore_rest_where": [
+   "rest_advice",
+   "corridor_advice"
+  ],
+  "lore_rest_heal": [
+   "rest_advice"
+  ],
+  "lore_rest_shop": [
+   "shop_storeroom",
+   "monsters_wake_at_sight"
+  ],
+  "lore_rest_fu_why_corridor": [
+   "corridor_advice",
+   "monsters_wake_at_sight"
+  ],
+  "lore_danger_tips": [
+   "rest_advice",
+   "spider_look_up",
+   "corridor_advice"
+  ],
+  "lore_danger_die": [
+   "slate_what"
+  ],
+  "lore_danger_traps": [
+   "spider_look_up"
+  ],
+  "lore_danger_alone": [
+   "brothers_delved"
+  ],
+  "lore_keep_fu_who_lived": [
+   "hathe_built_keep",
+   "hathe_vanished",
+   "hathe_greedy_verdict"
+  ],
+  "lore_vaults_fu_who_dug": [
+   "hathe_set_miners_dig",
+   "miners_found_ember",
+   "miners_ran"
+  ],
+  "lore_vaults_fu_dangerous": [
+   "vaults_five_levels",
+   "monsters_wake_at_sight",
+   "slate_what"
+  ],
+  "lore_ember_fu_where": [
+   "embers_hall_where",
+   "ember_in_hall",
+   "vaults_warmer_deeper"
+  ],
+  "lore_ember_fu_wishes": [
+   "ember_wishes"
+  ],
+  "lore_ember_fu_who_made": [
+   "miners_found_ember",
+   "who_dug_vaults"
+  ],
+  "lore_warden_fu_sleep": [
+   "warden_never_sleeps",
+   "rest_advice"
+  ],
+  "lore_warden_fu_leave": [
+   "warden_never_sleeps",
+   "lantern_on_stairs",
+   "level5_warden",
+   "warden_strongest"
+  ],
+  "lore_skeleton_fu_where": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "lore_ogre_fu_hurt": [
+   "ogre_strikes"
+  ],
+  "lore_wraith_fu_where": [
+   "eye_on_fourth"
+  ],
+  "lore_lord_fu_why_down": [
+   "hathe_vanished"
+  ],
+  "lore_miners_fu_back": [
+   "miners_ran"
+  ],
+  "lore_monsters_fu_fight": [
+   "corridor_advice",
+   "ogre_strikes",
+   "skeleton_tireless"
+  ],
+  "lore_rest_fu_safe": [
+   "rest_advice",
+   "monsters_wake_at_sight"
+  ],
+  "lore_level3_fu_hard": [
+   "skeleton_tireless"
+  ],
+  "lore_level4_fu_eye": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "social_greet_first": [
+   "wick_under_counter"
+  ],
+  "social_greet_why_tired": [
+   "brannoc_who"
+  ],
+  "social_bye": [
+   "spider_look_up"
+  ],
+  "social_bye_going_down": [
+   "stairs_farthest",
+   "slate_what"
+  ],
+  "social_bye_going_home": [
+   "hollin_where"
+  ],
+  "social_bye_goodnight": [
+   "wick_kind"
+  ],
+  "social_bye_take_care": [
+   "shop_storeroom"
+  ],
+  "social_bye_last_time": [
+   "slate_what"
+  ],
+  "social_bye_wick": [
+   "wick_cross",
+   "wick_under_counter"
+  ],
+  "social_bye_last_advice": [
+   "spider_look_up",
+   "corridor_advice"
+  ],
+  "social_sorry_broke": [
+   "shop_fittings"
+  ],
+  "social_sorry_corwin": [
+   "brannoc_went_back",
+   "corwin_no_bones"
+  ],
+  "social_compliment_shop": [
+   "shop_looks",
+   "shop_storeroom"
+  ],
+  "social_compliment_eyepatch": [
+   "eye_lost"
+  ],
+  "social_compliment_cat": [
+   "wick_came_up",
+   "wick_rats",
+   "wick_cross"
+  ],
+  "social_compliment_sign": [
+   "sign_words"
+  ],
+  "social_compliment_age": [
+   "brannoc_age"
+  ],
+  "social_compliment_delver": [
+   "brothers_delved",
+   "brannoc_who"
+  ],
+  "social_compliment_carvings": [
+   "carvings_bought",
+   "brannoc_whittles"
+  ],
+  "social_compliment_tough": [
+   "shop_fittings"
+  ],
+  "social_insult_eye": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "social_insult_coward": [
+   "brannoc_went_back"
+  ],
+  "social_insult_shop": [
+   "shop_storeroom"
+  ],
+  "social_insult_cat": [
+   "wick_cross",
+   "wick_rats",
+   "wick_under_counter"
+  ],
+  "social_joke_tell": [
+   "corwin_laughed"
+  ],
+  "social_joke_not_funny": [
+   "corwin_laughed"
+  ],
+  "social_joke_riddle": [
+   "stairs_farthest"
+  ],
+  "social_weather_hot": [
+   "vaults_warmer_deeper"
+  ],
+  "social_place_noise": [
+   "vaults_noises",
+   "monsters_wake_at_sight"
+  ],
+  "social_place_smell": [
+   "hollin_sends_food"
+  ],
+  "social_place_leak": [
+   "shop_looks",
+   "shop_storeroom"
+  ],
+  "social_place_sit": [
+   "shop_storeroom"
+  ],
+  "social_place_food": [
+   "hollin_sends_food"
+  ],
+  "social_place_what_doing": [
+   "brannoc_whittles",
+   "carvings_bought"
+  ],
+  "social_place_story": [
+   "comb_found",
+   "corwin_sang"
+  ],
+  "social_place_story_next": [
+   "comb_found",
+   "corwin_sang"
+  ],
+  "social_place_news_hollin": [
+   "hollin_what",
+   "carvings_bought",
+   "hollin_sends_food"
+  ],
+  "social_place_sing": [
+   "corwin_sang"
+  ],
+  "social_place_pet_wick": [
+   "wick_cross"
+  ],
+  "social_place_wick_scratch": [
+   "wick_cross"
+  ],
+  "social_invite_come_down": [
+   "brannoc_went_back"
+  ],
+  "social_player_class_barbarian": [
+   "skeleton_tireless"
+  ],
+  "social_player_class_wizard": [
+   "spider_look_up"
+  ],
+  "social_player_from_hollin": [
+   "hollin_what",
+   "hollin_where",
+   "children_dare"
+  ],
+  "social_player_from_far": [
+   "coast_road_farthest",
+   "father_kept_by_sea"
+  ],
+  "social_player_young": [
+   "children_dare"
+  ],
+  "social_player_here_ember": [
+   "ember_never_cools",
+   "warden_set_guard",
+   "hathe_vanished",
+   "ember_to_sea"
+  ],
+  "social_player_farmer": [
+   "mother_ashby_what",
+   "brannoc_born"
+  ],
+  "social_player_love_cats": [
+   "wick_came_up"
+  ],
+  "social_player_secret_warm": [
+   "brannoc_dream_day",
+   "jar_reward"
+  ],
+  "social_feel_scared_warden": [
+   "wick_kind"
+  ],
+  "social_feel_scared_spiders": [
+   "spider_look_up",
+   "spider_where"
+  ],
+  "social_feel_lost_parent": [
+   "father_kept_by_sea",
+   "mother_ashby_what"
+  ],
+  "social_feel_tired": [
+   "rest_advice",
+   "wick_kind"
+  ],
+  "social_feel_homesick": [
+   "brannoc_born"
+  ],
+  "social_feel_guilty": [
+   "brannoc_went_back"
+  ],
+  "social_feel_got_lost": [
+   "stairs_farthest"
+  ],
+  "social_feel_nightmare": [
+   "brannoc_hopes",
+   "wick_kind"
+  ],
+  "social_boast_kobolds": [
+   "kobold_reinforce"
+  ],
+  "social_boast_spider": [
+   "spider_look_up"
+  ],
+  "social_boast_skeleton": [
+   "skeleton_tireless",
+   "skeleton_where"
+  ],
+  "social_boast_level": [
+   "brothers_delved"
+  ],
+  "social_boast_ogre": [
+   "ogre_strikes"
+  ],
+  "social_boast_wraith": [
+   "eye_lost",
+   "wraith_where"
+  ],
+  "social_boast_treasure": [
+   "comb_found"
+  ],
+  "social_boast_ghoul": [
+   "ghoul_where_claim"
+  ],
+  "social_promise_find_corwin": [
+   "brannoc_went_back",
+   "lantern_on_stairs"
+  ],
+  "social_promise_destroy_ember": [
+   "ember_to_sea"
+  ],
+  "social_promise_avenge": [
+   "corwin_brother",
+   "slate_what",
+   "corwin_laughed",
+   "ember_to_sea"
+  ],
+  "social_condolence_eye": [
+   "eye_lost"
+  ],
+  "social_condolence_father": [
+   "father_kept_by_sea",
+   "mother_ashby_what"
+  ],
+  "social_condolence_hope": [
+   "corwin_no_bones",
+   "brannoc_keeps_lamp"
+  ],
+  "social_condolence_not_fault": [
+   "brannoc_went_back"
+  ],
+  "social_ask_slate": [
+   "slate_what"
+  ],
+  "social_ask_remember_me": [
+   "slate_what"
+  ],
+  "social_ask_message_corwin": [
+   "brannoc_keeps_lamp"
+  ],
+  "social_meta_france": [
+   "coast_road_farthest"
+  ],
+  "social_meta_king": [
+   "hathe_greedy_verdict"
+  ],
+  "social_meta_creator": [
+   "brannoc_born",
+   "mother_ashby_what"
+  ],
+  "social_meta_poem": [
+   "corwin_sang"
+  ],
+  "stress6_lord_fate_after_dig": [
+   "hathe_vanished",
+   "miners_ran"
+  ],
+  "stress6_wraith_fu_kill": [
+   "wraith_where"
+  ],
+  "stress6_brother_message_if_found": [
+   "brannoc_keeps_lamp"
+  ],
+  "stress6_brother_what_happened_then": [
+   "corwin_kept",
+   "corwin_went_fifth",
+   "brannoc_climbed_alone",
+   "corwin_no_bones"
+  ],
+  "stress6_level5_why_hardest": [
+   "warden_never_sleeps",
+   "level5_warden",
+   "corridor_advice"
+  ],
+  "stress6_kobold_smart": [
+   "kobold_reinforce"
+  ],
+  "stress6_kobold_serve_warden": [
+   "warden_never_sleeps",
+   "kobold_where"
+  ],
+  "stress6_skeleton_is_corwin": [
+   "corwin_kept",
+   "corwin_went_fifth",
+   "corwin_no_bones",
+   "skeleton_where"
+  ],
+  "stress6_warden_could_i": [
+   "warden_never_sleeps"
+  ],
+  "stress6_warden_what_weapon": [
+   "blade_from_smith",
+   "smith_grudge",
+   "cinders_gather"
+  ],
+  "stress6_warden_seen_own_eye": [
+   "corwin_kept",
+   "brannoc_went_back"
+  ],
+  "stress6_warden_like": [
+   "warden_looks",
+   "warden_never_sleeps",
+   "warden_set_guard"
+  ],
+  "stress6_ghoul_ogre_why": [
+   "ogre_strikes"
+  ],
+  "stress6_cat_fear_rats": [
+   "wick_rats"
+  ],
+  "stress6_village_fear_vaults": [
+   "children_dare",
+   "carvings_bought"
+  ],
+  "stress6_village_kin": [
+   "brannoc_born",
+   "hollin_sends_food",
+   "carvings_bought"
+  ],
+  "stress6_greatest_find": [
+   "comb_found"
+  ],
+  "stress6_why_stop_after_wraith": [
+   "eye_lost",
+   "brannoc_climbed_alone"
+  ],
+  "stress6_deepest_gone": [
+   "brannoc_went_back",
+   "corwin_went_fifth"
+  ],
+  "stress6_ember_if_taken": [
+   "vaults_warm_from_ember",
+   "ember_to_sea",
+   "warden_never_sleeps"
+  ],
+  "stress6_ember_why_sea_you": [
+   "ember_to_sea",
+   "sea_honest",
+   "ember_wishes",
+   "coast_road_farthest"
+  ],
+  "stress6_ember_raises_skeletons": [
+   "vaults_warm_from_ember",
+   "skeleton_tireless"
+  ],
+  "stress6_skeletons_nearly": [
+   "skeleton_tireless"
+  ],
+  "stress6_skeleton_why_tire_thanks": [
+   "skeleton_tireless"
+  ],
+  "stress6_ghoul_vs_wraith": [
+   "ghoul_where_claim"
+  ],
+  "stress6_brother_fear": [
+   "corwin_laughed",
+   "corwin_sang"
+  ],
+  "stress6_keep_anyone_there": [
+   "miners_ran",
+   "hathe_vanished",
+   "shop_storeroom"
+  ],
+  "stress6_miners_found": [
+   "miners_found_ember",
+   "hathe_set_miners_dig",
+   "miners_ran",
+   "hathe_vanished"
+  ],
+  "stress6_wraith_vs_skeleton": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "stress6_spider_vs_rat": [
+   "spider_look_up",
+   "spider_where"
+  ],
+  "stress6_strongest_besides_warden": [
+   "ogre_strikes",
+   "ogre_looks"
+  ],
+  "stress6_ogre_count": [
+   "ogre_looks"
+  ],
+  "stress6_ogre_where_fourth": [
+   "monsters_wake_at_sight"
+  ],
+  "stress6_seek_ember": [
+   "rest_advice",
+   "corridor_advice",
+   "ember_to_sea",
+   "slate_what"
+  ],
+  "stress6_what_chance": [
+   "every_blow_lands",
+   "each_kind_strikes"
+  ],
+  "stress6_storeroom_kept": [
+   "shop_storeroom"
+  ],
+  "stress6_shop_how_got": [
+   "shop_opened"
+  ],
+  "stress6_shop_safe_near_vaults": [
+   "shop_storeroom",
+   "monsters_wake_at_sight"
+  ],
+  "stress6_shop_attacked": [
+   "shop_storeroom"
+  ],
+  "stress6_stairs_about": [
+   "stairs_farthest"
+  ],
+  "stress6_stairs_who_dug": [
+   "who_dug_vaults"
+  ],
+  "stress6_rooms_same": [
+   "stairs_farthest"
+  ],
+  "stress6_monsters_follow_stairs": [
+   "shop_storeroom"
+  ],
+  "stress6_which_wraith": [
+   "eye_on_fourth"
+  ],
+  "stress6_fifth_delvers_fate": [
+   "warden_keeps",
+   "corwin_kept",
+   "hathe_vanished"
+  ],
+  "stress6_warden_older": [
+   "warden_maker_unknown",
+   "who_dug_vaults"
+  ],
+  "stress6_hathe_woke": [
+   "hathe_greedy_verdict",
+   "hathe_vanished",
+   "miners_ran"
+  ],
+  "stress6_warden_spare_hathe": [
+   "hathe_vanished",
+   "miners_ran",
+   "warden_keeps",
+   "keep_fell"
+  ],
+  "stress6_ogre_blade_or_potion": [
+   "ogre_strikes"
+  ],
+  "stress6_strangest_below": [
+   "wick_came_up",
+   "ember_never_cools"
+  ],
+  "stress6_shop_how_long_kept": [
+   "shop_opened",
+   "brannoc_who",
+   "brothers_delved"
+  ],
+  "stress6_hello_name_ember": [
+   "ember_to_sea"
+  ],
+  "stress6_hello_again_name": [
+   "slate_what"
+  ],
+  "stress6_animals_know_sad": [
+   "wick_kind",
+   "wick_cross"
+  ],
+  "stress6_why_not_go_after": [
+   "brannoc_went_back",
+   "brannoc_keeps_lamp"
+  ],
+  "stress6_scared_spiders": [
+   "spider_look_up",
+   "spider_where"
+  ],
+  "stress6_hollin_like_there": [
+   "hollin_what"
+  ],
+  "stress6_player_grew_up_sea": [
+   "father_kept_by_sea",
+   "coast_road_farthest",
+   "ember_to_sea"
+  ],
+  "stress6_wraith_did_you_win": [
+   "eye_lost"
+  ],
+  "stress6_see_carving": [
+   "carvings_bought"
+  ],
+  "stress6_knock_joke": [
+   "kobold_reinforce"
+  ],
+  "stress6_joke_good_one": [
+   "corwin_laughed"
+  ],
+  "stress6_what_kept_going": [
+   "brannoc_keeps_lamp"
+  ],
+  "stress6_day_corwin_lost": [
+   "corwin_went_fifth",
+   "brannoc_climbed_alone",
+   "corwin_laughed"
+  ],
+  "stress6_with_him": [
+   "corwin_went_fifth",
+   "brannoc_climbed_alone"
+  ],
+  "stress6_seen_ember_ever": [
+   "ember_looks"
+  ],
+  "stress6_grandmother_ring": [
+   "comb_found"
+  ],
+  "stress6_anything_lucky": [
+   "wick_came_up"
+  ],
+  "stress6_corwin_fav_say_hi": [
+   "corwin_sang"
+  ],
+  "stress6_where_sleep": [
+   "shop_fittings"
+  ],
+  "stress6_dream_mother": [
+   "mother_ashby_what"
+  ],
+  "stress6_reached_fourth": [
+   "eye_on_fourth",
+   "eye_lost"
+  ],
+  "stress6_saw_wraith": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "stress6_same_wraith_eye": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "stress6_ghosts_in_shop": [
+   "shop_storeroom"
+  ],
+  "stress6_wick_today": [
+   "wick_cross"
+  ],
+  "stress6_happiest": [
+   "comb_found"
+  ],
+  "stress6_village_treat_well": [
+   "hollin_sends_food",
+   "carvings_bought"
+  ],
+  "stress6_eye_nightmares": [
+   "eye_lost",
+   "wick_kind"
+  ],
+  "stress6_player_sings": [
+   "corwin_sang"
+  ],
+  "stress6_garden_why": [
+   "brannoc_who"
+  ],
+  "stress6_hope_you_get_it": [
+   "brannoc_dream_day"
+  ],
+  "stress6_fav_shopkeeping": [
+   "slate_what"
+  ],
+  "stress6_best_sword": [
+   "blade_from_smith"
+  ],
+  "stress6_under_keep": [
+   "vaults_five_levels",
+   "shop_storeroom"
+  ],
+  "stress6_new_what_monsters_danger": [
+   "rat_where",
+   "kobold_where",
+   "level5_warden",
+   "monsters_wake_at_sight"
+  ],
+  "stress6_wraiths_first_level": [
+   "rat_where",
+   "kobold_where",
+   "level5_warden"
+  ],
+  "stress6_lvl3_monsters": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "stress6_fastest_way_down": [
+   "stairs_farthest"
+  ],
+  "stress6_skip_level": [
+   "stairs_farthest"
+  ],
+  "stress6_shop_looks_old": [
+   "shop_storeroom",
+   "shop_looks"
+  ],
+  "stress6_lord_who_and_fate": [
+   "hathe_vanished",
+   "miners_found_ember",
+   "hathe_set_miners_dig",
+   "hathe_greedy_verdict"
+  ],
+  "stress6_kobold_small": [
+   "kobold_where"
+  ],
+  "stress6_spider_hit_me": [
+   "spider_look_up",
+   "spider_where"
+  ],
+  "stress6_spiders_level1": [
+   "spider_where"
+  ],
+  "stress6_thing_on_shelf": [
+   "potion_from_herbwife",
+   "shop_fittings"
+  ],
+  "stress6_cat_doing_now": [
+   "wick_under_counter"
+  ],
+  "stress6_where_is_wick": [
+   "wick_under_counter"
+  ],
+  "stress6_potion_safe_drink": [
+   "potion_from_herbwife"
+  ],
+  "stress6_nearest_healer": [
+   "potion_from_herbwife",
+   "hollin_where"
+  ],
+  "stress6_how_many_eyes": [
+   "eye_lost",
+   "eye_on_fourth"
+  ],
+  "stress6_mom_name": [
+   "mother_ashby_what"
+  ],
+  "stress6_can_i_live_here": [
+   "hollin_where"
+  ],
+  "stress6_beg_come_along": [
+   "brannoc_went_back"
+  ],
+  "stress6x_potion_how_fast": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_heal_amount": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_ingredients": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_colour": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_why_red": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_taste": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_smell": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_drink_or_pour": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_deep_wounds": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_magic": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_bleeding": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_never_fails": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_you_drank": [
+   "eye_lost"
+  ],
+  "stress6x_potion_found_in_vaults": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_how_brewed": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_why_bitter": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_label": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_tired": [
+   "rest_advice"
+  ],
+  "stress6x_potion_undead": [
+   "skeleton_tireless"
+  ],
+  "stress6x_blade_material": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_length": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_edge": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_magic_powers": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_cursed": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_silver": [
+   "hathe_set_miners_dig"
+  ],
+  "stress6x_blade_skeleton": [
+   "skeleton_tireless"
+  ],
+  "stress6x_blade_wraith": [
+   "wraith_where"
+  ],
+  "stress6x_blade_warden_trusted": [
+   "warden_side"
+  ],
+  "stress6x_blade_ogre": [
+   "ogre_strikes"
+  ],
+  "stress6x_blade_kobold": [
+   "corridor_advice"
+  ],
+  "stress6x_blade_spider": [
+   "spider_look_up"
+  ],
+  "stress6x_blade_ember": [
+   "ember_to_sea",
+   "ember_never_cools"
+  ],
+  "stress6x_blade_vs_my_sword": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_forging": [
+   "blade_from_smith",
+   "smith_grudge"
+  ],
+  "stress6x_blade_you_used": [
+   "shop_fittings"
+  ],
+  "stress6x_blade_balance": [
+   "smith_grudge"
+  ],
+  "stress6x_blade_why_not_magic": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_plain": [
+   "blade_from_smith"
+  ],
+  "stress6x_potion_fu_taste": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_fu_colour": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_fu_fast": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_fu_whats_in": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_fu_magic": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_potion_fu_heal_much": [
+   "potion_from_herbwife"
+  ],
+  "stress6x_blade_fu_material": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_fu_magic": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_fu_sharp": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_fu_length": [
+   "blade_from_smith"
+  ],
+  "stress6x_blade_fu_skeleton": [
+   "skeleton_tireless"
+  ],
+  "stress6x_blade_fu_wraith": [
+   "wraith_where"
+  ],
+  "stress6x_blade_fu_ogre": [
+   "ogre_strikes"
+  ],
+  "stress6x_blade_fu_who_made": [
+   "blade_from_smith",
+   "smith_grudge"
+  ],
+  "stress7_vaults_what_lies_below": [
+   "vaults_five_levels",
+   "level5_warden",
+   "ember_in_hall",
+   "rat_where"
+  ],
+  "stress7_lord_built_keep_yn": [
+   "hathe_built_keep",
+   "hathe_set_miners_dig",
+   "miners_found_ember"
+  ],
+  "stress7_lord_tomb": [
+   "hathe_vanished"
+  ],
+  "stress7_monsters_worst_of_them": [
+   "warden_strongest",
+   "eye_lost"
+  ],
+  "stress7_ember_who_else_sought": [
+   "corwin_kept",
+   "brothers_delved"
+  ],
+  "stress7_spider_nest": [
+   "spider_where"
+  ],
+  "stress7_skeleton_walk_without_flesh": [
+   "skeleton_tireless"
+  ],
+  "stress7_delve_with_whom": [
+   "brothers_delved",
+   "corwin_brother"
+  ],
+  "stress7_brother_go_find_him": [
+   "brannoc_went_back",
+   "brannoc_keeps_lamp",
+   "lantern_on_stairs"
+  ],
+  "stress7_village_think_of_vaults": [
+   "carvings_bought"
+  ],
+  "stress7_warden_size_fu": [
+   "warden_looks"
+  ],
+  "stress7_hollin_move_thought": [
+   "brannoc_keeps_lamp",
+   "hollin_where"
+  ],
+  "stress7_what_keeps_you_here": [
+   "brannoc_keeps_lamp",
+   "brannoc_hopes"
+  ],
+  "stress7_comb_where_now": [
+   "comb_found"
+  ],
+  "stress7_ogre_ghoul_harder": [
+   "ogre_strikes"
+  ],
+  "stress7_ogre_ghoul_faster": [
+   "ogre_strikes"
+  ],
+  "stress7_novice_third_level": [
+   "skeleton_tireless",
+   "skeleton_where"
+  ],
+  "stress7_warden_made_of": [
+   "warden_looks",
+   "warden_never_sleeps"
+  ],
+  "stress7_warden_hathe_made_it": [
+   "warden_maker_unknown",
+   "hathe_vanished"
+  ],
+  "stress7_warden_who_made": [
+   "warden_maker_unknown"
+  ],
+  "stress7_warden_serve": [
+   "warden_maker_unknown"
+  ],
+  "stress7_corwin_said_of_warden": [
+   "corwin_laughed"
+  ],
+  "stress7_wraith_could_be_corwin": [
+   "corwin_kept",
+   "corwin_went_fifth",
+   "corwin_no_bones"
+  ],
+  "stress7_return_wounded_second": [
+   "spider_where"
+  ],
+  "stress7_spiders_you_were_right": [
+   "spider_look_up"
+  ],
+  "stress7_level3_worse_than_second": [
+   "skeleton_tireless"
+  ],
+  "stress7_lord_dig_depth": [
+   "who_dug_vaults",
+   "miners_found_ember",
+   "vaults_five_levels"
+  ],
+  "stress7_level5_why_not_fourth": [
+   "level5_warden",
+   "warden_strongest"
+  ],
+  "stress7_level5_who_last": [
+   "brannoc_went_back"
+  ],
+  "stress7_level5_reach_yourself": [
+   "brannoc_went_back",
+   "ember_in_hall"
+  ],
+  "stress7_level5_feel_there": [
+   "level5_warden"
+  ],
+  "stress7_player_walked_from_hollin": [
+   "hollin_where",
+   "hollin_what"
+  ],
+  "stress7_miss_the_sea": [
+   "father_kept_by_sea",
+   "coast_road_farthest",
+   "ember_to_sea"
+  ],
+  "stress7_joke_your_turn": [
+   "corwin_laughed"
+  ],
+  "stress7_good_brother": [
+   "brannoc_went_back"
+  ],
+  "stress7_shop_oldest_thing": [
+   "shop_storeroom",
+   "shop_fittings"
+  ],
+  "stress7_herbwife_friend": [
+   "potion_from_herbwife",
+   "herbwife_scolds"
+  ],
+  "stress7_make_potions_yourself": [
+   "potion_from_herbwife"
+  ],
+  "stress7_comb_where_found": [
+   "comb_found"
+  ],
+  "stress7_lantern_still_have": [
+   "brannoc_keeps_lamp"
+  ],
+  "stress7_mother_kept_yours": [
+   "comb_found"
+  ],
+  "stress7_parents_fu_father": [
+   "father_kept_by_sea"
+  ],
+  "stress7_angry_if_you": [
+   "brannoc_went_back",
+   "warden_never_sleeps",
+   "wick_kind"
+  ],
+  "stress7_skip_warden": [
+   "ember_in_hall",
+   "warden_never_sleeps",
+   "warden_set_guard",
+   "brothers_delved"
+  ],
+  "stress7_what_means_delver": [
+   "brannoc_who"
+  ],
+  "stress7_eye_sorry_hurts": [
+   "eye_lost"
+  ],
+  "stress7_family_nonnative": [
+   "corwin_kept"
+  ],
+  "stress7_child_dog_pet": [
+   "wick_came_up",
+   "wick_cross",
+   "wick_under_counter",
+   "wick_rats"
+  ],
+  "stress7_potion_drink_now": [
+   "potion_from_herbwife"
+  ],
+  "stress7_multi_cat_vaults": [
+   "vaults_five_levels"
+  ],
+  "stress7_skeleton_kill_nonnative": [
+   "skeleton_tireless",
+   "corridor_advice"
+  ],
+  "stress7_skeleton_dead_already": [
+   "skeleton_tireless"
+  ],
+  "stress7_warden_skeleton_too": [
+   "warden_looks",
+   "skeleton_what",
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "stress7_brother_fight_alone": [
+   "corwin_went_fifth",
+   "brannoc_went_back",
+   "brannoc_climbed_alone"
+  ],
+  "stress7_level2_terse": [
+   "spider_where",
+   "spider_look_up",
+   "corridor_advice"
+  ],
+  "stress7_level3_terse": [
+   "skeleton_where",
+   "skeleton_tireless"
+  ],
+  "stress7_level4_terse": [
+   "eye_on_fourth",
+   "ogre_strikes",
+   "ghoul_where_claim",
+   "ogre_looks"
+  ],
+  "stress7_level5_terse": [
+   "level5_warden",
+   "embers_hall_where"
+  ],
+  "stress7_blade_maker_you": [
+   "blade_from_smith",
+   "smith_grudge"
+  ],
+  "stress7_blade_vs_stick": [
+   "blade_from_smith"
+  ],
+  "stress7_heal_me_yourself": [
+   "potion_from_herbwife"
+  ],
+  "stress7_corwin_blade_like_this": [
+   "corwin_went_fifth"
+  ],
+  "stress7_potion_poison_spiders": [
+   "spider_look_up"
+  ],
+  "stress7x_sister_bakes": [
+   "hollin_sends_food"
+  ],
+  "stress7x_grandmother_pie": [
+   "mother_ashby_what"
+  ],
+  "stress7x_father_fishes": [
+   "father_kept_by_sea"
+  ],
+  "stress7x_mum_drawings": [
+   "comb_found"
+  ],
+  "stress7x_older_brother": [
+   "corwin_brother"
+  ],
+  "stress7x_twin": [
+   "corwin_born"
+  ],
+  "stress7x_grandpa_stories": [
+   "corwin_laughed"
+  ],
+  "stress7x_dad_smith": [
+   "smith_grudge",
+   "blade_from_smith"
+  ],
+  "stress7x_uncle_sailor": [
+   "father_kept_by_sea",
+   "coast_road_farthest"
+  ],
+  "stress7x_dad_carpenter": [
+   "brannoc_whittles"
+  ],
+  "stress7x_grandpa_whittles": [
+   "carvings_bought"
+  ],
+  "stress7x_mum_sings": [
+   "corwin_sang"
+  ],
+  "stress7x_gran_garden": [
+   "brannoc_dream_day",
+   "brannoc_wants"
+  ],
+  "stress7x_smith_apprentice": [
+   "blade_from_smith"
+  ],
+  "stress7x_miner": [
+   "miners_ran"
+  ],
+  "stress7x_fisher_job": [
+   "father_kept_by_sea",
+   "coast_road_farthest"
+  ],
+  "stress7x_scribe": [
+   "sign_words"
+  ],
+  "stress7x_potter": [
+   "ember_never_cools"
+  ],
+  "stress7x_healer_apprentice": [
+   "potion_from_herbwife"
+  ],
+  "stress7x_teacher": [
+   "children_dare"
+  ],
+  "stress7x_gardener": [
+   "potion_from_herbwife"
+  ],
+  "stress7x_cheesemaker": [
+   "mother_ashby_what"
+  ],
+  "stress7x_mason": [
+   "hathe_built_keep",
+   "hathe_greedy_verdict"
+  ],
+  "stress7x_pet_goat": [
+   "brannoc_born",
+   "mother_ashby_what"
+  ],
+  "stress7x_pet_mouse": [
+   "wick_rats",
+   "wick_under_counter"
+  ],
+  "stress7x_big_city": [
+   "hollin_what"
+  ],
+  "stress7x_island": [
+   "father_kept_by_sea",
+   "coast_road_farthest"
+  ],
+  "stress7x_grew_up_valley": [
+   "brannoc_born"
+  ],
+  "stress7x_small_village_gossip": [
+   "hollin_what"
+  ],
+  "stress7x_food_cheese": [
+   "brannoc_born"
+  ],
+  "stress7x_food_soup": [
+   "hollin_sends_food"
+  ],
+  "stress7x_hate_turnips": [
+   "hollin_sends_food"
+  ],
+  "stress7x_food_bread": [
+   "hollin_sends_food"
+  ],
+  "stress7x_birthday_soon": [
+   "shop_opened",
+   "brannoc_age"
+  ],
+  "stress7x_friend_dared": [
+   "children_dare"
+  ],
+  "stress7x_caves_as_kids": [
+   "corwin_found_stairs"
+  ],
+  "stress7x_swimming_river": [
+   "father_kept_by_sea"
+  ],
+  "stress7x_stargazing": [
+   "stairs_farthest",
+   "spider_look_up"
+  ],
+  "stress7x_childhood_home_memory": [
+   "brannoc_born"
+  ],
+  "stress7x_i_draw": [
+   "brannoc_whittles"
+  ],
+  "stress7x_play_flute": [
+   "corwin_sang"
+  ],
+  "stress7x_i_whittle": [
+   "brannoc_whittles"
+  ],
+  "stress7x_fu_sea_cold": [
+   "ember_to_sea",
+   "coast_road_farthest"
+  ],
+  "stress7x_fu_sea_big": [
+   "father_kept_by_sea",
+   "ember_to_sea",
+   "coast_road_farthest"
+  ]
+ }
+}

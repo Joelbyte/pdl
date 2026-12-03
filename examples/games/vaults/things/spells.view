@@ -1,0 +1,282 @@
+% things/spells.view - the spell symbols of the wizard's spellbook, as figures (pdl/views/figure.view),
+% in the Game & Watch manner: bold emblems of a few strong segments, details cut out, a gap between
+% separate things. Grid 64, y down, each centred and filling the box. The book draws them as glowing
+% segments in its tones (a spell that can be cast lit, one that cannot dim), about 30-50 px.
+% Names: sp_SPELL, the spell's sprite name (vaults_dots.py SPRITES); the ideas from the spell plates
+% (portraits/spells/*.png) and their captions (vaults_slides.py, SLIDES spell_*).
+:- use_view(figure).
+
+% ---------------------------------------------------------------- sp_fireball
+% a seed of flame, thrown: a round blazing core low on the left, its flames streaming back up and to the
+% right in tongues (one body with it), a bright swirl cut in the core; sparks flung off
+fig_grid(sp_fireball, 64).
+% the flames, laid first: tongues streaming up-right off the core, tapering to points
+fig_part(sp_fireball, flame_1, 10, fill). fig_bend(sp_fireball, flame_1, 26, 32, 34, 14, 50, 4, 9, 0.6).
+fig_part(sp_fireball, flame_2, 20, join). fig_bend(sp_fireball, flame_2, 34, 36, 50, 30, 61, 14, 7.5, 0.6).
+fig_part(sp_fireball, flame_3, 30, join). fig_bend(sp_fireball, flame_3, 18, 32, 14, 18, 24, 7, 5.5, 0.5).
+fig_part(sp_fireball, flame_4, 40, join). fig_bend(sp_fireball, flame_4, 38, 46, 52, 46, 58, 32, 5, 0.5).
+% the core: a round orb, one body with its flames
+fig_part(sp_fireball, core, 50, join). fig_oval(sp_fireball, core, 25, 40, 15, 15).
+% cuts: the lick of flame between the tongues, the swirl in the core, its hot heart
+fig_part(sp_fireball, lick_1, 60, cut). fig_bend(sp_fireball, lick_1, 30, 24, 36, 16, 44, 11, 0.8, 0.4).
+fig_part(sp_fireball, lick_2, 70, cut). fig_bend(sp_fireball, lick_2, 37, 31, 46, 25, 53, 18, 0.8, 0.4).
+fig_part(sp_fireball, swirl, 80, cut). fig_bend(sp_fireball, swirl, 13, 42, 15, 54, 28, 52, 0.9, 0.6).
+fig_part(sp_fireball, swirl_2, 90, cut). fig_bend(sp_fireball, swirl_2, 28, 52, 36, 48, 34, 40, 0.6, 0.5).
+fig_part(sp_fireball, heart, 100, cut). fig_oval(sp_fireball, heart, 23, 39, 3.6, 3.6).
+% sparks flung off
+fig_part(sp_fireball, spark_1, 110, fill). fig_oval(sp_fireball, spark_1, 8, 22, 1.6, 1.6).
+fig_part(sp_fireball, spark_2, 120, fill). fig_oval(sp_fireball, spark_2, 52, 56, 1.8, 1.8).
+fig_part(sp_fireball, spark_3, 130, fill). fig_oval(sp_fireball, spark_3, 6, 32, 1.1, 1.1).
+fig_part(sp_fireball, spark_4, 140, fill). fig_oval(sp_fireball, spark_4, 60, 44, 1.2, 1.2).
+
+% ---------------------------------------------------------------- sp_lightning
+% the sky's own bolt: one great jagged bolt from the top right to the bottom left, a bright crack cut
+% down its length; two forks split off it, and a spark where it strikes
+fig_grid(sp_lightning, 64).
+% the bolt: a zig-zag, broad at the top and sharp at its strike
+fig_part(sp_lightning, bolt, 10, fill).
+    fig_pt(sp_lightning, bolt, 0, 36, 2). fig_pt(sp_lightning, bolt, 1, 52, 2). fig_pt(sp_lightning, bolt, 2, 40, 22). fig_pt(sp_lightning, bolt, 3, 50, 22).
+    fig_pt(sp_lightning, bolt, 4, 28, 44). fig_pt(sp_lightning, bolt, 5, 36, 44). fig_pt(sp_lightning, bolt, 6, 14, 62). fig_pt(sp_lightning, bolt, 7, 20, 46).
+    fig_pt(sp_lightning, bolt, 8, 12, 46). fig_pt(sp_lightning, bolt, 9, 24, 28). fig_pt(sp_lightning, bolt, 10, 16, 28).
+% the crack down it
+fig_part(sp_lightning, crack, 20, cut). fig_line(sp_lightning, crack, 0.9).
+    fig_pt(sp_lightning, crack, 0, 42, 5). fig_pt(sp_lightning, crack, 1, 33, 24). fig_pt(sp_lightning, crack, 2, 42, 24). fig_pt(sp_lightning, crack, 3, 27, 40).
+% the forks, split off it
+fig_part(sp_lightning, fork_1, 30, fill). fig_line(sp_lightning, fork_1, 1.6).
+    fig_pt(sp_lightning, fork_1, 0, 20, 27). fig_pt(sp_lightning, fork_1, 1, 11, 21). fig_pt(sp_lightning, fork_1, 2, 13, 15). fig_pt(sp_lightning, fork_1, 3, 5, 10).
+fig_part(sp_lightning, fork_2, 40, fill). fig_line(sp_lightning, fork_2, 1.6).
+    fig_pt(sp_lightning, fork_2, 0, 44, 26). fig_pt(sp_lightning, fork_2, 1, 53, 31). fig_pt(sp_lightning, fork_2, 2, 51, 37). fig_pt(sp_lightning, fork_2, 3, 58, 42).
+% the strike: sparks where it lands
+fig_part(sp_lightning, spark_1, 50, fill). fig_oval(sp_lightning, spark_1, 6, 58, 1.5, 1.5).
+fig_part(sp_lightning, spark_2, 60, fill). fig_oval(sp_lightning, spark_2, 22, 60, 1.3, 1.3).
+fig_part(sp_lightning, spark_3, 70, fill). fig_oval(sp_lightning, spark_3, 9, 50, 1, 1).
+
+% ---------------------------------------------------------------- sp_mend
+% the broken made whole, thread by thread: a long needle slanting up to the right, its eye cut, the
+% thread out of the eye and wound once round the needle, then running on in stitches
+fig_grid(sp_mend, 64).
+% the needle: from its point low on the left up to its head, the eye a slot cut in it
+fig_part(sp_mend, needle, 10, fill). fig_limb(sp_mend, needle, 9, 59, 49, 13, 0.8, 4, 0).
+fig_part(sp_mend, needle_head, 20, join). fig_oval(sp_mend, needle_head, 50.5, 11.5, 5, 5).
+fig_part(sp_mend, eye, 30, cut). fig_limb(sp_mend, eye, 48.4, 14.2, 52.8, 8.8, 1.3, 1.3, 0).
+% the shine along it
+fig_part(sp_mend, shine, 40, cut). fig_limb(sp_mend, shine, 26, 43, 40, 27, 0.5, 0.6, 0). fig_fine(sp_mend, shine).
+% the thread: out of the eye, round, across the needle (over it: its gap) and down
+fig_part(sp_mend, thread_1, 50, fill). fig_bend(sp_mend, thread_1, 54, 8, 64, 26, 46, 31, 2.1, 2.1).
+fig_part(sp_mend, thread_2, 60, join). fig_bend(sp_mend, thread_2, 46, 31, 18, 30, 22, 42, 2.1, 2.1).
+fig_part(sp_mend, thread_3, 70, join). fig_bend(sp_mend, thread_3, 22, 42, 26, 52, 36, 52, 2.1, 2.1).
+% the stitches it runs on in: cross-stitches along a seam
+fig_part(sp_mend, seam, 80, fill). fig_limb(sp_mend, seam, 38, 57, 62, 57, 0.9, 0.9, 0).
+fig_part(sp_mend, stitch_1, 90, fill). fig_limb(sp_mend, stitch_1, 40, 52, 46, 62, 1.8, 1.8, 0).
+fig_part(sp_mend, stitch_2, 100, fill). fig_limb(sp_mend, stitch_2, 49, 52, 55, 62, 1.8, 1.8, 0).
+fig_part(sp_mend, stitch_3, 110, fill). fig_limb(sp_mend, stitch_3, 58, 52, 62, 59, 1.8, 1.6, 0).
+
+% ---------------------------------------------------------------- sp_heal
+% an open hand, and the light through it: the hand raised, palm out, fingers spread, a cross of light cut
+% in the palm; rays all round it
+fig_grid(sp_heal, 64).
+% the hand: the palm, the wrist below, the thumb out to the left, four fingers up
+fig_part(sp_heal, palm, 10, fill). fig_round(sp_heal, palm, 2).
+    fig_pt(sp_heal, palm, 0, 21, 32). fig_pt(sp_heal, palm, 1, 43, 31). fig_pt(sp_heal, palm, 2, 44, 44). fig_pt(sp_heal, palm, 3, 40, 52).
+    fig_pt(sp_heal, palm, 4, 24, 52). fig_pt(sp_heal, palm, 5, 20, 44).
+fig_part(sp_heal, wrist, 20, join). fig_limb(sp_heal, wrist, 32, 48, 32, 63, 7.5, 6.5, 0).
+fig_part(sp_heal, thumb, 30, join). fig_limb(sp_heal, thumb, 22, 42, 13, 30, 3.6, 2.6, 0).
+fig_part(sp_heal, finger_1, 40, join). fig_limb(sp_heal, finger_1, 24, 34, 21.5, 15, 2.7, 2.4, 0).
+fig_part(sp_heal, finger_2, 50, join). fig_limb(sp_heal, finger_2, 30, 33, 29.5, 10, 2.8, 2.5, 0).
+fig_part(sp_heal, finger_3, 60, join). fig_limb(sp_heal, finger_3, 36, 33, 37.5, 11, 2.8, 2.5, 0).
+fig_part(sp_heal, finger_4, 70, join). fig_limb(sp_heal, finger_4, 41, 35, 45, 19, 2.5, 2.2, 0).
+% the light in the palm: a cross, cut; the cuff of the sleeve
+fig_part(sp_heal, cross_v, 80, cut). fig_limb(sp_heal, cross_v, 32, 37, 32, 47, 1.3, 1.3, 0).
+fig_part(sp_heal, cross_h, 90, cut). fig_limb(sp_heal, cross_h, 27, 42, 37, 42, 1.3, 1.3, 0).
+fig_part(sp_heal, cuff, 100, cut). fig_limb(sp_heal, cuff, 24, 56, 40, 56, 0.7, 0.7, 0).
+% rays round the hand
+fig_part(sp_heal, ray_1, 110, fill). fig_limb(sp_heal, ray_1, 11.33, 24.48, 3.81, 21.74, 1.4, 0.6, 0).
+fig_part(sp_heal, ray_2, 120, fill). fig_limb(sp_heal, ray_2, 16.44, 16.44, 10.79, 10.79, 1.4, 0.6, 0).
+fig_part(sp_heal, ray_3, 130, fill). fig_limb(sp_heal, ray_3, 24.48, 11.33, 21.74, 3.81, 1.4, 0.6, 0).
+fig_part(sp_heal, ray_4, 140, fill). fig_limb(sp_heal, ray_4, 39.52, 11.33, 42.26, 3.81, 1.4, 0.6, 0).
+fig_part(sp_heal, ray_5, 150, fill). fig_limb(sp_heal, ray_5, 47.56, 16.44, 53.21, 10.79, 1.4, 0.6, 0).
+fig_part(sp_heal, ray_6, 160, fill). fig_limb(sp_heal, ray_6, 52.67, 24.48, 60.19, 21.74, 1.4, 0.6, 0).
+fig_part(sp_heal, ray_7, 170, fill). fig_limb(sp_heal, ray_7, 10.08, 37.92, 3.11, 38.53, 1.4, 0.6, 0).
+fig_part(sp_heal, ray_8, 180, fill). fig_limb(sp_heal, ray_8, 53.92, 37.92, 60.89, 38.53, 1.4, 0.6, 0).
+
+% ---------------------------------------------------------------- sp_frost
+% ice from the air: a six-armed ice crystal, each arm with a pair of barbs near its tip, a hexagonal
+% hollow at its heart
+fig_grid(sp_frost, 64).
+% the six arms, one body; the barbs on each
+fig_part(sp_frost, arm_1, 10, fill). fig_limb(sp_frost, arm_1, 32, 32, 32, 3, 3.6, 1.9, 0).
+fig_part(sp_frost, arm_2, 20, join). fig_limb(sp_frost, arm_2, 32, 32, 57.11, 17.5, 3.6, 1.9, 0).
+fig_part(sp_frost, arm_3, 30, join). fig_limb(sp_frost, arm_3, 32, 32, 57.11, 46.5, 3.6, 1.9, 0).
+fig_part(sp_frost, arm_4, 40, join). fig_limb(sp_frost, arm_4, 32, 32, 32, 61, 3.6, 1.9, 0).
+fig_part(sp_frost, arm_5, 50, join). fig_limb(sp_frost, arm_5, 32, 32, 6.89, 46.5, 3.6, 1.9, 0).
+fig_part(sp_frost, arm_6, 60, join). fig_limb(sp_frost, arm_6, 32, 32, 6.89, 17.5, 3.6, 1.9, 0).
+fig_part(sp_frost, barb_1l, 70, join). fig_limb(sp_frost, barb_1l, 32, 14, 25.64, 7.64, 2, 1.2, 0).
+fig_part(sp_frost, barb_1r, 80, join). fig_limb(sp_frost, barb_1r, 32, 14, 38.36, 7.64, 2, 1.2, 0).
+fig_part(sp_frost, barb_2l, 90, join). fig_limb(sp_frost, barb_2l, 47.59, 23, 49.92, 14.31, 2, 1.2, 0).
+fig_part(sp_frost, barb_2r, 100, join). fig_limb(sp_frost, barb_2r, 47.59, 23, 56.28, 25.33, 2, 1.2, 0).
+fig_part(sp_frost, barb_3l, 110, join). fig_limb(sp_frost, barb_3l, 47.59, 41, 56.28, 38.67, 2, 1.2, 0).
+fig_part(sp_frost, barb_3r, 120, join). fig_limb(sp_frost, barb_3r, 47.59, 41, 49.92, 49.69, 2, 1.2, 0).
+fig_part(sp_frost, barb_4l, 130, join). fig_limb(sp_frost, barb_4l, 32, 50, 38.36, 56.36, 2, 1.2, 0).
+fig_part(sp_frost, barb_4r, 140, join). fig_limb(sp_frost, barb_4r, 32, 50, 25.64, 56.36, 2, 1.2, 0).
+fig_part(sp_frost, barb_5l, 150, join). fig_limb(sp_frost, barb_5l, 16.41, 41, 14.08, 49.69, 2, 1.2, 0).
+fig_part(sp_frost, barb_5r, 160, join). fig_limb(sp_frost, barb_5r, 16.41, 41, 7.72, 38.67, 2, 1.2, 0).
+fig_part(sp_frost, barb_6l, 170, join). fig_limb(sp_frost, barb_6l, 16.41, 23, 7.72, 25.33, 2, 1.2, 0).
+fig_part(sp_frost, barb_6r, 180, join). fig_limb(sp_frost, barb_6r, 16.41, 23, 14.08, 14.31, 2, 1.2, 0).
+fig_part(sp_frost, hub, 190, join). fig_oval(sp_frost, hub, 32, 32, 8, 8).
+% the heart: a hexagon, cut
+fig_part(sp_frost, hollow, 200, cut).
+    fig_pt(sp_frost, hollow, 0, 32, 27.8). fig_pt(sp_frost, hollow, 1, 35.64, 29.9). fig_pt(sp_frost, hollow, 2, 35.64, 34.1). fig_pt(sp_frost, hollow, 3, 32, 36.2).
+    fig_pt(sp_frost, hollow, 4, 28.36, 34.1). fig_pt(sp_frost, hollow, 5, 28.36, 29.9).
+
+% ---------------------------------------------------------------- sp_arcane_shield
+% a ward of force: a tall shield, a border cut round its rim and a star of force cut at its heart; arcs
+% of force curving round it on either side
+fig_grid(sp_arcane_shield, 64).
+% the shield
+fig_part(sp_arcane_shield, shield, 10, fill). fig_round(sp_arcane_shield, shield, 2).
+    fig_pt(sp_arcane_shield, shield, 0, 13, 9). fig_pt(sp_arcane_shield, shield, 1, 32, 5). fig_pt(sp_arcane_shield, shield, 2, 51, 9). fig_pt(sp_arcane_shield, shield, 3, 51, 30).
+    fig_pt(sp_arcane_shield, shield, 4, 45, 46). fig_pt(sp_arcane_shield, shield, 5, 32, 59). fig_pt(sp_arcane_shield, shield, 6, 19, 46). fig_pt(sp_arcane_shield, shield, 7, 13, 30).
+fig_part(sp_arcane_shield, rim, 20, cut). fig_line(sp_arcane_shield, rim, 1.2).
+    fig_pt(sp_arcane_shield, rim, 0, 17.5, 13). fig_pt(sp_arcane_shield, rim, 1, 32, 9.8). fig_pt(sp_arcane_shield, rim, 2, 46.5, 13). fig_pt(sp_arcane_shield, rim, 3, 46.5, 30).
+    fig_pt(sp_arcane_shield, rim, 4, 41.5, 43). fig_pt(sp_arcane_shield, rim, 5, 32, 53.5). fig_pt(sp_arcane_shield, rim, 6, 22.5, 43). fig_pt(sp_arcane_shield, rim, 7, 17.5, 30).
+    fig_pt(sp_arcane_shield, rim, 8, 17.5, 13).
+% the star of force at its heart: four points, cut
+fig_part(sp_arcane_shield, star, 30, cut).
+    fig_pt(sp_arcane_shield, star, 0, 32, 17). fig_pt(sp_arcane_shield, star, 1, 34.2, 28). fig_pt(sp_arcane_shield, star, 2, 42, 30). fig_pt(sp_arcane_shield, star, 3, 34.2, 32).
+    fig_pt(sp_arcane_shield, star, 4, 32, 44). fig_pt(sp_arcane_shield, star, 5, 29.8, 32). fig_pt(sp_arcane_shield, star, 6, 22, 30). fig_pt(sp_arcane_shield, star, 7, 29.8, 28).
+% the arcs of force round it, apart (their gaps)
+fig_part(sp_arcane_shield, arc_l, 40, fill). fig_bend(sp_arcane_shield, arc_l, 10, 6, -1, 28, 14, 56, 0.7, 2.2).
+fig_part(sp_arcane_shield, arc_r, 50, fill). fig_bend(sp_arcane_shield, arc_r, 54, 6, 65, 28, 50, 56, 0.7, 2.2).
+fig_part(sp_arcane_shield, arc_l2, 60, fill). fig_bend(sp_arcane_shield, arc_l2, 4, 18, -2, 34, 8, 50, 0.6, 1.1).
+fig_part(sp_arcane_shield, arc_r2, 70, fill). fig_bend(sp_arcane_shield, arc_r2, 60, 18, 66, 34, 56, 50, 0.6, 1.1).
+
+% ---------------------------------------------------------------- sp_poison_cloud
+% a green breath that lingers: a billowing cloud of round puffs, the folds between them cut; poison
+% dripping from its belly in long drips, drops falling, bubbles rising off it
+fig_grid(sp_poison_cloud, 64).
+% the cloud: puffs, one body
+fig_part(sp_poison_cloud, puff_1, 10, fill). fig_oval(sp_poison_cloud, puff_1, 32, 22, 13, 12).
+fig_part(sp_poison_cloud, puff_2, 20, join). fig_oval(sp_poison_cloud, puff_2, 17, 30, 10, 9).
+fig_part(sp_poison_cloud, puff_3, 30, join). fig_oval(sp_poison_cloud, puff_3, 47, 29, 11, 10).
+fig_part(sp_poison_cloud, puff_4, 40, join). fig_oval(sp_poison_cloud, puff_4, 9, 38, 6, 6).
+fig_part(sp_poison_cloud, puff_5, 50, join). fig_oval(sp_poison_cloud, puff_5, 55, 38, 7, 6).
+fig_part(sp_poison_cloud, belly, 60, join). fig_limb(sp_poison_cloud, belly, 12, 38, 52, 38, 7, 7, 0).
+% the folds between the puffs
+fig_part(sp_poison_cloud, fold_1, 70, cut). fig_bend(sp_poison_cloud, fold_1, 21, 23, 25, 30, 22, 37, 0.7, 0.7).
+fig_part(sp_poison_cloud, fold_2, 80, cut). fig_bend(sp_poison_cloud, fold_2, 42, 22, 38, 29, 42, 37, 0.7, 0.7).
+fig_part(sp_poison_cloud, fold_3, 90, cut). fig_bend(sp_poison_cloud, fold_3, 12, 33, 9, 37, 12, 42, 0.6, 0.6).
+% the drips hanging from its belly, a drop at each end
+fig_part(sp_poison_cloud, drip_1, 100, join). fig_limb(sp_poison_cloud, drip_1, 19, 42, 19, 49, 2.6, 1.5, 0).
+fig_part(sp_poison_cloud, drop_1, 110, join). fig_oval(sp_poison_cloud, drop_1, 19, 50, 2.6, 2.9).
+fig_part(sp_poison_cloud, drip_2, 120, join). fig_limb(sp_poison_cloud, drip_2, 32, 42, 32, 55, 2.6, 1.5, 0).
+fig_part(sp_poison_cloud, drop_2, 130, join). fig_oval(sp_poison_cloud, drop_2, 32, 56, 2.6, 2.9).
+fig_part(sp_poison_cloud, drip_3, 140, join). fig_limb(sp_poison_cloud, drip_3, 45, 42, 45, 47, 2.6, 1.5, 0).
+fig_part(sp_poison_cloud, drop_3, 150, join). fig_oval(sp_poison_cloud, drop_3, 45, 48, 2.6, 2.9).
+% a drop falling free; bubbles rising
+fig_part(sp_poison_cloud, drop_free, 160, fill). fig_oval(sp_poison_cloud, drop_free, 26, 60, 1.8, 2.2).
+fig_part(sp_poison_cloud, bubble_1, 170, fill). fig_oval(sp_poison_cloud, bubble_1, 52, 9, 3, 3).
+fig_part(sp_poison_cloud, bubble_1_hole, 180, cut). fig_oval(sp_poison_cloud, bubble_1_hole, 52, 9, 1.3, 1.3).
+fig_part(sp_poison_cloud, bubble_2, 190, fill). fig_oval(sp_poison_cloud, bubble_2, 59, 16, 1.8, 1.8).
+fig_part(sp_poison_cloud, bubble_3, 200, fill). fig_oval(sp_poison_cloud, bubble_3, 12, 13, 2.2, 2.2).
+
+% ---------------------------------------------------------------- sp_teleport
+% a turn of the world, and you stand elsewhere: a whirl of three arms swept round a hollow eye, thinning
+% as they spin out; motes thrown off
+fig_grid(sp_teleport, 64).
+fig_part(sp_teleport, arm_1_1, 10, fill). fig_bend(sp_teleport, arm_1_1, 32, 27, 40.99, 21.21, 45.16, 36.79, 5, 4).
+fig_part(sp_teleport, arm_1_2, 20, join). fig_bend(sp_teleport, arm_1_2, 45.16, 36.79, 43.83, 54.42, 20.5, 51.92, 4, 2.6).
+fig_part(sp_teleport, arm_1_3, 30, join). fig_bend(sp_teleport, arm_1_3, 20.5, 51.92, -0.45, 43.26, 6.02, 17, 2.6, 0.6).
+fig_part(sp_teleport, arm_2_1, 40, fill). fig_bend(sp_teleport, arm_2_1, 36.33, 34.5, 36.85, 45.18, 21.28, 41, 5, 4).
+fig_part(sp_teleport, arm_2_2, 50, join). fig_bend(sp_teleport, arm_2_2, 21.28, 41, 6.67, 31.03, 20.5, 12.08, 4, 2.6).
+fig_part(sp_teleport, arm_2_3, 60, join). fig_bend(sp_teleport, arm_2_3, 20.5, 12.08, 38.48, -1.73, 57.98, 17, 2.6, 0.6).
+fig_part(sp_teleport, arm_3_1, 70, fill). fig_bend(sp_teleport, arm_3_1, 27.67, 34.5, 18.16, 29.61, 29.57, 18.21, 5, 4).
+fig_part(sp_teleport, arm_3_2, 80, join). fig_bend(sp_teleport, arm_3_2, 29.57, 18.21, 45.5, 10.55, 55, 32, 4, 2.6).
+fig_part(sp_teleport, arm_3_3, 90, join). fig_bend(sp_teleport, arm_3_3, 55, 32, 57.98, 54.48, 32, 62, 2.6, 0.6).
+fig_part(sp_teleport, hub, 100, join). fig_oval(sp_teleport, hub, 32, 32, 7, 7).
+fig_part(sp_teleport, eye, 110, cut). fig_oval(sp_teleport, eye, 32, 32, 3.2, 3.2).
+% motes thrown off the whirl
+fig_part(sp_teleport, mote_1, 120, fill). fig_oval(sp_teleport, mote_1, 57.37, 41.23, 1.5, 1.5).
+fig_part(sp_teleport, mote_2, 130, fill). fig_oval(sp_teleport, mote_2, 12.08, 48.71, 1.5, 1.5).
+fig_part(sp_teleport, mote_3, 140, fill). fig_oval(sp_teleport, mote_3, 27.31, 5.41, 1.5, 1.5).
+
+% ---------------------------------------------------------------- sp_summon
+% a circle drawn, a name spoken: something answers - a figure rising out of a ring on the floor (seen
+% from the side, an ellipse), arms raised, its lower body still dissolving; runes cut in the ring
+fig_grid(sp_summon, 64).
+% the one who answers: head, shoulders, raised arms, the body fading below
+fig_part(sp_summon, head, 10, fill). fig_oval(sp_summon, head, 32, 13, 5.2, 5.6).
+fig_part(sp_summon, body, 20, fill). fig_round(sp_summon, body, 2).
+    fig_pt(sp_summon, body, 0, 22, 23). fig_pt(sp_summon, body, 1, 42, 23). fig_pt(sp_summon, body, 2, 40, 36). fig_pt(sp_summon, body, 3, 37, 50).
+    fig_pt(sp_summon, body, 4, 27, 50). fig_pt(sp_summon, body, 5, 24, 36).
+fig_part(sp_summon, arm_l, 30, join). fig_limb(sp_summon, arm_l, 24, 25, 13, 14, 3, 2.3, 0).
+fig_part(sp_summon, hand_l, 40, join). fig_limb(sp_summon, hand_l, 13, 14, 9, 4, 2.3, 1.7, 0).
+fig_part(sp_summon, arm_r, 50, join). fig_limb(sp_summon, arm_r, 40, 25, 51, 14, 3, 2.3, 0).
+fig_part(sp_summon, hand_r, 60, join). fig_limb(sp_summon, hand_r, 51, 14, 55, 4, 2.3, 1.7, 0).
+% the body dissolving: bands cut across it
+fig_part(sp_summon, band_1, 70, cut). fig_limb(sp_summon, band_1, 20, 39, 44, 39, 0.8, 0.8, 0).
+fig_part(sp_summon, band_2, 80, cut). fig_limb(sp_summon, band_2, 20, 44, 44, 44, 1, 1, 0).
+% the eyes
+fig_part(sp_summon, eyes, 90, cut). fig_limb(sp_summon, eyes, 29.5, 13, 34.5, 13, 0.7, 0.7, 0).
+% the ring on the floor: an ellipse, its hollow; the figure stands within it (its gap)
+fig_part(sp_summon, ring, 100, fill). fig_oval(sp_summon, ring, 32, 53, 30, 9).
+fig_part(sp_summon, ring_hollow, 110, cut). fig_oval(sp_summon, ring_hollow, 32, 52, 23, 5).
+% runes round the ring, cut
+fig_part(sp_summon, rune_1, 120, cut). fig_limb(sp_summon, rune_1, 7, 50.4, 7, 53.6, 0.6, 0.6, 0).
+fig_part(sp_summon, rune_2, 130, cut). fig_limb(sp_summon, rune_2, 16, 57.4, 16, 60.6, 0.6, 0.6, 0).
+fig_part(sp_summon, rune_3, 140, cut). fig_limb(sp_summon, rune_3, 32, 59.4, 32, 62.6, 0.6, 0.6, 0).
+fig_part(sp_summon, rune_4, 150, cut). fig_limb(sp_summon, rune_4, 48, 57.4, 48, 60.6, 0.6, 0.6, 0).
+fig_part(sp_summon, rune_5, 160, cut). fig_limb(sp_summon, rune_5, 57, 50.4, 57, 53.6, 0.6, 0.6, 0).
+% the figure's feet in the ring, again in front of its back rim
+fig_part(sp_summon, rising, 170, join).
+    fig_pt(sp_summon, rising, 0, 27, 47). fig_pt(sp_summon, rising, 1, 37, 47). fig_pt(sp_summon, rising, 2, 36.5, 55). fig_pt(sp_summon, rising, 3, 27.5, 55).
+fig_part(sp_summon, band_3, 180, cut). fig_limb(sp_summon, band_3, 26, 51, 38, 51, 0.8, 0.8, 0).
+
+% ---------------------------------------------------------------- sp_darkness
+% a hole in the light itself: a great orb with its heart cut out - black - a crescent cut in its rim; tendrils
+% of shadow writhing out of it all round, longest below, where they drip
+fig_grid(sp_darkness, 64).
+% the tendrils, laid first: S-curves out of the orb, tapering
+fig_part(sp_darkness, tendril_1a, 10, fill). fig_bend(sp_darkness, tendril_1a, 32, 17, 29, 13.01, 36.47, 8.97, 3.6, 2.2).
+fig_part(sp_darkness, tendril_1b, 20, join). fig_bend(sp_darkness, tendril_1b, 36.47, 8.97, 38.44, 4.19, 28.86, 0.16, 2.2, 0.6).
+fig_part(sp_darkness, tendril_2a, 30, join). fig_bend(sp_darkness, tendril_2a, 43.26, 23.5, 47.97, 24.19, 47.61, 15.95, 3.6, 2.2).
+fig_part(sp_darkness, tendril_2b, 40, join). fig_bend(sp_darkness, tendril_2b, 47.61, 15.95, 50.56, 12.08, 58.49, 18.2, 2.2, 0.6).
+fig_part(sp_darkness, tendril_3a, 50, join). fig_bend(sp_darkness, tendril_3a, 43.26, 36.5, 47.97, 35.81, 47.61, 44.05, 3.6, 2.2).
+fig_part(sp_darkness, tendril_3b, 60, join). fig_bend(sp_darkness, tendril_3b, 47.61, 44.05, 50.56, 47.92, 58.49, 41.8, 2.2, 0.6).
+fig_part(sp_darkness, tendril_4a, 70, join). fig_bend(sp_darkness, tendril_4a, 20.74, 36.5, 16.03, 35.81, 16.39, 44.05, 3.6, 2.2).
+fig_part(sp_darkness, tendril_4b, 80, join). fig_bend(sp_darkness, tendril_4b, 16.39, 44.05, 13.44, 47.92, 5.51, 41.8, 2.2, 0.6).
+fig_part(sp_darkness, tendril_5a, 90, join). fig_bend(sp_darkness, tendril_5a, 20.74, 23.5, 16.03, 24.19, 16.39, 15.95, 3.6, 2.2).
+fig_part(sp_darkness, tendril_5b, 100, join). fig_bend(sp_darkness, tendril_5b, 16.39, 15.95, 13.44, 12.08, 5.51, 18.2, 2.2, 0.6).
+fig_part(sp_darkness, tendril_6a, 110, join). fig_bend(sp_darkness, tendril_6a, 32, 43, 35.13, 47.73, 27.22, 52.5, 3.6, 2.2).
+fig_part(sp_darkness, tendril_6b, 120, join). fig_bend(sp_darkness, tendril_6b, 27.22, 52.5, 24.98, 58.14, 35.45, 62.82, 2.2, 0.6).
+fig_part(sp_darkness, tendril_7a, 130, join). fig_bend(sp_darkness, tendril_7a, 38.5, 41.26, 38.16, 46.91, 47.39, 47.09, 3.6, 2.2).
+fig_part(sp_darkness, tendril_7b, 140, join). fig_bend(sp_darkness, tendril_7b, 47.39, 47.09, 52.15, 50.86, 45.42, 60.15, 2.2, 0.6).
+fig_part(sp_darkness, tendril_8a, 150, join). fig_bend(sp_darkness, tendril_8a, 25.5, 41.26, 25.84, 46.91, 16.61, 47.09, 3.6, 2.2).
+fig_part(sp_darkness, tendril_8b, 160, join). fig_bend(sp_darkness, tendril_8b, 16.61, 47.09, 11.85, 50.86, 18.58, 60.15, 2.2, 0.6).
+% the orb, one body with its tendrils
+fig_part(sp_darkness, orb, 170, join). fig_oval(sp_darkness, orb, 32, 30, 17, 17).
+% the hole in it: its heart cut out, black; a crescent of shadow cut in the rim, as it turns
+fig_part(sp_darkness, hole, 180, cut). fig_oval(sp_darkness, hole, 32, 30, 10, 10).
+fig_part(sp_darkness, turn, 190, cut). fig_bend(sp_darkness, turn, 17.8, 32, 20, 45, 34, 44.2, 0.7, 0.7).
+
+% ---------------------------------------------------------------- sp_light
+% a white star at the staff's head: a radiant star, four long points and four short, a ring of light cut
+% round its hot heart; thin rays between the points
+fig_grid(sp_light, 64).
+fig_part(sp_light, star, 10, fill).
+    fig_pt(sp_light, star, 0, 32, 1). fig_pt(sp_light, star, 1, 35.06, 24.61). fig_pt(sp_light, star, 2, 45.44, 18.56). fig_pt(sp_light, star, 3, 39.39, 28.94).
+    fig_pt(sp_light, star, 4, 63, 32). fig_pt(sp_light, star, 5, 39.39, 35.06). fig_pt(sp_light, star, 6, 45.44, 45.44). fig_pt(sp_light, star, 7, 35.06, 39.39).
+    fig_pt(sp_light, star, 8, 32, 63). fig_pt(sp_light, star, 9, 28.94, 39.39). fig_pt(sp_light, star, 10, 18.56, 45.44). fig_pt(sp_light, star, 11, 24.61, 35.06).
+    fig_pt(sp_light, star, 12, 1, 32). fig_pt(sp_light, star, 13, 24.61, 28.94). fig_pt(sp_light, star, 14, 18.56, 18.56). fig_pt(sp_light, star, 15, 28.94, 24.61).
+fig_part(sp_light, heart, 20, join). fig_oval(sp_light, heart, 32, 32, 9, 9).
+% the ring round its heart (cut a disc, put the heart back)
+fig_part(sp_light, ring, 30, cut). fig_oval(sp_light, ring, 32, 32, 6, 6).
+fig_part(sp_light, heart_core, 40, join). fig_oval(sp_light, heart_core, 32, 32, 4.6, 4.6).
+% the rays between the points
+fig_part(sp_light, ray_1, 50, fill). fig_limb(sp_light, ray_1, 38.12, 17.22, 41.57, 8.9, 1.1, 0.5, 0).
+fig_part(sp_light, ray_2, 60, fill). fig_limb(sp_light, ray_2, 46.78, 25.88, 55.1, 22.43, 1.1, 0.5, 0).
+fig_part(sp_light, ray_3, 70, fill). fig_limb(sp_light, ray_3, 46.78, 38.12, 55.1, 41.57, 1.1, 0.5, 0).
+fig_part(sp_light, ray_4, 80, fill). fig_limb(sp_light, ray_4, 38.12, 46.78, 41.57, 55.1, 1.1, 0.5, 0).
+fig_part(sp_light, ray_5, 90, fill). fig_limb(sp_light, ray_5, 25.88, 46.78, 22.43, 55.1, 1.1, 0.5, 0).
+fig_part(sp_light, ray_6, 100, fill). fig_limb(sp_light, ray_6, 17.22, 38.12, 8.9, 41.57, 1.1, 0.5, 0).
+fig_part(sp_light, ray_7, 110, fill). fig_limb(sp_light, ray_7, 17.22, 25.88, 8.9, 22.43, 1.1, 0.5, 0).
+fig_part(sp_light, ray_8, 120, fill). fig_limb(sp_light, ray_8, 25.88, 17.22, 22.43, 8.9, 1.1, 0.5, 0).

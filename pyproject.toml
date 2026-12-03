@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdl"
+version = "0.4"
+description = "PDL (PLATO Datalog): Datalog with semirings and constraints, evaluated on the GPU (Apple MPS / CUDA) or the CPU"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "numpy"]
+
+[project.optional-dependencies]
+prolog = ["janus-swi"]
+art = ["pillow"]          # (the drawing tools: pdl.dots preview, pdl.slides, pdl.figure preview)
+test = ["pytest"]
+
+[project.scripts]
+pdl = "pdl.cli:main_exit"
+pdl-swipl = "pdl.swi:main"
+
+[tool.setuptools.packages.find]
+include = ["pdl*"]
+
+[tool.setuptools.package-data]
+"pdl" = ["views/*.view", "prolog/*.pl"]
+"pdl.web" = ["static/*"]

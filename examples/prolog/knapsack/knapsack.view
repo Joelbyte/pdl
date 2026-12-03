@@ -1,0 +1,382 @@
+% knapsack.view - the page of knapsack.lp (and of knapsack.pl, which runs it from SWI-Prolog):
+% 0/1 knapsack with conflicts, and how knapsack.lp's (max, +) table bounds the search.
+% knapsack.pl gives knapsack.lp the items and the capacity, reads its table bound(I, C) (the
+% best value of items I..N within capacity C, the conflicts ignored) and lets fastfd's branch
+% and bound search the choices, a branch dying as soon as its value so far plus the bound of
+% what is left cannot reach the best. A view cannot run fastfd, so here the rules search
+% instead: every feasible choice, item by item (a tree, a row an item, out to the left and in
+% to the right; up to 12 items, 2^12 leaves), its best leaf the optimum - then which branches
+% knapsack.lp's bound would keep once the optimum is known, and which it cuts. The items are
+% knapsack.lp's input (the view's state, as the page edits them); the conflicts are the view's.
+% Click two items for a conflict, a branch or a cell of the table to see the bound at work.
+% Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: the tree's
+% kinds told by tone and line - the optimum's branch hot and dithered, kept ones outlined, cut ones
+% dim and dashed, refused ones dotted (a conflict dash-dot) - over a sparse dither of every feasible
+% branch; the table its numbers alone, brighter as they are larger (a dither only once the
+% capacity is too wide for numbers).
+:- use_view(plato).
+:- include('knapsack.lp').
+
+% ================================================================ the state
+% the instance: ten of the twelve items (spare/3: the start, and the ones "More items" adds)
+spare(1, 5, 14). spare(2, 3, 9). spare(3, 7, 20). spare(4, 4, 13). spare(5, 6, 15). spare(6, 2, 5).
+spare(7, 8, 21). spare(8, 3, 8). spare(9, 9, 22). spare(10, 4, 10). spare(11, 6, 17). spare(12, 5, 11).
+start_items(10).  start_cap(20).
+start_conflict(1, 3). start_conflict(2, 4). start_conflict(4, 7).
+item(1, 5, 14). item(2, 3, 9). item(3, 7, 20). item(4, 4, 13). item(5, 6, 15).
+item(6, 2, 5). item(7, 8, 21). item(8, 3, 8). item(9, 9, 22). item(10, 4, 10).
+cap(20).
+conflict(1, 3). conflict(2, 4). conflict(4, 7).
+:- state item/3, cap/1.     % (knapsack.lp's inputs: the view gives them)
+:- state conflict/2.        % conflict(I, J), I < J: not both (knapsack.pl's Conflicts)
+:- state pick/1.            % an item clicked: the first of a pair
+:- state sel/2.             % sel(D, M): a branch of the tree clicked (depth D, choices M)
+:- state selc/2.            % selc(D, C): a cell of the table clicked (row D: bound(D + 1, C))
+
+n_items(N) :- top(T), N is T - 1.
+max_cap(50).
+
+% the capacity: the slider, the arrow keys
+add cap(K) :- slid(sack, cap, V), K is round(V).
+del cap(K) :- slid(sack, cap, _), cap(K).
+step_cap(D) :- pressed(arrowleft), D = -1.
+step_cap(D) :- pressed(arrowright), D = 1.
+add cap(K1) :- step_cap(D), cap(K), max_cap(X), K1 is K + D, K1 >= 0, K1 =< X.
+del cap(K) :- step_cap(D), cap(K), max_cap(X), K1 is K + D, K1 >= 0, K1 =< X.
+% an item's weight and value: its sliders; one more or one less (the last)
+add item(I, W, U) :- slid(items, w(I), X), item(I, _, U), W is round(X).
+del item(I, W, U) :- slid(items, w(I), _), item(I, W, U).
+add item(I, W, U) :- slid(items, v(I), X), item(I, W, _), U is round(X).
+del item(I, W, U) :- slid(items, v(I), _), item(I, W, U).
+add item(I, W, U) :- clicked(sack, more), n_items(N), N < 12, I is N + 1, spare(I, W, U).
+del item(N, W, U) :- clicked(sack, fewer), n_items(N), N > 2, item(N, W, U).
+del conflict(I, N) :- clicked(sack, fewer), n_items(N), N > 2, conflict(I, N).
+% a conflict: two items clicked in turn (again: none); a link in the panel, c: none at all
+add pick(I) :- clicked(node, it(I)), \+ pick(_).
+del pick(I) :- pick(I), clicked(node, _).
+del pick(I) :- pick(I), pressed(escape).
+pair(A, B) :- pick(I), clicked(node, it(J)), I \== J, A is min(I, J), B is max(I, J).
+add conflict(A, B) :- pair(A, B), \+ conflict(A, B).
+del conflict(A, B) :- pair(A, B), conflict(A, B).
+del conflict(A, B) :- clicked(conf, c(A, B)), conflict(A, B).
+del conflict(A, B) :- conflict(A, B), clicked(sack, clear).
+del conflict(A, B) :- conflict(A, B), pressed(c).
+% back to the start
+add item(I, W, U) :- clicked(sack, reset), start_items(N), spare(I, W, U), I =< N.
+del item(I, W, U) :- clicked(sack, reset), item(I, W, U).
+add cap(K) :- clicked(sack, reset), start_cap(K).
+del cap(K) :- clicked(sack, reset), cap(K).
+add conflict(A, B) :- clicked(sack, reset), start_conflict(A, B).
+del conflict(A, B) :- clicked(sack, reset), conflict(A, B).
+% a click in the search: a branch of the tree, or a cell of the table (elsewhere: neither)
+pointer(search).
+tw(TW) :- cap(K), TW is max(10, (K + 1) * 6 // 10).   % (the tree's width: narrower than the table, so the table's cells are wide enough for its numbers)
+row_hit(D, X) :- down(search, X, Y), n_items(N), D is floor(Y), D >= 0, D =< N.
+hit(D, M) :- row_hit(D, X), tw(TW), X >= -2 - TW, X < -2, M is floor((X + 2 + TW) / TW * (1 << D)).
+hit_cell(D, C) :- row_hit(D, X), cap(K), X >= 0, C is floor(X), C =< K.
+add sel(D, M) :- hit(D, M), shown(D, M).
+add selc(D, C) :- hit_cell(D, C).
+del sel(D, M) :- sel(D, M), down(search, _, _).
+del selc(D, C) :- selc(D, C), down(search, _, _).
+del sel(D, M) :- sel(D, M), pressed(escape).
+del selc(D, C) :- selc(D, C), pressed(escape).
+key(arrowleft). key(arrowright). key(c). key(escape).
+
+% ================================================================ the search, as fastfd would label it
+% nd(D, M, R, P, S): items 1..D decided, M their choices (bit D - I: item I in), R the room left,
+% P the value so far - every feasible one (within the capacity, no conflict) - and S the least
+% of value so far + bound of the rest (P + bound(D + 1, R)) along the way down to it. pm(J, B): the
+% items before J that conflict with it, as bits of M at depth J - 1.
+:- table pm_sum(_, sum).
+pm_sum(J, B) :- conflict(I, J), item(J, _, _), B is 1 << (J - 1 - I).
+pm(J, B) :- pm_sum(J, B).
+pm(J, 0) :- item(J, _, _), \+ pm_sum(J, _).
+nd(0, 0, K, 0, S) :- cap(K), bound(1, K, S).
+nd(D1, M1, R, P, S1) :- nd(D, M, R, P, S), D1 is D + 1, item(D1, _, _), M1 is 2 * M,
+    I is D1 + 1, bound(I, R, B), S1 is min(S, P + B).
+nd(D1, M1, R1, P1, S1) :- nd(D, M, R, P, S), D1 is D + 1, item(D1, W, U), W =< R, pm(D1, Q), M /\ Q =:= 0,
+    M1 is 2 * M + 1, R1 is R - W, P1 is P + U, I is D1 + 1, bound(I, R1, B), S1 is min(S, P1 + B).
+% the optimum: the best leaf (the first of the best, in fastfd's order)
+:- table best(max), opt(min).
+best(P) :- n_items(N), nd(N, _, _, P, _).
+opt(M) :- n_items(N), best(V), nd(N, M, _, V, _).
+in_opt(I) :- opt(M), n_items(N), item(I, _, _), (M >> (N - I)) /\ 1 =:= 1.
+on_path(D, M1) :- opt(M), n_items(N), between(0, N, D), M1 is M >> (N - D).
+used(W) :- opt(M), n_items(N), nd(N, M, R, _, _), cap(K), W is K - R.
+% the bound at work (knapsack.pl's P + bound(I, R) #>= Value): from the root, a branch that
+% could still reach the best is kept and its feasible children looked at; one that cannot is
+% cut, and nothing below it is looked at (with the best known: a search that has found it).
+% With S carried down, a branch is kept when no branch on its way, itself included, falls short.
+kept(D, M) :- nd(D, M, _, _, S), best(V), S >= V.
+reached(0, 0) :- cap(_).
+reached(D, M) :- nd(D, M, _, _, _), D > 0, D0 is D - 1, Q is M >> 1, kept(D0, Q).
+cut(D, M) :- reached(D, M), nd(D, M, _, _, S), best(V), S < V.
+look(D, M, B) :- reached(D, M), nd(D, M, R, _, _), D1 is D + 1, bound(D1, R, B).
+% a kept branch's "in" child that the constraints refuse: too heavy, or a conflict
+heavy(D1, M1) :- kept(D, M), nd(D, M, R, _, _), D1 is D + 1, item(D1, W, _), W > R, M1 is 2 * M + 1.
+clashing(D1, M1) :- kept(D, M), nd(D, M, R, _, _), D1 is D + 1, item(D1, W, _), W =< R, pm(D1, B),
+    M /\ B =\= 0, M1 is 2 * M + 1.
+shown(D, M) :- reached(D, M).
+shown(D, M) :- heavy(D, M).
+shown(D, M) :- clashing(D, M).
+kind(D, M, best) :- on_path(D, M), reached(D, M).
+kind(D, M, kept) :- kept(D, M), \+ on_path(D, M).
+kind(D, M, cut) :- cut(D, M).
+kind(D, M, heavy) :- heavy(D, M).
+kind(D, M, clash) :- clashing(D, M).
+feasible(F) :- aggregate_all(count, nd(_, _, _, _, _), F).
+kept_n(K) :- aggregate_all(count, kept(_, _), K).
+cut_n(K) :- aggregate_all(count, cut(_, _), K).
+conflicts_n(K) :- aggregate_all(count, conflict(_, _), K).
+relaxed(B) :- cap(K), bound(1, K, B).
+
+% the bound's own choice: knapsack.lp's table walked from a cell - from bound(1, cap), from the
+% branch clicked (bound(D + 1, R)) or from the cell clicked: an item is taken where leaving it
+% would give less (the conflicts ignored)
+sel_shown :- sel(D, M), shown(D, M).
+wstart(I, C) :- selc(D, C), I is D + 1.
+wstart(I, R) :- sel(D, M), reached(D, M), nd(D, M, R, _, _), I is D + 1.
+wstart(1, K) :- cap(K), \+ selc(_, _), \+ sel_shown.
+rw(I, C) :- wstart(I, C).
+rw(I1, C) :- rw(I, C), bound(I, C, B), I1 is I + 1, bound(I1, C, B).
+rtake(I, C) :- rw(I, C), bound(I, C, B), I1 is I + 1, bound(I1, C, B2), B2 < B.
+rw(I1, C1) :- rtake(I, C), item(I, W, _), I1 is I + 1, C1 is C - W.
+by_bound(I) :- rtake(I, _).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: the tree and the table are lines, characters and sparse dither)
+title("Knapsack with conflicts").
+subtitle("knapsack.lp's (max, +) table bounds what the items left can add, conflicts ignored; the search keeps a branch only while its value so far plus that bound can still reach the best.").
+status(T) :- n_items(N), cap(K), conflicts_n(Q), best(V), relaxed(B), kept_n(KN), feasible(F),
+    atomics_to_string([N, " items · capacity ", K, " · ", Q, " conflicts · best ", V, " (bound ", B,
+                       ") · kept ", KN, " of ", F, " branches"], T).   % (short: it fits 800 px; the panels say the rest)
+tween(300).
+
+% ---------------------------------------------------------------- the items, round an ellipse; conflicts drawn between
+region(sack, -2.5, 1.45, 2.5, -1.45).
+region_order(sack, 0).
+node(sack, it(I), X, Y) :- item(I, _, _), n_items(N), A is pi / 2 - 2 * pi * (I - 1) / N, X is 1.8 * cos(A), Y is 1.0 * sin(A).
+% (each item's name and weight and value outside the ellipse - the conflicts run inside it - so no
+% line crosses them: above an item at the top, below one at the bottom, beside the others)
+iang(I, A) :- item(I, _, _), n_items(N), A is pi / 2 - 2 * pi * (I - 1) / N.
+iside(I, top) :- iang(I, A), abs(cos(A)) < 0.35, sin(A) > 0.
+iside(I, bottom) :- iang(I, A), abs(cos(A)) < 0.35, sin(A) < 0.
+iside(I, right) :- iang(I, A), cos(A) >= 0.35.
+iside(I, left) :- iang(I, A), cos(A) =< -0.35.
+ioffs(top, 0.0, 0.41, 0.0, 0.2, middle).
+ioffs(bottom, 0.0, -0.21, 0.0, -0.42, middle).
+ioffs(right, 0.17, 0.12, 0.17, -0.11, start).
+ioffs(left, -0.17, 0.12, -0.17, -0.11, end).
+text_sack(sack, iname(I), X, Y, T) :- node(sack, it(I), X0, Y0), iside(I, S), ioffs(S, DX, DY, _, _, _), X is X0 + DX, Y is Y0 + DY,
+    atomics_to_string(["#", I], T).
+text_sack(sack, iwv(I), X, Y, T) :- node(sack, it(I), X0, Y0), iside(I, S), ioffs(S, _, _, DX, DY, _), X is X0 + DX, Y is Y0 + DY,
+    item(I, W, U), atomics_to_string(["w", W, " v", U], T).
+style_sack(iname(I), anchor, A) :- iside(I, S), ioffs(S, _, _, _, _, A).
+style_sack(iwv(I), anchor, A) :- iside(I, S), ioffs(S, _, _, _, _, A).
+style_sack(iname(I), size, 19) :- item(I, _, _).
+style_sack(iwv(I), size, 17) :- item(I, _, _).
+style_sack(iname(I), tone, hot) :- in_opt(I).
+style_sack(iname(I), tone, hi) :- item(I, _, _), \+ in_opt(I).
+style_sack(iwv(I), tone, line) :- item(I, _, _).
+size(it(I), S) :- item(I, _, U), S is 0.75 + min(U, 30) / 30.
+color(it(I), hot) :- in_opt(I).
+color(it(I), mid) :- item(I, _, _), \+ in_opt(I).
+dim(it(I)) :- item(I, _, _), \+ in_opt(I), \+ by_bound(I), \+ pick(I).
+fill(it(I)) :- in_opt(I).
+halo(it(I)) :- by_bound(I).
+cursor(it(I)) :- pick(I).
+edge(it(A), it(B)) :- conflict(A, B).
+edge_style(it(A), it(B), straight) :- conflict(A, B).
+style_sack(e(it(A), it(B)), tone, hot) :- conflict(A, B).
+style_sack(e(it(A), it(B)), dash, [5, 3]) :- conflict(A, B).
+mark(it(I), "?") :- pick(I).
+
+% ---------------------------------------------------------------- the search: the tree (left) and the table (right), row by row
+% row D: the branches with items 1..D decided (left), and bound(D + 1, C) for C = 0..cap (right) -
+% a branch at row D with room R looks up the cell (D, R) of its own row
+region(search, X0, -1.7, X1, Y1) :- tw(TW), cap(K), n_items(N), X0 is -2.4 - TW, X1 is K + 1.4, Y1 is N + 2.1.
+region_order(search, 1).  region_scale(search, 1.8).
+% the tree: a box a branch, its children halving it (out left, in right)
+span_of(D, M, X0, X1) :- shown(D, M), tw(TW), S is 1 << D, X0 is -2 - TW + TW * M / S, X1 is -2 - TW + TW * (M + 1) / S.
+box_tree(search, n(D, M), X0, Y0, X1, Y1) :- span_of(D, M, X0, X1), Y0 is D + 0.14, Y1 is D + 0.86.
+look_of(best, tone, hot). look_of(best, fill, hot). look_of(best, fill_alpha, 0.35). look_of(best, width, 1.6).
+look_of(kept, tone, line).
+look_of(cut, tone, dim). look_of(cut, dash, [3, 2]).
+look_of(heavy, tone, dim). look_of(heavy, dash, [1, 3]).
+look_of(clash, tone, mid). look_of(clash, dash, [5, 2, 1, 2]).
+style_tree(n(D, M), K, V) :- kind(D, M, Kd), look_of(Kd, K, V).
+style_sel(n(D, M), width, 2.6) :- sel(D, M), shown(D, M).
+style_sel(n(D, M), width, 2.6) :- selc(D, C), reached(D, M), nd(D, M, C, _, _).
+% under it, faint: every feasible branch (what a search without the bound may visit), a cell a
+% slice of the row
+cover(D, M, B) :- nd(D, M, _, _, _), tw(TW), S is 1 << D, S =< TW, B0 is (M * TW) // S, B1 is ((M + 1) * TW) // S - 1, between(B0, B1, B).
+cover(D, M, B) :- nd(D, M, _, _, _), tw(TW), S is 1 << D, S > TW, B is (M * TW) // S.
+:- table density(_, _, sum).
+density(D, B, 1) :- cover(D, _, B).
+cells(search, space, X, D, V) :- density(D, B, K), tw(TW), S is 1 << D, Room is max(1.0, S / TW),
+    X is B - 2 - TW, V is 0.03 + 0.12 * min(1.0, K / Room).
+ramp(space, tint(mid)).
+% the rows' items, between
+text_rows(search, row(D), -1, Y, T) :- n_items(N), between(1, N, I), D is I - 1, Y is D + 0.5, atomics_to_string(["#", I], T).
+text_rows(search, row(N), -1, Y, "end") :- n_items(N), Y is N + 0.5.
+style_table(row(D), anchor, middle) :- n_items(N), between(0, N, D).
+style_table(row(D), tone, line) :- n_items(N), between(0, N, D).
+style_table(row(D), size, 9.5) :- n_items(N), between(0, N, D).
+% the table: bound(D + 1, C), hotter as it is larger, the values written while they fit
+% (a cell too few dots for a dither and a number at once: the number alone, brighter as it is
+% larger; past a capacity of 30 the numbers no longer fit, and a sparse dither shows the values)
+cells(search, bnd, C, D, F) :- cap(K), K > 30, bound(I, C, B), D is I - 1, relaxed(B1), F is 0.04 + 0.3 * B / max(1, B1).
+ramp(bnd, heat).
+bshare(D, C, F) :- cap(K), K =< 30, bound(I, C, B), D is I - 1, relaxed(B1), F is B / max(1, B1).
+style_table(v(D, C), tone, hot) :- bshare(D, C, F), F >= 0.75.
+style_table(v(D, C), tone, hi) :- bshare(D, C, F), F >= 0.4, F < 0.75.
+style_table(v(D, C), tone, line) :- bshare(D, C, F), F > 0, F < 0.4.
+style_table(v(D, C), tone, dim) :- bshare(D, C, F), F =< 0.
+text_table(search, v(D, C), X, Y, B) :- cap(K), K =< 30, bound(I, C, B), D is I - 1, X is C + 0.5, Y is D + 0.5.
+style_table(v(D, C), anchor, middle) :- cap(K), K =< 30, bound(I, C, _), D is I - 1.
+style_table(v(D, C), size, 9) :- cap(K), K =< 30, bound(I, C, _), D is I - 1.
+text_table(search, col(C), X, Y, C) :- cap(K), n_items(N), between(0, K, C), C mod 5 =:= 0, X is C + 0.5, Y is N + 1.55.
+style_table(col(C), anchor, middle) :- cap(K), between(0, K, C), C mod 5 =:= 0.
+style_table(col(C), tone, mid) :- cap(K), between(0, K, C), C mod 5 =:= 0.
+style_table(col(C), size, 9.5) :- cap(K), between(0, K, C), C mod 5 =:= 0.
+text_fixed(search, h_tree, X, -0.75, "the search: out ←  → in") :- tw(TW), X is -2 - TW.
+text_fixed(search, h_table, 0, -0.75, "bound(I, C): the most items I..N give within C") :- cap(_).
+style_fixed(h_tree, tone, line).  style_fixed(h_table, tone, line).
+style_fixed(h_tree, size, 9.5).   style_fixed(h_table, size, 9.5).
+% the optimum's branch reads the cells framed hot; the bound's own choice, dashed
+box_path(search, fo(D), C, D, C1, D1) :- on_path(D, M), nd(D, M, C, _, _), C1 is C + 1, D1 is D + 1.
+style_path(fo(D), tone, hot) :- on_path(D, _).
+style_path(fo(D), width, 1.8) :- on_path(D, _).
+box_walk(search, fw(D, C), X0, Y0, X1, Y1) :- rw(I, C), D is I - 1, X0 is C + 0.16, Y0 is D + 0.16, X1 is C + 0.84, Y1 is D + 0.84.
+style_walk(fw(D, C), tone, hi) :- rw(I, C), D is I - 1.
+style_walk(fw(D, C), dash, [2, 2]) :- rw(I, C), D is I - 1.
+% the branch clicked: a line along the foot of its row (under the numbers, not through them) to the
+% cell it reads
+line(search, reads, X, Y, XC, Y) :- sel(D, M), reached(D, M), nd(D, M, C, _, _), span_of(D, M, X0, X1),
+    X is (X0 + X1) / 2, Y is D + 0.97, XC is C + 0.5.
+style_fixed(reads, tone, hi).  style_fixed(reads, dash, [4, 3]).  arrow(reads).
+box_sel(search, fsel, X0, Y0, X1, Y1) :- sel(D, M), reached(D, M), nd(D, M, C, _, _),
+    X0 is C - 0.1, Y0 is D - 0.1, X1 is C + 1.1, Y1 is D + 1.1.
+box_sel(search, fsel, X0, Y0, X1, Y1) :- selc(D, C), X0 is C - 0.1, Y0 is D - 0.1, X1 is C + 1.1, Y1 is D + 1.1.
+style_fixed(fsel, tone, hi).  style_fixed(fsel, width, 2).
+
+% ================================================================ the panels
+panel(sack, "", 1).  bar(sack).
+span_sack(sack, 1, 1, key, "capacity").
+range(sack, 1, 2, cap, 0, X, K) :- cap(K), max_cap(X).
+span_sack(sack, 1, 3, hot, K) :- cap(K).
+button(sack, 1, 4, more, "More items").
+button(sack, 1, 5, fewer, "Fewer").
+button(sack, 1, 6, clear, "No conflicts").  button_note(sack, clear, "c").
+button(sack, 1, 7, reset, "Reset").
+off(sack, more) :- n_items(N), N >= 12.
+off(sack, fewer) :- n_items(N), N =< 2.
+off(sack, clear) :- \+ conflict(_, _).
+tip(sack, cap, "the capacity (← →)").
+
+panel(best, "The optimum", 2).
+span_best(best, 1, 1, big, V) :- best(V).
+span_best(best, 1, 2, note, "the best value within the capacity, no two conflicting items") :- best(_).
+span_best(best, 2, 1, key, "items").
+span_best(best, 2, 2, hot, L) :- aggregate_all(set(I), in_opt(I), L), L \== [].
+span_best(best, 2, 2, note, "none fits") :- \+ in_opt(_).
+span_best(best, 3, 1, key, "weight").
+meter(best, 3, 2, F, hot) :- used(W), cap(K), F is W / max(1, K).
+span_best(best, 3, 3, plain, T) :- used(W), cap(K), atomics_to_string([W, " of ", K], T).
+span_best(best, 4, 1, key, "bound(1, cap)").
+span_best(best, 4, 2, strong, B) :- relaxed(B).
+span_best(best, 4, 3, note, "the relaxation: the conflicts ignored, as knapsack.lp's table has it") :- relaxed(B), best(B).
+span_best(best, 4, 3, note, T) :- relaxed(B), best(V), B > V, G is B - V,
+    atomics_to_string(["the conflicts cost ", G, ": the bound is loose by that much"], T).
+span_best(best, 5, 1, key, "search").
+span_best(best, 5, 2, plain, T) :- feasible(F), kept_n(K), cut_n(C),
+    atomics_to_string([F, " feasible branches; with the bound ", K, " kept, ", C, " cut"], T).
+
+% the branch (or cell) clicked
+panel(branch, "The bound at work", 3).
+span_branch(branch, 0, 1, note, "click a branch of the tree, or a cell of the table") :- \+ sel_shown, \+ selc(_, _).
+sel_node(D, M, R, P) :- sel(D, M), reached(D, M), nd(D, M, R, P, _).
+span_branch(branch, 1, 0, key, "in / out") :- sel(D, M), shown(D, M), D > 0.
+tag(branch, 1, I, T, S) :- sel(D, M), shown(D, M), between(1, D, I), atomics_to_string(["#", I], T),
+    B is (M >> (D - I)) /\ 1, onoff(B, S).
+onoff(1, on). onoff(0, off).
+span_branch(branch, 1, 1, note, "the root: nothing decided yet") :- sel(0, 0).
+span_branch(branch, 2, 1, key, "value so far") :- sel_node(_, _, _, _).
+span_branch(branch, 2, 2, strong, P) :- sel_node(_, _, _, P).
+span_branch(branch, 2, 3, key, "room left") :- sel_node(_, _, _, _).
+span_branch(branch, 2, 4, strong, R) :- sel_node(_, _, R, _).
+span_branch(branch, 3, 1, key, T) :- sel_node(D, _, R, _), I is D + 1, atomics_to_string(["bound(", I, ", ", R, ")"], T).
+span_branch(branch, 3, 2, strong, B) :- sel_node(D, M, _, _), look(D, M, B).
+span_branch(branch, 3, 3, note, T) :- sel_node(D, _, _, _), n_items(N), D < N, I is D + 1,
+    atomics_to_string(["the most items ", I, "..", N, " can still add"], T).
+span_branch(branch, 4, 1, hot, T) :- sel_node(D, M, _, P), kept(D, M), look(D, M, B), best(V), n_items(N), D < N, S is P + B,
+    atomics_to_string([P, " + ", B, " = ", S, " ≥ ", V, ": kept, its children looked at"], T).
+span_branch(branch, 4, 1, dim, T) :- sel_node(D, M, _, P), cut(D, M), look(D, M, B), best(V), S is P + B, n_items(N), L is 1 << (N - D),
+    atomics_to_string([P, " + ", B, " = ", S, " < ", V, ": cut, with all ", L, " ways to go on"], T).
+span_branch(branch, 4, 1, hot, "a best choice") :- sel_node(D, _, _, P), n_items(D), best(P).
+span_branch(branch, 4, 1, dim, T) :- sel_node(D, M, _, P), n_items(D), cut(D, M), atomics_to_string(["a choice worth ", P], T).
+span_branch(branch, 1, 1, note, T) :- sel(D, M), heavy(D, M), item(D, W, _), Q is M >> 1, D0 is D - 1, nd(D0, Q, R, _, _),
+    atomics_to_string(["#", D, " weighs ", W, ", only ", R, " left: refused"], T).
+clash_with(D, I) :- sel(D, M), clashing(D, M), D0 is D - 1, Q is M >> 1, conflict(I, D), (Q >> (D0 - I)) /\ 1 =:= 1.
+span_branch(branch, 1, 1, hot, T) :- sel(D, M), clashing(D, M), aggregate_all(set(I), clash_with(D, I), L),
+    atomics_to_string(["#", D, " conflicts with #", L, ", taken: refused"], T).
+span_branch(branch, 5, 1, key, "the bound's choice") :- by_bound(_), \+ wstart(1, _).
+span_branch(branch, 5, 2, strong, L) :- aggregate_all(set(I), by_bound(I), L), L \== [], \+ wstart(1, _).
+span_branch(branch, 1, 1, key, T) :- selc(D, C), I is D + 1, atomics_to_string(["bound(", I, ", ", C, ")"], T).
+span_branch(branch, 1, 2, strong, B) :- selc(D, C), I is D + 1, bound(I, C, B).
+span_branch(branch, 2, 1, note, T) :- selc(D, C), n_items(N), I is D + 1, I =< N,
+    atomics_to_string(["the best of items ", I, "..", N, " within ", C, ", conflicts ignored"], T).
+span_branch(branch, 3, 1, plain, T) :- selc(D, C), aggregate_all(count, (reached(D, M), nd(D, M, C, _, _)), K),
+    atomics_to_string([K, " branch(es) of the search read it (thick)"], T).
+
+% the items: weight and value
+panel(items, "Items", 4).
+span_items(items, I, 1, strong, T) :- item(I, _, _), atomics_to_string(["#", I], T).
+span_items(items, I, 2, key, "w") :- item(I, _, _).
+range(items, I, 3, w(I), 1, 12, W) :- item(I, W, _).
+span_items(items, I, 4, plain, W) :- item(I, W, _).
+span_items(items, I, 5, key, "v") :- item(I, _, _).
+range(items, I, 6, v(I), 1, 30, U) :- item(I, _, U).
+span_items(items, I, 7, plain, U) :- item(I, _, U).
+tag(items, I, 8, "in", on) :- in_opt(I).
+
+% the conflicts
+panel(conf, "Conflicts", 5).
+span_conf(conf, 0, 1, note, "click two items on the ellipse: a conflict (again: none)") :- \+ pick(_).
+span_conf(conf, 0, 1, hot, T) :- pick(I), atomics_to_string(["#", I, " picked: click the other item"], T).
+link(conf, 1, c(A, B), c(A, B), T) :- conflict(A, B), atomics_to_string(["#", A, " – #", B, " ✕"], T).
+span_conf(conf, 1, 1, note, "none: the bound is exact") :- \+ conflict(_, _).
+
+% how to read the tree
+panel(legend, "Reading the tree", 6).
+span_legend(legend, 0, 1, hot, "● items in the optimum; ringed: in the bound's own choice").
+span_legend(legend, 1, 1, hot, "▬ the optimum's branch (its cells framed)").
+span_legend(legend, 2, 1, line, "▭ kept: value + bound ≥ best").
+span_legend(legend, 3, 1, dim, "┅ cut by the bound (dim, dashed); dashed in the table: the bound's own choice").
+span_legend(legend, 4, 1, mid, "┄ refused: a conflict (dash-dot)").
+span_legend(legend, 5, 1, dim, "┄ refused: too heavy (dotted)").
+span_legend(legend, 6, 1, note, "faint under the tree: every feasible branch").
+
+% ================================================================ the scene's relations, gathered
+% (each from parts that read different things: a click reruns the few rules of its part)
+style(Id, K, V) :- style_sack(Id, K, V).
+style(Id, K, V) :- style_fixed(Id, K, V).
+style(Id, K, V) :- style_tree(Id, K, V).
+style(Id, K, V) :- style_sel(Id, K, V).
+style(Id, K, V) :- style_table(Id, K, V).
+style(Id, K, V) :- style_path(Id, K, V).
+style(Id, K, V) :- style_walk(Id, K, V).
+text(R, Id, X, Y, T) :- text_fixed(R, Id, X, Y, T).
+text(R, Id, X, Y, T) :- text_sack(R, Id, X, Y, T).
+text(R, Id, X, Y, T) :- text_rows(R, Id, X, Y, T).
+text(R, Id, X, Y, T) :- text_table(R, Id, X, Y, T).
+box(R, Id, X0, Y0, X1, Y1) :- box_tree(R, Id, X0, Y0, X1, Y1).
+box(R, Id, X0, Y0, X1, Y1) :- box_path(R, Id, X0, Y0, X1, Y1).
+box(R, Id, X0, Y0, X1, Y1) :- box_walk(R, Id, X0, Y0, X1, Y1).
+box(R, Id, X0, Y0, X1, Y1) :- box_sel(R, Id, X0, Y0, X1, Y1).
+span(P, O, I, S, T) :- span_sack(P, O, I, S, T).
+span(P, O, I, S, T) :- span_best(P, O, I, S, T).
+span(P, O, I, S, T) :- span_branch(P, O, I, S, T).
+span(P, O, I, S, T) :- span_items(P, O, I, S, T).
+span(P, O, I, S, T) :- span_conf(P, O, I, S, T).
+span(P, O, I, S, T) :- span_legend(P, O, I, S, T).

@@ -1,0 +1,1248 @@
+[
+ {
+  "rec": "keep_on_hill",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The keep sits on a bare hill above the valley, and has done since before I was born. Ruined, but it still looks down on everyone.",
+   "Up on the hill, over the valley. Nothing grows near it worth mentioning. I live in its old storeroom, so I can't be too rude about it.",
+   "You walked past it to get here. The bare hill, the broken walls. That's the keep, and under it is where my trade begins."
+  ]
+ },
+ {
+  "rec": "hathe_built_keep",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Lord Hathe built the keep. Long before my time, so I have it from the old folk, but nobody argues the point.",
+   "A lord called Hathe raised it. Good walls, once. He was better at building up than at knowing when to stop digging down.",
+   "Hathe's keep, it was. His name is about all of him that stayed above ground."
+  ]
+ },
+ {
+  "rec": "hathe_greedy",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Hathe was rich, and it wasn't enough. That's the whole story, really. The rest is just how deep it went.",
+   "Rich as a lord can be, and he wanted more. Hollin told it that way, and Hollin was hard to please.",
+   "He had plenty and wanted plenty more. I have met that sort in my shop. They don't buy rope."
+  ]
+ },
+ {
+  "rec": "hathe_set_miners_dig",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "He set miners to dig for silver under the keep. They were good at it. That was the trouble.",
+   "Silver was what Hathe wanted, so he put men to digging under his own floor. Folk have done stupider things. Not many.",
+   "Hathe's miners went down looking for silver. Every hall you walk through down there, somebody swung a pick for it."
+  ]
+ },
+ {
+  "rec": "rock_warmer_deeper",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "The deeper the miners dug, the warmer the rock got. A sensible man would have taken the hint.",
+   "Warm rock, the further down they went. Miners know that's wrong. They kept going anyway, because a lord was paying.",
+   "Rock is meant to be cold underground. Hathe's got warmer with every level. I've felt it myself, and I didn't like it either."
+  ]
+ },
+ {
+  "rec": "miners_found_ember",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "In the deepest hall they didn't find silver. They found the ember. Worst bargain anyone ever dug up.",
+   "They went looking for silver and found a coal that never cools. I'd have filled the hole back in.",
+   "Down in the last hall the miners broke through to the ember. That's where the trouble starts, and it hasn't stopped since."
+  ]
+ },
+ {
+  "rec": "hathe_vanished",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Hathe went down after the ember, and nobody saw him again. Fifty-five years back, near enough, before I was born.",
+   "He went down himself to fetch it. Nobody saw him come up. The vaults don't hand back lords any easier than delvers.",
+   "Lord Hathe followed his ember into the dark and that was the end of him, as far as anyone knows. Greed walks you a long way down."
+  ]
+ },
+ {
+  "rec": "miners_ran",
+  "how": "heard",
+  "needs": {
+   "told": [
+    "hathe_vanished"
+   ]
+  },
+  "tell": [
+   "His miners waited for him, then they ran, and never came back. I don't blame them.",
+   "They gave him a while. Then they ran. Not one of them came back for wages, which tells you something.",
+   "The miners had the sense their master lacked. They waited, they ran, and they kept running."
+  ]
+ },
+ {
+  "rec": "keep_fell",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "With no lord in it, the keep fell to ruin. Walls don't keep themselves.",
+   "Nobody stayed to mend it once Hathe was gone. Fifty-odd winters did the rest.",
+   "A keep needs a lord, or at least somebody with a ladder. It got neither, and now it gets me."
+  ]
+ },
+ {
+  "rec": "keep_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Half a roof, broken walls, leaves heaped in the courtyard every autumn. And the gate on the Hollin road, broken, like everything else.",
+   "It looks like what it is: a lord's house that lost its lord. The courtyard fills with leaves each autumn and nobody sweeps them.",
+   "Broken gate on the road, broken walls, half a roof. My half of the roof is the better half, mostly."
+  ]
+ },
+ {
+  "rec": "hathe_greedy_verdict",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "A greedy man who dug where he should have stopped. That's my verdict, and it was most of Hollin's.",
+   "What do I think of Hathe? He dug where he should have stopped. I've paid for it, and so did my brother.",
+   "Greedy. There's no kinder word that's also true. He dug past where any sane man would stop."
+  ]
+ },
+ {
+  "rec": "miners_heard_bell",
+  "how": "heard",
+  "needs": {
+   "told": [
+    "hathe_vanished"
+   ]
+  },
+  "tell": [
+   "Old folk in Hollin used to say the miners heard a bell ringing far below on the day Hathe vanished. Then it stopped. Grandmothers' tales, but they all told it the same.",
+   "There's a story of a bell. The day Hathe went down, the miners heard it ringing under their feet. Then nothing. I don't laugh at that one.",
+   "Hollin said a bell rang deep down when Hathe disappeared, and then went quiet. Make of it what you like. Hollin did."
+  ]
+ },
+ {
+  "rec": "who_dug_vaults",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "There's a room down there of bare stone and old dust, and someone built it long ago. Whether Hathe's miners dug it all or broke into something older, nobody knows.",
+   "Most of it is miners' work. Then there's a room that's older than picks ought to be. I stood in it once and didn't stay.",
+   "Did the miners dig every hall? Maybe. Maybe they broke into something already waiting. Nobody can say, and I'm not going back to ask."
+  ]
+ },
+ {
+  "rec": "vaults_five_levels",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Five levels under the keep, each worse than the last. Rooms joined by passages cut through the rock.",
+   "Five of them. Corwin and I mapped every one. The fifth is where the maps stop being useful.",
+   "Rooms and passages, five levels down, and every level teaches you the one above was easy."
+  ]
+ },
+ {
+  "rec": "monsters_wake_at_sight",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Things sleep in the rooms down there, and they sleep light. Go quiet, and don't be seen till you mean it.",
+   "Most of them sleep, and not one has ever come looking for this room. That's why my shop's safe. Knock on wood.",
+   "Nothing down there stirs until it lays eyes on you. A quiet room isn't empty. It's waiting for you to walk in."
+  ]
+ },
+ {
+  "rec": "stairs_farthest",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The stairs down are never anywhere near where you came in. The vaults like you to earn them.",
+   "Looking for the stairs? Keep walking. They're never close to where you came down, not once in twenty years.",
+   "The stairs down are always at the far end of things. Twenty years, and they never once did me a favour."
+  ]
+ },
+ {
+  "rec": "rest_advice",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "I never shut my eyes down there till it was quiet. Not nearly quiet. Quiet.",
+   "Sleep down there when every room near you is quiet, and not a minute before. I've known men who napped early. I've known them, past tense.",
+   "Tired? Everyone's tired down there. Sleep when it's safe, not when you want to. The vaults don't wait for you to finish yawning."
+  ]
+ },
+ {
+  "rec": "corridor_advice",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "I always kept to the narrow places. A room is where you get surrounded.",
+   "Find a passage and let them come to you. Single file is the only fair fight down there.",
+   "One at a time, in a corridor. If you remember one thing I tell you, remember that. Then buy a potion."
+  ]
+ },
+ {
+  "rec": "vaults_warmer_deeper",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Cool and damp near the top, warmer as you go down. By the fifth you'll want to take your coat off. Don't.",
+   "The first level smells like a wet cellar. The bottom smells like an oven left on. In between, it warms by degrees.",
+   "It gets warmer the deeper you go. Most holes in the ground do the opposite. That ought to worry people more than it does."
+  ]
+ },
+ {
+  "rec": "vaults_noises",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "They drip and scratch all night, and something far below howls now and then. It's when they go quiet that you worry.",
+   "Noise down there is normal. Silence isn't. If the dripping stops, look round.",
+   "I can hear it from my cot some nights, the scratching and the odd howl. The quiet nights are the ones I don't sleep."
+  ]
+ },
+ {
+  "rec": "every_blow_lands",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Nobody gets lucky down there. Not them, not you. A fight comes down to where you stand.",
+   "Luck doesn't live in the vaults. Get close and you'll get hurt. Stand somewhere better.",
+   "Down there nothing glances off. It's all a matter of footing. I believe in luck, mind, but only up here."
+  ]
+ },
+ {
+  "rec": "each_kind_strikes",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Each kind of creature has its own way of coming at you. Learn their habits and you'll live longer than most.",
+   "A kobold doesn't hit like a spider, and a skeleton doesn't hit like either. Learn them all. It's cheaper than potions.",
+   "Every beast down there has its habits, same as people. The careful delver learns them before he needs them."
+  ]
+ },
+ {
+  "rec": "deeps_welcome",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The first time you go down somewhere new, the vaults offer you a gift. More strength, a tougher hide, that sort of thing.",
+   "Every time you go deeper, something down there offers you a gift. The vaults are generous like that, which is what worries me.",
+   "You'll be offered something on every new level. Strength, toughness, reach. Take it, by all means. Just don't thank it."
+  ]
+ },
+ {
+  "rec": "gifts_kind_or_lure",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Delvers call those gifts the deep's welcome, and argue whether it's a kindness or a lure. They argue it in my shop, usually.",
+   "Some say the deep's welcome is the vaults being kind. Others say it's bait. Both sides have buried friends.",
+   "Kindness or lure: that's the argument every delver has about the gifts, sooner or later. Usually later, and lower down."
+  ]
+ },
+ {
+  "rec": "gifts_lure",
+  "how": "own",
+  "needs": {
+   "told": [
+    "deeps_welcome"
+   ]
+  },
+  "tell": [
+   "The deep's welcome is a lure. Nothing down there gives you anything for free. It wants you one level further.",
+   "A lure, I say. A gift on every level, and every level deeper. Work it out.",
+   "I took the gifts too, mind. Took them all the way to the fifth. That's how I know they're bait."
+  ]
+ },
+ {
+  "rec": "rat_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Giant rats, the first two levels. Quick teeth, never alone, and they bite whatever's beside them.",
+   "Rats, of the cellars. One's nothing. Ten is a bad afternoon. They live up top, on the first and second.",
+   "You'll meet rats first. Never one at a time, and they'll bite whatever's next to them, friend or foe. Keep your back to a wall."
+  ]
+ },
+ {
+  "rec": "kobold_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Kobolds on the first two levels: small, scaled and spiteful, with spear and shield.",
+   "Small, scaly and mean, carrying a spear and a shield and a grudge. First and second levels. I carve them for the children, fiercer than life.",
+   "Kobolds live near the top. Small things, but the spite comes in a full-sized helping. One left me this scar on my arm."
+  ]
+ },
+ {
+  "rec": "kobold_reach",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A kobold's spear reaches further than you'd think. Don't stand where it points; get in close and it's done.",
+   "Never stand square in front of a kobold, just out of reach. That's where the spear goes. Come at it from the side.",
+   "Their spears are longer than they are. Get off the line it points along, close up, and it's just a small angry lizard."
+  ]
+ },
+ {
+  "rec": "kobold_reinforce",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Kill one kobold and its cousins come to see why. They're nosy, and they hold a grudge.",
+   "Kobolds come in packs. You kill one, and its cousins turn up to complain.",
+   "Never assume a kobold is alone. Kill one and more come looking. Count your potions before you start."
+  ]
+ },
+ {
+  "rec": "beetle_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Fire beetles, on the first four levels. They glow as they creep, so at least you see them coming.",
+   "The glowing things crawling about the first few levels are fire beetles. Down to the fourth. Handy light, until it isn't.",
+   "Beetles that glow. First level to the fourth. Corwin used to say they saved on lamp oil. He didn't mean it kindly."
+  ]
+ },
+ {
+  "rec": "beetle_burst",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A fire beetle bursts when it dies. Don't be leaning over it when it does.",
+   "Beetles go off when they die, and they take your eyebrows with them. Ask anyone who's stood too close.",
+   "Kill a fire beetle from as far back as you can manage. It bursts. I have one eye left, and I mean to keep it."
+  ]
+ },
+ {
+  "rec": "spider_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "On the second level the cave spiders join the rats, kobolds and beetles. That's where it stops being easy.",
+   "Spiders start on the second level. Everything from the first is still there too. The vaults only add, they never subtract.",
+   "Second level, you get spiders as well as the rest. Bound for the second? Look up now and then."
+  ]
+ },
+ {
+  "rec": "spider_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Cave spiders, of the deep dark: eight legs and patience. They drop from the ceiling.",
+   "Eight legs, and more patience than I ever had. They wait up on the ceiling and come down on your head.",
+   "Spiders down there aren't the kind you shoo out of a window. They sit in the dark above you and drop when you pass."
+  ]
+ },
+ {
+  "rec": "spider_leap",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Spiders leap crooked, sideways and over. Never quite where you were looking.",
+   "Watch a spider's jump. Sideways, odd, never straight at you. Don't trust the gap between you.",
+   "They don't come at you straight. They hop sideways and over, like they're dancing. Ugly dancers."
+  ]
+ },
+ {
+  "rec": "spider_look_up",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Look up now and then. Spiders drop from the ceiling. I tell everyone bound for the second level.",
+   "My advice for the second level: look up. Only now and then, mind. The other things come from the side.",
+   "Mind the ceiling on the second level. Spiders drop. That's what I tell everyone, and some of them even listen."
+  ]
+ },
+ {
+  "rec": "comb_found",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Best haul of my life: a silver comb, off a sleeping kobold on the second level. I gave it to my mother.",
+   "A silver comb, pinched from a kobold that was fast asleep. Second level. Mother kept her hair in it and her opinions out of it, mostly.",
+   "Twenty years of delving, and the best thing I found was a comb. Silver. It went to my mother, which was the only place it could go."
+  ]
+ },
+ {
+  "rec": "skeleton_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Skeletons begin on the third level. From there down you'll never be short of them.",
+   "Third level is where the skeletons start. Before that, it's all things that bleed.",
+   "Skeletons: third level and below. That's where the vaults stop pretending to be a cellar."
+  ]
+ },
+ {
+  "rec": "skeleton_what",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Skeletons are old archers that never laid down their bows. They shoot from angles you don't expect.",
+   "Old bowmen, still shooting. Crooked shots, never straight at you. Keep your head down.",
+   "Bones with bows. They never put them down, and they still shoot crooked. Mind where you stand."
+  ]
+ },
+ {
+  "rec": "skeleton_tireless",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Skeletons don't tire and they don't bleed. Break them, don't poke them.",
+   "A heavy blade or a blunt one. You can't wear a skeleton down, so smash it.",
+   "They'll outlast you if you let them. No tiring, no bleeding. Break them quick and move on."
+  ]
+ },
+ {
+  "rec": "skeletons_hathe_guards",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Some in Hollin used to say the skeletons are Lord Hathe's own guards, still at their posts. Nobody can prove it.",
+   "There's a tale they're Hathe's guards, still standing watch. Loyal past dying. I've never asked one.",
+   "Hollin said the skeletons were Hathe's men. Could be. They certainly act like they're still being paid."
+  ]
+ },
+ {
+  "rec": "ghoul_where_claim",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Ghouls start on the fourth level. Long arms, always hungry. Keep a potion close; their claws leave you weak.",
+   "Fourth level is where I met ghouls. You'll know them: long arms, and a hunger that doesn't stop for manners.",
+   "Ghouls, fourth level down. That's how I remember it, and I remember it more than I'd like."
+  ]
+ },
+ {
+  "rec": "ogre_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Ogres begin on the fourth level. Big and slow, and one fills a passage by itself.",
+   "Fourth level brings ogres. Wide as a cart and twice as slow. You'll see one before it sees you, if you're lucky.",
+   "An ogre takes up half a room. Hard to miss. That's the good news about ogres. There isn't much other news."
+  ]
+ },
+ {
+  "rec": "ogre_strikes",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "An ogre hits like a falling door, but it takes its time about it. Make it chase you through a doorway.",
+   "That club comes down like a door off its hinges, and it's slow coming up again. Use that. And lead it through a doorway.",
+   "Ogres are slow but they hit hard. Get a doorway between you and it, so it has to squeeze. Then you've got a fair fight."
+  ]
+ },
+ {
+  "rec": "level4_roamers",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "On the fourth level you'll find ghouls, skeletons and spiders roaming as well as ogres. And it's warmer.",
+   "The fourth is busy. Ghouls, skeletons, spiders, ogres. It's warmer too, which sounds nice until you're there.",
+   "Fourth level: everything from above that's still worth worrying about, plus ghouls and ogres, and the air getting warm."
+  ]
+ },
+ {
+  "rec": "eye_lost",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "A wraith touched my face, and the eye went cold and dark. I still have the other. It's the good one.",
+   "The eye? A wraith. One touch, cold as a well in winter, and it never saw again.",
+   "I fought a wraith and lived. It cost me an eye. That's all the winning there was."
+  ]
+ },
+ {
+  "rec": "eye_on_fourth",
+  "how": "own",
+  "needs": {
+   "told": [
+    "eye_lost"
+   ]
+  },
+  "tell": [
+   "It was on the fourth level. A wraith, where I didn't expect one, and it took my eye.",
+   "Fourth level, where it happened. I lost count of my age there and my eye along with it.",
+   "Folk say wraiths keep to the fifth. The one that touched me was on the fourth. I know where I was standing."
+  ]
+ },
+ {
+  "rec": "wraith_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Wraiths drift on the fifth level, like cold breath. Fight them fast. The longer they linger, the colder you get.",
+   "On the fifth you'll meet wraiths. Don't trade blows slowly with them. Quick, or not at all.",
+   "A wraith is cold breath with a grudge. Fifth level, mostly. Kill it fast, before the chill reaches your bones."
+  ]
+ },
+ {
+  "rec": "level5_warden",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The fifth is the warden's level. Quiet and warm, with wraiths, ghouls, ogres and skeletons for company.",
+   "It's quiet on the fifth. Warm, too. That's the worst of it: the place feels almost kind, and it's full of wraiths and ogres.",
+   "The fifth belongs to the warden. Everything else down there is just keeping the chairs warm."
+  ]
+ },
+ {
+  "rec": "embers_hall_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "There are no stairs down from the fifth. Its farthest room is the Ember's Hall, the deepest room, where the fire under the keep burns.",
+   "The fifth is the bottom. Go to the farthest room and you're in the Ember's Hall. Then there's nowhere further to go, except up.",
+   "No stairs below the fifth. Just the Ember's Hall at the far end, warm as a forge. I saw it once, and turned back."
+  ]
+ },
+ {
+  "rec": "ember_in_hall",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The ember rests in its cradle in the Ember's Hall, and the warden stands beside it.",
+   "Where's the ember? In its cradle, in the deepest hall, with the warden right beside it. Plan accordingly.",
+   "It sits in its cradle in the deepest hall, and the warden stands beside it. Nobody gets one without the other."
+  ]
+ },
+ {
+  "rec": "lantern_on_stairs",
+  "how": "found",
+  "needs": {},
+  "tell": [
+   "I found Corwin's lantern on the stairs that come down into the fifth level. Hanging there. Nothing else.",
+   "His lantern hangs on the stairs into the fifth. That's where I found it, and that's all I found.",
+   "On the fifth-level stairs there's a lantern. It was Corwin's. He always held it high, and now it hangs there instead."
+  ]
+ },
+ {
+  "rec": "ember_never_cools",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The ember's a coal that never cools. The fire under the keep, that never went out.",
+   "A coal that never cools. Fifty-odd years since Hathe's miners found it, and it hasn't so much as dimmed.",
+   "It's the fire under the keep, and it has never once gone out. I've had hearths I wished were half so loyal. Not that one."
+  ]
+ },
+ {
+  "rec": "ember_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A lump of black coal split by light, with a small flame standing on top. It sits in a squat iron cradle on three feet.",
+   "Looks like nothing much. Black coal with cracks of light in it, a little flame on top, in an iron cradle on three legs.",
+   "I saw it once, from far off. Black, split with light, a small flame on top, sitting in its squat cradle like a kettle on a hob."
+  ]
+ },
+ {
+  "rec": "ember_not_safe",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "It's hot, it's magic, and it's not safe. Any one of those would be enough.",
+   "Not safe. Not to hold, not to want, not to stand near. I don't know what it is, but I know that much.",
+   "The ember is hot and magic and dangerous. Folk hear the first two and forget the third."
+  ]
+ },
+ {
+  "rec": "ember_wishes",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Fools think the ember grants wishes. I've buried a few who thought so.",
+   "There's talk it grants wishes. There's talk about a lot of things. Hathe wished, and look where he is.",
+   "Wishes, they say. A coal that grants wishes. If it did, you'd think the vaults would be a nicer place."
+  ]
+ },
+ {
+  "rec": "ember_to_sea",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "It should be thrown into the sea, where nothing can wish on it.",
+   "Put it at the bottom of the sea. Let the fish make what they like of it. Nobody else should get the chance.",
+   "I've never seen the sea, but I know what it's for. Drowning that ember."
+  ]
+ },
+ {
+  "rec": "jar_reward",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Under the counter there's a jar of coins for whoever finally deals with the ember. Call it a reward.",
+   "That jar? For the one who deals with the ember, at last. A reward, and a hope at once. Don't tell Wick, he thinks it's his.",
+   "I keep a jar under the counter. It fills slowly. It goes to whoever puts an end to that coal."
+  ]
+ },
+ {
+  "rec": "vaults_warm_from_ember",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Folk say the ember's the reason the vaults are warm, and the reason anything lives down there at all.",
+   "They say it warms the whole place, and everything that lives there lives off it. I wouldn't bet against that.",
+   "The story goes that without the ember the vaults would be cold and empty. Sounds like a good reason to drown it."
+  ]
+ },
+ {
+  "rec": "cinders_sparks",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Folk say cinders are the ember's sparks. Every creature down there carries a bit of its warmth, and spills it out as cinders when it falls.",
+   "Cinders, they say, are the ember's warmth coming back out of whatever you've just killed. Sounds right to me.",
+   "The story is every creature in the vaults has a little of the ember in it. Kill one, and out it comes as cinders."
+  ]
+ },
+ {
+  "rec": "cinders_gather",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Delvers swear cinders make them stronger. They don't last, though. Dawdle and they're gone.",
+   "Cinders don't wait for you. Stop to look and they're gone, and your strength with them, like a candle.",
+   "That's how delvers get stronger: cinders. Quick hands. Stop to admire them and they'll burn out before you do."
+  ]
+ },
+ {
+  "rec": "rift_no_cinders",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Things that come through a rift gate leave no cinders, they say, because the ember never warmed them. They belong to elsewhere.",
+   "Kill something that came out of a gate, and you get nothing for it. Never warmed by the ember, so the story goes.",
+   "Gate-born things leave no cinders. Folk say they belong somewhere else entirely. Fine. They can go back there."
+  ]
+ },
+ {
+  "rec": "ember_breathing",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Hollin children used to say if you listened at the top stair on a winter night, you could hear the ember breathing.",
+   "There's a children's tale: put your ear to my top stair in winter and the ember breathes at you. They dare each other to try.",
+   "On winter nights, so the children say, the ember breathes, and you can hear it from the top stair."
+  ]
+ },
+ {
+  "rec": "ember_breathing_drafts",
+  "how": "own",
+  "needs": {
+   "told": [
+    "ember_breathing"
+   ]
+  },
+  "tell": [
+   "That breathing at the top stair is the drafts. And Wick.",
+   "Breathing ember? It's the wind in the old stairs, and a cat who snores. I've lived here eleven years; I'd know.",
+   "The children hear the ember breathe. I hear drafts and Wick. One of us is right, and it's the one who lives here."
+  ]
+ },
+ {
+  "rec": "warden_set_guard",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "The warden was set to guard the ember, and it has not slept.",
+   "Set to guard it, and it's done nothing else since. Never slept. I've watched.",
+   "It guards the ember. That's all it does, and it does it better than anything I've ever met."
+  ]
+ },
+ {
+  "rec": "warden_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A towering shape in horned plate armour, with a long cruel-bladed polearm, and small flames lick round its feet.",
+   "Horned armour, taller than a door, and a polearm with a blade you don't want to look at twice. Little flames at its feet.",
+   "You'll know it. Horns, plate, a long blade on a pole, fire round its boots. Nothing else down there looks like that."
+  ]
+ },
+ {
+  "rec": "warden_never_sleeps",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Big, patient, and it does not sleep. Never tires, never leaves the fifth level.",
+   "The warden never sleeps and never leaves the fifth. If you're waiting for it to nod off, pack for a long wait.",
+   "It doesn't tire. It doesn't sleep. It doesn't come up. That last one's the only comfort I've got."
+  ]
+ },
+ {
+  "rec": "warden_strongest",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Its blade reaches further than you'd believe, all the way round, and it's by far the strongest thing in the vaults.",
+   "Nothing down there comes close to the warden. That blade on a pole sweeps all round it. There's no safe side up close.",
+   "Strongest thing in the vaults, by a long way. Long reach, and on every side. Keep your distance till you're sure."
+  ]
+ },
+ {
+  "rec": "corwin_went_fifth",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "About twelve years ago Corwin went down to the fifth level. He'd been before. That time was different.",
+   "Corwin went to the fifth, twelve years back near enough. He went laughing. He always did.",
+   "Twelve years ago, Corwin took the stairs down to the fifth. I've counted the years since. I'm better at those than my own."
+  ]
+ },
+ {
+  "rec": "corwin_kept",
+  "how": "found",
+  "needs": {},
+  "tell": [
+   "The warden kept him. I went down after; I found his lantern on the stairs, and nothing else.",
+   "Corwin? The warden kept him, on the fifth level. Kept. I choose that word.",
+   "Twelve years ago the warden kept my brother. I went looking. The vaults gave me back a lantern."
+  ]
+ },
+ {
+  "rec": "warden_keeps",
+  "how": "own",
+  "needs": {
+   "told": [
+    "corwin_kept"
+   ]
+  },
+  "tell": [
+   "The warden keeps things. It does not always kill them. That's why I say kept.",
+   "Kept, not killed. I know the difference, and I'm careful with it. The warden keeps things.",
+   "Folk say the warden killed Corwin. I say it kept him. It keeps things; it doesn't always kill them."
+  ]
+ },
+ {
+  "rec": "corwin_no_bones",
+  "how": "found",
+  "needs": {},
+  "tell": [
+   "Nobody has found Corwin's bones. Whether he's alive, nobody knows.",
+   "I looked, twice. No bones. Make of that what you will. I don't know, and I won't pretend.",
+   "There are no bones of his, not that anyone's found. So I can't tell you he's dead, and I can't tell you he isn't."
+  ]
+ },
+ {
+  "rec": "warden_side",
+  "how": "seen",
+  "needs": {
+   "trust": 3
+  },
+  "tell": [
+   "Since you've been decent: the warden is slow to turn. Strike from its side, never its front. Corwin learned that too late.",
+   "Between us: get to its side. It's slow to turn. That's how I learned it, and how Corwin didn't.",
+   "Never face the warden head on. It turns slowly; take its side and keep it. I tell friends. You'll do."
+  ]
+ },
+ {
+  "rec": "warden_maker_unknown",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Who set the warden to guard the ember, nobody knows. Plenty say they do.",
+   "Who put it there? Nobody can tell you. Hollin had three answers, which means it had none.",
+   "That I can't tell you. Someone or something set it to guard the ember. I've never met anyone who knows which."
+  ]
+ },
+ {
+  "rec": "warden_set_by_hathe",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Some say Lord Hathe set the warden there, to keep his treasure. It would be like him.",
+   "One story has it Hathe put the warden down there to guard what he'd found. Nobody's proved it.",
+   "Hathe set it there, some say, to keep his treasure safe. If so, it's kept it fifty years past him."
+  ]
+ },
+ {
+  "rec": "warden_made_by_ember",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Another story says the ember made the warden out of the deep's own heat, to keep itself.",
+   "Some folk say the ember made its own guard, out of heat and rock. I don't know. I'd rather not.",
+   "There's talk the ember built the warden itself, to keep itself. A coal that hires its own doorman. Maybe."
+  ]
+ },
+ {
+  "rec": "warden_is_hathe",
+  "how": "heard",
+  "needs": {
+   "told": [
+    "hathe_vanished"
+   ]
+  },
+  "tell": [
+   "Some whisper the warden is Lord Hathe himself, grown into his armour. Nobody can prove it.",
+   "The worst of the stories: that the warden is Hathe, still down there, grown into his armour.",
+   "Hollin used to whisper the warden is Hathe. Went down for his treasure and never left it. I don't repeat that one at night."
+  ]
+ },
+ {
+  "rec": "gate_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A rift gate's an old stone arch set in the wall of a room, opened onto elsewhere. It hums, and a little vortex turns in it.",
+   "Portals, some call them. Old stone arches, humming, with a little whirl turning inside. Built into a wall.",
+   "You'll hear it before you see it. An arch of old stone, a hum, and a small vortex spinning where the doorway ought to be."
+  ]
+ },
+ {
+  "rec": "gate_spawns",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A rift gate keeps sending creatures out, always the same kind, one after another, out of its mouth.",
+   "A gate keeps sending. Give it a little while and another of the same kind steps out in front of it.",
+   "Leave a gate open and it'll keep feeding you creatures, one after another. The vaults have a sense of humour."
+  ]
+ },
+ {
+  "rec": "gate_mouth",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Corwin used to stand square in a gate's mouth. Said nothing cared to come through with him in the way.",
+   "Here's a trick Corwin had: stand right in the gate's way. Nothing much likes coming out past you.",
+   "The gate's mouth is the safest spot in that room, odd as it sounds. Nothing wants to come through you."
+  ]
+ },
+ {
+  "rec": "gate_sealed",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Break a gate's stone and it closes, and leaves cinders. Left alone, it gutters out by itself after a while.",
+   "Gates can be broken, if you've the arm for it, and they pay in cinders. Or wait, and it goes out on its own, eventually.",
+   "Gates don't last. Break the stone and it seals, cinders and all. Ignore it and it gutters out, but not before it's sent you company."
+  ]
+ },
+ {
+  "rec": "gate_no_rest",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "You can't rest in a room with an open gate. The hum keeps you awake.",
+   "Don't bother lying down near a gate. That hum gets inside your head. Seal it or move on.",
+   "No sleep with a gate open. I've tried. The humming alone is worse than Corwin's singing."
+  ]
+ },
+ {
+  "rec": "elsewhere_unknown",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "Where elsewhere is, nobody knows. The gates open onto it, and that's all anyone can tell you.",
+   "Elsewhere? Nobody knows where it is. Not me, not the wise folk, not anyone who came back.",
+   "That I can't tell you. Elsewhere is where the gates go. Nobody's mapped it, and I mapped five levels."
+  ]
+ },
+ {
+  "rec": "elsewhere_unpleasant",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Elsewhere is somewhere even less pleasant than the fifth level. I don't want to find out.",
+   "Wherever it is, it's worse than the fifth. Look what it sends out.",
+   "I've been to the fifth level and I'll tell you this: elsewhere is worse. I'll take it on trust."
+  ]
+ },
+ {
+  "rec": "shop_storeroom",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "This was the keep's old storeroom, right beside the vaults' first room. Nothing from down there has ever crossed my doorstep.",
+   "My shop was Hathe's storeroom once. It sits next to the first room of the vaults, and not one creature has come through that door.",
+   "Old storeroom, beside the first room. Closest you can get to the dark and still have a counter."
+  ]
+ },
+ {
+  "rec": "shop_looks",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Four walls, half a roof and one lintel with a temper. Mind the doorframe.",
+   "I patched it myself. It drips only when it wants attention. Like Wick.",
+   "It's not much: four walls and half a roof. But it's dry, mostly, and it's mine."
+  ]
+ },
+ {
+  "rec": "sign_words",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Ashby's, Last Shop Before The Dark. I painted it with one eye, so the letters lean.",
+   "The sign says Ashby's, Last Shop Before The Dark. The letters lean. So do I.",
+   "Painted it myself. One eye makes for leaning letters. It still says what it needs to: last shop before the dark."
+  ]
+ },
+ {
+  "rec": "slate_what",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Names go on the slate by the door when delvers go down, and come off when they come up. One has been on it eleven years. Corwin's.",
+   "The slate? Down, your name goes on. Up, it comes off. I'd like yours to come off.",
+   "Everyone who goes down gets chalked up. Most come off again. Corwin's has been on there eleven years."
+  ]
+ },
+ {
+  "rec": "shop_fittings",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "My old shield props up the counter, my old rope holds up a shelf, and there's a cot in the back.",
+   "That shield under the counter went down with me for twenty years. Now it holds up the counter. Easier work.",
+   "The rope on that shelf carried my brother and me five levels down. It holds up jars now. There's a cot in the back where I sleep."
+  ]
+ },
+ {
+  "rec": "wick_under_counter",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Wick lives under the counter. Don't reach under without asking.",
+   "The cat's under the counter. Most days, all day. He considers it his shop.",
+   "Under the counter, that's where Wick lives. I just keep the shop around him."
+  ]
+ },
+ {
+  "rec": "shop_sells",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Healing potions and finer blades. I sell. I don't buy.",
+   "Potions and blades, that's all I carry. Don't bring me your loot. I don't buy.",
+   "Potions from my own still, blades from what delvers trade or leave behind. I sell them on. I don't buy anything back, not even good stories."
+  ]
+ },
+ {
+  "rec": "shop_opened",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "I opened the spring after I came up alone. Eleven years ago now.",
+   "Eleven springs this shop's been open. The first one came after the worst winter of my life.",
+   "I came up alone, sat a winter, and opened this place in the spring. Somebody had to sell the potions."
+  ]
+ },
+ {
+  "rec": "hollin_where",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Hollin's an hour's walk up the road from the keep, past the broken gate.",
+   "Up the road, past the broken gate, an hour on foot. I walked it a thousand times. Not any more.",
+   "An hour up the road. That's Hollin. Close enough to see from the gate, too far once you're down the stairs."
+  ]
+ },
+ {
+  "rec": "hollin_what",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "One inn, one baker, one market day, and a great many opinions about me. That's how I left it. Safe. The vaults keep their own.",
+   "Hollin was small and safe when I left it. Nothing comes up out of the vaults. The opinions about me were the only danger.",
+   "It had an inn, a baker and a market day. And views on me, plenty. But nobody there got eaten, so it was a fair trade."
+  ]
+ },
+ {
+  "rec": "carvings_bought",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Delvers get my carvings, little kobolds with fierce faces. For luck. Some come back for a second, which is luck enough.",
+   "I carve kobolds. Fierce ones. Every delver who passes gets one for luck. Free. Cheaper than a funeral.",
+   "The carvings sell better than the potions, some weeks. Little kobolds, fiercer than the real thing. The children love them."
+  ]
+ },
+ {
+  "rec": "children_dare",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Children creep to the top stair and dare each other down. I send them home with a carved kobold and a fierce scowl.",
+   "Hollin children used to dare each other down to the keep's top stair. I did it myself, once. Nobody dares now: these stairs don't go back up.",
+   "The top stair was a dare in Hollin when I was small. Now it's a door that opens one way. Nobody dares that."
+  ]
+ },
+ {
+  "rec": "hollin_sends_food",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "I eat what the vaults give. Fruit from the forest deep down, and game I won't name. I don't starve, and I don't complain. Much.",
+   "Fruit from the deep forest, and game. Don't ask which game. I'm not complaining. Wick catches most of it.",
+   "The vaults feed me. Fruit from far below, and meat I don't name. Odd fare, but I don't go hungry."
+  ]
+ },
+ {
+  "rec": "baker_daughter_married",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "The baker's daughter was my sweetheart, once. She married a man with two eyes and no vaults. Her bread was the best thing up top.",
+   "Long ago, there was the baker's daughter. She chose a man with both eyes and no stairs. Sensible. I still miss the bread.",
+   "She married well: two eyes, no vaults. I'd have done the same in her place. Her bread I still dream about, some nights."
+  ]
+ },
+ {
+  "rec": "coast_road_farthest",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "The coast road beyond Hollin is the farthest I've ever been. I've never seen the sea.",
+   "Never seen the sea. Walked the coast road a way once, and turned back. Vaults I know. Water I don't.",
+   "Fifty-odd years, and the farthest I've been is the coast road past Hollin. The sea I know only from what folk say."
+  ]
+ },
+ {
+  "rec": "coast_road_end",
+  "how": "heard",
+  "needs": {},
+  "tell": [
+   "The coast road ends at the sea, at a little port called Saltmere. That's where the foreign ships put in.",
+   "Follow the coast road to its end and you'll reach Saltmere, and the sea. So I'm told. I've never got that far.",
+   "Saltmere, at the end of the coast road. Foreign ships come in there. I hear about it; I've never been."
+  ]
+ },
+ {
+  "rec": "father_kept_by_sea",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Our father sailed on the sea, and the sea kept him. Same as the vaults kept Corwin.",
+   "My father went to sea and the sea kept him. Ashbys get kept. I'm trying to break the habit.",
+   "The sea took our father. Kept him, I should say. I've never seen it, and it's had one of mine already."
+  ]
+ },
+ {
+  "rec": "brannoc_born",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "I was born on a goat farm two valleys over, about fifty-one years ago.",
+   "Goats. That's where I started, two valleys over. Fifty-one years back, or near it.",
+   "A goat farm, two valleys over. Mother had goats and opinions, and plenty of both."
+  ]
+ },
+ {
+  "rec": "corwin_born",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Corwin was born two years before me. He never let me forget it.",
+   "He came first, Corwin, by two years. Same goat farm. He was louder from the start, I'm told.",
+   "Two years older, my brother. Born on the same farm. He got there first, as with everything."
+  ]
+ },
+ {
+  "rec": "corwin_found_stairs",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "About thirty-one years ago Corwin found the stairs under the keep. I wish he'd found a nice field.",
+   "It was Corwin found the stairs, thirty-odd years back. He came running to fetch me like he'd found treasure.",
+   "Thirty-one years ago, my brother found those stairs. Everything since has been at the bottom of them, one way or another."
+  ]
+ },
+ {
+  "rec": "brothers_delved",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Twenty years we delved, Corwin and I. He led the way down; I carried the rope and the sense. We mapped every level to the fifth.",
+   "Corwin went first, always. I came behind with the rope and the sense. Twenty years, and every level mapped.",
+   "Two brothers, twenty years, five levels. He had the courage. I had the rope. Between us we had one good delver."
+  ]
+ },
+ {
+  "rec": "brannoc_climbed_alone",
+  "how": "own",
+  "needs": {
+   "told": [
+    "corwin_kept"
+   ]
+  },
+  "tell": [
+   "After the warden kept Corwin, I climbed up alone. Longest climb of my life.",
+   "I came up by myself. Two of us went down. I don't recommend counting that way.",
+   "Every stair of the way up, I was alone. That's when the limp started, I think. The stairs always win."
+  ]
+ },
+ {
+  "rec": "brannoc_went_back",
+  "how": "own",
+  "needs": {
+   "told": [
+    "corwin_kept"
+   ]
+  },
+  "tell": [
+   "Twice I went back down. All I found was Corwin's lantern, on the fifth-level stairs.",
+   "I went down after him two more times. The vaults gave me his lantern and kept the rest.",
+   "Twice I went back for him. Found the lantern on the stairs into the fifth. Nothing else, either time."
+  ]
+ },
+ {
+  "rec": "lydia_went_down",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "A samurai came through this autumn, bought a potion, and went down. That one's name is on my slate. I'd like to see it come off.",
+   "Lydia went down a few days back. One potion, paid in a coin with a hole in it, and a bow for the cat. The cat allowed it.",
+   "Lydia was here, then took the stairs. Polite, quiet, in a hurry and careful about it. Rare combination. Still on my slate."
+  ]
+ },
+ {
+  "rec": "player_came",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "You came a few days after Lydia went down. Two in one autumn. That's busy, for me.",
+   "Lydia went down, and a few days later in you walked. The stairs are getting popular.",
+   "You're the second this autumn. Lydia was here a few days before you. Mind the doorframe, same as Lydia did."
+  ]
+ },
+ {
+  "rec": "brannoc_who",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Brannoc Ashby. Twenty years delving, eleven keeping the last shop before the dark.",
+   "I used to go down. Now I sell to those who still do. Twenty years one way, eleven the other.",
+   "Who am I? A delver who came up one eye short and opened a shop. It's a living."
+  ]
+ },
+ {
+  "rec": "brannoc_age",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Fifty-one, or fifty-two. I lost count somewhere on the fourth level.",
+   "Fifty-one, I think. Maybe fifty-two. The fourth level took my eye and my arithmetic.",
+   "Old enough. Fifty-one or two. Counting stopped mattering around the fourth level."
+  ]
+ },
+ {
+  "rec": "brannoc_looks",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "One eye, a limp from the stairs, and a kobold scar on my arm. The stairs always win in the end.",
+   "What happened to me? A wraith took the eye, the stairs took the knee, and a kobold left me this on the arm.",
+   "I limp. The stairs did that. Twenty years of them, and they always win. The scar's a kobold. The eye's a wraith."
+  ]
+ },
+ {
+  "rec": "brannoc_whittles",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "I'm usually whittling a kobold. Keeps the hands busy and the children happy.",
+   "This? Half a kobold. Give me an hour and it'll be a whole one, and fiercer than you.",
+   "I whittle. Kobolds, mostly. I've looked at enough of them to get the faces right."
+  ]
+ },
+ {
+  "rec": "brannoc_manner",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "I'm fair to the polite. The rude pay extra. And I talk to the cat; he doesn't answer, which suits us both.",
+   "Be civil and you'll get a fair price. Be rude and you'll get a fairer one, for me.",
+   "I talk to Wick more than to customers. He's ruder than any of them, and pays nothing at all."
+  ]
+ },
+ {
+  "rec": "brannoc_wants",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "I want two things. The ember thrown into the sea, and Corwin accounted for.",
+   "Two things. The ember at the bottom of the sea, and my brother accounted for. That's the whole list.",
+   "What do I want? That coal drowned. And to know what became of Corwin. Not much to ask. Not little either."
+  ]
+ },
+ {
+  "rec": "brannoc_dream_day",
+  "how": "own",
+  "needs": {
+   "told": [
+    "brannoc_wants"
+   ]
+  },
+  "tell": [
+   "If both came true, I'd shut the shop for one day, watch the ember sink in the sea, and fetch my brother home. Then maybe a garden.",
+   "One day closed, the first in eleven years. Walk to the sea, watch it sink. Fetch Corwin. Then grow something that grows upward.",
+   "A garden, after. Something that grows up instead of down. But first the sea, the ember, and my brother home."
+  ]
+ },
+ {
+  "rec": "brannoc_hopes",
+  "how": "own",
+  "needs": {
+   "trust": 3
+  },
+  "tell": [
+   "I still hope Corwin's alive. I'm a little ashamed of it. I dream of a lantern coming up the stairs.",
+   "Since you ask, and you've been decent: I think he might be down there yet. Daft, I know. Nobody has found his bones.",
+   "Some nights I dream of a lantern coming up the stairs, held high, the way he held it. Wick wakes me. I'm grateful, mostly."
+  ]
+ },
+ {
+  "rec": "brannoc_keeps_lamp",
+  "how": "own",
+  "needs": {
+   "trust": 3
+  },
+  "tell": [
+   "I keep the lamp lit and his name on the slate. If Corwin ever climbs those stairs, someone ought to be at the top of them.",
+   "Why is the lamp always lit? So someone's at the top of the stairs, if Corwin ever comes up them.",
+   "His name stays on the slate and the lamp stays lit. Call it habit. It isn't."
+  ]
+ },
+ {
+  "rec": "corwin_brother",
+  "how": "own",
+  "needs": {},
+  "tell": [
+   "Corwin, my elder brother. Older by two years and louder by twenty.",
+   "Corwin was the elder. Two years older, and twenty times louder. Braver than me, and less careful.",
+   "My brother. Two years older and twice as loud, at least. He went first, everywhere."
+  ]
+ },
+ {
+  "rec": "corwin_looks",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "Tall and quick, Corwin, with a laugh you could hear two rooms off. He always held his lantern high.",
+   "You'd have heard him before you saw him. A laugh two rooms off. Then the lantern, held up high.",
+   "Tall, quick on his feet, laughing. And that lantern up over his head, so the rest of us could see."
+  ]
+ },
+ {
+  "rec": "corwin_sang",
+  "how": "seen",
+  "needs": {},
+  "tell": [
+   "He sang all the way down the stairs and said the monsters liked it. They didn't.",
+   "Corwin sang on the stairs. Every time. Claimed the monsters enjoyed it. I can tell you they did not.",
+   "He'd sing going down. Loud. Said it put the monsters in a good mood. I said it woke them. I was right."
+  ]
+ }
+]

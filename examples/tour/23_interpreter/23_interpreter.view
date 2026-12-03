@@ -1,0 +1,94 @@
+% 23_interpreter.view - the page of 23_interpreter.lp, as rules: an interpreter whose
+% small-step semantics, read bottom-up, explores every interleaving at once. Choose a program
+% (show/1, a fact in the program, is the view's state - a parameter): the graph is every
+% configuration it reaches (trans/2), a row per step from the start, each labelled by its
+% store; finished ones are ringed, and where two threads are in their critical sections at
+% once (cs = 2) the configuration is hot and framed - the naive lock's flaw, which Peterson's algorithm
+% does not have. Click a configuration: the rest of its program (the continuation) and its store.
+% (The program defines on/2 and size/2, names of the scene too: this view uses neither.)
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: points and
+% lines in the theme's orange, the flaw marked by a frame rather than by red.
+:- use_view(plato).
+:- include('23_interpreter.lp').
+plato_theme(plato1).   % (one bit a dot: a graph of points, lines and words)
+
+% ================================================================ the state
+:- state show/1.       % the program drawn (the program's own: race)
+:- state pick/1.       % the configuration clicked
+
+add show(P) :- clicked(progs, P), prog(P, _).
+del show(_) :- clicked(progs, P), prog(P, _).
+del pick(_) :- clicked(progs, _).
+add pick(C) :- clicked(node, C), trans_node(C).
+del pick(_) :- clicked(node, _).
+
+% ================================================================ the configurations, a row per step
+trans_node(C) :- trans(C, _).
+trans_node(C) :- trans(_, C).
+start_node(c([C], S)) :- show(P), prog(P, C), store(P, S).
+:- table depth(_, min).
+depth(C, 0) :- start_node(C).
+depth(B, D) :- depth(A, D0), trans(A, B), D is D0 + 1.
+:- table rows(max).
+rows(D) :- depth(_, D).
+% a store as text: "x 1 · a 0 · b 0", in its order
+pair_text(S, I, T) :- state(_, S), nth0(I, S, v(X, V)), atomics_to_string([X, " ", V], T).
+store_text(S, T) :- state(_, S), findall(I-P, pair_text(S, I, P), L0), msort(L0, L1), pairs_values(L1, L), atomic_list_concat(L, " · ", T).
+% (rows a unit apart, closer in a long run - fact's 18 steps - so its words keep a readable size)
+row_gap(G) :- rows(D), G is min(1.0, 11.0 / max(D, 1)).
+% (and as wide as the widest row needs: a chain of single steps is no wider than its words)
+row_n(D, N) :- depth(_, D), aggregate_all(count, depth(_, D), N).
+:- table widest_row(max).
+widest_row(N) :- row_n(_, N).
+region(graph, 0, -0.6, W, H) :- rows(D), row_gap(G), H is D * G + 0.6, widest_row(N), W is max(6.0, min(15.0, 2.8 * N)).   % (wide: a row's stores side by side, apart)
+% (points and their stores scale with the region: at any size a row's stores keep apart; a chain,
+% one configuration a row, has the room for larger words)
+point_size(graph, 0.6) :- widest_row(N), N > 1.
+point_size(graph, 1.1) :- widest_row(1).
+layer(graph, C, Y, T) :- depth(C, D), row_gap(G), Y is D * G, state(C, S), store_text(S, T).
+% (a configuration's label its store's values only, the names once in the corner: the stores in
+% words were wider than a row's spacing, and ran into each other and over the edges)
+val_of(S, I, V) :- state(_, S), nth0(I, S, v(_, V)).
+val_text(S, T) :- state(_, S), findall(I-V, val_of(S, I, V), L0), msort(L0, L1), pairs_values(L1, L), atomic_list_concat(L, "·", T).
+label(C, T) :- depth(C, _), state(C, S), val_text(S, T).
+name_of(S, I, X) :- start_node(c(_, S)), nth0(I, S, v(X, _)).
+text(graph, legend, 0.1, 0, T) :- start_node(c(_, S)), findall(I-X, name_of(S, I, X), L0), msort(L0, L1), pairs_values(L1, L),
+    atomic_list_concat(L, "·", J), atomics_to_string(["stores: ", J], T).
+style(legend, tone, mid).  style(legend, size, 14).
+halo(C) :- finished(C).
+style(C, tone, hot) :- flaw(C).
+frame(C) :- flaw(C).
+flaw(C) :- depth(C, _), state(C, S), member(v(cs, 2), S).
+cursor(C) :- pick(C).
+fill(C) :- pick(A), trans(A, C).
+edge(A, B) :- trans(A, B).
+edge_style(A, B, arrow) :- trans(A, B).
+edge_style(A, B, lit) :- pick(A), trans(A, B).
+edge_style(A, B, lit) :- pick(B), trans(A, B).
+
+% ================================================================ the panels
+title("An interpreter").
+subtitle("a small imperative language with threads: its small-step semantics as rules, every interleaving at once.").
+status(T) :- show(P), aggregate_all(count, depth(_, _), N), aggregate_all(count, finished(_), F),
+    atomics_to_string([P, ": ", N, " configurations, ", F, " finished · choose a program · click a configuration"], T).
+
+panel(progs, "Programs", 1).
+button(progs, 1, I, P, L) :- prog_order(P, I), show(Q), mark_of(P, Q, M), atomics_to_string([M, P], L).
+prog_order(fact, 1). prog_order(race, 2). prog_order(naive, 3). prog_order(peterson, 4).
+mark_of(P, P, "● ") :- prog(P, _).
+mark_of(P, Q, "") :- prog(P, _), show(Q), P \== Q.
+span(progs, 2, 1, note, T) :- show(P), prog(P, C), term_to_atom(C, A), atomics_to_string(["prog(", P, ", ", A, ")"], T).
+span(progs, 3, 1, key, "final stores") :- show(_).
+span(progs, f(S), 1, hi, T) :- show(P), final(P, S), store_text(S, T).
+span(progs, 5, 1, hot, "cs reaches 2: both threads in their critical sections at once") :- show(P), seen(P, cs, 2).
+span(progs, 5, 1, hi, "cs never exceeds 1: mutual exclusion holds") :- show(P), watch(P, cs), \+ seen(P, cs, 2).
+span(progs, 6, 1, plain, "no configuration is stuck (no deadlock)") :- show(P), \+ stuck(P, _, _).
+
+panel(conf, "Configuration", 2).
+span(conf, 1, 1, note, "click a configuration") :- \+ pick(_).
+span(conf, 1, 1, key, "store") :- pick(_).
+span(conf, 1, 2, strong, T) :- pick(C), state(C, S), store_text(S, T).
+span(conf, 2, 1, key, "the rest of the program") :- pick(_).
+span(conf, 3, 1, plain, T) :- pick(c(K, _)), term_to_atom(K, T).
+span(conf, 4, 1, key, T) :- pick(C), depth(C, D), aggregate_all(count, trans(C, _), N), atomics_to_string(["step ", D, " · ", N, " ways on"], T).
+span(conf, 5, 1, hi, "finished") :- pick(C), finished(C).

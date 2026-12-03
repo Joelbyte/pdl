@@ -1,0 +1,212 @@
+% siege.view - King's Siege's page, as rules. The game is siege.lp - the board's rules and a
+% turn of the game - run beside the page, its state carried from turn to turn. This view gives
+% it the time and an action (the clock's tick, your move), and draws: the board, what your
+% pieces threaten, the swarm's flow field, the selected piece's moves, the hint, the sparks.
+% It is drawn in PLATO IV's look, one bit a dot (the PLATO kit, pdl/views/plato.view; chess was
+% one of PLATO's own lessons): the board a lattice of lines, the flow field as dither, the rays,
+% jumps and swarm links as lines; the pieces and the swarm are figures (pieces.view), molten -
+% your pieces in amber metal, white-hot when selected, cooled to a dull red while they cool
+% down, the swarm in a foe's crimson, a frenzied swarm's units clawing and scrabbling.
+:- use_view(plato).
+:- use_view(pieces).
+:- program(game, 'siege.lp',
+    [piece - piece1, enemy - enemy1, cool - cool1, tick - tick1, wave - wave1, score - score1,
+     lives - lives1, left - left1, next_id - next1, banner - banner1, over - over1], [act]).
+
+% ================================================================ the state
+phase(title).          % title, play
+on(guard).             % on(guard | flow | hint | paused): the toggles
+:- state on/1.
+:- state sel/1.        % the piece selected
+:- state fx/6.         % fx(Key, Kind, X, Y, ...): sparks and words, kept a moment
+
+% ================================================================ turns
+'game:now'(T) :- now(T).
+refresh(game) :- ran(game, _).   % (after a turn: the game's answers for the board it left)
+% a game: from the start, its first wave announced
+start :- phase(title), clicked(card, begin).
+start :- clicked(card, again).
+start :- pressed(r).
+start :- clicked(bar, restart).
+reset(game) :- start.
+'game:act'(start) :- start.
+run(game, 1, 0) :- start.
+add phase(play) :- start.
+del phase(_) :- start.
+del sel(_) :- start.
+% the clock: a tick every tick_ms (faster each wave), while the game is on
+playing :- phase(play), \+ game:over(_), \+ on(paused).
+timer(clock, Ms) :- playing, game:tick_ms(Ms).
+'game:act'(tick) :- ticked(clock), playing.
+run(game, 1, 1) :- ticked(clock), playing.
+% your move: a piece, then a square it moves to (a piece cooling down: it says so)
+pointer(board).
+sq(X, Y) :- down(board, A, B), X is floor(A), Y is floor(B).
+play(P, X, Y) :- playing, sel(P), sq(X, Y), game:move(P, X, Y).
+'game:act'(move(P, X, Y)) :- play(P, X, Y).
+run(game, 1, 2) :- play(_, _, _).
+add sel(P) :- playing, sq(X, Y), \+ play(_, _, _), game:piece(P, _, X, Y), game:ready(P).
+del sel(_) :- sq(_, _).
+del sel(_) :- pressed(escape).
+del sel(P) :- sel(P), \+ game:piece(P, _, _, _).
+effect(cooling(P, T), float("cooling"), p(P)) :- sq(X, Y), game:piece(P, _, X, Y), \+ game:ready(P), now(T).
+% the toggles: a key or a button each
+toggle(guard, g, "threats"). toggle(flow, f, "flow"). toggle(hint, h, "hint"). toggle(paused, space, "pause").
+key(K) :- toggle(_, K, _).
+key(r). key(escape).
+flip(T) :- toggle(T, K, _), pressed(K).
+flip(T) :- clicked(bar, T).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T).
+% sparks and words from what happened in a turn (kept 3 s)
+add fx(k(T, E), K, X, Y, A, B) :- ran(game, _), now(T), game:event(E), spark(E, K, X, Y, A, B).
+del fx(k(T0, E), K, X, Y, A, B) :- fx(k(T0, E), K, X, Y, A, B), now(T), T - T0 > 3000.
+spark(taken(X, Y, G), burst, X, Y, "", 0) :- game:event(taken(X, Y, G)).
+spark(taken(X, Y, G), float, X, Y, T, 0) :- game:event(taken(X, Y, G)), atomics_to_string(["+", G], T).
+spark(lost(K, X, Y), burst, X, Y, "", 0) :- game:event(lost(K, X, Y)).
+spark(lost(K, X, Y), float, X, Y, T, 0) :- game:event(lost(K, X, Y)), atomics_to_string([K, " lost"], T).
+spark(wound(X, Y), burst, X, Y, "", 0) :- game:event(wound(X, Y)).
+spark(wound(X, Y), float, X, Y, "−1 life", 0) :- game:event(wound(X, Y)).
+spark(wound(X, Y), shake, X, Y, "", 0) :- game:event(wound(X, Y)).
+spark(promoted(X, Y), float, X, Y, "promoted", 0) :- game:event(promoted(X, Y)).
+spark(reinforced(K, X, Y), float, X, Y, T, 0) :- game:event(reinforced(K, X, Y)), atomics_to_string(["+ ", K], T).
+effect(f(Key, K), K, board, PX, PY) :- fx(Key, K, X, Y, _, _), K \== float, K \== shake, PX is X + 0.5, PY is Y + 0.5.
+effect(f(Key, shake), shake, board, 0, 0) :- fx(Key, shake, _, _, _, _).
+effect(f(Key, T), float(T), board, PX, PY) :- fx(Key, float, X, Y, T, _), PX is X + 0.5, PY is Y + 0.5.
+% the clock's alarms: a piece ready again, the wave's banner gone (a step: the board says so)
+alarm(cool(P), U) :- game:cool(P, U), now(N), U > N.
+alarm(banner, U) :- game:banner(U), now(N), U > N.
+
+% ================================================================ the board
+plato_theme(plato1).   % (one bit a dot: the flow field dithered; the pieces' states are their heat)
+title("King's siege").
+subtitle(T) :- phase(play), game:lives(L), game:wave(W), game:waves(M), game:score(S), game:left(Lf),
+    aggregate_all(count, game:enemy(_, _, _), N), E is N + Lf, hearts(L, H),
+    atomics_to_string([H, " wave ", W, "/", M, " score ", S, " foes ", E], T).   % (short: the header's buttons leave it ~30 characters in a small window)
+hearts(L, H) :- game:lives(L), findall("♥", (game:lives(L1), between(1, L1, _)), A), M is max(0, 3 - L),
+    findall("♡", (game:lives(L2), M2 is max(0, 3 - L2), between(1, M2, _)), B), atomic_list_concat(A, X), atomic_list_concat(B, Y),
+    atomics_to_string([X, Y], H), M >= 0.
+status("click a piece, a square · G threats · F flow · H hint · space pause · R restart").   % (short: a small window cut it off)
+region(board, 0, 0, N, N) :- game:size(N).
+point_size(board, 1).
+tween(160).
+size_less(M) :- game:size(N), M is N - 1.
+line(board, lattice, I, 0, I, N) :- game:size(N), size_less(M), between(1, M, I).
+line(board, lattice, 0, I, N, I) :- game:size(N), size_less(M), between(1, M, I).
+style(lattice, tone, faint).  style(lattice, width, 0.6).  style(lattice, glow, false).
+box(board, frame, 0, 0, N, N) :- game:size(N).
+style(frame, tone, dim).  style(frame, width, 0.8).
+% the rocks: ground, quiet - a figure in plain segments, dim, still, under all else
+node(board, rock(X, Y), PX, PY) :- game:rock(X, Y), PX is X + 0.5, PY is Y + 0.5.
+glyph(rock(X, Y), ch_rock) :- game:rock(X, Y).
+size(rock(X, Y), 0.78) :- game:rock(X, Y).
+fig_look(rock(X, Y), glow) :- game:rock(X, Y).
+style(rock(X, Y), tone, dim) :- game:rock(X, Y).
+style(rock(X, Y), fig_flicker, 0) :- game:rock(X, Y).
+style(rock(X, Y), z, -1) :- game:rock(X, Y).
+% (a square something stands on: no cross, dots or arrow under its figure - its ground clear)
+occupied(X, Y) :- game:piece(_, _, X, Y).
+occupied(X, Y) :- game:enemy(_, X, Y).
+occupied(X, Y) :- game:rock(X, Y).
+% the squares your pieces threaten: a small cross
+line(board, guardx, A, Y1, B, Y1) :- on(guard), game:guarded(X, Y), \+ occupied(X, Y),
+    A is X + 0.41, B is X + 0.59, Y1 is Y + 0.5.
+line(board, guardx, X1, A, X1, B) :- on(guard), game:guarded(X, Y), \+ occupied(X, Y),
+    A is Y + 0.41, B is Y + 0.59, X1 is X + 0.5.
+style(guardx, tone, mid).  style(guardx, width, 0.5).  style(guardx, glow, false).
+% the swarm's flow field: near the king more dots lit, an arrow to each square's cheapest neighbour
+% (in one bit a value is the share of dots lit: at most a third, by the king, none far off - the
+% arrows must read on it)
+cells(board, flow, X, Y, V) :- on(flow), game:dist(X, Y, D), \+ occupied(X, Y), V is max(0.0, 0.6 - D * 0.045).
+style(flow, alpha, 0.55).
+:- table best_step(_, _, min).
+best_step(X, Y, Q) :- on(flow), game:dist(X, Y, D), D > 0, \+ occupied(X, Y), game:dist(X2, Y2, D2), D2 < D,
+    abs(X2 - X) =< 1, abs(Y2 - Y) =< 1, Q is D2 * 1024 + (X2 - X + 1) * 4 + (Y2 - Y + 1).
+line(board, flowarrow, A, B, C, D) :- best_step(X, Y, Q), DX is (Q mod 1024) // 4 - 1, DY is Q mod 4 - 1,
+    L is 0.26 / sqrt(DX * DX + DY * DY), A is X + 0.5 - DX * L, B is Y + 0.5 - DY * L, C is X + 0.5 + DX * L, D is Y + 0.5 + DY * L.
+arrow(flowarrow).  style(flowarrow, tone, line).  style(flowarrow, width, 0.5).  style(flowarrow, glow, false).
+% where the next enemies come from: their squares, framed
+next_spawns(K) :- playing, game:left(L), L > 0, game:wave(W), K is min(L, 1 + W // 2).
+spawn_rank(X, Y, R) :- game:spawn(X, Y, Q), aggregate_all(count, (game:spawn(_, _, Q2), Q2 < Q), R).
+box(board, spawn, A, B, C, D) :- next_spawns(K), spawn_rank(X, Y, R), R < K, A is X + 0.12, B is Y + 0.12, C is X + 0.88, D is Y + 0.88.
+style(spawn, tone, mid).  style(spawn, dash, [1.5, 3]).  style(spawn, width, 0.6).
+% the selected piece: beams along its rays, arcs for a knight's jumps, its targets
+at_sel(P, X, Y) :- sel(P), game:piece(P, _, X, Y).
+ray_far(DX, DY, M) :- at_sel(P, PX, PY), game:ray(P, _, _, DX, DY),
+    aggregate_all(max(D), (game:ray(P, X, Y, DX, DY), D is abs(X - PX) + abs(Y - PY)), M).
+line(board, beam, A, B, C, D) :- at_sel(P, PX, PY), ray_far(DX, DY, M), game:ray(P, X, Y, DX, DY), M =:= abs(X - PX) + abs(Y - PY),
+    A is PX + 0.5, B is PY + 0.5, C is X + 0.5, D is Y + 0.5.
+style(beam, tone, line).  style(beam, dash, [1, 3]).  style(beam, width, 0.5).
+curve(board, jump, A, B, C, D, 0.6) :- at_sel(P, PX, PY), game:piece(P, knight, _, _), game:move(P, X, Y),
+    A is PX + 0.5, B is PY + 0.5, C is X + 0.5, D is Y + 0.5.
+style(jump, tone, line).  style(jump, width, 0.5).
+arc(board, target, A, B, 0.38, 0, 359.9) :- sel(P), game:takes(P, X, Y), A is X + 0.5, B is Y + 0.5.
+style(target, tone, hot).  style(target, width, 0.8).
+box(board, dot, A, B, C, D) :- sel(P), game:move(P, X, Y), \+ game:takes(P, X, Y), A is X + 0.42, B is Y + 0.42, C is X + 0.58, D is Y + 0.58.
+style(dot, tone, hot).  style(dot, fill, hot).  style(dot, fill_alpha, 1).   % (a lit square, not a tint)
+% the hint: the take of the enemy nearest the king
+line(board, hint, A, B, C, D) :- on(hint), game:advice(Q), P is Q // 1024 mod 1024, X is Q // 32 mod 32, Y is Q mod 32,
+    game:piece(P, _, PX, PY), A is PX + 0.5, B is PY + 0.5, C is X + 0.5, D is Y + 0.5.
+arrow(hint).  style(hint, tone, hot).  style(hint, dash, [3, 2.5]).  style(hint, width, 0.9).
+% the swarm: enemies that touch are linked, frenzied swarms brighter; each a figure in a foe's
+% crimson metal, a frenzied swarm's hotter, claws up, its legs scrabbling (a loop)
+big(E) :- game:fast(E).
+line(board, link(B), X1, Y1, X2, Y2) :- game:touch(E, F), E < F, game:enemy(E, A1, B1), game:enemy(F, A2, B2), frenzy(E, B),
+    X1 is A1 + 0.5, Y1 is B1 + 0.5, X2 is A2 + 0.5, Y2 is B2 + 0.5.
+frenzy(E, yes) :- big(E).
+frenzy(E, no) :- game:enemy(E, _, _), \+ big(E).
+style(link(yes), tone, line).  style(link(yes), width, 0.8).
+style(link(no), tone, dim).  style(link(no), width, 0.5).
+node(board, e(E), PX, PY) :- game:enemy(E, X, Y), PX is X + 0.5, PY is Y + 0.5.
+glyph(e(E), ch_foe) :- game:enemy(E, _, _), \+ big(E).
+glyph(e(E), ch_frenzy) :- big(E).
+size(e(E), 0.7) :- game:enemy(E, _, _).
+style(e(E), fig_foe, 1) :- game:enemy(E, _, _).
+style(e(E), fig_heat, 1.35) :- big(E).
+style(e(E), fig_loop, life) :- big(E).
+arc(board, check, A, B, 0.42, 0, 359.9) :- game:check(E), game:enemy(E, X, Y), A is X + 0.5, B is Y + 0.5.
+style(check, tone, hi).  style(check, dash, [1.5, 1.5]).  style(check, width, 0.5).
+% your pieces: a figure in a ring, its metal's heat its state - selected white-hot, the king
+% hotter, cooling down a dull red - with the cool-down running out round it
+node(board, p(P), PX, PY) :- game:piece(P, _, X, Y), PX is X + 0.5, PY is Y + 0.5.
+glyph(p(P), F) :- game:piece(P, K, _, _), piece_fig(K, F).
+piece_fig(king, ch_king). piece_fig(queen, ch_queen). piece_fig(rook, ch_rook).
+piece_fig(bishop, ch_bishop). piece_fig(knight, ch_knight). piece_fig(pawn, ch_pawn).
+size(p(P), 0.74) :- game:piece(P, _, _, _).
+heat(P, 1.5) :- sel(P).
+heat(P, 1.15) :- game:piece(P, king, _, _), \+ sel(P).
+heat(P, 0.5) :- game:piece(P, K, _, _), K \== king, \+ sel(P), \+ game:ready(P).
+heat(P, 1.0) :- game:piece(P, K, _, _), K \== king, \+ sel(P), game:ready(P).
+style(p(P), fig_heat, H) :- heat(P, H).
+arc(board, ring(T), A, B, 0.42, 0, 359.9) :- game:piece(P, _, X, Y), ring(P, T), A is X + 0.5, B is Y + 0.5.
+ring(P, sel) :- sel(P).
+ring(P, king) :- game:piece(P, king, _, _), \+ sel(P).
+ring(P, plain) :- game:piece(P, K, _, _), K \== king, \+ sel(P).
+style(ring(sel), tone, hot).  style(ring(sel), width, 0.9).
+style(ring(king), tone, line).  style(ring(king), width, 0.5).
+style(ring(plain), tone, dim).  style(ring(plain), width, 0.5).
+countdown(p(P), T0, U) :- game:cool(P, U), now(N), U > N, game:piece(P, K, _, _), game:cool_ms(K, C), T0 is U - C.
+pulse(p(P)) :- game:piece(P, king, _, _), game:check(_).
+
+% ================================================================ the bar, the cards
+panel(bar, "", 1) :- phase(play).  bar(bar).
+button(bar, 1, I, T, L) :- phase(play), toggle(T, _, L), tnum(T, I).
+tnum(guard, 1). tnum(flow, 2). tnum(hint, 3). tnum(paused, 4).
+button_note(bar, T, K) :- toggle(T, K, _).
+on(bar, T) :- on(T).
+button(bar, 1, 9, restart, "restart") :- phase(play).
+button_note(bar, restart, "r").
+panel(card, "King's siege", 0) :- phase(title).
+span(card, 1, 1, plain, "Swarms close in on your king. Your pieces move as in chess, each with a cool-down.") :- phase(title).
+span(card, 2, 1, plain, "Take the enemies before they reach him. Every rule is Datalog (siege.lp).") :- phase(title).
+button(card, 9, 1, begin, "Begin") :- phase(title).
+panel(card, "The king has fallen", 0) :- phase(play), game:over(fallen).
+panel(card, "The siege is broken", 0) :- phase(play), game:over(won).
+span(card, 1, 1, plain, T) :- phase(play), game:over(_), game:wave(W), game:score(S), atomics_to_string(["wave ", W, ", score ", S], T).
+button(card, 9, 1, again, "Play again") :- phase(play), game:over(_).
+card(card).
+panel(banner, T, 0) :- phase(play), game:banner_on, game:wave(W), atomics_to_string(["Wave ", W], T).
+card(banner).
+panel(pause, "Paused", 0) :- phase(play), on(paused).
+span(pause, 1, 1, note, "space: on") :- on(paused).
+card(pause).

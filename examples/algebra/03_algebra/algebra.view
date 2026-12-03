@@ -1,0 +1,746 @@
+% algebra.view - the page of 03_algebra.lp: a structure or some operations, and what their clone
+% satisfies. The view includes the program for its catalogue and its theory (what follows from
+% what is found); the work - closures and searches - runs beside it, in a second engine of the
+% same program (work), one task at a time, cheap ones first, each under the page's time limit
+% (time_limit/2: a run past it is cut, and timed_out/2 says so). What it finds is kept in the
+% view's state (result/3) and the diagram fills in as it comes. For d = 2, Post's lattice
+% (02_post.lp, beside as post) names the clone.
+:- include('03_algebra.lp').
+:- program(work, '03_algebra.lp', [], []).
+:- program(post, '../02_post/02_post.lp', [], []).
+
+% ================================================================ the state
+% The structure is kept apart from any domain: srel(I, K) and stup(I, T), a K-ary relation and its
+% tuples (T: base-4 digits, coordinate j digit j); sop(I, N) and sval(I, A, V), an N-ary operation
+% and its value on the arguments A (base-4 digits too); vmode(M): relations (rel) or operations
+% (ops). The domain is the input's - one more than the largest value of the relations, or the
+% domain the operations' tables cover - and given(Mode, D, Ms), the program's input, follows it
+% (want/3); xrel/2, xtup/2, xop/2, xval/3 are the structure in the program's codes (base D).
+vmode(rel).
+srel(1, 2).
+stup(1, 1). stup(1, 2). stup(1, 4). stup(1, 6). stup(1, 8). stup(1, 9).   % (K3: x ≠ y)
+given(rel, 3, 1995).
+:- state sop/2, sval/3, result/3, warn/1.
+chosen(k3).          % the preset shown (until the structure is edited)
+ver(1).              % the structure's version: an edit makes a new one, and the results go
+pos(52).             % the time slider's place: the limit is 100 ms * 10^(pos/40)
+emode(grid).         % the editor: a grid of cells (grid) or the structure written out (text)
+earity(2).           % (the grid: an arity, a size, and the tuples (codes) or values (args code -> value))
+esize(3).
+:- state ebit/1, eval/2.
+:- state sel/1, running/2, info/2, wit/4, took/2, known/3, bgen/2.
+% running(T, T0): the task the worker has, since the page's time T0; info(Key, X): what the unary
+% part, subuniverses and congruences tasks found; wit(C, S, A, V): a witness's table; took(T, Ms)
+jpos(K, J) :- between(1, 4, K), K1 is K - 1, between(0, K1, J).
+% the domain: from the relations' values, or the operations' tables (all on one domain)
+sdig(V) :- vmode(rel), stup(I, T), srel(I, K), jpos(K, J), V is (T // 4 ^ J) mod 4.
+opdom(I, Df) :- sop(I, N), aggregate_all(count, sval(I, _, _), E), between(2, 4, Df), Df ^ N =:= E.
+:- table dcalc(max).
+dcalc(D) :- sdig(V), D is max(2, V + 1).
+dcalc(2) :- vmode(rel), \+ srel(_, _).
+dcalc(D) :- vmode(ops), opdom(_, D).
+dcalc(2) :- vmode(ops), \+ sop(_, _).
+want(M, D, Ms) :- vmode(M), dcalc(D), pos(P), ms_of(P, Ms).
+add given(M, D, Ms) :- want(M, D, Ms), \+ given(M, D, Ms).
+del given(M, D, Ms) :- given(M, D, Ms), \+ want(M, D, Ms).
+xrel(I, K) :- srel(I, K).
+xtup(I, C) :- stup(I, T), srel(I, K), dom_now(D), aggregate_all(sum(W), (jpos(K, J), W is ((T // 4 ^ J) mod 4) * D ^ J), C).
+xop(I, N) :- sop(I, N).
+xval(I, C, V) :- sval(I, A, V), sop(I, N), dom_now(D), aggregate_all(sum(W), (jpos(N, J), W is ((A // 4 ^ J) mod 4) * D ^ J), C).
+
+% ================================================================ the presets
+% preset(Id, Name, Mode, D); prel(Id, I, K, Code); pop(Id, I, N, Code, V)
+preset(k3, "K3: x ≠ y on 3 (3-colouring)", rel, 3).
+preset(le3, "x ≤ y on 3", rel, 3).
+preset(c3, "a directed 3-cycle", rel, 3).
+preset(lin3, "x + y + z = 1 mod 3 (linear equations)", rel, 3).
+preset(sat2, "2-SAT: x ∨ y, ¬x ∨ ¬y, x → y", rel, 2).
+preset(horn, "Horn: x ∧ y → z", rel, 2).
+preset(xor, "x ⊕ y ⊕ z = 0", rel, 2).
+preset(one3, "1-in-3", rel, 2).
+preset(nae, "not-all-equal", rel, 2).
+preset(k4, "K4: x ≠ y on 4", rel, 4).
+preset(lt4, "x < y on 4", rel, 4).
+preset(mn3, "min on 3 (a semilattice)", ops, 3).
+preset(med3, "median on 3 (majority)", ops, 3).
+preset(aff3, "x − y + z mod 3 (affine)", ops, 3).
+preset(rps, "rock, paper, scissors", ops, 3).
+preset(disc3, "the discriminator on 3", ops, 3).
+preset(mul3, "x·y + 1 mod 3", ops, 3).
+preset(maj2, "Boolean majority", ops, 2).
+preset(imp2, "x → y", ops, 2).
+preset(lat4, "min and max on 4", ops, 4).
+porder(P, O) :- preset(P, _, _, _), aggregate_all(count, (preset(Q, _, _, _), Q @< P), O0), prank(P, R), O is R * 100 + O0.
+prank(P, 0) :- preset(P, _, rel, _).
+prank(P, 1) :- preset(P, _, ops, _).
+v3(X) :- between(0, 2, X).
+v4(X) :- between(0, 3, X).
+bit(X) :- between(0, 1, X).
+prel(k3, 1, 2, C) :- v3(A), v3(B), A =\= B, C is A + 3 * B.
+prel(le3, 1, 2, C) :- v3(A), v3(B), A =< B, C is A + 3 * B.
+prel(c3, 1, 2, 3). prel(c3, 1, 2, 7). prel(c3, 1, 2, 2).
+prel(lin3, 1, 3, C) :- v3(A), v3(B), E is (4 - A - B) mod 3, C is A + 3 * B + 9 * E.   % (no constant tuple: a core)
+prel(sat2, 1, 2, C) :- bit(A), bit(B), A + B > 0, C is A + 2 * B.
+prel(sat2, 2, 2, C) :- bit(A), bit(B), A + B < 2, C is A + 2 * B.
+prel(sat2, 3, 2, C) :- bit(A), bit(B), A =< B, C is A + 2 * B.
+prel(horn, 1, 3, C) :- between(0, 7, C), C =\= 3.
+prel(xor, 1, 3, C) :- between(0, 7, C), A is C /\ 1, B is (C >> 1) /\ 1, E is C >> 2, (A + B + E) mod 2 =:= 0.
+prel(one3, 1, 3, 1). prel(one3, 1, 3, 2). prel(one3, 1, 3, 4).
+prel(nae, 1, 3, C) :- between(1, 6, C).
+prel(k4, 1, 2, C) :- v4(A), v4(B), A =\= B, C is A + 4 * B.
+prel(lt4, 1, 2, C) :- v4(A), v4(B), A < B, C is A + 4 * B.
+pop(mn3, 1, 2, C, V) :- v3(X), v3(Y), C is X + 3 * Y, V is min(X, Y).
+pop(med3, 1, 3, C, V) :- v3(X), v3(Y), v3(Z), C is X + 3 * Y + 9 * Z, V is X + Y + Z - max(X, max(Y, Z)) - min(X, min(Y, Z)).
+pop(aff3, 1, 3, C, V) :- v3(X), v3(Y), v3(Z), C is X + 3 * Y + 9 * Z, V is (X - Y + Z + 3) mod 3.
+pop(rps, 1, 2, C, V) :- v3(X), v3(Y), C is X + 3 * Y, rps(X, Y, V).
+rps(X, X, X) :- v3(X).
+rps(X, Y, V) :- v3(X), v3(Y), X =\= Y, beats(X, Y, V).
+beats(0, 1, 0). beats(1, 0, 0). beats(1, 2, 1). beats(2, 1, 1). beats(2, 0, 2). beats(0, 2, 2).
+pop(disc3, 1, 3, C, Z) :- v3(X), v3(Z), C is X + 3 * X + 9 * Z.
+pop(disc3, 1, 3, C, X) :- v3(X), v3(Y), v3(Z), X =\= Y, C is X + 3 * Y + 9 * Z.
+pop(mul3, 1, 2, C, V) :- v3(X), v3(Y), C is X + 3 * Y, V is (X * Y + 1) mod 3.
+pop(maj2, 1, 3, C, V) :- between(0, 7, C), V is ((C /\ 1) + ((C >> 1) /\ 1) + (C >> 2)) // 2.
+pop(imp2, 1, 2, C, V) :- between(0, 3, C), A is C /\ 1, B is C >> 1, V is max(1 - A, B).
+pop(lat4, 1, 2, C, V) :- v4(X), v4(Y), C is X + 4 * Y, V is min(X, Y).
+pop(lat4, 2, 2, C, V) :- v4(X), v4(Y), C is X + 4 * Y, V is max(X, Y).
+
+% ================================================================ what you do
+key(escape).
+pick(P) :- chose(presets, P), preset(P, _, _, _).
+mode_ev(M) :- clicked(tools, mode(M)).
+mode_ev(M) :- pick(P), preset(P, _, M, _).
+add vmode(M) :- mode_ev(M).
+del vmode(M) :- mode_ev(_), vmode(M).
+mode_now(M) :- given(M, _, _).
+dom_now(D) :- given(_, D, _).
+limit(Ms) :- given(_, _, Ms).
+ms_of(P, Ms) :- between(0, 100, P), Ms is floor(100 * 10 ^ (P / 40)).
+add pos(P) :- slid(tools, time, P).
+del pos(Q) :- slid(tools, time, _), pos(Q).
+% a preset, or CLEAR: the structure starts afresh
+clear_all :- pick(_).
+clear_all :- clicked(gamma, clear).
+del srel(I, K) :- clear_all, srel(I, K).
+del stup(I, T) :- clear_all, stup(I, T).
+del sop(I, N) :- clear_all, sop(I, N).
+del sval(I, A, V) :- clear_all, sval(I, A, V).
+add srel(I, K) :- pick(P), prel(P, I, K, _).
+add stup(I, T) :- pick(P), prel(P, I, K, C), preset(P, _, _, D), aggregate_all(sum(W), (jpos(K, J), W is ((C // D ^ J) mod D) * 4 ^ J), T).
+add sop(I, N) :- pick(P), pop(P, I, N, _, _).
+add sval(I, A, V) :- pick(P), pop(P, I, N, C, V), preset(P, _, _, D), aggregate_all(sum(W), (jpos(N, J), W is ((C // D ^ J) mod D) * 4 ^ J), A).
+add esize(D) :- pick(P), preset(P, _, _, D).
+del esize(S) :- pick(_), esize(S).
+add chosen(P) :- pick(P).
+del chosen(P) :- chosen(P), edited.
+del chosen(P) :- chosen(P), pick(_).
+next_id(I) :- aggregate_all(max(J), (srel(J, _) ; sop(J, _)), M), I is M + 1.
+next_id(1) :- \+ srel(_, _), \+ sop(_, _).
+% the editor's two forms, swapped by a button
+add emode(text) :- clicked(edit, swap), emode(grid).
+add emode(grid) :- clicked(edit, swap), emode(text).
+del emode(M) :- clicked(edit, swap), emode(M).
+% the grid: a size and an arity, then tuples (a relation) or values (an operation), then ADD
+add earity(K) :- clicked(edit, arity(K)).
+del earity(K) :- clicked(edit, arity(_)), earity(K).
+add esize(S) :- clicked(edit, size(S)).
+del esize(S) :- clicked(edit, size(_)), esize(S).
+regrid :- clicked(edit, arity(_)).
+regrid :- clicked(edit, size(_)).
+regrid :- clear_all.
+del ebit(T) :- regrid, ebit(T).
+del eval(A, V) :- regrid, eval(A, V).
+add ebit(T) :- clicked(edit, t(T)), \+ ebit(T).
+del ebit(T) :- clicked(edit, t(T)), ebit(T).
+add eval(A, V1) :- clicked(edit, a(A)), esize(D), cur_val(A, V), V1 is (V + 1) mod D.
+del eval(A, V) :- clicked(edit, a(A)), eval(A, V).
+cur_val(A, V) :- eval(A, V).
+cur_val(A, 0) :- earity(K), esize(D), M is D ^ K - 1, between(0, M, A), \+ eval(A, _).
+% (an operation must be on the domain of the others: a table on another one is refused)
+ops_dom(Df) :- opdom(_, Df).
+grid_clash :- clicked(edit, add), mode_now(ops), esize(S), ops_dom(Df), Df =\= S.
+grid_rel :- clicked(edit, add), mode_now(rel), ebit(_).
+grid_ops :- clicked(edit, add), mode_now(ops), \+ grid_clash.
+add srel(I, K) :- grid_rel, next_id(I), earity(K).
+add stup(I, T) :- grid_rel, next_id(I), ebit(C), earity(K), esize(D), aggregate_all(sum(W), (jpos(K, J), W is ((C // D ^ J) mod D) * 4 ^ J), T).
+add sop(I, K) :- grid_ops, next_id(I), earity(K).
+add sval(I, A, V) :- grid_ops, next_id(I), cur_val(C, V), earity(K), esize(D), aggregate_all(sum(W), (jpos(K, J), W is ((C // D ^ J) mod D) * 4 ^ J), A).
+del ebit(T) :- grid_rel, ebit(T).
+del eval(A, V) :- grid_ops, eval(A, V).
+add warn(T) :- grid_clash, ops_dom(Df), D1 is Df - 1, atomics_to_string(["F's operations are on {0..", D1, "}: CLEAR first for another domain"], T).
+% the text: {001, 010, 100} (a relation, a tuple its digits) or {00->0, 01->1, 10->1, 11->0} (an
+% operation, its value on each argument tuple; total on the domain its digits make)
+tpart(P) :- typed(edit, txt, S), split_string(S, ",", "{} \t\n", Ps), member(P, Ps), string_length(P, L), L > 0.
+tch(P, I, V) :- mode_now(rel), tpart(P), string_length(P, L), between(1, L, I), string_code(I, P, C), V is C - 48.
+tbad(P) :- tch(P, _, V), V < 0.
+tbad(P) :- tch(P, _, V), V > 3.
+tlen(L) :- mode_now(rel), tpart(P), string_length(P, L).
+tmixed :- tlen(A), tlen(B), A < B.
+tlong :- tlen(L), L > 4.
+trel_ok :- mode_now(rel), tpart(_), \+ tbad(_), \+ tmixed, \+ tlong.
+add srel(I, K) :- trel_ok, next_id(I), tlen(K).
+add stup(I, T) :- trel_ok, next_id(I), tpart(P), aggregate_all(sum(W), (tch(P, J1, V), W is V * 4 ^ (J1 - 1)), T).
+twarn("write each tuple as its digits 0..3: {001, 010, 100}") :- mode_now(rel), tbad(_).
+twarn("the tuples have different lengths") :- tmixed.
+twarn("a relation of arity 4 at most") :- tlong.
+tmap(P, A, V) :- mode_now(ops), tpart(P), split_string(P, "-", "> ", L), L = [A, V].
+tunmapped :- mode_now(ops), tpart(P), \+ tmap(P, _, _).
+tach(A, I, X) :- tmap(_, A, _), string_length(A, L), between(1, L, I), string_code(I, A, C), X is C - 48.
+tvch(V, X) :- tmap(_, _, V), string_length(V, 1), string_code(1, V, C), X is C - 48.
+tvbad :- tmap(_, _, V), \+ tvch(V, _).
+tdig(X) :- tach(_, _, X).
+tdig(X) :- tvch(_, X).
+tbaddig :- tdig(X), X < 0.
+tbaddig :- tdig(X), X > 3.
+:- table tmaxd(max).
+tmaxd(X) :- tdig(X).
+tdf(D) :- tmaxd(X), D is max(2, X + 1).
+tar(N) :- tmap(_, A, _), string_length(A, N).
+tmixar :- tar(A), tar(B), A < B.
+targ(A) :- tmap(_, A, _).
+targ4(A, T) :- targ(A), aggregate_all(sum(W), (tach(A, I, X), W is X * 4 ^ (I - 1)), T).
+tval(A, X) :- tmap(_, A, V), tvch(V, X).
+ttwo :- tval(A, X), tval(A, Y), X =\= Y.
+tcount(K) :- mode_now(ops), tpart(_), aggregate_all(count, targ(_), K).
+tpartial :- tdf(D), tar(N), tcount(K), K =\= D ^ N.
+tclash :- tdf(D), ops_dom(Df), Df =\= D.
+tops_bad :- tunmapped.
+tops_bad :- tvbad.
+tops_bad :- tbaddig.
+tops_bad :- tmixar.
+tops_bad :- ttwo.
+tops_bad :- tpartial.
+tops_bad :- tclash.
+tops_ok :- mode_now(ops), tpart(_), \+ tops_bad.
+add sop(I, N) :- tops_ok, next_id(I), tar(N).
+add sval(I, T, X) :- tops_ok, next_id(I), tval(A, X), targ4(A, T).
+twarn("write an operation as {00->0, 01->1, 10->1, 11->0}") :- tunmapped.
+twarn("write an operation as {00->0, 01->1, 10->1, 11->0}") :- tvbad.
+twarn("values are the digits 0..3") :- tbaddig.
+twarn("the argument tuples have different lengths") :- tmixar.
+twarn("not a function: some arguments have two values") :- ttwo.
+twarn(T) :- tpartial, \+ tunmapped, \+ tvbad, \+ tmixar, tdf(D), tar(N), tcount(K), D1 is D - 1, M is D ^ N,
+    atomics_to_string(["not total: on {0..", D1, "} it needs all ", M, " argument tuples, it has ", K], T).
+twarn(T) :- tclash, ops_dom(Df), D1 is Df - 1, atomics_to_string(["F's operations are on {0..", D1, "}: CLEAR first for another domain"], T).
+add warn(T) :- twarn(T).
+del warn(W) :- warn(W), clicked(_, _).
+del warn(W) :- warn(W), typed(_, _, _).
+del warn(W) :- warn(W), chose(_, _).
+% a relation or operation clicked in the list: gone
+del srel(I, K) :- clicked(gamma, r(I)), srel(I, K).
+del stup(I, T) :- clicked(gamma, r(I)), stup(I, T).
+del sop(I, N) :- clicked(gamma, r(I)), sop(I, N).
+del sval(I, A, V) :- clicked(gamma, r(I)), sval(I, A, V).
+edited :- grid_rel.
+edited :- grid_ops.
+edited :- trel_ok.
+edited :- tops_ok.
+edited :- clicked(gamma, r(_)).
+edited :- clicked(gamma, clear).
+edited :- mode_ev(_), \+ pick(_).
+% a new version: the results go, and the tasks start again
+bump :- edited.
+bump :- pick(_).
+bump :- mode_ev(_).
+add ver(V1) :- bump, ver(V), V1 is V + 1.
+del ver(V) :- bump, ver(V).
+del result(T, S, M) :- bump, result(T, S, M).
+del info(K, X) :- bump, info(K, X).
+del wit(C, S, A, V) :- bump, wit(C, S, A, V).
+del took(T, Ms) :- bump, took(T, Ms).
+del bgen(V, C) :- bump, bgen(V, C).
+del running(T, T0) :- bump, running(T, T0).
+del sel(P) :- bump, mode_ev(_), sel(P).
+% a longer limit than a task timed out under: it is tried again (a shorter: what is done stays)
+del result(T, S, L) :- result(T, S, L), cut_status(S), limit(Ms), Ms > L.
+cut_status(timeout). cut_status(too_large).
+% a node touched
+add sel(P) :- clicked(node, P), prop(P, _, _, _).
+del sel(Q) :- clicked(node, _), sel(Q).
+del sel(Q) :- pressed(escape), sel(Q).
+
+% ================================================================ the tasks, one at a time
+done_t(T) :- result(T, _, _).
+% next: the first task of the plan not done, and not settled already by what is known
+open_for(T) :- tests(T, P), \+ decided(P).
+open_for(T) :- decides(T, P), \+ decided(P).
+skip(T) :- mode_now(M), plan(M, T, _), T = cond(_), \+ open_for(T), \+ measures(T).
+skip(T) :- measures(T), tests(T, P), fails(P).
+decided(P) :- holds(P).
+decided(P) :- fails(P).
+measures(cond(cd)). measures(cond(cm)). measures(cond(nperm)).
+skip(cond(nu(K))) :- holds(nu), least(nu, J), plan(_, cond(nu(K)), _), J < K.
+skip(cond(nu(K))) :- fails(nu), plan(_, cond(nu(K)), _).
+skip(cond(edge(K))) :- holds(fewsub), plan(_, cond(edge(K)), _).
+skip(cond(edge(K))) :- fails(fewsub), plan(_, cond(edge(K)), _).
+skip(cond(hm(N))) :- decided(nperm), plan(_, cond(hm(N)), _).
+skip(cond(jonsson(N))) :- decided(cd), plan(_, cond(jonsson(N)), _).
+skip(cond(gumm(N))) :- decided(cm), plan(_, cond(gumm(N)), _).
+skip(spec(3)) :- dom_now(4).
+skip(base(K)) :- plan(rel, base(K), _), K > 0, K1 is K - 1, \+ result(base(K1), next, _).
+skip(spec(3)) :- mode_now(ops), dom_now(3), fail.
+empty_structure :- mode_now(rel), \+ xrel(_, _).
+empty_structure :- mode_now(ops), \+ xop(_, _).
+pending(T, K) :- mode_now(M), plan(M, T, K), \+ done_t(T), \+ skip(T), \+ empty_structure.
+:- table first_rank(min).
+first_rank(K) :- pending(_, K).
+next_task(T) :- first_rank(K), pending(T, K).
+busy :- running(_, _).
+timer(jobs, 40) :- next_task(_).
+timer(jobs, 40) :- busy.
+add running(T, T0) :- ticked(jobs), \+ busy, next_task(T), now(T0).
+% the worker's answers for the running task (its version's), the timeouts it is told of
+ans(T, S, M) :- running(T, _), ver(V), work:answered(V, T, S, M).
+ans(core, S, M) :- running(unary, _), ver(V), work:answered(V, core, S, M).
+add result(T, S, M) :- ans(T, S, M), \+ cut_status(S).
+add result(T, timeout, L) :- running(T, _), timed_out(work, _), \+ ans(T, _, _), limit(L).
+add result(T, too_large, L) :- running(T, _), too_large(work), \+ ans(T, _, _), limit(L).
+add result(T, S, L) :- ans(T, S, _), cut_status(S), limit(L).
+finished(T) :- running(T, _), ans(T, _, _).
+finished(T) :- running(T, _), timed_out(work, _).
+finished(T) :- running(T, _), too_large(work).
+del running(T, T0) :- finished(T), running(T, T0).
+add took(T, Ms) :- finished(T), last_ms(work, Ms).          % (the worker's own time: last_ms/2, pdl's)
+add info(K, X) :- running(_, _), finished(_), ver(V), work:fact(V, K, X).
+add bgen(V, C) :- ans(base(_), next, C), ver(V).
+add wit(C, S, A, X) :- running(cond(C), _), finished(cond(C)), ver(V), work:witnessed(V, C, S, A, X).
+% what the worker is given
+'work:given'(M, D, Ms) :- given(M, D, Ms).
+'work:stamp'(V) :- ver(V).
+'work:task'(T) :- running(T, _).          % (between tasks: the last one stays - no run for nothing)
+'work:bgen'(V, C) :- bgen(V, C).
+'work:bgen'(0, 0) :- \+ bgen(_, _).          % (none: version 0 is never the structure's)
+'work:grel'(I, K) :- xrel(I, K).
+'work:grel'(0, 1) :- \+ xrel(_, _).          % (none given: one empty relation, never read in ops mode)
+'work:gtup'(I, C) :- xtup(I, C).
+'work:gtup'(0, 0) :- \+ xtup(_, _).
+'work:gop'(I, N) :- xop(I, N).
+'work:gop'(0, 1) :- \+ xop(_, _).
+'work:gval'(I, C, V) :- xval(I, C, V).
+'work:gval'(0, 0, 0) :- \+ xval(_, _, _).
+time_limit(work, L) :- limit(Ms), L is Ms + 200.     % (a search stops at Ms itself and answers timeout; a closure is cut)
+memory_limit(work, 2048).
+% Post's lattice, for d = 2
+'post:ask_fun'(I, N, Code) :- dom_now(2), mode_now(ops), xop(I, N), N =< 3,
+    aggregate_all(sum(W), (xval(I, X, 1), W is 1 << X), Code).
+'post:ask_rel'(I, M, T) :- dom_now(2), mode_now(rel), xrel(I, M), M =< 4, xtup(I, T).
+'post:ask_fun'(0, 1, 2) :- \+ boolean_asks.
+boolean_asks :- dom_now(2), mode_now(ops), xop(_, _).
+boolean_asks :- dom_now(2), mode_now(rel), xrel(_, _).
+post_clone(C) :- dom_now(2), mode_now(ops), boolean_asks, post:generated(C).
+post_clone(C) :- dom_now(2), mode_now(rel), boolean_asks, post:pol(asked, C).
+% what Post's lattice decides of its clone (02_post.lp's Maltsev conditions, every Boolean clone):
+% known/3, the program's input - kept while the clone is this one
+post_cond(cp, maltsev). post_cond(npermutable, nperm). post_cond(cm, cm). post_cond(cd, cd).
+post_cond(taylor, taylor). post_cond(sdmeet, sdmeet).
+post_says(P, yes) :- post_clone(C), post_cond(V, P), post:satisfies(C, V).
+post_says(P, no) :- post_clone(C), post_cond(V, P), \+ post:satisfies(C, V).
+add known(P, V, post) :- post_says(P, V), \+ known(P, V, post).
+del known(P, V, post) :- known(P, V, post), \+ post_says(P, V).
+
+% ================================================================ words
+theme(plato).
+title("THE ALGEBRA TOOLBOX").
+subtitle("a structure, or operations: what its clone satisfies, and what follows - computed by 03_algebra.lp, cheap things first").
+dom_text(D, T) :- dom_now(D), D1 is D - 1, atomics_to_string(["{0..", D1, "}"], T).
+ntasks(N) :- mode_now(M), aggregate_all(count, (plan(M, T, _), \+ basestep(T)), N).
+ndone(N) :- aggregate_all(count, result(_, _, _), N).
+nskipped(N) :- mode_now(M), aggregate_all(count, (plan(M, T, _), \+ done_t(T), skip(T), \+ basestep(T)), N).
+basestep(base(K)) :- plan(_, base(K), _).
+secs(Ms, T) :- limit(Ms), S is Ms / 1000, S < 10, X is floor(S * 10) / 10, atomics_to_string([X, " s"], T).
+secs(Ms, T) :- limit(Ms), S is Ms / 1000, S >= 10, X is floor(S), atomics_to_string([X, " s"], T).
+status(T) :- mode_now(rel), dom_text(_, DT), aggregate_all(count, xrel(_, _), R), ndone(K), nskipped(S), ntasks(N),
+    limit(Ms), secs(Ms, L),
+    atomics_to_string(["Γ: ", R, " RELATION(S) ON ", DT, " · ", K, " TASKS DONE, ", S, " SETTLED BY THEORY, OF ", N, " · LIMIT ", L, " A TASK"], T).
+status(T) :- mode_now(ops), dom_text(_, DT), aggregate_all(count, xop(_, _), R), ndone(K), nskipped(S), ntasks(N),
+    limit(Ms), secs(Ms, L),
+    atomics_to_string(["F: ", R, " OPERATION(S) ON ", DT, " · ", K, " TASKS DONE, ", S, " SETTLED BY THEORY, OF ", N, " · LIMIT ", L, " A TASK"], T).
+
+% ================================================================ the header: mode, domain, presets, time
+panel(tools, "", 0). bar(tools).
+button(tools, 1, 1, mode(rel), "Γ → Pol").
+button(tools, 1, 2, mode(ops), "F → Clo").
+button_note(tools, mode(rel), "relations").
+button_note(tools, mode(ops), "operations").
+on(tools, mode(M)) :- mode_now(M).
+tip(tools, mode(rel), "relations Γ: their polymorphism clone, and the co-clone ⟨Γ⟩").
+tip(tools, mode(ops), "operations F: the clone they generate, and its invariants").
+span(tools, 2, 1, key, "D").
+span(tools, 2, 2, strong, T) :- dom_now(D), D1 is D - 1, atomics_to_string(["{0..", D1, "}"], T).
+tip(tools, 2, "the domain, from the input: the values of the relations, the domain of the operations' tables").
+span(tools, 3, 1, key, "TIME").
+range(tools, 3, 2, time, 0, 100, P) :- pos(P).
+span(tools, 3, 3, strong, T) :- limit(Ms), secs(Ms, T).
+tip(tools, time, "how long one task may run (a closure, or a search): drag it longer and what timed out runs again").
+panel(presets, "", 1). bar(presets).
+option(presets, 1, none, "— a structure —").
+option(presets, 1, P, T) :- preset(P, N, M, D), kind_mark(M, K), atomics_to_string([K, " ", N, "  (", D, ")"], T).
+kind_mark(rel, "Γ ·"). kind_mark(ops, "F ·").
+on(presets, P) :- chosen(P).
+on(presets, none) :- \+ chosen(_).
+
+% ================================================================ the stage: the diagram of conditions
+region(lat, 0, 0, 1000, 780).
+region_order(lat, 0).
+% where each property is drawn (the strong ones high, the weak ones low)
+at(constant, 90, 50). at(semilattice, 290, 50). at(arith, 590, 50). at(minority, 880, 50).
+at(majority, 470, 160). at(maltsev, 780, 160).
+at(width1, 130, 280). at(nu, 450, 280).
+at(cd, 360, 400). at(fewsub, 640, 400). at(nperm, 900, 400).
+at(sdmeet, 230, 510). at(cm, 560, 510).
+at(qbw, 180, 620). at(taylor, 640, 620).
+at(qsiggers, 420, 720).
+node(lat, P, X, Y) :- at(P, X, Y).
+label(P, N) :- prop(P, N, _, _).
+size(P, 1.6) :- at(P, _, _).
+fill(P) :- holds(P).
+dim(P) :- fails(P).
+halo(P) :- holds(P), \+ direct(P).
+cursor(P) :- sel(P).
+pulse(P) :- running(T, _), tests(T, P), \+ decided(P).
+pulse(P) :- running(T, _), decides(T, P), \+ decided(P).
+sublabel(P, T) :- holds(P), least_text(P, T).
+sublabel(P, "follows") :- holds(P), \+ direct(P), \+ least_text(P, _).
+sublabel(P, "Post's lattice") :- known(P, _, post), \+ least_text(P, _), \+ tested_here(P).
+tested_here(P) :- result(T, yes, _), tests(T, P).
+tested_here(P) :- result(T, no, _), decides(T, P).
+sublabel(P, "timed out") :- at(P, _, _), \+ decided(P), cut(P).
+sublabel(P, T) :- at(P, _, _), \+ decided(P), \+ cut(P), upto(P, W, N), atomics_to_string(["none up to ", W, N], T).
+:- table upto(_, _, max).
+upto(nu, "arity ", K) :- result(cond(nu(K)), no, _).
+upto(fewsub, "arity ", K1) :- result(cond(edge(K)), no, _), K1 is K + 1.
+upto(nperm, "n = ", N) :- result(cond(hm(N)), no, _).
+upto(cd, "n = ", N) :- result(cond(jonsson(N)), no, _).
+upto(cm, "n = ", N) :- result(cond(gumm(N)), no, _).
+cut(P) :- result(T, timeout, _), tests(T, P).
+cut(P) :- result(T, too_large, _), tests(T, P).
+least_text(nu, T) :- least(nu, K), atomics_to_string([K, "-ary"], T).
+least_text(fewsub, T) :- least(fewsub, K), atomics_to_string([K, "-edge"], T).
+least_text(nperm, T) :- least(nperm, N), atomics_to_string([N, "-permutable"], T).
+least_text(cd, T) :- least(cd, N), atomics_to_string(["Jónsson n = ", N], T).
+least_text(cm, T) :- least(cm, N), atomics_to_string(["Gumm n = ", N], T).
+edge(P, Q) :- imp(P, Q).
+edge_style(P, Q, arrow) :- imp(P, Q).
+edge_style(P, Q, lit) :- imp(P, Q), holds(P).
+edge_style(P, Q, dotted) :- imp(P, Q), fails(Q).
+text(lat, legend1, 1000, 772, "● computed   ◉ follows   ○ open   dim: fails") .
+style(legend1, anchor, end).
+style(legend1, tone, dim).
+style(legend1, size, 13).
+
+% ================================================================ the stage: complexity and types
+region(cx, 0, 0, 600, 300).
+region_order(cx, 1).
+region_scale(cx, 0.6).   % (a region's longest side is the stage's unit: these two share a row under the diagram)
+% the classes on a line, those between the bounds lit
+cxat(trivial, 70). cxat(l, 180). cxat(nl, 290). cxat(p, 400). cxat(np, 525).
+cxname(trivial, "triv"). cxname(l, "L"). cxname(nl, "NL"). cxname(p, "P"). cxname(np, "NP-c").
+cxrank(trivial, 0). cxrank(l, 1). cxrank(nl, 2). cxrank(p, 3). cxrank(np, 4).
+text(cx, verdict, 20, 34, T) :- csp_word(W), verdict(V), atomics_to_string([W, ": ", V], T).
+text(cx, verdict, 20, 34, T) :- csp_word(W), \+ verdict(_), atomics_to_string([W, ": not known yet"], T).
+style(verdict, size, 26). style(verdict, tone, hi).
+csp_word("CSP(Γ)") :- mode_now(rel).
+csp_word("CSP(Γ ⊆ Inv F)") :- mode_now(ops).
+line(cx, axis, 20, 100, 580, 100).
+style(axis, tone, faint).
+box(cx, b(C), X0, 72, X1, 128) :- cxat(C, X), X0 is X - 48, X1 is X + 48.
+text(cx, n(C), X, 109, N) :- cxat(C, X), cxname(C, N).
+style(n(C), anchor, middle) :- cxat(C, _).
+style(n(C), size, 24) :- cxat(C, _).
+style(b(C), tone, hot) :- cxat(C, _), bound(C).
+style(b(C), fill, hot) :- cxat(C, _), bound(C).
+style(b(C), fill_alpha, 0.3) :- cxat(C, _), bound(C).
+style(n(C), tone, hot) :- cxat(C, _), bound(C).
+style(b(C), tone, mid) :- cxat(C, _), within(C), \+ bound(C).
+style(b(C), dash, [6, 5]) :- cxat(C, _), within(C), \+ bound(C).
+style(n(C), tone, mid) :- cxat(C, _), within(C), \+ bound(C).
+style(b(C), tone, faint) :- cxat(C, _), \+ within(C).
+style(n(C), tone, faint) :- cxat(C, _), \+ within(C).
+% the bounds proved: the upper (in it), the lower (hard for it); the classes between: not known
+bound(C) :- best_upper(R), cxrank(C, R).
+bound(C) :- best_lower(Q), Q < 4, cxrank(C, Q), \+ modp.
+bound(np) :- best_lower(4).
+lo(Q) :- best_lower(Q).
+lo(0) :- \+ best_lower(_).
+hi(R) :- best_upper(R).
+hi(4) :- \+ best_upper(_).
+within(C) :- cxrank(C, K), lo(Q), hi(R), Q2 is min(Q, 4), K >= min(Q2, R), K =< R.
+within(np) :- best_lower(4).
+modp :- cx(lower, modl, _, _).
+text(cx, modp, 290, 152, "Mod_p L-hard") :- modp.
+style(modp, anchor, middle). style(modp, tone, hi). style(modp, size, 18).
+% the types of the variety (Hobby, McKenzie): five squares, admitted lit, omitted crossed
+tyx(T, X) :- between(1, 5, T), X is 70 + (T - 1) * 113.
+text(cx, tyhead, 20, 196, "tame congruence types") :- types_for.
+text(cx, tyhead, 20, 196, "tame congruence types: for a core") :- noncore.
+style(tyhead, tone, dim). style(tyhead, size, 17).
+box(cx, ty(T), X0, 210, X1, 262) :- tyx(T, X), X0 is X - 50, X1 is X + 50.
+text(cx, tyn(T), X, 244, S) :- tyx(T, X), atomics_to_string([T], S).
+text(cx, tyw(T), X, 290, N) :- tyx(T, X), tname(T, N).
+style(tyn(T), anchor, middle) :- tyx(T, _).
+style(tyn(T), size, 26) :- tyx(T, _).
+style(tyw(T), anchor, middle) :- tyx(T, _).
+style(tyw(T), size, 15) :- tyx(T, _).
+style(tyw(T), tone, dim) :- tyx(T, _).
+style(ty(T), tone, hot) :- tstate(T, admitted).
+style(ty(T), fill, hot) :- tstate(T, admitted).
+style(ty(T), fill_alpha, 0.3) :- tstate(T, admitted).
+style(tyn(T), tone, hot) :- tstate(T, admitted).
+style(ty(T), tone, faint) :- tstate(T, omitted).
+style(tyn(T), tone, faint) :- tstate(T, omitted).
+style(ty(T), tone, mid) :- tstate(T, "4 or 5").
+style(ty(T), dash, [6, 4]) :- tstate(T, "4 or 5").
+style(ty(T), tone, dim) :- tyx(T, _), \+ tstate(T, _).
+style(ty(T), dash, [2, 5]) :- tyx(T, _), \+ tstate(T, _).
+style(tyn(T), tone, dim) :- tyx(T, _), \+ tstate(T, _).
+line(cx, x1(T), X0, 210, X1, 262) :- tstate(T, omitted), tyx(T, X), X0 is X - 50, X1 is X + 50.
+line(cx, x2(T), X0, 262, X1, 210) :- tstate(T, omitted), tyx(T, X), X0 is X - 50, X1 is X + 50.
+style(x1(T), tone, dim) :- tstate(T, omitted).
+style(x2(T), tone, dim) :- tstate(T, omitted).
+
+% ================================================================ the structure, drawn
+region(st, 0, 0, 400, 300).
+region_order(st, 2).
+region_scale(st, 0.4).
+% each relation (two shown) a grid of D^(K-1) x D squares, a tuple lit; each operation its table
+item(I) :- mode_now(rel), xrel(I, _).
+item(I) :- mode_now(ops), xop(I, _).
+slot(I, J) :- item(I), aggregate_all(count, (item(I2), I2 < I), J), J < 2.
+more(N) :- aggregate_all(count, item(_), K), K > 2, N is K - 2.
+text(st, more, 390, 290, T) :- more(N), atomics_to_string(["+ ", N, " more"], T).
+style(more, anchor, end). style(more, tone, dim). style(more, size, 16).
+cellw(W) :- dom_now(D), W is 52 - 8 * D.
+ix(I, X0) :- slot(I, J), X0 is 10 + J * 200.
+% a tuple (a, b): row a, column b; (a, b, c): block a, row b, column c; (a, b, c, d) on {0, 1}: four rows
+tcell(I, C, X, Y) :- mode_now(rel), xrel(I, 1), dom_now(D), M is D - 1, between(0, M, C), ix(I, X0), cellw(W), X is X0 + C * W, Y = 50.
+tcell(I, C, X, Y) :- mode_now(rel), xrel(I, 2), dom_now(D), M is D * D - 1, between(0, M, C), ix(I, X0), cellw(W),
+    A is C mod D, B is C // D, X is X0 + B * W, Y is 50 + A * W.
+tcell(I, C, X, Y) :- mode_now(rel), xrel(I, 3), dom_now(D), M is D * D * D - 1, between(0, M, C), ix(I, X0), cellw(W),
+    A is C mod D, B is (C // D) mod D, E is C // (D * D), X is X0 + E * W, Y is 50 + (A * D + B) * W * 0.5 + A * 6.
+tcell(I, C, X, Y) :- mode_now(rel), xrel(I, 4), dom_now(2), between(0, 15, C), ix(I, X0), cellw(W),
+    X is X0 + (C // 4) * W, Y is 50 + (C mod 4) * W.
+box(st, tc(I, C), X, Y, X1, Y1) :- tcell(I, C, X, Y), cellw(W), xrel(I, K), K =\= 3, X1 is X + W - 4, Y1 is Y + W - 4.
+box(st, tc(I, C), X, Y, X1, Y1) :- tcell(I, C, X, Y), cellw(W), xrel(I, 3), X1 is X + W - 4, Y1 is Y + W * 0.5 - 3.
+style(tc(I, C), tone, hot) :- tcell(I, C, _, _), xtup(I, C).
+style(tc(I, C), fill, hot) :- tcell(I, C, _, _), xtup(I, C).
+style(tc(I, C), fill_alpha, 0.6) :- tcell(I, C, _, _), xtup(I, C).
+style(tc(I, C), tone, faint) :- tcell(I, C, _, _), \+ xtup(I, C).
+text(st, rn(I), X0, 30, T) :- mode_now(rel), slot(I, _), ix(I, X0), xrel(I, K), aggregate_all(count, xtup(I, _), N),
+    atomics_to_string(["R", I, " · ", K, "-ary · ", N], T).
+style(rn(I), tone, mid) :- slot(I, _).
+style(rn(I), size, 24) :- slot(I, _).
+% an operation: its table's values as digits, unary a row, binary a square, ternary D squares
+ow(I, W) :- xop(I, N), dom_now(D), N < 3, W is 34.
+ow(I, W) :- xop(I, 3), dom_now(D), W is 52 / D.
+ocell(I, C, X, Y) :- mode_now(ops), xop(I, 1), dom_now(D), M is D - 1, between(0, M, C), ix(I, X0), ow(I, W), X is X0 + C * W, Y = 70.
+ocell(I, C, X, Y) :- mode_now(ops), xop(I, 2), dom_now(D), M is D * D - 1, between(0, M, C), ix(I, X0), ow(I, W),
+    A is C mod D, B is C // D, X is X0 + B * W, Y is 70 + A * W.
+ocell(I, C, X, Y) :- mode_now(ops), xop(I, 3), dom_now(D), M is D * D * D - 1, between(0, M, C), ix(I, X0), ow(I, W),
+    A is C mod D, B is (C // D) mod D, E is C // (D * D), X is X0 + B * W + (E mod 2) * (W * D + 14),
+    Y is 70 + A * W * 1.3 + (E // 2) * (W * D * 1.3 + 14).
+text(st, oc(I, C), X, Y, V) :- ocell(I, C, X, Y), xval(I, C, V).
+style(oc(I, C), tone, hi) :- ocell(I, C, _, _).
+style(oc(I, C), size, 30) :- ocell(I, C, _, _), \+ xop(I, 3).
+style(oc(I, C), size, 20) :- ocell(I, C, _, _), xop(I, 3).
+text(st, rn(I), X0, 30, T) :- mode_now(ops), slot(I, _), ix(I, X0), xop(I, K), atomics_to_string(["f", I, " · ", K, "-ary"], T).
+text(st, empty, 20, 150, "nothing yet: a preset (above), or BUILD one") :- empty_structure.
+style(empty, tone, dim). style(empty, size, 18).
+
+% ================================================================ panels: the property touched
+panel(prop, "PROPERTY", 2).
+span(prop, 0, 1, note, "touch a property in the diagram: what it says, how it was decided, a witness") :- \+ sel(_).
+span(prop, 1, 1, big, N) :- sel(P), prop(P, N, _, _).
+span(prop, 1, 2, key, W) :- sel(P), prop(P, _, _, K), kind_word(K, W).
+kind_word(linear, "linear identities"). kind_word(height1, "height 1: no core needed"). kind_word(special, "not identities alone").
+span(prop, 2, 1, plain, W) :- sel(P), prop(P, _, W, _).
+span(prop, 3, 1, strong, "holds") :- sel(P), holds(P), direct(P).
+span(prop, 3, 1, strong, "holds: it follows") :- sel(P), holds(P), \+ direct(P).
+span(prop, 3, 1, bad, "fails") :- sel(P), fails(P), direct(P).
+span(prop, 3, 1, bad, "fails: it follows") :- sel(P), fails(P), \+ direct(P).
+span(prop, 3, 1, note, "not decided yet") :- sel(P), \+ decided(P).
+span(prop, 3, 2, key, T) :- sel(P), least_text(P, T).
+span(prop, 4, 1, key, "decided by Post's lattice (02_post.lp, beside)") :- sel(P), known(P, _, post).
+% the tasks that test it, and how each came out
+span(prop, O, 1, plain, N) :- sel(P), ptask(P, T), mode_now(M), plan(M, T, K), O is 10 + K, task_name(T, N).
+span(prop, O, 2, Tone, W) :- sel(P), ptask(P, T), mode_now(M), plan(M, T, K), O is 10 + K, tstat(T, W, Tone).
+ptask(P, T) :- tests(T, P).
+ptask(P, T) :- decides(T, P).
+task_name(cond(C), N) :- cname(C, N).
+task_name(base(K), T) :- plan(_, base(K), _), atomics_to_string(["base: generator ", K], T).
+task_name(inv, "binary invariants"). task_name(rbase, "Pol(Γ₂) vs Clo(F)").
+task_name(unary, "the unary part"). task_name(sub, "subuniverses"). task_name(cong, "congruences").
+task_name(spec(N), T) :- plan(_, spec(N), _), atomics_to_string(["|C^(", N, ")|: the ", N, "-ary part"], T).
+tstat(T, W, ok) :- result(T, yes, _), took(T, Ms), atomics_to_string(["yes · ", Ms, " ms"], W).
+tstat(T, W, bad) :- result(T, no, _), took(T, Ms), atomics_to_string(["no · ", Ms, " ms"], W).
+tstat(T, "timed out", hot) :- result(T, timeout, _).
+tstat(T, "too large", hot) :- result(T, too_large, _).
+tstat(T, W, plain) :- result(T, count, N), took(T, Ms), atomics_to_string([N, " · ", Ms, " ms"], W).
+tstat(T, W, hot) :- result(T, capped, N), atomics_to_string(["over ", N], W).
+tstat(T, W, plain) :- result(T, done, N), took(T, Ms), atomics_to_string([N, " · ", Ms, " ms"], W).
+tstat(T, "running", cursor) :- running(T, _).
+tstat(T, "settled by theory", note) :- skip(T), \+ done_t(T), \+ running(T, _).
+tstat(T, "waiting", note) :- pending(T, _), \+ running(T, _).
+% why it follows: the implications into it (holds) or out of it (fails)
+span(prop, 100, 1, key, "because") :- sel(P), holds(P), \+ direct(P).
+link(prop, 101, Q, Q, N) :- sel(P), holds(P), \+ direct(P), imp(Q, P), holds(Q), prop(Q, N, _, _).
+span(prop, 100, 1, key, "because it would give") :- sel(P), fails(P), \+ direct(P).
+link(prop, 101, Q, Q, N) :- sel(P), fails(P), \+ direct(P), imp(P, Q), fails(Q), prop(Q, N, _, _).
+add sel(Q) :- clicked(prop, Q), prop(Q, _, _, _).
+del sel(P) :- clicked(prop, Q), prop(Q, _, _, _), sel(P).
+% a witness: the entries the identities leave free (up to 18), as f(a, b, ..) = v
+wit_cond(P, C) :- sel(P), tests(cond(C), P), wit(C, _, _, _).
+:- table first_wit(_, min).
+first_wit(P, C) :- wit_cond(P, C).
+wsym(C, S, N) :- csym(C, S, N).
+argn(C, S, A, N1) :- wit(C, S, A, _), wsym(C, S, N), N1 is N - 1.
+argstr(C, S, A, T) :- wit(C, S, A, _), findall(J - X, (spos(C, S, J), dsize(D), X is (A // D ^ J) mod D), Ps),
+    msort(Ps, Ps1), pairs_values(Ps1, Xs), atomic_list_concat(Xs, ",", T).   % (findall: distinct and sorted - by position here)
+% (the diagonal f(x, .., x) left out)
+diagx(C, S, A, X, N1) :- wit(C, S, A, _), wsym(C, S, N), dom_now(D), X is A mod D, N1 is N - 1.
+diag(C, S, A) :- diagx(C, S, A, X, N1), dom_now(D), aggregate_all(sum(W), (between(0, N1, J), W is X * D ^ J), Z), Z =:= A.
+wpos(C, S, A, K) :- wit(C, S, A, _), \+ diag(C, S, A),
+    aggregate_all(count, (wit(C, S2, A2, _), \+ diag(C, S2, A2), S2 * 10000 + A2 < S * 10000 + A), K).
+wshow(C, S, A, V) :- first_wit(P, C), sel(P), wit(C, S, A, V), wpos(C, S, A, K), K < 18.
+span(prop, 200, 1, key, T) :- first_wit(P, C), sel(P), cname(C, N), atomics_to_string(["a witness (", N, "), off the diagonal:"], T).
+span(prop, O, 1, plain, T) :- wshow(C, S, A, V), wpos(C, S, A, K), O is 201 + K, argstr(C, S, A, As), sym_letter(C, S, L),
+    atomics_to_string([L, "(", As, ") = ", V], T).
+sym_letter(C, S, L) :- csym(C, S, _), nsym(C, 1), L = "f".
+sym_letter(C, S, L) :- csym(C, S, _), nsym(C, K), K > 1, atomics_to_string(["f", S], L).
+
+% ================================================================ panels: the clone
+panel(clone, "THE CLONE", 3).
+span(clone, 1, 1, key, "unary part") :- result(unary, _, _).
+span(clone, 1, 2, plain, T) :- result(unary, count, N), mode_now(rel), atomics_to_string([N, " endomorphisms"], T).
+span(clone, 1, 2, plain, T) :- result(unary, count, N), mode_now(ops), atomics_to_string([N, " unary term operations"], T).
+span(clone, 1, 3, key, T) :- info(perms, P), info(consts, K), atomics_to_string(["(", P, " permutations, ", K, " constants)"], T).
+span(clone, 2, 1, key, "core") :- mode_now(rel), result(core, size, _).
+span(clone, 2, 2, strong, "Γ is a core") :- core.
+span(clone, 2, 2, plain, T) :- noncore, info(core, M), set_text(M, S), atomics_to_string(["not a core: its core lives on ", S], T).
+span(clone, 3, 1, key, T) :- result(spec(N), _, _), N > 0, mode_now(M), M \== none, T = "n-ary parts".
+span(clone, 3, I, plain, T) :- result(spec(N), count, K), I is N + 1, atomics_to_string(["|C^(", N, ")| = ", K], T).
+span(clone, 3, I, hot, T) :- result(spec(N), capped, K), I is N + 1, atomics_to_string(["|C^(", N, ")| > ", K], T).
+span(clone, 3, I, hot, T) :- result(spec(N), timeout, _), I is N + 1, atomics_to_string(["|C^(", N, ")|: timed out"], T).
+span(clone, 3, I, note, T) :- result(spec(N), too_large, _), I is N + 1, atomics_to_string(["|C^(", N, ")|: too large"], T).
+span(clone, 4, 1, key, "subuniverses") :- result(sub, done, _).
+span(clone, 4, 2, plain, join(" ", L)) :- result(sub, done, _), findall(S, (info(sub, U), set_text(U, S)), L).
+span(clone, 4, 2, hot, "timed out") :- result(sub, timeout, _).
+span(clone, 5, 1, key, "congruences") :- result(cong, done, _).
+span(clone, 5, 2, plain, join(" ", L)) :- result(cong, done, _), findall(S, (info(cong, P), part_text(P, S)), L).
+span(clone, 5, 3, note, "simple") :- result(cong, done, 2).
+span(clone, 6, 1, key, "Post's lattice") :- post_clone(_).
+span(clone, 6, 2, strong, N) :- post_clone(C), post:name(C, N).
+span(clone, 6, 3, plain, T) :- mode_now(rel), post_clone(C), post:coname(C, N), atomics_to_string(["⟨Γ⟩ = ", N], T).
+span(clone, 7, 1, key, "#CSP(Γ)") :- count_verdict(_).
+span(clone, 7, 2, plain, T) :- count_verdict(T).
+set_text(M, T) :- info(_, M), findall(X, (dv(X), (M >> X) /\ 1 =:= 1), Xs),
+    atomic_list_concat(Xs, ",", J), atomics_to_string(["{", J, "}"], T).
+pblock(P, B, X) :- info(cong, P), dom_now(D), D1 is D - 1, between(0, D1, X), B is (P // D ^ X) mod D.
+pstr(P, B, S) :- pblock(P, B, _), findall(X, pblock(P, B, X), Xs), atomic_list_concat(Xs, "", S).
+part_text(P, T) :- info(cong, P), findall(S, pstr(P, _, S), Bs), atomic_list_concat(Bs, "|", T).
+
+% ================================================================ panels: a base
+panel(base, "A BASE", 4).
+% relations: the binary polymorphisms found as generators, each its table (rows x, columns y)
+span(base, 0, 1, note, "relations: a generating set of Pol(Γ)'s binary part, a generator at a time; operations: the binary invariants, and the irreducible ones as a relational base") :- \+ base_line.
+base_line :- bgen(_, _).
+base_line :- result(base(_), _, _).
+base_line :- result(inv, _, _).
+base_line :- post_clone(_).
+span(base, 1, 1, key, "Pol(Γ)^(2) is generated by") :- mode_now(rel), bgen(_, _).
+gpos(C, K) :- bgen(_, C), aggregate_all(count, (bgen(_, C2), C2 < C), K).
+span(base, O, 1, strong, N) :- bgen(_, C), gpos(C, K), O is 10 + K, atomics_to_string(["g", K, ":"], N).
+span(base, O, 2, plain, T) :- bgen(_, C), gpos(C, K), O is 10 + K, table_text(C, T).
+table_text(C, T) :- bgen(_, C), findall(X - R, row_text(C, X, R), Ps), msort(Ps, Ps1), pairs_values(Ps1, Rs),
+    atomic_list_concat(Rs, " | ", T).
+row_text(C, X, R) :- bgen(_, C), dv(X), findall(Y - V, (dv(Y), dsize(D), V is (C // D ^ (X + D * Y)) mod D), Ps),
+    msort(Ps, Ps1), pairs_values(Ps1, Vs), atomic_list_concat(Vs, "", R).
+span(base, 30, 1, ok, T) :- result(base(_), done, N), result(spec(2), count, M), atomics_to_string(["these ", N, " generate all ", M, " binary polymorphisms"], T).
+span(base, 31, 1, note, "(the binary part only: a base of the whole clone may need operations of higher arity - Pol(Γ) need not even be finitely generated)") :- result(base(_), done, _).
+span(base, 30, 1, hot, "the binary part is too large to enumerate here") :- result(base(_), capped, _).
+span(base, 30, 1, hot, "timed out") :- result(base(K), timeout, _), \+ base_done, plan(_, base(K), _).
+base_done :- result(base(K), done, _), plan(_, base(K), _).
+% operations: the binary invariants and the irreducible ones
+span(base, 40, 1, key, T) :- result(inv, done, K), atomics_to_string([K, " binary invariant relations; the ∩-irreducible ones (Γ₂):"], T).
+span(base, O, 1, plain, T) :- info(irred, M), ipos(M, K), O is 41 + K, K < 12, pairs_text(M, T).
+ipos(M, K) :- info(irred, M), aggregate_all(count, (info(irred, M2), M2 < M), K).
+pairs_text(M, T) :- info(irred, M), findall(P, (dv(A), dv(B), dsize(D), (M >> (A + D * B)) /\ 1 =:= 1, atomic_list_concat([A, B], P)), Ps),
+    atomic_list_concat(Ps, " ", J), atomics_to_string(["{", J, "}"], T).
+span(base, 60, 1, ok, T) :- result(rbase, count, K), result(spec(2), count, K),
+    atomics_to_string(["|Pol(Γ₂)^(2)| = ", K, " = |Clo(F)^(2)|: Γ₂ agrees with Inv(F) up to arity 2"], T).
+span(base, 60, 1, hot, T) :- result(rbase, count, K), result(spec(2), count, J), K =\= J,
+    atomics_to_string(["|Pol(Γ₂)^(2)| = ", K, " > ", J, " = |Clo(F)^(2)|: binary relations do not suffice"], T).
+span(base, 61, 1, strong, "and F has a majority term: Γ₂ is a relational base of Clo(F) (Baker, Pixley 1975)") :-
+    result(rbase, count, K), result(spec(2), count, K), holds(majority).
+% Post's lattice, for d = 2: the clone's base and its co-clone's
+span(base, 70, 1, key, "Post's lattice:") :- post_clone(_).
+span(base, 70, 2, plain, T) :- post_clone(C), findall(F, (post:base(C, B), post:fn(B, _, F)), Fs), atomic_list_concat(Fs, ", ", J),
+    post:name(C, N), atomics_to_string([N, " = [", J, "]"], T).
+span(base, 71, 2, plain, T) :- post_clone(C), findall(R, (post:rbase(C, Q), post:rel(Q, _, R)), Rs), atomic_list_concat(Rs, ", ", J),
+    post:coname(C, N), atomics_to_string([N, " = ⟨", J, "⟩"], T).
+
+% ================================================================ panels: complexity, with sources
+panel(csp, "COMPLEXITY", 5).
+span(csp, 0, 1, note, "the bounds as they are proved, each with its source") :- \+ cx(_, _, _, _).
+span(csp, u(Why), 1, ok, T) :- cx(upper, C, Why, _), cxname2(C, N), atomics_to_string(["in ", N, ": "], T).
+span(csp, u(Why), 2, plain, Why) :- cx(upper, _, Why, _).
+span(csp, u(Why), 3, key, S) :- cx(upper, _, Why, S), S \== "".
+span(csp, v(Why), 1, bad, T) :- cx(lower, C, Why, _), cxname2(C, N), atomics_to_string([N, ": "], T).
+span(csp, v(Why), 2, plain, Why) :- cx(lower, _, Why, _).
+span(csp, v(Why), 3, key, S) :- cx(lower, _, Why, S).
+cxname2(trivial, "AC⁰"). cxname2(l, "L"). cxname2(nl, "NL"). cxname2(modl, "Mod_p L"). cxname2(p, "P"). cxname2(np, "NP-complete").
+span(csp, z, 1, note, "Γ is not a core: the hardness from types needs its core (CSP(Γ) is the core's); the quasi conditions are the core's already") :- noncore.
+
+% ================================================================ panels: the tasks
+panel(jobs, "TASKS", 6).
+span(jobs, 0, 1, note, "cheap first; each under the time limit; those settled by the theory are skipped") .
+jl(T, K) :- mode_now(M), plan(M, T, K), shown_task(T).
+shown_task(T) :- result(T, _, _).
+shown_task(T) :- running(T, _).
+shown_task(T) :- next_task(T).
+icon(jobs, K, 1, Sh, Col) :- jl(T, K), job_icon(T, Sh, Col).
+span(jobs, K, 2, plain, N) :- jl(T, K), task_name(T, N).
+span(jobs, K, 3, Tone, W) :- jl(T, K), tstat(T, W, Tone).
+job_icon(T, circle, plasma) :- result(T, yes, _).
+job_icon(T, ring, "#9c7440") :- result(T, no, _).
+job_icon(T, square_open, "#ff9fb0") :- result(T, timeout, _).
+job_icon(T, square_open, "#ff9fb0") :- result(T, too_large, _).
+job_icon(T, dot, "#f0d39a") :- result(T, S, _), S \== yes, S \== no, S \== timeout, S \== too_large.
+job_icon(T, diamond, "#ffd9a0") :- running(T, _).
+job_icon(T, dot, "#5a4020") :- next_task(T), \+ running(T, _).
+
+% ================================================================ panels: build Γ or F
+panel(gamma, "Γ", 7) :- mode_now(rel).
+panel(gamma, "F", 7) :- mode_now(ops).
+tag(gamma, 1, r(I), T, on) :- mode_now(rel), xrel(I, K), aggregate_all(count, xtup(I, _), N), atomics_to_string(["R", I, "/", K, ": ", N, " tuples ×"], T).
+tag(gamma, 1, r(I), T, on) :- mode_now(ops), xop(I, K), atomics_to_string(["f", I, "/", K, " ×"], T).
+tip(gamma, r(I), "remove it") :- xrel(I, _).
+tip(gamma, r(I), "remove it") :- xop(I, _).
+button(gamma, 2, 1, clear, "CLEAR").
+panel(edit, "BUILD A RELATION", 8) :- mode_now(rel).
+panel(edit, "BUILD AN OPERATION", 8) :- mode_now(ops).
+button(edit, 0, 1, swap, "TYPE IT") :- emode(grid).
+button(edit, 0, 1, swap, "GRID") :- emode(text).
+% written out: Enter adds it
+field(edit, 1, 1, txt, "{001, 010, 100}") :- emode(text), mode_now(rel).
+field(edit, 1, 1, txt, "{00->0, 01->1, 10->1, 11->0}") :- emode(text), mode_now(ops).
+span(edit, 2, 1, hot, W) :- warn(W).
+% the grid: a size, an arity, the cells, ADD
+span(edit, 3, 1, key, "SIZE") :- emode(grid).
+button(edit, 3, S, size(S), T) :- emode(grid), between(2, 4, S), S1 is S - 1, atomics_to_string(["{0..", S1, "}"], T).
+on(edit, size(S)) :- esize(S).
+span(edit, 4, 1, key, "ARITY") :- emode(grid).
+button(edit, 4, K, arity(K), K) :- emode(grid), between(1, 3, K).
+button(edit, 4, 4, arity(4), 4) :- emode(grid), esize(2), mode_now(rel).
+on(edit, arity(K)) :- earity(K).
+% a relation: every tuple, a click puts it in or out (a line per first coordinate)
+ecode(C) :- emode(grid), earity(K), esize(D), M is D ^ K - 1, between(0, M, C).
+digits(C, T) :- ecode(C), findall(J - X, (earity(K), esize(D), between(0, 3, J), J < K, X is (C // D ^ J) mod D), Ps),
+    msort(Ps, Ps1), pairs_values(Ps1, Xs), atomic_list_concat(Xs, "", T).
+cell(edit, l(A), C, t(C), Top, V) :- mode_now(rel), ecode(C), esize(D), A is C mod D, digits(C, Top), rv(C, V).
+rv(C, "∈") :- ebit(C).
+rv(C, "·") :- ecode(C), \+ ebit(C).
+on(edit, t(C)) :- ebit(C).
+% an operation: every argument tuple, a click cycles its value (a line per first argument)
+cell(edit, l(A), C, a(C), Top, V) :- mode_now(ops), ecode(C), esize(D), A is C mod D, digits(C, Top), cur_val(C, V).
+button(edit, z, 1, add, "ADD") :- emode(grid).
+span(edit, z, 2, note, "to Γ") :- emode(grid), mode_now(rel).
+span(edit, z, 2, note, "to F") :- emode(grid), mode_now(ops).

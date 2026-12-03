@@ -1,0 +1,596 @@
+{
+ "lydia.0.0": [
+  "move: greet\nsay: Lydia. Speak. Briefly.",
+  "move: greet\nsay: Hello, traveller. Say it short."
+ ],
+ "lydia.0.1": [
+  "move: tell(treasure)\nsay: A bell. Bronze, old, the size of a lantern. It belongs to my lord's house.",
+  "move: tell(treasure)\nsay: One bell. Bronze and old, the size of a lantern. It belongs to my lord's house."
+ ],
+ "lydia.0.2": [
+  "move: tell(treasure)\nsay: It belongs to my lord's house. That is special enough for me.",
+  "move: tell(treasure)\nsay: Bronze, old, the size of a lantern. What matters is whose house it belongs to: my lord's."
+ ],
+ "lydia.0.3": [
+  "move: farewell\nsay: Go well. Watch the doors.",
+  "move: farewell\nsay: Thank you. Go carefully."
+ ],
+ "lydia.1.0": [
+  "move: greet\nsay: Lydia. Speak. Briefly.",
+  "move: greet\nsay: Hello, traveller."
+ ],
+ "lydia.1.1": [
+  "move: name\nsay: Lydia. A samurai, a long way from home.",
+  "move: name\nsay: Lydia. That is enough for now."
+ ],
+ "lydia.1.2": [
+  "move: tell(homeland)\nsay: Oshiren. Islands of mist and cedar, a year east by sea.",
+  "move: tell(homeland)\nsay: Far east. Oshiren, islands of mist and cedar, where the plums flower in spring."
+ ],
+ "lydia.1.3": [
+  "move: tell(homeland)\nsay: A year east by sea. I never measured it closer than that.",
+  "move: tell(homeland)\nsay: Far enough. A year by sea, and I never measured it."
+ ],
+ "lydia.1.4": [
+  "move: talk\nsay: That is simply how it is.",
+  "move: talk\nsay: I had reason to. That is simply how it is.",
+  "move: talk\nsay: Some roads choose you. That is how it is."
+ ],
+ "lydia.1.5": [
+  "move: farewell\nsay: Go well. Watch the doors.",
+  "move: farewell\nsay: Go carefully."
+ ],
+ "lydia.2.0": [
+  "move: talk\nsay: Stay close. Fight them in a doorway, one at a time.",
+  "move: talk\nsay: Never fight two in the open. Draw one away, and I will take the next."
+ ],
+ "lydia.2.1": [
+  "move: tell(kobold)\nsay: Their spears reach two squares in a line. Step off the line, then strike.",
+  "move: tell(kobold)\nsay: Mind the line. Their spears reach two squares along it, so step aside, then strike."
+ ],
+ "lydia.2.2": [
+  "move: tell(spider)\nsay: They leap crooked, like a knight on a game board. Do not stand where they land.",
+  "move: tell(spider)\nsay: Crooked leaps, like a knight on a game board. Stand anywhere but where they land."
+ ],
+ "lydia.2.3": [
+  "move: tell(rat)\nsay: Rats bite what is beside them. Strike, then step back.",
+  "move: tell(rat)\nsay: They bite what is beside them. And beetles burst when they die. Strike, then step back."
+ ],
+ "lydia.2.4": [
+  "move: welcome\nsay: No thanks needed. We both lived. That is payment.",
+  "move: welcome\nsay: Keep your thanks. Spend it on the next fight."
+ ],
+ "lydia.3.1": [
+  "move: talk\nsay: I do not follow. Say it plainer.",
+  "move: talk\nsay: Which doorway? Fewer words, and plainer."
+ ],
+ "lydia.3.2": [
+  "move: welcome\nsay: Good. Keep your thanks for the next fight.",
+  "move: welcome\nsay: No thanks needed. Watch the doors."
+ ],
+ "lydia.4.0": [
+  "move: wares\nsay: I do not trade. Brannoc does. Go to the shop.",
+  "move: wares\nsay: Nothing I carry is for sale. For wares, see Brannoc."
+ ],
+ "lydia.4.1": [
+  "move: wares\nsay: Nothing I carry is for sale. Ask Brannoc.",
+  "move: wares\nsay: I do not trade. Brannoc does. That is the shop to visit."
+ ],
+ "lydia.4.2": [
+  "move: talk\nsay: Good. Brannoc is the one who sells.",
+  "move: talk\nsay: As you wish."
+ ],
+ "lydia.5.0": [
+  "move: tell(teacher)\nsay: Master Hoyu. Old, half deaf, never wrong. Hoyu taught me to wait.",
+  "move: tell(teacher)\nsay: Master Hoyu taught me. Mostly, to wait."
+ ],
+ "lydia.5.1": [
+  "move: tell(teacher)\nsay: I could not say. Master Hoyu was old, half deaf, and never wrong.",
+  "move: tell(teacher)\nsay: I could not say. I hope so. Old, half deaf, never wrong, when I left."
+ ],
+ "lydia.5.2": [
+  "move: talk\nsay: Kind. Master Hoyu would say the cut was late.",
+  "move: talk\nsay: Kind. Do not let it slow you."
+ ],
+ "lydia.6.0": [
+  "move: tell(sword)\nsay: Heron is the long one. Wren, the short. Neither is for sale.",
+  "move: tell(sword)\nsay: Heron and Wren. Long and short. Both earned."
+ ],
+ "lydia.6.1": [
+  "move: tell(shuriken)\nsay: One star. Master Hoyu said one is enough, if you will walk and fetch it.",
+  "move: tell(shuriken)\nsay: Just the one. Enough, Master Hoyu said, if you walk and fetch it."
+ ],
+ "lydia.6.2": [
+  "move: talk\nsay: One is enough. I do not mind the walk.",
+  "move: talk\nsay: A dozen teaches you to throw without care. One is enough."
+ ],
+ "lydia.6.3": [
+  "move: talk\nsay: Then carry fewer things. Fewer to lose.",
+  "move: talk\nsay: Then one star would suit you too. Easier to count."
+ ],
+ "lydia.7.0": [
+  "move: tell(stance)\nsay: Still Water. I stand. It strikes. I turn the blow aside and answer.",
+  "move: tell(stance)\nsay: I do not move much. I let the blow come, turn it aside, and answer. Patience is a blade too."
+ ],
+ "lydia.7.1": [
+  "move: tell(stance)\nsay: Still Water. Patience is a blade too.",
+  "move: tell(stance)\nsay: It does. Still Water. I stand, it strikes, I answer."
+ ],
+ "lydia.7.2": [
+  "move: talk\nsay: Stand still. Let it come. Then turn it.",
+  "move: talk\nsay: Not here. Watch me in the next fight, and wait longer than feels right."
+ ],
+ "lydia.7.3": [
+  "move: welcome\nsay: Keep your thanks. Spend it on the next fight.",
+  "move: welcome\nsay: No thanks. We both lived. That is payment."
+ ],
+ "lydia.8.0": [
+  "move: tell(brannoc)\nsay: The one-eyed shopkeeper. Honest prices.",
+  "move: tell(brannoc)\nsay: I do. The one-eyed shopkeeper. Told me to look up on this floor. The kobolds came from the side.",
+  "move: tell(brannoc)\nsay: Honest prices, one eye. The advice was less sharp: look up, said Brannoc. The kobolds came from the side."
+ ],
+ "lydia.8.1": [
+  "move: tell(corwin)\nsay: Brannoc's brother. I promised to look for Corwin below.",
+  "move: tell(corwin)\nsay: Brannoc's brother, lost below. If I find Corwin, I carry Brannoc's message. A short one."
+ ],
+ "lydia.8.2": [
+  "move: tell(corwin)\nsay: I will look. That is the promise. Finding is another matter.",
+  "move: tell(corwin)\nsay: Perhaps. The vaults keep many things. I keep my promises."
+ ],
+ "lydia.8.3": [
+  "move: talk\nsay: A promise is a promise.",
+  "move: talk\nsay: Kind. It costs me nothing to look."
+ ],
+ "lydia.9.0": [
+  "move: tell(warden)\nsay: It keeps what comes down. I have come to take one thing back.",
+  "move: tell(warden)\nsay: The keeper of the deep. It keeps what comes down, and I mean to take one thing back."
+ ],
+ "lydia.9.1": [
+  "move: tell(warden)\nsay: Brannoc says strike from the side.",
+  "move: tell(warden)\nsay: From the side, Brannoc says. It keeps what comes down. I have come to take one thing back."
+ ],
+ "lydia.9.2": [
+  "move: tell(ember)\nsay: A fire that never ends. Not a gift. A guest who never leaves.",
+  "move: tell(ember)\nsay: A fire that never ends. I want none of it."
+ ],
+ "lydia.9.3": [
+  "move: farewell\nsay: Go well. Watch the doors.",
+  "move: farewell\nsay: Scary is wise. Go carefully."
+ ],
+ "lydia.10.0": [
+  "move: tell(ember)\nsay: No. A fire that never ends is not a gift. I want none of it.",
+  "move: tell(ember)\nsay: No. It is a guest who never leaves. I want none of it."
+ ],
+ "lydia.10.1": [
+  "move: talk\nsay: That is simply how it is.",
+  "move: talk\nsay: They say many things. That is simply how it is."
+ ],
+ "lydia.10.2": [
+  "move: talk\nsay: Kind. Do not let it slow you.",
+  "move: talk\nsay: Good. Like me later, when we are out."
+ ],
+ "lydia.11.0": [
+  "move: tell(vaults)\nsay: Five floors of dark. I never measured it further.",
+  "move: tell(vaults)\nsay: Five floors of dark. Each one teaches."
+ ],
+ "lydia.11.1": [
+  "move: tell(vaults)\nsay: Each floor teaches. The lessons cost more as you go down.",
+  "move: tell(vaults)\nsay: More dark. Dearer lessons, the deeper you go."
+ ],
+ "lydia.11.2": [
+  "move: talk\nsay: Take heart. It passes.",
+  "move: talk\nsay: Good. Fear keeps you careful. Go slowly."
+ ],
+ "lydia.11.3": [
+  "move: tell(fear)\nsay: Yes, I am afraid. Fear is a good scout. I let it walk ahead, not lead.",
+  "move: tell(fear)\nsay: Yes. I let fear walk ahead of me. I do not let it lead."
+ ],
+ "lydia.12.0": [
+  "move: tell(hathe)\nsay: Lord Hathe bought what was never Hathe's to buy, and took it where no one could follow. I am following.",
+  "move: tell(hathe)\nsay: Lord Hathe took what was never Hathe's to buy where no one could follow. I am following."
+ ],
+ "lydia.12.1": [
+  "move: tell(hathe)\nsay: I could not say. I know only that Lord Hathe went where no one could follow.",
+  "move: tell(hathe)\nsay: I could not say. Lord Hathe took what was never Hathe's to buy down where no one could follow."
+ ],
+ "lydia.12.2": [
+  "move: tell(hathe)\nsay: I do not know. I know only that Lord Hathe bought what was never Hathe's to buy.",
+  "move: tell(hathe)\nsay: That I do not know. Lord Hathe took what was never Hathe's, and I am following."
+ ],
+ "lydia.12.3": [
+  "move: welcome\nsay: Grim. Keep your thanks for the next fight.",
+  "move: welcome\nsay: No thanks needed. Watch the doors."
+ ],
+ "lydia.13.0": [
+  "move: tell(lord)\nsay: Lord Ensai. I served ten years. A fair lord.",
+  "move: tell(lord)\nsay: Lord Ensai. Ten years I served. Fair."
+ ],
+ "lydia.13.1": [
+  "move: tell(lord)\nsay: Fair. Ten years of service taught me that.",
+  "move: tell(lord)\nsay: Yes. Lord Ensai is fair. I served ten years."
+ ],
+ "lydia.13.2": [
+  "move: tell(lord)\nsay: I served Lord Ensai ten years. I have told you all I know of that.",
+  "move: tell(lord)\nsay: Ten years of service. That is all I will say of it."
+ ],
+ "lydia.13.3": [
+  "move: talk\nsay: It is. The road is long. I walk it anyway.",
+  "move: talk\nsay: Kind of you. Far is only distance."
+ ],
+ "lydia.14.0": [
+  "move: tell(oath)\nsay: An oath. With a deadline. I keep what I swear.",
+  "move: tell(oath)\nsay: Call it an oath with a deadline. I keep what I swear."
+ ],
+ "lydia.14.1": [
+  "move: tell(oath)\nsay: I keep what I swear. So I will not miss it.",
+  "move: tell(oath)\nsay: There is a deadline. I keep what I swear. That is all."
+ ],
+ "lydia.14.2": [
+  "move: talk\nsay: Thank you. That is kind.",
+  "move: talk\nsay: Kind. It is lighter when I walk."
+ ],
+ "lydia.14.3": [
+  "move: talk\nsay: I could not say. Staying alive would help.",
+  "move: talk\nsay: I could not say. Help me on this floor. That is enough."
+ ],
+ "lydia.15.0": [
+  "move: tell(sea)\nsay: Yes. A year on the sea. Cold, wide, honest.",
+  "move: tell(sea)\nsay: A year on the sea. Long enough."
+ ],
+ "lydia.15.1": [
+  "move: tell(sea)\nsay: Cold, wide, honest. Brannoc wants the ember in it. The sea would not mind.",
+  "move: tell(sea)\nsay: Cold. Wide. Honest. Better company than some."
+ ],
+ "lydia.15.2": [
+  "move: tell(sea)\nsay: A year of cold, wide sea. Honest, at least. I will say no more.",
+  "move: tell(sea)\nsay: I could not say. The sea was honest. I was quiet."
+ ],
+ "lydia.15.3": [
+  "move: talk\nsay: Hills are good. They stay still.",
+  "move: talk\nsay: Then you know quiet. Good."
+ ],
+ "lydia.16.0": [
+  "move: tell(family)\nsay: My mother writes. The letters are slow. So are my answers.",
+  "move: tell(family)\nsay: My mother writes. That is a longer story than I have breath for."
+ ],
+ "lydia.16.1": [
+  "move: tell(family)\nsay: My mother writes. The letters are slow. So are my answers.",
+  "move: tell(family)\nsay: My mother writes. Slow letters, and slower answers from me."
+ ],
+ "lydia.16.2": [
+  "move: tell(family)\nsay: My mother writes. That is all the family I will speak of.",
+  "move: tell(family)\nsay: ... That is a longer story than I have breath for.",
+  "move: tell(family)\nsay: Look at the room, not at me. My mother writes, and that is enough."
+ ],
+ "lydia.16.3": [
+  "move: talk\nsay: Turnips. Good. Letters are slow, but they come.",
+  "move: talk\nsay: Mothers write what matters to them. Read every one."
+ ],
+ "lydia.17.0": [
+  "move: tell(man)\nsay: Man, samurai, kobold. The kobolds did not ask. Lydia will do.",
+  "move: tell(man)\nsay: I could not say. The blade cuts the same.",
+  "move: tell(man)\nsay: ... The kobolds did not ask. Lydia will do."
+ ],
+ "lydia.17.1": [
+  "move: tell(face)\nsay: Cloth, wound tight. It keeps out dust and questions. Most of both.",
+  "move: tell(face)\nsay: No. The mask stops arrows and questions. Most of both."
+ ],
+ "lydia.18.0": [
+  "move: tell(woman)\nsay: ... That question has an edge. Leave it in its sheath.",
+  "move: tell(woman)\nsay: ... Leave that question in its sheath. It has an edge.",
+  "move: tell(woman)\nsay: ... That question has an edge. Watch the room instead."
+ ],
+ "lydia.18.1": [
+  "move: tell(voice)\nsay: Master Hoyu taught me to speak from the belly. For the sword, mostly.",
+  "move: tell(voice)\nsay: From the belly. Master Hoyu taught me. For the sword, and other things."
+ ],
+ "lydia.18.2": [
+  "move: refuse(rude)\nsay: Grumpy keeps me alive. Watch the door.",
+  "move: refuse(rude)\nsay: Words do not cut. Kobolds do. Choose which to fight.",
+  "move: talk\nsay: Secrets weigh less than armour. I carry both.",
+  "move: talk\nsay: Good. Keep yours too."
+ ],
+ "lydia.19.0": [
+  "move: tell(name)\nsay: Lydia was the name of the ship that brought me. It suits me.",
+  "move: tell(name)\nsay: It is the name of the ship that brought me. Ships do not explain themselves.",
+  "move: tell(name)\nsay: Lydia will do. Ships do not explain themselves."
+ ],
+ "lydia.19.1": [
+  "move: tell(name)\nsay: A ship. The one that brought me. It suits me.",
+  "move: tell(name)\nsay: From a ship called Lydia. Ships do not explain themselves."
+ ],
+ "lydia.19.2": [
+  "move: talk\nsay: It suits me.",
+  "move: talk\nsay: Good. It floats."
+ ],
+ "lydia.20.0": [
+  "move: tell(face)\nsay: Cloth, wound tight. It keeps out dust and questions. Most of both.",
+  "move: tell(face)\nsay: ... Look at the room, not at me. The mask stops arrows and questions."
+ ],
+ "lydia.20.1": [
+  "move: refuse(rude)\nsay: No. But alive. Watch the door.",
+  "move: refuse(rude)\nsay: There is no need for that.",
+  "move: talk\nsay: Fun is for the surface. Here, we stay alive.",
+  "move: talk\nsay: True. The kobolds agree."
+ ],
+ "lydia.21.0": [
+  "move: greet\nsay: Hello, traveller.",
+  "move: greet\nsay: Lydia. Speak. Briefly."
+ ],
+ "lydia.21.1": [
+  "move: tell(woman)\nsay: ... That question has an edge. Leave it in its sheath.",
+  "move: tell(woman)\nsay: ... You can tell less than you think. Leave that question in its sheath.",
+  "move: tell(woman)\nsay: ... The blade cuts the same. Leave that question in its sheath."
+ ],
+ "lydia.21.2": [
+  "move: tell(treasure)\nsay: A bell. Bronze, old, the size of a lantern. It belongs to my lord's house.",
+  "move: tell(treasure)\nsay: Better. Bronze, old, lantern-sized. It belongs to my lord's house."
+ ],
+ "lydia.22.0": [
+  "move: tell(man)\nsay: Man, samurai, kobold. The kobolds did not ask. Lydia will do.",
+  "move: tell(man)\nsay: I could not say. The blade cuts the same. Lydia will do.",
+  "move: tell(man)\nsay: ... Lydia will do. The kobolds did not ask."
+ ],
+ "lydia.22.1": [
+  "move: tell(voice)\nsay: Master Hoyu taught me to speak from the belly. For the sword, and other things.",
+  "move: tell(voice)\nsay: From the belly, as Master Hoyu taught. Look at the room, not at me."
+ ],
+ "lydia.22.2": [
+  "move: no_offer\nsay: Good. I offered nothing but that.",
+  "move: no_offer\nsay: Good. Nothing to agree to. Eyes up."
+ ],
+ "lydia.23.0": [
+  "move: tell(treasure)\nsay: No. The bell belongs to my lord's house. It is not mine to share.",
+  "move: tell(treasure)\nsay: A bronze bell, old, the size of a lantern. It belongs to my lord's house, not to me."
+ ],
+ "lydia.23.1": [
+  "move: talk\nsay: It is not mine to give. Thank you for the help.",
+  "move: talk\nsay: What is not mine I cannot share. Your help is remembered."
+ ],
+ "lydia.23.2": [
+  "move: no_offer\nsay: I offered nothing. But I want no gold.",
+  "move: no_offer\nsay: There is no deal. I offered nothing, and I do not trade."
+ ],
+ "lydia.24.0": [
+  "move: tell(stairs)\nsay: No. When we reach the stairs, I go on alone.",
+  "move: tell(stairs)\nsay: The stairs are in the farthest room. From there, I go alone."
+ ],
+ "lydia.24.1": [
+  "move: talk\nsay: My road is mine. I will not lead you down it.",
+  "move: talk\nsay: That is my road, not yours."
+ ],
+ "lydia.24.2": [
+  "move: talk\nsay: I could not say. You will do well without me.",
+  "move: talk\nsay: I could not say. Help me reach the stairs. Then go your own way."
+ ],
+ "lydia.24.3": [
+  "move: no_offer\nsay: Good. I offered nothing more.",
+  "move: no_offer\nsay: Good. There was nothing to agree to."
+ ],
+ "lydia.25.0": [
+  "move: talk\nsay: We do. But my road goes on alone.",
+  "move: talk\nsay: A good team. Not a long one."
+ ],
+ "lydia.25.1": [
+  "move: talk\nsay: That is simply how it is.",
+  "move: talk\nsay: Some roads are walked alone. That is how it is."
+ ],
+ "lydia.25.2": [
+  "move: no_offer\nsay: I offered nothing. Watch the doors.",
+  "move: no_offer\nsay: Nothing was offered. But I will not stop you walking near."
+ ],
+ "lydia.26.0": [
+  "move: refuse(rude)\nsay: Slow keeps me alive. That is a longer story than I have breath for.",
+  "move: refuse(rude)\nsay: There is no need for that.",
+  "move: talk\nsay: Slow and standing. I will take it.",
+  "move: talk\nsay: I am patient. You will see the difference."
+ ],
+ "lydia.26.1": [
+  "move: refuse(rude)\nsay: There is no need for that.",
+  "move: refuse(rude)\nsay: I have been called worse, by better fighters.",
+  "move: talk\nsay: Then read slowly.",
+  "move: talk\nsay: Riddles are short. I like short."
+ ],
+ "lydia.26.2": [
+  "move: talk\nsay: It happens. Rarely.",
+  "move: talk\nsay: Good. Do not expect another."
+ ],
+ "lydia.27.0": [
+  "move: talk\nsay: Weather is for the surface. Watch the doors.",
+  "move: talk\nsay: Damp is fine. Dry is for later."
+ ],
+ "lydia.27.1": [
+  "move: talk\nsay: Echoes carry. So do footsteps. Quiet now.",
+  "move: talk\nsay: I do not chat well. I fight better."
+ ],
+ "lydia.27.2": [
+  "move: tell(stairs)\nsay: The stairs are in the farthest room.",
+  "move: tell(stairs)\nsay: In the farthest room. When we reach them, I go on alone."
+ ],
+ "lydia.28.0": [
+  "move: welcome\nsay: No thanks needed. We both lived.",
+  "move: welcome\nsay: Keep your thanks. Spend it on the next fight."
+ ],
+ "lydia.28.1": [
+  "move: talk\nsay: Kind. Master Hoyu would say the throw was late.",
+  "move: talk\nsay: One star. Then a walk to fetch it. Kind of you."
+ ],
+ "lydia.28.2": [
+  "move: talk\nsay: Weather is for the surface. Later, over tea.",
+  "move: talk\nsay: I do not chat well. It is damp. There. Weather."
+ ],
+ "lydia.28.3": [
+  "move: farewell\nsay: Go well. Watch the doors.",
+  "move: farewell\nsay: If the vaults are kind, we meet again at the top of the stairs."
+ ],
+ "lydia.29.0": [
+  "move: tell(rat)\nsay: Rats bite what is beside them. Strike, then step back.",
+  "move: tell(rat)\nsay: Do not stay beside one. Strike, then step back."
+ ],
+ "lydia.29.1": [
+  "move: tell(rat)\nsay: Beetles burst when they die. Strike, then step back.",
+  "move: tell(rat)\nsay: Strike once, then step back. They burst when they die."
+ ],
+ "lydia.29.2": [
+  "move: welcome\nsay: Gross, yes. Still alive.",
+  "move: welcome\nsay: No thanks needed. Step back after the strike."
+ ],
+ "lydia.30.0": [
+  "move: tell(spider)\nsay: They leap crooked, like a knight on a game board. Do not stand where they land.",
+  "move: tell(spider)\nsay: Crooked, like a knight on a game board. Watch where they will land."
+ ],
+ "lydia.30.1": [
+  "move: talk\nsay: A knight. Good. Then you know crooked moves.",
+  "move: talk\nsay: Then mind your own square. The spiders do not care."
+ ],
+ "lydia.30.3": [
+  "move: welcome\nsay: Good. Distance is wise.",
+  "move: welcome\nsay: No thanks needed. Keep it."
+ ],
+ "lydia.31.0": [
+  "move: tell(kobold)\nsay: Their spears reach two squares in a line. Step off the line, then strike.",
+  "move: tell(kobold)\nsay: Long spears. Two squares in a line. Do not stand on it."
+ ],
+ "lydia.31.1": [
+  "move: talk\nsay: I could not say. Keep your eyes open.",
+  "move: talk\nsay: I could not say. Treat every room as dangerous."
+ ],
+ "lydia.31.2": [
+  "move: welcome\nsay: No thanks needed. We both lived.",
+  "move: welcome\nsay: Keep your thanks. Watch the doors."
+ ],
+ "lydia.32.0": [
+  "move: tell(self)\nsay: Lydia. A samurai, a long way from home. That is enough for now.",
+  "move: tell(self)\nsay: A samurai, far from home. That is enough for now."
+ ],
+ "lydia.32.1": [
+  "move: tell(self)\nsay: Long enough. That is enough for now.",
+  "move: tell(self)\nsay: A samurai, a long way from home. The rest is enough for now."
+ ],
+ "lydia.32.2": [
+  "move: talk\nsay: A wizard. Good. Stay behind the doorways.",
+  "move: talk\nsay: First time deep. Go slowly, then."
+ ],
+ "lydia.32.3": [
+  "move: farewell\nsay: Go well. Watch the doors.",
+  "move: farewell\nsay: Good luck to you. Go carefully."
+ ],
+ "lydia.33.0": [
+  "move: tell(homeland)\nsay: Islands of mist and cedar. The plums flower there in spring.",
+  "move: tell(homeland)\nsay: Oshiren. Mist, cedar, and plums in spring. I mean to see them."
+ ],
+ "lydia.33.1": [
+  "move: talk\nsay: It is. I mean to see them.",
+  "move: talk\nsay: Pretty, yes. Worth the road home."
+ ],
+ "lydia.33.2": [
+  "move: tell(homeland)\nsay: The plums flower there in spring. I mean to see them.",
+  "move: tell(homeland)\nsay: That is a longer story than I have breath for. I mean to see the plums again."
+ ],
+ "lydia.33.3": [
+  "move: tell(homeland)\nsay: I could not say. I mean to see the plums flower.",
+  "move: tell(homeland)\nsay: I could not say. Oshiren is a year by sea. I mean to see it."
+ ],
+ "lydia.34.0": [
+  "move: tell(fear)\nsay: Yes, I am afraid. Fear is a good scout. I do not let it lead.",
+  "move: tell(fear)\nsay: Yes. I let fear walk ahead, never lead."
+ ],
+ "lydia.34.1": [
+  "move: talk\nsay: Take heart. It passes. Breathe slow.",
+  "move: talk\nsay: Shaking hands still hold a sword. Breathe, then go."
+ ],
+ "lydia.34.2": [
+  "move: welcome\nsay: Good. Keep breathing.",
+  "move: welcome\nsay: No thanks needed. It passes."
+ ],
+ "lydia.35.0": [
+  "move: refuse(credit)\nsay: I do not lend. I do not trade at all. Try Brannoc.",
+  "move: refuse(credit)\nsay: No gold to lend. For that, see Brannoc."
+ ],
+ "lydia.35.1": [
+  "move: talk\nsay: As you wish.",
+  "move: talk\nsay: Good. Brannoc is the one for gold."
+ ],
+ "lydia.35.2": [
+  "move: talk\nsay: That I can do. Stay close and step off their lines.",
+  "move: talk\nsay: Stay beside me. Fight them in the doorways."
+ ],
+ "lydia.35.3": [
+  "move: welcome\nsay: No thanks needed. Watch the doors.",
+  "move: welcome\nsay: Keep your thanks. Spend it on the next fight."
+ ],
+ "lydia.36.0": [
+  "move: name\nsay: Lydia. A samurai, a long way from home.",
+  "move: name\nsay: Lydia. It will do."
+ ],
+ "lydia.36.1": [
+  "move: tell(teacher)\nsay: Under Master Hoyu, who taught me to wait. Where, I will not say.",
+  "move: tell(teacher)\nsay: Master Hoyu. Old, half deaf, never wrong. The place stays with me."
+ ],
+ "lydia.36.2": [
+  "move: talk\nsay: Kind. Patience did most of it.",
+  "move: talk\nsay: Master Hoyu would say it was late. But thank you."
+ ],
+ "lydia.36.3": [
+  "move: talk\nsay: Stay at my side and do not rush.",
+  "move: talk\nsay: On this floor, yes. Keep out of my reach."
+ ],
+ "lydia.36.4": [
+  "move: no_offer\nsay: There was no offer to accept. Stay close and watch the doors.",
+  "move: no_offer\nsay: Nothing was offered. Good, all the same."
+ ],
+ "lydia.37.0": [
+  "move: tell(brannoc)\nsay: The one-eyed shopkeeper. Honest prices. That is all I will say.",
+  "move: tell(brannoc)\nsay: Brannoc has honest prices. And advice: look up on this floor. The kobolds came from the side."
+ ],
+ "lydia.37.1": [
+  "move: tell(brannoc)\nsay: I know nothing of a slate. Brannoc's prices are honest. I trust that.",
+  "move: tell(brannoc)\nsay: I do not know. I know the one-eyed shopkeeper is honest."
+ ],
+ "lydia.37.2": [
+  "move: talk\nsay: Hm. I know nothing of that.",
+  "move: talk\nsay: Hm. I do not know of that wall."
+ ],
+ "lydia.37.3": [
+  "move: farewell\nsay: You too. Watch the doors.",
+  "move: farewell\nsay: Go well. Careful is good."
+ ],
+ "lydia.38.0": [
+  "move: greet\nsay: You again. Good.",
+  "move: greet\nsay: Still standing. Both of us."
+ ],
+ "lydia.38.1": [
+  "move: tell(treasure)\nsay: I could not say where. A bronze bell, the size of a lantern. I will know it.",
+  "move: tell(treasure)\nsay: I could not say. Old, bronze, and my lord's. That is all I know."
+ ],
+ "lydia.38.2": [
+  "move: tell(warden)\nsay: Strike from the side, as Brannoc says. Then take one thing back.",
+  "move: tell(warden)\nsay: It keeps what comes down. I have come to take one thing back."
+ ],
+ "lydia.38.3": [
+  "move: talk\nsay: Wise. It is not your fight.",
+  "move: talk\nsay: Then do not. Not every fight is yours."
+ ],
+ "lydia.38.4": [
+  "move: farewell\nsay: And to you. Go down when you are ready, not before.",
+  "move: farewell\nsay: Go well. Watch the doors."
+ ],
+ "lydia.39.0": [
+  "move: refuse(rude)\nsay: There is no need for that.",
+  "move: refuse(rude)\nsay: Words do not cut. Ask, and I will move.",
+  "move: talk\nsay: There is room. Go around.",
+  "move: talk\nsay: Ask nicely next time. I will step aside."
+ ],
+ "lydia.39.1": [
+  "move: talk\nsay: Take heart. It passes. Rest when the room is empty.",
+  "move: talk\nsay: Long days end. Rest soon."
+ ],
+ "lydia.39.2": [
+  "move: talk\nsay: Rest. I will watch the door.",
+  "move: talk\nsay: Yes. Rest while the room is empty."
+ ],
+ "lydia.39.3": [
+  "move: talk\nsay: Good. Watch the doors.",
+  "move: talk\nsay: Good. Slowly, then."
+ ]
+}

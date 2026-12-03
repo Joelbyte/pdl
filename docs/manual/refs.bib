@@ -1,0 +1,640 @@
+% ---------------------------------------------------------------- Datalog foundations
+@book{abiteboul1995foundations,
+  author    = {Abiteboul, Serge and Hull, Richard and Vianu, Victor},
+  title     = {Foundations of Databases},
+  publisher = {Addison-Wesley},
+  year      = {1995}
+}
+@book{ullman1988principles,
+  author    = {Ullman, Jeffrey D.},
+  title     = {Principles of Database and Knowledge-Base Systems, Volume I},
+  publisher = {Computer Science Press},
+  year      = {1988}
+}
+@incollection{bancilhon1986naive,
+  author    = {Bancilhon, Fran{\c{c}}ois},
+  title     = {Naive Evaluation of Recursively Defined Relations},
+  booktitle = {On Knowledge Base Management Systems},
+  publisher = {Springer},
+  pages     = {165--178},
+  year      = {1986}
+}
+@incollection{apt1988stratified,
+  author    = {Apt, Krzysztof R. and Blair, Howard A. and Walker, Adrian},
+  title     = {Towards a Theory of Declarative Knowledge},
+  booktitle = {Foundations of Deductive Databases and Logic Programming},
+  publisher = {Morgan Kaufmann},
+  pages     = {89--148},
+  year      = {1988}
+}
+@inproceedings{gelfond1988stable,
+  author    = {Gelfond, Michael and Lifschitz, Vladimir},
+  title     = {The Stable Model Semantics for Logic Programming},
+  booktitle = {Proceedings of the Fifth International Conference and Symposium on Logic Programming},
+  pages     = {1070--1080},
+  year      = {1988}
+}
+
+% ---------------------------------------------------------------- semirings, aggregation
+@inproceedings{green2007provenance,
+  author    = {Green, Todd J. and Karvounarakis, Grigoris and Tannen, Val},
+  title     = {Provenance Semirings},
+  booktitle = {Proceedings of the 26th ACM Symposium on Principles of Database Systems (PODS)},
+  pages     = {31--40},
+  year      = {2007}
+}
+@inproceedings{khamis2022datalogo,
+  author    = {Abo Khamis, Mahmoud and Ngo, Hung Q. and Pichler, Reinhard and Suciu, Dan and Wang, Yisu Remy},
+  title     = {Convergence of {Datalog} over (Pre-) Semirings},
+  booktitle = {Proceedings of the 41st ACM Symposium on Principles of Database Systems (PODS)},
+  year      = {2022}
+}
+@inproceedings{zhao2024grounding,
+  author    = {Zhao, Hangdong and Deep, Shaleen and Koutris, Paraschos and Roy, Sudeepa and Tannen, Val},
+  title     = {Evaluating {Datalog} over Semirings: A Grounding-based Approach},
+  booktitle = {Proceedings of the 43rd ACM Symposium on Principles of Database Systems (PODS)},
+  year      = {2024},
+  note      = {arXiv:2403.12436}
+}
+@inproceedings{ross1992monotonic,
+  author    = {Ross, Kenneth A. and Sagiv, Yehoshua},
+  title     = {Monotonic Aggregation in Deductive Databases},
+  booktitle = {Proceedings of the 11th ACM Symposium on Principles of Database Systems (PODS)},
+  pages     = {114--126},
+  year      = {1992}
+}
+@inproceedings{ganguly1991minmax,
+  author    = {Ganguly, Sumit and Greco, Sergio and Zaniolo, Carlo},
+  title     = {Minimum and Maximum Predicates in Logic Programming},
+  booktitle = {Proceedings of the 10th ACM Symposium on Principles of Database Systems (PODS)},
+  pages     = {154--163},
+  year      = {1991}
+}
+@article{faber2011aggregates,
+  author    = {Faber, Wolfgang and Pfeifer, Gerald and Leone, Nicola},
+  title     = {Semantics and Complexity of Recursive Aggregates in Answer Set Programming},
+  journal   = {Artificial Intelligence},
+  volume    = {175},
+  number    = {1},
+  pages     = {278--298},
+  year      = {2011}
+}
+@article{goodman1999semiring,
+  author    = {Goodman, Joshua},
+  title     = {Semiring Parsing},
+  journal   = {Computational Linguistics},
+  volume    = {25},
+  number    = {4},
+  pages     = {573--605},
+  year      = {1999}
+}
+@article{mohri2002semiring,
+  author    = {Mohri, Mehryar},
+  title     = {Semiring Frameworks and Algorithms for Shortest-Distance Problems},
+  journal   = {Journal of Automata, Languages and Combinatorics},
+  volume    = {7},
+  number    = {3},
+  pages     = {321--350},
+  year      = {2002}
+}
+@inproceedings{eisner2005dyna,
+  author    = {Eisner, Jason and Goldlust, Eric and Smith, Noah A.},
+  title     = {Compiling Comp Ling: Practical Weighted Dynamic Programming and the {Dyna} Language},
+  booktitle = {Proceedings of HLT/EMNLP},
+  pages     = {281--290},
+  year      = {2005}
+}
+@inproceedings{deraedt2007problog,
+  author    = {De Raedt, Luc and Kimmig, Angelika and Toivonen, Hannu},
+  title     = {{ProbLog}: A Probabilistic {Prolog} and Its Application in Link Discovery},
+  booktitle = {Proceedings of the 20th International Joint Conference on Artificial Intelligence (IJCAI)},
+  pages     = {2462--2467},
+  year      = {2007}
+}
+@inproceedings{kimmig2011aproblog,
+  author    = {Kimmig, Angelika and Van den Broeck, Guy and De Raedt, Luc},
+  title     = {An Algebraic {Prolog} for Reasoning about Possible Worlds},
+  booktitle = {Proceedings of the 25th AAAI Conference on Artificial Intelligence},
+  pages     = {209--214},
+  year      = {2011}
+}
+@article{li2023scallop,
+  author    = {Li, Ziyang and Huang, Jiani and Naik, Mayur},
+  title     = {Scallop: A Language for Neurosymbolic Programming},
+  journal   = {Proceedings of the ACM on Programming Languages},
+  volume    = {7},
+  number    = {PLDI},
+  year      = {2023}
+}
+@inproceedings{madsen2016flix,
+  author    = {Madsen, Magnus and Yee, Ming-Ho and Lhot{\'a}k, Ond{\v{r}}ej},
+  title     = {From {Datalog} to {Flix}: A Declarative Language for Fixed Points on Lattices},
+  booktitle = {Proceedings of the 37th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+  pages     = {194--208},
+  year      = {2016}
+}
+@inproceedings{sahebolamri2022ascent,
+  author    = {Sahebolamri, Arash and Gilray, Thomas and Micinski, Kristopher},
+  title     = {Seamless Deductive Inference via Macros},
+  booktitle = {Proceedings of the 31st ACM SIGPLAN International Conference on Compiler Construction (CC)},
+  year      = {2022}
+}
+@inproceedings{jordan2016souffle,
+  author    = {Jordan, Herbert and Scholz, Bernhard and Suboti{\'c}, Pavle},
+  title     = {Souffl{\'e}: On Synthesis of Program Analyzers},
+  booktitle = {Computer Aided Verification (CAV)},
+  series    = {LNCS},
+  volume    = {9780},
+  pages     = {422--430},
+  publisher = {Springer},
+  year      = {2016}
+}
+
+% ---------------------------------------------------------------- logic programming systems
+@article{wielemaker2012swi,
+  author    = {Wielemaker, Jan and Schrijvers, Tom and Triska, Markus and Lager, Torbj{\"o}rn},
+  title     = {{SWI-Prolog}},
+  journal   = {Theory and Practice of Logic Programming},
+  volume    = {12},
+  number    = {1--2},
+  pages     = {67--96},
+  year      = {2012}
+}
+@article{swift2012xsb,
+  author    = {Swift, Terrance and Warren, David S.},
+  title     = {{XSB}: Extending {Prolog} with Tabled Logic Programming},
+  journal   = {Theory and Practice of Logic Programming},
+  volume    = {12},
+  number    = {1--2},
+  pages     = {157--187},
+  year      = {2012}
+}
+@article{guo2008mode,
+  author    = {Guo, Hai-Feng and Gupta, Gopal},
+  title     = {Simplifying Dynamic Programming via Mode-directed Tabling},
+  journal   = {Software: Practice and Experience},
+  volume    = {38},
+  number    = {1},
+  pages     = {75--94},
+  year      = {2008}
+}
+@inproceedings{desouter2015tabling,
+  author    = {Desouter, Benoit and Van Dooren, Marko and Schrijvers, Tom},
+  title     = {Tabling as a Library with Delimited Control},
+  booktitle = {Proceedings of the 17th International Symposium on Principles and Practice of Declarative Programming (PPDP)},
+  pages     = {115--126},
+  year      = {2015}
+}
+@incollection{andersen2023janus,
+  author    = {Andersen, Carl and Swift, Theresa},
+  title     = {The {Janus} System: A Bridge to New {Prolog} Applications},
+  booktitle = {Prolog: The Next 50 Years},
+  series    = {LNCS},
+  volume    = {13900},
+  publisher = {Springer},
+  year      = {2023}
+}
+@article{gebser2019clingo,
+  author    = {Gebser, Martin and Kaminski, Roland and Kaufmann, Benjamin and Schaub, Torsten},
+  title     = {Multi-shot {ASP} Solving with clingo},
+  journal   = {Theory and Practice of Logic Programming},
+  volume    = {19},
+  number    = {1},
+  pages     = {27--82},
+  year      = {2019}
+}
+
+% ---------------------------------------------------------------- constraints
+@inproceedings{jaffar1987clp,
+  author    = {Jaffar, Joxan and Lassez, Jean-Louis},
+  title     = {Constraint Logic Programming},
+  booktitle = {Proceedings of the 14th ACM Symposium on Principles of Programming Languages (POPL)},
+  pages     = {111--119},
+  year      = {1987}
+}
+@article{jaffar1994survey,
+  author    = {Jaffar, Joxan and Maher, Michael J.},
+  title     = {Constraint Logic Programming: A Survey},
+  journal   = {Journal of Logic Programming},
+  volume    = {19/20},
+  pages     = {503--581},
+  year      = {1994}
+}
+@article{kanellakis1995cql,
+  author    = {Kanellakis, Paris C. and Kuper, Gabriel M. and Revesz, Peter Z.},
+  title     = {Constraint Query Languages},
+  journal   = {Journal of Computer and System Sciences},
+  volume    = {51},
+  number    = {1},
+  pages     = {26--52},
+  year      = {1995}
+}
+@article{revesz1993gap,
+  author    = {Revesz, Peter Z.},
+  title     = {A Closed-Form Evaluation for {Datalog} Queries with Integer (Gap)-Order Constraints},
+  journal   = {Theoretical Computer Science},
+  volume    = {116},
+  number    = {1},
+  pages     = {117--149},
+  year      = {1993}
+}
+@book{revesz2002cdb,
+  author    = {Revesz, Peter},
+  title     = {Introduction to Constraint Databases},
+  publisher = {Springer},
+  year      = {2002}
+}
+@article{toman1997memoing,
+  author    = {Toman, David},
+  title     = {Memoing Evaluation for Constraint Extensions of {Datalog}},
+  journal   = {Constraints},
+  volume    = {2},
+  number    = {3/4},
+  pages     = {337--359},
+  year      = {1997}
+}
+@incollection{dill1989dbm,
+  author    = {Dill, David L.},
+  title     = {Timing Assumptions and Verification of Finite-State Concurrent Systems},
+  booktitle = {Automatic Verification Methods for Finite State Systems},
+  series    = {LNCS},
+  volume    = {407},
+  pages     = {197--212},
+  publisher = {Springer},
+  year      = {1989}
+}
+@incollection{bengtsson2004timed,
+  author    = {Bengtsson, Johan and Yi, Wang},
+  title     = {Timed Automata: Semantics, Algorithms and Tools},
+  booktitle = {Lectures on Concurrency and Petri Nets},
+  series    = {LNCS},
+  volume    = {3098},
+  pages     = {87--124},
+  publisher = {Springer},
+  year      = {2004}
+}
+@article{mine2006octagon,
+  author    = {Min{\'e}, Antoine},
+  title     = {The Octagon Abstract Domain},
+  journal   = {Higher-Order and Symbolic Computation},
+  volume    = {19},
+  number    = {1},
+  pages     = {31--100},
+  year      = {2006}
+}
+@article{bagnara2009octagons,
+  author    = {Bagnara, Roberto and Hill, Patricia M. and Zaffanella, Enea},
+  title     = {Weakly-Relational Shapes for Numeric Abstractions: Improved Algorithms and Proofs of Correctness},
+  journal   = {Formal Methods in System Design},
+  volume    = {35},
+  number    = {3},
+  pages     = {279--323},
+  year      = {2009}
+}
+@article{codognet1996clpfd,
+  author    = {Codognet, Philippe and Diaz, Daniel},
+  title     = {Compiling Constraints in clp({FD})},
+  journal   = {Journal of Logic Programming},
+  volume    = {27},
+  number    = {3},
+  pages     = {185--226},
+  year      = {1996}
+}
+@inproceedings{triska2012clpfd,
+  author    = {Triska, Markus},
+  title     = {The Finite Domain Constraint Solver of {SWI-Prolog}},
+  booktitle = {Functional and Logic Programming (FLOPS)},
+  series    = {LNCS},
+  volume    = {7294},
+  pages     = {307--316},
+  publisher = {Springer},
+  year      = {2012}
+}
+@article{bistarelli1997semiring,
+  author    = {Bistarelli, Stefano and Montanari, Ugo and Rossi, Francesca},
+  title     = {Semiring-based Constraint Satisfaction and Optimization},
+  journal   = {Journal of the ACM},
+  volume    = {44},
+  number    = {2},
+  pages     = {201--236},
+  year      = {1997}
+}
+@inproceedings{schiex1995valued,
+  author    = {Schiex, Thomas and Fargier, H{\'e}l{\`e}ne and Verfaillie, G{\'e}rard},
+  title     = {Valued Constraint Satisfaction Problems: Hard and Easy Problems},
+  booktitle = {Proceedings of the 14th International Joint Conference on Artificial Intelligence (IJCAI)},
+  pages     = {631--637},
+  year      = {1995}
+}
+
+% ---------------------------------------------------------------- parallel and PLATO Datalog
+@incollection{martinez2014gpu,
+  author    = {Mart{\'i}nez-Angeles, Carlos Alberto and Dutra, In{\^e}s and Santos Costa, V{\'i}tor and Buenabad-Ch{\'a}vez, Jorge},
+  title     = {A {Datalog} Engine for {GPUs}},
+  booktitle = {Declarative Programming and Knowledge Management},
+  series    = {LNCS},
+  volume    = {8439},
+  publisher = {Springer},
+  year      = {2014}
+}
+@inproceedings{shovon2022cudf,
+  author    = {Shovon, Ahmedur Rahman and others},
+  title     = {Accelerating {Datalog} Applications with {cuDF}},
+  booktitle = {IEEE/ACM Workshop on Irregular Applications: Architectures and Algorithms (IA3)},
+  year      = {2022}
+}
+@inproceedings{shovon2023gpu,
+  author    = {Shovon, Ahmedur Rahman and Gilray, Thomas and Micinski, Kristopher and Kumar, Sidharth},
+  title     = {Towards Iterative Relational Algebra on the {GPU}},
+  booktitle = {USENIX Annual Technical Conference (ATC)},
+  year      = {2023}
+}
+@inproceedings{sun2025gpulog,
+  author    = {Sun, Yihao and Shovon, Ahmedur Rahman and others},
+  title     = {Optimizing {Datalog} for the {GPU}},
+  booktitle = {Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  year      = {2025}
+}
+@inproceedings{sun2025vflog,
+  author    = {Sun, Yihao and others},
+  title     = {Column-Oriented {Datalog} on the {GPU}},
+  booktitle = {Proceedings of the 39th AAAI Conference on Artificial Intelligence},
+  year      = {2025}
+}
+@article{fan2019recstep,
+  author    = {Fan, Zhiwei and Zhu, Jianqiao and Zhang, Zuyu and Albarghouthi, Aws and Koutris, Paraschos and Patel, Jignesh M.},
+  title     = {Scaling-Up In-Memory {Datalog} Processing: Observations and Techniques},
+  journal   = {Proceedings of the VLDB Endowment},
+  volume    = {12},
+  number    = {6},
+  pages     = {695--708},
+  year      = {2019}
+}
+@inproceedings{shkapsky2016bigdatalog,
+  author    = {Shkapsky, Alexander and Yang, Mohan and Interlandi, Matteo and Chiu, Hsuan and Condie, Tyson and Zaniolo, Carlo},
+  title     = {Big Data Analytics with {Datalog} Queries on {Spark}},
+  booktitle = {Proceedings of the 2016 International Conference on Management of Data (SIGMOD)},
+  pages     = {1135--1149},
+  year      = {2016}
+}
+@inproceedings{paszke2019pytorch,
+  author    = {Paszke, Adam and others},
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems 32 (NeurIPS)},
+  year      = {2019}
+}
+
+% ---------------------------------------------------------------- dynamic programming, complexity
+@book{bellman1957dp,
+  author    = {Bellman, Richard},
+  title     = {Dynamic Programming},
+  publisher = {Princeton University Press},
+  year      = {1957}
+}
+@article{held1962tsp,
+  author    = {Held, Michael and Karp, Richard M.},
+  title     = {A Dynamic Programming Approach to Sequencing Problems},
+  journal   = {Journal of the Society for Industrial and Applied Mathematics},
+  volume    = {10},
+  number    = {1},
+  pages     = {196--210},
+  year      = {1962}
+}
+@incollection{karp1972reducibility,
+  author    = {Karp, Richard M.},
+  title     = {Reducibility Among Combinatorial Problems},
+  booktitle = {Complexity of Computer Computations},
+  publisher = {Plenum},
+  pages     = {85--103},
+  year      = {1972}
+}
+@book{garey1979computers,
+  author    = {Garey, Michael R. and Johnson, David S.},
+  title     = {Computers and Intractability: A Guide to the Theory of {NP}-Completeness},
+  publisher = {W. H. Freeman},
+  year      = {1979}
+}
+@incollection{fagin1974spectra,
+  author    = {Fagin, Ronald},
+  title     = {Generalized First-Order Spectra and Polynomial-Time Recognizable Sets},
+  booktitle = {Complexity of Computation},
+  series    = {SIAM-AMS Proceedings},
+  volume    = {7},
+  publisher = {American Mathematical Society},
+  pages     = {43--73},
+  year      = {1974}
+}
+@article{courcelle1990mso,
+  author    = {Courcelle, Bruno},
+  title     = {The Monadic Second-Order Logic of Graphs {I}: Recognizable Sets of Finite Graphs},
+  journal   = {Information and Computation},
+  volume    = {85},
+  number    = {1},
+  pages     = {12--75},
+  year      = {1990}
+}
+
+% ---------------------------------------------------------------- demand-driven evaluation
+@inproceedings{bancilhon1986magic,
+  author    = {Bancilhon, Fran{\c{c}}ois and Maier, David and Sagiv, Yehoshua and Ullman, Jeffrey D.},
+  title     = {Magic Sets and Other Strange Ways to Implement Logic Programs},
+  booktitle = {Proceedings of the 5th ACM Symposium on Principles of Database Systems (PODS)},
+  pages     = {1--15},
+  year      = {1986}
+}
+@inproceedings{mumick1990magic,
+  author    = {Mumick, Inderpal Singh and Finkelstein, Sheldon J. and Pirahesh, Hamid and Ramakrishnan, Raghu},
+  title     = {Magic Conditions},
+  booktitle = {Proceedings of the 9th ACM Symposium on Principles of Database Systems (PODS)},
+  pages     = {314--330},
+  year      = {1990}
+}
+@article{srivastava1993pushing,
+  author    = {Srivastava, Divesh and Ramakrishnan, Raghu},
+  title     = {Pushing Constraint Selections},
+  journal   = {Journal of Logic Programming},
+  volume    = {16},
+  number    = {3--4},
+  pages     = {361--414},
+  year      = {1993}
+}
+@article{beeri1991magic,
+  author    = {Beeri, Catriel and Ramakrishnan, Raghu},
+  title     = {On the Power of Magic},
+  journal   = {Journal of Logic Programming},
+  volume    = {10},
+  number    = {3--4},
+  pages     = {255--299},
+  year      = {1991}
+}
+@article{bry1990reconciled,
+  author    = {Bry, Fran{\c{c}}ois},
+  title     = {Query Evaluation in Recursive Databases: Bottom-up and Top-down Reconciled},
+  journal   = {Data \& Knowledge Engineering},
+  volume    = {5},
+  number    = {4},
+  pages     = {289--312},
+  year      = {1990}
+}
+@article{schrijvers2013delimited,
+  author    = {Schrijvers, Tom and Demoen, Bart and Desouter, Benoit and Wielemaker, Jan},
+  title     = {Delimited Continuations for {Prolog}},
+  journal   = {Theory and Practice of Logic Programming},
+  volume    = {13},
+  number    = {4--5},
+  pages     = {533--546},
+  year      = {2013}
+}
+
+% ---------------------------------------------------------------- universal algebra and CSP
+@article{jeavons1998algebraic,
+  author    = {Jeavons, Peter},
+  title     = {On the Algebraic Structure of Combinatorial Problems},
+  journal   = {Theoretical Computer Science},
+  volume    = {200},
+  number    = {1--2},
+  pages     = {185--204},
+  year      = {1998}
+}
+@article{siggers2010strong,
+  author    = {Siggers, Mark H.},
+  title     = {A Strong {Mal'cev} Condition for Locally Finite Varieties Omitting the Unary Type},
+  journal   = {Algebra Universalis},
+  volume    = {64},
+  number    = {1--2},
+  pages     = {15--20},
+  year      = {2010}
+}
+@article{kearnes2014optimal,
+  author    = {Kearnes, Keith and Markovi{\'c}, Petar and McKenzie, Ralph},
+  title     = {Optimal Strong {Mal'cev} Conditions for Omitting Type 1 in Locally Finite Varieties},
+  journal   = {Algebra Universalis},
+  volume    = {72},
+  number    = {1},
+  pages     = {91--100},
+  year      = {2014}
+}
+@inproceedings{bulatov2017dichotomy,
+  author    = {Bulatov, Andrei A.},
+  title     = {A Dichotomy Theorem for Nonuniform {CSPs}},
+  booktitle = {Proceedings of the 58th IEEE Symposium on Foundations of Computer Science (FOCS)},
+  pages     = {319--330},
+  year      = {2017}
+}
+@article{zhuk2020dichotomy,
+  author    = {Zhuk, Dmitriy},
+  title     = {A Proof of the {CSP} Dichotomy Conjecture},
+  journal   = {Journal of the ACM},
+  volume    = {67},
+  number    = {5},
+  year      = {2020}
+}
+@article{chen2017metaquestions,
+  author    = {Chen, Hubie and Larose, Beno{\^\i}t},
+  title     = {Asking the Metaquestions in Constraint Tractability},
+  journal   = {ACM Transactions on Computation Theory},
+  volume    = {9},
+  number    = {3},
+  year      = {2017}
+}
+@article{maroti2008wnu,
+  author    = {Mar{\'o}ti, Mikl{\'o}s and McKenzie, Ralph},
+  title     = {Existence Theorems for Weakly Symmetric Operations},
+  journal   = {Algebra Universalis},
+  volume    = {59},
+  number    = {3--4},
+  pages     = {463--489},
+  year      = {2008}
+}
+@article{jonsson1967distributive,
+  author    = {J{\'o}nsson, Bjarni},
+  title     = {Algebras Whose Congruence Lattices Are Distributive},
+  journal   = {Mathematica Scandinavica},
+  volume    = {21},
+  pages     = {110--121},
+  year      = {1967}
+}
+@article{feder1998computational,
+  author    = {Feder, Tom{\'a}s and Vardi, Moshe Y.},
+  title     = {The Computational Structure of Monotone Monadic {SNP} and Constraint Satisfaction},
+  journal   = {SIAM Journal on Computing},
+  volume    = {28},
+  number    = {1},
+  pages     = {57--104},
+  year      = {1998}
+}
+
+% ---------------------------------------------------------------- constraint solving
+@inproceedings{demeulenaere2016compact,
+  author    = {Demeulenaere, Jordan and Hartert, Renaud and Lecoutre, Christophe and Perez, Guillaume and Perron, Laurent and R{\'e}gin, Jean-Charles and Schaus, Pierre},
+  title     = {Compact-Table: Efficiently Filtering Table Constraints with Reversible Sparse Bit-Sets},
+  booktitle = {Principles and Practice of Constraint Programming (CP)},
+  series    = {LNCS},
+  volume    = {9892},
+  pages     = {207--223},
+  publisher = {Springer},
+  year      = {2016}
+}
+@inproceedings{boussemart2004wdeg,
+  author    = {Boussemart, Fr{\'e}d{\'e}ric and Hemery, Fred and Lecoutre, Christophe and Sais, Lakhdar},
+  title     = {Boosting Systematic Search by Weighting Constraints},
+  booktitle = {Proceedings of the 16th European Conference on Artificial Intelligence (ECAI)},
+  pages     = {146--150},
+  year      = {2004}
+}
+
+@inproceedings{regin1994alldiff,
+  author    = {Jean-Charles R{\'e}gin},
+  title     = {A Filtering Algorithm for Constraints of Difference in {CSPs}},
+  booktitle = {Proceedings of the Twelfth National Conference on Artificial Intelligence (AAAI-94)},
+  pages     = {362--367},
+  year      = {1994}
+}
+
+@book{baptiste2001scheduling,
+  author    = {Philippe Baptiste and Claude Le Pape and Wim Nuijten},
+  title     = {Constraint-Based Scheduling: Applying Constraint Programming to Scheduling Problems},
+  publisher = {Kluwer Academic Publishers},
+  series    = {International Series in Operations Research \& Management Science},
+  volume    = {39},
+  year      = {2001}
+}
+
+@misc{perron2023cpsat,
+  author       = {Laurent Perron and Fr{\'e}d{\'e}ric Didier},
+  title        = {{CP-SAT}},
+  howpublished = {Google OR-Tools, \url{https://developers.google.com/optimization/cp/cp_solver}},
+  year         = {2024}
+}
+
+@article{pisinger2005hard,
+  author  = {David Pisinger},
+  title   = {Where are the hard knapsack problems?},
+  journal = {Computers \& Operations Research},
+  volume  = {32},
+  number  = {9},
+  pages   = {2271--2284},
+  year    = {2005}
+}
+
+@inproceedings{zaniolo1993xy,
+  author    = {Carlo Zaniolo and Natraj Arni and KayLiang Ong},
+  title     = {Negation and Aggregates in Recursive Rules: the {LDL++} Approach},
+  booktitle = {Deductive and Object-Oriented Databases (DOOD)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {760},
+  pages     = {204--221},
+  publisher = {Springer},
+  year      = {1993}
+}
+
+@inproceedings{alvaro2011dedalus,
+  author    = {Peter Alvaro and William R. Marczak and Neil Conway and Joseph M. Hellerstein and David Maier and Russell Sears},
+  title     = {Dedalus: Datalog in Time and Space},
+  booktitle = {Datalog Reloaded},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {6702},
+  pages     = {262--281},
+  publisher = {Springer},
+  year      = {2011}
+}

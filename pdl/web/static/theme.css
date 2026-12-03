@@ -1,0 +1,89 @@
+/* theme.css - pdl's look: luminous vectors on true black, after PLATO's plasma panels.
+   One amber phosphor in a few intensities draws everything; a second hue appears only where
+   data must be told apart. Lines are thin and crisp, with a soft bloom under them (vec.js);
+   titles are set in Space Grotesk (sentence case), code and numbers in IBM Plex Mono.
+
+   pdl web's pages (style.css) and the programs' own pages (examples/DIR/NAME.html:
+   <link rel="stylesheet" href="../../static/theme.css"> and <script src="../../static/vec.js">)
+   share it: the colours and fonts as variables (vec.js reads them, so a canvas or SVG drawing
+   follows the theme), and a few components (.g-bar, .g-btn, .g-seg, .g-chip, .g-panel,
+   .g-glow, .g-title). */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap");
+
+:root {
+  color-scheme: dark;
+  /* the phosphor: one amber light, from white-hot to a ghost of itself */
+  --p-hot: #fff1dc;     /* the brightest: a selected thing, a cursor */
+  --p-hi: #ffc98a;      /* what matters: titles, values, the main data */
+  --p: #ff9f45;         /* the line itself: outlines, edges, axes in use (pdl's amber; PLATO's own
+                           orange, #ff9a1f, is the plato theme's: view.js's PLATO) */
+  --p-mid: #cf7426;     /* secondary lines, labels of lines */
+  --p-dim: #8c4c17;     /* structure: frames, grid lines, ticks */
+  --p-faint: #47260c;   /* barely there: a lattice, an empty cell */
+  --p-ghost: #1d1005;   /* a tint: a hovered cell, a threatened square */
+  /* surfaces: true black, and panels that are only a breath lighter */
+  --bg: #000000; --bg2: #030201; --panel: #070402; --panel2: #050302; --raised: #0d0804;
+  --line: #2e1a09; --line2: #4d2c10;
+  /* text */
+  --text: #ffe6c7; --soft: #e9bd8c; --dim: #a9784a; --faint: #6c4a2b;
+  /* the older names (kept: pages written for them follow the theme) */
+  --glow: var(--p); --glow-hi: var(--p-hi); --glow-pale: var(--p-hot); --glow-deep: var(--p-dim);
+  --glow-a: #ff9f4533; --glow-b: #ff9f451a;
+  /* a few other phosphors, for data that must be told apart (series, kinds); never decoration */
+  --teal: #62e3c9; --sky: #7cc4ff; --rose: #ff7d8c; --lime: #c3ea72; --lilac: #c8a9ff; --sand: #f0d39a;
+  --ok: #9be87f; --bad: #ff6f7d;
+  --quest: #33e8d8;   /* a quest's things (Ember Vaults: the foes of a quest, its lines): a cold verdigris */
+  /* the bloom under lines (vec.js; CSS: .g-glow) */
+  --bloom: 3px; --bloom-alpha: .75;
+  /* type */
+  --title: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 8px;
+  --shadow: 0 10px 30px #000000cc;
+}
+html, body { background: var(--bg); color: var(--text); }
+body { font: 13px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: #ff9f4555; }
+* { scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* the glow: for names and numbers that matter (not for running text) */
+.g-glow { color: var(--p-hi); text-shadow: 0 0 var(--bloom) #ff9f45aa, 0 0 1px var(--p); }
+.g-title { font: 500 15px var(--title); letter-spacing: .2px; color: var(--p-hi); }
+
+/* a toolbar: a row of controls on a hairline */
+.g-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px;
+  background: var(--bg); border-bottom: 1px solid var(--line2); color: var(--soft); font-size: 12px;
+}
+.g-bar .grow { flex: 1; }
+.g-panel {
+  background: #050302f0; border: 1px solid var(--line2); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 10px 12px; color: var(--soft); backdrop-filter: blur(6px);
+}
+
+/* touch keys: outlined, rounded; the key that is on glows */
+.g-btn, select.g-btn {
+  background: transparent; color: var(--soft); border: 1px solid var(--line2); border-radius: 7px;
+  padding: 4px 11px; font: 500 12px var(--sans); cursor: pointer; transition: border-color .12s, box-shadow .12s, color .12s;
+}
+.g-btn:hover { border-color: var(--p); color: var(--p-hi); box-shadow: 0 0 var(--bloom) #ff9f4566, inset 0 0 6px #ff9f451a; }
+.g-btn:active { background: var(--p-ghost); }
+.g-btn.on, .g-btn.primary { background: #ff9f451f; color: var(--p-hot); border-color: var(--p);
+  box-shadow: 0 0 calc(var(--bloom) * 2) #ff9f4555, inset 0 0 8px #ff9f4526; }
+.g-btn:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.g-seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
+.g-seg .g-btn { border: 0; border-radius: 0; border-right: 1px solid var(--line2); }
+.g-seg .g-btn:last-child { border-right: 0; }
+
+/* a small labelled number: "step 12", "units 2,000" */
+.g-chip { display: inline-flex; gap: 6px; align-items: baseline; padding: 1px 9px; border: 1px solid var(--line);
+  border-radius: 999px; background: transparent; font: 12px var(--mono); color: var(--dim); white-space: nowrap; }
+.g-chip b { color: var(--p-hi); font-weight: 500; }
+
+input[type=range] { accent-color: var(--p); }
+input[type=checkbox] { accent-color: var(--p); }
+kbd { font: 11px var(--mono); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--soft); }

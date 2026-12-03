@@ -1,0 +1,325 @@
+% 21_adventure.view - the page of 21_adventure.lp, as rules: a small text adventure that
+% understands you through the program's probabilistic parser, drawn as a PLATO lesson (the PLATO
+% kit, pdl/views/plato.view; docs/plato.md) - the text adventure was PLATO's home genre. What you
+% type becomes a sentence of say/2 (the view's state: the program's five sentences, then yours);
+% the program parses every sentence at once (CKY in the Viterbi and inside semirings) and the view
+% acts on the commands it understood - "go north", "take the rusty key", "open the door with the
+% key and go north" (the parts joined by "and" one after another). Drawn in one bit a dot: the map
+% as a board of the kit's tiles (rooms, passages, the vault's door), the things on it as 16 x 16
+% dot pictures (21_adventure_dots.py) and you as a figure that walks from room to room; the parse
+% tree of the sentence shown (the best one, from the program's tree/5 spans) as a line drawing;
+% and its CKY chart, a cell per span, dithered as densely as its best parse is likely. The
+% transcript and the prompt are a terminal's, in the mono face. Click a sentence to show it.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot: the board, the pictures and the chart's dither read so)
+:- include('21_adventure.lp').
+
+% ================================================================ the state
+:- state say/2.        % the sentences: the program's 1..5, then the commands typed (10, 11, ...)
+room(hall).            % where you are
+:- state holding/1.
+:- state opened/0.     % the vault's door
+:- state slain/0.      % the troll
+:- state over/1.       % won, dead
+:- state done/2.       % done(S, K): part K of command S acted on
+:- state log/3.        % log(S, K, Text): what happened
+:- state shown/1.      % the sentence drawn (none: the last command)
+item_at(key, hall). item_at(torch, hall). item_at(sword, armory). item_at(gem, lair).
+
+% the typed line, lower case, as a list of atoms
+typed_words(L) :- typed(cmd, line, T), string_lower(T, Lo), split_string(Lo, " ", " .,!?;:", P0), delete(P0, "", P),
+    P \== [], atomic_list_concat(P, ' ', A), atomic_list_concat(L, ' ', A).
+next_id(N) :- typed_words(_), aggregate_all(max(S), say(S, _), M), N is max(M, 9) + 1.
+add say(N, L) :- typed_words(L), next_id(N), \+ over(_).
+del shown(_) :- typed_words(_).
+add shown(S) :- clicked(sents, S).
+del shown(_) :- clicked(sents, _).
+% a new game
+add room(hall) :- clicked(game, again).
+del room(R) :- clicked(game, again), room(R).
+del holding(X) :- clicked(game, again), holding(X).
+del opened :- clicked(game, again).
+del slain :- clicked(game, again).
+del over(X) :- clicked(game, again), over(X).
+del log(S, K, T) :- clicked(game, again), log(S, K, T).
+add item_at(X, R) :- clicked(game, again), start_at(X, R).
+del item_at(X, R) :- clicked(game, again), item_at(X, R).
+start_at(key, hall). start_at(torch, hall). start_at(sword, armory). start_at(gem, lair).
+
+% ================================================================ reading a command: its parts, verbs, nouns
+cmd(S) :- say(S, _), S >= 10.
+last_cmd(S) :- aggregate_all(max(X), cmd(X), S), cmd(S).
+known(W) :- lex(_, W, _).
+unknown(S, W) :- word(S, _, W), \+ known(W).
+% the parts between "and"s: part(S, K, From, To) (words From..To-1)
+cut(S, -1) :- cmd(S).
+cut(S, I) :- word(S, I, and).
+cut(S, N) :- len(S, N).
+cut_pair(S, C0, C) :- cut(S, C0), cut(S, C), C > C0.
+next_cut(S, C0, C1) :- cut(S, C0), aggregate_all(min(C), cut_pair(S, C0, C), C1), cut(S, C1).
+part(S, K, I0, I1) :- next_cut(S, C0, I1), I0 is C0 + 1, I1 > I0, aggregate_all(count, cut_pair(S, _, C0), K).
+in_part(S, K, I, W) :- part(S, K, I0, I1), word(S, I, W), I >= I0, I < I1.
+verb(S, K, V) :- part(S, K, I0, _), word(S, I0, V).
+noun_at(S, K, I, W) :- in_part(S, K, I, W), lex(nom, W, _).
+obj(S, K, O) :- noun_at(S, K, I, O), \+ earlier_noun(S, K, I).
+earlier_noun(S, K, I) :- noun_at(S, K, I, _), noun_at(S, K, J, _), J < I.
+prep_at(S, K, I) :- in_part(S, K, I, W), lex(p, W, _).
+ins(S, K, X) :- prep_at(S, K, P), noun_at(S, K, I, X), I > P, \+ noun_between(S, K, P, I).
+noun_between(S, K, P, I) :- prep_at(S, K, P), noun_at(S, K, I, _), noun_at(S, K, J, _), J > P, J < I.
+dir_of(S, K, D) :- in_part(S, K, _, D), lex(dir, D, _).
+
+% the part to act on now: the last command's first part not yet done (one a run)
+todo(S, K) :- last_cmd(S), understood(S, _), part(S, K, _, _), \+ done(S, K), \+ over(_).
+earlier_todo(S, K) :- todo(S, K), todo(S, J), J < K.
+cur(S, K) :- todo(S, K), \+ earlier_todo(S, K).
+add done(S, K) :- cur(S, K).
+act(V, O) :- cur(S, K), verb(S, K, V), obj(S, K, O).
+act(V, none) :- cur(S, K), verb(S, K, V), \+ obj(S, K, _).
+with_(X) :- cur(S, K), ins(S, K, X).
+dir_(D) :- cur(S, K), dir_of(S, K, D).
+says(T) :- cur(S, K), said(S, K, T).
+add log(S, K, T) :- cur(S, K), said(S, K, T).
+% a command not understood: said once
+add done(S, 0) :- last_cmd(S), \+ done(S, 0), \+ understood(S, _), len(S, _).
+add log(S, 0, T) :- last_cmd(S), \+ done(S, 0), unknown(S, W), atomics_to_string(["I don't know the word \"", W, "\"."], T).
+add log(S, 0, "I don't understand that. (no parse: the grammar has no tree for it)") :- last_cmd(S), \+ done(S, 0), len(S, _), \+ understood(S, _), \+ unknown(S, _).
+
+% ================================================================ the world
+place(hall, 1, 1, "the hall"). place(armory, 2, 1, "the armory"). place(lair, 0, 1, "the troll's lair"). place(vault, 1, 0, "the vault").
+exit(hall, east, armory). exit(armory, west, hall). exit(hall, west, lair). exit(lair, east, hall).
+exit(hall, north, vault). exit(vault, south, hall).
+door(hall, north). door(vault, south).
+takeable(key). takeable(torch). takeable(sword). takeable(gem).
+here(X) :- room(R), item_at(X, R).
+% go
+blocked(D) :- room(R), door(R, D), \+ opened.
+said(S, K, T) :- cur(S, K), verb(S, K, go), dir_of(S, K, D), room(R), exit(R, D, R2), \+ blocked(D), place(R2, _, _, N), atomics_to_string(["You go ", D, " to ", N, "."], T).
+add room(R2) :- act(go, _), dir_(D), room(R), exit(R, D, R2), \+ blocked(D).
+del room(R) :- act(go, _), dir_(D), room(R), exit(R, D, _), \+ blocked(D).
+said(S, K, "The door is closed.") :- cur(S, K), verb(S, K, go), dir_of(S, K, D), blocked(D).
+said(S, K, T) :- cur(S, K), verb(S, K, go), dir_of(S, K, D), room(R), \+ exit(R, D, _), atomics_to_string(["You can't go ", D, " from here."], T).
+% take
+can_take(O) :- act(take, O), here(O), takeable(O), O \== gem.
+can_take(gem) :- act(take, gem), here(gem), slain.
+add holding(O) :- can_take(O).
+del item_at(O, R) :- can_take(O), item_at(O, R).
+said(S, K, T) :- cur(S, K), verb(S, K, take), obj(S, K, O), can_take(O), atomics_to_string(["Taken: the ", O, "."], T).
+said(S, K, "The troll will not let you near the gem.") :- cur(S, K), verb(S, K, take), obj(S, K, gem), here(gem), \+ slain.
+said(S, K, T) :- cur(S, K), verb(S, K, take), obj(S, K, O), \+ here(O), \+ holding(O), atomics_to_string(["There is no ", O, " here."], T).
+said(S, K, "You have it already.") :- cur(S, K), verb(S, K, take), obj(S, K, O), holding(O).
+said(S, K, T) :- cur(S, K), verb(S, K, take), obj(S, K, O), here(O), \+ takeable(O), atomics_to_string(["The ", O, " will not move."], T).
+% open the door (with the key)
+at_door :- room(R), door(R, _).
+opens :- act(open, door), at_door, \+ opened, holding(key).
+add opened :- opens.
+said(S, K, "The rusty key turns. The door to the north swings open.") :- cur(S, K), verb(S, K, open), obj(S, K, door), opens.
+said(S, K, "The door is locked.") :- cur(S, K), verb(S, K, open), obj(S, K, door), at_door, \+ opened, \+ holding(key).
+said(S, K, "It is open already.") :- cur(S, K), verb(S, K, open), obj(S, K, door), opened, at_door.
+said(S, K, "There is no door here.") :- cur(S, K), verb(S, K, open), obj(S, K, door), \+ at_door.
+said(S, K, T) :- cur(S, K), verb(S, K, open), obj(S, K, O), O \== door, atomics_to_string(["You can't open the ", O, "."], T).
+% attack
+kills :- act(attack, troll), room(lair), \+ slain, holding(sword).
+add slain :- kills.
+said(S, K, "Your sword finds its mark. The troll falls, and the gem is yours to take.") :- cur(S, K), verb(S, K, attack), obj(S, K, troll), kills.
+said(S, K, "Bare hands against a troll? It laughs.") :- cur(S, K), verb(S, K, attack), obj(S, K, troll), room(lair), \+ slain, \+ holding(sword).
+said(S, K, "The troll is dead already.") :- cur(S, K), verb(S, K, attack), obj(S, K, troll), room(lair), slain.
+said(S, K, "The dragon wakes. That was unwise.") :- cur(S, K), verb(S, K, attack), obj(S, K, dragon), room(vault).
+add over(dead) :- act(attack, dragon), room(vault).
+said(S, K, T) :- cur(S, K), verb(S, K, attack), obj(S, K, O), \+ present(O), atomics_to_string(["There is no ", O, " here."], T).
+present(troll) :- room(lair).
+present(dragon) :- room(vault).
+% put the gem in the chest
+wins :- act(put, gem), with_(chest), room(vault), holding(gem).
+add over(won) :- wins.
+del holding(gem) :- wins.
+said(S, K, "The gem settles into the chest. The dragon sighs in its sleep. You have won.") :- cur(S, K), verb(S, K, put), wins.
+said(S, K, T) :- cur(S, K), verb(S, K, put), obj(S, K, O), \+ holding(O), atomics_to_string(["You have no ", O, "."], T).
+said(S, K, "Nothing happens.") :- cur(S, K), \+ some_said(S, K).
+some_said(S, K) :- cur(S, K), said0(S, K).
+said0(S, K) :- cur(S, K), verb(S, K, go).
+said0(S, K) :- cur(S, K), verb(S, K, take).
+said0(S, K) :- cur(S, K), verb(S, K, open).
+said0(S, K) :- cur(S, K), verb(S, K, attack), obj(S, K, O), member(O, [troll, dragon]).
+said0(S, K) :- cur(S, K), verb(S, K, attack), obj(S, K, O), \+ present(O).
+said0(S, K) :- cur(S, K), verb(S, K, put), wins.
+said0(S, K) :- cur(S, K), verb(S, K, put), obj(S, K, O), \+ holding(O).
+
+% ================================================================ the map: a board of the kit's tiles
+% Each place a room of 3 x 3 squares (place R at X, Y: squares 4X..4X+2, 4Y..4Y+2), a passage a
+% square long between rooms with an exit, the vault's passage a door until it is opened; the kit
+% draws the walls where open floor meets none. You stand in the room's middle square, the things
+% round you; the troll, the dragon and the chest have squares of their own.
+region(map, -0.4, -1.1, 11.4, 8.1).
+region_order(map, 0).
+point_size(map, 1).                % (a picture or a figure a square wide)
+board(map, map, 0, 0, 1).
+room_sq(R, X, Y) :- place(R, PX, PY, _), X0 is 4 * PX, Y0 is 4 * PY, between(0, 2, DX), between(0, 2, DY), X is X0 + DX, Y is Y0 + DY.
+mid_sq(R, X, Y) :- place(R, PX, PY, _), X is 4 * PX + 1, Y is 4 * PY + 1.
+passage(A, D, B, X, Y) :- exit(A, D, B), A @< B, mid_sq(A, XA, YA), mid_sq(B, XB, YB), X is (XA + XB) // 2, Y is (YA + YB) // 2.
+door_sq(X, Y) :- passage(A, D, _, X, Y), door(A, D).
+board_floor(map, X, Y) :- room_sq(_, X, Y).
+board_floor(map, X, Y) :- passage(_, _, _, X, Y), \+ door_sq(X, Y).
+board_floor(map, X, Y) :- door_sq(X, Y), opened.
+board_door(map, X, Y) :- door_sq(X, Y), \+ opened.
+% the rooms' names, clear of the things' names: under the lair's and the armory's left corners, over
+% the hall (beside its door), left of the vault
+name_at(lair, 0.5, 7.5, middle). name_at(armory, 8.5, 7.5, middle). name_at(hall, 6.3, 3.5, start). name_at(vault, 3.7, 1.5, end).
+text(map, n(R), X, Y, R) :- name_at(R, X, Y, _).
+style(n(R), anchor, A) :- name_at(R, _, _, A).
+style(n(R), size, 18) :- place(R, _, _, _).
+style(n(R), tone, mid) :- place(R, _, _, _), \+ room(R).
+style(n(R), tone, hot) :- room(R).
+% you: a figure (below), gliding from room to room
+board_piece(map, you, X, Y, adventurer) :- room(R), mid_sq(R, X, Y).
+style(you, tone, line).
+tween(700).
+% the things: PLATO's 16 x 16 dot pictures, named as the grammar names them
+look(key, a_key). look(torch, a_torch). look(sword, a_sword). look(gem, a_gem).
+slot(X, I) :- item_at(X, R), aggregate_all(count, (item_at(Y, R), Y @< X), I).
+slot_sq(0, 2, 2). slot_sq(1, 0, 2). slot_sq(2, 2, 1). slot_sq(3, 0, 1).
+board_piece(map, it(X), SX, SY, G) :- item_at(X, R), look(X, G), slot(X, I), slot_sq(I, DX, DY),
+    place(R, PX, PY, _), SX is 4 * PX + DX, SY is 4 * PY + DY.
+board_piece(map, troll, 1, 4, a_troll) :- \+ slain.
+board_piece(map, troll, 1, 4, a_bones) :- slain.
+board_piece(map, dragon, 6, 0, a_dragon).
+dim(dragon) :- \+ over(dead).      % (asleep)
+board_piece(map, chest, 4, 0, a_chest).
+% the things' names, each just outside the wall beside its picture: under a room's bottom row, over
+% the vault's top row and the lair's (as points' labels they went wherever the page found room - a
+% chest's name over the vault, the sword's into the chart beside the map)
+thing_name(it(X), X, NX, NY) :- item_at(X, R), slot(X, I), slot_sq(I, DX, DY), place(R, PX, PY, _),
+    NX is 4 * PX + DX + 0.5, NY is 4 * PY + DY + 1.5.
+thing_name(troll, troll, 1.5, 3.5).
+thing_name(dragon, dragon, 6.5, -0.5).
+thing_name(chest, chest, 4.5, -0.5).
+text(map, nm(Id), X, Y, T) :- thing_name(Id, T, X, Y).
+style(nm(Id), anchor, middle) :- thing_name(Id, _, _, _).
+style(nm(Id), size, 17) :- thing_name(Id, _, _, _).
+style(nm(Id), tone, hi) :- thing_name(Id, _, _, _), Id \== dragon.
+style(nm(dragon), tone, dim) :- \+ over(dead).
+style(nm(dragon), tone, hi) :- over(dead).
+style(Id, tone, line) :- board_piece(map, Id, _, _, _), Id \== you.
+pulse(chest) :- over(won).
+effect(fell, shake, you) :- over(dead).
+effect(win, burst, chest) :- over(won).
+
+% you, as a figure (pdl/views/figure.view): a walker with a staff, 16 units a side, y down
+fig_grid(adventurer, 16).
+fig_part(adventurer, head, 1, fill).   fig_oval(adventurer, head, 7.5, 2.9, 2.0, 2.0).
+fig_part(adventurer, body, 2, fill).   fig_limb(adventurer, body, 7.5, 6.4, 7.3, 10.6, 2.3, 1.9, 0.3).
+fig_part(adventurer, arm_l, 3, join).  fig_limb(adventurer, arm_l, 6, 7, 4.4, 10.4, 0.8, 0.6, 0).
+fig_part(adventurer, arm_r, 4, join).  fig_limb(adventurer, arm_r, 9, 7, 11.6, 8.4, 0.8, 0.6, 0).
+fig_part(adventurer, staff, 5, fill).  fig_limb(adventurer, staff, 12.4, 2, 12.4, 15, 0.6, 0.6, 0).
+fig_part(adventurer, leg_l, 6, fill).  fig_limb(adventurer, leg_l, 6.7, 11, 5.6, 15, 0.9, 0.7, 0).
+fig_part(adventurer, leg_r, 7, fill).  fig_limb(adventurer, leg_r, 8.3, 11, 9.4, 15, 0.9, 0.7, 0).
+
+% the pictures (python -m pdl.dots write 21_adventure_dots.py 21_adventure.view)
+% @dots begin the map's pictures: 21_adventure_dots.py (python -m pdl.dots write ...)
+dots(a_key, 0, "................"). dots(a_key, 1, "................"). dots(a_key, 2, "................"). dots(a_key, 3, "................"). dots(a_key, 4, "..###..........."). dots(a_key, 5, ".#...#.........."). dots(a_key, 6, "#..#..#########."). dots(a_key, 7, "#.#.#.#########."). dots(a_key, 8, "#..#..#....#.##."). dots(a_key, 9, ".#...#.....#.#.."). dots(a_key, 10, "..###..........."). dots(a_key, 11, "................"). dots(a_key, 12, "................"). dots(a_key, 13, "................"). dots(a_key, 14, "................"). dots(a_key, 15, "................").
+dots(a_torch, 0, ".......#........"). dots(a_torch, 1, "......##........"). dots(a_torch, 2, "......###..#...."). dots(a_torch, 3, ".....####..#...."). dots(a_torch, 4, "....######.#...."). dots(a_torch, 5, "....#######....."). dots(a_torch, 6, "....###.###....."). dots(a_torch, 7, ".....#...#......"). dots(a_torch, 8, ".....#####......"). dots(a_torch, 9, "......###......."). dots(a_torch, 10, "......###......."). dots(a_torch, 11, "......###......."). dots(a_torch, 12, ".......#........"). dots(a_torch, 13, "......###......."). dots(a_torch, 14, "......###......."). dots(a_torch, 15, "......###.......").
+dots(a_sword, 0, "................"). dots(a_sword, 1, ".............##."). dots(a_sword, 2, "............###."). dots(a_sword, 3, "...........###.."). dots(a_sword, 4, "..........###..."). dots(a_sword, 5, ".........###...."). dots(a_sword, 6, "........###....."). dots(a_sword, 7, ".......###......"). dots(a_sword, 8, "..#...###......."). dots(a_sword, 9, "...#.###........"). dots(a_sword, 10, "....###........."). dots(a_sword, 11, "....##.........."). dots(a_sword, 12, "...#..#........."). dots(a_sword, 13, "..#............."). dots(a_sword, 14, ".##............."). dots(a_sword, 15, "................").
+dots(a_gem, 0, "................"). dots(a_gem, 1, "................"). dots(a_gem, 2, "................"). dots(a_gem, 3, "....########...."). dots(a_gem, 4, "...#..#..#..#..."). dots(a_gem, 5, "..#..#....#..#.."). dots(a_gem, 6, ".##############."). dots(a_gem, 7, "..#...#..#...#.."). dots(a_gem, 8, "...#...##...#..."). dots(a_gem, 9, "....#..##..#...."). dots(a_gem, 10, ".....#.##.#....."). dots(a_gem, 11, "......####......"). dots(a_gem, 12, ".......##......."). dots(a_gem, 13, "................"). dots(a_gem, 14, "................"). dots(a_gem, 15, "................").
+dots(a_chest, 0, "................"). dots(a_chest, 1, "................"). dots(a_chest, 2, "................"). dots(a_chest, 3, "...##########..."). dots(a_chest, 4, "..#..........#.."). dots(a_chest, 5, ".#............#."). dots(a_chest, 6, ".##############."). dots(a_chest, 7, ".#.....##.....#."). dots(a_chest, 8, ".#....#..#....#."). dots(a_chest, 9, ".#....#..#....#."). dots(a_chest, 10, ".#.....##.....#."). dots(a_chest, 11, ".#............#."). dots(a_chest, 12, ".##############."). dots(a_chest, 13, ".##..........##."). dots(a_chest, 14, "................"). dots(a_chest, 15, "................").
+dots(a_troll, 0, "....####........"). dots(a_troll, 1, "...######.....#."). dots(a_troll, 2, "...#.##.#....##."). dots(a_troll, 3, "...######....##."). dots(a_troll, 4, "....#..#.....#.."). dots(a_troll, 5, "..##########.#.."). dots(a_troll, 6, ".##.######.###.."). dots(a_troll, 7, ".##.######......"). dots(a_troll, 8, ".##.######......"). dots(a_troll, 9, ".#..######......"). dots(a_troll, 10, "....######......"). dots(a_troll, 11, "....##..##......"). dots(a_troll, 12, "....##..##......"). dots(a_troll, 13, "...###..###....."). dots(a_troll, 14, "..####..####...."). dots(a_troll, 15, "................").
+dots(a_bones, 0, "................"). dots(a_bones, 1, "................"). dots(a_bones, 2, "................"). dots(a_bones, 3, "................"). dots(a_bones, 4, "................"). dots(a_bones, 5, "................"). dots(a_bones, 6, "................"). dots(a_bones, 7, "................"). dots(a_bones, 8, "..####.........."). dots(a_bones, 9, ".######........."). dots(a_bones, 10, ".#.##.#.##....#."). dots(a_bones, 11, ".######..##..#.."). dots(a_bones, 12, "..#..#....####.."). dots(a_bones, 13, "..........#..#.."). dots(a_bones, 14, ".##..##..##...#."). dots(a_bones, 15, "................").
+dots(a_dragon, 0, "................"). dots(a_dragon, 1, "................"). dots(a_dragon, 2, ".....##........."). dots(a_dragon, 3, "....####........"). dots(a_dragon, 4, "...##.###......."). dots(a_dragon, 5, "..##...###......"). dots(a_dragon, 6, ".##.....###....."). dots(a_dragon, 7, "..###########..."). dots(a_dragon, 8, ".##############."). dots(a_dragon, 9, "#.###########.##"). dots(a_dragon, 10, "#..##########.##"). dots(a_dragon, 11, ".#..#########..."). dots(a_dragon, 12, "..##.##...##...."). dots(a_dragon, 13, ".##.##...##....."). dots(a_dragon, 14, "................"). dots(a_dragon, 15, "................").
+% @dots end
+
+% ================================================================ the sentence drawn: its best tree and its chart
+show(S) :- shown(S), say(S, _).
+show(S) :- \+ shown(_), last_cmd(S).
+show(3) :- \+ shown(_), \+ cmd(_).
+kid(S, I, K, A, I, J, B) :- need(S, I, K, A), first(S, I, K, A, J), split(S, I, K, A, J, B, _).
+kid(S, I, K, A, J, K, C) :- need(S, I, K, A), first(S, I, K, A, J), split(S, I, K, A, J, _, C).
+deep(S, 0, N, cmd, 0) :- show(S), understood(S, _), len(S, N).
+deep(S, I2, J2, B, D) :- deep(S, I, J, A, D0), kid(S, I, J, A, I2, J2, B), D is D0 + 1.
+:- table deepest(max).
+deepest(D) :- deep(_, _, _, _, D).
+% the tree as a PLATO lesson drew one: its categories as characters, joined by lines; the words
+% on the bottom row, brighter - a word the lexicon lacks hot, in corner marks
+region(tree, -0.5, -0.8, W, H) :- show(S), understood(S, _), len(S, N), W is N + 0.5, deepest(D0), H is D0 + 2.2.
+region(tree, -0.5, -0.8, N1, 2.2) :- show(S), \+ understood(S, _), len(S, N), N1 is N + 0.5.
+region_order(tree, 1).
+node(tree, s(I, J, A), X, D) :- deep(_, I, J, A, D), X is (I + J) / 2.
+% (each category's name just right of its point, in the region's units: as a point's label it kept a
+% steady size on screen, so in a small window it outgrew the tree and was pushed onto the lines)
+text(tree, cat(I, J, A), X, D, A) :- deep(_, I, J, A, D), X is (I + J) / 2 + 0.14.
+style(cat(I, J, A), size, 11) :- deep(_, I, J, A, _).
+style(cat(I, J, A), tone, hi) :- deep(_, I, J, A, _).
+size(s(I, J, A), 0.6) :- deep(_, I, J, A, _).
+style(s(I, J, A), tone, line) :- deep(_, I, J, A, _).
+node(tree, w(I), X, Y) :- show(S), word(S, I, _), X is I + 0.5, deepest(D), Y is D + 1.
+node(tree, w(I), X, 1) :- show(S), word(S, I, _), \+ understood(S, _), X is I + 0.5.
+% (the words under their points, every other one a little lower, so long ones pass their
+% neighbours; as points' labels they went beside or over them, where the tree's lines run)
+text(tree, wt(I), X, Y, W) :- show(S), word(S, I, W), node_y(D), X is I + 0.5, Y is D + 0.42 + 0.36 * (I mod 2).
+node_y(Y) :- show(S), understood(S, _), deepest(D), Y is D + 1.
+node_y(1) :- show(S), \+ understood(S, _).
+style(wt(I), anchor, middle) :- show(S), word(S, I, _).
+style(wt(I), size, 15) :- show(S), word(S, I, _).
+style(wt(I), tone, hi) :- show(S), word(S, I, W), known(W).
+style(wt(I), tone, hot) :- show(S), word(S, I, W), \+ known(W).
+fill(w(I)) :- show(S), word(S, I, _).
+size(w(I), 0.8) :- show(S), word(S, I, _).
+style(w(I), tone, hi) :- show(S), word(S, I, W), known(W).
+style(w(I), tone, hot) :- show(S), word(S, I, W), \+ known(W).
+frame(w(I)) :- show(S), word(S, I, W), \+ known(W).
+edge(s(I, J, A), s(I2, J2, B)) :- deep(S, I, J, A, _), kid(S, I, J, A, I2, J2, B), deep(S, I2, J2, B, _).
+edge(s(I, J, A), w(I)) :- deep(_, I, J, A, _), J =:= I + 1.
+edge_style(s(I, J, A), s(I2, J2, B), straight) :- edge(s(I, J, A), s(I2, J2, B)).
+edge_style(s(I, J, A), w(I), straight) :- edge(s(I, J, A), w(I)).
+text(tree, nope, -0.3, -0.35, "no tree: the grammar derives no cmd from these words") :- show(S), \+ understood(S, _).
+style(nope, tone, mid).  style(nope, size, 16).
+% the CKY chart: a cell per span (start I, length L, the row N - L: one word at the bottom, the
+% whole at the top), its dither as dense as its best parse is likely (log scale); every span's
+% cell outlined, so the empty ones - no category derives them - read as empty
+:- table span_best(_, _, max).
+span_best(I, J, P) :- show(S), best(S, I, J, _, P).
+region(chart, -1.1, -1.2, W, H) :- show(S), len(S, N), W is N + 0.3, H is N + 1.0.
+region_order(chart, 2).
+region_scale(chart, 0.7).
+span_cell(I, L, Y) :- show(S), len(S, N), between(1, N, L), M is N - L, between(0, M, I), Y is N - L.
+box(chart, cc(I, L), I, Y, X1, Y1) :- span_cell(I, L, Y), X1 is I + 1, Y1 is Y + 1.
+style(cc(I, L), tone, faint) :- span_cell(I, L, _).
+cells(chart, cky, I, Y, V) :- span_best(I, J, P), show(S), len(S, N), L is J - I, Y is N - L, V is max(0.08, min(0.92, 1 + log(P) / 30)).
+ramp(cky, heat).
+text(chart, cw(I), X, Y, W) :- show(S), word(S, I, W), len(S, N), X is I + 0.5, Y is N + 0.3 + 0.35 * (I mod 2).
+style(cw(I), anchor, middle) :- show(S), word(S, I, _).
+style(cw(I), size, 15) :- show(S), word(S, I, _).
+style(cw(I), tone, mid) :- show(S), word(S, I, _).
+text(chart, cl(L), -0.25, Y, L) :- show(S), len(S, N), between(1, N, L), Y is N - L + 0.6.
+style(cl(L), anchor, end) :- show(S), len(S, N), between(1, N, L).
+style(cl(L), size, 14) :- show(S), len(S, N), between(1, N, L).
+style(cl(L), tone, dim) :- show(S), len(S, N), between(1, N, L).
+text(chart, ctitle, -1, -0.7, "CKY chart: a cell a span (length at left); denser: likelier").
+style(ctitle, size, 13).  style(ctitle, tone, mid).
+
+% ================================================================ the panels
+title("A text adventure").
+subtitle("type commands; the program's probabilistic grammar parses them (CKY: Viterbi and inside), the view acts on the parse.").
+status(T) :- \+ over(_), room(R), place(R, _, _, N), atomics_to_string(["you are in ", N, " · type a command, enter · try: take the rusty key, go east, open the door with the key and go north"], T).
+status("you have won: the gem is in the chest") :- over(won).
+status("you have fallen to the dragon - play again") :- over(dead).
+
+% (a terminal: the prompt, then the transcript - what you typed after "> ", the answer, and what the
+% parser made of it - all in the mono face, in the theme's tones)
+panel(game, "You", 1).
+panel(cmd, "Command", 0) :- \+ over(_).
+field(cmd, 1, 1, line, "> a command, then enter") :- \+ over(_).
+button(game, 2, 1, again, "Play again").
+span(game, 3, 1, key, "holding") :- holding(_).
+span(game, 3, 2, plain, L) :- findall(X, holding(X), L), L \== [].
+recent(S) :- log(S, _, _), aggregate_all(count, (cmd(S2), S2 > S), N), N < 6.   % (the last six commands)
+span(game, l(S, K), 1, hi, T) :- recent(S), K = -1, say(S, Ws), atomic_list_concat(Ws, ' ', A), atomics_to_string(["> ", A], T).
+span(game, l(S, K), 1, plain, T) :- recent(S), log(S, K, T).
+span(game, l(S, 99), 1, note, T) :- recent(S), probability(S, P), understood(S, B),
+    atomics_to_string(["best parse ", B, ", all parses ", P], T).
+span(game, z, 1, hot, "You have won.") :- over(won).
+span(game, z, 1, hot, "You have fallen.") :- over(dead).
+
+panel(sents, "Sentences", 2).
+link(sents, S, 1, S, T) :- say(S, Ws), atomic_list_concat(Ws, ' ', A), atomics_to_string([S, ". ", A], T).
+span(sents, S, 2, mid, "understood") :- say(S, _), understood(S, _).
+span(sents, S, 2, hot, "nonsense") :- say(S, _), nonsense(S).
+on(sents, S) :- show(S).
+span(sents, z, 1, note, T) :- show(S), parse(S, Tr), term_to_atom(Tr, A), atomics_to_string(["parse: ", A], T).

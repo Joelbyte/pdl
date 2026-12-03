@@ -1,0 +1,162 @@
+% delivery.view - the page of delivery.lp, as rules: the van's map (one-way roads, their
+% driving times), each place with what the program's semirings say of it - the number of
+% routes (routes/2, counting), the shortest time (fastest/2, min-plus) - and on its own row
+% of a timeline, the times the van may arrive when it may wait up to 1 at every stop (arrive/2,
+% difference bounds, sampled at whole times), the deadline 5 and in_time/1 against late/1.
+% A click on a place lights the roads of its routes; road/3, the program's facts, is the
+% view's state (a parameter): a slider changes a driving time.
+% (The view's own constants are constants of the program too: arrive/2's bounds, widened
+% beyond the largest constant, come out tighter than delivery.lp alone prints them.)
+% Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: the places
+% in time lit and filled, a late one hollow and marked "!"; a van (a figure, molten) drives the fastest
+% route to the place chosen, a road a tick; the timeline's arrival times as two patterns, in time
+% hatched, too late sparse dots.
+:- use_view(plato).
+:- include('delivery.lp').
+
+% ================================================================ the state
+:- state road/3.       % the roads (delivery.lp's own, as they start)
+:- state orig/3.
+:- state booted/0.
+:- state sel/1.        % the place whose routes are lit
+
+add booted :- \+ booted.
+add orig(X, Y, D) :- \+ booted, road(X, Y, D).
+add road(X, Y, D) :- slid(roads, r(X, Y), V), road(X, Y, _), D is round(V).
+del road(X, Y, D0) :- slid(roads, r(X, Y), _), road(X, Y, D0).
+add road(X, Y, D) :- clicked(roads, reset), orig(X, Y, D).
+del road(X, Y, D) :- clicked(roads, reset), road(X, Y, D).
+add sel(Y) :- clicked(node, Y), spot(Y, _, _), \+ sel(Y).
+del sel(S) :- clicked(node, _), sel(S).
+% the van: at a place (a fresh point each trip, so it starts at the depot without gliding back)
+:- state van_at/1, trip/1.
+van_at(depot).
+trip(0).
+new_trip :- clicked(node, Y), spot(Y, _, _).
+del van_at(X) :- new_trip, van_at(X).
+add van_at(depot) :- new_trip.
+del trip(N) :- new_trip, trip(N).
+add trip(N1) :- new_trip, trip(N), N1 is N + 1.
+timer(van, 800) :- van_at(X), next_hop(X, _).
+add van_at(Z) :- ticked(van), van_at(X), next_hop(X, Z).
+del van_at(X) :- ticked(van), van_at(X), next_hop(X, _).
+tween(800).
+
+% ================================================================ what the program says
+hour(T) :- between(0, 12, T).
+% arrive(Y ; T): T is constrained (the program's split); here at whole times
+can_arrive(Y, T) :- hour(T), arrive(Y ; T).
+% the roads on a route to the chosen place: from the depot to X, and from Y on to it
+from_depot(depot).
+from_depot(Y) :- from_depot(X), road(X, Y, _).
+to_sel(Y) :- sel(Y).
+to_sel(X) :- road(X, Y, _), to_sel(Y).
+on_route(X, Y) :- road(X, Y, _), from_depot(X), to_sel(Y).
+% the fastest route to the chosen place (fastest/2 walked back: the first road into each place
+% that makes its time), the van's next place on it
+via(Y, X) :- road(X, Y, D), fastest(Y, F), fastest(X, F0), F =:= F0 + D.
+via(Y, depot) :- road(depot, Y, D), fastest(Y, D).
+hop(Y, X) :- via(Y, X), \+ (via(Y, X2), X2 @< X).
+fast_on(Y) :- sel(Y).
+fast_on(X) :- fast_on(Y), hop(Y, X).
+next_hop(X, Z) :- hop(Z, X), fast_on(Z).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: roads, places and times are lines, characters and two patterns)
+title("Delivery").
+subtitle("Several semirings and difference bounds in one program: delivery.lp's routes, fastest times and arrival windows for a van.").
+status(T) :- findall(Y, late(Y), L), L \== [], atomic_list_concat(L, ", ", J),
+    atomics_to_string(["late (cannot arrive by 5): ", J, " · click a place: its routes · slide a driving time"], T).
+status("every place can be reached by 5 · click a place: its routes · slide a driving time") :- \+ late(_).
+% ---------------------------------------------------------------- the map
+region(map, 0, 0, 1000, 640).
+region_order(map, 0).
+spot(depot, 90, 330). spot(a, 400, 110). spot(b, 460, 540). spot(c, 780, 330).
+node(map, Y, X, Z) :- spot(Y, X, Z), place(Y).
+% (a place's name, fastest time and routes on one line: a label is placed clear of the roads)
+label(Y, T) :- place(Y), fastest(Y, D), routes(Y, N), plural(N, R), atomics_to_string([Y, " · ", D, " · ", N, R], T).
+label(depot, "depot").
+plural(1, " route").
+plural(N, " routes") :- routes(_, N), N =\= 1.
+size(Y, 1.7) :- place(Y).
+fill(Y) :- in_time(Y), Y \== depot.      % (in time: a lit disc; late: hollow, a "!" in it)
+mark(Y, "!") :- late(Y).
+glyph(depot, house).
+cursor(Y) :- sel(Y).
+edge(X, Y) :- road(X, Y, _).
+edge_style(X, Y, arrow) :- road(X, Y, _).
+edge_style(X, Y, lit) :- on_route(X, Y).
+% a road's driving time written beside its middle, on the side away from the map's middle
+% (edge_mark's figures were small, and set by the renderer without regard to the lines)
+time_at(X, Y, D, TX, TY) :- road(X, Y, D), spot(X, X1, Y1), spot(Y, X2, Y2), MX is (X1 + X2) / 2, MY is (Y1 + Y2) / 2,
+    L is sqrt((X2 - X1) ** 2 + (Y2 - Y1) ** 2), NX is (Y1 - Y2) / L, NY is (X2 - X1) / L,
+    Side is sign(NX * (MX - 500) + NY * (MY - 330) + 0.001), TX is MX + Side * NX * 30, TY is MY + Side * NY * 30.
+text(map, drive(X, Y), TX, TY, D) :- time_at(X, Y, D, TX, TY).
+style(drive(X, Y), anchor, middle) :- road(X, Y, _).
+style(drive(X, Y), size, 16) :- road(X, Y, _).
+style(drive(X, Y), tone, line) :- road(X, Y, _).
+style(e(X, Y), tone, dim) :- road(X, Y, _), sel(_), \+ on_route(X, Y).
+% the van: a figure above its place, gliding to the next
+node(map, van(N), X, Y) :- trip(N), van_at(P), spot(P, X, Y0), Y is Y0 - 95.
+glyph(van(N), van) :- trip(N).
+size(van(N), 1.5) :- trip(N).
+% (under it a dark plate, as a PLATO character's cell is cleared: the roads stop at its edge)
+node(map, plate(N), X, Y) :- trip(N), van_at(P), spot(P, X, Y0), Y is Y0 - 95.
+shape(plate(N), square) :- trip(N).
+color(plate(N), bg) :- trip(N).
+size(plate(N), 4.4) :- trip(N).
+style(plate(N), z, -1) :- trip(N).
+% ---------------------------------------------------------------- the timeline: a row a place, the times it may arrive
+region(times, -2.4, -1.4, 13.4, R) :- aggregate_all(count, place(_), N), R is N + 0.2.
+region_order(times, 1).
+% (the rows: west to east, as on the map)
+row(Y, K) :- place(Y), aggregate_all(count, ahead(_, Y), K).
+ahead(Y2, Y) :- place(Y2), place(Y), spot(Y2, X2, _), spot(Y, X, _), X2 < X.
+cells(times, arr, T, K, V) :- can_arrive(Y, T), row(Y, K), tone_at(Y, T, V).
+tone_at(Y, T, s2) :- can_arrive(Y, T), T =< 5.     % (in time: hatched)
+tone_at(Y, T, s6) :- can_arrive(Y, T), T > 5.      % (too late: sparse dots)
+text(times, rname(Y), -0.3, Z, Y) :- row(Y, K), Z is K + 0.5.
+style(rname(Y), anchor, end) :- place(Y).
+style(rname(Y), tone, line) :- place(Y).
+style(rname(Y), size, 16) :- place(Y).
+line(times, quick(Y), X, Z0, X, Z1) :- fastest(Y, F), row(Y, K), X is F + 0.5, Z0 is K + 0.05, Z1 is K + 0.95.
+line(times, quick(depot), 0.5, Z0, 0.5, Z1) :- row(depot, K), Z0 is K + 0.05, Z1 is K + 0.95.
+style(quick(Y), tone, hot) :- place(Y).
+style(quick(Y), width, 1.6) :- place(Y).
+line(times, deadline, 6, -0.3, 6, N) :- aggregate_all(count, place(_), N).
+style(deadline, tone, hot).  style(deadline, dash, [4, 3]).
+text(times, deadline_label, 6.1, -0.85, "deadline: by 5").
+style(deadline_label, tone, hot).  style(deadline_label, size, 14).
+text(times, tick(T), X, -0.35, T) :- hour(T), X is T + 0.5.
+style(tick(T), anchor, middle) :- hour(T).
+style(tick(T), tone, mid) :- hour(T).
+style(tick(T), size, 13) :- hour(T).
+
+% ================================================================ the panels
+panel(facts, "Per place", 1).
+span(facts, 0, 1, note, "routes/2 · fastest/2 · arrive/2 (whole times 0..12) · in time?").
+span(facts, r(K), 1, strong, Y) :- row(Y, K).
+span(facts, r(K), 2, plain, T) :- row(Y, K), routes(Y, N), plural(N, R), atomics_to_string([N, R], T).
+span(facts, r(K), 3, hot, T) :- row(Y, K), fastest(Y, D), atomics_to_string(["fastest ", D], T).
+span(facts, r(K), 4, key, T) :- row(Y, K), findall(X, can_arrive(Y, X), L), L \== [], atomic_list_concat(L, " ", J), atomics_to_string(["at ", J], T).
+tag(facts, r(K), 5, "in time", on) :- row(Y, K), in_time(Y).
+tag(facts, r(K), 5, "late", off) :- row(Y, K), late(Y).
+
+panel(roads, "Driving times", 2).
+span(roads, r(X, Y), 1, plain, T) :- road(X, Y, _), atomics_to_string([X, " → ", Y], T).
+range(roads, r(X, Y), 2, r(X, Y), 1, 6, D) :- road(X, Y, D).
+span(roads, r(X, Y), 3, hot, D) :- road(X, Y, D).
+button(roads, r(z, z), 1, reset, "Reset").
+
+% ================================================================ the van, a figure (16 units a side, y down)
+% a cargo box, a cab with its window cut, two wheels
+fig_grid(van, 16).
+fig_part(van, box, 1, fill).
+fig_pt(van, box, 1, 0.8, 3.6).  fig_pt(van, box, 2, 9.6, 3.6).  fig_pt(van, box, 3, 9.6, 11.4).  fig_pt(van, box, 4, 0.8, 11.4).
+fig_part(van, cab, 2, fill).
+fig_pt(van, cab, 1, 10.4, 5.6).  fig_pt(van, cab, 2, 13.2, 5.6).  fig_pt(van, cab, 3, 15.4, 8.8).  fig_pt(van, cab, 4, 15.4, 11.4).
+fig_pt(van, cab, 5, 10.4, 11.4).
+fig_part(van, window, 3, cut).
+fig_pt(van, window, 1, 11.4, 6.6).  fig_pt(van, window, 2, 12.8, 6.6).  fig_pt(van, window, 3, 14.2, 8.8).  fig_pt(van, window, 4, 11.4, 8.8).
+fig_part(van, wheel_b, 4, fill).  fig_oval(van, wheel_b, 4, 12.6, 1.9, 1.9).
+fig_part(van, wheel_f, 5, fill).  fig_oval(van, wheel_f, 12.2, 12.6, 1.9, 1.9).

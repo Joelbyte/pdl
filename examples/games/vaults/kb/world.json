@@ -1,0 +1,5011 @@
+{
+ "entities": [
+  {
+   "id": "brannoc",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "brannoc",
+    "ashby",
+    "shopkeeper",
+    "trader",
+    "shopman"
+   ],
+   "say": "Brannoc"
+  },
+  {
+   "id": "corwin",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "corwin",
+    "brother"
+   ],
+   "say": "Corwin"
+  },
+  {
+   "id": "hathe",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "hathe",
+    "lord",
+    "lordship"
+   ],
+   "say": "Lord Hathe"
+  },
+  {
+   "id": "mother_ashby",
+   "kind": "person",
+   "gender": "female",
+   "names": [
+    "mother",
+    "mum",
+    "ma"
+   ],
+   "say": "Brannoc's mother"
+  },
+  {
+   "id": "father_ashby",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "father",
+    "dad",
+    "sailor"
+   ],
+   "say": "Brannoc's father"
+  },
+  {
+   "id": "baker",
+   "kind": "person",
+   "names": [
+    "baker"
+   ],
+   "say": "the baker of Hollin"
+  },
+  {
+   "id": "baker_daughter",
+   "kind": "person",
+   "gender": "female",
+   "names": [
+    "sweetheart",
+    "daughter",
+    "bakers"
+   ],
+   "say": "the baker's daughter"
+  },
+  {
+   "id": "herbwife",
+   "kind": "person",
+   "gender": "female",
+   "names": [
+    "herbwife",
+    "herb",
+    "maudie",
+    "fenn",
+    "herbalist",
+    "potionmaker"
+   ],
+   "say": "the herb-wife"
+  },
+  {
+   "id": "smith",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "smith",
+    "garrow",
+    "blacksmith",
+    "forge"
+   ],
+   "say": "the smith"
+  },
+  {
+   "id": "lydia",
+   "kind": "person",
+   "names": [
+    "lydia",
+    "samurai",
+    "asuro",
+    "aruya",
+    "swordsman"
+   ],
+   "say": "Lydia"
+  },
+  {
+   "id": "lydia_mother",
+   "kind": "person",
+   "gender": "female",
+   "names": [
+    "mother",
+    "widow"
+   ],
+   "say": "Lydia's mother"
+  },
+  {
+   "id": "lydia_father",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "father"
+   ],
+   "say": "Lydia's father"
+  },
+  {
+   "id": "ensai",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "ensai",
+    "daimyo",
+    "lord"
+   ],
+   "say": "Lord Ensai"
+  },
+  {
+   "id": "ensai_daughter",
+   "kind": "person",
+   "gender": "female",
+   "names": [
+    "daughter"
+   ],
+   "say": "Lord Ensai's daughter"
+  },
+  {
+   "id": "hoyu",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "hoyu",
+    "master",
+    "sensei",
+    "teacher",
+    "swordmaster"
+   ],
+   "say": "Master Hoyu"
+  },
+  {
+   "id": "kaido",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "kaido",
+    "sen",
+    "rival"
+   ],
+   "say": "Kaido Sen"
+  },
+  {
+   "id": "gensa",
+   "kind": "person",
+   "gender": "male",
+   "names": [
+    "gensa",
+    "steward",
+    "thief"
+   ],
+   "say": "Gensa"
+  },
+  {
+   "id": "player",
+   "kind": "person",
+   "names": [
+    "player",
+    "stranger"
+   ],
+   "say": "the player"
+  },
+  {
+   "id": "miners",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "miners",
+    "miner",
+    "diggers"
+   ],
+   "say": "Lord Hathe's miners"
+  },
+  {
+   "id": "hollin_folk",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "villagers",
+    "villager",
+    "folk",
+    "townsfolk"
+   ],
+   "say": "the folk of Hollin"
+  },
+  {
+   "id": "hollin_children",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "children",
+    "child",
+    "kids",
+    "kid"
+   ],
+   "say": "the children of Hollin"
+  },
+  {
+   "id": "delvers",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "delvers",
+    "delver",
+    "adventurers",
+    "adventurer",
+    "heroes",
+    "hero"
+   ],
+   "say": "delvers"
+  },
+  {
+   "id": "merchants",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "merchants",
+    "merchant",
+    "traders"
+   ],
+   "say": "the foreign traders"
+  },
+  {
+   "id": "crew",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "crew",
+    "sailors"
+   ],
+   "say": "the crew of the Lydia"
+  },
+  {
+   "id": "shrine_priests",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "priests",
+    "priest"
+   ],
+   "say": "the shrine priests"
+  },
+  {
+   "id": "house_ensai",
+   "kind": "group",
+   "names": [
+    "house",
+    "clan"
+   ],
+   "say": "House Ensai"
+  },
+  {
+   "id": "retainers",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "retainers",
+    "retainer"
+   ],
+   "say": "the samurai of Oshiren"
+  },
+  {
+   "id": "hathe_guards",
+   "kind": "group",
+   "plural": true,
+   "names": [
+    "guards"
+   ],
+   "say": "Lord Hathe's guards"
+  },
+  {
+   "id": "wick",
+   "kind": "animal",
+   "gender": "male",
+   "names": [
+    "wick",
+    "cat",
+    "kitty",
+    "puss"
+   ],
+   "say": "Wick"
+  },
+  {
+   "id": "goats",
+   "kind": "animal",
+   "plural": true,
+   "names": [
+    "goats",
+    "goat"
+   ],
+   "say": "goats"
+  },
+  {
+   "id": "monsters",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "monsters",
+    "monster",
+    "creatures",
+    "creature",
+    "beasts"
+   ],
+   "say": "the creatures of the vaults"
+  },
+  {
+   "id": "rat",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "rat",
+    "rats"
+   ],
+   "say": "giant rats"
+  },
+  {
+   "id": "kobold",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "kobold",
+    "kobolds"
+   ],
+   "say": "kobolds"
+  },
+  {
+   "id": "fire_beetle",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "beetle",
+    "beetles"
+   ],
+   "say": "fire beetles"
+  },
+  {
+   "id": "spider",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "spider",
+    "spiders"
+   ],
+   "say": "cave spiders"
+  },
+  {
+   "id": "skeleton",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "skeleton",
+    "skeletons",
+    "archers",
+    "bones"
+   ],
+   "say": "skeletons"
+  },
+  {
+   "id": "ghoul",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "ghoul",
+    "ghouls"
+   ],
+   "say": "ghouls"
+  },
+  {
+   "id": "ogre",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "ogre",
+    "ogres"
+   ],
+   "say": "ogres"
+  },
+  {
+   "id": "wraith",
+   "kind": "monster",
+   "plural": true,
+   "names": [
+    "wraith",
+    "wraiths",
+    "ghost",
+    "ghosts"
+   ],
+   "say": "wraiths"
+  },
+  {
+   "id": "warden",
+   "kind": "monster",
+   "names": [
+    "warden",
+    "guardian"
+   ],
+   "say": "the warden"
+  },
+  {
+   "id": "keep",
+   "kind": "place",
+   "names": [
+    "keep",
+    "castle",
+    "ruin",
+    "ruins",
+    "fortress"
+   ],
+   "say": "the keep"
+  },
+  {
+   "id": "valley",
+   "kind": "place",
+   "names": [
+    "valley"
+   ],
+   "say": "the valley below the keep"
+  },
+  {
+   "id": "vaults",
+   "kind": "place",
+   "plural": true,
+   "names": [
+    "vaults",
+    "vault",
+    "dungeon",
+    "deep",
+    "depths",
+    "levels",
+    "underground"
+   ],
+   "say": "the vaults"
+  },
+  {
+   "id": "level_1",
+   "kind": "place",
+   "names": [
+    "first",
+    "one"
+   ],
+   "say": "the first level"
+  },
+  {
+   "id": "level_2",
+   "kind": "place",
+   "names": [
+    "second",
+    "two"
+   ],
+   "say": "the second level"
+  },
+  {
+   "id": "level_3",
+   "kind": "place",
+   "names": [
+    "third",
+    "three"
+   ],
+   "say": "the third level"
+  },
+  {
+   "id": "level_4",
+   "kind": "place",
+   "names": [
+    "fourth",
+    "four"
+   ],
+   "say": "the fourth level"
+  },
+  {
+   "id": "level_5",
+   "kind": "place",
+   "names": [
+    "fifth",
+    "five",
+    "bottom"
+   ],
+   "say": "the fifth level"
+  },
+  {
+   "id": "embers_hall",
+   "kind": "place",
+   "names": [
+    "hall",
+    "deepest"
+   ],
+   "say": "the Ember's Hall"
+  },
+  {
+   "id": "stairs",
+   "kind": "place",
+   "plural": true,
+   "names": [
+    "stairs",
+    "stair",
+    "steps",
+    "staircase"
+   ],
+   "say": "the stairs"
+  },
+  {
+   "id": "shop",
+   "kind": "place",
+   "names": [
+    "shop",
+    "store",
+    "storeroom"
+   ],
+   "say": "Brannoc's shop"
+  },
+  {
+   "id": "broken_gate",
+   "kind": "place",
+   "names": [
+    "gate",
+    "gateway"
+   ],
+   "say": "the broken gate"
+  },
+  {
+   "id": "road",
+   "kind": "place",
+   "names": [
+    "road"
+   ],
+   "say": "the road to Hollin"
+  },
+  {
+   "id": "hollin",
+   "kind": "place",
+   "names": [
+    "hollin",
+    "village",
+    "town"
+   ],
+   "say": "Hollin"
+  },
+  {
+   "id": "inn",
+   "kind": "place",
+   "names": [
+    "inn",
+    "tavern"
+   ],
+   "say": "the inn at Hollin"
+  },
+  {
+   "id": "coast_road",
+   "kind": "place",
+   "names": [
+    "coast"
+   ],
+   "say": "the coast road"
+  },
+  {
+   "id": "sea",
+   "kind": "place",
+   "names": [
+    "sea",
+    "ocean"
+   ],
+   "say": "the sea"
+  },
+  {
+   "id": "saltmere",
+   "kind": "place",
+   "names": [
+    "saltmere",
+    "port",
+    "harbour",
+    "harbor"
+   ],
+   "say": "Saltmere"
+  },
+  {
+   "id": "goat_farm",
+   "kind": "place",
+   "names": [
+    "farm"
+   ],
+   "say": "the goat farm"
+  },
+  {
+   "id": "elsewhere",
+   "kind": "place",
+   "names": [
+    "elsewhere"
+   ],
+   "say": "elsewhere"
+  },
+  {
+   "id": "oshiren",
+   "kind": "place",
+   "names": [
+    "oshiren",
+    "homeland",
+    "east",
+    "islands"
+   ],
+   "say": "Oshiren"
+  },
+  {
+   "id": "ensai_valley",
+   "kind": "place",
+   "names": [
+    "valley"
+   ],
+   "say": "Lord Ensai's valley"
+  },
+  {
+   "id": "shrine",
+   "kind": "place",
+   "names": [
+    "shrine",
+    "temple"
+   ],
+   "say": "the shrine above Lord Ensai's valley"
+  },
+  {
+   "id": "ensai_hall",
+   "kind": "place",
+   "names": [
+    "hall"
+   ],
+   "say": "Lord Ensai's hall"
+  },
+  {
+   "id": "mount_ushen",
+   "kind": "place",
+   "names": [
+    "ushen",
+    "mount",
+    "mountain"
+   ],
+   "say": "Mount Ushen"
+  },
+  {
+   "id": "hoyu_school",
+   "kind": "place",
+   "names": [
+    "school",
+    "dojo"
+   ],
+   "say": "Master Hoyu's school"
+  },
+  {
+   "id": "river_bridge",
+   "kind": "place",
+   "names": [
+    "bridge"
+   ],
+   "say": "the river bridge"
+  },
+  {
+   "id": "ember",
+   "kind": "thing",
+   "names": [
+    "ember",
+    "coal",
+    "fire",
+    "flame"
+   ],
+   "say": "the ember"
+  },
+  {
+   "id": "cradle",
+   "kind": "thing",
+   "names": [
+    "cradle"
+   ],
+   "say": "the ember's cradle"
+  },
+  {
+   "id": "rift_gates",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "rift",
+    "rifts",
+    "portal",
+    "portals",
+    "gate",
+    "gates",
+    "arch",
+    "vortex"
+   ],
+   "say": "the rift gates"
+  },
+  {
+   "id": "cinders",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "cinders",
+    "cinder",
+    "sparks"
+   ],
+   "say": "cinders"
+  },
+  {
+   "id": "gifts",
+   "kind": "thing",
+   "names": [
+    "gift",
+    "gifts",
+    "welcome",
+    "boon",
+    "boons"
+   ],
+   "say": "the deep's welcome"
+  },
+  {
+   "id": "silver",
+   "kind": "thing",
+   "names": [
+    "silver"
+   ],
+   "say": "silver"
+  },
+  {
+   "id": "rain_bell",
+   "kind": "thing",
+   "names": [
+    "bell",
+    "rainbell",
+    "rain"
+   ],
+   "say": "the Rain Bell"
+  },
+  {
+   "id": "lantern",
+   "kind": "thing",
+   "names": [
+    "lantern",
+    "lamp"
+   ],
+   "say": "Corwin's lantern"
+  },
+  {
+   "id": "slate",
+   "kind": "thing",
+   "names": [
+    "slate",
+    "board",
+    "names"
+   ],
+   "say": "the slate"
+  },
+  {
+   "id": "jar",
+   "kind": "thing",
+   "names": [
+    "jar",
+    "reward"
+   ],
+   "say": "the jar under the counter"
+  },
+  {
+   "id": "sign",
+   "kind": "thing",
+   "names": [
+    "sign"
+   ],
+   "say": "Brannoc's sign"
+  },
+  {
+   "id": "counter",
+   "kind": "thing",
+   "names": [
+    "counter"
+   ],
+   "say": "the counter"
+  },
+  {
+   "id": "shield",
+   "kind": "thing",
+   "names": [
+    "shield"
+   ],
+   "say": "Brannoc's old shield"
+  },
+  {
+   "id": "rope",
+   "kind": "thing",
+   "names": [
+    "rope"
+   ],
+   "say": "Brannoc's old rope"
+  },
+  {
+   "id": "cot",
+   "kind": "thing",
+   "names": [
+    "cot",
+    "bed"
+   ],
+   "say": "the cot"
+  },
+  {
+   "id": "potion",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "potion",
+    "potions",
+    "healing"
+   ],
+   "say": "healing potions"
+  },
+  {
+   "id": "blade",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "blade",
+    "blades"
+   ],
+   "say": "finer blades"
+  },
+  {
+   "id": "carvings",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "carving",
+    "carvings",
+    "carved",
+    "whittling",
+    "figures"
+   ],
+   "say": "Brannoc's carved kobolds"
+  },
+  {
+   "id": "comb",
+   "kind": "thing",
+   "names": [
+    "comb"
+   ],
+   "say": "the silver comb"
+  },
+  {
+   "id": "brannoc_eye",
+   "kind": "thing",
+   "names": [
+    "eye",
+    "eyes"
+   ],
+   "say": "Brannoc's lost eye"
+  },
+  {
+   "id": "bread",
+   "kind": "thing",
+   "names": [
+    "bread",
+    "loaf"
+   ],
+   "say": "bread"
+  },
+  {
+   "id": "turnips",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "turnips",
+    "turnip"
+   ],
+   "say": "turnips"
+  },
+  {
+   "id": "mint",
+   "kind": "thing",
+   "names": [
+    "mint"
+   ],
+   "say": "the twist of mint"
+  },
+  {
+   "id": "old_songs",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "song",
+    "songs"
+   ],
+   "say": "the old songs about Lord Hathe"
+  },
+  {
+   "id": "buckle",
+   "kind": "thing",
+   "names": [
+    "buckle",
+    "boot",
+    "boots"
+   ],
+   "say": "Garrow's buckle"
+  },
+  {
+   "id": "coin",
+   "kind": "thing",
+   "names": [
+    "coin"
+   ],
+   "say": "the square-holed silver coin"
+  },
+  {
+   "id": "ledger",
+   "kind": "thing",
+   "names": [
+    "ledger"
+   ],
+   "say": "the old trader's ledger"
+  },
+  {
+   "id": "ship_lydia",
+   "kind": "thing",
+   "names": [
+    "ship",
+    "vessel"
+   ],
+   "say": "the ship Lydia"
+  },
+  {
+   "id": "long_incense",
+   "kind": "thing",
+   "names": [
+    "incense"
+   ],
+   "say": "the Long Incense"
+  },
+  {
+   "id": "twin_stick",
+   "kind": "thing",
+   "names": [
+    "stick",
+    "twin"
+   ],
+   "say": "the twin incense stick"
+  },
+  {
+   "id": "lacquer_case",
+   "kind": "thing",
+   "names": [
+    "case",
+    "box"
+   ],
+   "say": "the black lacquer case"
+  },
+  {
+   "id": "letter",
+   "kind": "thing",
+   "names": [
+    "letter",
+    "letters"
+   ],
+   "say": "Lydia's letter"
+  },
+  {
+   "id": "swords",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "swords",
+    "sword"
+   ],
+   "say": "Lydia's two swords"
+  },
+  {
+   "id": "heron",
+   "kind": "thing",
+   "names": [
+    "heron",
+    "katana"
+   ],
+   "say": "Heron"
+  },
+  {
+   "id": "wren",
+   "kind": "thing",
+   "names": [
+    "wren"
+   ],
+   "say": "Wren"
+  },
+  {
+   "id": "star",
+   "kind": "thing",
+   "names": [
+    "star",
+    "shuriken"
+   ],
+   "say": "the throwing star"
+  },
+  {
+   "id": "still_water",
+   "kind": "thing",
+   "names": [
+    "stance",
+    "still",
+    "water",
+    "parry"
+   ],
+   "say": "the Still Water stance"
+  },
+  {
+   "id": "lydia_mask",
+   "kind": "thing",
+   "names": [
+    "mask"
+   ],
+   "say": "Lydia's mask"
+  },
+  {
+   "id": "lydia_armour",
+   "kind": "thing",
+   "names": [
+    "armour",
+    "armor"
+   ],
+   "say": "Lydia's armour"
+  },
+  {
+   "id": "midwinter",
+   "kind": "time",
+   "names": [
+    "midwinter",
+    "winter"
+   ],
+   "say": "midwinter"
+  },
+  {
+   "id": "torch",
+   "kind": "thing",
+   "plural": true,
+   "names": [
+    "torch",
+    "torches"
+   ],
+   "say": "torches"
+  }
+ ],
+ "records": [
+  {
+   "id": "keep_on_hill",
+   "kind": "fact",
+   "about": [
+    "keep",
+    "valley"
+   ],
+   "aspect": [
+    "where",
+    "looks"
+   ],
+   "say": "a ruined keep stands on a bare hill above the valley",
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "hathe_built_keep",
+   "kind": "event",
+   "about": [
+    "keep",
+    "hathe"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "the keep was built by Lord Hathe",
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "hathe_greedy",
+   "kind": "fact",
+   "about": [
+    "hathe"
+   ],
+   "aspect": [
+    "what",
+    "why"
+   ],
+   "say": "rich as he was, Lord Hathe wanted to be richer",
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "hathe_set_miners_dig",
+   "kind": "event",
+   "about": [
+    "miners",
+    "hathe",
+    "silver",
+    "keep"
+   ],
+   "aspect": [
+    "why",
+    "who"
+   ],
+   "say": "the miners were set by Lord Hathe to dig for silver under the keep",
+   "because": [
+    "hathe_greedy"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "rock_warmer_deeper",
+   "kind": "fact",
+   "about": [
+    "vaults",
+    "miners"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the deeper the miners dug, the warmer the rock became",
+   "after": [
+    "hathe_set_miners_dig"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "miners_found_ember",
+   "kind": "event",
+   "about": [
+    "ember",
+    "miners",
+    "embers_hall"
+   ],
+   "aspect": [
+    "origin",
+    "where"
+   ],
+   "say": "in the deepest hall the miners found not silver but the ember",
+   "after": [
+    "rock_warmer_deeper"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "hathe_vanished",
+   "kind": "event",
+   "about": [
+    "hathe",
+    "ember"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "nobody saw Lord Hathe again once he went down after the ember",
+   "when": {
+    "years_ago": 55
+   },
+   "before": [
+    "brannoc_born",
+    "corwin_born"
+   ],
+   "after": [
+    "miners_found_ember",
+    "hathe_carried_bell"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "miners_ran",
+   "kind": "event",
+   "about": [
+    "miners",
+    "keep"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "his miners waited, then ran, and never came back",
+   "when": {
+    "years_ago": 55
+   },
+   "after": [
+    "hathe_vanished"
+   ],
+   "because": [
+    "hathe_vanished"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "keep_fell",
+   "kind": "event",
+   "about": [
+    "keep",
+    "hathe"
+   ],
+   "aspect": [
+    "fate",
+    "why"
+   ],
+   "say": "without its lord the keep fell to ruin",
+   "when": {
+    "years_ago": 55
+   },
+   "after": [
+    "miners_ran"
+   ],
+   "because": [
+    "hathe_vanished"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "keep_looks",
+   "kind": "fact",
+   "about": [
+    "keep",
+    "broken_gate",
+    "road"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the keep has half a roof, broken walls, leaves heaped in the courtyard every autumn, and a broken gate on the road to Hollin",
+   "because": [
+    "keep_fell"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "hathe_greedy_verdict",
+   "kind": "claim",
+   "about": [
+    "hathe"
+   ],
+   "aspect": [
+    "feeling",
+    "what"
+   ],
+   "say": "the keep's lord was a greedy man who dug where he should have stopped",
+   "claimant": "brannoc",
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "hathe_bought_bell",
+   "kind": "event",
+   "about": [
+    "hathe",
+    "rain_bell",
+    "merchants"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "the strange bell Lord Hathe bought from foreign traders in his last weeks was the Rain Bell",
+   "when": {
+    "years_ago": 56
+   },
+   "before": [
+    "hathe_vanished"
+   ],
+   "after": [
+    "gensa_sold_bell"
+   ],
+   "because": [
+    "hathe_hoped_cool"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "miners_heard_bell",
+   "kind": "event",
+   "about": [
+    "rain_bell",
+    "miners",
+    "hathe"
+   ],
+   "aspect": [
+    "where",
+    "fate"
+   ],
+   "say": "on the day Lord Hathe disappeared the miners heard the bell ringing far below them, and then the ringing stopped",
+   "when": {
+    "years_ago": 55
+   },
+   "after": [
+    "hathe_carried_bell"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "who_dug_vaults",
+   "kind": "fact",
+   "about": [
+    "vaults",
+    "miners",
+    "hathe"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "one room is bare stone and old dust, built by someone long ago, and nobody knows whether the miners dug every hall or broke into something older",
+   "unknown": [
+    "origin",
+    "who"
+   ],
+   "lore": "1. The world / The keep and Lord Hathe"
+  },
+  {
+   "id": "vaults_five_levels",
+   "kind": "fact",
+   "about": [
+    "vaults",
+    "keep"
+   ],
+   "aspect": [
+    "what",
+    "where",
+    "looks"
+   ],
+   "say": "five levels of vaults lie under the keep, each worse than the last, each one rooms or caverns joined by passages cut through the rock",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "monsters_wake_at_sight",
+   "kind": "fact",
+   "about": [
+    "monsters"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "things sleep in the rooms down there, and they sleep lightly",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "stairs_farthest",
+   "kind": "fact",
+   "about": [
+    "stairs",
+    "vaults"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the stairs down usually lie somewhere far from where you came down",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "rest_advice",
+   "kind": "fact",
+   "about": [
+    "vaults",
+    "delvers"
+   ],
+   "aspect": [
+    "advice"
+   ],
+   "say": "a delver who rests with something awake nearby may not wake up",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "corridor_advice",
+   "kind": "fact",
+   "about": [
+    "monsters",
+    "delvers"
+   ],
+   "aspect": [
+    "advice",
+    "weakness"
+   ],
+   "say": "fight where the way is narrow - a corridor, a passage between caves - so they come one at a time",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "vaults_warmer_deeper",
+   "kind": "fact",
+   "about": [
+    "vaults"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the vaults are cool and damp near the top and grow warmer toward the bottom",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "vaults_noises",
+   "kind": "fact",
+   "about": [
+    "vaults"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "the vaults drip and scratch all night, something far below howls now and then, and the worrying times are when they go quiet",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "every_blow_lands",
+   "kind": "fact",
+   "about": [
+    "vaults",
+    "monsters"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "luck saves no one down there: a fight is a matter of where you stand",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "each_kind_strikes",
+   "kind": "fact",
+   "about": [
+    "monsters",
+    "delvers"
+   ],
+   "aspect": [
+    "how",
+    "advice"
+   ],
+   "say": "each kind of creature has its own way of striking, and a careful delver learns them all",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "deeps_welcome",
+   "kind": "fact",
+   "about": [
+    "gifts",
+    "vaults"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "on first setting foot on a new level, a delver may be offered a gift by the deep, such as more strength, more toughness or a stronger pull on cinders",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "gifts_kind_or_lure",
+   "kind": "fact",
+   "about": [
+    "gifts",
+    "delvers"
+   ],
+   "aspect": [
+    "why"
+   ],
+   "say": "delvers call these gifts the deep's welcome, and argue whether it is a kindness or a lure",
+   "unknown": [
+    "why"
+   ],
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "gifts_lure",
+   "kind": "claim",
+   "about": [
+    "gifts"
+   ],
+   "aspect": [
+    "why",
+    "feeling"
+   ],
+   "say": "the deep's welcome is a lure",
+   "claimant": "brannoc",
+   "lore": "1. The world / The vaults"
+  },
+  {
+   "id": "rat_where",
+   "kind": "fact",
+   "about": [
+    "rat",
+    "level_1"
+   ],
+   "aspect": [
+    "where",
+    "looks",
+    "habit"
+   ],
+   "say": "giant rats, of the cellars, live on the first two levels: quick teeth, never alone, biting whatever is beside them",
+   "lore": "1. The world / The vaults: level 1"
+  },
+  {
+   "id": "kobold_where",
+   "kind": "fact",
+   "about": [
+    "kobold",
+    "level_1"
+   ],
+   "aspect": [
+    "where",
+    "looks"
+   ],
+   "say": "kobolds, small and scaled and spiteful, with spear and shield, live on the first two levels",
+   "lore": "1. The world / The vaults: level 1"
+  },
+  {
+   "id": "kobold_reach",
+   "kind": "fact",
+   "about": [
+    "kobold"
+   ],
+   "aspect": [
+    "how",
+    "strength",
+    "advice"
+   ],
+   "say": "a kobold's spear reaches far along a straight line, and a wise delver stays off that line",
+   "lore": "4. Talk material for Lydia"
+  },
+  {
+   "id": "kobold_reinforce",
+   "kind": "claim",
+   "about": [
+    "kobold"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "kill one kobold and more come to see why",
+   "claimant": "brannoc",
+   "lore": "5. Conflicts / 8"
+  },
+  {
+   "id": "beetle_where",
+   "kind": "fact",
+   "about": [
+    "fire_beetle",
+    "level_1"
+   ],
+   "aspect": [
+    "where",
+    "looks"
+   ],
+   "say": "fire beetles glow as they creep, on the first four levels",
+   "lore": "5. Conflicts / 9"
+  },
+  {
+   "id": "beetle_burst",
+   "kind": "fact",
+   "about": [
+    "fire_beetle"
+   ],
+   "aspect": [
+    "strength",
+    "advice"
+   ],
+   "say": "a fire beetle bursts when it dies and burns whatever stands close",
+   "lore": "1. The world / The vaults: level 1"
+  },
+  {
+   "id": "spider_where",
+   "kind": "fact",
+   "about": [
+    "spider",
+    "level_2"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "cave spiders join the rats, kobolds and beetles on the second level",
+   "lore": "1. The world / The vaults: level 2"
+  },
+  {
+   "id": "spider_looks",
+   "kind": "fact",
+   "about": [
+    "spider"
+   ],
+   "aspect": [
+    "looks",
+    "habit"
+   ],
+   "say": "cave spiders are of the deep dark: eight legs, and patience, and they drop from the ceiling",
+   "lore": "1. The world / The vaults: level 2"
+  },
+  {
+   "id": "spider_leap",
+   "kind": "fact",
+   "about": [
+    "spider"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "spiders leap crookedly, never in a straight line",
+   "lore": "1. The world / The vaults: level 2"
+  },
+  {
+   "id": "spider_look_up",
+   "kind": "claim",
+   "about": [
+    "spider",
+    "level_2"
+   ],
+   "aspect": [
+    "advice"
+   ],
+   "say": "look up now and then, for spiders drop from the ceiling",
+   "claimant": "brannoc",
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "comb_found",
+   "kind": "event",
+   "about": [
+    "comb",
+    "brannoc",
+    "level_2",
+    "kobold",
+    "mother_ashby"
+   ],
+   "aspect": [
+    "origin",
+    "where",
+    "fate"
+   ],
+   "say": "the best haul of Brannoc's life, a silver comb found under a sleeping kobold on the second level, went to his mother",
+   "lore": "1. The world / The vaults: level 2"
+  },
+  {
+   "id": "skeleton_where",
+   "kind": "fact",
+   "about": [
+    "skeleton",
+    "level_3"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "skeletons begin on the third level",
+   "lore": "1. The world / The vaults: level 3"
+  },
+  {
+   "id": "skeleton_what",
+   "kind": "fact",
+   "about": [
+    "skeleton"
+   ],
+   "aspect": [
+    "what",
+    "looks",
+    "how"
+   ],
+   "say": "skeletons are old archers that never laid down their bows, shooting from odd angles",
+   "lore": "1. The world / The vaults: level 3"
+  },
+  {
+   "id": "skeleton_tireless",
+   "kind": "fact",
+   "about": [
+    "skeleton"
+   ],
+   "aspect": [
+    "strength",
+    "advice",
+    "weakness"
+   ],
+   "say": "skeletons do not tire and do not bleed: break them, don't poke them",
+   "lore": "1. The world / The vaults: level 3"
+  },
+  {
+   "id": "skeletons_hathe_guards",
+   "kind": "legend",
+   "about": [
+    "skeleton",
+    "hathe_guards",
+    "hathe"
+   ],
+   "aspect": [
+    "origin"
+   ],
+   "say": "the skeletons are Lord Hathe's own guards, still at their posts",
+   "unknown": [
+    "origin"
+   ],
+   "lore": "1. The world / The vaults: level 3"
+  },
+  {
+   "id": "ghoul_where",
+   "kind": "fact",
+   "about": [
+    "ghoul",
+    "level_3"
+   ],
+   "aspect": [
+    "where",
+    "looks"
+   ],
+   "say": "in truth ghouls, long-armed and hungry, begin on the third level",
+   "lore": "1. The world / The vaults: level 3"
+  },
+  {
+   "id": "ghoul_where_claim",
+   "kind": "claim",
+   "about": [
+    "ghoul",
+    "level_4"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "ghouls begin on the fourth level",
+   "claimant": "brannoc",
+   "lore": "1. The world / The vaults: level 3"
+  },
+  {
+   "id": "ogre_looks",
+   "kind": "fact",
+   "about": [
+    "ogre",
+    "level_4"
+   ],
+   "aspect": [
+    "looks",
+    "where"
+   ],
+   "say": "ogres, big and slow and as broad as a cart, begin on the fourth level",
+   "lore": "1. The world / The vaults: level 4"
+  },
+  {
+   "id": "ogre_strikes",
+   "kind": "fact",
+   "about": [
+    "ogre"
+   ],
+   "aspect": [
+    "strength",
+    "how",
+    "advice"
+   ],
+   "say": "an ogre hits like a falling door, but it is slow to swing again, and a narrow doorway troubles it",
+   "lore": "1. The world / The vaults: level 4"
+  },
+  {
+   "id": "level4_roamers",
+   "kind": "fact",
+   "about": [
+    "level_4",
+    "ghoul",
+    "skeleton",
+    "spider"
+   ],
+   "aspect": [
+    "what",
+    "looks"
+   ],
+   "say": "ghouls, skeletons and spiders roam the fourth level too, and it is warmer",
+   "lore": "1. The world / The vaults: level 4"
+  },
+  {
+   "id": "eye_lost",
+   "kind": "event",
+   "about": [
+    "brannoc_eye",
+    "brannoc",
+    "wraith"
+   ],
+   "aspect": [
+    "fate",
+    "who"
+   ],
+   "say": "a wraith touched Brannoc's face, and the eye went cold and dark",
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "eye_on_fourth",
+   "kind": "claim",
+   "about": [
+    "brannoc_eye",
+    "wraith",
+    "level_4"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the wraith that took Brannoc's eye was on the fourth level",
+   "claimant": "brannoc",
+   "lore": "1. The world / The vaults: level 4"
+  },
+  {
+   "id": "wraith_where",
+   "kind": "fact",
+   "about": [
+    "wraith",
+    "level_5"
+   ],
+   "aspect": [
+    "where",
+    "looks",
+    "advice"
+   ],
+   "say": "in truth wraiths drift only on the fifth level, like cold breath, and the longer they linger near you the colder you get",
+   "lore": "1. The world / The vaults: level 5"
+  },
+  {
+   "id": "level5_warden",
+   "kind": "fact",
+   "about": [
+    "level_5",
+    "warden",
+    "wraith",
+    "ghoul",
+    "ogre",
+    "skeleton"
+   ],
+   "aspect": [
+    "what",
+    "looks"
+   ],
+   "say": "the fifth level is the warden's level, quiet and warm, with wraiths, ghouls, ogres and skeletons",
+   "lore": "1. The world / The vaults: level 5"
+  },
+  {
+   "id": "embers_hall_where",
+   "kind": "fact",
+   "about": [
+    "embers_hall",
+    "level_5",
+    "ember",
+    "stairs"
+   ],
+   "aspect": [
+    "where",
+    "what"
+   ],
+   "say": "there are no stairs down from the fifth level: its farthest room is the Ember's Hall, the deepest room, where the fire under the keep burns",
+   "lore": "1. The world / The vaults: level 5"
+  },
+  {
+   "id": "ember_in_hall",
+   "kind": "fact",
+   "about": [
+    "ember",
+    "cradle",
+    "embers_hall",
+    "warden"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the ember rests in its cradle in the Ember's Hall, and the warden stands beside it",
+   "lore": "1. The world / The vaults: level 5"
+  },
+  {
+   "id": "lantern_on_stairs",
+   "kind": "fact",
+   "about": [
+    "lantern",
+    "corwin",
+    "stairs",
+    "level_5"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the lantern Corwin carried hangs on the stairs that come down into the fifth level",
+   "lore": "1. The world / The vaults: level 5"
+  },
+  {
+   "id": "ember_never_cools",
+   "kind": "fact",
+   "about": [
+    "ember",
+    "keep"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the ember is a coal that never cools: the fire under the keep, that never went out",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "ember_looks",
+   "kind": "fact",
+   "about": [
+    "ember",
+    "cradle"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the ember is a lump of black coal split by light, with a small flame standing on top, in a squat iron cradle on three feet",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "ember_not_safe",
+   "kind": "fact",
+   "about": [
+    "ember"
+   ],
+   "aspect": [
+    "what",
+    "strength"
+   ],
+   "say": "the ember is hot, it is magic, and it is not safe",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "ember_wishes",
+   "kind": "legend",
+   "about": [
+    "ember"
+   ],
+   "aspect": [
+    "what",
+    "strength"
+   ],
+   "say": "the ember grants wishes, or so fools think",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "ember_to_sea",
+   "kind": "claim",
+   "about": [
+    "ember",
+    "sea"
+   ],
+   "aspect": [
+    "advice"
+   ],
+   "say": "the ember should be thrown into the sea, where nothing can wish on it",
+   "claimant": "brannoc",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "jar_reward",
+   "kind": "fact",
+   "about": [
+    "jar",
+    "brannoc",
+    "ember",
+    "counter"
+   ],
+   "aspect": [
+    "what",
+    "where",
+    "why"
+   ],
+   "say": "under the counter is a jar of coins for whoever finally deals with the ember, a reward and a hope at once",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "ember_lifted",
+   "kind": "fact",
+   "about": [
+    "ember",
+    "vaults"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "when a hero lifts the ember from its cradle the vaults fall silent, but what happens to the ember afterward is not yet told",
+   "unknown": [
+    "fate"
+   ],
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "vaults_warm_from_ember",
+   "kind": "legend",
+   "about": [
+    "vaults",
+    "ember",
+    "monsters"
+   ],
+   "aspect": [
+    "why",
+    "origin"
+   ],
+   "say": "the ember is the reason the vaults are warm, and the reason things live down there at all",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "cinders_sparks",
+   "kind": "legend",
+   "about": [
+    "cinders",
+    "ember",
+    "monsters"
+   ],
+   "aspect": [
+    "what",
+    "origin"
+   ],
+   "say": "cinders are the ember's sparks: every creature carries a little of its warmth, which spills out as cinders when it falls",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "cinders_gather",
+   "kind": "fact",
+   "about": [
+    "cinders",
+    "delvers"
+   ],
+   "aspect": [
+    "what",
+    "advice"
+   ],
+   "say": "the warmth of gathered cinders stays in a delver and makes them stronger, but cinders soon burn out where they fall",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "rift_no_cinders",
+   "kind": "legend",
+   "about": [
+    "rift_gates",
+    "cinders",
+    "elsewhere"
+   ],
+   "aspect": [
+    "why"
+   ],
+   "say": "things that come through a rift gate leave no cinders, because the ember never warmed them: they belong to elsewhere",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "ember_breathing",
+   "kind": "legend",
+   "about": [
+    "ember",
+    "hollin_children",
+    "stairs"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "on a winter night you can hear the ember breathing if you listen at the top stair",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "ember_breathing_drafts",
+   "kind": "claim",
+   "about": [
+    "ember",
+    "wick"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the ember's breathing is only the drafts, and Wick",
+   "claimant": "brannoc",
+   "lore": "1. The world / The ember"
+  },
+  {
+   "id": "warden_set_guard",
+   "kind": "fact",
+   "about": [
+    "warden",
+    "ember"
+   ],
+   "aspect": [
+    "what",
+    "why"
+   ],
+   "say": "the warden was set to guard the ember, and it has not slept",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_looks",
+   "kind": "fact",
+   "about": [
+    "warden"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the warden is a towering shape in horned plate armour with a long, cruel-bladed polearm, and small flames lick round its feet",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_never_sleeps",
+   "kind": "fact",
+   "about": [
+    "warden",
+    "level_5"
+   ],
+   "aspect": [
+    "habit",
+    "where"
+   ],
+   "say": "the warden is huge and patient: it never sleeps, never tires, and never leaves the fifth level",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_strongest",
+   "kind": "fact",
+   "about": [
+    "warden",
+    "vaults"
+   ],
+   "aspect": [
+    "strength",
+    "how"
+   ],
+   "say": "the warden's polearm reaches far on every side, and it is by far the strongest thing in the vaults",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "corwin_went_fifth",
+   "kind": "event",
+   "about": [
+    "corwin",
+    "level_5"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "about twelve years ago Corwin went down to the fifth level",
+   "when": {
+    "years_ago": 12
+   },
+   "after": [
+    "brothers_delved"
+   ],
+   "unknown": [
+    "why"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "corwin_kept",
+   "kind": "event",
+   "about": [
+    "corwin",
+    "warden",
+    "level_5"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "the warden kept Corwin",
+   "when": {
+    "years_ago": 12
+   },
+   "after": [
+    "corwin_went_fifth"
+   ],
+   "because": [
+    "corwin_went_fifth"
+   ],
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_keeps",
+   "kind": "claim",
+   "about": [
+    "warden"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "the warden keeps things; it does not always kill them",
+   "claimant": "brannoc",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "corwin_no_bones",
+   "kind": "fact",
+   "about": [
+    "corwin"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "nobody has found Corwin's bones, and whether he is alive is not known",
+   "after": [
+    "corwin_kept"
+   ],
+   "unknown": [
+    "fate"
+   ],
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_side",
+   "kind": "claim",
+   "about": [
+    "warden",
+    "corwin"
+   ],
+   "aspect": [
+    "weakness",
+    "advice"
+   ],
+   "say": "the warden is slow to turn, so strike from its side, never its front; Corwin learned that too late",
+   "claimant": "brannoc",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_maker_unknown",
+   "kind": "fact",
+   "about": [
+    "warden",
+    "ember"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "who set the warden to guard the ember is unknown",
+   "unknown": [
+    "origin",
+    "who"
+   ],
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_set_by_hathe",
+   "kind": "legend",
+   "about": [
+    "warden",
+    "hathe"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "it was Lord Hathe who set the warden there, to keep his treasure",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_made_by_ember",
+   "kind": "legend",
+   "about": [
+    "warden",
+    "ember"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "the ember made the warden out of the deep's own heat to keep itself",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "warden_is_hathe",
+   "kind": "legend",
+   "about": [
+    "warden",
+    "hathe"
+   ],
+   "aspect": [
+    "who",
+    "origin"
+   ],
+   "say": "the warden is Lord Hathe himself, grown into his armour",
+   "lore": "1. The world / The warden"
+  },
+  {
+   "id": "gate_looks",
+   "kind": "fact",
+   "about": [
+    "rift_gates",
+    "elsewhere"
+   ],
+   "aspect": [
+    "looks",
+    "where",
+    "what"
+   ],
+   "say": "a rift gate, or portal, is an old stone arch against the top wall of a room, opened onto elsewhere, humming, with a little vortex turning inside",
+   "lore": "1. The world / Rift gates (portals)"
+  },
+  {
+   "id": "gate_spawns",
+   "kind": "fact",
+   "about": [
+    "rift_gates",
+    "monsters"
+   ],
+   "aspect": [
+    "habit",
+    "strength"
+   ],
+   "say": "every so often a rift gate sends out a creature, always of one kind, from just in front of its mouth",
+   "lore": "1. The world / Rift gates (portals)"
+  },
+  {
+   "id": "gate_mouth",
+   "kind": "fact",
+   "about": [
+    "rift_gates"
+   ],
+   "aspect": [
+    "weakness",
+    "advice"
+   ],
+   "say": "a gate falls quiet while someone stands in its mouth",
+   "lore": "1. The world / Rift gates (portals)"
+  },
+  {
+   "id": "gate_sealed",
+   "kind": "fact",
+   "about": [
+    "rift_gates",
+    "cinders"
+   ],
+   "aspect": [
+    "weakness",
+    "fate"
+   ],
+   "say": "strike a gate's stone enough and it is sealed, leaving cinders; left alone, it gutters out by itself after a while",
+   "lore": "1. The world / Rift gates (portals)"
+  },
+  {
+   "id": "gate_no_rest",
+   "kind": "fact",
+   "about": [
+    "rift_gates"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "no one can rest in a room where a gate is open; its hum keeps you awake",
+   "lore": "1. The world / Rift gates (portals)"
+  },
+  {
+   "id": "elsewhere_unknown",
+   "kind": "fact",
+   "about": [
+    "elsewhere",
+    "rift_gates"
+   ],
+   "aspect": [
+    "where",
+    "what"
+   ],
+   "say": "nobody knows where elsewhere is",
+   "unknown": [
+    "where"
+   ],
+   "lore": "1. The world / Rift gates (portals)"
+  },
+  {
+   "id": "elsewhere_unpleasant",
+   "kind": "claim",
+   "about": [
+    "elsewhere"
+   ],
+   "aspect": [
+    "what",
+    "feeling"
+   ],
+   "say": "elsewhere is somewhere even less pleasant than the fifth level",
+   "claimant": "brannoc",
+   "lore": "1. The world / Rift gates (portals)"
+  },
+  {
+   "id": "shop_storeroom",
+   "kind": "fact",
+   "about": [
+    "shop",
+    "keep",
+    "level_1"
+   ],
+   "aspect": [
+    "what",
+    "origin",
+    "where"
+   ],
+   "say": "the shop is the keep's old storeroom, right beside the vaults' first room, and nothing from the vaults has ever crossed its doorstep",
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "shop_looks",
+   "kind": "fact",
+   "about": [
+    "shop",
+    "brannoc"
+   ],
+   "aspect": [
+    "looks",
+    "how"
+   ],
+   "say": "the shop is four walls, half a roof and one lintel with a temper, patched by Brannoc himself, and it drips only when it wants attention",
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "sign_words",
+   "kind": "fact",
+   "about": [
+    "sign",
+    "shop",
+    "brannoc"
+   ],
+   "aspect": [
+    "what",
+    "looks"
+   ],
+   "say": "the sign, painted by Brannoc with one eye so the letters lean, reads: Ashby's, Last Shop Before The Dark",
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "lantern_in_shop",
+   "kind": "fact",
+   "about": [
+    "lantern",
+    "shop"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the lantern Corwin carried is in the shop",
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "slate_what",
+   "kind": "fact",
+   "about": [
+    "slate",
+    "delvers",
+    "corwin"
+   ],
+   "aspect": [
+    "what",
+    "where"
+   ],
+   "say": "on the slate by the door names go on when delvers go down and come off when they come up, and one, Corwin's, has been on it eleven years",
+   "when": {
+    "years_ago": 11
+   },
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "shop_fittings",
+   "kind": "fact",
+   "about": [
+    "shop",
+    "shield",
+    "rope",
+    "cot",
+    "counter"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "his old shield props up the counter, his old rope holds up a shelf, and there is a cot in the back",
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "wick_under_counter",
+   "kind": "fact",
+   "about": [
+    "wick",
+    "counter",
+    "shop"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the cat lives under the counter",
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "shop_sells",
+   "kind": "fact",
+   "about": [
+    "shop",
+    "potion",
+    "blade",
+    "brannoc"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the shop sells healing potions and finer blades, and does not buy",
+   "lore": "1. The world / Brannoc's shop"
+  },
+  {
+   "id": "shop_opened",
+   "kind": "event",
+   "about": [
+    "shop",
+    "brannoc"
+   ],
+   "aspect": [
+    "when",
+    "origin"
+   ],
+   "say": "the shop opened the spring after Brannoc came up alone",
+   "when": {
+    "years_ago": 11
+   },
+   "after": [
+    "brannoc_went_back"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "hollin_where",
+   "kind": "fact",
+   "about": [
+    "hollin",
+    "keep",
+    "road",
+    "broken_gate"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "it is an hour's walk up the road from the keep to Hollin, past the broken gate",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "hollin_what",
+   "kind": "fact",
+   "about": [
+    "hollin",
+    "inn",
+    "baker",
+    "vaults",
+    "brannoc"
+   ],
+   "aspect": [
+    "what",
+    "feeling"
+   ],
+   "say": "when Brannoc left it the village had one inn, one baker, one market day and a great many opinions about him, and it was safe: the vaults keep their own",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "carvings_bought",
+   "kind": "fact",
+   "about": [
+    "carvings",
+    "hollin_folk",
+    "hollin_children",
+    "stairs",
+    "kobold"
+   ],
+   "aspect": [
+    "what",
+    "looks"
+   ],
+   "say": "little kobolds with fierce faces are what Brannoc carves, and he gives them to delvers for luck",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "children_dare",
+   "kind": "fact",
+   "about": [
+    "hollin_children",
+    "stairs",
+    "brannoc",
+    "carvings"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "children creep to the top stair and dare one another down, and get sent home with a carved kobold and a fierce scowl",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "hollin_sends_food",
+   "kind": "fact",
+   "about": [
+    "hollin",
+    "bread",
+    "turnips",
+    "brannoc"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "nothing comes down from the village any more: Brannoc eats fruit from a forest deep in the vaults and game he will not name",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "baker_daughter_married",
+   "kind": "fact",
+   "about": [
+    "baker_daughter",
+    "brannoc",
+    "bread"
+   ],
+   "aspect": [
+    "who",
+    "fate",
+    "habit"
+   ],
+   "say": "the baker's daughter, Brannoc's old sweetheart, married a man with two eyes and no vaults, long before he came down",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "coast_road_farthest",
+   "kind": "fact",
+   "about": [
+    "coast_road",
+    "brannoc",
+    "hollin",
+    "sea"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the coast road beyond Hollin is the farthest Brannoc has ever been, and he has never seen the sea",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "coast_road_end",
+   "kind": "fact",
+   "about": [
+    "coast_road",
+    "sea",
+    "saltmere"
+   ],
+   "aspect": [
+    "where",
+    "what"
+   ],
+   "say": "the coast road ends at the sea, at the small port of Saltmere, where the foreign ships put in",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "father_kept_by_sea",
+   "kind": "event",
+   "about": [
+    "father_ashby",
+    "sea"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "their father sailed on the sea, and the sea kept him",
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "lydia_ashore",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "saltmere"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "it was at Saltmere that Lydia came ashore",
+   "after": [
+    "year_at_sea"
+   ],
+   "lore": "1. The world / Hollin, the road and the sea"
+  },
+  {
+   "id": "brannoc_born",
+   "kind": "event",
+   "about": [
+    "brannoc",
+    "goat_farm",
+    "goats"
+   ],
+   "aspect": [
+    "origin",
+    "when",
+    "where"
+   ],
+   "say": "about fifty-one years ago Brannoc was born on a goat farm two valleys over",
+   "when": {
+    "years_ago": 51
+   },
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "corwin_born",
+   "kind": "event",
+   "about": [
+    "corwin",
+    "goat_farm"
+   ],
+   "aspect": [
+    "when",
+    "origin"
+   ],
+   "say": "two years before Brannoc, Corwin was born",
+   "when": {
+    "years_ago": 53
+   },
+   "before": [
+    "brannoc_born"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "corwin_found_stairs",
+   "kind": "event",
+   "about": [
+    "corwin",
+    "stairs",
+    "keep"
+   ],
+   "aspect": [
+    "who",
+    "origin"
+   ],
+   "say": "about thirty-one years ago Corwin found the stairs under the keep",
+   "when": {
+    "years_ago": 31
+   },
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "brothers_delved",
+   "kind": "event",
+   "about": [
+    "brannoc",
+    "corwin",
+    "vaults"
+   ],
+   "aspect": [
+    "what",
+    "how"
+   ],
+   "say": "for twenty years the brothers delved, Corwin leading the way down and Brannoc carrying the rope and the sense, and mapped every level to the fifth",
+   "when": {
+    "age": "for twenty years after Corwin found the stairs"
+   },
+   "after": [
+    "corwin_found_stairs"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "brannoc_climbed_alone",
+   "kind": "event",
+   "about": [
+    "brannoc",
+    "stairs"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "after the warden kept Corwin, Brannoc climbed up alone",
+   "when": {
+    "years_ago": 12
+   },
+   "after": [
+    "corwin_kept"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "brannoc_went_back",
+   "kind": "event",
+   "about": [
+    "brannoc",
+    "corwin",
+    "lantern",
+    "stairs",
+    "level_5"
+   ],
+   "aspect": [
+    "why",
+    "fate"
+   ],
+   "say": "twice Brannoc went back down, and found only Corwin's lantern, on the fifth-level stairs",
+   "when": {
+    "years_ago": 12
+   },
+   "after": [
+    "brannoc_climbed_alone"
+   ],
+   "because": [
+    "corwin_kept"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "lydia_went_down",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "vaults"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "this autumn, after visiting the shop, Lydia went down into the vaults",
+   "when": {
+    "age": "this autumn"
+   },
+   "after": [
+    "lydia_visit_shop"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "player_came",
+   "kind": "event",
+   "about": [
+    "player",
+    "shop"
+   ],
+   "aspect": [
+    "when"
+   ],
+   "say": "a few days after Lydia went down, the player came",
+   "when": {
+    "age": "this autumn"
+   },
+   "after": [
+    "lydia_went_down"
+   ],
+   "lore": "1. The world / A short timeline"
+  },
+  {
+   "id": "brannoc_who",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "shop"
+   ],
+   "aspect": [
+    "who",
+    "what"
+   ],
+   "say": "a former vault-delver, Brannoc has had twenty years of delving and eleven of keeping the last shop before the dark",
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_age",
+   "kind": "fact",
+   "about": [
+    "brannoc"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "he is fifty-one or fifty-two: he lost count somewhere on the fourth level",
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_looks",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "brannoc_eye",
+    "kobold"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "he has one eye, a limp from the stairs, which always win in the end, and a kobold scar on one arm",
+   "because": [
+    "eye_lost"
+   ],
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_whittles",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "carvings"
+   ],
+   "aspect": [
+    "looks",
+    "habit"
+   ],
+   "say": "weathered and patient, he is often holding a half-whittled kobold",
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_manner",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "wick"
+   ],
+   "aspect": [
+    "what",
+    "habit"
+   ],
+   "say": "he is dry and wry, kindly underneath, fair to the polite, and talks to the cat; the rude pay extra",
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_wants",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "ember",
+    "sea",
+    "corwin"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "he wants two things: the ember thrown into the sea, and Corwin accounted for",
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_dream_day",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "ember",
+    "sea",
+    "corwin",
+    "shop"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "if both came true he would shut the shop for one day, watch the ember sink in the sea, fetch his brother home, and then perhaps keep a garden",
+   "because": [
+    "brannoc_wants"
+   ],
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_hopes",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "corwin",
+    "lantern"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "he still hopes Corwin is alive, is a little ashamed of it, and dreams of a lantern coming up the stairs",
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "brannoc_keeps_lamp",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "slate",
+    "corwin"
+   ],
+   "aspect": [
+    "why",
+    "habit"
+   ],
+   "say": "he keeps the lamp lit and Corwin's name on the slate, so that someone is at the top of the stairs if Corwin ever climbs them",
+   "because": [
+    "brannoc_hopes"
+   ],
+   "lore": "2. Characters / Brannoc Ashby"
+  },
+  {
+   "id": "corwin_brother",
+   "kind": "fact",
+   "about": [
+    "corwin",
+    "brannoc"
+   ],
+   "aspect": [
+    "who"
+   ],
+   "say": "the elder brother, Corwin, was older by two years and louder by twenty",
+   "lore": "2. Characters / Corwin Ashby"
+  },
+  {
+   "id": "corwin_looks",
+   "kind": "fact",
+   "about": [
+    "corwin",
+    "lantern"
+   ],
+   "aspect": [
+    "looks",
+    "habit"
+   ],
+   "say": "tall and quick, Corwin had a laugh you could hear two rooms off, and always held his lantern high",
+   "lore": "2. Characters / Corwin Ashby"
+  },
+  {
+   "id": "corwin_sang",
+   "kind": "fact",
+   "about": [
+    "corwin",
+    "stairs",
+    "monsters"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "he sang all the way down the stairs and said the monsters liked it, though they didn't",
+   "lore": "2. Characters / Corwin Ashby"
+  },
+  {
+   "id": "corwin_laughed",
+   "kind": "fact",
+   "about": [
+    "corwin",
+    "warden",
+    "kobold"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "he laughed at everything, the warden included, said thank you even to kobolds, and told the kobold joke better than Brannoc, because he did the faces",
+   "lore": "2. Characters / Corwin Ashby"
+  },
+  {
+   "id": "corwin_heard_bell",
+   "kind": "claim",
+   "about": [
+    "rain_bell",
+    "corwin",
+    "level_5",
+    "warden"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "a bell rang somewhere on the fifth level, faint and sweet, under the warden's hall",
+   "claimant": "corwin",
+   "lore": "2. Characters / Corwin Ashby"
+  },
+  {
+   "id": "bell_was_heat",
+   "kind": "claim",
+   "about": [
+    "rain_bell",
+    "corwin"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the bell Corwin heard was only the heat",
+   "claimant": "brannoc",
+   "lore": "2. Characters / Corwin Ashby"
+  },
+  {
+   "id": "mother_ashby_what",
+   "kind": "fact",
+   "about": [
+    "mother_ashby",
+    "goats"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the brothers' mother had goats and opinions",
+   "lore": "2. Characters / Corwin Ashby"
+  },
+  {
+   "id": "wick_cross",
+   "kind": "fact",
+   "about": [
+    "wick",
+    "brannoc"
+   ],
+   "aspect": [
+    "who",
+    "habit"
+   ],
+   "say": "the cat Wick is Brannoc's, and cross with everyone, Brannoc included",
+   "lore": "2. Characters / Wick"
+  },
+  {
+   "id": "wick_rats",
+   "kind": "fact",
+   "about": [
+    "wick",
+    "rat"
+   ],
+   "aspect": [
+    "strength",
+    "habit"
+   ],
+   "say": "the cat kills more rats than any delver Brannoc has sold to",
+   "lore": "2. Characters / Wick"
+  },
+  {
+   "id": "wick_kind",
+   "kind": "fact",
+   "about": [
+    "wick",
+    "brannoc"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "the cat lends the warm end of the bench to tired customers, and sits on Brannoc's chest to wake him from bad dreams",
+   "lore": "2. Characters / Wick"
+  },
+  {
+   "id": "wick_came_up",
+   "kind": "event",
+   "about": [
+    "wick",
+    "stairs"
+   ],
+   "aspect": [
+    "origin",
+    "where"
+   ],
+   "say": "one morning the cat came up the stairs, alone and cross, and never left; which stairs is never quite said",
+   "unknown": [
+    "where"
+   ],
+   "lore": "2. Characters / Wick"
+  },
+  {
+   "id": "wick_from_vaults",
+   "kind": "legend",
+   "about": [
+    "wick",
+    "vaults",
+    "hollin_children"
+   ],
+   "aspect": [
+    "origin"
+   ],
+   "say": "the cat came up from the vaults, and that is why he is never afraid of anything",
+   "lore": "2. Characters / Wick"
+  },
+  {
+   "id": "wick_fur_stone",
+   "kind": "fact",
+   "about": [
+    "wick"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the cat's fur smells faintly of warm stone",
+   "lore": "2. Characters / Wick"
+  },
+  {
+   "id": "wick_age",
+   "kind": "fact",
+   "about": [
+    "wick"
+   ],
+   "aspect": [
+    "when"
+   ],
+   "say": "how old the cat is nobody knows: he won't say, and Brannoc didn't ask",
+   "unknown": [
+    "when"
+   ],
+   "lore": "2. Characters / Wick"
+  },
+  {
+   "id": "wick_sat_lydia",
+   "kind": "event",
+   "about": [
+    "wick",
+    "lydia"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "the cat sat on Lydia's feet",
+   "when": {
+    "age": "three days before the player came"
+   },
+   "after": [
+    "lydia_bowed_wick"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "wick_never_before",
+   "kind": "claim",
+   "about": [
+    "wick"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "the cat has never sat on anyone's feet before",
+   "claimant": "brannoc",
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "potion_from_herbwife",
+   "kind": "fact",
+   "about": [
+    "potion",
+    "herbwife"
+   ],
+   "aspect": [
+    "origin",
+    "who",
+    "looks",
+    "strength"
+   ],
+   "say": "the healing potions, red, bitter and tasting like a boot, but quick to close a wound, are brewed by Brannoc in his still from deep-forest fruit and water leaking through his roof",
+   "lore": "2. Characters / The herb-wife of Hollin"
+  },
+  {
+   "id": "herbwife_name",
+   "kind": "fact",
+   "about": [
+    "herbwife"
+   ],
+   "aspect": [
+    "who",
+    "looks"
+   ],
+   "say": "the herb-wife is Maudie Fenn, small, round and sharp-eyed, with green-stained fingers and a kitchen full of drying bundles",
+   "lore": "2. Characters / The herb-wife of Hollin"
+  },
+  {
+   "id": "herbwife_scolds",
+   "kind": "fact",
+   "about": [
+    "herbwife",
+    "mother_ashby",
+    "brannoc"
+   ],
+   "aspect": [
+    "who",
+    "habit"
+   ],
+   "say": "the herb-wife knew Brannoc's mother, and used to scold Brannoc as if he were still ten",
+   "lore": "2. Characters / The herb-wife of Hollin"
+  },
+  {
+   "id": "song_bell",
+   "kind": "legend",
+   "about": [
+    "old_songs",
+    "rain_bell",
+    "hathe",
+    "herbwife"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "among the herb-wife's old songs about Lord Hathe is one about the bell that went down singing",
+   "lore": "2. Characters / The herb-wife of Hollin"
+  },
+  {
+   "id": "herbwife_mint",
+   "kind": "fact",
+   "about": [
+    "mint",
+    "herbwife",
+    "potion",
+    "brannoc"
+   ],
+   "aspect": [
+    "what",
+    "fate"
+   ],
+   "say": "the herb-wife used to tie a twist of mint to every cork for luck; Brannoc threw it away, and now ties a leaf from the deep forest on his own corks",
+   "lore": "2. Characters / The herb-wife of Hollin"
+  },
+  {
+   "id": "herbwife_wants",
+   "kind": "fact",
+   "about": [
+    "herbwife",
+    "brannoc",
+    "vaults",
+    "keep"
+   ],
+   "aspect": [
+    "feeling",
+    "habit"
+   ],
+   "say": "the herb-wife would not go near the keep, and wanted Brannoc to come up the hill and live like a person, and the vaults to stay quiet",
+   "lore": "2. Characters / The herb-wife of Hollin"
+  },
+  {
+   "id": "blade_from_smith",
+   "kind": "fact",
+   "about": [
+    "blade",
+    "smith"
+   ],
+   "aspect": [
+    "origin",
+    "who",
+    "looks",
+    "strength",
+    "what"
+   ],
+   "say": "the finer blades, a hand longer than the usual and holding an edge, good steel and not magic, are what delvers bring down and trade, or leave behind when they die",
+   "lore": "2. Characters / The smith of Hollin"
+  },
+  {
+   "id": "smith_name",
+   "kind": "fact",
+   "about": [
+    "smith"
+   ],
+   "aspect": [
+    "who",
+    "looks"
+   ],
+   "say": "the smith is Garrow, broad, slow-spoken, and soot to the elbows",
+   "lore": "2. Characters / The smith of Hollin"
+  },
+  {
+   "id": "smith_grandfather",
+   "kind": "fact",
+   "about": [
+    "smith",
+    "miners",
+    "hathe"
+   ],
+   "aspect": [
+    "origin"
+   ],
+   "say": "the smith's grandfather was one of Lord Hathe's miners, one of those who ran",
+   "lore": "2. Characters / The smith of Hollin"
+  },
+  {
+   "id": "smith_grudge",
+   "kind": "fact",
+   "about": [
+    "smith",
+    "keep"
+   ],
+   "aspect": [
+    "feeling",
+    "habit"
+   ],
+   "say": "the smith's family has never forgiven the keep, and he won't come within a mile of it",
+   "because": [
+    "smith_grandfather"
+   ],
+   "lore": "2. Characters / The smith of Hollin"
+  },
+  {
+   "id": "buckle_made",
+   "kind": "event",
+   "about": [
+    "buckle",
+    "smith",
+    "lydia"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "the smith made Lydia a new buckle for a western boot and would not take payment",
+   "after": [
+    "lydia_coast_road"
+   ],
+   "lore": "2. Characters / The smith of Hollin"
+  },
+  {
+   "id": "buckle_why",
+   "kind": "claim",
+   "about": [
+    "smith",
+    "buckle"
+   ],
+   "aspect": [
+    "why"
+   ],
+   "say": "anyone walking toward the keep needs their coin more than the smith does",
+   "claimant": "smith",
+   "lore": "2. Characters / The smith of Hollin"
+  },
+  {
+   "id": "lydia_is_woman",
+   "kind": "fact",
+   "about": [
+    "lydia"
+   ],
+   "aspect": [
+    "who"
+   ],
+   "say": "the samurai Lydia is a woman",
+   "lore": "3. Lydia / The plain truth (never stated in game)"
+  },
+  {
+   "id": "oshiren_no_women",
+   "kind": "fact",
+   "about": [
+    "oshiren",
+    "retainers"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "in Lydia's homeland a woman may not become a samurai",
+   "lore": "3. Lydia / The plain truth (never stated in game)"
+  },
+  {
+   "id": "lydia_lived_as_man",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "swords"
+   ],
+   "aspect": [
+    "how",
+    "why"
+   ],
+   "say": "as a child Lydia began to live as a boy, and later as a man, to earn the swords, and has lived so for twenty years with no intention of stopping",
+   "because": [
+    "oshiren_no_women"
+   ],
+   "lore": "3. Lydia / The plain truth (never stated in game)"
+  },
+  {
+   "id": "lydia_who",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "oshiren"
+   ],
+   "aspect": [
+    "who",
+    "origin"
+   ],
+   "say": "the stranger Lydia is a samurai from Oshiren, about thirty-one",
+   "lore": "3. Lydia / Who Lydia is"
+  },
+  {
+   "id": "oshiren_where",
+   "kind": "fact",
+   "about": [
+    "oshiren",
+    "sea"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "far to the east, a year's sailing away, lies Oshiren, a land of mist-wrapped islands",
+   "lore": "3. Lydia / Who Lydia is"
+  },
+  {
+   "id": "lydia_hunts_bell",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "rain_bell",
+    "vaults"
+   ],
+   "aspect": [
+    "why"
+   ],
+   "say": "the samurai is in the vaults hunting one treasure: the Rain Bell",
+   "because": [
+    "bell_over_stick"
+   ],
+   "lore": "3. Lydia / Who Lydia is"
+  },
+  {
+   "id": "lydia_manner",
+   "kind": "fact",
+   "about": [
+    "lydia"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the samurai is cautious, quiet and patient, and desperate underneath",
+   "lore": "3. Lydia / Who Lydia is"
+  },
+  {
+   "id": "lydia_last_quest",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "rain_bell"
+   ],
+   "aspect": [
+    "fate",
+    "why"
+   ],
+   "say": "this is Lydia's last road: without the bell, Lydia will die",
+   "because": [
+    "stick_runs_out"
+   ],
+   "lore": "3. Lydia / Who Lydia is"
+  },
+  {
+   "id": "oshiren_looks",
+   "kind": "fact",
+   "about": [
+    "oshiren"
+   ],
+   "aspect": [
+    "looks",
+    "what"
+   ],
+   "say": "the land of Oshiren has green islands, cedar forests, terraced rice valleys and grey morning mists, and its people drink smoky green tea and write with brushes",
+   "lore": "3. Lydia / Oshiren"
+  },
+  {
+   "id": "oshiren_lords",
+   "kind": "fact",
+   "about": [
+    "oshiren",
+    "retainers",
+    "swords"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the lords of Oshiren live in wooden castles above their valleys, and their samurai carry two swords as a sign of rank",
+   "lore": "3. Lydia / Oshiren"
+  },
+  {
+   "id": "oshiren_seasons",
+   "kind": "fact",
+   "about": [
+    "oshiren"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "in Oshiren the seasons are counted by which tree is flowering: plum, then cherry, then the red maples, then snow",
+   "lore": "3. Lydia / Oshiren"
+  },
+  {
+   "id": "oshiren_laws",
+   "kind": "fact",
+   "about": [
+    "oshiren"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the laws of Oshiren are very old, and not always kind",
+   "lore": "3. Lydia / Oshiren"
+  },
+  {
+   "id": "bell_looks",
+   "kind": "fact",
+   "about": [
+    "rain_bell"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the Rain Bell is bronze, the size of a lantern, green with age, and cast with falling raindrops and a single heron",
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "bell_in_shrine",
+   "kind": "fact",
+   "about": [
+    "rain_bell",
+    "house_ensai",
+    "shrine",
+    "ensai_valley"
+   ],
+   "aspect": [
+    "where",
+    "origin",
+    "who"
+   ],
+   "say": "for three hundred years the Rain Bell of House Ensai hung in the shrine above Lord Ensai's valley",
+   "before": [
+    "bell_stolen"
+   ],
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "bell_rain",
+   "kind": "fact",
+   "about": [
+    "rain_bell",
+    "ensai_valley"
+   ],
+   "aspect": [
+    "what",
+    "strength"
+   ],
+   "say": "each spring at planting the bell was rung once, and a soft rain followed",
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "bell_cools",
+   "kind": "legend",
+   "about": [
+    "rain_bell"
+   ],
+   "aspect": [
+    "strength"
+   ],
+   "say": "the Rain Bell's ring cools anything it falls on: fever, anger, fire",
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "bell_stolen",
+   "kind": "event",
+   "about": [
+    "rain_bell",
+    "gensa",
+    "shrine",
+    "oshiren"
+   ],
+   "aspect": [
+    "fate",
+    "who"
+   ],
+   "say": "about fifty-eight years ago a faithless steward named Gensa stole the Rain Bell",
+   "when": {
+    "years_ago": 58
+   },
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "gensa_sold_bell",
+   "kind": "event",
+   "about": [
+    "rain_bell",
+    "gensa",
+    "merchants"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "the thief Gensa sold the bell to merchants sailing west",
+   "when": {
+    "years_ago": 58
+   },
+   "after": [
+    "bell_stolen"
+   ],
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "bell_loss",
+   "kind": "fact",
+   "about": [
+    "ensai_valley",
+    "house_ensai",
+    "rain_bell"
+   ],
+   "aspect": [
+    "fate",
+    "feeling"
+   ],
+   "say": "since the theft the valley has had thin harvests in more springs than not, and House Ensai has carried the shame of the loss for three generations",
+   "after": [
+    "bell_stolen"
+   ],
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "miners_heat",
+   "kind": "fact",
+   "about": [
+    "miners",
+    "vaults"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "in the end Lord Hathe's miners could no longer bear the heat of the deep",
+   "because": [
+    "rock_warmer_deeper"
+   ],
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "hathe_hoped_cool",
+   "kind": "fact",
+   "about": [
+    "hathe",
+    "rain_bell",
+    "ember"
+   ],
+   "aspect": [
+    "why"
+   ],
+   "say": "the bell's ring, Lord Hathe hoped, would cool the ember enough for his miners to dig past it",
+   "because": [
+    "miners_heat"
+   ],
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "hathe_carried_bell",
+   "kind": "event",
+   "about": [
+    "hathe",
+    "rain_bell"
+   ],
+   "aspect": [
+    "fate",
+    "how"
+   ],
+   "say": "the bell was carried down by Lord Hathe himself",
+   "after": [
+    "hathe_bought_bell"
+   ],
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "bell_near_warden",
+   "kind": "claim",
+   "about": [
+    "rain_bell",
+    "warden",
+    "embers_hall"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "the bell lies somewhere near the warden's hall, perhaps among the things the warden keeps",
+   "claimant": "lydia",
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "bell_where_unknown",
+   "kind": "fact",
+   "about": [
+    "rain_bell"
+   ],
+   "aspect": [
+    "where"
+   ],
+   "say": "where exactly the Rain Bell lies is not known",
+   "unknown": [
+    "where"
+   ],
+   "lore": "5. Open questions"
+  },
+  {
+   "id": "lydia_wants_only_bell",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "rain_bell",
+    "ember",
+    "jar"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the samurai wants only the bell: not the ember, not gold, not Brannoc's jar",
+   "lore": "3. Lydia / The Rain Bell (the treasure)"
+  },
+  {
+   "id": "letter_opened",
+   "kind": "event",
+   "about": [
+    "kaido",
+    "letter",
+    "lydia",
+    "lydia_mother"
+   ],
+   "aspect": [
+    "who",
+    "fate"
+   ],
+   "say": "when Lydia was twenty-eight the secret came out: a rival, Kaido Sen, opened a letter Lydia had written home, signed with the childhood name, and took it to the court",
+   "when": {
+    "age": "when Lydia was twenty-eight"
+   },
+   "after": [
+    "kaido_grudge"
+   ],
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "law_death",
+   "kind": "fact",
+   "about": [
+    "oshiren",
+    "lydia"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "by Oshiren's old law, a woman who has carried the swords under false pretences must die",
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "ensai_torn",
+   "kind": "fact",
+   "about": [
+    "ensai",
+    "lydia"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the samurai's lord, Ensai, would not break the law, but would not lose his best sword without a fight either",
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "ensai_invoked",
+   "kind": "event",
+   "about": [
+    "ensai",
+    "long_incense",
+    "lydia"
+   ],
+   "aspect": [
+    "what",
+    "how"
+   ],
+   "say": "the samurai's lord invoked the Long Incense, an older custom by which one condemned may swear their life to a deed so great that the law counts the debt paid",
+   "after": [
+    "letter_opened"
+   ],
+   "because": [
+    "ensai_torn",
+    "law_death"
+   ],
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "incense_lit",
+   "kind": "event",
+   "about": [
+    "long_incense",
+    "shrine_priests",
+    "lydia",
+    "shrine"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "the shrine priests lit a stick of incense to burn for three years, and bound Lydia's life to it",
+   "after": [
+    "ensai_invoked"
+   ],
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "twin_stick_belt",
+   "kind": "fact",
+   "about": [
+    "twin_stick",
+    "lacquer_case",
+    "lydia"
+   ],
+   "aspect": [
+    "where",
+    "origin"
+   ],
+   "say": "the twin stick, cut from the same stick, rides at Lydia's belt in a small black lacquer case",
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "twin_shortens",
+   "kind": "fact",
+   "about": [
+    "twin_stick",
+    "long_incense"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "the twin does not burn; it simply grows shorter as its sister burns at home",
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "bell_over_stick",
+   "kind": "fact",
+   "about": [
+    "twin_stick",
+    "rain_bell",
+    "lydia"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "if the Rain Bell rings over the twin stick before it is gone, both sticks go out with honour, the sentence is lifted, and Lydia keeps name and swords",
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "stick_runs_out",
+   "kind": "fact",
+   "about": [
+    "twin_stick",
+    "lydia"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "if the stick runs out first, Lydia's life goes out with it, wherever Lydia stands",
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "stick_midwinter",
+   "kind": "fact",
+   "about": [
+    "twin_stick",
+    "midwinter"
+   ],
+   "aspect": [
+    "when"
+   ],
+   "say": "the stick will run out at midwinter; it is late autumn now, and perhaps forty days are left",
+   "when": {
+    "age": "midwinter"
+   },
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "lydia_desperate",
+   "kind": "fact",
+   "about": [
+    "lydia"
+   ],
+   "aspect": [
+    "habit",
+    "why"
+   ],
+   "say": "the samurai never wastes time, yet stays cautious: a samurai who dies on the second level rings no bells",
+   "because": [
+    "stick_midwinter"
+   ],
+   "lore": "3. Lydia / Why Lydia must return (the oath and the incense)"
+  },
+  {
+   "id": "lydia_true_names",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "lydia_mother",
+    "ensai_hall",
+    "swords"
+   ],
+   "aspect": [
+    "who"
+   ],
+   "say": "the birth name Aruya is used only by Lydia's mother, and Asuro, the name of the hall, is the one the swords were earned under",
+   "lore": "3. Lydia / The name \"Lydia\""
+  },
+  {
+   "id": "name_from_ship",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "ship_lydia",
+    "saltmere"
+   ],
+   "aspect": [
+    "origin"
+   ],
+   "say": "the name Lydia comes from the merchant ship Lydia out of Saltmere, which carried Lydia west across the sea",
+   "lore": "3. Lydia / The name \"Lydia\""
+  },
+  {
+   "id": "crew_named",
+   "kind": "event",
+   "about": [
+    "crew",
+    "lydia",
+    "ship_lydia"
+   ],
+   "aspect": [
+    "why",
+    "who"
+   ],
+   "say": "the crew could not manage Asuro, so they called their silent passenger by the ship's name, and it stuck",
+   "lore": "3. Lydia / The name \"Lydia\""
+  },
+  {
+   "id": "lydia_kept_name",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "ship_lydia"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the samurai kept the name gladly: a ship's name belongs to no one in particular, and asks no questions",
+   "after": [
+    "crew_named"
+   ],
+   "lore": "3. Lydia / The name \"Lydia\""
+  },
+  {
+   "id": "lydia_build",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "lydia_mask"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the samurai is of middle height, slender and very still, masked over nose and mouth so only the dark steady eyes show, black hair tied high, a thin white scar across the back of the left hand",
+   "lore": "3. Lydia / Appearance"
+  },
+  {
+   "id": "lydia_armour_looks",
+   "kind": "fact",
+   "about": [
+    "lydia_armour",
+    "lydia",
+    "house_ensai"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the samurai wears dark lacquered armour laced with faded blue cord, the colour of House Ensai, over plain grey travelling clothes",
+   "lore": "3. Lydia / Appearance"
+  },
+  {
+   "id": "lydia_gear",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "swords",
+    "star",
+    "lacquer_case",
+    "buckle"
+   ],
+   "aspect": [
+    "looks"
+   ],
+   "say": "the samurai carries two swords at the left hip, one iron throwing star at the right and the lacquer case at the belt, and wears western boots, one with Garrow's buckle, and smells faintly of cedar smoke, like a temple",
+   "lore": "3. Lydia / Appearance"
+  },
+  {
+   "id": "hoyu_who",
+   "kind": "fact",
+   "about": [
+    "hoyu",
+    "hoyu_school",
+    "mount_ushen"
+   ],
+   "aspect": [
+    "who",
+    "where"
+   ],
+   "say": "the old swordmaster Hoyu keeps a small school high on Mount Ushen, half deaf, never wrong, and fond of plums",
+   "lore": "3. Lydia / Teacher: Master Hoyu"
+  },
+  {
+   "id": "hoyu_took_in",
+   "kind": "event",
+   "about": [
+    "hoyu",
+    "lydia"
+   ],
+   "aspect": [
+    "who"
+   ],
+   "say": "the master took in an eleven-year-old called Asuro, with freshly cut hair, and knew the truth on the first day",
+   "when": {
+    "age": "when Lydia was eleven"
+   },
+   "after": [
+    "became_son"
+   ],
+   "lore": "3. Lydia / Teacher: Master Hoyu"
+  },
+  {
+   "id": "hoyu_sword_asks",
+   "kind": "claim",
+   "about": [
+    "hoyu",
+    "swords"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the sword does not ask who holds it, and neither will Hoyu",
+   "claimant": "hoyu",
+   "lore": "3. Lydia / Teacher: Master Hoyu"
+  },
+  {
+   "id": "hoyu_taught_wait",
+   "kind": "fact",
+   "about": [
+    "hoyu",
+    "lydia"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "the master taught Lydia to wait: to stand still while others rush, to let the blow come and turn it",
+   "lore": "3. Lydia / Teacher: Master Hoyu"
+  },
+  {
+   "id": "hoyu_one_star",
+   "kind": "event",
+   "about": [
+    "star",
+    "hoyu",
+    "lydia"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "the throwing star was Master Hoyu's gift, one and no more",
+   "because": [
+    "hoyu_star_saying"
+   ],
+   "lore": "3. Lydia / Teacher: Master Hoyu"
+  },
+  {
+   "id": "hoyu_star_saying",
+   "kind": "claim",
+   "about": [
+    "star",
+    "hoyu"
+   ],
+   "aspect": [
+    "why"
+   ],
+   "say": "one star is enough if you are willing to walk and fetch it; a second only teaches you to throw without thinking",
+   "claimant": "hoyu",
+   "lore": "3. Lydia / Teacher: Master Hoyu"
+  },
+  {
+   "id": "hoyu_old",
+   "kind": "fact",
+   "about": [
+    "hoyu",
+    "lydia"
+   ],
+   "aspect": [
+    "fate",
+    "feeling"
+   ],
+   "say": "the master is very old now, and Lydia hopes he is still alive to hear the bell",
+   "unknown": [
+    "fate"
+   ],
+   "lore": "3. Lydia / Teacher: Master Hoyu"
+  },
+  {
+   "id": "ensai_who",
+   "kind": "fact",
+   "about": [
+    "ensai",
+    "ensai_valley",
+    "shrine"
+   ],
+   "aspect": [
+    "who"
+   ],
+   "say": "the lord of the valley below the shrine, Ensai, is a fair man in a hard place",
+   "lore": "3. Lydia / Lord Ensai"
+  },
+  {
+   "id": "lydia_served_ensai",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "ensai",
+    "shrine"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the samurai served Lord Ensai for ten years, and was trusted with the shrine watch",
+   "after": [
+    "swords_given"
+   ],
+   "lore": "3. Lydia / Lord Ensai"
+  },
+  {
+   "id": "saved_daughter",
+   "kind": "event",
+   "about": [
+    "ensai_daughter",
+    "lydia",
+    "river_bridge"
+   ],
+   "aspect": [
+    "fate",
+    "who"
+   ],
+   "say": "the samurai saved Lord Ensai's daughter's life at the river bridge",
+   "lore": "3. Lydia / Lord Ensai"
+  },
+  {
+   "id": "kind_lord",
+   "kind": "claim",
+   "about": [
+    "ensai"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "a kind lord gives you a long road",
+   "claimant": "lydia",
+   "lore": "3. Lydia / Lord Ensai"
+  },
+  {
+   "id": "lydia_on_ensai",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "ensai",
+    "oshiren"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the samurai does not resent Lord Ensai, but does not entirely forgive the law",
+   "lore": "3. Lydia / Lord Ensai"
+  },
+  {
+   "id": "father_died",
+   "kind": "event",
+   "about": [
+    "lydia_father",
+    "house_ensai",
+    "lydia"
+   ],
+   "aspect": [
+    "fate",
+    "who"
+   ],
+   "say": "the samurai's father, a retainer of House Ensai, died when Lydia was small",
+   "when": {
+    "age": "when Lydia was small"
+   },
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "no_son_rule",
+   "kind": "fact",
+   "about": [
+    "house_ensai",
+    "ensai_hall"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "a family with no son loses its place in the hall, and its rice stipend with it",
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "became_son",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "lydia_mother",
+    "mount_ushen",
+    "hoyu_school"
+   ],
+   "aspect": [
+    "how",
+    "why"
+   ],
+   "say": "so the only child became a son: the mother cut the child's hair, and Asuro walked up Mount Ushen to Master Hoyu's school for seven years of training",
+   "after": [
+    "father_died"
+   ],
+   "because": [
+    "father_died",
+    "no_son_rule"
+   ],
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "autumn_trials",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "ensai"
+   ],
+   "aspect": [
+    "strength",
+    "how"
+   ],
+   "say": "at eighteen, at the autumn trials before Lord Ensai, Asuro cut seven falling maple leaves before they touched the pond",
+   "when": {
+    "age": "when Lydia was eighteen"
+   },
+   "after": [
+    "became_son"
+   ],
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "beat_kaido",
+   "kind": "event",
+   "about": [
+    "kaido",
+    "lydia",
+    "still_water"
+   ],
+   "aspect": [
+    "fate",
+    "how"
+   ],
+   "say": "in the final bout Asuro beat Kaido Sen with the Still Water stance, letting him strike first and turning the blow",
+   "when": {
+    "age": "when Lydia was eighteen"
+   },
+   "after": [
+    "autumn_trials"
+   ],
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "swords_given",
+   "kind": "event",
+   "about": [
+    "swords",
+    "ensai",
+    "lydia"
+   ],
+   "aspect": [
+    "origin",
+    "who"
+   ],
+   "say": "the two swords were given to Lydia by Lord Ensai's own hands",
+   "after": [
+    "beat_kaido"
+   ],
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "kaido_grudge",
+   "kind": "fact",
+   "about": [
+    "kaido",
+    "lydia"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the rival Kaido Sen never forgave the defeat",
+   "because": [
+    "beat_kaido"
+   ],
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "kaido_truth",
+   "kind": "claim",
+   "about": [
+    "kaido"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the rival told the truth, but Lydia wishes he had told it to Lydia first",
+   "claimant": "lydia",
+   "lore": "3. Lydia / How the swords were earned"
+  },
+  {
+   "id": "lydia_mother_what",
+   "kind": "fact",
+   "about": [
+    "lydia_mother",
+    "ensai_valley",
+    "lydia",
+    "letter"
+   ],
+   "aspect": [
+    "what",
+    "where"
+   ],
+   "say": "the samurai's mother, a widow, still lives in the valley and writes slow letters, and Lydia, who has no brothers or sisters, sends one each spring",
+   "lore": "3. Lydia / Lydia's family"
+  },
+  {
+   "id": "mother_marriage",
+   "kind": "fact",
+   "about": [
+    "lydia_mother",
+    "lydia"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the mother wanted Lydia to marry into a rice merchant's family, and both are still disappointed",
+   "lore": "3. Lydia / Lydia's family"
+  },
+  {
+   "id": "lydia_swords",
+   "kind": "fact",
+   "about": [
+    "swords",
+    "heron",
+    "wren",
+    "lydia"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the two swords are Heron, the long katana Lydia cuts with, and Wren, the short one: both earned, neither for sale",
+   "lore": "3. Lydia / The swords, the star and the stance"
+  },
+  {
+   "id": "star_fetch",
+   "kind": "fact",
+   "about": [
+    "star",
+    "lydia"
+   ],
+   "aspect": [
+    "how",
+    "weakness"
+   ],
+   "say": "the samurai carries only the one star, goes after it each time it is thrown, and does not mind the walk",
+   "lore": "3. Lydia / The swords, the star and the stance"
+  },
+  {
+   "id": "still_water_what",
+   "kind": "fact",
+   "about": [
+    "still_water",
+    "lydia"
+   ],
+   "aspect": [
+    "what",
+    "how"
+   ],
+   "say": "in Still Water, Lydia's own stance, the samurai stands quite still in guard, turns aside a blow that would land, and cuts back",
+   "lore": "3. Lydia / The swords, the star and the stance"
+  },
+  {
+   "id": "still_water_saying",
+   "kind": "claim",
+   "about": [
+    "still_water"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "still water shows the blade that strikes it",
+   "claimant": "hoyu",
+   "lore": "3. Lydia / The swords, the star and the stance"
+  },
+  {
+   "id": "lydia_waits",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "still_water"
+   ],
+   "aspect": [
+    "habit",
+    "why"
+   ],
+   "say": "the samurai would rather wait for a foe to come into reach than chase one into the open",
+   "because": [
+    "still_water_what"
+   ],
+   "lore": "3. Lydia / The swords, the star and the stance"
+  },
+  {
+   "id": "harbour_records",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "gensa",
+    "merchants",
+    "oshiren"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "a season in the harbour records of Oshiren followed the thief Gensa's trail to the western merchants",
+   "lore": "3. Lydia / The journey to the keep"
+  },
+  {
+   "id": "year_at_sea",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "ship_lydia",
+    "sea"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "a year at sea aboard the Lydia followed, through two storms, with much seasickness Lydia will not discuss",
+   "after": [
+    "harbour_records"
+   ],
+   "lore": "3. Lydia / The journey to the keep"
+  },
+  {
+   "id": "western_coasts",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "rain_bell"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "half a year was spent along the western coasts, asking after a bronze bell with a heron on it",
+   "after": [
+    "year_at_sea"
+   ],
+   "lore": "3. Lydia / The journey to the keep"
+  },
+  {
+   "id": "ledger_found",
+   "kind": "event",
+   "about": [
+    "ledger",
+    "saltmere",
+    "hathe"
+   ],
+   "aspect": [
+    "what",
+    "where"
+   ],
+   "say": "an old trader's ledger in Saltmere gave the name: Hathe, a lord of the silver hills",
+   "after": [
+    "western_coasts"
+   ],
+   "lore": "3. Lydia / The journey to the keep"
+  },
+  {
+   "id": "lydia_coast_road",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "coast_road",
+    "inn",
+    "hollin",
+    "old_songs",
+    "herbwife"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "then came the coast road, Hollin's inn, and the herb-wife's songs about the bell that went down singing",
+   "after": [
+    "ledger_found"
+   ],
+   "lore": "3. Lydia / The journey to the keep"
+  },
+  {
+   "id": "lydia_reached_keep",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "keep",
+    "broken_gate"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "last came the broken gate, and the ruined keep in the rain",
+   "after": [
+    "buckle_made"
+   ],
+   "lore": "3. Lydia / The journey to the keep"
+  },
+  {
+   "id": "lydia_visit_shop",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "shop",
+    "brannoc"
+   ],
+   "aspect": [
+    "when"
+   ],
+   "say": "three days before the player, Lydia came into Brannoc's shop",
+   "when": {
+    "age": "three days before the player came"
+   },
+   "after": [
+    "lydia_reached_keep"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "lydia_bought_potion",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "potion",
+    "coin",
+    "slate"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the samurai bought one healing potion without haggling and paid with a square-holed silver coin of Oshiren, which Brannoc had never seen and nailed up beside the slate",
+   "after": [
+    "lydia_visit_shop"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "lydia_bowed_wick",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "wick"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "on the way in Lydia bowed to Wick",
+   "after": [
+    "lydia_visit_shop"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "kobolds_from_side",
+   "kind": "event",
+   "about": [
+    "kobold",
+    "lydia",
+    "level_2"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "the samurai did look up, and the kobolds came from the side",
+   "after": [
+    "spider_look_up"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "lydia_surrounded",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "level_2",
+    "kobold",
+    "rat",
+    "spider",
+    "player"
+   ],
+   "aspect": [
+    "fate",
+    "where"
+   ],
+   "say": "on the second level the player finds Lydia surrounded, fighting a knot of kobolds, rats and a spider",
+   "after": [
+    "lydia_went_down"
+   ],
+   "because": [
+    "kobolds_from_side"
+   ],
+   "lore": "3. Lydia / Lydia's part in the game"
+  },
+  {
+   "id": "lydia_promise",
+   "kind": "event",
+   "about": [
+    "lydia",
+    "corwin",
+    "brannoc"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the samurai promised to look for Corwin and give him a message: your brother waited",
+   "after": [
+    "lydia_visit_shop"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "lydia_on_slate",
+   "kind": "event",
+   "about": [
+    "slate",
+    "lydia",
+    "brannoc"
+   ],
+   "aspect": [
+    "what",
+    "fate"
+   ],
+   "say": "the name LYDIA went up on the slate in Brannoc's leaning letters, and Lydia intends to wipe it off in person",
+   "after": [
+    "lydia_visit_shop"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "sea_honest",
+   "kind": "claim",
+   "about": [
+    "sea",
+    "ember"
+   ],
+   "aspect": [
+    "what",
+    "looks"
+   ],
+   "say": "the sea is very large, very cold, very honest, and it would hold the ember",
+   "claimant": "lydia",
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "brannoc_liked_sea",
+   "kind": "fact",
+   "about": [
+    "brannoc",
+    "lydia",
+    "sea"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "what Lydia said of the sea, Brannoc liked more than he let on",
+   "after": [
+    "sea_honest"
+   ],
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "lydia_polite",
+   "kind": "claim",
+   "about": [
+    "lydia"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the samurai was polite, quiet, in a hurry and careful about it",
+   "claimant": "brannoc",
+   "lore": "3. Lydia / The meeting at the shop"
+  },
+  {
+   "id": "vaults_school",
+   "kind": "claim",
+   "about": [
+    "vaults"
+   ],
+   "aspect": [
+    "what",
+    "feeling"
+   ],
+   "say": "the vaults are a school with harsh teachers: every floor teaches, and each lesson costs more",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "monsters_hungry",
+   "kind": "claim",
+   "about": [
+    "monsters",
+    "rat",
+    "spider",
+    "fire_beetle",
+    "kobold"
+   ],
+   "aspect": [
+    "what",
+    "feeling"
+   ],
+   "say": "the monsters are not evil, only hungry and in the way; good fighters deserve respect, even kobolds; rats are a nuisance, spiders are clever, beetles are rude",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "ember_guest",
+   "kind": "claim",
+   "about": [
+    "ember"
+   ],
+   "aspect": [
+    "what",
+    "feeling"
+   ],
+   "say": "the ember is not a gift but a guest who never leaves",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "warden_take_back",
+   "kind": "claim",
+   "about": [
+    "warden",
+    "lydia"
+   ],
+   "aspect": [
+    "habit"
+   ],
+   "say": "the warden keeps what comes down, and Lydia has come to take one thing back",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "lydia_fears_warden",
+   "kind": "fact",
+   "about": [
+    "warden",
+    "lydia"
+   ],
+   "aspect": [
+    "feeling"
+   ],
+   "say": "the samurai fears the warden and has no intention of facing it head on",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "brannoc_honest",
+   "kind": "claim",
+   "about": [
+    "brannoc"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the shopkeeper is an honest man with honest prices and a long grief",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "hathe_bought_not_his",
+   "kind": "claim",
+   "about": [
+    "hathe",
+    "rain_bell"
+   ],
+   "aspect": [
+    "what",
+    "feeling"
+   ],
+   "say": "the lord of the keep bought what was not his to buy, and took it where no one could follow; Lydia is following",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "player_helped",
+   "kind": "claim",
+   "about": [
+    "player",
+    "lydia"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "say": "the player is a stranger who came to help without being asked",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "deeper_reasons",
+   "kind": "claim",
+   "about": [
+    "lydia",
+    "player"
+   ],
+   "aspect": [
+    "why"
+   ],
+   "say": "an oath carried by two weighs only half, and Lydia will not spend another person's life on Lydia's debt",
+   "claimant": "lydia",
+   "lore": "3. Lydia / What Lydia thinks of ..."
+  },
+  {
+   "id": "lydia_alone_deeper",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "player",
+    "stairs"
+   ],
+   "aspect": [
+    "habit",
+    "why",
+    "fate"
+   ],
+   "say": "the samurai fights beside the player only on that level, and when the player takes the stairs down, says a short goodbye and goes on alone",
+   "after": [
+    "lydia_surrounded"
+   ],
+   "because": [
+    "deeper_reasons"
+   ],
+   "lore": "3. Lydia / Lydia's part in the game"
+  },
+  {
+   "id": "lydia_tactics",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "star",
+    "heron",
+    "still_water"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "say": "the samurai fights cautiously: the star at range, Heron up close, Still Water when something comes in",
+   "lore": "3. Lydia / Lydia's part in the game"
+  },
+  {
+   "id": "lydia_falls",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "slate"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "if Lydia falls, Lydia is gone for good, and the name stays on Brannoc's slate",
+   "lore": "3. Lydia / Lydia's part in the game"
+  },
+  {
+   "id": "meet_again_unknown",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "player"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "whether the player and Lydia ever meet again is not decided",
+   "unknown": [
+    "fate"
+   ],
+   "lore": "3. Lydia / Lydia's part in the game"
+  },
+  {
+   "id": "lydia_success_unknown",
+   "kind": "fact",
+   "about": [
+    "lydia",
+    "rain_bell",
+    "midwinter",
+    "corwin"
+   ],
+   "aspect": [
+    "fate"
+   ],
+   "say": "whether Lydia finds the bell before midwinter, or finds Corwin, is not known",
+   "unknown": [
+    "fate"
+   ],
+   "lore": "5. Open questions"
+  },
+  {
+   "id": "dark_below",
+   "kind": "fact",
+   "about": [
+    "vaults",
+    "torch"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "lore": "1. The world / The vaults",
+   "say": "the vaults are dark: the old lord's wall torches still burn in the cellars of the first level; below, only what glows of itself - ice in the caves, fungus among the roots, fish in the black lake, the ember's hall - and what a delver carries"
+  },
+  {
+   "id": "torch_light",
+   "kind": "fact",
+   "about": [
+    "torch"
+   ],
+   "aspect": [
+    "what"
+   ],
+   "lore": "1. The world / The vaults",
+   "say": "a torch held up lights the ground round you, put away it lights nothing, and a good one burns a very long time"
+  },
+  {
+   "id": "torch_hand",
+   "kind": "fact",
+   "about": [
+    "torch",
+    "shield"
+   ],
+   "aspect": [
+    "how"
+   ],
+   "lore": "1. The world / The vaults",
+   "say": "a torch takes a hand: a knight who holds one must sling the shield on his back and fight without it, while a barbarian's axe makes do with the other hand"
+  },
+  {
+   "id": "torch_made",
+   "kind": "fact",
+   "about": [
+    "torch",
+    "brannoc"
+   ],
+   "aspect": [
+    "origin"
+   ],
+   "lore": "1. The world / The vaults",
+   "say": "the shop's torches are dipped by Brannoc himself, in pitch from the keep's old stores"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+% 06_semirings.view - the page of 06_semirings.lp, as rules: one fixpoint, three semirings.
+% Shortest paths over road/3 (min, +), widest paths over pipe/3 (max, min) and the number
+% of paths over link/2 (sum, *). Each graph is drawn with its weights; click a node to make it
+% the source: every node shows its value from there, and the edges that give it (on a best
+% path; for counting, every edge on some path) are lit. The weights are the view's state
+% (parameters): - and + change one, and the program's fixpoint follows; links can be toggled
+% (forward ones only, so the graph stays acyclic and the sums finite). Counting, the paths
+% from the source to 5 are also written out, one by one (the view's own walk: as many as paths/3 says).
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: names and
+% values outside the ring, each weight beside its arc a third of the way along (clear of crossings).
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('06_semirings.lp').
+
+% ================================================================ the state
+mode(shortest).        % shortest, widest, count
+src(shortest, a).  src(widest, s).  src(count, 1).
+:- state road/3.
+:- state pipe/3.
+:- state link/2.
+
+add mode(M) :- clicked(modes, M).
+del mode(_) :- clicked(modes, _).
+add src(M, X) :- clicked(node, n(M, X)).
+del src(M, _) :- clicked(node, n(M, _)).
+add road(X, Y, W1) :- clicked(weights, up(X, Y)), mode(shortest), road(X, Y, W), W1 is W + 1.
+add road(X, Y, W1) :- clicked(weights, down(X, Y)), mode(shortest), road(X, Y, W), W > 1, W1 is W - 1.
+del road(X, Y, W) :- clicked(weights, up(X, Y)), mode(shortest), road(X, Y, W).
+del road(X, Y, W) :- clicked(weights, down(X, Y)), mode(shortest), road(X, Y, W), W > 1.
+add pipe(X, Y, W1) :- clicked(weights, up(X, Y)), mode(widest), pipe(X, Y, W), W1 is W + 1.
+add pipe(X, Y, W1) :- clicked(weights, down(X, Y)), mode(widest), pipe(X, Y, W), W > 1, W1 is W - 1.
+del pipe(X, Y, W) :- clicked(weights, up(X, Y)), mode(widest), pipe(X, Y, W).
+del pipe(X, Y, W) :- clicked(weights, down(X, Y)), mode(widest), pipe(X, Y, W), W > 1.
+add link(X, Y) :- clicked(weights, flip(X, Y)), \+ link(X, Y).
+del link(X, Y) :- clicked(weights, flip(X, Y)), link(X, Y).
+may_link(X, Y) :- between(1, 5, X), between(1, 5, Y), X < Y.
+
+% ================================================================ each semiring: its arcs and values
+arc(shortest, X, Y, W) :- road(X, Y, W).
+arc(widest, X, Y, W) :- pipe(X, Y, W).
+arc(count, X, Y, 1) :- link(X, Y).
+place(M, X) :- arc(M, X, _, _).
+place(M, Y) :- arc(M, _, Y, _).
+place(count, X) :- between(1, 5, X).
+value(shortest, X, Y, D) :- dist(X, Y, D).
+value(widest, X, Y, C) :- wide(X, Y, C).
+value(count, X, Y, N) :- paths(X, Y, N).
+from(M, S) :- mode(M), src(M, S).
+% the arcs that give a value: on a best path (counting: on any path from the source)
+best_arc(shortest, X, Y) :- from(shortest, S), road(S, Y, W), dist(S, Y, W), X = S.
+best_arc(shortest, X, Y) :- from(shortest, S), dist(S, X, D1), road(X, Y, W), dist(S, Y, D2), D2 =:= D1 + W.
+best_arc(widest, X, Y) :- from(widest, S), pipe(S, Y, C), wide(S, Y, C), X = S.
+best_arc(widest, X, Y) :- from(widest, S), wide(S, X, C1), pipe(X, Y, C2), wide(S, Y, C), C =:= min(C1, C2).
+best_arc(count, X, Y) :- from(count, S), link(S, Y), X = S.
+best_arc(count, X, Y) :- from(count, S), paths(S, X, _), link(X, Y).
+% counting: the paths from the source to 5 written out (the view's own walk, the program's count)
+written(S, T) :- from(count, S), atom_string(S, T).
+written(Y, T) :- written(X, T0), link(X, Y), atomics_to_string([T0, " → ", Y], T).
+
+% ================================================================ the picture
+:- table places(_, sum).
+places(M, 1) :- place(M, _).
+rank(M, X, I) :- mode(M), place(M, X), aggregate_all(count, (place(M, Y), Y @< X), I).
+region(graph, -1.8, -1.55, 1.8, 1.55).
+node(graph, n(M, X), PX, PY) :- rank(M, X, I), places(M, N), A is pi + 2 * pi * I / N, PX is cos(A), PY is sin(A).
+% the names outside the ring, clear of every chord: to the side a point is on (its value under it)
+ring(M, X, A) :- rank(M, X, I), places(M, N), A is pi + 2 * pi * I / N.
+side(M, X, start) :- ring(M, X, A), cos(A) > 0.3.
+side(M, X, end) :- ring(M, X, A), cos(A) < -0.3.
+side(M, X, middle) :- ring(M, X, A), abs(cos(A)) =< 0.3.
+name_at(M, X, TX, TY, SY) :- ring(M, X, A), side(M, X, S), S \== middle, TX is 1.17 * cos(A), TY is 1.17 * sin(A) - 0.05, SY is TY + 0.14.
+name_at(M, X, TX, TY, SY) :- ring(M, X, A), side(M, X, middle), sin(A) < 0, TX is cos(A), TY is sin(A) - 0.4, SY is TY + 0.14.
+name_at(M, X, TX, TY, SY) :- ring(M, X, A), side(M, X, middle), sin(A) >= 0, TX is cos(A), TY is sin(A) + 0.24, SY is TY + 0.14.
+text(graph, name(M, X), TX, TY, X) :- name_at(M, X, TX, TY, _).
+text(graph, val(M, X), TX, SY, V) :- name_at(M, X, TX, _, SY), from(M, S), value(M, S, X, V).
+style(name(M, X), anchor, S) :- side(M, X, S).
+style(val(M, X), anchor, S) :- side(M, X, S).
+style(name(M, X), size, 17) :- ring(M, X, _).
+style(val(M, X), size, 15) :- ring(M, X, _).
+style(name(M, X), tone, hot) :- from(M, X).
+style(name(M, X), tone, dim) :- dim(n(M, X)).
+style(name(M, X), tone, hi) :- ring(M, X, _), \+ from(M, X), \+ dim(n(M, X)).
+style(val(M, X), tone, line) :- ring(M, X, _).
+size(n(M, X), 1.5) :- mode(M), place(M, X).
+cursor(n(M, S)) :- from(M, S).
+fill(n(M, X)) :- from(M, S), value(M, S, X, _).
+dim(n(M, X)) :- from(M, S), place(M, X), \+ value(M, S, X, _), X \== S.
+edge(n(M, X), n(M, Y)) :- mode(M), arc(M, X, Y, _).
+edge_style(n(M, X), n(M, Y), arrow) :- mode(M), arc(M, X, Y, _).
+edge_style(n(M, X), n(M, Y), lit) :- best_arc(M, X, Y).
+% each weight beside its arc, a third of the way from its tail (clear of the middle, where chords
+% cross), a little to its left
+node_at(M, X, PX, PY) :- node(graph, n(M, X), PX, PY).
+text(graph, w(X, Y), TX, TY, W) :- mode(M), M \== count, arc(M, X, Y, W), node_at(M, X, X1, Y1), node_at(M, Y, X2, Y2),
+    DX is X2 - X1, DY is Y2 - Y1, L is sqrt(DX * DX + DY * DY), TX is X1 + 0.33 * DX + 0.09 * DY / L, TY is Y1 + 0.33 * DY - 0.09 * DX / L.
+style(w(X, Y), anchor, middle) :- mode(M), arc(M, X, Y, _).
+style(w(X, Y), size, 15) :- mode(M), arc(M, X, Y, _).
+style(w(X, Y), tone, mid) :- mode(M), arc(M, X, Y, _), \+ best_arc(M, X, Y).
+style(w(X, Y), tone, hot) :- best_arc(_, X, Y).
+
+% ================================================================ the panels
+title("Semirings").
+subtitle("one recursion, three semirings: min with + (shortest), max with min (widest), sum with * (number of paths).").
+status("click a node: the source · choose a semiring · - and + change a weight (count: toggle a link)").
+
+panel(modes, "", 1).  bar(modes).
+button(modes, 1, 1, shortest, "Shortest (min, +)").
+button(modes, 1, 2, widest, "Widest (max, min)").
+button(modes, 1, 3, count, "Paths (sum, ·)").
+on(modes, M) :- mode(M).
+
+panel(about, "The rule", 2).
+rule_text(shortest, ":- table dist(_, _, min).", "dist(X, Z, D) :- dist(X, Y, D1), road(Y, Z, D2), D is D1 + D2.").
+rule_text(widest, ":- table wide(_, _, max).", "wide(X, Z, C) :- wide(X, Y, C1), pipe(Y, Z, C2), C is min(C1, C2).").
+rule_text(count, ":- table paths(_, _, sum).", "paths(X, Z, N) :- paths(X, Y, N), link(Y, Z).").
+span(about, 1, 1, key, D) :- mode(M), rule_text(M, D, _).
+span(about, 2, 1, strong, R) :- mode(M), rule_text(M, _, R).
+span(about, 3, 1, key, "from") :- mode(_).
+span(about, 3, 2, big, S) :- from(_, S).
+span(about, v(X), 1, plain, T) :- from(M, S), value(M, S, X, V), pred_of(M, P), atomics_to_string([P, "(", S, ", ", X, ", ", V, ")"], T).
+pred_of(shortest, dist). pred_of(widest, wide). pred_of(count, paths).
+span(about, w, 1, note, T) :- mode(shortest), diameter(D), atomics_to_string(["diameter: the longest shortest distance, ", D], T).
+span(about, w, 1, note, "the sum over all derivations: on a cycle it would never end") :- mode(count).
+span(about, x, 1, key, T) :- from(count, S), S \== 5, paths(S, 5, N), atomics_to_string(["the ", N, " paths from ", S, " to 5:"], T).
+span(about, p(T), 1, plain, T) :- from(count, S), S \== 5, written(5, T).
+span(about, w, 1, note, "the best bottleneck: the narrowest pipe on the widest route") :- mode(widest).
+
+panel(weights, "Weights", 3).
+button(weights, w(X, Y), 1, down(X, Y), "−") :- mode(M), M \== count, arc(M, X, Y, _).
+span(weights, w(X, Y), 2, plain, T) :- mode(M), M \== count, arc(M, X, Y, W), atomics_to_string([X, " → ", Y, "  ", W], T).
+button(weights, w(X, Y), 3, up(X, Y), "+") :- mode(M), M \== count, arc(M, X, Y, _).
+button(weights, 1, w(X, Y), flip(X, Y), T) :- mode(count), may_link(X, Y), atomics_to_string([X, " → ", Y], T).
+on(weights, flip(X, Y)) :- mode(count), link(X, Y).

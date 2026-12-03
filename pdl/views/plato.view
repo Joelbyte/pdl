@@ -1,0 +1,71 @@
+% plato.view - the PLATO kit, a view library: a page in the look of a PLATO IV terminal (one-bit
+% orange on black, the plasma's bloom) whose pictures are Game & Watch figures, molten. A view that
+% uses it (use_view(plato), as a directive) gets
+%   - the figure language, pdl/views/figure.view: fig_* facts, fig_like, fig_moved, the looks, the
+%     moves (fig_seq) and the loops every page has (flicker, spin, spin_fast, life);
+%   - the tile set, pdl/views/walls.view: wall_h, wall_v, door_h, door_v, floor;
+%   - theme(plato): PLATO's tones for the whole page - its orange is the tone line (or plato1);
+%   - one look for its figures (below), and a board drawn with the tiles (below).
+% docs/plato.md is its guide; examples/playground/03_plato its example.
+:- use_view(figure).
+:- use_view(walls).
+
+% (PLATO's theme; plato_theme(plato1) in the page: the same with one bit a dot)
+:- dynamic plato_theme/1.
+theme(T) :- plato_theme(T).
+theme(plato) :- \+ plato_theme(_).
+
+% ---------------------------------------------------------------- the look
+% Every point that shows a figure (glyph(Id, F), F a figure) is drawn in the page's look: molten,
+% unless the page names another (plato_look(glow).). One point's own look is fig_look(Id, L) - not
+% style(Id, fig_look, L), which this rule gives every figure the page leaves.
+:- dynamic plato_look/1, fig_look/2, glyph/2.
+plato_look_now(L) :- plato_look(L).
+plato_look_now(molten) :- \+ plato_look(_).
+style(Id, fig_look, L) :- fig_look(Id, L).
+style(Id, fig_look, L) :- glyph(Id, F), fig_grid(F, _), \+ fig_look(Id, _), plato_look_now(L).
+
+% ---------------------------------------------------------------- a board
+% board(R, B, X0, Y0, Cell): board B in region R, its square X, Y (whole numbers, y down) Cell units
+% a side, its corner at X0 + X * Cell, Y0 + Y * Cell. A tile is Cell wide when a point of size 1
+% is a unit of R (point_size(R, 1)). The page says what is where:
+%   board_floor(B, X, Y)         open floor: the floor tile, quiet - flat, faint, under all else
+%   board_door(B, X, Y)          a door: a slab across its passage (door_v between open squares east
+%                                and west, else door_h)
+%   board_piece(B, Id, X, Y, F)  figure F on square X, Y, as the point Id: in the page's look; the
+%                                page styles it, and moves it (a new X, Y: it glides there)
+% and a wall segment, lit, stands on every side of an open square (floor or door) that meets none.
+:- dynamic board/5, board_floor/3, board_door/3, board_piece/5.
+board_open(B, X, Y) :- board_floor(B, X, Y).
+board_open(B, X, Y) :- board_door(B, X, Y).
+% (a side: its neighbour's offset plus one - DX1, DY1 in 0..2 - so the kit brings no negative
+% integer: a program with weighted sum(...) tables takes none, view and all)
+board_side(n, 1, 0, 0.5, 0, wall_h). board_side(s, 1, 2, 0.5, 1, wall_h).
+board_side(w, 0, 1, 0, 0.5, wall_v). board_side(e, 2, 1, 1, 0.5, wall_v).
+board_door_v(B, X, Y) :- board_door(B, X, Y), board_open(B, W, Y), X is W + 1, E is X + 1, board_open(B, E, Y).
+% board_tile(B, Id, X, Y, F, Kind): what the board shows, at X, Y in squares
+board_tile(B, bfloor(B, X, Y), PX, PY, floor, floor) :- board_floor(B, X, Y), \+ board_door(B, X, Y), PX is X + 0.5, PY is Y + 0.5.
+board_tile(B, bdoor(B, X, Y), PX, PY, door_v, door) :- board_door_v(B, X, Y), PX is X + 0.5, PY is Y + 0.5.
+board_tile(B, bdoor(B, X, Y), PX, PY, door_h, door) :- board_door(B, X, Y), \+ board_door_v(B, X, Y), PX is X + 0.5, PY is Y + 0.5.
+board_tile(B, bwall(B, X, Y, S), PX, PY, F, wall) :- board_open(B, X, Y), board_side(S, DX1, DY1, MX, MY, F),
+    \+ board_next_open(B, X, Y, DX1, DY1), PX is X + MX, PY is Y + MY.
+% (an open square seen from the open square DX1 - 1, DY1 - 1 away from it: X, Y computed from it,
+% never below 0)
+board_next_open(B, X, Y, DX1, DY1) :- board_open(B, A, C), board_side(_, DX1, DY1, _, _, _),
+    A1 is A + 1, A1 >= DX1, X is A1 - DX1, C1 is C + 1, C1 >= DY1, Y is C1 - DY1.
+board_tile(B, Id, PX, PY, F, piece) :- board_piece(B, Id, X, Y, F), PX is X + 0.5, PY is Y + 0.5.
+node(R, Id, PX, PY) :- board(R, B, X0, Y0, C), board_tile(B, Id, X, Y, _, _), PX is X0 + X * C, PY is Y0 + Y * C.
+glyph(Id, F) :- board_tile(_, Id, _, _, F, _).
+size(Id, C) :- board(_, B, _, _, C), board_tile(B, Id, _, _, _, _).
+% (the ground stays quiet, so what stands on it reads first: plain segments, still - one picture each,
+% drawn as often as needed - under all that stands; walls lit, doors softer, the floor faint)
+board_ground(Id, K) :- board_tile(_, Id, _, _, _, K), K \== piece.
+fig_look(Id, glow) :- board_ground(Id, wall).
+fig_look(Id, glow) :- board_ground(Id, door).
+fig_look(Id, bloom) :- board_ground(Id, floor).
+style(Id, tone, line) :- board_ground(Id, wall).
+style(Id, tone, mid) :- board_ground(Id, door).
+style(Id, tone, faint) :- board_ground(Id, floor).
+style(Id, glow, false) :- board_ground(Id, floor).
+style(Id, fig_flicker, 0) :- board_ground(Id, _).
+style(Id, z, -1.0) :- board_ground(Id, _).   % (a float: see board_side)

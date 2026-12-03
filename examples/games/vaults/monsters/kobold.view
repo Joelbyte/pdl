@@ -1,0 +1,153 @@
+% monsters/kobold.view - the kobold as a figure (pdl/views/figure.view; figures.view uses it), and its
+% poses: the spear drawn back, the thrust, a step. Grid 64, y down, facing the viewer, turned a little
+% to the right (its snout and its spear that way).
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the kobold
+% small and scaled and spiteful: hunched on clawed, bent-back legs, a lizard's head thrust forward with
+% swept-back horns and a ragged frill, a snarl full of teeth; a plank shield on its left arm, a spear
+% held upright in its right fist; a tail curling out behind
+fig_grid(kobold, 64).
+% the tail: from behind the hips, curling out under the shield, thinning to a point (laid first)
+fig_part(kobold, tail, 10, fill). fig_bend(kobold, tail, 28, 44, 15, 46, 9, 56, 2.4, 1.4).
+fig_part(kobold, tail_tip, 20, join). fig_bend(kobold, tail_tip, 9, 56, 7, 62.5, 16, 61.5, 1.4, 0.35).
+fig_part(kobold, tail_scale_1, 30, cut). fig_line(kobold, tail_scale_1, 0.4). fig_pt(kobold, tail_scale_1, 0, 12.2, 49.5). fig_pt(kobold, tail_scale_1, 1, 14.4, 51.2).
+fig_part(kobold, tail_scale_2, 40, cut). fig_line(kobold, tail_scale_2, 0.35). fig_pt(kobold, tail_scale_2, 0, 7.6, 55.5). fig_pt(kobold, tail_scale_2, 1, 10.2, 56.4).
+% the body: a hunched, scaly trunk; rows of belly scales; a belt and a ragged loincloth below it
+fig_part(kobold, body, 100, fill). fig_round(kobold, body, 3).
+    fig_pt(kobold, body, 0, 25, 21). fig_pt(kobold, body, 1, 38, 21). fig_pt(kobold, body, 2, 40, 27). fig_pt(kobold, body, 3, 38.5, 35).
+    fig_pt(kobold, body, 4, 37, 40). fig_pt(kobold, body, 5, 27, 40). fig_pt(kobold, body, 6, 25, 35). fig_pt(kobold, body, 7, 23.5, 27).
+fig_part(kobold, belly_1, 110, cut). fig_line(kobold, belly_1, 0.45). fig_pt(kobold, belly_1, 0, 27.5, 28.5). fig_pt(kobold, belly_1, 1, 31.5, 29.6). fig_pt(kobold, belly_1, 2, 36, 28.5).
+fig_part(kobold, belly_2, 120, cut). fig_line(kobold, belly_2, 0.45). fig_pt(kobold, belly_2, 0, 27.8, 31.8). fig_pt(kobold, belly_2, 1, 31.5, 32.9). fig_pt(kobold, belly_2, 2, 35.6, 31.8).
+fig_part(kobold, belly_3, 130, cut). fig_line(kobold, belly_3, 0.45). fig_pt(kobold, belly_3, 0, 28.2, 35). fig_pt(kobold, belly_3, 1, 31.5, 36). fig_pt(kobold, belly_3, 2, 35.2, 35).
+fig_part(kobold, chest_scale, 140, cut). fig_line(kobold, chest_scale, 0.45). fig_pt(kobold, chest_scale, 0, 31.5, 22.5). fig_pt(kobold, chest_scale, 1, 31.5, 26).
+fig_part(kobold, belt, 150, fill). fig_round(kobold, belt, 1).
+    fig_pt(kobold, belt, 0, 25.8, 37.2). fig_pt(kobold, belt, 1, 37.4, 37.2). fig_pt(kobold, belt, 2, 37, 40.4). fig_pt(kobold, belt, 3, 26.2, 40.4).
+fig_part(kobold, buckle, 160, cut). fig_round(kobold, buckle, 1).
+    fig_pt(kobold, buckle, 0, 30.2, 37.8). fig_pt(kobold, buckle, 1, 32.8, 37.8). fig_pt(kobold, buckle, 2, 32.8, 39.8). fig_pt(kobold, buckle, 3, 30.2, 39.8).
+fig_part(kobold, loincloth, 170, fill).
+    fig_pt(kobold, loincloth, 0, 28.2, 41.4). fig_pt(kobold, loincloth, 1, 35, 41.4). fig_pt(kobold, loincloth, 2, 35.8, 48).
+    fig_pt(kobold, loincloth, 3, 34, 46.2). fig_pt(kobold, loincloth, 4, 32.6, 50). fig_pt(kobold, loincloth, 5, 31, 46.4).
+    fig_pt(kobold, loincloth, 6, 29.2, 48.6). fig_pt(kobold, loincloth, 7, 27.8, 46).
+% the legs, bent back as a lizard's: a thick thigh forward, the shank back to a long clawed foot
+fig_part(kobold, thigh_l, 200, fill). fig_limb(kobold, thigh_l, 27.5, 41, 22, 48, 3.4, 2.5, 0.5).
+fig_part(kobold, shank_l, 210, join). fig_limb(kobold, shank_l, 22, 48, 24, 56.5, 2.4, 1.6, 0).
+fig_part(kobold, foot_l, 220, join). fig_round(kobold, foot_l, 1).
+    fig_pt(kobold, foot_l, 0, 21.5, 56.5). fig_pt(kobold, foot_l, 1, 25.6, 55.8). fig_pt(kobold, foot_l, 2, 26.2, 59.6).
+    fig_pt(kobold, foot_l, 3, 24.4, 63.2). fig_pt(kobold, foot_l, 4, 14.4, 63.4). fig_pt(kobold, foot_l, 5, 15.6, 60.6).
+fig_part(kobold, toes_l_1, 230, cut). fig_line(kobold, toes_l_1, 0.45). fig_pt(kobold, toes_l_1, 0, 18.8, 61.2). fig_pt(kobold, toes_l_1, 1, 17.6, 63.8).
+fig_part(kobold, toes_l_2, 240, cut). fig_line(kobold, toes_l_2, 0.45). fig_pt(kobold, toes_l_2, 0, 22, 61.2). fig_pt(kobold, toes_l_2, 1, 21.4, 63.8).
+fig_part(kobold, knee_l, 250, cut). fig_line(kobold, knee_l, 0.45). fig_pt(kobold, knee_l, 0, 21, 45.6). fig_pt(kobold, knee_l, 1, 24, 47.4).
+fig_part(kobold, thigh_r, 260, fill). fig_limb(kobold, thigh_r, 35.5, 41, 41, 48, 3.4, 2.5, 0.5).
+fig_part(kobold, shank_r, 270, join). fig_limb(kobold, shank_r, 41, 48, 39, 56.5, 2.4, 1.6, 0).
+fig_part(kobold, foot_r, 280, join). fig_round(kobold, foot_r, 1).
+    fig_pt(kobold, foot_r, 0, 41.5, 56.5). fig_pt(kobold, foot_r, 1, 37.4, 55.8). fig_pt(kobold, foot_r, 2, 36.8, 59.6).
+    fig_pt(kobold, foot_r, 3, 38.6, 63.2). fig_pt(kobold, foot_r, 4, 48.6, 63.4). fig_pt(kobold, foot_r, 5, 47.4, 60.6).
+fig_part(kobold, toes_r_1, 290, cut). fig_line(kobold, toes_r_1, 0.45). fig_pt(kobold, toes_r_1, 0, 44.2, 61.2). fig_pt(kobold, toes_r_1, 1, 45.4, 63.8).
+fig_part(kobold, toes_r_2, 300, cut). fig_line(kobold, toes_r_2, 0.45). fig_pt(kobold, toes_r_2, 0, 41, 61.2). fig_pt(kobold, toes_r_2, 1, 41.6, 63.8).
+fig_part(kobold, knee_r, 310, cut). fig_line(kobold, knee_r, 0.45). fig_pt(kobold, knee_r, 0, 42, 45.6). fig_pt(kobold, knee_r, 1, 39, 47.4).
+% the head: a lizard's, thrust forward and to the right on a short neck; horns swept back from the brow
+fig_part(kobold, neck, 400, join). fig_limb(kobold, neck, 31.5, 22, 32.5, 17, 3, 2.6, 0).
+fig_part(kobold, head, 410, fill). fig_round(kobold, head, 2).
+    fig_pt(kobold, head, 0, 25, 11). fig_pt(kobold, head, 1, 27, 6.5). fig_pt(kobold, head, 2, 32, 4.6). fig_pt(kobold, head, 3, 37, 6).
+    fig_pt(kobold, head, 4, 41, 8). fig_pt(kobold, head, 5, 46.5, 9.4). fig_pt(kobold, head, 6, 48, 12). fig_pt(kobold, head, 7, 46.4, 14.6).
+    fig_pt(kobold, head, 8, 40, 16.4). fig_pt(kobold, head, 9, 35, 18.8). fig_pt(kobold, head, 10, 29, 18.4). fig_pt(kobold, head, 11, 25.4, 15.4).
+fig_part(kobold, horn_1, 420, join). fig_bend(kobold, horn_1, 29, 6.5, 25, 3.6, 20.5, 3.4, 1.5, 0.35).
+fig_part(kobold, horn_2, 430, join). fig_bend(kobold, horn_2, 34, 5.4, 32.4, 1.6, 27.6, 0.8, 1.4, 0.35).
+% the frill behind the jaw, apart (its gap), notched
+fig_part(kobold, frill, 440, fill).
+    fig_pt(kobold, frill, 0, 24.6, 9.4). fig_pt(kobold, frill, 1, 16, 7). fig_pt(kobold, frill, 2, 19, 10.6). fig_pt(kobold, frill, 3, 14.6, 12.6).
+    fig_pt(kobold, frill, 4, 19.6, 14). fig_pt(kobold, frill, 5, 17.4, 17). fig_pt(kobold, frill, 6, 24.4, 15.4).
+% the face: the scales of the brow, the eye a slanted slit under a heavy brow, the nostril
+fig_part(kobold, brow, 450, cut). fig_line(kobold, brow, 0.55). fig_pt(kobold, brow, 0, 35, 7.6). fig_pt(kobold, brow, 1, 38.4, 8.2). fig_pt(kobold, brow, 2, 41.4, 9.8).
+fig_part(kobold, eye, 460, cut). fig_line(kobold, eye, 1.1). fig_pt(kobold, eye, 0, 36.4, 9.8). fig_pt(kobold, eye, 1, 39.6, 11).
+fig_part(kobold, head_scale_1, 470, cut). fig_line(kobold, head_scale_1, 0.45). fig_pt(kobold, head_scale_1, 0, 28, 10). fig_pt(kobold, head_scale_1, 1, 31, 8.8).
+fig_part(kobold, head_scale_2, 480, cut). fig_line(kobold, head_scale_2, 0.45). fig_pt(kobold, head_scale_2, 0, 28, 13.6). fig_pt(kobold, head_scale_2, 1, 31.4, 12.6).
+fig_part(kobold, nostril, 490, cut). fig_oval(kobold, nostril, 46, 10.8, 0.6, 0.5).
+% the snarl: the jaws open, teeth bared in them
+fig_part(kobold, mouth, 500, cut). fig_round(kobold, mouth, 1).
+    fig_pt(kobold, mouth, 0, 35, 14). fig_pt(kobold, mouth, 1, 47.4, 12.6). fig_pt(kobold, mouth, 2, 45.2, 15.4). fig_pt(kobold, mouth, 3, 37.4, 16.2).
+fig_part(kobold, tooth_1, 510, join). fig_pt(kobold, tooth_1, 0, 38.6, 13.6). fig_pt(kobold, tooth_1, 1, 39.4, 15.6). fig_pt(kobold, tooth_1, 2, 40.2, 13.5).
+fig_part(kobold, tooth_2, 520, join). fig_pt(kobold, tooth_2, 0, 42, 13.2). fig_pt(kobold, tooth_2, 1, 42.7, 15). fig_pt(kobold, tooth_2, 2, 43.4, 13.1).
+fig_part(kobold, tooth_3, 530, join). fig_pt(kobold, tooth_3, 0, 40.8, 16). fig_pt(kobold, tooth_3, 1, 41.5, 14.4). fig_pt(kobold, tooth_3, 2, 42.2, 15.9).
+% the shield arm and the shield: a round-topped heater of planks, iron-banded, a boss; claws over its rim
+fig_part(kobold, arm_l, 600, fill). fig_limb(kobold, arm_l, 25, 23, 20, 30, 2.5, 2, 0.3).
+fig_part(kobold, shield, 610, fill). fig_round(kobold, shield, 2).
+    fig_pt(kobold, shield, 0, 6.5, 23). fig_pt(kobold, shield, 1, 21.5, 22.6). fig_pt(kobold, shield, 2, 22.4, 33). fig_pt(kobold, shield, 3, 19.6, 41).
+    fig_pt(kobold, shield, 4, 14.4, 46.4). fig_pt(kobold, shield, 5, 9.2, 41). fig_pt(kobold, shield, 6, 6.2, 33).
+fig_part(kobold, plank_1, 620, cut). fig_line(kobold, plank_1, 0.5). fig_pt(kobold, plank_1, 0, 11.2, 24.4). fig_pt(kobold, plank_1, 1, 11.4, 41).
+fig_part(kobold, plank_2, 630, cut). fig_line(kobold, plank_2, 0.5). fig_pt(kobold, plank_2, 0, 16.6, 24.2). fig_pt(kobold, plank_2, 1, 16.8, 42).
+fig_part(kobold, band, 640, cut). fig_line(kobold, band, 0.5). fig_pt(kobold, band, 0, 7.6, 27). fig_pt(kobold, band, 1, 21.2, 26.8).
+fig_part(kobold, boss, 650, fill). fig_oval(kobold, boss, 14, 33.4, 2.4, 2.4).
+fig_part(kobold, notch, 660, cut). fig_line(kobold, notch, 0.6). fig_pt(kobold, notch, 0, 6.4, 36). fig_pt(kobold, notch, 1, 8.6, 37.6).
+fig_part(kobold, hand_l, 670, fill). fig_oval(kobold, hand_l, 22.6, 31.4, 1.9, 2.3).
+fig_part(kobold, claws_l, 680, cut). fig_line(kobold, claws_l, 0.4). fig_pt(kobold, claws_l, 0, 21, 30.8). fig_pt(kobold, claws_l, 1, 23.4, 31).
+% the spear arm, a hide pauldron on its shoulder, the fist round the shaft
+fig_part(kobold, pauldron, 700, fill). fig_oval(kobold, pauldron, 39, 23, 3.4, 2.8).
+fig_part(kobold, pauldron_rivet, 710, cut). fig_oval(kobold, pauldron_rivet, 39.4, 22.4, 0.6, 0.6).
+fig_part(kobold, arm_r, 720, fill). fig_limb(kobold, arm_r, 40, 26, 44.5, 31, 2.3, 2, 0.3).
+fig_part(kobold, arm_r_fore, 730, join). fig_limb(kobold, arm_r_fore, 44.5, 31, 50.5, 28, 2, 1.6, 0).
+% the spear: upright, a leaf blade with a barb, a rib cut down it
+fig_part(kobold, shaft, 740, fill). fig_line(kobold, shaft, 1.2). fig_pt(kobold, shaft, 0, 52, 11). fig_pt(kobold, shaft, 1, 52, 62.5).
+fig_part(kobold, spearhead, 750, fill).
+    fig_pt(kobold, spearhead, 0, 52, 0.6). fig_pt(kobold, spearhead, 1, 54.4, 5.6). fig_pt(kobold, spearhead, 2, 53.4, 9.4). fig_pt(kobold, spearhead, 3, 55, 11.4).
+    fig_pt(kobold, spearhead, 4, 52.8, 10.6). fig_pt(kobold, spearhead, 5, 51.2, 10.6). fig_pt(kobold, spearhead, 6, 49.6, 5.6).
+fig_part(kobold, spear_rib, 760, cut). fig_line(kobold, spear_rib, 0.4). fig_pt(kobold, spear_rib, 0, 52, 3.2). fig_pt(kobold, spear_rib, 1, 52, 9).
+fig_part(kobold, fist_r, 770, fill). fig_oval(kobold, fist_r, 52, 27.6, 2.1, 2.5).
+fig_part(kobold, fingers_r, 780, cut). fig_line(kobold, fingers_r, 0.4). fig_pt(kobold, fingers_r, 0, 50.4, 27.6). fig_pt(kobold, fingers_r, 1, 53.6, 27.6).
+
+% ---------------------------------------------------------------- the kobold's poses
+% the wind-up: the spear brought down level, point to the right, the fist drawn back to its chest, the
+% butt jutting out behind the shield
+fig_like(kobold_coil, kobold).
+fig_drop(kobold_coil, I) :- kobold_spear(I).
+kobold_spear(arm_r). kobold_spear(arm_r_fore). kobold_spear(shaft). kobold_spear(spearhead). kobold_spear(spear_rib).
+kobold_spear(fist_r). kobold_spear(fingers_r).
+fig_part(kobold_coil, p_shaft, 590, fill). fig_line(kobold_coil, p_shaft, 1.2). fig_pt(kobold_coil, p_shaft, 0, 1, 31). fig_pt(kobold_coil, p_shaft, 1, 44, 29).
+fig_part(kobold_coil, p_spearhead, 595, fill).
+    fig_pt(kobold_coil, p_spearhead, 0, 54, 29). fig_pt(kobold_coil, p_spearhead, 1, 49, 31.4). fig_pt(kobold_coil, p_spearhead, 2, 44.6, 30.6). fig_pt(kobold_coil, p_spearhead, 3, 42.6, 32.6).
+    fig_pt(kobold_coil, p_spearhead, 4, 43.6, 30). fig_pt(kobold_coil, p_spearhead, 5, 43.6, 28.4). fig_pt(kobold_coil, p_spearhead, 6, 49, 26.6).
+fig_part(kobold_coil, p_spear_rib, 596, cut). fig_line(kobold_coil, p_spear_rib, 0.4). fig_pt(kobold_coil, p_spear_rib, 0, 51.4, 28.9). fig_pt(kobold_coil, p_spear_rib, 1, 45.6, 29.2).
+fig_part(kobold_coil, p_arm_r, 720, fill). fig_limb(kobold_coil, p_arm_r, 40, 25.5, 43.6, 32.6, 2.3, 2, 0.3).
+fig_part(kobold_coil, p_arm_r_fore, 730, join). fig_limb(kobold_coil, p_arm_r_fore, 43.6, 32.6, 37.6, 30.4, 2, 1.6, 0).
+fig_part(kobold_coil, p_fist_r, 770, fill). fig_oval(kobold_coil, p_fist_r, 36.4, 29.8, 2.3, 2.1).
+fig_part(kobold_coil, p_fingers_r, 780, cut). fig_line(kobold_coil, p_fingers_r, 0.4). fig_pt(kobold_coil, p_fingers_r, 0, 36, 28). fig_pt(kobold_coil, p_fingers_r, 1, 36.2, 31.6).
+
+% the thrust: the arm flung straight out, the spear its full length to the right, the near leg
+% lunging after it; speed lines along the shaft
+fig_like(kobold_strike, kobold).
+fig_drop(kobold_strike, I) :- kobold_spear(I).
+fig_drop(kobold_strike, I) :- kobold_leg_r(I).
+kobold_leg_r(thigh_r). kobold_leg_r(shank_r). kobold_leg_r(foot_r). kobold_leg_r(toes_r_1). kobold_leg_r(toes_r_2). kobold_leg_r(knee_r).
+fig_part(kobold_strike, p_arm_r, 720, fill). fig_limb(kobold_strike, p_arm_r, 39.6, 25, 45.4, 28.4, 2.3, 2, 0.3).
+fig_part(kobold_strike, p_arm_r_fore, 730, join). fig_limb(kobold_strike, p_arm_r_fore, 45.4, 28.4, 49, 29.4, 2, 1.6, 0).
+fig_part(kobold_strike, p_shaft, 740, fill). fig_line(kobold_strike, p_shaft, 1.2). fig_pt(kobold_strike, p_shaft, 0, 40, 29.6). fig_pt(kobold_strike, p_shaft, 1, 55.6, 29.2).
+fig_part(kobold_strike, p_spearhead, 750, fill).
+    fig_pt(kobold_strike, p_spearhead, 0, 63.8, 29). fig_pt(kobold_strike, p_spearhead, 1, 58.8, 31.4). fig_pt(kobold_strike, p_spearhead, 2, 55, 30.6). fig_pt(kobold_strike, p_spearhead, 3, 53, 32.6).
+    fig_pt(kobold_strike, p_spearhead, 4, 54, 30). fig_pt(kobold_strike, p_spearhead, 5, 54, 28.4). fig_pt(kobold_strike, p_spearhead, 6, 58.8, 26.6).
+fig_part(kobold_strike, p_spear_rib, 760, cut). fig_line(kobold_strike, p_spear_rib, 0.4). fig_pt(kobold_strike, p_spear_rib, 0, 61.2, 28.9). fig_pt(kobold_strike, p_spear_rib, 1, 56, 29.1).
+fig_part(kobold_strike, p_fist_r, 770, fill). fig_oval(kobold_strike, p_fist_r, 50.4, 29.4, 2.3, 2.1).
+fig_part(kobold_strike, p_fingers_r, 780, cut). fig_line(kobold_strike, p_fingers_r, 0.4). fig_pt(kobold_strike, p_fingers_r, 0, 50, 27.6). fig_pt(kobold_strike, p_fingers_r, 1, 50.2, 31.2).
+fig_part(kobold_strike, p_speed_1, 790, fill). fig_line(kobold_strike, p_speed_1, 0.5). fig_pt(kobold_strike, p_speed_1, 0, 46, 24.4). fig_pt(kobold_strike, p_speed_1, 1, 56, 24.4).
+fig_part(kobold_strike, p_speed_2, 795, fill). fig_line(kobold_strike, p_speed_2, 0.5). fig_pt(kobold_strike, p_speed_2, 0, 52, 34.4). fig_pt(kobold_strike, p_speed_2, 1, 60, 34.4).
+fig_part(kobold_strike, p_speed_3, 797, fill). fig_line(kobold_strike, p_speed_3, 0.5). fig_pt(kobold_strike, p_speed_3, 0, 47, 36.6). fig_pt(kobold_strike, p_speed_3, 1, 53, 36.6).
+fig_part(kobold_strike, p_thigh_r, 260, fill). fig_limb(kobold_strike, p_thigh_r, 35.5, 41, 44, 45.6, 3.4, 2.5, 0.5).
+fig_part(kobold_strike, p_shank_r, 270, join). fig_limb(kobold_strike, p_shank_r, 44, 45.6, 46, 56, 2.4, 1.6, 0).
+fig_part(kobold_strike, p_foot_r, 280, join). fig_round(kobold_strike, p_foot_r, 1).
+    fig_pt(kobold_strike, p_foot_r, 0, 44, 56). fig_pt(kobold_strike, p_foot_r, 1, 48, 55.4). fig_pt(kobold_strike, p_foot_r, 2, 50, 59.6).
+    fig_pt(kobold_strike, p_foot_r, 3, 57.6, 61). fig_pt(kobold_strike, p_foot_r, 4, 57.2, 63.4). fig_pt(kobold_strike, p_foot_r, 5, 44.8, 63.4).
+fig_part(kobold_strike, p_toes_r, 290, cut). fig_line(kobold_strike, p_toes_r, 0.45). fig_pt(kobold_strike, p_toes_r, 0, 52.4, 61.4). fig_pt(kobold_strike, p_toes_r, 1, 53.4, 63.8).
+
+% a step: the left foot lifted, its knee up and the tail swung the other way; the rest stands as it is
+fig_like(kobold_step, kobold).
+fig_drop(kobold_step, I) :- kobold_leg_l(I).
+fig_drop(kobold_step, tail). fig_drop(kobold_step, tail_tip). fig_drop(kobold_step, tail_scale_1). fig_drop(kobold_step, tail_scale_2).
+kobold_leg_l(thigh_l). kobold_leg_l(shank_l). kobold_leg_l(foot_l). kobold_leg_l(toes_l_1). kobold_leg_l(toes_l_2). kobold_leg_l(knee_l).
+fig_part(kobold_step, p_tail, 10, fill). fig_bend(kobold_step, p_tail, 28, 44, 13, 44, 6, 50, 2.4, 1.4).
+fig_part(kobold_step, p_tail_tip, 20, join). fig_bend(kobold_step, p_tail_tip, 6, 50, 1.5, 55, 4, 59.5, 1.4, 0.35).
+fig_part(kobold_step, p_thigh_l, 200, fill). fig_limb(kobold_step, p_thigh_l, 27.5, 41, 21, 45.6, 3.4, 2.5, 0.5).
+fig_part(kobold_step, p_shank_l, 210, join). fig_limb(kobold_step, p_shank_l, 21, 45.6, 22.4, 53.4, 2.4, 1.6, 0).
+fig_part(kobold_step, p_foot_l, 220, join). fig_round(kobold_step, p_foot_l, 1).
+    fig_pt(kobold_step, p_foot_l, 0, 20, 53.4). fig_pt(kobold_step, p_foot_l, 1, 24, 52.8). fig_pt(kobold_step, p_foot_l, 2, 24.4, 56.4).
+    fig_pt(kobold_step, p_foot_l, 3, 22.2, 59.2). fig_pt(kobold_step, p_foot_l, 4, 13.6, 58.4). fig_pt(kobold_step, p_foot_l, 5, 15.4, 56).
+fig_part(kobold_step, p_toes_l, 230, cut). fig_line(kobold_step, p_toes_l, 0.45). fig_pt(kobold_step, p_toes_l, 0, 18.4, 57.2). fig_pt(kobold_step, p_toes_l, 1, 17.4, 59.6).

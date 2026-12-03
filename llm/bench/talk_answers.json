@@ -1,0 +1,3030 @@
+{
+"8.0.0": [
+"move: greet\nsay: Oh hello, hello! Come in, come in, and mind the wobbly shelves!",
+"move: greet\nsay: Welcome, welcome, dearie! How lovely to have a visitor today!"
+],
+"8.0.1": [
+"move: wares\nsay: Oh, let me see! Tins of honey drops, vials of sleep elixir, pots of salve and bottles of tonic!",
+"move: wares\nsay: I've got honey drops, sleep elixir, salve and tonic, dearie - all gentle as a hug!"
+],
+"8.0.2": [
+"move: quote(tonic, 1, 8)\nsay: A bottle of tonic is 8 gold, dearie!",
+"move: quote(tonic, 1, 8)\nsay: Ooh, the tonic! That's eight gold a bottle."
+],
+"8.0.3": [
+"move: quote(tonic, 2, 16)\nsay: Two bottles of tonic, lovely! That makes 16 gold altogether.",
+"move: quote(tonic, 2, 16)\nsay: Two it is! Sixteen gold for the pair of tonic bottles, dearie."
+],
+"8.1.0": [
+"move: recommend(drops)\nsay: Honey drops, of course! A tin of honey drops is just 2 gold and ever so soothing.",
+"move: recommend(tonic)\nsay: Oh, a bottle of my tonic might do the trick, dearie! It's 8 gold a bottle."
+],
+"8.1.1": [
+"move: quote(drops, 3, 6)\nsay: Three tins of honey drops? That's 6 gold, dearie!",
+"move: quote(drops, 3, 6)\nsay: Oh, easy sums for once! Three tins of drops come to six gold."
+],
+"8.1.2": [
+"move: last_word(drops, 3, 6)\nsay: Oh, I'd love to, but 6 gold is the very lowest I can go for three tins of honey drops!",
+"move: refuse(too_low)\nsay: Oh dear, that's a little below what I can take for the honey drops, I'm afraid!"
+],
+"8.1.3": [
+"move: no_offer\nsay: Deal? Oh my, I haven't offered you anything yet, silly me! What would you like?",
+"move: no_offer\nsay: Goodness, we haven't settled on anything yet! Tell me what you fancy, dearie."
+],
+"8.2.0": [
+"move: tell(cauldron)\nsay: That's Bertha, my big cauldron! She's bubbled away since my great-aunt Ottilie lit her fire sixty years ago.",
+"move: tell(cauldron)\nsay: Oh, meet Bertha! My great-aunt Ottilie lit her fire sixty years ago and she's been bubbling ever since."
+],
+"8.2.1": [
+"move: tell(apprentice)\nsay: Yes, that's Pip! Pip once turned the shop cat blue for a whole week - and the cat rather liked it!",
+"move: tell(apprentice)\nsay: That's my apprentice Pip! Pip turned our shop cat blue for a week once, and the cat was quite pleased about it."
+],
+"8.2.2": [
+"move: talk\nsay: Oh, you are a sweetheart! That's made my whole day sparkle!",
+"move: talk\nsay: Aww, thank you! It's crooked and cluttered, but I do love it so."
+],
+"8.3.0": [
+"move: refuse(not_sold)\nsay: Oh, I'm afraid I don't sell those, dearie - just my gentle remedies!",
+"move: refuse(not_sold)\nsay: Oh no, nothing like that here, sorry! I only sell what's on my shelves."
+],
+"8.3.1": [
+"move: name\nsay: I'm Mirabel Fennick, alchemist of Highcrest! Lovely to meet you!",
+"move: name\nsay: Oh, silly me, I never said! Mirabel Fennick, at your service."
+],
+"8.3.2": [
+"move: farewell\nsay: Bye bye, dearie! Do pop back soon!",
+"move: farewell\nsay: Lovely to meet you too! Off you go, and take care!"
+],
+"8.4.0": [
+"move: quote(elixir, 1, 19)\nsay: One vial of sleep elixir - that's 19 gold, dearie!",
+"move: quote(elixir, 1, 19)\nsay: Ooh, the sleep elixir! Nineteen gold for a vial."
+],
+"8.4.1": [
+"move: afford(drops, 6, 12)\nsay: Oh, don't fret! For 12 gold you could have six tins of honey drops.",
+"move: afford(tonic, 1, 8)\nsay: Never mind, dearie! A bottle of tonic is just 8 gold, if that suits?"
+],
+"8.4.2": [
+"move: refuse(credit)\nsay: Oh, I'm sorry, dearie, but I can't do credit - it's coins on the counter, I'm afraid.",
+"move: refuse(credit)\nsay: I wish I could, truly, but I don't give credit. Payment today only, sweetheart."
+],
+"8.4.3": [
+"move: let_go\nsay: That's quite all right, dearie! Do come back whenever you like.",
+"move: let_go\nsay: No harm at all! Maybe another day, then."
+],
+"8.5.0": [
+"move: tell(self)\nsay: I'm Mirabel Fennick, alchemist of Highcrest! I brew remedies for coughs, scrapes and sleepless nights.",
+"move: tell(self)\nsay: Oh, I just love brewing remedies for coughs and scrapes! Only one of my cauldrons has ever exploded. Well, two."
+],
+"8.5.1": [
+"move: tell(owl)\nsay: That's Quill! Quill keeps watch over my shelves at night and hoots twice if a bottle is out of place.",
+"move: tell(owl)\nsay: Yes, that's my Quill! If a bottle is out of place at night, Quill hoots twice to tell me."
+],
+"8.5.2": [
+"move: no_idea(other)\nsay: Oh, I haven't the faintest idea about that, I'm afraid!",
+"move: no_idea(other)\nsay: Goodness, I couldn't tell you a thing about that, dearie!"
+],
+"8.6.0": [
+"move: refuse(rude)\nsay: Oh dear, there's no need to be unkind. I do my very best for everyone.",
+"move: talk\nsay: Oh no, still sneezing? I'm so sorry to hear it, dearie. I do hope they feel better soon."
+],
+"8.6.1": [
+"move: talk\nsay: Oh, good things take time and care, dearie, and I put lots of both into my salve!",
+"move: talk\nsay: I know, I know! Each pot of salve gets all my love and attention, you see."
+],
+"8.6.2": [
+"move: quote(salve, 1, 6)\nsay: One pot of salve, coming up! That's 6 gold, dearie.",
+"move: quote(salve, 1, 6)\nsay: Lovely! Six gold for a pot of salve."
+],
+"8.7.0": [
+"move: talk\nsay: Oh, isn't it just glorious? It makes me want to skip about!",
+"move: talk\nsay: It really is! Sunshine always puts an extra bubble in my day."
+],
+"8.7.1": [
+"move: tell(herbs)\nsay: I pick my mint and feverfew at dawn on Highcrest Hill, when the dew makes them extra cheerful!",
+"move: tell(herbs)\nsay: Up on Highcrest Hill, at dawn! The dew makes my mint and feverfew so cheerful."
+],
+"8.7.2": [
+"move: talk\nsay: Oh, a fellow gardener! How wonderful - we must swap tips one day!",
+"move: talk\nsay: How lovely! Gardeners are my favourite sort of people, dearie."
+],
+"8.8.0": [
+"move: quote(salve, 1, 5)\nsay: A pot of salve is 5 gold, dearie!",
+"move: quote(salve, 1, 5)\nsay: Ooh, the salve! Five gold a pot."
+],
+"8.8.1": [
+"move: discount(salve, 1, 4)\nsay: Oh, go on then! You can have the pot of salve for 4 gold.",
+"move: discount(salve, 1, 4)\nsay: For you, dearie, four gold for the salve. Just don't tell anyone!"
+],
+"8.8.2": [
+"move: talk\nsay: That's perfectly all right, dearie! Just let me know if anything catches your eye.",
+"move: talk\nsay: Oh, no trouble at all! Have a little browse anyway, if you like."
+],
+"8.9.0": [
+"move: talk\nsay: Oh, sweetheart, it's all right to feel scared. You're braver than you think!",
+"move: talk\nsay: Oh dear, come here! Take a deep breath - being a little frightened is perfectly normal."
+],
+"8.9.1": [
+"move: talk\nsay: I couldn't say, I'm afraid, dearie! But do be careful and keep your spirits up.",
+"move: talk\nsay: Oh, I wish I knew! I'm no expert on such things, but I'll be thinking of you."
+],
+"8.9.2": [
+"move: tell(castle)\nsay: She does! The Queen of Highcrest buys my honey drops for her singing voice - three tins every spring!",
+"move: tell(castle)\nsay: Oh yes! Every spring the Queen of Highcrest takes three tins of my honey drops for her singing voice."
+],
+"11.0.0": [
+"move: greet\nsay: Mornin'... welcome to the stables.",
+"move: greet\nsay: Ah... mornin' to you. Come in, take your time."
+],
+"11.0.1": [
+"move: quote(pony, 1, 9)\nsay: A pony for the day... that'll be 9 gold.",
+"move: quote(pony, 1, 9)\nsay: Mm, one pony for the day is nine gold, friend."
+],
+"11.0.2": [
+"move: tell(roads)\nsay: My ponies know the way to Highcrest without being told... about half a day at a gentle trot.",
+"move: tell(roads)\nsay: About half a day at a gentle trot. Cross the old bridge, nine arches, and the ponies know the rest."
+],
+"11.1.0": [
+"move: quote(cart, 1, 14)\nsay: A pony cart for the day... that's 14 gold.",
+"move: quote(cart, 1, 14)\nsay: Mm... fourteen gold for a cart, for the day."
+],
+"11.1.1": [
+"move: counter(cart, 1, 12)\nsay: Mm... ten's too few. I could do the cart for 12 gold.",
+"move: refuse(too_low)\nsay: Ah... that's a bit below what I can take for a cart, I'm afraid."
+],
+"11.1.2": [
+"move: agree(cart, 1, 12)\nsay: Mm... all right. Twelve gold for the cart.",
+"move: agree(cart, 1, 12)\nsay: Go on, then... 12 gold for the pony cart."
+],
+"11.1.3": [
+"move: sold(cart, 1, 12)\nsay: Thank you kindly... that's 12 gold, and the cart's yours for the day.",
+"move: sold(cart, 1, 12)\nsay: Lovely... twelve gold, ta. I'll hitch up the cart for you."
+],
+"11.2.0": [
+"move: recommend(pony)\nsay: Mm... all my ponies are gentle souls. A pony for the day is 9 gold.",
+"move: recommend(carrots)\nsay: Bring a bunch of carrots, just 1 gold... any pony'll be gentle as a lamb for those."
+],
+"11.2.1": [
+"move: tell(buttercup)\nsay: Buttercup's my oldest pony... twenty-two this spring, and she still won't walk past a puddle.",
+"move: tell(buttercup)\nsay: Ah, Buttercup... she won't walk past a puddle, even at twenty-two. Oldest pony I've got."
+],
+"11.2.2": [
+"move: quote(pony, 2, 18)\nsay: Two ponies for the day... that comes to 18 gold.",
+"move: quote(pony, 2, 18)\nsay: Mm, two ponies, then. Eighteen gold."
+],
+"11.3.0": [
+"move: talk\nsay: Mm... mostly. Suits me fine, and the ponies too.",
+"move: talk\nsay: Aye... sleepy's how we like it. Makes for good naps."
+],
+"11.3.1": [
+"move: tell(self)\nsay: I'm Hobb Thistlewood, of Mossbridge Stables... I rent ponies to folk who'd rather not walk.",
+"move: tell(self)\nsay: Mm... long enough. Ponies are better company than most, if you ask me."
+],
+"11.3.2": [
+"move: tell(races)\nsay: There's a pony race at the Midsummer Fair... nobody's ever beaten little Pepper. Quick as a sneeze, she is.",
+"move: tell(races)\nsay: Ah, the Midsummer Fair has a pony race. Little Pepper always wins... quick as a sneeze."
+],
+"11.4.0": [
+"move: quote(oats, 1, 2)\nsay: A sack of oats... that's 2 gold.",
+"move: quote(oats, 1, 2)\nsay: Mm, oats for your pony. Two gold a sack."
+],
+"11.4.1": [
+"move: quote(oats, 3, 6)\nsay: Three sacks of oats... that'll be 6 gold.",
+"move: quote(oats, 3, 6)\nsay: Mm... six gold for three sacks of oats."
+],
+"11.4.2": [
+"move: afford(oats, 2, 4)\nsay: Mm, no trouble... for 4 gold you can have two sacks of oats.",
+"move: afford(carrots, 4, 4)\nsay: Ah well... four gold gets you four bunches of carrots."
+],
+"11.4.3": [
+"move: refuse(credit)\nsay: Sorry, friend... I don't give credit. Coin on the day, I'm afraid.",
+"move: refuse(credit)\nsay: Mm... wish I could, but no credit here. Pay today, or not at all."
+],
+"11.5.0": [
+"move: refuse(rude)\nsay: Mm... no need for that, friend. The ponies have feelings too.",
+"move: talk\nsay: Ha... well, ponies aren't known for smelling of roses."
+],
+"11.5.1": [
+"move: quote(carrots, 1, 1)\nsay: Aye... a bunch of carrots is 1 gold.",
+"move: quote(carrots, 1, 1)\nsay: That I do. One gold a bunch of carrots."
+],
+"11.5.2": [
+"move: sold(carrots, 1, 1)\nsay: There you go... one bunch of carrots, 1 gold. Thank you kindly.",
+"move: sold(carrots, 1, 1)\nsay: Ta very much... that's one gold, and the carrots are yours."
+],
+"11.6.0": [
+"move: refuse(not_sold)\nsay: Ha... no, I don't rent those, friend. Only what's in the stable.",
+"move: refuse(not_sold)\nsay: Mm... I'm afraid I don't have any of those here."
+],
+"11.6.1": [
+"move: tell(grandmother)\nsay: My granny started these stables with two ponies and a goat... the goat was in charge.",
+"move: tell(grandmother)\nsay: My granny did... two ponies and a goat, she began with. And the goat ran the place."
+],
+"11.6.2": [
+"move: farewell\nsay: Mm... and you, friend. Safe travels.",
+"move: farewell\nsay: Cheerio... come back any time."
+],
+"11.7.0": [
+"move: tell(weather)\nsay: Snow, I couldn't say... but ponies can tell when rain's coming. They all turn their backs to the west and sigh.",
+"move: tell(weather)\nsay: Mm, not sure about snow. But when rain's coming, the ponies turn their backs to the west and sigh."
+],
+"11.7.1": [
+"move: no_idea(other)\nsay: Mm... can't say I know a thing about that, friend.",
+"move: talk\nsay: Ah... I only know ponies, really. Couldn't help you there."
+],
+"11.7.2": [
+"move: talk\nsay: Mm... thank you kindly. They're patient with me too.",
+"move: talk\nsay: Ah, that's nice of you to say... no rush with ponies, ever."
+],
+"11.8.0": [
+"move: quote(pony, 1, 9)\nsay: A pony for the day... that's 9 gold.",
+"move: quote(pony, 1, 9)\nsay: Mm... nine gold, for one pony for the day."
+],
+"11.8.1": [
+"move: let_go\nsay: No harm at all, friend... maybe another day.",
+"move: let_go\nsay: Mm, that's all right. Come back when you like."
+],
+"11.8.2": [
+"move: farewell\nsay: Mm... goodbye, friend. Mind how you go.",
+"move: farewell\nsay: Cheerio... come and see the ponies again."
+],
+"11.9.0": [
+"move: talk\nsay: Mm... that's kind of you. A little nap in the hay and I'll be right as rain.",
+"move: talk\nsay: Ah, thank you... I'm always a bit sleepy. The ponies don't mind."
+],
+"11.9.1": [
+"move: tell(hay)\nsay: Hay, mostly... I cut it in the low meadow every August. The ponies supervise, mostly by eating it.",
+"move: tell(hay)\nsay: Mm, good hay from the low meadow. I cut it every August, while the ponies help by munching it."
+],
+"11.9.2": [
+"move: talk\nsay: Mm... that's all right, friend. We'll go slow, and you can just pat a nose to start.",
+"move: talk\nsay: Ah, no shame in that... my ponies are gentle, and I'll stay right beside you."
+],
+"5.0.0": [
+"move: greet\nsay: Good morning, my dear! Come in out of the breeze.",
+"move: greet\nsay: Well, hello, sweetheart! Lovely to see your face this morning."
+],
+"5.0.1": [
+"move: wares\nsay: Bottles of blackberry, elderflower and rosehip cordial, love, and sampler boxes with a bit of each!",
+"move: wares\nsay: I've blackberry cordial, elderflower cordial, rosehip cordial, and my little sampler boxes, dear."
+],
+"5.0.2": [
+"move: quote(rosehip, 1, 6)\nsay: The rosehip cordial is 6 gold a bottle, my dear.",
+"move: quote(rosehip, 1, 6)\nsay: Ah, the rosehip! That's six gold for a bottle, love."
+],
+"5.0.3": [
+"move: sold(rosehip, 1, 6)\nsay: Lovely! That's 6 gold, and here's your bottle of rosehip cordial. Thank you, dear!",
+"move: sold(rosehip, 1, 6)\nsay: Thank you kindly, love - six gold, and the rosehip cordial's all yours."
+],
+"5.1.0": [
+"move: quote(blackberry, 2, 10)\nsay: Two bottles of blackberry cordial, love - that's 10 gold.",
+"move: quote(blackberry, 2, 10)\nsay: Of course, dear! Ten gold for the two blackberry bottles."
+],
+"5.1.1": [
+"move: agree(blackberry, 2, 8)\nsay: Oh, go on, my dear - 8 gold for the pair of blackberry bottles.",
+"move: counter(blackberry, 2, 9)\nsay: Hmm, could we meet at 9 gold for the two blackberry bottles, love?"
+],
+"5.1.2": [
+"move: sold(blackberry, 2, 8)\nsay: Thank you, love! That's 8 gold, and two bottles of blackberry cordial for you.",
+"move: sold(blackberry, 2, 8)\nsay: Wonderful, dear - eight gold, and here are your blackberry bottles. Enjoy them!"
+],
+"5.2.0": [
+"move: recommend(sampler)\nsay: A sampler box makes a lovely present, dear - a little of everything, for 12 gold.",
+"move: recommend(elderflower)\nsay: Elderflower cordial is ever so pretty for a present, love, and only 4 gold a bottle."
+],
+"5.2.1": [
+"move: quote(sampler, 1, 12)\nsay: The sampler box is 12 gold, my dear.",
+"move: quote(sampler, 1, 12)\nsay: That sampler box is twelve gold, love."
+],
+"5.2.2": [
+"move: let_go\nsay: That's quite all right, love. Maybe another time!",
+"move: let_go\nsay: No harm at all, my dear. Pop back whenever you like."
+],
+"5.3.0": [
+"move: tell(hedgerows)\nsay: From the hedgerows round Elderby, love! They stretch for six miles, and I know every bush that fruits early.",
+"move: tell(hedgerows)\nsay: The Elderby hedgerows, dear - six miles of them, and I know each bush that fruits early."
+],
+"5.3.1": [
+"move: tell(children)\nsay: They do! The village children help me pick every September, and I pay them in cordial and gooseberry tarts.",
+"move: tell(children)\nsay: Oh yes, every September the village children come picking with me, for cordial and gooseberry tarts."
+],
+"5.3.2": [
+"move: talk\nsay: Oh, bless you, dear! They're good to me too, the little ones.",
+"move: talk\nsay: Aw, that's sweet of you to say, love. They do keep my heart warm."
+],
+"5.4.0": [
+"move: tell(hedgehog)\nsay: It is! That's Mr Prickles - he lives under my back step and has a saucer of rosehip water every evening.",
+"move: tell(hedgehog)\nsay: Oh, that's Mr Prickles, love! He lives under my back step and gets rosehip water every evening."
+],
+"5.4.1": [
+"move: tell(hedgehog)\nsay: Rosehip water, dear! Mr Prickles has a saucer of it every evening under my back step.",
+"move: tell(hedgehog)\nsay: That's his rosehip water, love. Mr Prickles lives under my back step and laps up a saucer every evening."
+],
+"5.4.2": [
+"move: no_idea(other)\nsay: Oh, I'm afraid I don't know a thing about that, my dear.",
+"move: no_idea(other)\nsay: I couldn't tell you, love - that's not something I know about."
+],
+"5.5.0": [
+"move: afford(sampler, 1, 12)\nsay: Oh, for 12 gold you could have a whole sampler box, dear!",
+"move: afford(elderflower, 3, 12)\nsay: For twelve gold, love, you could have three bottles of elderflower cordial."
+],
+"5.5.1": [
+"move: quote(elderflower, 3, 12)\nsay: Three bottles of elderflower cordial - that's 12 gold, my dear.",
+"move: quote(elderflower, 3, 12)\nsay: Lovely choice, love! Twelve gold for three elderflower bottles."
+],
+"5.5.2": [
+"move: welcome\nsay: You're very welcome, love!",
+"move: welcome\nsay: Oh, my pleasure, dear. Enjoy every drop!"
+],
+"5.6.0": [
+"move: talk\nsay: Oh, the poor little lamb! Plenty of rest and cuddles, and I'm sure she'll be better soon.",
+"move: talk\nsay: Oh, love, it's hard when they're poorly. Keep her warm and cosy - you're doing your best."
+],
+"5.6.1": [
+"move: recommend(rosehip)\nsay: Rosehip cordial, love - warm and soothing. It's 6 gold a bottle.",
+"move: recommend(elderflower)\nsay: A little elderflower cordial in warm water is ever so gentle, dear. Just 4 gold a bottle."
+],
+"5.6.2": [
+"move: refuse(credit)\nsay: Oh, I'm sorry, love, but I can't give credit. It has to be paid on the day.",
+"move: refuse(credit)\nsay: I do wish I could, dear, but no credit, I'm afraid. Coins today only."
+],
+"5.7.0": [
+"move: refuse(rude)\nsay: Now, now, dear, there's no need for name-calling. I'm always happy to hear a kind word instead.",
+"move: talk\nsay: Oh, a touch sweet for you, is it? Everyone's tongue is different, love."
+],
+"5.7.1": [
+"move: quote(blackberry, 6, 36)\nsay: Six bottles of blackberry cordial would be 36 gold, my dear.",
+"move: quote(blackberry, 6, 36)\nsay: That's no trouble, love! Thirty-six gold for six bottles of blackberry."
+],
+"5.7.2": [
+"move: discount(blackberry, 6, 29)\nsay: For you, dear, I'll do the six blackberry bottles for 29 gold.",
+"move: discount(blackberry, 6, 24)\nsay: Oh, go on, love - 24 gold for all six bottles of blackberry cordial."
+],
+"5.8.0": [
+"move: talk\nsay: Oh, doesn't it just? It's my favourite smell in all the world.",
+"move: talk\nsay: That's music to my ears, love! Breathe it in, it's free."
+],
+"5.8.1": [
+"move: tell(autumn)\nsay: Oh, it is! Autumn is my busiest time - the kitchen smells of blackberries from dawn till supper.",
+"move: tell(autumn)\nsay: Autumn, dear, always! From dawn till supper my whole kitchen smells of blackberries."
+],
+"5.8.2": [
+"move: farewell\nsay: Bye bye, love! Take care of yourself.",
+"move: farewell\nsay: Goodbye, my dear! Come and see me again soon."
+],
+"5.9.0": [
+"move: tell(recipe)\nsay: It is! It belonged to my great-aunt Hester - there's a jam stain on every page and a pressed violet in the middle.",
+"move: tell(recipe)\nsay: That's great-aunt Hester's recipe book, love. A jam stain on every page, and a pressed violet right in the middle."
+],
+"5.9.1": [
+"move: tell(cellar)\nsay: Two hundred bottles, dear, all lined up like little soldiers in their party coats!",
+"move: tell(cellar)\nsay: I keep two hundred bottles down there, love - like little soldiers in party coats."
+],
+"5.9.2": [
+"move: talk\nsay: Oh, a baker! How lovely, dear - you must be a busy one too.",
+"move: talk\nsay: How wonderful, love! We fruit folk must stick together."
+],
+"23.0.0": [
+"move: quote(room, 1, 9)\nsay: A room for the night - oh, of course! That's 9 gold.",
+"move: quote(room, 1, 9)\nsay: Evening, evening! Nine gold for a night's lodging, if that suits."
+],
+"23.0.1": [
+"move: short(room, 1, 9)\nsay: Oh dear, oh dear - the room is 9 gold, and you've only got 3, I'm afraid.",
+"move: short(room, 1, 9)\nsay: I'm so sorry, but a night's lodging is nine gold, and that's more than you have."
+],
+"23.0.2": [
+"move: welcome\nsay: Oh, you're very welcome! Do sit by the fire and rest your feet.",
+"move: welcome\nsay: Not at all, not at all! Mind you get warm before you go."
+],
+"23.1.0": [
+"move: quote(stew, 1, 3)\nsay: A bowl of stew is 3 gold - nice and hot, I promise!",
+"move: quote(stew, 1, 3)\nsay: Three gold for a bowl of stew, friend."
+],
+"23.1.1": [
+"move: quote(milk, 1, 2)\nsay: A mug of spiced milk as well - that's 2 gold more.",
+"move: quote(milk, 1, 2)\nsay: Oh, lovely choice! The spiced milk is two gold a mug."
+],
+"23.1.2": [
+"move: talk\nsay: Oh, does it? Thank goodness - I fuss over it all day!",
+"move: talk\nsay: Oh, I'm so glad you think so! Make yourself at home, please."
+],
+"23.2.0": [
+"move: quote(breakfast, 1, 4)\nsay: A breakfast is 4 gold, friend.",
+"move: quote(breakfast, 1, 4)\nsay: Four gold for a breakfast - a good hearty one, too!"
+],
+"23.2.1": [
+"move: counter(breakfast, 1, 3)\nsay: Oh, two is too little, I'm afraid! Could we say 3 gold for the breakfast?",
+"move: refuse(too_low)\nsay: Oh dear, I'm sorry, but that's below what I can take for a breakfast."
+],
+"23.2.2": [
+"move: sold(breakfast, 1, 4)\nsay: Thank you kindly! That's 4 gold for the breakfast, and it'll be ready bright and early.",
+"move: sold(breakfast, 1, 4)\nsay: Wonderful, thank you! Four gold, and your breakfast is sorted."
+],
+"23.3.0": [
+"move: tell(roof)\nsay: Oh, the roof leaks over room four whenever the wind comes from the east. I keep a copper pot there and call it the room's music.",
+"move: tell(roof)\nsay: Only when the wind's from the east, over room four! I put a copper pot under it - the room's music, I call it."
+],
+"23.3.1": [
+"move: talk\nsay: Oh, it is, it is! But you're kind to say so, truly.",
+"move: talk\nsay: Bless you for asking. I fret, but we muddle through!"
+],
+"23.3.2": [
+"move: tell(cellar)\nsay: Apples, mostly! It stays cool even in high summer, and a cricket has lived among them for three years.",
+"move: tell(cellar)\nsay: My cellar stays cool even in high summer, so I keep apples there - and a cricket who's lived with them for three years."
+],
+"23.4.0": [
+"move: talk\nsay: Oh, I couldn't tell you, I'm afraid! But do take care, and come back safe.",
+"move: talk\nsay: Oh dear, I really don't know! I'll worry about you all the same, so please be careful."
+],
+"23.4.1": [
+"move: recommend(breakfast)\nsay: Oh, start with a good breakfast, please! Just 4 gold, and you'll ride all the better for it.",
+"move: recommend(stew)\nsay: A hot bowl of stew tonight, I'd say - only 3 gold, and it'll warm you through."
+],
+"23.4.2": [
+"move: quote(breakfast, 2, 8)\nsay: Two breakfasts for the morning - that's 8 gold.",
+"move: quote(breakfast, 2, 8)\nsay: Of course! Eight gold for the two breakfasts."
+],
+"23.5.0": [
+"move: tell(cook)\nsay: That's Big Ada! She makes her stew in a pot so large my two nephews could sit in it - not that I let them.",
+"move: tell(cook)\nsay: Our cook, Big Ada! Her stew pot's so big my two nephews could sit in it, though I'd never allow it."
+],
+"23.5.1": [
+"move: tell(pond)\nsay: It is! In winter it freezes and the whole village skates, even old Granfer Pim with his walking stick.",
+"move: tell(pond)\nsay: Oh yes, that's Brindlecombe's millpond! Come winter everyone skates on it, even old Granfer Pim and his walking stick."
+],
+"23.5.2": [
+"move: farewell\nsay: Night night! Sleep well, and mind the stairs!",
+"move: farewell\nsay: Goodnight, goodnight! Sweet dreams to you."
+],
+"23.6.0": [
+"move: tell(songs)\nsay: That's 'The Ox Who Wouldn't Hurry'! Folk sing it on Saturday nights till the rafters hum.",
+"move: tell(songs)\nsay: Oh, 'The Ox Who Wouldn't Hurry'! It has twenty verses, and nobody remembers the last one."
+],
+"23.6.1": [
+"move: no_idea(other)\nsay: Oh, I'm afraid I know nothing about that at all!",
+"move: no_idea(other)\nsay: Goodness, I couldn't tell you a thing about that, I'm sorry."
+],
+"23.6.2": [
+"move: farewell\nsay: Goodnight! Rest well, won't you?",
+"move: farewell\nsay: Oh, goodnight, goodnight! Mind the step on your way."
+],
+"23.7.0": [
+"move: refuse(rude)\nsay: Oh dear, there's no need for that. We do our very best to keep everyone cosy.",
+"move: talk\nsay: Oh, is there a draught? Let me fetch you a blanket, I'll fret otherwise!"
+],
+"23.7.1": [
+"move: talk\nsay: Oh, that's quite all right! Sit down, rest your feet, and you'll feel better soon.",
+"move: talk\nsay: No harm done, truly! A long road would make anyone grumpy."
+],
+"23.7.2": [
+"move: refuse(credit)\nsay: Oh, I'm so sorry, but I can't give credit - it must be paid tonight.",
+"move: refuse(credit)\nsay: I do hate to say no, but no credit, I'm afraid. Payment first, always."
+],
+"23.8.0": [
+"move: talk\nsay: A juggler! Oh, how exciting - just please don't juggle near the lamps!",
+"move: talk\nsay: Oh, how marvellous! I can barely keep hold of one mug, never mind juggling."
+],
+"23.8.1": [
+"move: name\nsay: Hollis Gage, keeper of The Patient Ox! At your service.",
+"move: name\nsay: Oh, I'm Hollis Gage, friend - this is my inn, The Patient Ox."
+],
+"23.8.2": [
+"move: tell(self)\nsay: I've run this inn for nineteen years, and I've worried about the roof for every one of them!",
+"move: tell(self)\nsay: Nineteen years now, as keeper of The Patient Ox - and nineteen years of fretting over that roof."
+],
+"23.8.3": [
+"move: talk\nsay: It is, isn't it? I keep waiting for something to go wrong!",
+"move: talk\nsay: Lovely and quiet, yes. A nice change for my poor nerves."
+],
+"23.9.0": [
+"move: quote(room, 1, 9)\nsay: A room is 9 gold for the night, friend.",
+"move: quote(room, 1, 9)\nsay: Nine gold for a night's lodging, if that suits you."
+],
+"23.9.1": [
+"move: afford(stew, 2, 6)\nsay: Oh, don't worry! For 6 gold you could have two bowls of stew.",
+"move: afford(breakfast, 1, 4)\nsay: Never mind, never mind - a breakfast is just 4 gold, if that helps?"
+],
+"23.9.3": [
+"move: let_go\nsay: Oh, that's quite all right! Maybe another time, then.",
+"move: let_go\nsay: No harm at all, friend. Do come back whenever you like."
+],
+"9.0.0": [
+"move: greet\nsay: Afternoon. Have a look around.",
+"move: greet\nsay: Hm. Afternoon, traveller. Gear's on the hooks."
+],
+"9.0.1": [
+"move: wares\nsay: Padded caps, travel cloaks, leather satchels and padded vests. All sturdy.",
+"move: wares\nsay: Caps, cloaks, satchels and vests. Built to last."
+],
+"9.0.2": [
+"move: refuse(not_sold)\nsay: Don't make those. Travel gear only.",
+"move: refuse(not_sold)\nsay: Not here. I make gear to keep folk dry, nothing sharp."
+],
+"9.0.3": [
+"move: talk\nsay: It's just how it is.",
+"move: talk\nsay: That's simply the way of it, friend."
+],
+"9.1.0": [
+"move: quote(cloak, 1, 11)\nsay: Eleven gold for a travel cloak.",
+"move: quote(cloak, 1, 11)\nsay: One cloak, 11 gold. Fair price."
+],
+"9.1.1": [
+"move: counter(cloak, 1, 10)\nsay: Too low. 10 gold for the cloak, and that's fair.",
+"move: agree(cloak, 1, 9)\nsay: Hm. Fine. 9 gold for the cloak."
+],
+"9.1.2": [
+"move: sold(cloak, 1, 11)\nsay: Done. 11 gold for the cloak. Thank you.",
+"move: sold(cloak, 1, 11)\nsay: Good. Eleven gold, and the cloak's yours. Thanks."
+],
+"9.2.0": [
+"move: quote(vest, 1, 17)\nsay: A padded vest is 17 gold.",
+"move: quote(vest, 1, 17)\nsay: Seventeen gold for one vest."
+],
+"9.2.1": [
+"move: afford(cap, 1, 6)\nsay: For six gold I can do a padded cap.",
+"move: afford(cap, 1, 6)\nsay: Six gold buys you a cap. Want it?"
+],
+"9.2.2": [
+"move: refuse(credit)\nsay: Sorry. No credit here, I'm afraid.",
+"move: refuse(credit)\nsay: I don't keep tabs, friend. Come back when you've the gold."
+],
+"9.2.3": [
+"move: farewell\nsay: Didn't mean to growl. Safe roads.",
+"move: farewell\nsay: Farewell. Stay dry."
+],
+"9.3.0": [
+"move: tell(dog)\nsay: That's Rivet, my old hound. Sleeps by the forge, only growls at mice.",
+"move: tell(dog)\nsay: Aye, Rivet. Old girl naps by the forge and growls at nothing but mice."
+],
+"9.3.1": [
+"move: tell(dog)\nsay: Rivet. My old hound. She sleeps by the forge and only growls at mice.",
+"move: tell(dog)\nsay: Her name's Rivet. Old hound, likes the forge, only growls at mice."
+],
+"9.3.2": [
+"move: name\nsay: Bram Ironside. I make gear that keeps travellers dry.",
+"move: name\nsay: Folk call me Bram. Bram Ironside."
+],
+"9.4.0": [
+"move: tell(crossroads)\nsay: Four roads: Highcrest, the sea, the hills and the old dungeon. My mother painted the signpost green.",
+"move: tell(crossroads)\nsay: Roads to Highcrest, the sea, the hills and the old dungeon meet here. Signpost's green - my mother's work."
+],
+"9.4.1": [
+"move: recommend(cloak)\nsay: A travel cloak. Keeps you dry on the road.",
+"move: recommend(satchel)\nsay: A leather satchel. Keeps your things dry. 8 gold."
+],
+"9.4.2": [
+"move: quote(satchel, 2, 16)\nsay: Two satchels, 16 gold.",
+"move: quote(satchel, 2, 16)\nsay: Sixteen gold for the pair of satchels."
+],
+"9.5.0": [
+"move: refuse(rude)\nsay: No need for that. I'm here if you want gear.",
+"move: talk\nsay: A bear, eh? Maybe. But a fair one."
+],
+"9.5.1": [
+"move: quote(cap, 1, 7)\nsay: Seven gold for a padded cap.",
+"move: quote(cap, 1, 7)\nsay: Cap's 7 gold."
+],
+"9.5.2": [
+"move: sold(cap, 1, 7)\nsay: Done. 7 gold for the cap. Thanks.",
+"move: sold(cap, 1, 7)\nsay: Seven gold. The cap's yours. Thank you."
+],
+"9.6.0": [
+"move: tell(father)\nsay: My father made armour for the castle guard. I wanted to make things that keep folk warm instead.",
+"move: tell(father)\nsay: Father made armour for the castle guard. Me, I'd rather keep folk warm."
+],
+"9.6.1": [
+"move: no_idea(other)\nsay: Know nothing of that.",
+"move: no_idea(other)\nsay: Can't help you there. Never heard of it."
+],
+"9.6.2": [
+"move: talk\nsay: Hm. Kind of you. I take care with it.",
+"move: talk\nsay: Thanks. Good stitching keeps the rain out."
+],
+"9.7.0": [
+"move: talk\nsay: Aye. Shake off by the door.",
+"move: talk\nsay: Aye, it is. Good weather for a cloak."
+],
+"9.7.1": [
+"move: tell(leather)\nsay: I oil every hide three times. One of my cloaks kept a shepherd dry through the whole Long Rain.",
+"move: tell(leather)\nsay: It does. Every hide oiled three times. A shepherd stayed dry in one of my cloaks all through the Long Rain."
+],
+"9.7.2": [
+"move: quote(cloak, 3, 33)\nsay: Three cloaks, 33 gold.",
+"move: quote(cloak, 3, 33)\nsay: 33 gold for three travel cloaks."
+],
+"9.7.3": [
+"move: let_go\nsay: No harm. Come back another day.",
+"move: let_go\nsay: Fair enough. Maybe later."
+],
+"9.8.0": [
+"move: talk\nsay: A courier, eh? Long roads. Keep dry.",
+"move: talk\nsay: Hard work, that. Mind the weather."
+],
+"9.8.1": [
+"move: afford(vest, 1, 16)\nsay: With 30 gold, a padded vest is yours for 16.",
+"move: afford(cloak, 2, 22)\nsay: 30 gold gets you two travel cloaks for 22."
+],
+"9.8.2": [
+"move: recommend(cloak)\nsay: A travel cloak. Keeps the cold off. 11 gold.",
+"move: recommend(vest)\nsay: A padded vest. Warmest thing I make."
+],
+"9.9.0": [
+"move: tell(crossroads)\nsay: Aye. Four roads meet here: Highcrest, the sea, the hills and the old dungeon.",
+"move: tell(crossroads)\nsay: It does. One of the four roads goes to the old dungeon. My mother painted the signpost green."
+],
+"9.9.1": [
+"move: talk\nsay: Can't say what's down there. But I can kit you out warm and dry.",
+"move: talk\nsay: Could not say. Stay safe, that's all."
+],
+"9.9.2": [
+"move: welcome\nsay: Welcome. Mind the rain.",
+"move: welcome\nsay: Any time."
+],
+"13.0.0": [
+"move: greet\nsay: Hello, hello! Welcome to my stall - seeds for every garden!",
+"move: greet\nsay: Good day to you! Come and have a look at my seeds!"
+],
+"13.0.1": [
+"move: wares\nsay: Bean seeds, giant pumpkin seeds, sunflower seeds and turnip seeds - all fresh!",
+"move: wares\nsay: Today I've got beans, giant pumpkins, sunflowers and turnips, all in handy packets!"
+],
+"13.0.2": [
+"move: quote(sunflower, 1, 3)\nsay: Sunflower seeds are 3 gold a packet. Lovely bright ones!",
+"move: quote(sunflower, 1, 3)\nsay: Just three gold for a packet of sunflower seeds!"
+],
+"13.0.3": [
+"move: quote(sunflower, 2, 6)\nsay: Two packets of sunflower seeds, that's 6 gold!",
+"move: quote(sunflower, 2, 6)\nsay: Six gold for two sunflower packets - grand choice!"
+],
+"13.1.0": [
+"move: recommend(beans)\nsay: Beans! Easiest thing to grow, and only 2 gold a packet.",
+"move: recommend(turnip)\nsay: Turnips, my friend! Hardy and forgiving, and just 1 gold a packet."
+],
+"13.1.1": [
+"move: quote(beans, 6, 12)\nsay: Six packets of bean seeds - that's 12 gold!",
+"move: quote(beans, 6, 12)\nsay: 12 gold for six bean packets. You'll have beans galore!"
+],
+"13.1.2": [
+"move: last_word(beans, 6, 12)\nsay: Ah, I can't go lower - 12 gold for the six bean packets is my best.",
+"move: refuse(too_low)\nsay: Oh dear, that's lower than I can go, I'm afraid!"
+],
+"13.2.0": [
+"move: tell(giant)\nsay: They are! Big Rosie weighed as much as four sheep and won the Greendale Fair two years running!",
+"move: tell(giant)\nsay: From my giant pumpkin, Big Rosie! Heavy as four sheep, and she won the Greendale Fair two years in a row!"
+],
+"13.2.1": [
+"move: quote(pumpkin, 1, 6)\nsay: A packet of giant pumpkin seeds is 6 gold!",
+"move: quote(pumpkin, 1, 6)\nsay: Six gold a packet for the pumpkin seeds - worth every coin!"
+],
+"13.2.2": [
+"move: counter(pumpkin, 1, 5)\nsay: Ooh, a bit low! I could do 5 gold for the pumpkin seeds - how's that?",
+"move: refuse(too_low)\nsay: Oh, that's under what I can take, I'm sorry!"
+],
+"13.2.3": [
+"move: short(pumpkin, 1, 5)\nsay: Oh dear, the pumpkin seeds are 5 gold, and you've only 3.",
+"move: short(pumpkin, 1, 5)\nsay: Ah, you're a little short, love - it's 5 gold for the pumpkin packet."
+],
+"13.3.0": [
+"move: refuse(not_sold)\nsay: Oh, I don't sell those - just seeds: beans, pumpkins, sunflowers and turnips!",
+"move: refuse(not_sold)\nsay: Sorry, not those! Only seed packets at my stall."
+],
+"13.3.1": [
+"move: quote(turnip, 1, 1)\nsay: Turnip seeds are just 1 gold a packet!",
+"move: quote(turnip, 1, 1)\nsay: One gold a packet for turnips - a real bargain!"
+],
+"13.3.2": [
+"move: quote(turnip, 3, 3)\nsay: Three packets of turnip seeds, 3 gold!",
+"move: quote(turnip, 3, 3)\nsay: That's 3 gold for three turnip packets!"
+],
+"13.4.0": [
+"move: tell(crows)\nsay: The Greendale crows are far too clever! My scarecrow, Sir Turnipton, has worn the same hat six years and they aren't fooled a bit.",
+"move: tell(crows)\nsay: Oh, I try! But the crows of Greendale are far too clever - Sir Turnipton and his six-year-old hat don't fool them at all."
+],
+"13.4.1": [
+"move: tell(worms)\nsay: Not bad at all! I call worms the little gardeners - there must be ten thousand under my cabbage patch.",
+"move: tell(worms)\nsay: Oh no, that's lovely! Worms are the little gardeners, I always say."
+],
+"13.4.2": [
+"move: talk\nsay: Ha! Not everything, but I do love a good garden!",
+"move: talk\nsay: Oh, you're too kind! I just can't stop talking about growing things."
+],
+"13.5.0": [
+"move: refuse(rude)\nsay: Now, now, no need for that. Kind words grow better than sharp ones!",
+"move: talk\nsay: Ha! Guilty as charged - I could talk the leaves off a tree!"
+],
+"13.5.1": [
+"move: quote(beans, 4, 8)\nsay: Four bean packets, that's 8 gold!",
+"move: quote(beans, 4, 8)\nsay: 8 gold for four packets of bean seeds."
+],
+"13.5.2": [
+"move: let_go\nsay: No harm at all! Come back any Saturday.",
+"move: let_go\nsay: That's quite all right - maybe another time!"
+],
+"13.6.0": [
+"move: tell(almanac)\nsay: I go by my almanac: beans at the first full moon of spring!",
+"move: tell(almanac)\nsay: Beans at the first full moon of spring, turnips when the swallows come back - so says my almanac!"
+],
+"13.6.1": [
+"move: talk\nsay: Ha, I couldn't tell you why - I just trust my almanac!",
+"move: talk\nsay: Oh, my almanac says so, and I'm happy to follow it!"
+],
+"13.6.2": [
+"move: talk\nsay: How lovely! Then you'll know a thing or two about seeds already.",
+"move: talk\nsay: Oh, wonderful! You'll know good soil when you see it."
+],
+"13.7.0": [
+"move: talk\nsay: Isn't it just! Perfect weather for browsing seeds.",
+"move: talk\nsay: Lovely, isn't it? Sunshine makes everyone want to plant something!"
+],
+"13.7.1": [
+"move: tell(market)\nsay: Every Saturday for 300 years! And my stall is always third from the fountain.",
+"move: tell(market)\nsay: The Greendale market has run for 300 years, every single Saturday!"
+],
+"13.7.2": [
+"move: tell(self)\nsay: I'm Pell Marrow, seed seller of Greendale! If it grows, I've got a packet of it - or I know someone who has.",
+"move: tell(self)\nsay: Pell Marrow, at your service! Third stall from the fountain every Saturday, rain or shine."
+],
+"13.8.0": [
+"move: talk\nsay: You've got 3 gold left, my dear!",
+"move: talk\nsay: Let me see - 3 gold, by my count!"
+],
+"13.8.1": [
+"move: refuse(credit)\nsay: Oh, I'm sorry, I can't do credit - coin on the day, I'm afraid.",
+"move: refuse(credit)\nsay: I wish I could, but no credit at my stall. Gold first, then seeds!"
+],
+"13.8.2": [
+"move: welcome\nsay: You're ever so welcome! Happy planting!",
+"move: welcome\nsay: My pleasure! Come back and tell me how they grow!"
+],
+"13.9.0": [
+"move: no_idea(other)\nsay: Oh, I couldn't say - I only know seeds and soil!",
+"move: no_idea(other)\nsay: No idea, I'm afraid! Ask me about gardens instead."
+],
+"13.9.1": [
+"move: tell(crows)\nsay: That's Sir Turnipton! Same hat for six years, and those clever Greendale crows aren't fooled one bit.",
+"move: tell(crows)\nsay: Sir Turnipton! Though the crows of Greendale are far too clever for him."
+],
+"13.9.2": [
+"move: farewell\nsay: See you then! Happy growing!",
+"move: farewell\nsay: Bye now - bring me news of your garden!"
+],
+"6.0.0": [
+"move: greet\nsay: Afternoon. What'll it be?",
+"move: greet\nsay: Aye, afternoon. Rope's this way."
+],
+"6.0.1": [
+"move: quote(rope, 1, 7)\nsay: Seven gold a coil.",
+"move: quote(rope, 1, 7)\nsay: A coil of rope is 7 gold."
+],
+"6.0.2": [
+"move: quote(rope, 4, 28)\nsay: Four coils, 28 gold.",
+"move: quote(rope, 4, 28)\nsay: 28 gold for four coils of rope."
+],
+"6.0.3": [
+"move: welcome\nsay: Aye. You're welcome.",
+"move: welcome\nsay: No trouble."
+],
+"6.1.0": [
+"move: quote(net, 1, 24)\nsay: A fishing net's 24 gold.",
+"move: quote(net, 1, 24)\nsay: 24 gold for a new net. Good and strong."
+],
+"6.1.1": [
+"move: counter(net, 1, 22)\nsay: Too low. 22 gold for the net, no less.",
+"move: agree(net, 1, 20)\nsay: Hm. Fine. 20 gold for the net."
+],
+"6.1.2": [
+"move: short(net, 1, 20)\nsay: The net's 20 gold, and you've no gold on you, friend.",
+"move: short(net, 1, 20)\nsay: You're short. It's 20 gold for the net."
+],
+"6.2.0": [
+"move: tell(ropewalk)\nsay: That's my ropewalk. Three hundred paces long - I walk it backwards all day twisting the strands.",
+"move: tell(ropewalk)\nsay: My ropewalk, three hundred paces. Walked it backwards so long I'm the only man in Windle who can't walk forwards straight."
+],
+"6.2.1": [
+"move: tell(ropewalk)\nsay: Aye, backwards, all day, twisting strands. Now I'm the only man in Windle who can't walk forwards in a straight line.",
+"move: tell(ropewalk)\nsay: All three hundred paces, backwards. That's how the strands get twisted."
+],
+"6.2.2": [
+"move: talk\nsay: That's simply how it's done.",
+"move: talk\nsay: Daft or not, it's how it is."
+],
+"6.3.0": [
+"move: tell(knots)\nsay: I know forty-one knots. The Windle Bowline's my favourite - my grandfather made it up to tie his rowboat fast in a gale.",
+"move: tell(knots)\nsay: Forty-one knots I know, and the Windle Bowline beats them all. My grandfather came up with it."
+],
+"6.3.1": [
+"move: recommend(ladder)\nsay: A rope ladder. Safer on the way down. 14 gold.",
+"move: recommend(rope)\nsay: A good coil of rope. Strong as they come, 7 gold."
+],
+"6.3.2": [
+"move: quote(ladder, 1, 14)\nsay: A rope ladder's 14 gold.",
+"move: quote(ladder, 1, 14)\nsay: Fourteen gold for the ladder."
+],
+"6.4.0": [
+"move: refuse(rude)\nsay: No need for that. Mind your tongue and we'll get on fine.",
+"move: talk\nsay: Barnacle, eh? Stuck to this quay long enough, I suppose."
+],
+"6.4.1": [
+"move: talk\nsay: Aye, busy enough.",
+"move: talk\nsay: Aye. Busy's good for a rope-maker."
+],
+"6.4.2": [
+"move: tell(quay)\nsay: Couldn't say who. But it's red and white stripes all the way up, like a stick of rock candy.",
+"move: tell(quay)\nsay: Don't know who painted it. Windle Quay's lighthouse - red and white stripes, top to bottom."
+],
+"6.5.0": [
+"move: refuse(credit)\nsay: No credit. Gold first, then the net.",
+"move: refuse(credit)\nsay: Sorry. I don't sell on credit, not to anyone."
+],
+"6.5.1": [
+"move: afford(twine, 2, 4)\nsay: For that, two balls of twine. 4 gold.",
+"move: afford(twine, 2, 4)\nsay: 4 gold gets you two balls of twine."
+],
+"6.5.2": [
+"move: sold(twine, 2, 4)\nsay: Done. Two balls of twine, 4 gold. Thanks.",
+"move: sold(twine, 2, 4)\nsay: 4 gold. Here's your twine. Thank you."
+],
+"6.6.0": [
+"move: talk\nsay: Aye. Loud as ever.",
+"move: talk\nsay: Noisy lot, they are."
+],
+"6.6.1": [
+"move: tell(gulls)\nsay: That's Admiral. One-eyed gull, sits on my roof every morning and shouts till I share my breakfast.",
+"move: tell(gulls)\nsay: Admiral, the one-eyed gull. Shouts at me from the roof every morning till I share my breakfast."
+],
+"6.6.2": [
+"move: no_idea(other)\nsay: Can't tell you that.",
+"move: talk\nsay: Where to find one? That I couldn't tell you."
+],
+"6.7.0": [
+"move: quote(ladder, 2, 28)\nsay: Two rope ladders, 28 gold.",
+"move: quote(ladder, 2, 28)\nsay: 28 gold for the pair of ladders."
+],
+"6.7.1": [
+"move: discount(ladder, 2, 25)\nsay: Hm. For you, 25 gold for the two ladders.",
+"move: discount(ladder, 2, 24)\nsay: Fine. 24 gold for both ladders. Best I'll do."
+],
+"6.7.2": [
+"move: talk\nsay: Suit yourself.",
+"move: talk\nsay: Fair enough. The rope'll be here."
+],
+"6.8.0": [
+"move: tell(father)\nsay: Aye. Father taught me the trade when I was ten. He's eighty now and still checks every coil I sell.",
+"move: tell(father)\nsay: He did, from when I was ten. Eighty now, and he still checks every coil."
+],
+"6.8.1": [
+"move: talk\nsay: A sailor, eh? Then he'd have known good rope.",
+"move: talk\nsay: Sounds a good man. I'd have liked to meet him."
+],
+"6.8.2": [
+"move: farewell\nsay: Good day. Fair winds.",
+"move: farewell\nsay: Aye. Safe home."
+],
+"6.9.0": [
+"move: tell(hemp)\nsay: Comes in bales from the farms up the Long River. I comb every bale by hand.",
+"move: tell(hemp)\nsay: Farms up the Long River send it in bales, and I comb each one by hand."
+],
+"6.9.1": [
+"move: tell(ships)\nsay: Aye. The Merry Gannet carries a full mile of my rope in her rigging.",
+"move: tell(ships)\nsay: True. A full mile of my rope in that big trader's rigging."
+],
+"6.9.2": [
+"move: talk\nsay: Hm. They say right.",
+"move: talk\nsay: Kind words. I twist it with care."
+],
+"2.0.0": [
+"move: wares\nsay: Um, cuckoo clocks, pocket watches and winding keys.",
+"move: wares\nsay: I make cuckoo clocks and pocket watches... and winding keys, too."
+],
+"2.0.1": [
+"move: quote(watch, 1, 26)\nsay: A pocket watch is, um, 26 gold.",
+"move: quote(watch, 1, 26)\nsay: That one's 26 gold. For one watch."
+],
+"2.0.2": [
+"move: counter(watch, 1, 24)\nsay: Um, could you do 24 gold for the watch?",
+"move: agree(watch, 1, 22)\nsay: Oh... all right. 22 gold for the pocket watch."
+],
+"2.0.3": [
+"move: short(watch, 1, 22)\nsay: Oh, um, the watch is 22 gold, and you've only 15. I'm sorry.",
+"move: short(watch, 1, 22)\nsay: I'm sorry, you're a little short - it's 22 gold for the watch."
+],
+"2.1.0": [
+"move: quote(key, 1, 2)\nsay: Yes, um, winding keys are 2 gold each.",
+"move: quote(key, 1, 2)\nsay: I do. Two gold for a key."
+],
+"2.1.1": [
+"move: quote(key, 3, 6)\nsay: Three winding keys, that's 6 gold.",
+"move: quote(key, 3, 6)\nsay: That would be 6 gold for three keys, please."
+],
+"2.2.0": [
+"move: tell(self)\nsay: I did, um. I'm Tibbet Quill - I took over the shop from Master Fenwick when his eyes got tired.",
+"move: tell(self)\nsay: Yes, I make clocks here in Ashwick. Master Fenwick had the shop before me."
+],
+"2.2.1": [
+"move: talk\nsay: Oh... thank you. That's very kind.",
+"move: talk\nsay: Um, thank you. I try my best."
+],
+"2.2.2": [
+"move: tell(fenwick)\nsay: Master Fenwick taught me for eleven years. He still visits on Thursdays to check my gears with his magnifying glass.",
+"move: tell(fenwick)\nsay: Master Fenwick did, um, for eleven years. He still comes on Thursdays with his magnifying glass."
+],
+"2.3.0": [
+"move: tell(tower)\nsay: 212 steps - I climb them all every Sunday to wind Big Dulcie, the bell.",
+"move: tell(tower)\nsay: Um, all 212 of them, every Sunday, up to wind our bell, Big Dulcie."
+],
+"2.3.1": [
+"move: tell(owl)\nsay: Yes, um, her name is Hoot. She doesn't mind the bell, but she glares at me.",
+"move: tell(owl)\nsay: There is. Hoot lives in the clock tower, and she gives me such glares."
+],
+"2.3.2": [
+"move: no_idea(other)\nsay: Oh, um, I'm sorry, I don't know.",
+"move: no_idea(other)\nsay: I... couldn't say. I'm sorry."
+],
+"2.4.0": [
+"move: quote(cuckoo, 1, 36)\nsay: Oh, how lovely. A cuckoo clock is 36 gold.",
+"move: quote(cuckoo, 1, 36)\nsay: That's 36 gold for one cuckoo clock."
+],
+"2.4.1": [
+"move: afford(watch, 1, 26)\nsay: Um, for that you could have a pocket watch, 26 gold?",
+"move: afford(key, 9, 18)\nsay: You could have nine winding keys for 18 gold, maybe?"
+],
+"2.4.2": [
+"move: refuse(credit)\nsay: I'm sorry, um, I can't give credit. Only gold today.",
+"move: refuse(credit)\nsay: Oh... I'm afraid I can't do that. No credit, I'm sorry."
+],
+"2.4.3": [
+"move: let_go\nsay: That's all right. Maybe another time.",
+"move: let_go\nsay: Oh, no harm at all. Come back whenever you like."
+],
+"2.5.0": [
+"move: tell(gears)\nsay: A good pocket watch has ninety-seven little parts. I count them twice, um, sometimes three times.",
+"move: tell(gears)\nsay: Um, ninety-seven tiny parts inside a good one. I count each of them twice."
+],
+"2.5.1": [
+"move: talk\nsay: Um, that's just how it is, I suppose.",
+"move: talk\nsay: It's simply how I do it."
+],
+"2.6.0": [
+"move: talk\nsay: Oh, I'm so sorry. Clocks can feel like family.",
+"move: talk\nsay: That's sad. Um, I hope you feel better soon."
+],
+"2.6.1": [
+"move: talk\nsay: Oh, that's nice. I'm glad you came by.",
+"move: talk\nsay: Um, welcome to town, then."
+],
+"2.6.2": [
+"move: recommend(watch)\nsay: Um, maybe a pocket watch? It's 25 gold.",
+"move: recommend(cuckoo)\nsay: A cuckoo clock, perhaps? They're 33 gold."
+],
+"2.7.0": [
+"move: refuse(rude)\nsay: Oh... there's no need to be unkind.",
+"move: talk\nsay: Um, it might be a little wonky. I'll have a look at it."
+],
+"2.7.1": [
+"move: quote(key, 2, 4)\nsay: Two keys are 4 gold.",
+"move: quote(key, 2, 4)\nsay: That's, um, 4 gold for two winding keys."
+],
+"2.7.2": [
+"move: sold(key, 2, 4)\nsay: Thank you. Two winding keys, 4 gold.",
+"move: sold(key, 2, 4)\nsay: Here you are - 4 gold for the keys. Thank you."
+],
+"2.8.0": [
+"move: tell(time)\nsay: Folk say it's never wrong. It's really two minutes fast... please don't tell anyone.",
+"move: tell(time)\nsay: Um, Ashwick folk think so. It's actually two minutes fast, but shh."
+],
+"2.8.1": [
+"move: talk\nsay: Oh, thank you. I like looking at them too.",
+"move: talk\nsay: Yes, um, it's my favourite thing about the shop."
+],
+"2.8.2": [
+"move: farewell\nsay: Bye... take care.",
+"move: farewell\nsay: Goodbye. Come again, um, if you like."
+],
+"2.9.0": [
+"move: name\nsay: I'm, um, Tibbet Quill. I make clocks here in Ashwick.",
+"move: name\nsay: Tibbet. Tibbet Quill."
+],
+"2.9.1": [
+"move: tell(carving)\nsay: I do. Every little cuckoo bird, from pear wood. Each one has a slightly different face.",
+"move: tell(carving)\nsay: Yes, um, I carve them all from pear wood. No two faces are quite the same."
+],
+"2.9.2": [
+"move: welcome\nsay: Oh, you're welcome.",
+"move: welcome\nsay: Um, any time."
+],
+"16.0.0": [
+"move: greet\nsay: Mornin' to you! Come in, come in - everything's fresh out of the oven.",
+"move: greet\nsay: Hello, hello! Mind the flour on the floor, and have a good sniff while you're here."
+],
+"16.0.1": [
+"move: wares\nsay: Honey buns, loaves of bread, apple pies and plum tarts - all baked before the larks were up!",
+"move: wares\nsay: Today it's plum tarts, apple pies, honey buns and good crusty loaves. Take your pick, dear!"
+],
+"16.0.2": [
+"move: quote(loaf, 1, 2)\nsay: A loaf of bread is 2 gold, still warm from the oven!",
+"move: quote(loaf, 1, 2)\nsay: Just 2 gold for a loaf, love - crusty outside and soft as a cloud inside."
+],
+"16.0.3": [
+"move: quote(loaf, 3, 6)\nsay: Three loaves of bread, that's 6 gold all told. Shall I wrap them up?",
+"move: quote(loaf, 3, 6)\nsay: Lovely! Three loaves come to 6 gold, dear."
+],
+"16.1.0": [
+"move: name\nsay: Pell Marrowby, baker of Dunnock Green! I light my oven at four every morning.",
+"move: name\nsay: Name's Pell Marrowby, dear. I've not burnt a loaf since the year the goat got into my kitchen!"
+],
+"16.1.1": [
+"move: talk\nsay: Oh, you'll make me blush right through the flour! Thank you kindly.",
+"move: talk\nsay: Well, aren't you a sweetheart! That's put a smile on my face for the whole day."
+],
+"16.1.2": [
+"move: quote(bun, 2, 2)\nsay: Two honey buns, that's 2 gold, please!",
+"move: quote(bun, 2, 2)\nsay: Coming right up - 2 gold for two sticky honey buns."
+],
+"16.1.3": [
+"move: welcome\nsay: You're ever so welcome! Enjoy them while they're warm.",
+"move: welcome\nsay: My pleasure, dear! Come back and see me soon."
+],
+"16.2.0": [
+"move: quote(pie, 1, 6)\nsay: An apple pie is 6 gold, dear, and worth every crumb.",
+"move: quote(pie, 1, 6)\nsay: My apple pies go for 6 gold each - golden crust and plenty of filling!"
+],
+"16.2.1": [
+"move: quote(pie, 1, 6)\nsay: Sorry, love, but an apple pie stays at 6 gold - those apples don't peel themselves!",
+"move: quote(pie, 1, 6)\nsay: I wish I could, dear, but 6 gold is the price of an apple pie, and a fair one too."
+],
+"16.2.2": [
+"move: sold(pie, 1, 6)\nsay: Lovely! That's 6 gold for the apple pie - thank you kindly, and enjoy every slice!",
+"move: sold(pie, 1, 6)\nsay: Wonderful, one apple pie for 6 gold. Thank you, dear, it's a beauty!"
+],
+"16.3.0": [
+"move: tell(granny)\nsay: My Granny Marrowby taught me to knead with my knuckles and hum while the dough rises. She always said bread can tell when you're cross!",
+"move: tell(granny)\nsay: That was Granny Marrowby! Knead with your knuckles, hum while it rises - and never bake cross, because bread can tell."
+],
+"16.3.1": [
+"move: talk\nsay: I do, dear, every single morning. But each loaf I knead feels a little like a hug from her.",
+"move: talk\nsay: Oh, I do. Still, she's right here with me whenever the oven's warm and the kitchen smells sweet."
+],
+"16.3.2": [
+"move: farewell\nsay: Bye now, mind how you go! Come back when the buns are warm.",
+"move: farewell\nsay: Cheerio, dear! Don't be a stranger."
+],
+"16.4.0": [
+"move: tell(mill)\nsay: My flour comes from Tibby Rook's windmill up on Crow Hill. When the sails turn fast, I know it'll be good bread weather!",
+"move: tell(mill)\nsay: From Tibby Rook's windmill on Crow Hill, dear. Fast sails up there mean good bread weather down here!"
+],
+"16.4.1": [
+"move: tell(oven)\nsay: That's Old Bessa! She was built of river stones in my great-grandfather's day and still bakes forty loaves before sunrise.",
+"move: tell(oven)\nsay: Of course she has - Old Bessa! River stones, from my great-grandfather's time, and forty loaves before the sun is up."
+],
+"16.4.2": [
+"move: farewell\nsay: Good day to you too! Come back soon, the oven's always warm.",
+"move: farewell\nsay: Off you go then, and mind the puddles! Bye now!"
+],
+"16.5.0": [
+"move: refuse(not_sold)\nsay: Sorry, love, I don't sell that - only what comes out of my oven.",
+"move: refuse(not_sold)\nsay: Oh, I'm afraid not, dear. I'm a baker through and through."
+],
+"16.5.1": [
+"move: recommend(pie)\nsay: For a picnic, you can't beat an apple pie - slice it up and share it round! Just 6 gold.",
+"move: recommend(bun)\nsay: Honey buns travel beautifully in a basket, dear, and they're only 1 gold each!"
+],
+"16.5.2": [
+"move: quote(tart, 1, 3)\nsay: A plum tart is 3 gold - a fine choice for a picnic!",
+"move: quote(tart, 1, 3)\nsay: Lovely! That'll be 3 gold for a plum tart, dear."
+],
+"16.6.0": [
+"move: refuse(rude)\nsay: Now, now, there's no need for names. My buns are baked with care, and a kind word goes a long way.",
+"move: talk\nsay: Oh dear, I'm sorry they didn't suit you. Today's batch is soft and warm, if you'd like to give them another go."
+],
+"16.6.1": [
+"move: tell(recipe)\nsay: The secret of my honey buns is a pinch of cinnamon and a great deal of patience. Not a word more, mind!",
+"move: tell(recipe)\nsay: A pinch of cinnamon and heaps of patience - that's the trick to my honey buns. The rest stays secret!"
+],
+"16.7.0": [
+"move: greet\nsay: Hello there, and welcome! Come in where it's warm.",
+"move: greet\nsay: Well, hello! You've come at the best time - the oven's just opened."
+],
+"16.7.1": [
+"move: talk\nsay: Oh, welcome to the neighbourhood! I hope you and your cats settle in nicely.",
+"move: talk\nsay: How lovely, a new neighbour! Pop in any morning, dear - I'm always up early."
+],
+"16.7.2": [
+"move: tell(green)\nsay: Dunnock Green has one well, two lanes and eleven chimneys, and I know every one of them by the smell of its supper!",
+"move: tell(green)\nsay: Oh, it's small and snug - one well, two lanes, eleven chimneys. I can tell whose supper is cooking just by the smell!"
+],
+"16.7.3": [
+"move: welcome\nsay: You're very welcome, dear! Ask me anything, any time.",
+"move: welcome\nsay: Happy to help! That's what neighbours are for."
+],
+"16.8.0": [
+"move: quote(tart, 4, 12)\nsay: Four plum tarts come to 12 gold, dear.",
+"move: quote(tart, 4, 12)\nsay: That'll be 12 gold for four plum tarts - plump and juicy, every one!"
+],
+"16.8.1": [
+"move: refuse(credit)\nsay: I'm sorry, love, but I can't bake on promises - it's pay at the counter, I'm afraid.",
+"move: refuse(credit)\nsay: Oh, I wish I could, dear, but I don't give credit. Coin on the day, that's my rule."
+],
+"16.8.2": [
+"move: let_go\nsay: No harm at all, dear! The tarts will be here if you change your mind.",
+"move: let_go\nsay: That's quite all right. Maybe another day, love!"
+],
+"16.9.0": [
+"move: talk\nsay: Oh, the very best! Crisp mornings make the crustiest loaves, I always say.",
+"move: talk\nsay: Isn't it just? I've been up since before the larks, and I've enjoyed every minute."
+],
+"16.9.1": [
+"move: tell(starlings)\nsay: That's my flock of starlings! They wait on my roof every morning, I toss them the burnt crusts, and they sing me the first song of the day.",
+"move: tell(starlings)\nsay: Those are my starlings, dear. They get my burnt crusts each morning, and in return they sing me my first song of the day!"
+],
+"16.9.2": [
+"move: no_idea(other)\nsay: Oh, I couldn't tell you a thing about that, dear. I'm afraid I don't know.",
+"move: no_idea(other)\nsay: Goodness, I've no idea, love. I know my oven far better than that!"
+],
+"16.9.3": [
+"move: farewell\nsay: Cheerio, dear! Come back soon.",
+"move: farewell\nsay: Bye now! Mind how you go."
+],
+"14.0.0": [
+"move: greet\nsay: Hail. Supplies are here if you need them.",
+"move: greet\nsay: Good day. Step up, and mind the gate."
+],
+"14.0.1": [
+"move: recommend(torch)\nsay: Torches first, always. You'll want light before anything else, and they're 2 gold each.",
+"move: recommend(rope)\nsay: Take a coil of rope. Better to carry it and not need it than the other way round."
+],
+"14.0.2": [
+"move: quote(torch, 4, 8)\nsay: Four torches. That's 8 gold.",
+"move: quote(torch, 4, 8)\nsay: Sensible. 8 gold for four torches."
+],
+"14.0.3": [
+"move: quote(rope, 1, 6)\nsay: A coil of rope is 6 gold.",
+"move: quote(rope, 1, 6)\nsay: Rope's 6 gold a coil. Good and strong."
+],
+"14.1.0": [
+"move: tell(creatures)\nsay: Sure as rain, there are creatures in the deep. Most want to be left alone, so make some noise and don't poke anything.",
+"move: tell(creatures)\nsay: There are. Most of them just want peace, so be noisy, and keep your hands to yourself."
+],
+"14.1.1": [
+"move: talk\nsay: I can't walk you through. Stay together, keep your light burning, and come back up to me.",
+"move: talk\nsay: Best help I can give is good kit and good sense. Stick together and don't take silly chances."
+],
+"14.1.2": [
+"move: welcome\nsay: Good. See that you are.",
+"move: welcome\nsay: You're welcome. Come back in one piece."
+],
+"14.2.0": [
+"move: quote(rations, 3, 12)\nsay: Three bundles of rations. 12 gold.",
+"move: quote(rations, 3, 12)\nsay: That's 12 gold for three bundles of rations."
+],
+"14.2.1": [
+"move: counter(rations, 3, 11)\nsay: Too low. 11 gold for the three bundles of rations, and that's fair.",
+"move: agree(rations, 3, 10)\nsay: Fine. 10 gold for the three bundles of rations."
+],
+"14.2.2": [
+"move: agree(rations, 3, 10)\nsay: Keep your extra coin. 10 gold for the rations stands.",
+"move: agree(rations, 3, 10)\nsay: No need to go up. The rations are still 10 gold."
+],
+"14.2.3": [
+"move: short(rations, 3, 10)\nsay: The rations are 10 gold, and you've only 3. Can't do it, I'm afraid.",
+"move: short(rations, 3, 10)\nsay: Hold on. That's 10 gold for the rations, and your purse won't stretch that far."
+],
+"14.3.0": [
+"move: refuse(not_sold)\nsay: Don't sell those. Torches, rations, rope and chalk is all I carry.",
+"move: refuse(not_sold)\nsay: Not here. I don't sell that."
+],
+"14.3.1": [
+"move: talk\nsay: My job is to send folk in prepared and get them out again. Light and a good rope will serve you better.",
+"move: talk\nsay: I keep this post simple. I sell what keeps people safe, and that's that."
+],
+"14.3.2": [
+"move: quote(chalk, 2, 2)\nsay: Two sticks of chalk. 2 gold.",
+"move: quote(chalk, 2, 2)\nsay: Good thinking. That's 2 gold for two sticks of chalk."
+],
+"14.4.0": [
+"move: name\nsay: Sergeant Dorla Grist, quartermaster of the Gloomhollow gate.",
+"move: name\nsay: Dorla Grist. Sergeant, quartermaster, and keeper of this gate."
+],
+"14.4.1": [
+"move: tell(self)\nsay: Long enough. I supply adventurers, I sign them in, and I make sure I sign them out again.",
+"move: tell(self)\nsay: Sergeant Dorla Grist, at your service. My job's simple: kit you out, sign you in, and see you signed out again."
+],
+"14.4.2": [
+"move: tell(gate)\nsay: The Order of the Lantern hung this gate 200 years ago. I lock it every sundown with a key as long as my arm.",
+"move: tell(gate)\nsay: The Order of the Lantern, 200 years back. Every sundown I lock it with a key as long as my arm."
+],
+"14.5.0": [
+"move: tell(map)\nsay: The map of the first three levels hangs behind me. Copy it with your chalk - I don't lend it.",
+"move: tell(map)\nsay: Look all you like, it's on the wall behind me - the first three levels. Bring chalk and copy it; it stays here."
+],
+"14.5.1": [
+"move: tell(ledger)\nsay: That's my sign-in book. Everyone signs it going in and coming out - no open lines, not on my watch.",
+"move: tell(ledger)\nsay: Every adventurer writes their name in that book going in, and again coming out. I leave no line open."
+],
+"14.5.2": [
+"move: no_idea(other)\nsay: Couldn't tell you. Never heard a thing about it.",
+"move: no_idea(other)\nsay: No idea. I know this gate and what's under it, and that's all."
+],
+"14.6.0": [
+"move: afford(torch, 7, 14)\nsay: That'll get you seven torches for 14 gold.",
+"move: afford(rations, 3, 12)\nsay: Enough for three bundles of rations, at 12 gold."
+],
+"14.6.1": [
+"move: refuse(credit)\nsay: No credit at this gate. Pay up front, or the rope stays here.",
+"move: refuse(credit)\nsay: Sorry. I don't give credit, not to anyone. Coin first."
+],
+"14.6.2": [
+"move: refuse(rude)\nsay: That's enough of that. Speak civil, and we'll get along fine.",
+"move: talk\nsay: Call me what you like. I'll still make sure you go down with a good torch."
+],
+"14.7.0": [
+"move: talk\nsay: First time, eh? Stick close to your party and keep your light burning, and you'll do fine.",
+"move: talk\nsay: Welcome, then. Everyone starts somewhere. Listen to your friends and don't wander off alone."
+],
+"14.7.1": [
+"move: talk\nsay: Nerves are sensible. Keep your light lit and your friends close, and you'll be all right.",
+"move: talk\nsay: Good. Nervous folk are careful folk. Take a deep breath, and take your time."
+],
+"14.7.2": [
+"move: welcome\nsay: You're welcome. Now go steady.",
+"move: welcome\nsay: Don't mention it. Just come back up safe."
+],
+"14.8.0": [
+"move: quote(torch, 1, 2)\nsay: A torch is 2 gold.",
+"move: quote(torch, 1, 2)\nsay: Torches are 2 gold each. Burn long and bright."
+],
+"14.8.1": [
+"move: let_go\nsay: No harm. Come back if yours goes out.",
+"move: let_go\nsay: Fair enough. I'll be here if you need one later."
+],
+"14.8.2": [
+"move: tell(bats)\nsay: Couldn't tell you where they roost. They pour out at dusk in a great squeaking cloud - harmless, unless you're a moth.",
+"move: tell(bats)\nsay: Where, I don't know. But at dusk they stream out in a big squeaky cloud. No danger to you, only to moths."
+],
+"14.9.0": [
+"move: tell(adventurers)\nsay: Forty-three parties went through this season, and forty-three came back - if you count the one that came back twice.",
+"move: tell(adventurers)\nsay: Forty-three parties this season. All forty-three came back out, counting the one that came back twice."
+],
+"14.9.1": [
+"move: talk\nsay: Tidy post, tidy minds. Thank you.",
+"move: talk\nsay: I do my best. Thank you, that's kind."
+],
+"14.9.2": [
+"move: farewell\nsay: Farewell. Stay together and come back up.",
+"move: farewell\nsay: Off you go, then. Safe travels."
+],
+"10.0.0": [
+"move: tell(contest)\nsay: Am I ever! The Bellmoor Archery Contest is on the castle green every midsummer, and the prize is a silver goose!",
+"move: tell(contest)\nsay: Of course! Every midsummer the whole town gathers on the castle green for the Bellmoor Archery Contest - the winner takes home a silver goose."
+],
+"10.0.1": [
+"move: wares\nsay: Arrows, bowstrings, quivers and straw targets - the finest in Bellmoor, if I do say so myself!",
+"move: wares\nsay: I've got straw targets, quivers, bowstrings and the straightest arrows in town!"
+],
+"10.0.2": [
+"move: quote(quiver, 1, 13)\nsay: A quiver is 13 gold - the smartest one you'll find in town!",
+"move: quote(quiver, 1, 13)\nsay: That's 13 gold for a quiver, and it'll hold your arrows snug as anything."
+],
+"10.0.3": [
+"move: short(quiver, 1, 13)\nsay: Oh no - the quiver is 13 gold, and you've only got 3. Maybe save up a little?",
+"move: short(quiver, 1, 13)\nsay: Hang on, the quiver costs 13 gold, and your purse is a bit too light for it, I'm afraid."
+],
+"10.1.0": [
+"move: quote(arrow, 9, 9)\nsay: Nine arrows, that's 9 gold! Straightest in town.",
+"move: quote(arrow, 9, 9)\nsay: Ooh, a big order! 9 gold for nine arrows."
+],
+"10.1.1": [
+"move: last_word(arrow, 9, 9)\nsay: Sorry, 9 gold for nine arrows is already as low as I go - they're a bargain at that!",
+"move: last_word(arrow, 9, 9)\nsay: Nope, 9 gold is my final price for the arrows. You won't find better anywhere!"
+],
+"10.1.2": [
+"move: short(arrow, 9, 9)\nsay: Oh, bother - nine arrows are 9 gold, and you've only 8. Not quite enough!",
+"move: short(arrow, 9, 9)\nsay: Wait, the arrows come to 9 gold, and you're just a bit short, I'm afraid."
+],
+"10.2.0": [
+"move: tell(champion)\nsay: Old Tobin, of course! He's won seven years running - and this year I made his arrows, so I'll take a little of the credit.",
+"move: tell(champion)\nsay: That was Old Tobin, seven years in a row now! He shoots my arrows these days, so some of that glory is mine."
+],
+"10.2.1": [
+"move: tell(champion)\nsay: Nearly! Old Tobin has won seven years running - but this year he's shooting my arrows, so part of the glory's mine!",
+"move: tell(champion)\nsay: Seven years straight, yes! Old Tobin's a marvel. Mind you, I made his arrows this year, so I deserve a little credit."
+],
+"10.2.2": [
+"move: talk\nsay: Ooh, a challenger! With good arrows in your quiver, you might just give them all a fright.",
+"move: talk\nsay: Brilliant! The more good shots the better - it makes the cheering louder."
+],
+"10.3.0": [
+"move: quote(bowstring, 2, 6)\nsay: Two bowstrings come to 6 gold.",
+"move: quote(bowstring, 2, 6)\nsay: That's 6 gold for a pair of bowstrings - strong and springy!"
+],
+"10.3.1": [
+"move: agree(bowstring, 2, 5)\nsay: Go on then, 5 gold for the two bowstrings!",
+"move: agree(bowstring, 2, 5)\nsay: Deal! Two bowstrings for 5 gold - you drive a hard bargain."
+],
+"10.3.2": [
+"move: let_go\nsay: No harm done! The bowstrings will be here if you change your mind.",
+"move: let_go\nsay: That's all right. Maybe next time!"
+],
+"10.4.0": [
+"move: refuse(not_sold)\nsay: Sorry, I don't sell those - it's arrows, bowstrings, quivers and targets here.",
+"move: refuse(not_sold)\nsay: Nope, not those, I'm afraid. I'm a fletcher, not a bowyer!"
+],
+"10.4.1": [
+"move: talk\nsay: I'm a fletcher, so I stick to what I do best - and what I do best is the best in town!",
+"move: talk\nsay: One craft is plenty for me! I'd rather be brilliant at one thing than so-so at two."
+],
+"10.4.2": [
+"move: farewell\nsay: Bye! Come back when you want arrows that really fly!",
+"move: farewell\nsay: Off you go then - see you at the contest!"
+],
+"10.5.0": [
+"move: tell(feathers)\nsay: Grey goose feathers from Mistress Hale's farm! She has 31 geese and a name for every one.",
+"move: tell(feathers)\nsay: Mistress Hale's farm - she keeps 31 geese and has named every single one. Their grey feathers fly beautifully!"
+],
+"10.5.1": [
+"move: tell(wood)\nsay: Birch from the Bellmoor woods, dried for one whole winter up in my loft - that's why my shafts fly so true!",
+"move: tell(wood)\nsay: Good Bellmoor birch! I dry it up in my loft for one whole winter before it becomes an arrow."
+],
+"10.5.2": [
+"move: talk\nsay: Perfect? Well, I won't argue with that! Thank you!",
+"move: talk\nsay: Ha, I know! But it's lovely to hear someone say it."
+],
+"10.6.0": [
+"move: recommend(arrow)\nsay: Start with arrows - you'll lose a few while you learn, and they're only 1 gold each!",
+"move: recommend(target)\nsay: Get a straw target first, so you can practise in your own garden. It's 7 gold."
+],
+"10.6.1": [
+"move: afford(arrow, 9, 9)\nsay: That'll get you nine arrows for 9 gold!",
+"move: afford(target, 1, 7)\nsay: You could take home a straw target for 7 gold."
+],
+"10.6.2": [
+"move: quote(target, 1, 7)\nsay: A straw target is 7 gold - perfect for practice!",
+"move: quote(target, 1, 7)\nsay: Good choice! That's 7 gold for a straw target."
+],
+"10.7.0": [
+"move: refuse(rude)\nsay: Hey, there's no need for that! My arrows fly true, and I'd thank you to be kind.",
+"move: talk\nsay: Mine? Never! Come and watch them at the contest - straight as a sunbeam."
+],
+"10.7.1": [
+"move: quote(arrow, 1, 1)\nsay: Just 1 gold an arrow - a real bargain!",
+"move: quote(arrow, 1, 1)\nsay: Arrows are 1 gold each, and every one flies true."
+],
+"10.7.2": [
+"move: quote(arrow, 4, 4)\nsay: Four arrows, that's 4 gold!",
+"move: quote(arrow, 4, 4)\nsay: Smart choice! 4 gold for four arrows."
+],
+"10.8.0": [
+"move: talk\nsay: Aren't they grand? Everything looks brighter with the contest coming!",
+"move: talk\nsay: They really are! Days like this make me want to shoot a bullseye."
+],
+"10.8.1": [
+"move: tell(castle)\nsay: Lord Bellmoor flies a blue banner with a golden arrow on it - and my grandmother stitched the very first one!",
+"move: tell(castle)\nsay: He's the one with the blue banner and the golden arrow. My grandmother sewed the very first of those banners!"
+],
+"10.8.2": [
+"move: refuse(credit)\nsay: Ha, I like your confidence! But no credit, sorry - pay now or the quiver stays here.",
+"move: refuse(credit)\nsay: Nice try! I don't sell on credit, not even to future champions."
+],
+"10.9.0": [
+"move: tell(self)\nsay: I'm Linnet Ashby, fletcher of Bellmoor! I make the straightest arrows in town, and I'll tell anyone who stands still long enough.",
+"move: tell(self)\nsay: Long enough to make the straightest arrows in Bellmoor! Linnet Ashby, fletcher - and proud of it."
+],
+"10.9.1": [
+"move: talk\nsay: Deep breaths! Shaky hands steady up once you draw, I promise.",
+"move: talk\nsay: Everyone gets jitters! Just breathe slowly, aim small, and trust your arrows."
+],
+"10.9.2": [
+"move: welcome\nsay: Any time! Now go show them what you can do.",
+"move: welcome\nsay: You're welcome! I'll be cheering for you."
+],
+"12.0.0": [
+"move: greet\nsay: Good evening, dear. Come in out of the dark and warm yourself by the lamplight.",
+"move: greet\nsay: Evening, love. The stars are out, and so is my little light."
+],
+"12.0.1": [
+"move: wares\nsay: Beeswax candles, brass lamps, flasks of lamp oil and wicks, dear - all to keep the dark at bay.",
+"move: wares\nsay: A little of everything for light: wicks, flasks of lamp oil, beeswax candles and brass lamps."
+],
+"12.0.2": [
+"move: quote(oil, 1, 3)\nsay: A flask of lamp oil is 3 gold, dear.",
+"move: quote(oil, 1, 3)\nsay: That'll be 3 gold for the oil. It burns clean and bright."
+],
+"12.1.0": [
+"move: quote(wick, 4, 4)\nsay: Four wicks would be 4 gold, dear.",
+"move: quote(wick, 4, 4)\nsay: That's 4 gold for four wicks, love."
+],
+"12.1.1": [
+"move: last_word(wick, 4, 4)\nsay: I'm sorry, dear, but 4 gold for the four wicks is as low as I can go.",
+"move: refuse(too_low)\nsay: Oh, I'm afraid that's a little below what I can take, dear."
+],
+"12.1.2": [
+"move: no_offer\nsay: A deal? Oh, but I haven't offered you anything yet, dear. What would you like?",
+"move: no_offer\nsay: Bless you, there's nothing agreed between us just yet. Tell me what you're after."
+],
+"12.2.0": [
+"move: tell(streetlamps)\nsay: There are 112 lamps along the streets of Lanternfall, and I've lit every one of them each dusk for thirty years.",
+"move: tell(streetlamps)\nsay: All 112 of them, dear, every dusk. I've done it for thirty years now."
+],
+"12.2.1": [
+"move: tell(ladder)\nsay: It was my father's ladder. It has exactly 14 rungs, and one of them is painted gold.",
+"move: tell(ladder)\nsay: I couldn't say if it's heavy - I'm used to it. It was my father's, with 14 rungs, and one of them painted gold."
+],
+"12.2.2": [
+"move: talk\nsay: Sometimes, dear. But the stars keep me company, and each lamp feels like an old friend.",
+"move: talk\nsay: Oh, it's peaceful more than lonely. And a kind visitor like you brightens it."
+],
+"12.3.0": [
+"move: quote(lamp, 1, 24)\nsay: A brass lamp is 24 gold, dear. It will glow for years.",
+"move: quote(lamp, 1, 24)\nsay: That one is 24 gold, love - lovely brass, polished bright."
+],
+"12.3.1": [
+"move: discount(lamp, 1, 21)\nsay: For you, dear, I could let the brass lamp go for 21 gold.",
+"move: discount(lamp, 1, 19)\nsay: Purses are thin for us all. Shall we say 19 gold for the brass lamp?"
+],
+"12.3.2": [
+"move: talk\nsay: That's quite all right, dear. Come back whenever you like - my light will be on.",
+"move: talk\nsay: No need to thank me, love. Perhaps another evening."
+],
+"12.4.0": [
+"move: tell(guild)\nsay: The Lamplighters' Guild had forty members once. Now there are just three of us, and we meet for tea on Thursdays.",
+"move: tell(guild)\nsay: Quiet, dear. Once we were forty; now we're only three, and we have our tea together on Thursdays."
+],
+"12.4.1": [
+"move: talk\nsay: I truly couldn't say, dear. I only know I'll keep lighting mine as long as I'm able.",
+"move: talk\nsay: Ah, that I don't know, love. Times change, I suppose."
+],
+"12.4.2": [
+"move: talk\nsay: Oh, how lovely! Then you know the quiet joy of that first little flame.",
+"move: talk\nsay: What a sweet memory to carry with you, dear. Your grandad must have been proud."
+],
+"12.5.0": [
+"move: tell(moths)\nsay: The moths of Lanternfall are silvery-blue. The children say they're little stars who came down to warm themselves.",
+"move: tell(moths)\nsay: Aren't they? Silvery-blue, every one. The little ones here say they're stars come down to get warm."
+],
+"12.5.1": [
+"move: no_idea(other)\nsay: I'm afraid I know nothing of that, dear.",
+"move: no_idea(other)\nsay: Oh, I couldn't tell you, love. I don't know."
+],
+"12.5.2": [
+"move: farewell\nsay: Goodnight, dear. Look up at the stars on your way home.",
+"move: farewell\nsay: Goodnight, love. May your way be well lit."
+],
+"12.6.0": [
+"move: recommend(candle)\nsay: A beeswax candle is soft and gentle for reading in bed, and only 2 gold.",
+"move: recommend(lamp)\nsay: A brass lamp gives a steadier light for reading, dear. It's 24 gold."
+],
+"12.6.1": [
+"move: quote(candle, 5, 10)\nsay: Five beeswax candles come to 10 gold, dear.",
+"move: quote(candle, 5, 10)\nsay: That's 10 gold for five candles, love. They smell of honey when they burn."
+],
+"12.6.2": [
+"move: afford(candle, 4, 8)\nsay: Not quite for five, dear, but 8 gold buys you four beeswax candles.",
+"move: afford(wick, 8, 8)\nsay: With 8 gold you could have eight wicks, love."
+],
+"12.7.0": [
+"move: refuse(rude)\nsay: There's no need for that, dear. Slow and steady keeps the flame alight.",
+"move: talk\nsay: Old I am, and slow too, perhaps. But I've never yet let a lamp go dark."
+],
+"12.7.1": [
+"move: talk\nsay: Thank you, dear, that's sweet of you. All is forgiven.",
+"move: talk\nsay: Oh, bless you. Kind words are like a warm light on a cold night."
+],
+"12.7.2": [
+"move: welcome\nsay: You're most welcome, dear. May your path always be bright.",
+"move: welcome\nsay: It's my joy, love. That's what a lamplighter is for."
+],
+"12.8.0": [
+"move: talk\nsay: It is, dear - thick as wool. A good night to keep a light in the window.",
+"move: talk\nsay: Very foggy, love. Walk carefully and stay near the lamps."
+],
+"12.8.1": [
+"move: tell(fog)\nsay: When the river fog rolls in, I light the lamps by the bridge first, so the boatmen can find their way home.",
+"move: tell(fog)\nsay: That's my doing, dear. In fog I light the bridge lamps before all the others, to guide the boatmen home."
+],
+"12.8.2": [
+"move: talk\nsay: I'm no adventurer, dear, but a good light never hurts. Take care, and come home safe.",
+"move: talk\nsay: I know nothing of what's down there, love. But keep your light burning and your wits about you."
+],
+"12.9.0": [
+"move: refuse(credit)\nsay: I'm sorry, dear, but I can't give credit, not even for a lamp.",
+"move: refuse(credit)\nsay: Oh, I wish I could, love, but I sell only for coin in hand."
+],
+"12.9.1": [
+"move: name\nsay: Sela Wick, dear. I've lit the lamps of Lanternfall for thirty years.",
+"move: name\nsay: I'm Sela Wick. Thirty years lighting Lanternfall's lamps, and selling a little oil and a few wicks in between."
+],
+"12.9.2": [
+"move: tell(stars)\nsay: On midwinter night we put out every lamp for one hour, so the whole town can see the stars. It's my favourite hour of the year.",
+"move: tell(stars)\nsay: Midwinter night, dear. Every lamp goes dark for one hour so all of us can see the stars - my favourite hour of the year."
+],
+"21.0.0": [
+"move: greet\nsay: Mm, hullo there, traveller. Come in out of the breeze and have a look.",
+"move: greet\nsay: Oh - hello. Sorry, I was half dozing by the wheel. Welcome."
+],
+"21.0.1": [
+"move: quote(mug, 1, 2)\nsay: Mugs are 2 gold each, friend. Nice and sturdy, made slow.",
+"move: quote(mug, 1, 2)\nsay: That'll be two gold for a mug. Good for warm drinks on a cold morning."
+],
+"21.0.2": [
+"move: quote(mug, 4, 8)\nsay: Four mugs, then - that comes to 8 gold.",
+"move: quote(mug, 4, 8)\nsay: Eight gold for the four mugs. Shall I wrap them for you?"
+],
+"21.0.3": [
+"move: welcome\nsay: You're very welcome. Mind how you go.",
+"move: welcome\nsay: No trouble at all. Take care yourself."
+],
+"21.1.0": [
+"move: tell(heron)\nsay: Not mine, really. A grey heron stands by my door every morning, like a shopper who never buys - I call him Mister Pottle.",
+"move: tell(heron)\nsay: Ah, that's Mister Pottle. He's a grey heron who stands by my door every morning and never buys a thing."
+],
+"21.1.1": [
+"move: talk\nsay: He does, doesn't he? Like he's thinking very hard about something very small.",
+"move: talk\nsay: Mm. Far more serious than me, that's certain. I'd rather have a nap."
+],
+"21.1.2": [
+"move: talk\nsay: I couldn't say, I'm afraid. Do take care, walk steady and keep to the path.",
+"move: talk\nsay: Hm, I really don't know. Best go gently, and take a friend along if you can."
+],
+"21.1.3": [
+"move: farewell\nsay: Bye now. He'll not wave back, but I will.",
+"move: farewell\nsay: Goodbye, traveller. Safe home."
+],
+"21.2.0": [
+"move: tell(glaze)\nsay: That blue is crushed cornflowers and a secret I found by accident. The green's a mistake I've made on purpose ever since.",
+"move: tell(glaze)\nsay: Crushed cornflowers, mostly, and a little secret I stumbled on by accident. The green glaze is a happy mistake I keep making."
+],
+"21.2.1": [
+"move: quote(jug, 1, 5)\nsay: The jug is 5 gold, friend.",
+"move: quote(jug, 1, 5)\nsay: Five gold for that jug, blue glaze and all."
+],
+"21.2.2": [
+"move: counter(jug, 1, 4)\nsay: Mm, that's a touch low for me. I could do the jug for 4 gold.",
+"move: refuse(too_low)\nsay: Ah, that's lower than I can go, I'm sorry. A jug takes a lot of slow work."
+],
+"21.2.3": [
+"move: short(jug, 1, 4)\nsay: Oh dear, your purse is empty, and the jug is 4 gold. Come back when you've a few coins.",
+"move: short(jug, 1, 4)\nsay: I'm sorry, friend, you've no gold just now, and the jug costs 4 gold."
+],
+"21.3.0": [
+"move: recommend(vase)\nsay: A vase would be just right for her, I think. It's 8 gold.",
+"move: recommend(jug)\nsay: How about a jug? Glazed blue, handy every day, and 5 gold."
+],
+"21.3.1": [
+"move: quote(vase, 1, 8)\nsay: That vase is 8 gold. A good choice.",
+"move: quote(vase, 1, 8)\nsay: Eight gold for the vase, if you please."
+],
+"21.3.2": [
+"move: afford(bowl, 2, 6)\nsay: Six gold buys 2 bowls - would that do instead?",
+"move: afford(mug, 3, 6)\nsay: With six gold you could have 3 mugs. Would that suit?"
+],
+"21.4.0": [
+"move: refuse(not_sold)\nsay: Sorry, I don't sell those. Just bowls, jugs, mugs and vases here.",
+"move: refuse(not_sold)\nsay: No, not those, I'm afraid - only what you see on the shelf."
+],
+"21.4.1": [
+"move: talk\nsay: Kind of you to say. But clay and I understand each other, and I'm too sleepy to learn anything new.",
+"move: talk\nsay: Ha, maybe. I like to stick to the one thing and do it slowly."
+],
+"21.4.2": [
+"move: wares\nsay: Bowls, jugs, mugs and vases, all made right here.",
+"move: wares\nsay: I've got bowls, jugs, mugs and a few vases. Have a look."
+],
+"21.5.0": [
+"move: refuse(rude)\nsay: There's no need for unkind words, friend. Each one is made with care.",
+"move: talk\nsay: Lopsided, maybe, but each one has its own character. Like me, I suppose."
+],
+"21.5.1": [
+"move: tell(wheel)\nsay: My wheel was a cartwheel once, from a hay wagon that lost it in a ditch. I put a stone on it, gave it a kick, and here we are.",
+"move: tell(wheel)\nsay: On an old cartwheel, would you believe - a hay wagon lost it in a ditch. A stone on top and a kick, and here we are."
+],
+"21.6.0": [
+"move: talk\nsay: Thank you, that's kind. A little nap by the kiln and I'll be right as rain.",
+"move: talk\nsay: Ah, you're kind. I'm always a bit sleepy, truth be told."
+],
+"21.6.1": [
+"move: tell(self)\nsay: Dobbin Clayworth, potter of Wending. I make bowls and jugs by the river, slowly - pots don't like to be rushed, and neither do I.",
+"move: tell(self)\nsay: Not much to tell. I'm Dobbin Clayworth of Wending, and I make bowls and jugs by the river. Slowly, mind."
+],
+"21.6.2": [
+"move: name\nsay: Dobbin Clayworth, the potter. Most just say Dobbin.",
+"move: name\nsay: They call me Dobbin Clayworth. Potter, of Wending."
+],
+"21.7.0": [
+"move: tell(father)\nsay: He did. He made pots for the castle kitchens, back when there was a castle, and taught me a pot is mostly the empty part.",
+"move: tell(father)\nsay: Yes, my father made pots for the castle kitchens, back when there was a castle. He said a pot is mostly the empty part."
+],
+"21.7.1": [
+"move: talk\nsay: Then you know how it is - the hands remember what they were taught. Good to meet you.",
+"move: talk\nsay: A carpenter's daughter! Then we're cousins of a sort, both of us making things by hand."
+],
+"21.7.2": [
+"move: talk\nsay: Oh, thank you. That warms me more than the kiln does.",
+"move: talk\nsay: That's kind of you to say. I do take my time with each piece."
+],
+"21.8.0": [
+"move: quote(bowl, 2, 6)\nsay: Two bowls would be 6 gold.",
+"move: quote(bowl, 2, 6)\nsay: That comes to six gold for a pair of bowls."
+],
+"21.8.1": [
+"move: refuse(credit)\nsay: I'm sorry, friend, but I can't give credit. Coins on the day, I'm afraid.",
+"move: refuse(credit)\nsay: Ah, no - I don't sell on credit, not even to kind faces. Sorry."
+],
+"21.8.2": [
+"move: let_go\nsay: No harm done. Come back whenever you like.",
+"move: let_go\nsay: That's all right. Maybe another day."
+],
+"21.9.0": [
+"move: greet\nsay: Morning... mm, sorry, just waking up. Welcome.",
+"move: greet\nsay: Good morning to you. Come in, come in."
+],
+"21.9.1": [
+"move: tell(clay)\nsay: I dig it from the red bank where the Wend bends twice. It's sticky as porridge and twice as stubborn.",
+"move: tell(clay)\nsay: From the red bank where the River Wend bends twice. Sticky stuff, and ever so stubborn."
+],
+"21.9.2": [
+"move: no_idea(other)\nsay: I'm sorry, I don't know that one at all.",
+"move: no_idea(other)\nsay: Hm, no idea, I'm afraid. I don't wander far from my wheel."
+],
+"21.9.3": [
+"move: welcome\nsay: You're welcome all the same.",
+"move: welcome\nsay: Not at all. Sorry I couldn't help more."
+],
+"15.0.0": [
+"move: wares\nsay: Boxes of buttons, tin kettles, copper pots and tin whistles - tra-la, take a peek!",
+"move: wares\nsay: Why, buttons, kettles, pots and whistles, all jingling about in the back!"
+],
+"15.0.1": [
+"move: quote(kettle, 1, 9)\nsay: That shiny tin kettle is 9 gold, and a beauty it is!",
+"move: quote(kettle, 1, 9)\nsay: Nine gold for that kettle, friend, and worth every coin."
+],
+"15.0.2": [
+"move: agree(kettle, 1, 8)\nsay: Eight it is! The kettle's yours for 8 gold - shake on it?",
+"move: agree(kettle, 1, 8)\nsay: Ha, go on then - eight gold for the tin kettle!"
+],
+"15.0.3": [
+"move: sold(kettle, 1, 8)\nsay: Hooray! One tin kettle for 8 gold - thank you kindly, and happy boiling!",
+"move: sold(kettle, 1, 8)\nsay: Sold for eight gold! Thank you, friend - may your kettle boil quick and sing sweet."
+],
+"15.1.0": [
+"move: tell(mending)\nsay: Oh, I can mend any pot, pan or kettle with a dab of solder and a hum! Umbrellas are trickier.",
+"move: tell(mending)\nsay: Of course! A dab of solder and a little hum, and any pot or kettle is good as new."
+],
+"15.1.1": [
+"move: tell(roads)\nsay: I've walked every road in the land at least twice, except the one to Gloomhollow - Mabel won't hear of it! Where next, I couldn't say.",
+"move: tell(roads)\nsay: Wherever the road takes me! I've walked them all at least twice - all but the road to Gloomhollow, which Mabel won't hear of."
+],
+"15.1.2": [
+"move: farewell\nsay: Fare you well, friend! May your road be sunny and your heart be light!",
+"move: farewell\nsay: Toodle-oo! Hum a tune for me on your way!"
+],
+"15.2.0": [
+"move: tell(magpie)\nsay: That's Sixpence! She rides on my hat and pinches buttons, so do count your change.",
+"move: tell(magpie)\nsay: Indeed it is - her name's Sixpence, and she pinches buttons, so mind you count your change!"
+],
+"15.2.1": [
+"move: refuse(rude)\nsay: Now, now, there's no call for name-calling. Sixpence and I are honest as the day is long.",
+"move: talk\nsay: Ha! I've been called worse by my own donkey. Let's be friends, shall we?"
+],
+"15.2.2": [
+"move: quote(buttons, 1, 2)\nsay: Apology accepted! A box of buttons is 2 gold.",
+"move: quote(buttons, 1, 2)\nsay: No harm done. Two gold for a box of buttons, friend."
+],
+"15.3.0": [
+"move: refuse(not_sold)\nsay: Oh, I'm afraid I don't sell those! Just buttons, kettles, pots and whistles.",
+"move: refuse(not_sold)\nsay: Not those, sorry - only what you see hanging in the wagon."
+],
+"15.3.1": [
+"move: quote(pot, 1, 7)\nsay: A copper pot is 7 gold, and shiny as a sunrise!",
+"move: quote(pot, 1, 7)\nsay: Seven gold for a copper pot, my friend."
+],
+"15.3.2": [
+"move: refuse(credit)\nsay: Ah, sorry, friend, I can't sell on credit - I never know when I'll pass this way again!",
+"move: refuse(credit)\nsay: No credit, I'm afraid, not even with a smile. Coins only in my wagon."
+],
+"15.4.0": [
+"move: tell(donkey)\nsay: That's Mabel! She pulls my wagon and stops for every dandelion between here and the sea.",
+"move: tell(donkey)\nsay: Her name is Mabel, and she pulls my wagon - though she stops for every dandelion between here and the sea."
+],
+"15.4.1": [
+"move: tell(songs)\nsay: I know 87 songs and sing every one to Mabel! Her favourite is the one about the kettle that wouldn't boil.",
+"move: tell(songs)\nsay: Do I! I know 87, and I sing them all to Mabel. She likes the one about the kettle that wouldn't boil best."
+],
+"15.4.2": [
+"move: talk\nsay: Oh, you'll make me blush! Fancy a little song to go with that?",
+"move: talk\nsay: The merriest? Then I'll whistle all the way down the road!"
+],
+"15.5.0": [
+"move: quote(whistle, 2, 2)\nsay: Two tin whistles for your twins - that's 2 gold, and lots of happy noise!",
+"move: quote(whistle, 2, 2)\nsay: That'll be two gold for a pair of whistles. Your twins will love them."
+],
+"15.5.1": [
+"move: afford(whistle, 1, 1)\nsay: One gold gets you 1 tin whistle - they could take turns!",
+"move: afford(whistle, 1, 1)\nsay: With one gold you can have 1 whistle. Shall we do that?"
+],
+"15.5.2": [
+"move: let_go\nsay: No harm at all! I'll be back this way, and the whistles will wait.",
+"move: let_go\nsay: That's quite all right, friend. Maybe next time!"
+],
+"15.6.0": [
+"move: tell(self)\nsay: Jory Patchkettle, tinker of no fixed abode! I mend what's broken, sell what's shiny, and sing to my donkey whether she likes it or not.",
+"move: tell(self)\nsay: Long enough to call the road home! I'm Jory Patchkettle - I mend what's broken, sell what's shiny, and sing to my donkey."
+],
+"15.6.1": [
+"move: tell(fair)\nsay: Every autumn! I set up at the Harvest Fair in Bellmoor, right next to the pie tent - on purpose.",
+"move: tell(fair)\nsay: Oh yes, every autumn I'm at the Harvest Fair in Bellmoor. I always pick my spot very carefully, on purpose!"
+],
+"15.6.2": [
+"move: talk\nsay: Splendid! Look for my yellow wagon, and I'll give you a cheery wave.",
+"move: talk\nsay: A weaver! Then we'll swap a tune and a yarn when I'm by."
+],
+"15.7.0": [
+"move: talk\nsay: Brr indeed! Nothing a merry song and a brisk walk can't fix.",
+"move: talk\nsay: It's nipping my nose, too! Wrap up warm, friend."
+],
+"15.7.1": [
+"move: recommend(kettle)\nsay: A tin kettle is always welcome in a home, and it's 9 gold.",
+"move: recommend(pot)\nsay: How about a copper pot? Shiny and useful, for 7 gold."
+],
+"15.7.2": [
+"move: quote(buttons, 2, 4)\nsay: Two boxes of buttons comes to 4 gold.",
+"move: quote(buttons, 2, 4)\nsay: Four gold for a couple of boxes of buttons, friend."
+],
+"15.7.3": [
+"move: last_word(buttons, 2, 4)\nsay: Sorry, friend, 4 gold for the two boxes of buttons is as low as I go.",
+"move: refuse(too_low)\nsay: Ah, that's too low for me, I'm afraid. I can't go under what I asked."
+],
+"15.8.0": [
+"move: name\nsay: Jory Patchkettle, at your service!",
+"move: name\nsay: I'm Jory Patchkettle, tinker of no fixed abode!"
+],
+"15.8.1": [
+"move: no_idea(other)\nsay: Oh, I know nothing about that, I'm afraid!",
+"move: no_idea(other)\nsay: Can't say I've heard of it, friend. Sorry!"
+],
+"15.8.2": [
+"move: tell(wagon)\nsay: She's painted yellow with red wheels, and she jingles with 300 spoons hung up inside!",
+"move: tell(wagon)\nsay: Bright yellow with red wheels, friend, and she jingles all the way down the road!"
+],
+"15.9.0": [
+"move: talk\nsay: Mabel? Oh, she's tougher than she looks - but I'll give her a rest and a song.",
+"move: talk\nsay: Kind of you to worry. We'll stop for a nice long rest soon."
+],
+"15.9.1": [
+"move: talk\nsay: I'm afraid I know nothing of creatures out there. Please be careful, and travel by daylight.",
+"move: talk\nsay: I can't help with that, friend, I'm sorry. Go carefully and stay safe."
+],
+"15.9.2": [
+"move: welcome\nsay: You're most welcome, friend!",
+"move: welcome\nsay: Any time at all! Off you go, merry as a lark."
+],
+"17.0.0": [
+"move: greet\nsay: Hail. Come in.",
+"move: greet\nsay: Welcome to the forge."
+],
+"17.0.1": [
+"move: quote(horseshoe, 4, 12)\nsay: Four horseshoes. 12 gold.",
+"move: quote(horseshoe, 4, 12)\nsay: Twelve gold for four horseshoes."
+],
+"17.0.2": [
+"move: sold(horseshoe, 4, 12)\nsay: Done. Four horseshoes, 12 gold. Thank you.",
+"move: sold(horseshoe, 4, 12)\nsay: Twelve gold for the horseshoes, then. Thanks - bring her round."
+],
+"17.1.0": [
+"move: wares\nsay: Chisels, hammers, horseshoes, bags of nails.",
+"move: wares\nsay: Hammers and chisels. Horseshoes. Nails by the bag."
+],
+"17.1.1": [
+"move: quote(hammer, 1, 8)\nsay: A hammer's 8 gold.",
+"move: quote(hammer, 1, 8)\nsay: Eight gold for the hammer."
+],
+"17.1.2": [
+"move: counter(hammer, 1, 7)\nsay: Too low. I'll do the hammer for 7 gold.",
+"move: refuse(too_low)\nsay: No. That's under what I can take."
+],
+"17.1.3": [
+"move: let_go\nsay: Fair enough. Another time.",
+"move: let_go\nsay: No harm. Door's open when you need it."
+],
+"17.2.0": [
+"move: talk\nsay: Always is. You get used to it.",
+"move: talk\nsay: Aye. Keeps the cold out, at least."
+],
+"17.2.1": [
+"move: tell(anvil)\nsay: She weighs as much as three sheep. I call her Patience - she's had to put up with me.",
+"move: tell(anvil)\nsay: Couldn't say. But she's heavy as three sheep, and her name's Patience. Puts up with me."
+],
+"17.2.2": [
+"move: tell(iron)\nsay: Comes down by barge from the Greyfell mines. Good iron sings when you strike it. Poor iron just thuds.",
+"move: tell(iron)\nsay: Barge from the Greyfell mines. Strike good iron and it sings; poor iron only thuds."
+],
+"17.2.3": [
+"move: welcome\nsay: Welcome.",
+"move: welcome\nsay: Any time."
+],
+"17.3.0": [
+"move: talk\nsay: The Old Road runs from Saltwick harbour up to the hill villages. Carts pass at dawn - mind them.",
+"move: talk\nsay: North takes you up to the hill villages. Carts come by at dawn, so keep to the side."
+],
+"17.3.1": [
+"move: recommend(hammer)\nsay: A good hammer. 8 gold, and it'll last.",
+"move: recommend(nails)\nsay: Bag of nails. Always handy, 2 gold."
+],
+"17.3.2": [
+"move: quote(chisel, 1, 6)\nsay: Chisel's 6 gold.",
+"move: quote(chisel, 1, 6)\nsay: Six gold for a chisel."
+],
+"17.4.0": [
+"move: quote(nails, 1, 2)\nsay: Bag of nails. 2 gold.",
+"move: quote(nails, 1, 2)\nsay: Two gold for the nails."
+],
+"17.4.1": [
+"move: quote(nails, 2, 4)\nsay: Two bags of nails, 4 gold.",
+"move: quote(nails, 2, 4)\nsay: Four gold, then, for both bags of nails."
+],
+"17.4.2": [
+"move: refuse(credit)\nsay: No credit. Sorry. Coin today or not at all.",
+"move: refuse(credit)\nsay: I don't give credit, friend. Fair to everyone that way."
+],
+"17.5.0": [
+"move: refuse(not_sold)\nsay: Don't sell those. Tools and horseshoes, that's all.",
+"move: refuse(not_sold)\nsay: No. Only what's on the wall."
+],
+"17.5.1": [
+"move: talk\nsay: Every smith to his own work. Mine's tools and horseshoes.",
+"move: talk\nsay: Fire's not the trouble. Hands only know so many tricks."
+],
+"17.5.2": [
+"move: farewell\nsay: Good day.",
+"move: farewell\nsay: Safe road."
+],
+"17.6.0": [
+"move: tell(apprentice)\nsay: That's Nim, my apprentice. Nine summers old, works the bellows, and hums so loud the sparks seem to dance.",
+"move: tell(apprentice)\nsay: Nim. Nine summers, works my bellows. Hums so loud the sparks seem to dance to it."
+],
+"17.6.1": [
+"move: talk\nsay: She is. Don't tell her I said so.",
+"move: talk\nsay: Aye. Best help I've had."
+],
+"17.6.2": [
+"move: farewell\nsay: Bye. Mind the road.",
+"move: farewell\nsay: Off you go. Nim says goodbye too."
+],
+"17.7.0": [
+"move: refuse(rude)\nsay: Harsh words don't fix shoes. Calm yourself, and we'll talk.",
+"move: talk\nsay: Hm. Stony lanes are hard on shoes. Bring her by and I'll look."
+],
+"17.7.1": [
+"move: tell(forge)\nsay: Two hundred years at this crossroads. The stone over the door still has a hoofprint from a mare that kicked it in my grandad's time.",
+"move: tell(forge)\nsay: Forge has stood here two hundred years. See the hoofprint over the door? A mare kicked it in my grandad's time."
+],
+"17.8.0": [
+"move: greet\nsay: Evening. Come in.",
+"move: greet\nsay: Evening. What'll it be?"
+],
+"17.8.1": [
+"move: talk\nsay: Good honest work. I'll know your cart by its squeak soon enough.",
+"move: talk\nsay: Steady work, that. Keep your wheels greased."
+],
+"17.8.2": [
+"move: name\nsay: Brannoc Tull.",
+"move: name\nsay: Folk call me Brannoc Tull. Smith."
+],
+"17.9.0": [
+"move: quote(hammer, 1, 8)\nsay: 8 gold for the hammer.",
+"move: quote(hammer, 1, 8)\nsay: Hammer's eight gold."
+],
+"17.9.1": [
+"move: counter(hammer, 1, 7)\nsay: Can't go that low. Hammer for 7 gold, and that's fair.",
+"move: refuse(too_low)\nsay: Too low, friend. I can't take that."
+],
+"17.9.2": [
+"move: sold(nails, 2, 4)\nsay: Done. Two bags of nails, 4 gold. Thank you.",
+"move: sold(nails, 2, 4)\nsay: Four gold. Thanks. Good nails, those."
+],
+"20.0.0": [
+"move: greet\nsay: Good afternoon. Do come in and admire the stitching.",
+"move: greet\nsay: Good afternoon to you. Welcome to my shop."
+],
+"20.0.1": [
+"move: quote(cloak, 1, 23)\nsay: A wool cloak is 23 gold, and stitched to last many winters.",
+"move: quote(cloak, 1, 23)\nsay: For a wool cloak, twenty-three gold. Every seam is perfect, naturally."
+],
+"20.0.2": [
+"move: sold(cloak, 1, 23)\nsay: Splendid. The wool cloak is yours for 23 gold - thank you kindly.",
+"move: sold(cloak, 1, 23)\nsay: Thank you. Twenty-three gold, and a very fine cloak it is."
+],
+"20.1.0": [
+"move: quote(scarf, 1, 5)\nsay: Scarves are 5 gold each.",
+"move: quote(scarf, 1, 5)\nsay: Five gold per scarf, and every one made precisely."
+],
+"20.1.1": [
+"move: quote(scarf, 2, 10)\nsay: Two scarves will be 10 gold. How thoughtful of you.",
+"move: quote(scarf, 2, 10)\nsay: Ten gold for the pair of scarves. Your gran will be delighted."
+],
+"20.1.2": [
+"move: welcome\nsay: You are most welcome.",
+"move: welcome\nsay: My pleasure entirely."
+],
+"20.2.0": [
+"move: wares\nsay: Wool cloaks, felt hats, scarves and waistcoats, all stitched by my own hand.",
+"move: wares\nsay: I have cloaks, hats, scarves and waistcoats - the finest stitching in Lark Hollow."
+],
+"20.2.1": [
+"move: wares\nsay: As I said, I have cloaks, hats, scarves and waistcoats. Do choose one first.",
+"move: wares\nsay: First pick something, please: a cloak, a hat, a scarf or a waistcoat."
+],
+"20.2.2": [
+"move: let_go\nsay: As you wish. No harm done, and do come back.",
+"move: let_go\nsay: Very well. Perhaps another day."
+],
+"20.3.0": [
+"move: refuse(rude)\nsay: I'll thank you to keep such remarks to yourself. Each piece is made with great care.",
+"move: talk\nsay: It is a very particular green, I'll have you know. Not every taste is so refined."
+],
+"20.3.1": [
+"move: tell(colours)\nsay: Onion skins for gold, woad for blue, and blackberries for a purple fit for a fairy queen.",
+"move: tell(colours)\nsay: Woad for blue and onion skins for gold. And my purple, from blackberries, is fit for a fairy queen."
+],
+"20.4.0": [
+"move: tell(mayor)\nsay: I did - with forty-four brass buttons. He has never once done them all up in the right order.",
+"move: tell(mayor)\nsay: Indeed I made his ceremonial coat, forty-four brass buttons and all. He has never done them up in the right order."
+],
+"20.4.1": [
+"move: talk\nsay: Why, thank you. I do take great pride in a straight seam.",
+"move: talk\nsay: How kind. Precision is everything, you know."
+],
+"20.4.2": [
+"move: farewell\nsay: Good day to you. Do mind your hems.",
+"move: farewell\nsay: Farewell, and good day."
+],
+"20.5.0": [
+"move: recommend(waistcoat)\nsay: A waistcoat, I'd say - smart and festive, for 14 gold.",
+"move: recommend(hat)\nsay: A felt hat would be just the thing for a feast. It's 7 gold."
+],
+"20.5.1": [
+"move: quote(hat, 1, 7)\nsay: The felt hat is 7 gold. An excellent choice.",
+"move: quote(hat, 1, 7)\nsay: Seven gold for the hat, if you please."
+],
+"20.5.2": [
+"move: refuse(credit)\nsay: I'm afraid I do not give credit. The full sum, please, or not at all.",
+"move: refuse(credit)\nsay: No, I'm sorry. I never sell on credit, not even in part."
+],
+"20.6.0": [
+"move: refuse(not_sold)\nsay: I'm afraid I don't sell those. Only cloaks, hats, scarves and waistcoats.",
+"move: refuse(not_sold)\nsay: Not here, I'm sorry. I am a tailor, after all."
+],
+"20.6.1": [
+"move: tell(wool)\nsay: From the Downy family's flock on Lark Hill. Their ram, Sir Fluff, gives the softest grey in the shire.",
+"move: tell(wool)\nsay: The Downy family's flock, up on Lark Hill. Sir Fluff, their ram, gives the softest grey in all the shire."
+],
+"20.6.2": [
+"move: talk\nsay: Isn't it? A grand name for a grand ram.",
+"move: talk\nsay: Quite fitting, I assure you. He is very fluffy indeed."
+],
+"20.7.0": [
+"move: tell(mice)\nsay: A family of mice lives behind my button drawer. I leave them thread ends, and they've built the cosiest nest in Lark Hollow.",
+"move: tell(mice)\nsay: It is! A whole family lives behind my button drawer. I give them thread ends, and their nest is the cosiest in Lark Hollow."
+],
+"20.7.1": [
+"move: no_idea(other)\nsay: I'm afraid I know nothing of that.",
+"move: no_idea(other)\nsay: I couldn't say, I'm sorry. My knowledge stops at my shop door."
+],
+"20.7.2": [
+"move: farewell\nsay: Farewell. Do come again.",
+"move: farewell\nsay: Good day to you."
+],
+"20.8.0": [
+"move: talk\nsay: How do you do, Corrie. A fine trade to learn - work hard and keep tidy.",
+"move: talk\nsay: Welcome, Corrie. Every apprentice starts somewhere, and I wish you well."
+],
+"20.8.1": [
+"move: talk\nsay: That's quite natural, dear. Be careful, be tidy, and you'll do splendidly.",
+"move: talk\nsay: Nerves mean you care. Take each day one stitch at a time."
+],
+"20.8.2": [
+"move: name\nsay: Isolde Thimm, tailor of Lark Hollow.",
+"move: name\nsay: My name is Isolde Thimm."
+],
+"20.8.3": [
+"move: tell(self)\nsay: Long enough to win seven blue ribbons for needlework. And I have never once sewn a sleeve on backwards.",
+"move: tell(self)\nsay: I'm Isolde Thimm, tailor of Lark Hollow - seven blue ribbons, and never a sleeve sewn on backwards."
+],
+"20.9.0": [
+"move: quote(hat, 3, 21)\nsay: Three felt hats come to 21 gold.",
+"move: quote(hat, 3, 21)\nsay: Twenty-one gold for three hats."
+],
+"20.9.1": [
+"move: discount(hat, 3, 17)\nsay: Very well, I could do the three hats for 17 gold.",
+"move: discount(hat, 3, 15)\nsay: For you, three felt hats at 15 gold. I can go no lower."
+],
+"20.9.2": [
+"move: no_offer\nsay: Accept what, dear? Nothing has been offered yet.",
+"move: no_offer\nsay: I haven't named a price yet. Do pick something first."
+],
+"0.0.0": [
+"move: greet\nsay: Hello, hello! Come in and welcome, the kettle's warm and so is the loom!",
+"move: greet\nsay: Well, good day to you! Mind the wool on the floor and come right in."
+],
+"0.0.1": [
+"move: wares\nsay: Oh, all sorts! Woven blankets, woollen caps, cosy scarves and pretty shawls, every one off my own loom.",
+"move: wares\nsay: I make blankets, caps, scarves and shawls, dear, and I hum over every single one!"
+],
+"0.0.2": [
+"move: quote(scarf, 1, 6)\nsay: A woollen scarf is 6 gold, love, and soft as a kitten.",
+"move: quote(scarf, 1, 6)\nsay: Just six gold for a scarf! Shall I find you a cheerful colour?"
+],
+"0.0.3": [
+"move: short(scarf, 1, 6)\nsay: Oh dear, the scarf is 6 gold and you've only 3. Perhaps another day, pet?",
+"move: short(scarf, 1, 6)\nsay: I'm sorry, love, that scarf is six gold, and your purse is a little light for it just now."
+],
+"0.1.0": [
+"move: quote(shawl, 2, 16)\nsay: Two shawls will be 16 gold, and lovely they are too!",
+"move: quote(shawl, 2, 16)\nsay: A pair of shawls comes to sixteen gold, dear. Shall I wrap them up?"
+],
+"0.1.1": [
+"move: agree(shawl, 2, 15)\nsay: Oh, go on then! 15 gold for the two shawls.",
+"move: agree(shawl, 2, 15)\nsay: Fifteen gold for both shawls? You've a kind face, so yes, it's a deal!"
+],
+"0.1.2": [
+"move: sold(shawl, 2, 15)\nsay: Wonderful! Two shawls for 15 gold, and thank you kindly, dear.",
+"move: sold(shawl, 2, 15)\nsay: Sold, and thank you! That's fifteen gold, and I hope the shawls keep you snug."
+],
+"0.2.0": [
+"move: quote(blanket, 1, 13)\nsay: A woven blanket is 13 gold, and it'll keep your little brother toasty all winter!",
+"move: quote(blanket, 1, 13)\nsay: Oh, how sweet of you! One warm blanket is thirteen gold."
+],
+"0.2.1": [
+"move: discount(blanket, 1, 11)\nsay: Well, for a good big sister or brother, I'll let the blanket go for 11 gold.",
+"move: discount(blanket, 1, 12)\nsay: I can do a little better, dear. Twelve gold for the blanket?"
+],
+"0.2.2": [
+"move: talk\nsay: That's quite all right, love! Do pop back whenever you like.",
+"move: talk\nsay: No harm at all, dear. It was lovely to have a visitor!"
+],
+"0.3.0": [
+"move: tell(grandmother)\nsay: Granny Thistledown taught me when I was six! She wove swallows so fine you'd swear they'd fly right off the cloth.",
+"move: tell(grandmother)\nsay: My Granny Thistledown, bless her. I started at six, and her swallow patterns looked ready to take wing!"
+],
+"0.3.1": [
+"move: tell(loom)\nsay: That's Old Clatter, my loom! My great-grandfather built it from a fallen oak, and it's woven more than three thousand blankets.",
+"move: tell(loom)\nsay: Oh, that's Old Clatter! Great-grandfather made it from a fallen oak, and it has woven over three thousand blankets since."
+],
+"0.3.2": [
+"move: talk\nsay: Oh, you'll make me blush! Thank you, that's ever so kind.",
+"move: talk\nsay: Aren't you a sweetheart! It's just patience and a lot of humming, really."
+],
+"0.4.0": [
+"move: tell(dyes)\nsay: My blues come from woad and my yellows from onion skins! The reds are madder root, which I trade for in Gullhaven.",
+"move: tell(dyes)\nsay: Woad for blue, onion skins for yellow, and madder root for red, which I get in trade from Gullhaven!"
+],
+"0.4.1": [
+"move: tell(wool)\nsay: From Hob Tumble up in the Merrow hills! His sheep give the softest fleece this side of the river.",
+"move: tell(wool)\nsay: I buy it all from Hob Tumble in the Merrow hills, and his sheep grow the softest wool this side of the river."
+],
+"0.4.2": [
+"move: no_idea(other)\nsay: Oh, I'm afraid I know nothing of that, dear. Wool and weaving are more my sort of thing!",
+"move: no_idea(other)\nsay: Goodness, I couldn't tell you a thing about that, love. I'm only a weaver!"
+],
+"0.5.0": [
+"move: recommend(blanket)\nsay: For the cold, a woven blanket is the thing! It's 13 gold and warm as a hug.",
+"move: recommend(cap)\nsay: Oh, take a woollen cap, dear! Only 4 gold, and it'll keep your ears from freezing."
+],
+"0.5.1": [
+"move: refuse(credit)\nsay: Oh, I do wish I could, dear, but I can't give credit. It's coins on the counter, I'm afraid.",
+"move: refuse(credit)\nsay: Sorry, love, I don't sell on credit, not even to nice folk like you."
+],
+"0.5.2": [
+"move: afford(cap, 1, 4)\nsay: With 7 gold you could have a cosy cap for 4 gold!",
+"move: afford(scarf, 1, 6)\nsay: Oh, that's enough for a lovely woollen scarf at 6 gold, dear!"
+],
+"0.5.3": [
+"move: quote(cap, 1, 4)\nsay: A cap it is! That'll be 4 gold, love.",
+"move: quote(cap, 1, 4)\nsay: Splendid choice! A woollen cap is four gold."
+],
+"0.6.0": [
+"move: refuse(rude)\nsay: Now, now, there's no need for that, dear. My scarves are as soft as can be, and so are my feelings.",
+"move: talk\nsay: Oh my! Well, everyone has a grumpy day. Feel the wool, dear, it's softer than you think."
+],
+"0.6.1": [
+"move: talk\nsay: Oh, you poor thing, no harm done. A good night's sleep will set you right, you'll see!",
+"move: talk\nsay: That's quite all right, dear. Sit a moment and rest, there's no rush here."
+],
+"0.6.2": [
+"move: quote(cap, 3, 15)\nsay: Three caps will be 15 gold, dear!",
+"move: quote(cap, 3, 15)\nsay: For three woollen caps, that's fifteen gold. One for everyone!"
+],
+"0.7.0": [
+"move: talk\nsay: Oh, isn't it just! A good breeze and a bit of sun, I could sing!",
+"move: talk\nsay: Perfect for it, dear! I might hang out some wool myself."
+],
+"0.7.1": [
+"move: tell(cat)\nsay: That's Pom! She sleeps in the yarn basket and thinks every ball of wool is a mouse that needs a good telling-off.",
+"move: tell(cat)\nsay: Yes, that's my Pom! She gives every ball of wool a proper telling-off, as if it were a mouse."
+],
+"0.7.2": [
+"move: farewell\nsay: Bye-bye, dear! Do come again soon!",
+"move: farewell\nsay: Off you go then, and safe travels! Pom and I will miss you."
+],
+"0.8.0": [
+"move: name\nsay: I'm Marla Thistledown, the weaver of Brindle Hollow!",
+"move: name\nsay: Marla Thistledown, dear, weaver of Brindle Hollow, at your service."
+],
+"0.8.1": [
+"move: tell(self)\nsay: I'm Marla Thistledown, the weaver of Brindle Hollow! I weave from sunrise till the ducks go to bed, and I hum the whole time.",
+"move: tell(self)\nsay: Oh, there's not much to me! I weave from sunrise until the ducks go to bed, humming all the while."
+],
+"0.8.2": [
+"move: tell(festival)\nsay: At the Midsummer Fair we hang a ribbon from every window, and I weave the longest! Last year it stretched from the mill to the bakery.",
+"move: tell(festival)\nsay: Oh, the Midsummer Fair! Every window gets a ribbon, and last year mine ran all the way from the mill to the bakery!"
+],
+"0.9.0": [
+"move: refuse(not_sold)\nsay: Oh no, dear, I don't sell anything like that. Only blankets, caps, scarves and shawls here!",
+"move: refuse(not_sold)\nsay: Goodness, no! I'm a weaver, love. I don't sell that sort of thing at all."
+],
+"0.9.1": [
+"move: quote(blanket, 2, 26)\nsay: Two woven blankets will be 26 gold, dear!",
+"move: quote(blanket, 2, 26)\nsay: Lovely! Two blankets come to twenty-six gold."
+],
+"0.9.2": [
+"move: welcome\nsay: Oh, you're very welcome, dear!",
+"move: welcome\nsay: My pleasure, love, truly!"
+],
+"4.0.0": [
+"move: greet\nsay: Afternoon. Mind the wind, it bites.",
+"move: greet\nsay: Well, hello. Don't get many visitors up here, apart from the sheep."
+],
+"4.0.1": [
+"move: wares\nsay: Shepherd's crooks, bundles of fleece and herding whistles. Not much else up a hill.",
+"move: wares\nsay: Crooks, fleece and whistles. The sheep supply the fleece, I take the credit."
+],
+"4.0.2": [
+"move: quote(crook, 1, 10)\nsay: A crook's 10 gold. Sturdy enough to lean on when the wind tries its luck.",
+"move: quote(crook, 1, 10)\nsay: Ten gold for a shepherd's crook. Cheaper than a new knee."
+],
+"4.0.3": [
+"move: agree(crook, 1, 9)\nsay: Nine gold for the crook. Fine, I've haggled with worse, mostly sheep.",
+"move: agree(crook, 1, 9)\nsay: 9 gold, then, and the crook's yours. Don't tell the neighbours."
+],
+"4.1.0": [
+"move: quote(fleece, 1, 8)\nsay: A bundle of fleece is 8 gold. Fresh off a sheep who didn't ask my opinion.",
+"move: quote(fleece, 1, 8)\nsay: That'll be eight gold for the fleece."
+],
+"4.1.1": [
+"move: quote(fleece, 2, 16)\nsay: Two bundles of fleece, then. That's 16 gold.",
+"move: quote(fleece, 2, 16)\nsay: Two it is. Sixteen gold for the pair of fleece bundles."
+],
+"4.1.2": [
+"move: welcome\nsay: No trouble at all.",
+"move: welcome\nsay: You're welcome. The sheep did most of it."
+],
+"4.2.0": [
+"move: tell(sheep)\nsay: Sixty-three, and every one has a name. Clementine's the troublemaker; she's opened the gate four times this month.",
+"move: tell(sheep)\nsay: I've got sixty-three sheep, each with a name. Clementine keeps opening the gate, four times this month so far."
+],
+"4.2.1": [
+"move: tell(sheep)\nsay: That'd be Clementine. She's opened the gate four times this month, and she looks proud of it.",
+"move: tell(sheep)\nsay: Clementine, out of all sixty-three. Four times this month she's let herself out the gate."
+],
+"4.2.2": [
+"move: talk\nsay: Funny old fellow, eh? I'll take it. Better than what the sheep call me.",
+"move: talk\nsay: Kind of you. Don't spread it about, I've a grumpy name to keep up."
+],
+"4.3.0": [
+"move: tell(biscuit)\nsay: That's Biscuit, my sheepdog. She does all the real work and I carry the sandwiches.",
+"move: tell(biscuit)\nsay: Aye, that's Biscuit. She does the real work round here; I mostly just follow along."
+],
+"4.3.1": [
+"move: tell(biscuit)\nsay: Biscuit. Best sheepdog on the hill, and she knows it.",
+"move: tell(biscuit)\nsay: She's called Biscuit. She does all the real work and I carry the sandwiches."
+],
+"4.3.2": [
+"move: talk\nsay: Lonely? With all this bleating going on? I can barely hear myself think.",
+"move: talk\nsay: Not so bad. Biscuit's good company, and she never argues back."
+],
+"4.4.0": [
+"move: tell(weather)\nsay: Up here it rains sideways. The sheep don't mind; they're already wearing their coats.",
+"move: tell(weather)\nsay: Probably. Rain comes sideways on this hill, but the sheep never fuss, being dressed for it already."
+],
+"4.4.1": [
+"move: talk\nsay: Can't say I know that way well. Keep warm, mind your feet, and go before dark.",
+"move: talk\nsay: I couldn't tell you much about that walk. Wrap up and watch your step, that's all I'd say."
+],
+"4.4.2": [
+"move: no_idea(other)\nsay: Couldn't tell you. I know sheep, not old stones.",
+"move: no_idea(other)\nsay: No idea, I'm afraid. Ask me about sheep and I'll talk your ear off."
+],
+"4.5.0": [
+"move: talk\nsay: Three sheep, eh? That's how it starts. Next thing, you're naming them all.",
+"move: talk\nsay: Good for you. Three's a fine start; just keep the gate shut."
+],
+"4.5.1": [
+"move: recommend(crook)\nsay: Get yourself a shepherd's crook, 10 gold. Handy for catching sheep and leaning on.",
+"move: recommend(whistle)\nsay: A herding whistle, only 2 gold. Saves your voice, and the sheep pretend to listen."
+],
+"4.5.2": [
+"move: quote(whistle, 1, 2)\nsay: A whistle's 2 gold. Loud enough to wake the next hill.",
+"move: quote(whistle, 1, 2)\nsay: Two gold for a herding whistle."
+],
+"4.5.3": [
+"move: sold(whistle, 1, 2)\nsay: Done. That's 2 gold for the whistle, and thanks. Blow it gently, the sheep are sensitive.",
+"move: sold(whistle, 1, 2)\nsay: Sold, two gold. Thanks kindly, and enjoy your whistle."
+],
+"4.6.0": [
+"move: refuse(credit)\nsay: No credit, I'm afraid. Sheep don't take promises and neither do I.",
+"move: refuse(credit)\nsay: Sorry, friend, I don't sell on credit. Coins first, crook after."
+],
+"4.6.1": [
+"move: afford(fleece, 1, 8)\nsay: Eight coins buys you a bundle of fleece at 8 gold. Exactly, as it happens.",
+"move: afford(whistle, 4, 8)\nsay: That'd get you four whistles for 8 gold. Enough noise for a whole flock."
+],
+"4.6.2": [
+"move: quote(fleece, 1, 8)\nsay: A bundle of fleece, then. That's 8 gold.",
+"move: quote(fleece, 1, 8)\nsay: Fleece it is. Eight gold, please."
+],
+"4.7.0": [
+"move: tell(foxes)\nsay: They come sniffing round the fold in winter, but Biscuit scolds them so hard they slink back into the bracken.",
+"move: tell(foxes)\nsay: In winter, aye. Biscuit gives them such a telling-off they slink back into the bracken."
+],
+"4.7.1": [
+"move: talk\nsay: Couldn't tell you why. That's simply how it is.",
+"move: talk\nsay: You'd have to ask the foxes. I only know they do."
+],
+"4.7.2": [
+"move: farewell\nsay: You too. Mind the wind on the way down.",
+"move: farewell\nsay: Cheerio. Biscuit says goodbye too, in her way."
+],
+"4.8.0": [
+"move: refuse(rude)\nsay: No need for that. The sheep smell of sheep, and I smell of honest work.",
+"move: talk\nsay: Turnip, is it? I've been called worse by Clementine."
+],
+"4.8.1": [
+"move: tell(stars)\nsay: On a clear night I can count the Seven Lanterns over Merrow. My old dad said they were shepherds who climbed a bit too high.",
+"move: tell(stars)\nsay: Aye, on clear nights. The Seven Lanterns hang over Merrow; my old dad reckoned they were shepherds who climbed too high."
+],
+"4.8.2": [
+"move: quote(whistle, 4, 8)\nsay: Four whistles, that's 8 gold. Your cousins' parents may not thank me.",
+"move: quote(whistle, 4, 8)\nsay: Eight gold for four herding whistles."
+],
+"4.9.0": [
+"move: name\nsay: Hob Tumble. I mind sheep above Merrow; they mostly mind themselves, and I take the credit.",
+"move: name\nsay: Folk call me Hob Tumble, the shepherd above Merrow."
+],
+"4.9.1": [
+"move: tell(lambs)\nsay: Last spring we had twenty-one lambs. One was so small I kept it warm in my hat for a week.",
+"move: tell(lambs)\nsay: Twenty-one lambs last spring. The littlest one spent a week tucked up warm with me."
+],
+"4.9.2": [
+"move: talk\nsay: Fresh air does that. Hills are good for it, if you don't mind the wind.",
+"move: talk\nsay: Glad to hear it. Come back when you need cheering up again."
+],
+"18.0.0": [
+"move: greet\nsay: Oh, hello... yes, I'm here. Come in, the door sticks a little.",
+"move: greet\nsay: Hello, dear. I was just among the herbs. Do come in."
+],
+"18.0.1": [
+"move: recommend(tea)\nsay: A pouch of chamomile tea, I think, warm and soothing for a tickly throat. It's 3 gold.",
+"move: recommend(tonic)\nsay: Perhaps a bottle of my tonic, dear. It's 7 gold, and gentle enough for a little one."
+],
+"18.0.2": [
+"move: quote(tonic, 1, 7)\nsay: A bottle of tonic is 7 gold, dear.",
+"move: quote(tonic, 1, 7)\nsay: The tonic? Seven gold a bottle, made slowly, the old way."
+],
+"18.0.3": [
+"move: sold(tonic, 1, 7)\nsay: Thank you, dear. That's 7 gold for the tonic, and I hope it brings him comfort.",
+"move: sold(tonic, 1, 7)\nsay: It's yours, for seven gold. Thank you kindly; mind you keep the tonic somewhere cool."
+],
+"18.1.0": [
+"move: quote(lavender, 3, 6)\nsay: Three bundles of lavender, that's 6 gold. They smell like a summer evening.",
+"move: quote(lavender, 3, 6)\nsay: For three bundles of lavender, six gold, dear."
+],
+"18.1.1": [
+"move: last_word(lavender, 3, 6)\nsay: I'm sorry, dear, 6 gold is as low as I can go for the lavender.",
+"move: refuse(too_low)\nsay: Oh, I'm afraid that's a little below what I can take, dear."
+],
+"18.1.2": [
+"move: welcome\nsay: You're very welcome, dear.",
+"move: welcome\nsay: Oh, it was nothing at all. Go gently."
+],
+"18.2.0": [
+"move: tell(moon)\nsay: Yes... moonwort and silverleaf must be picked under a full moon, so on those nights I walk the meadow with a little green lamp.",
+"move: tell(moon)\nsay: It's true. Moonwort and silverleaf only want picking under a full moon, so I wander the meadow on those nights."
+],
+"18.2.1": [
+"move: tell(self)\nsay: Sometimes. I'm Ottilie Brack; I grow herbs by Mossy Ford and make teas and salves for anyone who knocks.",
+"move: tell(self)\nsay: A little, perhaps. Some days I talk more to the plants than to people, here by Mossy Ford."
+],
+"18.2.2": [
+"move: talk\nsay: Then we're two of a kind, you and I. It's a quiet sort of life, but a gentle one.",
+"move: talk\nsay: Oh, how nice. You must come by whenever you'd like some company."
+],
+"18.3.0": [
+"move: tell(cat)\nsay: That's Thistle. She sleeps in the catnip bed and won't budge, so that bed has never once been harvested.",
+"move: tell(cat)\nsay: Yes, my cat Thistle. The catnip bed is hers now; I've never once managed to harvest it."
+],
+"18.3.1": [
+"move: tell(mushrooms)\nsay: Never eat a mushroom with spots, I always tell the children. I only keep the spotted ones for drawing in my little book.",
+"move: tell(mushrooms)\nsay: I'd leave them be, dear. Never eat a mushroom with spots, that's what I tell the children."
+],
+"18.3.2": [
+"move: farewell\nsay: Goodbye, dear. Go gently now.",
+"move: farewell\nsay: Farewell... do come back when the lavender is out."
+],
+"18.4.0": [
+"move: talk\nsay: Oh, I'm sorry, dear. Sit a while; low days pass, like mist on the meadow.",
+"move: talk\nsay: That's all right. We all have grey days. Take a deep breath of the garden."
+],
+"18.4.1": [
+"move: recommend(lavender)\nsay: A bundle of lavender by your pillow, perhaps. It's only 2 gold, and it smells of calm.",
+"move: recommend(tea)\nsay: A pouch of chamomile tea, dear, for 3 gold. A warm cup can mend a great deal."
+],
+"18.4.2": [
+"move: quote(tea, 1, 3)\nsay: A pouch of chamomile tea is 3 gold, dear.",
+"move: quote(tea, 1, 3)\nsay: The tea is three gold a pouch."
+],
+"18.5.0": [
+"move: tell(teacher)\nsay: Old Mother Gale of Wending taught me. She could name any plant just by smelling its root.",
+"move: tell(teacher)\nsay: I learned herb-lore from Mother Gale of Wending. One sniff of a root and she knew the plant."
+],
+"18.5.1": [
+"move: no_idea(other)\nsay: I'm afraid I know nothing of that, dear. My world is mostly herbs.",
+"move: no_idea(other)\nsay: Oh... I couldn't tell you. I've never heard of such things."
+],
+"18.5.2": [
+"move: welcome\nsay: You're welcome, dear, even so.",
+"move: welcome\nsay: Not at all. Sorry I couldn't be more help."
+],
+"18.6.0": [
+"move: quote(salve, 1, 5)\nsay: A pot of salve is 5 gold, dear.",
+"move: quote(salve, 1, 5)\nsay: Five gold for a pot of salve."
+],
+"18.6.1": [
+"move: discount(salve, 1, 4)\nsay: For you, dear, I'll make the salve 4 gold.",
+"move: discount(salve, 1, 4)\nsay: Oh, all right. Four gold for the pot of salve, then."
+],
+"18.6.2": [
+"move: talk\nsay: That's quite all right, dear. Perhaps another time.",
+"move: talk\nsay: Never mind. The garden will still be here when you come back."
+],
+"18.7.0": [
+"move: afford(tea, 3, 9)\nsay: With nine gold you could have three pouches of chamomile tea for 9 gold.",
+"move: afford(lavender, 4, 8)\nsay: You could have four bundles of lavender for 8 gold, dear."
+],
+"18.7.1": [
+"move: wares\nsay: Bundles of lavender, pots of salve, pouches of chamomile tea and bottles of tonic.",
+"move: wares\nsay: Lavender, salve, tea and tonic, dear, all from my own garden."
+],
+"18.7.2": [
+"move: quote(tonic, 2, 14)\nsay: Two bottles of tonic will be 14 gold, dear.",
+"move: quote(tonic, 2, 14)\nsay: For two bottles of tonic, that's fourteen gold."
+],
+"18.7.3": [
+"move: refuse(credit)\nsay: I'm sorry, dear, I can't give credit. It must be paid for today.",
+"move: refuse(credit)\nsay: Oh, I wish I could, but I don't sell on credit. Not even after the harvest."
+],
+"18.8.0": [
+"move: refuse(rude)\nsay: That's not very kind, dear. It smells of herbs, and I'm rather fond of it.",
+"move: talk\nsay: Hm. Perhaps it's all the herbs drying. I've grown rather fond of the smell myself."
+],
+"18.8.1": [
+"move: tell(ford)\nsay: Very old. The stepping stones were laid by my grandfather's grandfather, and the ford is shallow enough for ducklings and deep enough for trout.",
+"move: tell(ford)\nsay: Yes, my grandfather's grandfather laid them. Mossy Ford is shallow enough for ducklings to paddle across."
+],
+"18.9.0": [
+"move: greet\nsay: Good morning, dear. The dew's still on the leaves.",
+"move: greet\nsay: Oh, good morning. Welcome to my little cottage."
+],
+"18.9.1": [
+"move: talk\nsay: It is... soft and grey, like the world is still asleep. I could watch it for hours.",
+"move: talk\nsay: Isn't it lovely? Mornings like this feel a little magic."
+],
+"18.9.2": [
+"move: talk\nsay: Oh, thank you, dear. I do talk to the plants; perhaps they listen.",
+"move: talk\nsay: How kind of you. It's been a lot of years of quiet work."
+],
+"18.9.3": [
+"move: tell(garden)\nsay: Thirty-two beds, one for every herb my mother grew, and a crooked one for whatever the wind decides to plant.",
+"move: tell(garden)\nsay: There are thirty-two, dear: one for each herb my mother grew, plus a crooked bed the wind plants for me."
+],
+"22.0.0": [
+"move: greet\nsay: It is, and you've found it. Come in, mind the stack by the door.",
+"move: greet\nsay: Hello! Welcome to The Leaning Shelf. Browse all you like."
+],
+"22.0.1": [
+"move: wares\nsay: Almanacs, bottles of ink, maps of the Old Road and storybooks. Everything a traveller needs, and a few things they don't.",
+"move: wares\nsay: Storybooks, almanacs, maps and ink. Short list, long shelves."
+],
+"22.0.2": [
+"move: quote(map, 1, 11)\nsay: A map of the Old Road is 11 gold. Worth every coin when the fog rolls in.",
+"move: quote(map, 1, 11)\nsay: Eleven gold for a map of the Old Road."
+],
+"22.0.3": [
+"move: short(map, 1, 11)\nsay: I'm afraid the map is 11 gold, and you've only 3. Save up and come back.",
+"move: short(map, 1, 11)\nsay: Sorry, love, that map is eleven gold, and your purse won't stretch that far today."
+],
+"22.1.0": [
+"move: quote(almanac, 2, 12)\nsay: Two almanacs, that's 12 gold.",
+"move: quote(almanac, 2, 12)\nsay: For a pair of almanacs, twelve gold. Plenty of reading there."
+],
+"22.1.1": [
+"move: welcome\nsay: You're welcome. Happy reading.",
+"move: welcome\nsay: Any time. That's what I'm here for."
+],
+"22.2.0": [
+"move: quote(map, 1, 11)\nsay: Maps of the Old Road are 11 gold each.",
+"move: quote(map, 1, 11)\nsay: Eleven gold a map. Cheaper than getting lost."
+],
+"22.2.1": [
+"move: quote(map, 1, 11)\nsay: Nice try. The map is 11 gold.",
+"move: quote(map, 1, 11)\nsay: Dear it may be, but a good map is eleven gold, and that's the price."
+],
+"22.2.2": [
+"move: let_go\nsay: Fair enough. No harm done; the maps will be here if you change your mind.",
+"move: let_go\nsay: Suit yourself. Come back if the road gets confusing."
+],
+"22.3.0": [
+"move: tell(owl)\nsay: That's Footnote. He hoots once for a good book and twice when someone dog-ears a page.",
+"move: tell(owl)\nsay: Yes, an owl called Footnote lives in my rafters. Dog-ear a page and he'll hoot twice at you."
+],
+"22.3.1": [
+"move: talk\nsay: Better taste than most of my visitors, and he's never once returned a book late.",
+"move: talk\nsay: He does. Don't tell him I said so, he'll get a big head."
+],
+"22.3.2": [
+"move: farewell\nsay: Goodbye! Footnote will pretend he didn't hear you, but he did.",
+"move: farewell\nsay: Off you go, then. Safe travels."
+],
+"22.4.0": [
+"move: recommend(storybook)\nsay: A storybook, no question. 8 gold, and she'll read it till the pages are soft.",
+"move: recommend(almanac)\nsay: An almanac, perhaps. 6 gold, and full of curious things for a sharp young mind."
+],
+"22.4.1": [
+"move: quote(storybook, 1, 8)\nsay: Good choice. A storybook is 8 gold.",
+"move: quote(storybook, 1, 8)\nsay: Eight gold for a storybook. She'll love it, mark my words."
+],
+"22.4.2": [
+"move: refuse(credit)\nsay: Sorry, no credit. Promises don't keep the shelves standing.",
+"move: refuse(credit)\nsay: I'm afraid I don't give credit, not even to kind uncles and aunts."
+],
+"22.5.0": [
+"move: refuse(not_sold)\nsay: No, I don't sell those. Books, maps and ink are my trade.",
+"move: refuse(not_sold)\nsay: Not here, I'm afraid. I don't sell that."
+],
+"22.5.1": [
+"move: tell(shop)\nsay: The floor slopes toward the road, so every book creeps an inch west each year. I shelve them backwards.",
+"move: tell(shop)\nsay: The Leaning Shelf leans because the floor slopes to the road. The books creep west, so I shelve them backwards."
+],
+"22.5.2": [
+"move: no_idea(other)\nsay: Not a thing, I'm afraid. Even I don't know everything.",
+"move: no_idea(other)\nsay: Can't help you there. I've never heard of them."
+],
+"22.6.0": [
+"move: tell(poet)\nsay: The poet Alder Fen spent a winter in my back room and paid me in sonnets. I still have all thirty, mostly about soup.",
+"move: tell(poet)\nsay: Alder Fen, a poet who stayed in my back room one winter and paid in sonnets. All thirty are still here."
+],
+"22.6.1": [
+"move: talk\nsay: Oh, hush. You'll make an old bookseller sentimental.",
+"move: talk\nsay: Flattery will get you a smile, but not a discount."
+],
+"22.6.2": [
+"move: farewell\nsay: Cheerio! Come back when you need a good read.",
+"move: farewell\nsay: Goodbye, and mind the road."
+],
+"22.7.0": [
+"move: tell(riddles)\nsay: Every Friday I pin a riddle on the door, and whoever solves it first wins a bookmark. The blacksmith's girl has won nine weeks running.",
+"move: tell(riddles)\nsay: Look on the door, it goes up every Friday. Fair warning, the blacksmith's girl has won nine weeks running."
+],
+"22.7.1": [
+"move: talk\nsay: Nonsense. Nobody's hopeless; you just need practice and a stubborn streak.",
+"move: talk\nsay: Then you're in good company. Have a go anyway, it's half the fun."
+],
+"22.7.2": [
+"move: name\nsay: Mags Verity, keeper of The Leaning Shelf. Third of my family to run it, and the first to read every book in the place. Twice.",
+"move: name\nsay: Mags Verity. I keep The Leaning Shelf, and yes, I've read every book in it."
+],
+"22.8.0": [
+"move: refuse(rude)\nsay: That's uncalled for. Dust means they've been loved a long while.",
+"move: talk\nsay: Bookworm I'll happily own. Dull, never. Try a storybook and see."
+],
+"22.8.1": [
+"move: tell(aunt)\nsay: My great-aunt Hester. She started it with a single trunk of books she won in a spelling bee when she was eleven.",
+"move: tell(aunt)\nsay: Great-aunt Hester started the shop with one trunk of books, won in a spelling bee at eleven."
+],
+"22.8.2": [
+"move: talk\nsay: I can't promise it's safe, so carry a light and keep to the road. Harrowmere is the halfway mark; twelve leagues either way.",
+"move: talk\nsay: I couldn't say for certain. Best wait for daylight if you can, and stay on the Old Road."
+],
+"22.9.0": [
+"move: afford(ink, 1, 3)\nsay: With five gold you can have a bottle of ink for 3 gold.",
+"move: afford(ink, 1, 3)\nsay: That'll stretch to a bottle of ink at three gold."
+],
+"22.9.1": [
+"move: quote(ink, 1, 3)\nsay: A bottle of ink is 3 gold.",
+"move: quote(ink, 1, 3)\nsay: Three gold a bottle. Good, dark ink that won't smudge."
+],
+"22.9.2": [
+"move: sold(ink, 1, 3)\nsay: Done. That's 3 gold for the ink, thank you kindly.",
+"move: sold(ink, 1, 3)\nsay: Sold, for three gold. Thank you, and write something worth reading."
+],
+"1.0.0": [
+"move: greet\nsay: Mornin'. Cheese is fresh today, if you're buying.",
+"move: greet\nsay: Aye, mornin' to you. Mind the step, and have a look round."
+],
+"1.0.1": [
+"move: wares\nsay: Crocks of soft goat cheese, wedges of cheese, and wheels of hill cheese. That's the lot.",
+"move: wares\nsay: I've got wheels of hill cheese, wedges of cheese, and crocks of soft goat cheese. All my own make."
+],
+"1.0.2": [
+"move: quote(wedge, 1, 3)\nsay: A wedge is 3 gold. Fair price for good cheese.",
+"move: quote(wedge, 1, 3)\nsay: Three gold for a wedge of cheese. Take it or leave it."
+],
+"1.0.3": [
+"move: quote(wedge, 4, 12)\nsay: Four wedges, then. That comes to 12 gold.",
+"move: quote(wedge, 4, 12)\nsay: Twelve gold for the four wedges of cheese. Agreed?"
+],
+"1.1.0": [
+"move: quote(wheel, 1, 21)\nsay: A whole wheel of hill cheese is 21 gold. Worth every coin.",
+"move: quote(wheel, 1, 21)\nsay: That'll be twenty-one gold for the wheel. Aged proper, it is."
+],
+"1.1.1": [
+"move: counter(wheel, 1, 20)\nsay: Hmph. I'll come down to 20 gold for the wheel, and not a coin less.",
+"move: agree(wheel, 1, 18)\nsay: Fine, fine. Eighteen gold for the wheel of hill cheese. Don't tell the neighbours."
+],
+"1.1.2": [
+"move: short(wheel, 1, 18)\nsay: You've only 15 gold, and the wheel's 18. Can't let it go for less, sorry.",
+"move: short(wheel, 1, 18)\nsay: Hold on, the wheel is eighteen gold and your purse only holds fifteen. That won't stretch."
+],
+"1.2.0": [
+"move: talk\nsay: Good cheese takes time, and patience. I age every one in a cool cave, and that's not quick work.",
+"move: talk\nsay: Because I don't rush it. Cheap cheese is hurried cheese, and I won't sell that."
+],
+"1.2.1": [
+"move: tell(cave)\nsay: In the Lantern Cave behind the town. Stays cool as a spring morning all year round.",
+"move: tell(cave)\nsay: Every wheel ages in the Lantern Cave, just behind town. Cool as a spring morning, summer or winter."
+],
+"1.2.2": [
+"move: tell(rind)\nsay: Patience. I turn each wheel by hand every Tuesday, for a full year.",
+"move: tell(rind)\nsay: A good rind takes patience. Every Tuesday for a whole year, I turn each wheel by hand."
+],
+"1.3.0": [
+"move: refuse(credit)\nsay: No. I don't give credit, not to anyone. Coin on the counter or no cheese.",
+"move: refuse(credit)\nsay: Sorry, friend, but I don't sell on promises. Pay today or come back when you can."
+],
+"1.3.1": [
+"move: afford(wedge, 1, 3)\nsay: Three gold buys you one wedge of cheese. Good choice, too.",
+"move: afford(wedge, 1, 3)\nsay: With 3 gold you can have a wedge. Shall I wrap it?"
+],
+"1.3.2": [
+"move: quote(wedge, 1, 3)\nsay: One wedge, 3 gold. Simple as that.",
+"move: quote(wedge, 1, 3)\nsay: A wedge of cheese is three gold. Want it?"
+],
+"1.3.3": [
+"move: welcome\nsay: Aye. You're welcome.",
+"move: welcome\nsay: No trouble at all. Enjoy the cheese."
+],
+"1.4.0": [
+"move: tell(goats)\nsay: That'll be Duchess, the bossy one of my nine goats. She's eaten two of my hats, so mind your bag.",
+"move: tell(goats)\nsay: I keep nine goats, and the bossy one is Duchess. She's had two of my hats already."
+],
+"1.4.1": [
+"move: tell(goats)\nsay: That's Duchess. Bossiest of my nine goats, and she's eaten two of my hats.",
+"move: tell(goats)\nsay: Her name's Duchess, and she thinks she runs the place. Ate two of my hats, she did."
+],
+"1.4.2": [
+"move: refuse(rude)\nsay: Grumpy I may be, but I'm fair. Let's keep it civil, eh?",
+"move: talk\nsay: Hmph. Maybe I am. But my cheese is sweeter than my temper, I promise you."
+],
+"1.5.0": [
+"move: talk\nsay: Aye, it blows a bit. Step in out of it, if you like.",
+"move: talk\nsay: Fine enough. Hold onto your hat, mind."
+],
+"1.5.1": [
+"move: tell(highcroft)\nsay: Aye. Highcroft sits so high that on a clear day you can see the sea glinting at Gullhaven.",
+"move: tell(highcroft)\nsay: You can. On a clear day the sea glints away at Gullhaven, all the way from our hill."
+],
+"1.5.2": [
+"move: no_idea(other)\nsay: Couldn't tell you. I don't know about that.",
+"move: talk\nsay: No idea, I'm afraid. Cheese is all I know about."
+],
+"1.6.0": [
+"move: recommend(wedge)\nsay: A wedge of cheese, I'd say. Easy to carry, and only 3 gold.",
+"move: recommend(crock)\nsay: A crock of soft goat cheese. Spreads nicely, 5 gold."
+],
+"1.6.1": [
+"move: quote(crock, 2, 10)\nsay: Two crocks of soft goat cheese, 10 gold.",
+"move: quote(crock, 2, 10)\nsay: That's ten gold for the two crocks."
+],
+"1.6.2": [
+"move: let_go\nsay: Suit yourself. No harm done, come back if you change your mind.",
+"move: let_go\nsay: Fair enough. The cheese will keep, and so will I."
+],
+"1.7.0": [
+"move: tell(prize)\nsay: My Old Highcroft took the blue ribbon at the Valley Show four years running. Not that I go on about it.",
+"move: tell(prize)\nsay: Aye, blue ribbon at the Valley Show, four years in a row, for my Old Highcroft."
+],
+"1.7.1": [
+"move: talk\nsay: Hmph. Kind of you. Don't let it go to my head.",
+"move: talk\nsay: Well, I won't argue with that. Thank you."
+],
+"1.7.2": [
+"move: farewell\nsay: Aye, see you. Safe travels.",
+"move: farewell\nsay: Off you go, then. Come back when you're hungry."
+],
+"1.8.0": [
+"move: tell(dog)\nsay: That's Pudding. She guards the cheese by sitting on it when I'm not looking.",
+"move: tell(dog)\nsay: Aye, that's Pudding. Best guard I've got, if sitting on the cheese counts."
+],
+"1.8.1": [
+"move: talk\nsay: Ha. Good little dogs, those. Bet he keeps you busy.",
+"move: talk\nsay: A dog at home is a fine thing. Keeps a house cheerful."
+],
+"1.8.2": [
+"move: tell(recipe)\nsay: It's my mother's recipe. Fresh morning milk, a pinch of mountain salt, and no hurrying.",
+"move: tell(recipe)\nsay: No secret, really. My mother taught me: fresh morning milk, a pinch of mountain salt, and never hurry it."
+],
+"1.9.0": [
+"move: quote(wedge, 3, 9)\nsay: Three wedges, 9 gold.",
+"move: quote(wedge, 3, 9)\nsay: That's nine gold for three wedges of cheese."
+],
+"1.9.1": [
+"move: discount(wedge, 3, 8)\nsay: Hmph. Call it 8 gold for the three wedges.",
+"move: discount(wedge, 3, 7)\nsay: All right. Seven gold for the three wedges, since you asked nicely."
+],
+"1.9.2": [
+"move: no_offer\nsay: Agreed to what? I haven't offered you anything yet.",
+"move: no_offer\nsay: Hold on, there's nothing to agree to. Tell me what you'd like first."
+],
+"7.0.0": [
+"move: wares\nsay: Hello! I've got maps of the valley, sea charts, brass compasses and travel journals!",
+"move: wares\nsay: Oh, lots! Brass compasses, travel journals, sea charts, and my maps of the valley."
+],
+"7.0.1": [
+"move: quote(map, 1, 13)\nsay: A map of the valley is 13 gold. Every road on it, I promise!",
+"move: quote(map, 1, 13)\nsay: Thirteen gold for a valley map. I walked every bit of it myself!"
+],
+"7.0.2": [
+"move: sold(map, 1, 13)\nsay: Wonderful! That's 13 gold, and the map is yours. Thank you!",
+"move: sold(map, 1, 13)\nsay: Thirteen gold, thank you kindly! Enjoy your map of the valley."
+],
+"7.1.0": [
+"move: quote(chart, 1, 20)\nsay: A sea chart is 20 gold. Lovely choice!",
+"move: quote(chart, 1, 20)\nsay: Ooh, a sea chart! That's twenty gold."
+],
+"7.1.1": [
+"move: counter(chart, 1, 17)\nsay: Hmm, how about 17 gold for the sea chart? That's a good deal!",
+"move: refuse(too_low)\nsay: Oh, that's a bit lower than I can go for a chart, I'm afraid!"
+],
+"7.1.2": [
+"move: agree(chart, 1, 18)\nsay: Deal! 18 gold for the sea chart.",
+"move: agree(chart, 1, 18)\nsay: Eighteen gold for the chart it is. Shake on it!"
+],
+"7.1.3": [
+"move: short(chart, 1, 18)\nsay: Oh dear, the chart is 18 gold and you've only got 8. Not quite enough, I'm afraid.",
+"move: short(chart, 1, 18)\nsay: Oops! You've 8 gold, but the sea chart is eighteen. Maybe another day?"
+],
+"7.2.0": [
+"move: talk\nsay: The Frostcap Peaks are snowy even in summer, so wrap up warm! There's a little stone hut at the top, too.",
+"move: talk\nsay: Mostly the cold! It's snowy up there even in summer. Bring warm socks."
+],
+"7.2.1": [
+"move: tell(mountains)\nsay: A little stone hut where travellers leave each other jam! The Frostcap Peaks are snowy even in summer.",
+"move: tell(mountains)\nsay: There's a tiny stone hut at the very top of the Frostcap Peaks, and travellers leave jam there for each other!"
+],
+"7.2.2": [
+"move: recommend(compass)\nsay: A brass compass, definitely! It's 17 gold, and it never gets lost.",
+"move: recommend(map)\nsay: A map of the valley, of course! Only 13 gold."
+],
+"7.3.0": [
+"move: tell(sea)\nsay: There are seventeen Misty Isles off the coast! I've charted fourteen, and the other three keep hiding in the fog.",
+"move: tell(sea)\nsay: Seventeen Misty Isles! Fourteen are on my charts, but three keep hiding in the fog."
+],
+"7.3.1": [
+"move: talk\nsay: The fog keeps hiding them! Every time I sail out, they tuck themselves away.",
+"move: talk\nsay: Oh, they're shy, I think! But I'll find them one day."
+],
+"7.3.2": [
+"move: no_idea(other)\nsay: Ooh, I've never heard of those! I don't know anything about them, sorry.",
+"move: no_idea(other)\nsay: I'm afraid I don't know. Sounds wonderful, though!"
+],
+"7.4.0": [
+"move: name\nsay: Elowen Inkwright! I draw maps here in Larkspur Rise.",
+"move: name\nsay: I'm Elowen Inkwright, mapmaker! I've walked every road in the valley at least twice."
+],
+"7.4.1": [
+"move: tell(lost)\nsay: Just once, in Whistle Wood! A kindly badger family showed me the way out. Well, I followed them.",
+"move: tell(lost)\nsay: Exactly once! I got lost in Whistle Wood and followed a kind badger family home."
+],
+"7.4.2": [
+"move: talk\nsay: Aw, thank you! You're rather fun yourself.",
+"move: talk\nsay: Ha! That's so kind. It made my whole day!"
+],
+"7.5.0": [
+"move: refuse(credit)\nsay: Oh, I'm sorry, but I can't give credit. It's coin on the day, I'm afraid!",
+"move: refuse(credit)\nsay: I wish I could, but no credit, even for nice travellers. Pay now and it's yours!"
+],
+"7.5.1": [
+"move: afford(compass, 1, 17)\nsay: With 20 gold you could have a brass compass for 17!",
+"move: afford(chart, 1, 20)\nsay: Twenty gold is just right for a sea chart!"
+],
+"7.5.2": [
+"move: quote(compass, 1, 17)\nsay: Lovely! A brass compass is 17 gold.",
+"move: quote(compass, 1, 17)\nsay: One compass, that's seventeen gold. Shiny, isn't it?"
+],
+"7.6.0": [
+"move: quote(journal, 2, 12)\nsay: Two travel journals come to 12 gold!",
+"move: quote(journal, 2, 12)\nsay: Twelve gold for a pair of journals. Perfect for scribbling!"
+],
+"7.6.1": [
+"move: let_go\nsay: No harm at all! Maybe next time.",
+"move: let_go\nsay: That's all right! Pop back whenever you like."
+],
+"7.6.2": [
+"move: farewell\nsay: Bye! Happy travels!",
+"move: farewell\nsay: Goodbye! Don't get lost now!"
+],
+"7.7.0": [
+"move: refuse(rude)\nsay: Oh! There's no need for that. I'd be happy to hear what you think is wrong.",
+"move: talk\nsay: Wrong? Oh dear! Tell me which bit, and I'll go and walk it again."
+],
+"7.7.1": [
+"move: talk\nsay: Oh, you poor thing! Sit down and rest your feet for a while.",
+"move: talk\nsay: That's all right, walking all day wears anyone out. Have a sit!"
+],
+"7.7.2": [
+"move: tell(ink)\nsay: Oak galls and a drop of blackberry juice! That's why my maps smell faintly of pudding.",
+"move: tell(ink)\nsay: I make it from oak galls with a drop of blackberry juice. Sniff a map, it smells like pudding!"
+],
+"7.8.0": [
+"move: talk\nsay: Aren't they gorgeous? I never get tired of them!",
+"move: talk\nsay: Oh, I know! They're my favourite thing to see from the window."
+],
+"7.8.1": [
+"move: tell(larkspur)\nsay: Yes! Blue flowers cover the hillside every June. From my window it looks as if the sky fell down!",
+"move: tell(larkspur)\nsay: It is! Every June the hill is covered in blue, like the sky fell down."
+],
+"7.8.2": [
+"move: talk\nsay: Ooh, how lovely! You must have so many stories.",
+"move: talk\nsay: A minstrel! I'd love to hear a song sometime."
+],
+"7.9.0": [
+"move: greet\nsay: Good afternoon! Come in, come in!",
+"move: greet\nsay: Hello there! Lovely to see you!"
+],
+"7.9.1": [
+"move: tell(travels)\nsay: Nine pairs! The tenth pair is in the corner, looking nervous.",
+"move: tell(travels)\nsay: I've worn out nine pairs of boots mapping the valley, and the tenth pair looks rather nervous!"
+],
+"7.9.2": [
+"move: quote(journal, 3, 18)\nsay: Three travel journals, that's 18 gold!",
+"move: quote(journal, 3, 18)\nsay: Eighteen gold for three journals. Lovely!"
+],
+"7.9.3": [
+"move: welcome\nsay: You're very welcome!",
+"move: welcome\nsay: Oh, my pleasure! Anytime!"
+],
+"3.0.0": [
+"move: greet\nsay: Good afternoon. Welcome to the finest glass on the coast.",
+"move: greet\nsay: Ah, good afternoon! Do come in and admire the glass."
+],
+"3.0.1": [
+"move: wares\nsay: Strings of glass beads, glass fishing floats, sea-glass lanterns and glass vases. All the finest, naturally.",
+"move: wares\nsay: I offer glass vases, sea-glass lanterns, glass fishing floats and strings of glass beads."
+],
+"3.0.2": [
+"move: recommend(vase)\nsay: A glass vase, without question. Only 15 gold, and fit for any table.",
+"move: recommend(lantern)\nsay: A sea-glass lantern, darling. At 23 gold, it is a gift she will never forget."
+],
+"3.0.3": [
+"move: quote(vase, 1, 15)\nsay: One vase is 15 gold. A bargain for such beauty.",
+"move: quote(vase, 1, 15)\nsay: Fifteen gold for a vase. Worth every coin, I assure you."
+],
+"3.1.0": [
+"move: quote(lantern, 2, 46)\nsay: Two sea-glass lanterns come to 46 gold. Masterpieces, both of them.",
+"move: quote(lantern, 2, 46)\nsay: For a pair of my lanterns, forty-six gold. A small price for such splendour."
+],
+"3.1.1": [
+"move: counter(lantern, 2, 43)\nsay: Forty? Darling, no. I could bear 43 gold for the two lanterns, and that is generous.",
+"move: agree(lantern, 2, 40)\nsay: Very well, 40 gold for the pair of lanterns. Only because you have such fine taste."
+],
+"3.1.2": [
+"move: short(lantern, 2, 40)\nsay: Alas, the lanterns are 40 gold, and you carry only 3. That will not do, I fear.",
+"move: short(lantern, 2, 40)\nsay: Forty gold for the two lanterns, darling, and your purse holds just three. Not today, I think."
+],
+"3.2.0": [
+"move: quote(float, 5, 25)\nsay: Five glass fishing floats, 25 gold. The finest on the coast.",
+"move: quote(float, 5, 25)\nsay: Twenty-five gold for five floats. Every one blown by my own hand."
+],
+"3.2.1": [
+"move: counter(float, 5, 22)\nsay: Pricey? These are works of art! I will allow 22 gold for the five floats.",
+"move: agree(float, 5, 20)\nsay: Oh, very well. Twenty gold for the five floats, and count yourself lucky."
+],
+"3.2.2": [
+"move: let_go\nsay: As you wish. The glass will still be here, should you come to your senses.",
+"move: let_go\nsay: No matter. Perhaps another day, darling."
+],
+"3.3.0": [
+"move: tell(colours)\nsay: My famous Gullhaven blue comes from a pinch of secret powder. I have refused to share it with three rival glassblowers!",
+"move: tell(colours)\nsay: Ah, a pinch of a secret powder, darling. Three rival glassblowers have begged for it, and three have been refused."
+],
+"3.3.1": [
+"move: tell(sand)\nsay: From Pearl Cove, a mile up the shore, where the sand is as white as sugar. The finest glass needs the finest sand.",
+"move: tell(sand)\nsay: Only the finest: white as sugar, from Pearl Cove, a mile up the shore."
+],
+"3.3.2": [
+"move: no_idea(other)\nsay: I know nothing of such tales, I'm afraid. Glass is my art, not stories.",
+"move: no_idea(other)\nsay: Alas, I could not tell you any. I know my furnace far better than old tales."
+],
+"3.4.0": [
+"move: tell(furnace)\nsay: Always! My furnace, Old Sunny, has not gone cold in nineteen years. I feed her charcoal at dawn and at dusk.",
+"move: tell(furnace)\nsay: Old Sunny has burned for nineteen years without once going cold. Charcoal at dawn, charcoal at dusk."
+],
+"3.4.1": [
+"move: tell(mentor)\nsay: Maestro Orlo, across the sea in Venna. By my second year, he was asking me for advice!",
+"move: tell(mentor)\nsay: I learned from Maestro Orlo in Venna, over the sea. Soon enough, he was the one asking me."
+],
+"3.4.2": [
+"move: refuse(rude)\nsay: I shall overlook that, darling. True talent is never rude in return.",
+"move: talk\nsay: Full of myself? Perhaps. But when one's glass is this splendid, modesty is hard work."
+],
+"3.5.0": [
+"move: afford(bead, 3, 9)\nsay: Indeed! Three strings of glass beads, for 9 gold.",
+"move: afford(float, 2, 10)\nsay: Ten gold buys you two glass fishing floats, darling."
+],
+"3.5.1": [
+"move: short(bead, 3, 9)\nsay: Alas, three strings of beads are 9 gold, and your purse is quite empty, darling.",
+"move: short(bead, 3, 9)\nsay: I fear you have no gold at all, and the beads are nine. Another time, perhaps."
+],
+"3.5.2": [
+"move: welcome\nsay: You are most welcome, darling.",
+"move: welcome\nsay: A pleasure, I'm sure. Do come again."
+],
+"3.6.0": [
+"move: refuse(not_sold)\nsay: I do not sell those, I'm afraid. Only the splendid glass you see before you.",
+"move: refuse(not_sold)\nsay: Not in this shop, darling. Beads, floats, lanterns and vases are my art."
+],
+"3.6.1": [
+"move: quote(vase, 1, 15)\nsay: A glass vase, then. That is 15 gold.",
+"move: quote(vase, 1, 15)\nsay: Fifteen gold for the vase. You have chosen beautifully."
+],
+"3.6.2": [
+"move: talk\nsay: Why, thank you! I do try to give the world a little beauty.",
+"move: talk\nsay: An artist, yes. How kind of you to notice, darling."
+],
+"3.7.0": [
+"move: talk\nsay: Indeed, dreadful noisy things. Do mind your lunch out there.",
+"move: talk\nsay: Yes, they do love to show off. Not as gracefully as my glass, mind you."
+],
+"3.7.1": [
+"move: tell(gullhaven)\nsay: Quite true! Three gulls to every person, by the harbourmaster's count, and every one a chip thief.",
+"move: tell(gullhaven)\nsay: More gulls than people, darling, three to one, says the harbourmaster. And all of them chip thieves."
+],
+"3.7.2": [
+"move: talk\nsay: How dreadful! Those birds have no manners at all.",
+"move: talk\nsay: Oh, you poor dear. Come in out of their reach and catch your breath."
+],
+"3.8.0": [
+"move: talk\nsay: I could not say, darling. I am a glassblower, not a sailor. Do take great care.",
+"move: talk\nsay: I'm afraid I know nothing of the waters there. Sail safely, won't you?"
+],
+"3.8.1": [
+"move: tell(fishermen)\nsay: Every fishing boat in Gullhaven carries my green floats. They bob on the waves like little moons.",
+"move: tell(fishermen)\nsay: Indeed they do! My green floats bob beside every Gullhaven boat like little moons."
+],
+"3.8.2": [
+"move: farewell\nsay: Farewell, darling. Go gracefully.",
+"move: farewell\nsay: Goodbye! Do tell everyone where you saw such glass."
+],
+"3.9.0": [
+"move: refuse(credit)\nsay: Oh no, darling. I never give credit, not even to the charming ones.",
+"move: refuse(credit)\nsay: I'm afraid not. My glass leaves this shop only when it is paid for."
+],
+"3.9.1": [
+"move: talk\nsay: Count it yourself, darling. My hands are for glass, not other people's purses.",
+"move: talk\nsay: Oh, tip it out on the counter and count it. I shall wait, gracefully."
+],
+"3.9.2": [
+"move: quote(bead, 1, 3)\nsay: A string of glass beads, then. That is 3 gold.",
+"move: quote(bead, 1, 3)\nsay: Three gold for one string of beads. It will sparkle on you."
+],
+"19.0.0": [
+"move: greet\nsay: Ahoy yourself! Welcome to the best stall on the quay!",
+"move: greet\nsay: Ahoy! Come closer, the fish don't bite. Well, the crabs might!"
+],
+"19.0.1": [
+"move: wares\nsay: Crabs, smoked eels, herrings and mackerels! Fresh as a sea breeze!",
+"move: wares\nsay: I've got herrings, mackerels, crabs and smoked eels. Fresh off the boats, ha!"
+],
+"19.0.2": [
+"move: quote(crab, 2, 8)\nsay: Two crabs, that's 8 gold! Mind the pinchy bits!",
+"move: quote(crab, 2, 8)\nsay: Eight gold for a couple of crabs. Snappy choice!"
+],
+"19.1.0": [
+"move: quote(herring, 1, 1)\nsay: Just 1 gold for a herring! Cheaper than a joke, and funnier too!",
+"move: quote(herring, 1, 1)\nsay: One gold per herring, matey! A real catch!"
+],
+"19.1.1": [
+"move: quote(herring, 9, 9)\nsay: Nine herrings, that's 9 gold! You'll be swimming in 'em!",
+"move: quote(herring, 9, 9)\nsay: Nine gold for nine herrings. Easy sums, eh?"
+],
+"19.1.2": [
+"move: welcome\nsay: You're welcome! Don't be a stranger, now!",
+"move: welcome\nsay: Any time, friend! Ha!"
+],
+"19.2.0": [
+"move: quote(eel, 3, 9)\nsay: Three smoked eels, 9 gold! Slippery deal, eh?",
+"move: quote(eel, 3, 9)\nsay: That's nine gold for three eels. Smoked to perfection!"
+],
+"19.2.1": [
+"move: agree(eel, 3, 7)\nsay: Ha! Seven gold for three eels, you slippery bargainer. Done!",
+"move: counter(eel, 3, 8)\nsay: Seven? You'll have me in tears! Eight gold for the three eels, final offer!"
+],
+"19.2.2": [
+"move: short(eel, 3, 7)\nsay: Hold your seahorses! The eels are 7 gold and your purse is empty, friend.",
+"move: short(eel, 3, 7)\nsay: Oh dear, it's seven gold for the eels and you've not got a coin! Come back when you have."
+],
+"19.3.0": [
+"move: tell(gulls)\nsay: Aye, that's the Admiral! He's pinched a herring off my stall every day for six years. Cheekier than a barrel of monkeys!",
+"move: tell(gulls)\nsay: The gulls here are cheekier than a barrel of monkeys. That one's the Admiral, and he's nicked a herring daily for six years!"
+],
+"19.3.1": [
+"move: name\nsay: Hask Pennywhistle, finest fishmonger on Gullhaven quay! My brother catches 'em, my mum mends the nets, and I sell 'em with a song!",
+"move: name\nsay: I'm Hask Pennywhistle! I sell the fish with a song, and the jokes come free!"
+],
+"19.3.2": [
+"move: farewell\nsay: Bye now! Keep your chin up and your nets down!",
+"move: farewell\nsay: Cheerio! Sea you later, ha!"
+],
+"19.4.0": [
+"move: recommend(mackerel)\nsay: Mackerel, every time! Rich and tasty, and only 2 gold each.",
+"move: recommend(eel)\nsay: A smoked eel, friend! Gives a stew real flavour, and it's just 3 gold."
+],
+"19.4.1": [
+"move: quote(mackerel, 4, 8)\nsay: Four mackerels, 8 gold! Holy mackerel, what a deal!",
+"move: quote(mackerel, 4, 8)\nsay: That'll be eight gold for four mackerels, matey."
+],
+"19.4.2": [
+"move: let_go\nsay: No harm, friend! You'll be back, they always are!",
+"move: let_go\nsay: Fair enough! Plenty more fish in the sea, and most of 'em are here!"
+],
+"19.5.0": [
+"move: refuse(not_sold)\nsay: Sorry, friend, I don't sell those! Just what you see on the stall.",
+"move: refuse(not_sold)\nsay: Not here, matey! Crabs, eels, herrings and mackerels are my lot."
+],
+"19.5.1": [
+"move: talk\nsay: Crabs pinch back, friend, so they're harder to catch! Ha!",
+"move: talk\nsay: Good crabs are worth their shells, I always say! Fresh as can be."
+],
+"19.5.2": [
+"move: tell(tide)\nsay: Low tide's at noon this week, so the boats come in early. Set your clock by Fenn's singing as he rounds the point!",
+"move: tell(tide)\nsay: This week low tide's at noon and the boats are in early. Listen for my brother Fenn singing round the point!"
+],
+"19.6.0": [
+"move: refuse(rude)\nsay: Now, now, no need for that! Even a fishmonger has feelings.",
+"move: talk\nsay: Ha! That's the scent of honest work, friend. Smells like money to me!"
+],
+"19.6.1": [
+"move: tell(boat)\nsay: That's the Merry Turbot! My brother Fenn sails her. She smells dreadful and we love her dearly.",
+"move: tell(boat)\nsay: My brother Fenn's boat, the Merry Turbot, blue with a patched red sail. Stinks, but we adore her!"
+],
+"19.7.0": [
+"move: talk\nsay: Grand indeed! A day like this makes the fish jump right in the basket!",
+"move: talk\nsay: Aye, a corker! Even the fish are smiling."
+],
+"19.7.1": [
+"move: talk\nsay: A sailor! Well, you've come to the right quay, friend.",
+"move: talk\nsay: Welcome ashore! Bet you've got salt in your boots."
+],
+"19.7.2": [
+"move: tell(lighthouse)\nsay: Old Mabry buys one mackerel every Thursday, and half the time pays me in riddles instead of coins!",
+"move: tell(lighthouse)\nsay: That's Old Mabry. A mackerel every Thursday, and often a riddle for payment instead of gold!"
+],
+"19.7.3": [
+"move: talk\nsay: I couldn't say, friend. Keep warm and row careful!",
+"move: talk\nsay: Can't tell you, I'm afraid. I stay on the quay with my fish."
+],
+"19.8.0": [
+"move: afford(mackerel, 5, 10)\nsay: Ten gold buys you five mackerels, friend!",
+"move: afford(crab, 2, 8)\nsay: With 10 gold you can have two crabs for 8!"
+],
+"19.8.1": [
+"move: recommend(crab)\nsay: Crabs! The finest on the quay, 4 gold each.",
+"move: recommend(mackerel)\nsay: Mackerel, friend! Just 2 gold, and tasty as anything."
+],
+"19.8.2": [
+"move: quote(crab, 2, 8)\nsay: Two crabs, that's 8 gold!",
+"move: quote(crab, 2, 8)\nsay: Eight gold for the pair of crabs. Claw-some!"
+],
+"19.9.0": [
+"move: refuse(credit)\nsay: Sorry, friend, no credit at this stall! Coins first, fish after.",
+"move: refuse(credit)\nsay: I can't, matey. No owing, not even for a mackerel."
+],
+"19.9.1": [
+"move: quote(mackerel, 1, 2)\nsay: Can't knock anything off, but a mackerel's just 2 gold, and you've got 3!",
+"move: quote(mackerel, 1, 2)\nsay: Prices are low already, friend! One mackerel for two gold?"
+],
+"19.9.2": [
+"move: talk\nsay: Ha! You flatter me, friend! I'll blush redder than a crab.",
+"move: talk\nsay: Aw, you'll make my eels blush! Thank you kindly."
+],
+"19.9.3": [
+"move: tell(market)\nsay: On market day there are nine fish stalls on the quay, but only mine has a bell. Ring it twice for a free joke!",
+"move: tell(market)\nsay: Nine fish stalls on market day, and mine's the only one with a bell! Ring it twice and you get a joke."
+]
+}

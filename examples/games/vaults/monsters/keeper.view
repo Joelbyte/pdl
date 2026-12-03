@@ -1,0 +1,226 @@
+% monsters/keeper.view - Brannoc, who keeps the last shop before the dark, turned foe: the figure the map
+% calls keeper (figure.view says what each fact means). Grid 64, y down, facing the viewer a little
+% turned; l and r are as you look at him. A burly old shopkeeper in a leather apron, one eye under a patch,
+% his grey hair swept back, the beard short; he fights rooted to the spot with his shop's long hook-pole,
+% an iron-shod staff with a spike and a hook at its head (a reach of one to three squares).
+:- use_view(figure).
+
+% ---------------------------------------------------------------- Brannoc at rest, the pole across him
+fig_grid(keeper, 64).
+% the legs, planted wide: breeches, heavy boots, their tops folded down
+fig_part(keeper, thigh_l, 10, fill). fig_limb(keeper, thigh_l, 27, 45, 22.5, 51.5, 3.6, 3, 0.3).
+fig_part(keeper, shin_l, 20, join). fig_limb(keeper, shin_l, 22.5, 51.5, 19.5, 57, 3, 2.6, 0.3).
+fig_part(keeper, thigh_r, 30, fill). fig_limb(keeper, thigh_r, 35, 45, 39.5, 51.5, 3.6, 3, 0.3).
+fig_part(keeper, shin_r, 40, join). fig_limb(keeper, shin_r, 39.5, 51.5, 42.5, 57, 3, 2.6, 0.3).
+fig_part(keeper, boot_l, 50, fill). fig_round(keeper, boot_l, 1).
+    fig_pt(keeper, boot_l, 0, 15.5, 56.5). fig_pt(keeper, boot_l, 1, 23.2, 56.5). fig_pt(keeper, boot_l, 2, 23.6, 63).
+    fig_pt(keeper, boot_l, 3, 12.5, 63). fig_pt(keeper, boot_l, 4, 13, 60).
+fig_part(keeper, boot_r, 60, fill). fig_round(keeper, boot_r, 1).
+    fig_pt(keeper, boot_r, 0, 39, 56.5). fig_pt(keeper, boot_r, 1, 46.6, 56.5). fig_pt(keeper, boot_r, 2, 49.6, 60.5).
+    fig_pt(keeper, boot_r, 3, 50.5, 63). fig_pt(keeper, boot_r, 4, 38.8, 63).
+fig_part(keeper, boot_l_top, 70, cut). fig_line(keeper, boot_l_top, 0.5).
+    fig_pt(keeper, boot_l_top, 0, 15.8, 58.5). fig_pt(keeper, boot_l_top, 1, 23, 58.5).
+fig_part(keeper, boot_r_top, 80, cut). fig_line(keeper, boot_r_top, 0.5).
+    fig_pt(keeper, boot_r_top, 0, 39.2, 58.5). fig_pt(keeper, boot_r_top, 1, 46.3, 58.5).
+% the body: a broad old frame in a shirt and a leather vest (its edges cut), the collar open
+fig_part(keeper, body, 100, fill). fig_round(keeper, body, 3).
+    fig_pt(keeper, body, 0, 21, 17.5). fig_pt(keeper, body, 1, 41, 17.5). fig_pt(keeper, body, 2, 44, 21.5).
+    fig_pt(keeper, body, 3, 43, 29). fig_pt(keeper, body, 4, 41, 38). fig_pt(keeper, body, 5, 21, 38).
+    fig_pt(keeper, body, 6, 19, 29). fig_pt(keeper, body, 7, 18, 21.5).
+fig_part(keeper, vest_l, 110, cut). fig_line(keeper, vest_l, 0.55).
+    fig_pt(keeper, vest_l, 0, 23.5, 18.5). fig_pt(keeper, vest_l, 1, 24.8, 23).
+fig_part(keeper, vest_r, 120, cut). fig_line(keeper, vest_r, 0.55).
+    fig_pt(keeper, vest_r, 0, 38.5, 18.5). fig_pt(keeper, vest_r, 1, 37.2, 23).
+fig_part(keeper, collar, 130, cut). fig_line(keeper, collar, 0.55).
+    fig_pt(keeper, collar, 0, 27.5, 18.4). fig_pt(keeper, collar, 1, 31, 22.4). fig_pt(keeper, collar, 2, 34.5, 18.4).
+fig_part(keeper, neck, 140, join). fig_limb(keeper, neck, 31, 13, 31, 18.5, 2.8, 3, 0).
+% the leather apron, a segment of its own over all of him, a bib to the chest; a pocket, its seams and creases
+fig_part(keeper, apron, 150, fill). fig_round(keeper, apron, 2).
+    fig_pt(keeper, apron, 0, 25.5, 22.5). fig_pt(keeper, apron, 1, 36.5, 22.5). fig_pt(keeper, apron, 2, 37, 29.5).
+    fig_pt(keeper, apron, 3, 39.5, 36). fig_pt(keeper, apron, 4, 41, 43.5). fig_pt(keeper, apron, 5, 41.5, 50).
+    fig_pt(keeper, apron, 6, 31, 51.2). fig_pt(keeper, apron, 7, 20.5, 50). fig_pt(keeper, apron, 8, 21, 43.5).
+    fig_pt(keeper, apron, 9, 22.5, 36). fig_pt(keeper, apron, 10, 25, 29.5).
+fig_part(keeper, apron_pocket, 160, cut). fig_line(keeper, apron_pocket, 0.5).
+    fig_pt(keeper, apron_pocket, 0, 27, 27.5). fig_pt(keeper, apron_pocket, 1, 27.2, 30.6). fig_pt(keeper, apron_pocket, 2, 34.8, 30.6).
+    fig_pt(keeper, apron_pocket, 3, 35, 27.5).
+fig_part(keeper, apron_crease_l, 170, cut). fig_line(keeper, apron_crease_l, 0.5).
+    fig_pt(keeper, apron_crease_l, 0, 25.5, 39.5). fig_pt(keeper, apron_crease_l, 1, 24.2, 49).
+fig_part(keeper, apron_crease_r, 180, cut). fig_line(keeper, apron_crease_r, 0.5).
+    fig_pt(keeper, apron_crease_r, 0, 36.5, 39.5). fig_pt(keeper, apron_crease_r, 1, 37.8, 49).
+fig_part(keeper, apron_crease_m, 185, cut). fig_line(keeper, apron_crease_m, 0.45). fig_fine(keeper, apron_crease_m).
+    fig_pt(keeper, apron_crease_m, 0, 31, 41). fig_pt(keeper, apron_crease_m, 1, 31, 49.5).
+% the belt over the apron and its buckle; a pouch on the left hip, the shop's ring of keys on the right
+fig_part(keeper, belt, 190, fill). fig_round(keeper, belt, 1).
+    fig_pt(keeper, belt, 0, 20.6, 33.2). fig_pt(keeper, belt, 1, 41.4, 33.2). fig_pt(keeper, belt, 2, 41.6, 36.4).
+    fig_pt(keeper, belt, 3, 20.4, 36.4).
+fig_part(keeper, buckle, 200, cut). fig_oval(keeper, buckle, 31, 34.8, 1.5, 1.2).
+fig_part(keeper, buckle_pin, 210, join). fig_oval(keeper, buckle_pin, 31, 34.8, 0.7, 0.5).
+fig_part(keeper, pouch, 220, fill). fig_round(keeper, pouch, 1).
+    fig_pt(keeper, pouch, 0, 16.5, 36.5). fig_pt(keeper, pouch, 1, 21.6, 36.5). fig_pt(keeper, pouch, 2, 22, 41.5).
+    fig_pt(keeper, pouch, 3, 19.5, 43). fig_pt(keeper, pouch, 4, 16.2, 41.5).
+fig_part(keeper, pouch_flap, 230, cut). fig_line(keeper, pouch_flap, 0.5).
+    fig_pt(keeper, pouch_flap, 0, 16.4, 38.4). fig_pt(keeper, pouch_flap, 1, 21.8, 38.4).
+fig_part(keeper, key_ring, 240, fill). fig_oval(keeper, key_ring, 40.8, 38.8, 1.4, 1.4).
+fig_part(keeper, key_ring_hole, 250, cut). fig_oval(keeper, key_ring_hole, 40.8, 38.8, 0.65, 0.65).
+fig_part(keeper, key_1, 260, fill). fig_limb(keeper, key_1, 40.3, 40.8, 39.6, 44.6, 0.5, 0.5, 0).
+fig_part(keeper, key_2, 270, fill). fig_limb(keeper, key_2, 41.9, 40.6, 43, 44.2, 0.5, 0.5, 0).
+% the head: a heavy jaw, the hair swept back (strands cut in it), a patch over the left eye, its strap
+% across the brow; the right eye narrowed under a scowling brow, the broken nose, a scar on the cheek
+fig_part(keeper, face, 300, join). fig_round(keeper, face, 3).
+    fig_pt(keeper, face, 0, 26, 8). fig_pt(keeper, face, 1, 27, 4.6). fig_pt(keeper, face, 2, 31, 3.4).
+    fig_pt(keeper, face, 3, 35, 4.6). fig_pt(keeper, face, 4, 36, 8). fig_pt(keeper, face, 5, 35.8, 12).
+    fig_pt(keeper, face, 6, 34.2, 15). fig_pt(keeper, face, 7, 31, 16.4). fig_pt(keeper, face, 8, 27.8, 15).
+    fig_pt(keeper, face, 9, 26.2, 12).
+fig_part(keeper, hair, 310, fill). fig_round(keeper, hair, 2).
+    fig_pt(keeper, hair, 0, 25.6, 7.4). fig_pt(keeper, hair, 1, 26.2, 3.4). fig_pt(keeper, hair, 2, 28.8, 1.2).
+    fig_pt(keeper, hair, 3, 32, 0.6). fig_pt(keeper, hair, 4, 35.2, 1.4). fig_pt(keeper, hair, 5, 37.4, 3.6).
+    fig_pt(keeper, hair, 6, 37.2, 8). fig_pt(keeper, hair, 7, 36.2, 5.2). fig_pt(keeper, hair, 8, 34.4, 3.6).
+    fig_pt(keeper, hair, 9, 31.5, 3.2). fig_pt(keeper, hair, 10, 28.6, 3.6). fig_pt(keeper, hair, 11, 26.8, 5).
+fig_part(keeper, hair_strand_1, 320, cut). fig_line(keeper, hair_strand_1, 0.4). fig_fine(keeper, hair_strand_1).
+    fig_pt(keeper, hair_strand_1, 0, 29, 2.4). fig_pt(keeper, hair_strand_1, 1, 32, 1.8). fig_pt(keeper, hair_strand_1, 2, 35.4, 2.8).
+fig_part(keeper, patch, 340, cut). fig_oval(keeper, patch, 28.6, 9.3, 1.75, 1.45).
+fig_part(keeper, patch_strap, 350, cut). fig_line(keeper, patch_strap, 0.5).
+    fig_pt(keeper, patch_strap, 0, 29.8, 8.2). fig_pt(keeper, patch_strap, 1, 32.5, 6.8). fig_pt(keeper, patch_strap, 2, 35.8, 5.6).
+fig_part(keeper, patch_strap_l, 360, cut). fig_line(keeper, patch_strap_l, 0.5).
+    fig_pt(keeper, patch_strap_l, 0, 27, 9.4). fig_pt(keeper, patch_strap_l, 1, 26, 10).
+fig_part(keeper, brow_r, 370, cut). fig_line(keeper, brow_r, 0.6).
+    fig_pt(keeper, brow_r, 0, 32, 8.6). fig_pt(keeper, brow_r, 1, 35.2, 7.7).
+fig_part(keeper, eye_r, 380, cut). fig_oval(keeper, eye_r, 33.5, 9.7, 0.6, 0.5).
+fig_part(keeper, nose, 390, cut). fig_line(keeper, nose, 0.5).
+    fig_pt(keeper, nose, 0, 31.2, 9.6). fig_pt(keeper, nose, 1, 31.7, 11.6). fig_pt(keeper, nose, 2, 30.8, 12.2).
+fig_part(keeper, scar, 400, cut). fig_line(keeper, scar, 0.45). fig_fine(keeper, scar).
+    fig_pt(keeper, scar, 0, 27.2, 11.6). fig_pt(keeper, scar, 1, 28.6, 13.2).
+% the beard: short and broad, a segment of its own on the jaw; the mouth set hard in it, strands
+fig_part(keeper, beard, 410, fill). fig_round(keeper, beard, 2).
+    fig_pt(keeper, beard, 0, 26.6, 12). fig_pt(keeper, beard, 1, 28.4, 13.3). fig_pt(keeper, beard, 2, 31, 12.9).
+    fig_pt(keeper, beard, 3, 33.6, 13.3). fig_pt(keeper, beard, 4, 35.4, 12). fig_pt(keeper, beard, 5, 35.4, 15.2).
+    fig_pt(keeper, beard, 6, 33.6, 18.3). fig_pt(keeper, beard, 7, 31, 19.4). fig_pt(keeper, beard, 8, 28.4, 18.3).
+    fig_pt(keeper, beard, 9, 26.6, 15.2).
+fig_part(keeper, mouth, 420, cut). fig_line(keeper, mouth, 0.55).
+    fig_pt(keeper, mouth, 0, 29.3, 14.7). fig_pt(keeper, mouth, 1, 31, 14.3). fig_pt(keeper, mouth, 2, 32.7, 14.7).
+fig_part(keeper, beard_strand_1, 430, cut). fig_line(keeper, beard_strand_1, 0.45).
+    fig_pt(keeper, beard_strand_1, 0, 28.6, 16). fig_pt(keeper, beard_strand_1, 1, 29.4, 18).
+fig_part(keeper, beard_strand_2, 440, cut). fig_line(keeper, beard_strand_2, 0.45).
+    fig_pt(keeper, beard_strand_2, 0, 33.4, 16). fig_pt(keeper, beard_strand_2, 1, 32.6, 18).
+% the arms in rolled sleeves: the left down, the fist low on the pole; the right bent, the fist high on it
+fig_part(keeper, sleeve_l, 500, fill). fig_limb(keeper, sleeve_l, 20.5, 21, 16, 31.5, 3.3, 2.9, 0.7).
+fig_part(keeper, cuff_l, 505, cut). fig_line(keeper, cuff_l, 0.5).
+    fig_pt(keeper, cuff_l, 0, 13.87, 28.85). fig_pt(keeper, cuff_l, 1, 19.39, 31.21).
+fig_part(keeper, forearm_l, 508, join). fig_limb(keeper, forearm_l, 16, 31.5, 25.03, 41.52, 2.6, 2.1, 0.4).
+fig_part(keeper, sleeve_r, 520, fill). fig_limb(keeper, sleeve_r, 41.5, 20.5, 46.5, 30.5, 3.3, 2.9, 0.7).
+fig_part(keeper, cuff_r, 525, cut). fig_line(keeper, cuff_r, 0.5).
+    fig_pt(keeper, cuff_r, 0, 43.1, 30.41). fig_pt(keeper, cuff_r, 1, 48.47, 27.73).
+fig_part(keeper, forearm_r, 528, fill). fig_limb(keeper, forearm_r, 46.5, 30.5, 32.97, 30.6, 2.6, 2.1, 0.4).
+% the hook-pole, across him from low left to high right: iron bands at its foot, a spike and a hook at its head
+fig_part(keeper, pole, 600, fill). fig_limb(keeper, pole, 14.5, 55.5, 47.42, 10.2, 1.45, 1.2, 0).
+fig_part(keeper, ferrule_1, 602, cut). fig_line(keeper, ferrule_1, 0.45).
+    fig_pt(keeper, ferrule_1, 0, 14.34, 52.66). fig_pt(keeper, ferrule_1, 1, 17.25, 54.78).
+fig_part(keeper, ferrule_2, 604, cut). fig_line(keeper, ferrule_2, 0.45).
+    fig_pt(keeper, ferrule_2, 0, 15.4, 51.21). fig_pt(keeper, ferrule_2, 1, 18.31, 53.32).
+fig_part(keeper, spike, 606, join). fig_limb(keeper, spike, 47.13, 10.61, 50.36, 6.16, 1.1, 0.25, 0).
+fig_part(keeper, hook, 608, join). fig_bend(keeper, hook, 47.03, 11.77, 56.36, 12.37, 50.28, 17.84, 0.95, 0.3).
+fig_part(keeper, collar_1, 610, cut). fig_line(keeper, collar_1, 0.45).
+    fig_pt(keeper, collar_1, 0, 44.09, 11.73). fig_pt(keeper, collar_1, 1, 47, 13.85).
+% the fists round it
+fig_part(keeper, hand_l, 700, fill). fig_oval(keeper, hand_l, 25.03, 41.52, 2.4, 2.4).
+fig_part(keeper, finger_1_l, 702, cut). fig_line(keeper, finger_1_l, 0.45).
+    fig_pt(keeper, finger_1_l, 0, 23.38, 41.25). fig_pt(keeper, finger_1_l, 1, 25.8, 43.01).
+fig_part(keeper, finger_2_l, 704, cut). fig_line(keeper, finger_2_l, 0.45).
+    fig_pt(keeper, finger_2_l, 0, 24.26, 40.03). fig_pt(keeper, finger_2_l, 1, 26.69, 41.8).
+fig_part(keeper, hand_r, 710, fill). fig_oval(keeper, hand_r, 32.97, 30.6, 2.4, 2.4).
+fig_part(keeper, finger_1_r, 712, cut). fig_line(keeper, finger_1_r, 0.45).
+    fig_pt(keeper, finger_1_r, 0, 31.31, 30.32). fig_pt(keeper, finger_1_r, 1, 33.74, 32.09).
+fig_part(keeper, finger_2_r, 714, cut). fig_line(keeper, finger_2_r, 0.45).
+    fig_pt(keeper, finger_2_r, 0, 32.2, 29.11). fig_pt(keeper, finger_2_r, 1, 34.62, 30.88).
+
+% ---------------------------------------------------------------- the coil: the pole hauled up and back
+% the wind-up: the pole hauled up on his right, short in the hand, its head high over the shoulder;
+% the left arm across his chest, both fists by the right shoulder
+fig_like(keeper_coil, keeper).
+fig_drop(keeper_coil, sleeve_l). fig_drop(keeper_coil, cuff_l). fig_drop(keeper_coil, forearm_l). fig_drop(keeper_coil, sleeve_r). fig_drop(keeper_coil, cuff_r). fig_drop(keeper_coil, forearm_r).
+fig_drop(keeper_coil, pole). fig_drop(keeper_coil, ferrule_1). fig_drop(keeper_coil, ferrule_2). fig_drop(keeper_coil, spike). fig_drop(keeper_coil, hook). fig_drop(keeper_coil, collar_1).
+fig_drop(keeper_coil, hand_l). fig_drop(keeper_coil, finger_1_l). fig_drop(keeper_coil, finger_2_l). fig_drop(keeper_coil, hand_r). fig_drop(keeper_coil, finger_1_r). fig_drop(keeper_coil, finger_2_r).
+fig_part(keeper_coil, p_sleeve_l, 500, fill). fig_limb(keeper_coil, p_sleeve_l, 20.5, 21, 26.5, 29.5, 3.3, 2.9, 0.7).
+fig_part(keeper_coil, p_cuff_l, 505, cut). fig_line(keeper_coil, p_cuff_l, 0.5).
+    fig_pt(keeper_coil, p_cuff_l, 0, 23.13, 29.92). fig_pt(keeper_coil, p_cuff_l, 1, 28.03, 26.46).
+fig_part(keeper_coil, p_forearm_l, 508, fill). fig_limb(keeper_coil, p_forearm_l, 26.5, 29.5, 39.66, 30.64, 2.6, 2.1, 0.4).
+fig_part(keeper_coil, p_sleeve_r, 520, fill). fig_limb(keeper_coil, p_sleeve_r, 41.5, 20.5, 50, 26, 3.3, 2.9, 0.7).
+fig_part(keeper_coil, p_cuff_r, 525, cut). fig_line(keeper_coil, p_cuff_r, 0.5).
+    fig_pt(keeper_coil, p_cuff_r, 0, 47.03, 27.65). fig_pt(keeper_coil, p_cuff_r, 1, 50.29, 22.61).
+fig_part(keeper_coil, p_forearm_r, 528, fill). fig_limb(keeper_coil, p_forearm_r, 50, 26, 43.44, 20.85, 2.6, 2.1, 0.4).
+fig_part(keeper_coil, p_pole, 600, fill). fig_limb(keeper_coil, p_pole, 36.5, 38, 48.02, 8.15, 1.45, 1.2, 0).
+fig_part(keeper_coil, p_ferrule_1, 602, cut). fig_line(keeper_coil, p_ferrule_1, 0.45).
+    fig_pt(keeper_coil, p_ferrule_1, 0, 35.61, 35.3). fig_pt(keeper_coil, p_ferrule_1, 1, 38.97, 36.6).
+fig_part(keeper_coil, p_ferrule_2, 604, cut). fig_line(keeper_coil, p_ferrule_2, 0.45).
+    fig_pt(keeper_coil, p_ferrule_2, 0, 36.26, 33.62). fig_pt(keeper_coil, p_ferrule_2, 1, 39.62, 34.92).
+fig_part(keeper_coil, p_spike, 606, join). fig_limb(keeper_coil, p_spike, 47.84, 8.61, 49.82, 3.48, 1.1, 0.25, 0).
+fig_part(keeper_coil, p_hook, 608, join). fig_bend(keeper_coil, p_hook, 48.04, 9.76, 57.21, 7.94, 52.74, 14.79, 0.95, 0.3).
+fig_part(keeper_coil, p_collar_1, 610, cut). fig_line(keeper_coil, p_collar_1, 0.45).
+    fig_pt(keeper_coil, p_collar_1, 0, 45.19, 10.48). fig_pt(keeper_coil, p_collar_1, 1, 48.55, 11.78).
+fig_part(keeper_coil, p_hand_l, 700, fill). fig_oval(keeper_coil, p_hand_l, 39.66, 30.64, 2.4, 2.4).
+fig_part(keeper_coil, p_finger_1_l, 702, cut). fig_line(keeper_coil, p_finger_1_l, 0.45).
+    fig_pt(keeper_coil, p_finger_1_l, 0, 37.99, 30.8). fig_pt(keeper_coil, p_finger_1_l, 1, 40.79, 31.88).
+fig_part(keeper_coil, p_finger_2_l, 704, cut). fig_line(keeper_coil, p_finger_2_l, 0.45).
+    fig_pt(keeper_coil, p_finger_2_l, 0, 38.53, 29.4). fig_pt(keeper_coil, p_finger_2_l, 1, 41.33, 30.48).
+fig_part(keeper_coil, p_hand_r, 710, fill). fig_oval(keeper_coil, p_hand_r, 43.44, 20.85, 2.4, 2.4).
+fig_part(keeper_coil, p_finger_1_r, 712, cut). fig_line(keeper_coil, p_finger_1_r, 0.45).
+    fig_pt(keeper_coil, p_finger_1_r, 0, 41.77, 21.01). fig_pt(keeper_coil, p_finger_1_r, 1, 44.57, 22.09).
+fig_part(keeper_coil, p_finger_2_r, 714, cut). fig_line(keeper_coil, p_finger_2_r, 0.45).
+    fig_pt(keeper_coil, p_finger_2_r, 0, 42.31, 19.61). fig_pt(keeper_coil, p_finger_2_r, 1, 45.11, 20.69).
+
+% ---------------------------------------------------------------- the strike: the pole swung down
+% the blow: the pole swung down to his left, the hook low and far; both fists before him;
+% the swoosh: two thin arcs where the pole's head went
+fig_like(keeper_strike, keeper).
+fig_drop(keeper_strike, sleeve_l). fig_drop(keeper_strike, cuff_l). fig_drop(keeper_strike, forearm_l). fig_drop(keeper_strike, sleeve_r). fig_drop(keeper_strike, cuff_r). fig_drop(keeper_strike, forearm_r).
+fig_drop(keeper_strike, pole). fig_drop(keeper_strike, ferrule_1). fig_drop(keeper_strike, ferrule_2). fig_drop(keeper_strike, spike). fig_drop(keeper_strike, hook). fig_drop(keeper_strike, collar_1).
+fig_drop(keeper_strike, hand_l). fig_drop(keeper_strike, finger_1_l). fig_drop(keeper_strike, finger_2_l). fig_drop(keeper_strike, hand_r). fig_drop(keeper_strike, finger_1_r). fig_drop(keeper_strike, finger_2_r).
+fig_part(keeper_strike, p_sleeve_l, 500, fill). fig_limb(keeper_strike, p_sleeve_l, 20.5, 21, 17, 29.5, 3.3, 2.9, 0.7).
+fig_part(keeper_strike, p_cuff_l, 505, cut). fig_line(keeper_strike, p_cuff_l, 0.5).
+    fig_pt(keeper_strike, p_cuff_l, 0, 14.84, 26.88). fig_pt(keeper_strike, p_cuff_l, 1, 20.38, 29.16).
+fig_part(keeper_strike, p_forearm_l, 508, join). fig_limb(keeper_strike, p_forearm_l, 17, 29.5, 25.98, 37.14, 2.6, 2.1, 0.4).
+fig_part(keeper_strike, p_sleeve_r, 520, fill). fig_limb(keeper_strike, p_sleeve_r, 41.5, 20.5, 44.5, 29.5, 3.3, 2.9, 0.7).
+fig_part(keeper_strike, p_cuff_r, 525, cut). fig_line(keeper_strike, p_cuff_r, 0.5).
+    fig_pt(keeper_strike, p_cuff_r, 0, 41.15, 28.93). fig_pt(keeper_strike, p_cuff_r, 1, 46.84, 27.03).
+fig_part(keeper_strike, p_forearm_r, 528, fill). fig_limb(keeper_strike, p_forearm_r, 44.5, 29.5, 33.98, 31.14, 2.6, 2.1, 0.4).
+fig_part(keeper_strike, p_pole, 600, fill). fig_limb(keeper_strike, p_pole, 37, 28.5, 5, 52.5, 1.45, 1.2, 0).
+fig_part(keeper_strike, p_ferrule_1, 602, cut). fig_line(keeper_strike, p_ferrule_1, 0.45).
+    fig_pt(keeper_strike, p_ferrule_1, 0, 36.32, 31.26). fig_pt(keeper_strike, p_ferrule_1, 1, 34.16, 28.38).
+fig_part(keeper_strike, p_ferrule_2, 604, cut). fig_line(keeper_strike, p_ferrule_2, 0.45).
+    fig_pt(keeper_strike, p_ferrule_2, 0, 34.88, 32.34). fig_pt(keeper_strike, p_ferrule_2, 1, 32.72, 29.46).
+fig_part(keeper_strike, p_spike, 606, join). fig_limb(keeper_strike, p_spike, 5.4, 52.2, 1, 55.5, 1.1, 0.25, 0).
+fig_part(keeper_strike, p_hook, 608, join). fig_bend(keeper_strike, p_hook, 5.84, 51.12, -2.9, 47.8, 4.52, 44.36, 0.95, 0.3).
+fig_part(keeper_strike, p_collar_1, 610, cut). fig_line(keeper_strike, p_collar_1, 0.45).
+    fig_pt(keeper_strike, p_collar_1, 0, 8.64, 52.02). fig_pt(keeper_strike, p_collar_1, 1, 6.48, 49.14).
+fig_part(keeper_strike, p_hand_l, 700, fill). fig_oval(keeper_strike, p_hand_l, 25.62, 36.66, 2.4, 2.4).
+fig_part(keeper_strike, p_finger_1_l, 702, cut). fig_line(keeper_strike, p_finger_1_l, 0.45).
+    fig_pt(keeper_strike, p_finger_1_l, 0, 27.12, 37.41). fig_pt(keeper_strike, p_finger_1_l, 1, 25.32, 35.01).
+fig_part(keeper_strike, p_finger_2_l, 704, cut). fig_line(keeper_strike, p_finger_2_l, 0.45).
+    fig_pt(keeper_strike, p_finger_2_l, 0, 25.92, 38.31). fig_pt(keeper_strike, p_finger_2_l, 1, 24.12, 35.91).
+fig_part(keeper_strike, p_hand_r, 710, fill). fig_oval(keeper_strike, p_hand_r, 33.62, 30.66, 2.4, 2.4).
+fig_part(keeper_strike, p_finger_1_r, 712, cut). fig_line(keeper_strike, p_finger_1_r, 0.45).
+    fig_pt(keeper_strike, p_finger_1_r, 0, 35.12, 31.41). fig_pt(keeper_strike, p_finger_1_r, 1, 33.32, 29.01).
+fig_part(keeper_strike, p_finger_2_r, 714, cut). fig_line(keeper_strike, p_finger_2_r, 0.45).
+    fig_pt(keeper_strike, p_finger_2_r, 0, 33.92, 32.31). fig_pt(keeper_strike, p_finger_2_r, 1, 32.12, 29.91).
+fig_part(keeper_strike, p_swoosh_1, 800, fill). fig_bend(keeper_strike, p_swoosh_1, 22, 1.5, 0.5, 4, 1.2, 40, 1, 0.35).
+fig_part(keeper_strike, p_swoosh_2, 810, fill). fig_bend(keeper_strike, p_swoosh_2, 19.5, 7, 5.8, 9.5, 5.6, 35, 0.8, 0.3).
+
+% ---------------------------------------------------------------- the step: the right boot lifted
+% a step: the right knee lifted, the boot off the ground; the left leg straighter under him
+fig_like(keeper_step, keeper).
+fig_drop(keeper_step, thigh_l). fig_drop(keeper_step, shin_l). fig_drop(keeper_step, thigh_r). fig_drop(keeper_step, shin_r). fig_drop(keeper_step, boot_l). fig_drop(keeper_step, boot_r).
+fig_drop(keeper_step, boot_l_top). fig_drop(keeper_step, boot_r_top).
+fig_part(keeper_step, p_thigh_l, 10, fill). fig_limb(keeper_step, p_thigh_l, 27, 45, 24, 51.5, 3.6, 3, 0.3).
+fig_part(keeper_step, p_shin_l, 20, join). fig_limb(keeper_step, p_shin_l, 24, 51.5, 22.5, 57, 3, 2.6, 0.3).
+fig_part(keeper_step, p_thigh_r, 30, fill). fig_limb(keeper_step, p_thigh_r, 35, 45, 42.5, 47.5, 3.6, 3, 0.3).
+fig_part(keeper_step, p_shin_r, 40, join). fig_limb(keeper_step, p_shin_r, 42.5, 47.5, 44.5, 52.5, 3, 2.6, 0.3).
+fig_part(keeper_step, p_boot_l, 50, fill). fig_round(keeper_step, p_boot_l, 1).
+    fig_pt(keeper_step, p_boot_l, 0, 18.2, 56.5). fig_pt(keeper_step, p_boot_l, 1, 25.8, 56.5). fig_pt(keeper_step, p_boot_l, 2, 26.2, 63).
+    fig_pt(keeper_step, p_boot_l, 3, 15.2, 63). fig_pt(keeper_step, p_boot_l, 4, 15.7, 60).
+fig_part(keeper_step, p_boot_r, 60, fill). fig_round(keeper_step, p_boot_r, 1).
+    fig_pt(keeper_step, p_boot_r, 0, 41, 52). fig_pt(keeper_step, p_boot_r, 1, 48.6, 52). fig_pt(keeper_step, p_boot_r, 2, 51.6, 56).
+    fig_pt(keeper_step, p_boot_r, 3, 52.5, 58.5). fig_pt(keeper_step, p_boot_r, 4, 40.8, 58.5).
+fig_part(keeper_step, p_boot_l_top, 70, cut). fig_line(keeper_step, p_boot_l_top, 0.5).
+    fig_pt(keeper_step, p_boot_l_top, 0, 18.5, 58.5). fig_pt(keeper_step, p_boot_l_top, 1, 25.6, 58.5).
+fig_part(keeper_step, p_boot_r_top, 80, cut). fig_line(keeper_step, p_boot_r_top, 0.5).
+    fig_pt(keeper_step, p_boot_r_top, 0, 41.2, 54). fig_pt(keeper_step, p_boot_r_top, 1, 48.3, 54).

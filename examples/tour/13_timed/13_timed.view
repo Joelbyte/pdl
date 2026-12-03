@@ -1,0 +1,134 @@
+% 13_timed.view - the page of 13_timed.lp, as rules: constraints over difference bounds. The
+% timed automaton is drawn as a diagram (its locations, its guards and resets), and the zones
+% at/3 derives - one stored constraint per location, for infinitely many (T, R) - as the
+% integer points they hold, in the plane of time T and the clock T - R: the view asks
+% at(L; T, R) for each point of a grid (the program answers by its constraints). Click a point:
+% which locations hold there. Below, the schedule plan/3: slide A, and the (B, C) that fit.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: each
+% location a fill pattern - its zone's points and its circle in the automaton alike (idle rows,
+% busy hatched /, done hatched \, a point in both busy and done a checker); the schedule's (B, C)
+% dithered; axes and words in the theme's tones.
+:- use_view(plato).
+:- include('13_timed.lp').
+plato_theme(plato1).   % (one bit a dot: the locations are patterns, the fits dither)
+
+% ================================================================ the state
+:- state sel/2.        % the point clicked: (T, clock)
+a_start(0).            % the schedule's A
+
+pointer(zones).
+add sel(T, C) :- down(zones, X, Y), T is floor(X), C is floor(Y), g(T), g(C).
+del sel(_, _) :- down(zones, _, _).
+add a_start(A) :- slid(plan, a, A).
+del a_start(_) :- slid(plan, a, _).
+
+% ================================================================ the zones, point by point
+g(X) :- between(0, 11, X).
+loc(idle, s4, 1). loc(busy, s2, 2). loc(done, s3, 3).   % (the series: in one bit, a pattern each)
+pattern(idle, "rows"). pattern(busy, "hatched /"). pattern(done, "hatched \\").
+holds(L, T, C) :- g(T), g(C), C =< T, R is T - C, at(L; T, R).
+region(zones, -1.5, 12.5, 12.5, -1.6).
+region_order(zones, 1).
+% (one texture a point: busy and done both, a checker of its own)
+both(T, C) :- holds(busy, T, C), holds(done, T, C).
+cells(zones, L, T, C, Tn) :- holds(L, T, C), loc(L, Tn, _), \+ both(T, C).
+cells(zones, both, T, C, s1) :- both(T, C).
+line(zones, axis, 0, 0, 12, 0).
+line(zones, axis, 0, 0, 0, 12).
+style(axis, tone, dim).
+text(zones, tx(T), X, -0.8, T) :- between(0, 6, K), T is 2 * K, X is T + 0.5.
+text(zones, ty(C), -0.6, Y, C) :- between(0, 6, K), C is 2 * K, Y is C + 0.5.
+style(tx(T), anchor, middle) :- between(0, 6, K), T is 2 * K.
+style(tx(T), tone, mid) :- between(0, 6, K), T is 2 * K.
+style(ty(C), anchor, end) :- between(0, 6, K), C is 2 * K.
+style(ty(C), tone, mid) :- between(0, 6, K), C is 2 * K.
+text(zones, xname, 12.3, 0.5, "T").
+text(zones, yname, 0.5, 12.2, "clock = T - R").
+style(xname, tone, hi).  style(yname, tone, hi).
+style(tx(T), size, 20) :- between(0, 6, K), T is 2 * K.
+style(ty(C), size, 20) :- between(0, 6, K), C is 2 * K.
+style(xname, size, 21).  style(yname, size, 21).
+box(zones, pick, T, C, T1, C1) :- sel(T, C), T1 is T + 1, C1 is C + 1.
+style(pick, tone, hot).  style(pick, width, 1.4).
+% finished(T): from when the job can be done (a mark under the time axis)
+line(zones, fin, T0, -0.25, T1, -0.25) :- g(T), finished(; T), T0 is T + 0.1, T1 is T + 0.9.
+style(fin, tone, hi).  style(fin, width, 2).
+
+% ================================================================ the automaton
+region(auto, -0.8, -0.95, 6.8, 1.35).
+region_order(auto, 0).
+region_scale(auto, 0.8).
+node(auto, idle, 0, 0). node(auto, busy, 3, 0). node(auto, done, 6, 0).
+% (each name written above its mark: a label/2 is placed by the renderer, which lays it on the edge
+% beside the mark)
+text(auto, lname(L), X, -0.62, L) :- node(auto, L, X, _), loc(L, _, _).
+style(lname(L), anchor, middle) :- loc(L, _, _).
+style(lname(L), tone, hi) :- loc(L, _, _).
+style(lname(L), size, 21) :- loc(L, _, _).
+size(L, 2.6) :- loc(L, _, _).
+style(L, tone, line) :- loc(L, _, _).
+style(L, fill, Tn) :- loc(L, Tn, _).            % (its zone's pattern)
+halo(L) :- sel(T, C), holds(L, T, C).
+edge(idle, busy).  edge(busy, done).
+edge_style(idle, busy, arrow).  edge_style(busy, done, arrow).
+% (each edge's guard above it, its reset below, clear of the line)
+guard(1, -0.35, "T ≥ 1"). guard(2, 0.55, "clock := 0"). guard(3, -0.35, "clock ≥ 2"). guard(4, 0.55, "clock := 0").
+text(auto, guard(I), X, Y, T) :- guard(I, Y, T), X is 1.5 + 3 * ((I - 1) // 2).
+style(guard(I), anchor, middle) :- guard(I, _, _).
+style(guard(I), tone, hi) :- guard(I, _, _).
+style(guard(I), size, 21) :- guard(I, _, _).
+text(auto, inv(L), X, 1.05, T) :- inv(L, X, T).
+inv(idle, -0.5, "wait: clock ≤ 5"). inv(busy, 2.85, "wait: clock ≤ 4").
+style(inv(L), size, 18) :- inv(L, _, _).
+style(inv(L), anchor, start) :- inv(L, _, _).
+style(inv(L), tone, mid) :- inv(L, _, _).
+
+% ================================================================ the schedule
+region(plan, -1.2, 7.2, 7.5, -1.2).
+region_order(plan, 2).
+region_scale(plan, 0.7).
+pg(X) :- between(0, 7, X).   % (a relation: the constraint is checked against its rows)
+fits(B, C) :- a_start(A), pg(B), pg(C), plan(; A, B, C).
+cells(plan, fit, B, C, 0.6) :- fits(B, C).
+ramp(fit, tint(line)).   % (in one bit: 60 % of the dots lit)
+line(plan, paxis, 0, 0, 7, 0).
+line(plan, paxis, 0, 0, 0, 7).
+style(paxis, tone, dim).
+text(plan, bname, 7.2, 0.5, "B").
+text(plan, cname, 0.5, 7.1, "C").
+style(bname, tone, hi).  style(cname, tone, hi).
+text(plan, pb(K), X, -0.6, K) :- between(0, 6, K), X is K + 0.5.
+style(pb(K), anchor, middle) :- between(0, 6, K).
+style(pb(K), tone, mid) :- between(0, 6, K).
+style(pb(K), size, 26) :- between(0, 6, K).
+text(plan, pc(K), -0.3, Y, K) :- between(0, 6, K), Y is K + 0.5.
+style(pc(K), anchor, end) :- between(0, 6, K).
+style(pc(K), tone, mid) :- between(0, 6, K).
+style(pc(K), size, 26) :- between(0, 6, K).
+style(bname, size, 26).  style(cname, size, 26).
+
+% ================================================================ the panels
+title("Difference bounds").
+subtitle("a stored tuple is a constraint: the zones of a timed automaton, each location one conjunction of bounds X - Y =< c.").
+status("click a point (T, clock): the locations that hold there · slide A: the schedule's (B, C)").
+
+panel(zone, "Zones", 1).
+span(zone, O, 1, plain, T) :- loc(L, _, O), aggregate_all(count, holds(L, _, _), N),
+    atomics_to_string(["at(", L, ", T, R): ", N, " points on the grid"], T).
+span(zone, O, 2, key, P) :- loc(L, _, O), pattern(L, P).
+span(zone, 3.5, 1, plain, "busy and done both") :- both(_, _).
+span(zone, 3.5, 2, key, "checker") :- both(_, _).
+span(zone, 4, 1, note, "the lit dash under T: finished(T), {T >= 3}").
+span(zone, 5, 1, key, "the point") :- sel(_, _).
+span(zone, 5, 2, strong, T) :- sel(T0, C), R is T0 - C, atomics_to_string(["T = ", T0, ", R = ", R, " (clock ", C, ")"], T).
+span(zone, 6, 1, plain, L) :- sel(T, C), findall(X, holds(X, T, C), L), L \== [].
+span(zone, 6, 1, note, "no location: unreachable") :- sel(T, C), \+ holds(_, T, C).
+span(zone, 7, 1, note, "early :- at(done, T, _), {T =< 2}: false - the earliest is 3").
+
+panel(plan, "Schedule", 2).
+span(plan, 1, 1, note, "plan(A, B, C) :- {A >= 0, B - A >= 3, C - A >= 2, C - B >= 1, C =< 6}.").
+span(plan, 2, 1, key, "A").
+range(plan, 2, 2, a, 0, 6, A) :- a_start(A).
+span(plan, 2, 3, plain, A) :- a_start(A).
+span(plan, 3, 1, plain, T) :- a_start(A), aggregate_all(count, fits(_, _), N), N > 0, atomics_to_string([N, " integer (B, C) with A = ", A], T).
+span(plan, 3, 1, hot, "none: A = 2 is the latest start") :- \+ fits(_, _).

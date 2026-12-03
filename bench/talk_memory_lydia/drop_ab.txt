@@ -1,0 +1,3 @@
+lp_bell_does mixes what the bell does with does it really make rain; its cooling reply comes up for the rain lines - replaced by r1a_bell_rain_really and r1a_bell_what_for
+lp_hoyu_fu_alive its first reply repeats the hoyu_old record word for word (stress A13) - replaced by r1a_hoyu_fu_alive
+lp_oath_deadline every reply opens with Yes. but half its lines are why-questions (why the rush, why are you in such a hurry: stress A6) - replaced by r1a_oath_hurry_why and r1a_oath_deadline_yn

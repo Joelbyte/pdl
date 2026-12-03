@@ -1,0 +1,161 @@
+% monsters/ghoul.view - the ghoul as a figure (pdl/views/figure.view; figures.view uses it). Grid 64,
+% y down, facing the viewer, a little turned. Of the old graves: long arms, and longer claws.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the ghoul
+% hunched and gaunt: the back a hump above the head, the head thrust low and forward between the
+% shoulders (its gap round it), pointed ears, a scowl and bared teeth; the ribs showing; the long arms
+% hanging to the ground, each hand ending in long hooked claws; the legs bent wide in a crouch, a
+% ragged loincloth at the hips
+fig_grid(ghoul, 64).
+% the legs: crouched, knees out; long-toed feet (laid first: the rags hang in front of them)
+fig_part(ghoul, thigh_l, 10, fill). fig_limb(ghoul, thigh_l, 28, 42, 19.5, 49.5, 3.2, 2.4, 0.3).
+fig_part(ghoul, shin_l, 20, join). fig_limb(ghoul, shin_l, 19.5, 49.5, 22, 59, 2.4, 1.6, 0).
+fig_part(ghoul, foot_l, 30, join). fig_round(ghoul, foot_l, 1).
+    fig_pt(ghoul, foot_l, 0, 18.5, 59). fig_pt(ghoul, foot_l, 1, 25, 58.5). fig_pt(ghoul, foot_l, 2, 26.5, 62.5). fig_pt(ghoul, foot_l, 3, 17, 63).
+fig_part(ghoul, thigh_r, 40, fill). fig_limb(ghoul, thigh_r, 36, 42, 44.5, 49.5, 3.2, 2.4, 0.3).
+fig_part(ghoul, shin_r, 50, join). fig_limb(ghoul, shin_r, 44.5, 49.5, 42.5, 59, 2.4, 1.6, 0).
+fig_part(ghoul, foot_r, 60, join). fig_round(ghoul, foot_r, 1).
+    fig_pt(ghoul, foot_r, 0, 39.5, 58.5). fig_pt(ghoul, foot_r, 1, 46, 59). fig_pt(ghoul, foot_r, 2, 47.5, 63). fig_pt(ghoul, foot_r, 3, 37.5, 62.5).
+fig_part(ghoul, knee_l, 70, cut). fig_line(ghoul, knee_l, 0.5). fig_pt(ghoul, knee_l, 0, 18.5, 48). fig_pt(ghoul, knee_l, 1, 21, 50.5).
+fig_part(ghoul, knee_r, 80, cut). fig_line(ghoul, knee_r, 0.5). fig_pt(ghoul, knee_r, 0, 45.5, 48). fig_pt(ghoul, knee_r, 1, 43, 50.5).
+fig_part(ghoul, toes_l1, 90, cut). fig_line(ghoul, toes_l1, 0.45). fig_pt(ghoul, toes_l1, 0, 20, 61). fig_pt(ghoul, toes_l1, 1, 19.6, 63.2).
+fig_part(ghoul, toes_l2, 100, cut). fig_line(ghoul, toes_l2, 0.45). fig_pt(ghoul, toes_l2, 0, 23, 61). fig_pt(ghoul, toes_l2, 1, 23.2, 63.2).
+fig_part(ghoul, toes_r1, 110, cut). fig_line(ghoul, toes_r1, 0.45). fig_pt(ghoul, toes_r1, 0, 41, 61). fig_pt(ghoul, toes_r1, 1, 40.8, 63.2).
+fig_part(ghoul, toes_r2, 120, cut). fig_line(ghoul, toes_r2, 0.45). fig_pt(ghoul, toes_r2, 0, 44, 61). fig_pt(ghoul, toes_r2, 1, 44.4, 63.2).
+
+% one skin (join): the hunched torso and the long arms
+fig_part(ghoul, torso, 130, join). fig_round(ghoul, torso, 3).
+    fig_pt(ghoul, torso, 0, 15, 19). fig_pt(ghoul, torso, 1, 19, 12). fig_pt(ghoul, torso, 2, 26, 8). fig_pt(ghoul, torso, 3, 32, 6.5).
+    fig_pt(ghoul, torso, 4, 38, 8). fig_pt(ghoul, torso, 5, 45, 12). fig_pt(ghoul, torso, 6, 49, 19). fig_pt(ghoul, torso, 7, 46, 24).
+    fig_pt(ghoul, torso, 8, 42, 30). fig_pt(ghoul, torso, 9, 39, 37). fig_pt(ghoul, torso, 10, 35.5, 41). fig_pt(ghoul, torso, 11, 28.5, 41).
+    fig_pt(ghoul, torso, 12, 25, 37). fig_pt(ghoul, torso, 13, 22, 30). fig_pt(ghoul, torso, 14, 18, 24).
+fig_part(ghoul, arm_l, 140, join). fig_limb(ghoul, arm_l, 19, 17, 11, 33, 3.2, 2.3, 0.4).
+fig_part(ghoul, fore_l, 150, join). fig_limb(ghoul, fore_l, 11, 33, 10, 49, 2.3, 1.7, 0.3).
+fig_part(ghoul, hand_l, 160, join). fig_oval(ghoul, hand_l, 10.5, 51.5, 2.6, 2.4).
+fig_part(ghoul, arm_r, 170, join). fig_limb(ghoul, arm_r, 45, 17, 53, 32, 3.2, 2.3, 0.4).
+fig_part(ghoul, fore_r, 180, join). fig_limb(ghoul, fore_r, 53, 32, 54.5, 48, 2.3, 1.7, 0.3).
+fig_part(ghoul, hand_r, 190, join). fig_oval(ghoul, hand_r, 54.5, 50.5, 2.6, 2.4).
+% the claws: long, hooked, reaching the ground
+fig_part(ghoul, claw_l1, 200, join). fig_bend(ghoul, claw_l1, 8.5, 53, 5, 56.5, 5.5, 62, 0.9, 0.2).
+fig_part(ghoul, claw_l2, 210, join). fig_bend(ghoul, claw_l2, 10.5, 53.5, 9, 58.5, 10, 63, 0.9, 0.2).
+fig_part(ghoul, claw_l3, 220, join). fig_bend(ghoul, claw_l3, 12.5, 53, 13.5, 58, 14.5, 62, 0.9, 0.2).
+fig_part(ghoul, claw_l4, 230, join). fig_bend(ghoul, claw_l4, 12.8, 50.5, 16, 52, 16, 56, 0.8, 0.2).
+fig_part(ghoul, claw_r1, 240, join). fig_bend(ghoul, claw_r1, 56.5, 52, 60, 55.5, 59.5, 61, 0.9, 0.2).
+fig_part(ghoul, claw_r2, 250, join). fig_bend(ghoul, claw_r2, 54.5, 52.5, 55.5, 57.5, 54.5, 62.5, 0.9, 0.2).
+fig_part(ghoul, claw_r3, 260, join). fig_bend(ghoul, claw_r3, 52.5, 52, 51.5, 57, 50.5, 61.5, 0.9, 0.2).
+fig_part(ghoul, claw_r4, 270, join). fig_bend(ghoul, claw_r4, 52.2, 49.5, 49, 51, 49.2, 55, 0.8, 0.2).
+% the bones under the skin: shoulder blades on the hump, ribs, the line of the arms
+fig_part(ghoul, blade_l, 280, cut). fig_line(ghoul, blade_l, 0.5). fig_pt(ghoul, blade_l, 0, 19, 15.5). fig_pt(ghoul, blade_l, 1, 23.5, 11.2).
+fig_part(ghoul, blade_r, 290, cut). fig_line(ghoul, blade_r, 0.5). fig_pt(ghoul, blade_r, 0, 45, 15.5). fig_pt(ghoul, blade_r, 1, 40.5, 11.2).
+fig_part(ghoul, rib_l1, 300, cut). fig_line(ghoul, rib_l1, 0.5). fig_pt(ghoul, rib_l1, 0, 20.5, 22). fig_pt(ghoul, rib_l1, 1, 23, 23). fig_pt(ghoul, rib_l1, 2, 25.5, 25).
+fig_part(ghoul, rib_l2, 310, cut). fig_line(ghoul, rib_l2, 0.5). fig_pt(ghoul, rib_l2, 0, 22, 26.5). fig_pt(ghoul, rib_l2, 1, 24.2, 27.5). fig_pt(ghoul, rib_l2, 2, 26.2, 29.5).
+fig_part(ghoul, rib_l3, 320, cut). fig_line(ghoul, rib_l3, 0.5). fig_pt(ghoul, rib_l3, 0, 23.5, 31). fig_pt(ghoul, rib_l3, 1, 25.8, 32.2). fig_pt(ghoul, rib_l3, 2, 28.5, 34.5).
+fig_part(ghoul, rib_r1, 330, cut). fig_line(ghoul, rib_r1, 0.5). fig_pt(ghoul, rib_r1, 0, 46, 21). fig_pt(ghoul, rib_r1, 1, 43.5, 22.5). fig_pt(ghoul, rib_r1, 2, 41, 25).
+fig_part(ghoul, rib_r2, 340, cut). fig_line(ghoul, rib_r2, 0.5). fig_pt(ghoul, rib_r2, 0, 43.5, 26). fig_pt(ghoul, rib_r2, 1, 41.5, 27.5). fig_pt(ghoul, rib_r2, 2, 39.5, 30).
+fig_part(ghoul, rib_r3, 350, cut). fig_line(ghoul, rib_r3, 0.5). fig_pt(ghoul, rib_r3, 0, 41, 31). fig_pt(ghoul, rib_r3, 1, 38.5, 32.4). fig_pt(ghoul, rib_r3, 2, 36, 34.5).
+fig_part(ghoul, belly, 360, cut). fig_line(ghoul, belly, 0.5). fig_pt(ghoul, belly, 0, 32, 34). fig_pt(ghoul, belly, 1, 32, 38.5).
+fig_part(ghoul, elbow_l, 370, cut). fig_line(ghoul, elbow_l, 0.45). fig_pt(ghoul, elbow_l, 0, 9.6, 31.5). fig_pt(ghoul, elbow_l, 1, 12.4, 33.6).
+fig_part(ghoul, elbow_r, 380, cut). fig_line(ghoul, elbow_r, 0.45). fig_pt(ghoul, elbow_r, 0, 54.4, 30.6). fig_pt(ghoul, elbow_r, 1, 51.8, 33).
+
+% the rags at the hips: a loincloth torn into points (its gap from the belly and the thighs)
+fig_part(ghoul, rags, 390, fill). fig_round(ghoul, rags, 1).
+    fig_pt(ghoul, rags, 0, 24, 38). fig_pt(ghoul, rags, 1, 40, 38). fig_pt(ghoul, rags, 2, 41, 42.5). fig_pt(ghoul, rags, 3, 40, 47).
+    fig_pt(ghoul, rags, 4, 38, 44.5). fig_pt(ghoul, rags, 5, 36.5, 48.5). fig_pt(ghoul, rags, 6, 34.5, 45). fig_pt(ghoul, rags, 7, 32.5, 49).
+    fig_pt(ghoul, rags, 8, 30.5, 45). fig_pt(ghoul, rags, 9, 28.5, 48.5). fig_pt(ghoul, rags, 10, 27, 44.5). fig_pt(ghoul, rags, 11, 24.5, 47).
+    fig_pt(ghoul, rags, 12, 23.2, 42.5).
+fig_part(ghoul, rag_1, 400, cut). fig_line(ghoul, rag_1, 0.45). fig_pt(ghoul, rag_1, 0, 29, 39.5). fig_pt(ghoul, rag_1, 1, 28.2, 45).
+fig_part(ghoul, rag_2, 410, cut). fig_line(ghoul, rag_2, 0.45). fig_pt(ghoul, rag_2, 0, 35.5, 39.5). fig_pt(ghoul, rag_2, 1, 36.5, 45).
+
+% the head: thrust low between the shoulders (its gap round it), the ears pointed and swept out
+fig_part(ghoul, head, 420, fill). fig_round(ghoul, head, 2).
+    fig_pt(ghoul, head, 0, 28, 16). fig_pt(ghoul, head, 1, 31, 13.6). fig_pt(ghoul, head, 2, 35, 13.6). fig_pt(ghoul, head, 3, 38, 15.5).
+    fig_pt(ghoul, head, 4, 45, 16.5). fig_pt(ghoul, head, 5, 39.2, 21). fig_pt(ghoul, head, 6, 39, 24.5). fig_pt(ghoul, head, 7, 36.5, 28.5).
+    fig_pt(ghoul, head, 8, 34, 31). fig_pt(ghoul, head, 9, 32, 31). fig_pt(ghoul, head, 10, 29.5, 28.5). fig_pt(ghoul, head, 11, 27, 24.5).
+    fig_pt(ghoul, head, 12, 27, 21). fig_pt(ghoul, head, 13, 20.5, 16.5).
+% lank hair from the crown, strands of it hanging past the jaw; the brows drawn down in a scowl, the eyes under them; the hollow
+% cheeks, the nostrils, the teeth bared
+fig_part(ghoul, hair_1, 430, cut). fig_line(ghoul, hair_1, 0.45). fig_pt(ghoul, hair_1, 0, 33, 14.5). fig_pt(ghoul, hair_1, 1, 30, 16.2). fig_pt(ghoul, hair_1, 2, 28.6, 19).
+fig_part(ghoul, hair_2, 440, cut). fig_line(ghoul, hair_2, 0.45). fig_pt(ghoul, hair_2, 0, 33, 14.5). fig_pt(ghoul, hair_2, 1, 32, 18.5).
+fig_part(ghoul, hair_3, 450, cut). fig_line(ghoul, hair_3, 0.45). fig_pt(ghoul, hair_3, 0, 33.5, 14.5). fig_pt(ghoul, hair_3, 1, 36.5, 16.5). fig_pt(ghoul, hair_3, 2, 37.6, 19).
+fig_part(ghoul, brow_l, 460, cut). fig_line(ghoul, brow_l, 0.6). fig_pt(ghoul, brow_l, 0, 28.6, 19.8). fig_pt(ghoul, brow_l, 1, 32.4, 21.4).
+fig_part(ghoul, brow_r, 470, cut). fig_line(ghoul, brow_r, 0.6). fig_pt(ghoul, brow_r, 0, 38, 19.8). fig_pt(ghoul, brow_r, 1, 34.4, 21.4).
+fig_part(ghoul, eye_l, 480, cut). fig_oval(ghoul, eye_l, 30.8, 22.8, 1.1, 0.8).
+fig_part(ghoul, eye_r, 490, cut). fig_oval(ghoul, eye_r, 35.8, 22.8, 1.1, 0.8).
+fig_part(ghoul, cheek_l, 500, cut). fig_line(ghoul, cheek_l, 0.45). fig_pt(ghoul, cheek_l, 0, 28.4, 23.6). fig_pt(ghoul, cheek_l, 1, 29.2, 26.4).
+fig_part(ghoul, cheek_r, 510, cut). fig_line(ghoul, cheek_r, 0.45). fig_pt(ghoul, cheek_r, 0, 38, 23.6). fig_pt(ghoul, cheek_r, 1, 37.3, 26.4).
+fig_part(ghoul, nostril_l, 520, cut). fig_oval(ghoul, nostril_l, 32.7, 25.2, 0.45, 0.45).
+fig_part(ghoul, nostril_r, 530, cut). fig_oval(ghoul, nostril_r, 34.1, 25.2, 0.45, 0.45).
+fig_part(ghoul, teeth, 540, cut). fig_line(ghoul, teeth, 0.55).
+    fig_pt(ghoul, teeth, 0, 29.6, 27.4). fig_pt(ghoul, teeth, 1, 30.6, 28.6). fig_pt(ghoul, teeth, 2, 31.6, 27.3). fig_pt(ghoul, teeth, 3, 32.6, 28.6).
+    fig_pt(ghoul, teeth, 4, 33.6, 27.3). fig_pt(ghoul, teeth, 5, 34.6, 28.6). fig_pt(ghoul, teeth, 6, 35.8, 27.4).
+fig_part(ghoul, lank_l1, 545, fill). fig_bend(ghoul, lank_l1, 27.6, 17.5, 25, 23, 24.2, 31.5, 0.75, 0.3).
+fig_part(ghoul, lank_l2, 546, fill). fig_bend(ghoul, lank_l2, 29, 16, 26.2, 22, 22.5, 26.5, 0.6, 0.25).
+fig_part(ghoul, lank_r1, 547, fill). fig_bend(ghoul, lank_r1, 38.4, 17.5, 41, 23, 41.8, 31.5, 0.75, 0.3).
+fig_part(ghoul, lank_r2, 548, fill). fig_bend(ghoul, lank_r2, 37, 16, 39.8, 22, 43.5, 26.5, 0.6, 0.25).
+
+% ---------------------------------------------------------------- the ghoul's poses
+% the wind-up: crouched lower (the whole of it squashed, the feet where they were), both arms drawn
+% up and back, the claws raised over the shoulders
+fig_moved(ghoul_coil, ghoul, 0, 3.15, 1, 0.95).
+fig_drop(ghoul_coil, Id) :- ghoul_arm_part(Id).
+ghoul_arm_part(arm_l). ghoul_arm_part(fore_l). ghoul_arm_part(hand_l). ghoul_arm_part(elbow_l).
+ghoul_arm_part(claw_l1). ghoul_arm_part(claw_l2). ghoul_arm_part(claw_l3). ghoul_arm_part(claw_l4).
+ghoul_arm_part(arm_r). ghoul_arm_part(fore_r). ghoul_arm_part(hand_r). ghoul_arm_part(elbow_r).
+ghoul_arm_part(claw_r1). ghoul_arm_part(claw_r2). ghoul_arm_part(claw_r3). ghoul_arm_part(claw_r4).
+fig_part(ghoul_coil, p_arm_l, 140, join). fig_limb(ghoul_coil, p_arm_l, 19, 19.5, 8.5, 25, 3.2, 2.3, 0.4).
+fig_part(ghoul_coil, p_fore_l, 150, join). fig_limb(ghoul_coil, p_fore_l, 8.5, 25, 10.5, 13, 2.3, 1.7, 0.3).
+fig_part(ghoul_coil, p_hand_l, 160, join). fig_oval(ghoul_coil, p_hand_l, 11, 11, 2.4, 2.6).
+fig_part(ghoul_coil, p_claw_l1, 200, join). fig_bend(ghoul_coil, p_claw_l1, 9.5, 9.5, 7.5, 5, 3.5, 3, 0.9, 0.2).
+fig_part(ghoul_coil, p_claw_l2, 210, join). fig_bend(ghoul_coil, p_claw_l2, 11, 8.8, 10.5, 4, 7.5, 1, 0.9, 0.2).
+fig_part(ghoul_coil, p_claw_l3, 220, join). fig_bend(ghoul_coil, p_claw_l3, 12.6, 9.2, 14.5, 5, 13, 1, 0.9, 0.2).
+fig_part(ghoul_coil, p_arm_r, 170, join). fig_limb(ghoul_coil, p_arm_r, 45, 19.5, 55.5, 25, 3.2, 2.3, 0.4).
+fig_part(ghoul_coil, p_fore_r, 180, join). fig_limb(ghoul_coil, p_fore_r, 55.5, 25, 53.5, 13, 2.3, 1.7, 0.3).
+fig_part(ghoul_coil, p_hand_r, 190, join). fig_oval(ghoul_coil, p_hand_r, 53, 11, 2.4, 2.6).
+fig_part(ghoul_coil, p_claw_r1, 240, join). fig_bend(ghoul_coil, p_claw_r1, 54.5, 9.5, 56.5, 5, 60.5, 3, 0.9, 0.2).
+fig_part(ghoul_coil, p_claw_r2, 250, join). fig_bend(ghoul_coil, p_claw_r2, 53, 8.8, 53.5, 4, 56.5, 1, 0.9, 0.2).
+fig_part(ghoul_coil, p_claw_r3, 260, join). fig_bend(ghoul_coil, p_claw_r3, 51.4, 9.2, 49.5, 5, 51, 1, 0.9, 0.2).
+
+% the strike: both arms flung out wide (it rakes all round it), the claws spread; three claw marks
+% where the left hand has swept up from the ground
+fig_like(ghoul_strike, ghoul).
+fig_drop(ghoul_strike, Id) :- ghoul_arm_part(Id).
+fig_part(ghoul_strike, p_arm_l, 140, join). fig_limb(ghoul_strike, p_arm_l, 19, 17, 9, 23, 3.2, 2.3, 0.4).
+fig_part(ghoul_strike, p_fore_l, 150, join). fig_limb(ghoul_strike, p_fore_l, 9, 23, 4.5, 33, 2.3, 1.7, 0.3).
+fig_part(ghoul_strike, p_hand_l, 160, join). fig_oval(ghoul_strike, p_hand_l, 4.2, 35, 2.4, 2.4).
+fig_part(ghoul_strike, p_claw_l1, 200, join). fig_bend(ghoul_strike, p_claw_l1, 2.4, 36.5, 0.5, 40, 1.2, 46, 0.9, 0.2).
+fig_part(ghoul_strike, p_claw_l2, 210, join). fig_bend(ghoul_strike, p_claw_l2, 4.2, 37.2, 3.6, 41.5, 4.8, 47, 0.9, 0.2).
+fig_part(ghoul_strike, p_claw_l3, 220, join). fig_bend(ghoul_strike, p_claw_l3, 6, 36.5, 8, 40, 8.8, 45.5, 0.9, 0.2).
+fig_part(ghoul_strike, p_arm_r, 170, join). fig_limb(ghoul_strike, p_arm_r, 45, 17, 55, 23, 3.2, 2.3, 0.4).
+fig_part(ghoul_strike, p_fore_r, 180, join). fig_limb(ghoul_strike, p_fore_r, 55, 23, 59.5, 33, 2.3, 1.7, 0.3).
+fig_part(ghoul_strike, p_hand_r, 190, join). fig_oval(ghoul_strike, p_hand_r, 59.8, 35, 2.4, 2.4).
+fig_part(ghoul_strike, p_claw_r1, 240, join). fig_bend(ghoul_strike, p_claw_r1, 61.6, 36.5, 63.5, 40, 62.8, 46, 0.9, 0.2).
+fig_part(ghoul_strike, p_claw_r2, 250, join). fig_bend(ghoul_strike, p_claw_r2, 59.8, 37.2, 60.4, 41.5, 59.2, 47, 0.9, 0.2).
+fig_part(ghoul_strike, p_claw_r3, 260, join). fig_bend(ghoul_strike, p_claw_r3, 58, 36.5, 56, 40, 55.2, 45.5, 0.9, 0.2).
+fig_part(ghoul_strike, p_rake_1, 600, fill). fig_bend(ghoul_strike, p_rake_1, 4, 62, 0.5, 57, 1.5, 50, 0.7, 0.25).
+fig_part(ghoul_strike, p_rake_2, 610, fill). fig_bend(ghoul_strike, p_rake_2, 7.5, 62, 4, 57, 5, 50.5, 0.7, 0.25).
+fig_part(ghoul_strike, p_rake_3, 620, fill). fig_bend(ghoul_strike, p_rake_3, 11, 61.5, 7.8, 56, 8.6, 49.5, 0.7, 0.25).
+
+% the step: a lurch - the left foot lifted, its knee drawn up; the right leg planted straighter; the
+% left arm swung forward and in, its claws off the ground
+fig_like(ghoul_step, ghoul).
+fig_drop(ghoul_step, Id) :- ghoul_step_part(Id).
+ghoul_step_part(thigh_l). ghoul_step_part(shin_l). ghoul_step_part(foot_l). ghoul_step_part(knee_l).
+ghoul_step_part(toes_l1). ghoul_step_part(toes_l2).
+ghoul_step_part(thigh_r). ghoul_step_part(shin_r). ghoul_step_part(knee_r).
+ghoul_step_part(arm_l). ghoul_step_part(fore_l). ghoul_step_part(hand_l). ghoul_step_part(elbow_l).
+ghoul_step_part(claw_l1). ghoul_step_part(claw_l2). ghoul_step_part(claw_l3). ghoul_step_part(claw_l4).
+fig_part(ghoul_step, p_thigh_l, 10, fill). fig_limb(ghoul_step, p_thigh_l, 28, 42, 19, 46, 3.2, 2.4, 0.3).
+fig_part(ghoul_step, p_shin_l, 20, join). fig_limb(ghoul_step, p_shin_l, 19, 46, 19.5, 54.5, 2.4, 1.6, 0).
+fig_part(ghoul_step, p_foot_l, 30, join). fig_round(ghoul_step, p_foot_l, 1).
+    fig_pt(ghoul_step, p_foot_l, 0, 16, 54.5). fig_pt(ghoul_step, p_foot_l, 1, 22.5, 54). fig_pt(ghoul_step, p_foot_l, 2, 23.5, 58).
+    fig_pt(ghoul_step, p_foot_l, 3, 14.5, 58.5).
+fig_part(ghoul_step, p_toes_l, 90, cut). fig_line(ghoul_step, p_toes_l, 0.45). fig_pt(ghoul_step, p_toes_l, 0, 19, 56.5). fig_pt(ghoul_step, p_toes_l, 1, 18.8, 58.8).
+fig_part(ghoul_step, p_thigh_r, 40, fill). fig_limb(ghoul_step, p_thigh_r, 36, 42, 41.5, 51, 3.2, 2.4, 0.3).
+fig_part(ghoul_step, p_shin_r, 50, join). fig_limb(ghoul_step, p_shin_r, 41.5, 51, 42.5, 59, 2.4, 1.6, 0).
+fig_part(ghoul_step, p_arm_l, 140, join). fig_limb(ghoul_step, p_arm_l, 19, 17, 12, 31, 3.2, 2.3, 0.4).
+fig_part(ghoul_step, p_fore_l, 150, join). fig_limb(ghoul_step, p_fore_l, 12, 31, 12.5, 42, 2.3, 1.7, 0.3).
+fig_part(ghoul_step, p_hand_l, 160, join). fig_oval(ghoul_step, p_hand_l, 12.8, 44, 2.6, 2.4).
+fig_part(ghoul_step, p_claw_l1, 200, join). fig_bend(ghoul_step, p_claw_l1, 11, 45.5, 8.5, 49, 8.5, 54, 0.9, 0.2).
+fig_part(ghoul_step, p_claw_l2, 210, join). fig_bend(ghoul_step, p_claw_l2, 12.8, 46.2, 12, 50.5, 11.8, 55, 0.9, 0.2).
+fig_part(ghoul_step, p_claw_l3, 220, join). fig_bend(ghoul_step, p_claw_l3, 14.6, 45.5, 15.5, 49, 15, 52.5, 0.9, 0.2).

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# native builds (make -C fastfd / bindings)
+fastfd/*.so
+bindings/build/
+*.o
+*.a
+*.dylib
+
+# generated: python docs/build.py (the PDF is kept)
+docs/manual/generated/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+
+# the static site: python -m pdl.web --export site
+site/
+
+.DS_Store
+
+# editor backups, profiles, sync debris, fetched copies
+*~
+*.prof
+.!*
+docs/*.fetch
+
+# local tool settings
+.claude/
+
+# image-generation trials (202 MB; remade with imagegen.py and the FLUX models)
+examples/games/vaults/imagegen_trials/
+
+# files no longer used, kept out of the repository (moved here by path, not deleted)
+attic/
+
+# a local launcher for this Mac (Safari, the venv in ~/.venvs)
+play_vaults.sh

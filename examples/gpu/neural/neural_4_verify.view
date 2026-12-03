@@ -1,0 +1,147 @@
+% neural_4_verify.view - part 4's page: verifying the network. neural_4_verify.lp bounds every
+% unit of neural.lp's network over whole boxes of the plane at once (interval arithmetic, a
+% layer a stage): the squares of a quadtree, to depth_max, and a box around every training
+% point, nudged by nudge in every direction. It runs beside the page (about 0.4 s for depth 6),
+% given depth_max and nudge by the view - a new one runs it again, and the page shows the last
+% answer meanwhile - and the view draws the plane in squares of the finest depth: each
+% certified square that no larger one holds, filled with its arm; the undecided ones, along the
+% boundary, dark; the training points (dots arm 0, crosses arm 1) and their nudged boxes - quiet
+% where the point stays its arm whatever the nudge, bright where a nudge could flip it. Point at
+% the plane: the square that decides there and the network's bounds over it. The sliders change
+% depth_max and nudge (the program's parameters).
+% Drawn in PLATO IV's look (the PLATO kit, docs/plato.md), one bit a dot, as parts 1 and 3 are:
+% a certified square's arm as the signed ramp's two dithers (arm 1 dots, arm 0 dashes), more of
+% them the larger the square that decides, each largest square outlined faint; the nudged boxes
+% dim where the point stays, white-hot and heavier where it could flip; the most fragile point
+% pulsing.
+:- use_view(plato).
+plato_theme(plato1).
+:- program(nv, 'neural_4_verify.lp', [], []).
+% (no `%! device` here: neural_4_verify.lp runs on its own, the GPU - depth 7 in about 0.7 s,
+% 1.5 s on the CPU - and the view on the server's device, the CPU by default)
+
+% ================================================================ the state
+depth_max(6).          % (neural_4_verify.lp's parameters, given it below)
+nudge(0.02).
+:- state pointed/2.    % the finest square pointed at (column, row)
+:- state hidden_boxes/0.
+
+add depth_max(D) :- slid(controls, depth, D).
+del depth_max(D0) :- slid(controls, depth, _), depth_max(D0).
+add nudge(E) :- slid(controls, nudge, V), E is V / 100.
+del nudge(E0) :- slid(controls, nudge, _), nudge(E0).
+del pointed(I, J) :- slid(controls, depth, _), pointed(I, J).
+flip_boxes :- clicked(controls, boxes).
+flip_boxes :- pressed(b).
+add hidden_boxes :- flip_boxes, \+ hidden_boxes.
+del hidden_boxes :- flip_boxes, hidden_boxes.
+key(b).
+hover(plane).
+add pointed(I, J) :- point(plane, X, Y), I is floor(X), J is floor(Y), drawn_side(N), I >= 0, J >= 0, I < N, J < N.
+del pointed(I, J) :- point(plane, _, _), pointed(I, J).
+
+panel(controls, "", 1).  bar(controls).
+span(controls, 1, 0, key, "depth").
+range(controls, 1, 1, depth, 3, 7, D) :- depth_max(D).
+span(controls, 1, 2, plain, D) :- depth_max(D).
+tip(controls, depth, "the quadtree's depth: 4^depth finest squares (7: about 0.7 s on the GPU)").
+span(controls, 1, 3, key, "nudge").
+range(controls, 1, 4, nudge, 1, 8, V) :- nudge(E), V is round(E * 100).
+span(controls, 1, 5, plain, Tx) :- nudge(E), V is round(E * 100) / 100, atomics_to_string([V], Tx).
+button(controls, 1, 6, boxes, "Boxes").  button_note(controls, boxes, "b").
+on(controls, boxes) :- \+ hidden_boxes.
+
+% ================================================================ the program beside
+'nv:depth_max'(D) :- depth_max(D).
+'nv:nudge'(E) :- nudge(E).
+% what it answered last: the plane at its depth (a new depth's answer comes a moment later -
+% till then the plane is drawn as it was)
+side(N) :- depth_max(M), N is 1 << M.
+:- table drawn_side(max).
+drawn_side(N) :- nv:picture(I, _, _), N is I + 1.
+drawn_depth(M) :- drawn_side(N), between(0, 10, M), 1 << M =:= N.
+certain(B, A) :- nv:certain(B, A).
+at_depth(I, J, D) :- nv:at_depth(I, J, D).
+settled(I, J) :- nv:at_depth(I, J, _).
+train(S, X, Y, C) :- nv:train(S, X, Y, C).
+extent(E) :- nv:extent(E).
+
+% ================================================================ in the finest squares' units
+% the certified squares no larger certified square holds: each finest square the dither of the arm
+% decided there (arm 1 dots, arm 0 dashes), more of it the larger the square that decides; the
+% largest squares outlined
+square_of(B, D, I, J) :- certain(B, _), B < 8000000, D is B // 1000000, I is B // 1000 mod 1000, J is B mod 1000.
+held(B) :- square_of(B, D, I, J), D > 0, D1 is D - 1, between(0, D1, D2), Sh is D - D2,
+    A is D2 * 1000000 + (I >> Sh) * 1000 + (J >> Sh), certain(A, _).
+largest_square(B, A) :- certain(B, A), B < 8000000, \+ held(B).
+box(plane, sq(B), X0, Y0, X1, Y1) :- largest_square(B, _), square_of(B, D, I, J), drawn_depth(M), K is 1 << (M - D),
+    X0 is I * K, Y0 is J * K, X1 is X0 + K, Y1 is Y0 + K.
+style(sq(B), tone, faint) :- largest_square(B, _).
+style(sq(B), width, 0.6) :- largest_square(B, _).
+style(sq(B), glow, false) :- largest_square(B, _).
+cells(plane, arms, I, J, V) :- at_depth(I, J, D), nv:picture(I, J, P), drawn_depth(M), V is (2 * P - 1) * (0.04 + 0.08 * (M - D) / M).
+ramp(arms, signed).
+% (the undecided finest squares: dark, no dither)
+box(plane, frame, 0, 0, N, N) :- drawn_side(N).
+style(frame, tone, dim).  style(frame, glow, false).
+% the training points, in the same units, and their nudged boxes
+gx(S, X, Y) :- train(S, PX, PY, _), drawn_side(N), extent(E), X is (PX + E) * N / (2 * E), Y is (PY + E) * N / (2 * E).
+arc(plane, dot0, X, Y, R, 0, 359.9) :- train(S, _, _, 0), gx(S, X, Y), drawn_side(N), R is N / 180.
+style(dot0, tone, hi).  style(dot0, fill, hi).  style(dot0, fill_alpha, 1).  style(dot0, glow, false).
+line(plane, cross1, A0, B0, A1, B1) :- train(S, _, _, 1), gx(S, X, Y), drawn_side(N), R is N / 180,
+    A0 is X - R, B0 is Y - R, A1 is X + R, B1 is Y + R.
+line(plane, cross1, A0, B1, A1, B0) :- train(S, _, _, 1), gx(S, X, Y), drawn_side(N), R is N / 180,
+    A0 is X - R, B0 is Y - R, A1 is X + R, B1 is Y + R.
+style(cross1, tone, hi).  style(cross1, width, 1.3).  style(cross1, glow, false).
+box(plane, steady, X0, Y0, X1, Y1) :- \+ hidden_boxes, nv:robust(S), nudged(S, X0, Y0, X1, Y1).
+box(plane, shaky, X0, Y0, X1, Y1) :- \+ hidden_boxes, nv:fragile(S), nudged(S, X0, Y0, X1, Y1).
+nudged(S, X0, Y0, X1, Y1) :- gx(S, X, Y), nudge(D), drawn_side(N), extent(E), H is D * N / (2 * E),
+    X0 is X - H, Y0 is Y - H, X1 is X + H, Y1 is Y + H.
+style(steady, tone, dim).  style(steady, width, 0.7).  style(steady, glow, false).
+style(shaky, tone, hot).  style(shaky, width, 1.3).
+node(plane, weakest, X, Y) :- nv:most_fragile(S, _), gx(S, X, Y).
+color(weakest, hot).  size(weakest, 1.4).  pulse(weakest).   % (named in the points panel, not on the plane)
+% the square deciding where the pointer is, and its bounds
+% (the square of depth D holding finest square I, J: as the program's holds/4)
+decider(B, D) :- pointed(I, J), at_depth(I, J, D), drawn_depth(M), Sh is M - D,
+    B is D * 1000000 + (I >> Sh) * 1000 + (J >> Sh).
+decider(B, M) :- pointed(I, J), \+ settled(I, J), drawn_depth(M), B is M * 1000000 + I * 1000 + J.
+box(plane, here, X0, Y0, X1, Y1) :- decider(B, D), square_of_any(B, D, I, J), drawn_depth(M), K is 1 << (M - D),
+    X0 is I * K, Y0 is J * K, X1 is X0 + K, Y1 is Y0 + K.
+square_of_any(B, D, I, J) :- decider(B, D), I is B // 1000 mod 1000, J is B mod 1000.
+style(here, tone, hot).  style(here, width, 1.6).
+
+% ================================================================ the panels
+panel(square, "Where the pointer is", 1).
+span(square, 1, 1, note, "point at the plane") :- \+ pointed(_, _).
+span(square, 1, 1, strong, Tx) :- decider(B, D), certain(B, A), K is 1 << D,
+    atomics_to_string(["arm ", A, ", certainly: a square of depth ", D, " (1/", K, " of the side) says so"], Tx).
+span(square, 1, 1, dim, "undecided: the bounds straddle one half") :- decider(B, _), \+ certain(B, _).
+span(square, 2, 1, key, "p(arm 1) within").
+span(square, 2, 2, strong, Tx) :- decider(B, _), nv:p(B, Lo, Hi), L is round(Lo * 1000) / 1000, H is round(Hi * 1000) / 1000,
+    atomics_to_string(["[", L, ", ", H, "]"], Tx).
+panel(plane_stats, "The plane", 2).
+span(plane_stats, 1, 1, key, "decided").
+span(plane_stats, 1, 2, strong, Tx) :- nv:share(K), drawn_side(N), T is N * N, P is round(100 * K / T), atomics_to_string([K, " of ", T, " squares (", P, "%)"], Tx).
+meter(plane_stats, 1, 3, F, line) :- nv:share(K), drawn_side(N), F is K / (N * N).
+span(plane_stats, 2, 1, key, "arm 0 · arm 1").
+span(plane_stats, 2, 2, strong, Tx) :- nv:area(0, A), nv:area(1, B), atomics_to_string([A, " · ", B], Tx).
+span(plane_stats, 3, 1, key, "the largest").
+span(plane_stats, 3, 2, strong, Tx) :- nv:how_many_largest(D, K), atomics_to_string([K, " at depth ", D], Tx).
+panel(points, "The training points", 3).
+span(points, 1, 1, key, "on their arm").
+span(points, 1, 2, strong, Tx) :- nv:exact_right(K), atomics_to_string([K, " of 160"], Tx).
+span(points, 2, 1, key, "robust to the nudge").
+span(points, 2, 2, hi, Tx) :- nv:robust_count(K), atomics_to_string([K, " of 160"], Tx).
+span(points, 3, 1, key, "the most fragile (pulsing)").
+span(points, 3, 2, hot, Tx) :- nv:most_fragile(S, W), Wr is round(W * 1000) / 1000, atomics_to_string(["point ", S, ": p spans ", Wr], Tx).
+span(points, 4, 1, note, "unsound bounds would put a point in a square of the other arm:") :- nv:robust_count(_), \+ nv:contradiction(_, _).
+span(points, 4, 2, hi, "none does") :- nv:robust_count(_), \+ nv:contradiction(_, _).
+span(points, 4, 1, hot, "a point lies in a square of the other arm!") :- nv:contradiction(_, _).
+
+% ================================================================ the page
+title("Verifying a network").
+subtitle("Interval bounds through every layer, for whole squares of the plane at once: where neural.lp's network is certain (part 4: neural_4_verify.lp).").
+status(Tx) :- depth_max(M), side(N), T is N * N, nudge(E), V is round(E * 100) / 100, atomics_to_string(["depth ", M, ": ", T, " finest squares · points nudged by ", V, " · point at the plane · b: boxes"], Tx).
+region(plane, 0, N, N, 0) :- drawn_side(N).
+region_order(plane, 0).

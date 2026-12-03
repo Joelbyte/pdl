@@ -1,0 +1,116 @@
+% monsters/bone_archer.view - the bone archer, a summons: a skeleton with a bow; it keeps its distance and
+% shoots. Grid 64, y down, facing the viewer, turned a little right (its bow that way). Poses: coil (the
+% bow drawn full), strike (the arrow loosed, flying off to the right), step.
+% (Laid out with imagegen_trials/brannoc_quests/summons.py, which writes this file.)
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the bone archer
+% bare bones, bound to the wizard: a grinning skull with a spark in each socket, no helm; the ribcage, the
+% spine, the pelvis with a ragged sash; a quiver on its back; long bones, a gap at every joint; the bow
+% held out to the right, an arrow nocked and half drawn; the binding circle at its feet
+fig_grid(bone_archer, 64).
+fig_part(bone_archer, circle, 10, fill). fig_oval(bone_archer, circle, 31, 61.5, 21, 2.4).
+fig_part(bone_archer, circle_in, 20, cut). fig_oval(bone_archer, circle_in, 31, 61.5, 18.5, 1.1).
+fig_part(bone_archer, quiver, 30, behind). fig_round(bone_archer, quiver, 1).
+    fig_pt(bone_archer, quiver, 0, 13.5, 20). fig_pt(bone_archer, quiver, 1, 19, 18.5). fig_pt(bone_archer, quiver, 2, 24, 40). fig_pt(bone_archer, quiver, 3, 19, 42).
+fig_part(bone_archer, quiver_band, 40, cut). fig_line(bone_archer, quiver_band, 0.6). fig_pt(bone_archer, quiver_band, 0, 15.5, 24). fig_pt(bone_archer, quiver_band, 1, 20, 23).
+fig_part(bone_archer, feather_1, 50, behind).
+    fig_pt(bone_archer, feather_1, 0, 14.2, 20.5). fig_pt(bone_archer, feather_1, 1, 12.4, 14.5). fig_pt(bone_archer, feather_1, 2, 14.8, 15.7). fig_pt(bone_archer, feather_1, 3, 15.6, 20.5).
+fig_part(bone_archer, feather_2, 60, behind).
+    fig_pt(bone_archer, feather_2, 0, 17.2, 19). fig_pt(bone_archer, feather_2, 1, 15.4, 13). fig_pt(bone_archer, feather_2, 2, 17.8, 14.2). fig_pt(bone_archer, feather_2, 3, 18.6, 19).
+fig_part(bone_archer, feather_3, 70, behind).
+    fig_pt(bone_archer, feather_3, 0, 20.2, 19.5). fig_pt(bone_archer, feather_3, 1, 18.4, 13.5). fig_pt(bone_archer, feather_3, 2, 20.8, 14.7). fig_pt(bone_archer, feather_3, 3, 21.6, 19.5).
+fig_part(bone_archer, skull, 80, fill). fig_round(bone_archer, skull, 2).
+    fig_pt(bone_archer, skull, 0, 24.5, 6). fig_pt(bone_archer, skull, 1, 28.5, 2.5). fig_pt(bone_archer, skull, 2, 34, 2). fig_pt(bone_archer, skull, 3, 38.5, 5). fig_pt(bone_archer, skull, 4, 39.5, 10). fig_pt(bone_archer, skull, 5, 38, 14.5). fig_pt(bone_archer, skull, 6, 36, 17.5). fig_pt(bone_archer, skull, 7, 28, 17.5). fig_pt(bone_archer, skull, 8, 25.5, 14). fig_pt(bone_archer, skull, 9, 24, 10).
+fig_part(bone_archer, socket_l, 90, cut). fig_oval(bone_archer, socket_l, 28.8, 9.8, 2.2, 2).
+fig_part(bone_archer, socket_r, 100, cut). fig_oval(bone_archer, socket_r, 35, 9.8, 2.1, 2).
+fig_part(bone_archer, spark_l, 110, join). fig_oval(bone_archer, spark_l, 29, 10, 0.6, 0.6).
+fig_part(bone_archer, spark_r, 120, join). fig_oval(bone_archer, spark_r, 35.1, 10, 0.6, 0.6).
+fig_part(bone_archer, nose, 130, cut). fig_pt(bone_archer, nose, 0, 32, 11.8). fig_pt(bone_archer, nose, 1, 33.3, 14). fig_pt(bone_archer, nose, 2, 30.8, 14).
+fig_part(bone_archer, teeth, 140, cut). fig_line(bone_archer, teeth, 0.55). fig_pt(bone_archer, teeth, 0, 28, 15.6). fig_pt(bone_archer, teeth, 1, 32, 16.2). fig_pt(bone_archer, teeth, 2, 36.2, 15.6).
+fig_part(bone_archer, tooth_1, 150, cut). fig_line(bone_archer, tooth_1, 0.4). fig_pt(bone_archer, tooth_1, 0, 29.8, 14.8). fig_pt(bone_archer, tooth_1, 1, 29.8, 17.5).
+fig_part(bone_archer, tooth_2, 160, cut). fig_line(bone_archer, tooth_2, 0.4). fig_pt(bone_archer, tooth_2, 0, 32, 14.8). fig_pt(bone_archer, tooth_2, 1, 32, 17.5).
+fig_part(bone_archer, tooth_3, 170, cut). fig_line(bone_archer, tooth_3, 0.4). fig_pt(bone_archer, tooth_3, 0, 34.3, 14.8). fig_pt(bone_archer, tooth_3, 1, 34.3, 17.5).
+fig_part(bone_archer, neck, 180, fill). fig_limb(bone_archer, neck, 31.6, 17.8, 31.4, 20.4, 1.3, 1.3, 0).
+fig_part(bone_archer, ribcage, 190, fill). fig_round(bone_archer, ribcage, 2).
+    fig_pt(bone_archer, ribcage, 0, 24.5, 21.5). fig_pt(bone_archer, ribcage, 1, 38.5, 21.5). fig_pt(bone_archer, ribcage, 2, 40, 26.5). fig_pt(bone_archer, ribcage, 3, 38, 32.5). fig_pt(bone_archer, ribcage, 4, 34.5, 34.5). fig_pt(bone_archer, ribcage, 5, 28.5, 34.5). fig_pt(bone_archer, ribcage, 6, 25, 32.5). fig_pt(bone_archer, ribcage, 7, 23, 26.5).
+fig_part(bone_archer, rib_l_1, 200, cut). fig_line(bone_archer, rib_l_1, 0.75). fig_pt(bone_archer, rib_l_1, 0, 30.3, 24.5). fig_pt(bone_archer, rib_l_1, 1, 26.8, 23.7). fig_pt(bone_archer, rib_l_1, 2, 24.2, 25.5).
+fig_part(bone_archer, rib_r_1, 210, cut). fig_line(bone_archer, rib_r_1, 0.75). fig_pt(bone_archer, rib_r_1, 0, 32.7, 24.5). fig_pt(bone_archer, rib_r_1, 1, 36.3, 23.7). fig_pt(bone_archer, rib_r_1, 2, 39, 25.5).
+fig_part(bone_archer, rib_l_2, 220, cut). fig_line(bone_archer, rib_l_2, 0.75). fig_pt(bone_archer, rib_l_2, 0, 30.3, 27.5). fig_pt(bone_archer, rib_l_2, 1, 26.8, 26.7). fig_pt(bone_archer, rib_l_2, 2, 24.2, 28.5).
+fig_part(bone_archer, rib_r_2, 230, cut). fig_line(bone_archer, rib_r_2, 0.75). fig_pt(bone_archer, rib_r_2, 0, 32.7, 27.5). fig_pt(bone_archer, rib_r_2, 1, 36.3, 26.7). fig_pt(bone_archer, rib_r_2, 2, 39, 28.5).
+fig_part(bone_archer, rib_l_3, 240, cut). fig_line(bone_archer, rib_l_3, 0.75). fig_pt(bone_archer, rib_l_3, 0, 30.3, 30.5). fig_pt(bone_archer, rib_l_3, 1, 26.8, 29.7). fig_pt(bone_archer, rib_l_3, 2, 24.2, 31.5).
+fig_part(bone_archer, rib_r_3, 250, cut). fig_line(bone_archer, rib_r_3, 0.75). fig_pt(bone_archer, rib_r_3, 0, 32.7, 30.5). fig_pt(bone_archer, rib_r_3, 1, 36.3, 29.7). fig_pt(bone_archer, rib_r_3, 2, 39, 31.5).
+fig_part(bone_archer, rib_arch, 260, cut). fig_round(bone_archer, rib_arch, 1). fig_pt(bone_archer, rib_arch, 0, 28.6, 35). fig_pt(bone_archer, rib_arch, 1, 31.5, 31.5). fig_pt(bone_archer, rib_arch, 2, 34.4, 35).
+fig_part(bone_archer, spine, 270, fill). fig_limb(bone_archer, spine, 31.5, 34, 31.5, 39, 1.4, 1.4, 0).
+fig_part(bone_archer, pelvis, 280, fill). fig_round(bone_archer, pelvis, 1).
+    fig_pt(bone_archer, pelvis, 0, 25.5, 39.4). fig_pt(bone_archer, pelvis, 1, 37.5, 39.4). fig_pt(bone_archer, pelvis, 2, 38.5, 42.4). fig_pt(bone_archer, pelvis, 3, 35.5, 44.8). fig_pt(bone_archer, pelvis, 4, 27.5, 44.8). fig_pt(bone_archer, pelvis, 5, 24.5, 42.4).
+fig_part(bone_archer, sash, 290, behind).
+    fig_pt(bone_archer, sash, 0, 23.5, 41). fig_pt(bone_archer, sash, 1, 27, 40.5). fig_pt(bone_archer, sash, 2, 26, 48). fig_pt(bone_archer, sash, 3, 24.5, 46.5). fig_pt(bone_archer, sash, 4, 23, 50.5). fig_pt(bone_archer, sash, 5, 21.8, 46.5). fig_pt(bone_archer, sash, 6, 20, 48.5).
+fig_part(bone_archer, femur_l, 300, fill). fig_limb(bone_archer, femur_l, 28, 44.6, 24, 51.6, 1.95, 1.6, 0).
+fig_part(bone_archer, knee_l, 310, fill). fig_oval(bone_archer, knee_l, 23.6, 52.8, 2, 1.8).
+fig_part(bone_archer, shin_l, 320, fill). fig_limb(bone_archer, shin_l, 23.4, 54.6, 21.6, 58.6, 1.7, 1.4, 0).
+fig_part(bone_archer, foot_l, 330, fill). fig_round(bone_archer, foot_l, 1).
+    fig_pt(bone_archer, foot_l, 0, 18, 58.8). fig_pt(bone_archer, foot_l, 1, 23.4, 58.6). fig_pt(bone_archer, foot_l, 2, 24.2, 61.4). fig_pt(bone_archer, foot_l, 3, 15.8, 61.4).
+fig_part(bone_archer, femur_r, 340, fill). fig_limb(bone_archer, femur_r, 35, 44.6, 39, 51.6, 1.95, 1.6, 0).
+fig_part(bone_archer, knee_r, 350, fill). fig_oval(bone_archer, knee_r, 39.4, 52.8, 2, 1.8).
+fig_part(bone_archer, shin_r, 360, fill). fig_limb(bone_archer, shin_r, 39.6, 54.6, 41.4, 58.6, 1.7, 1.4, 0).
+fig_part(bone_archer, foot_r, 370, fill). fig_round(bone_archer, foot_r, 1).
+    fig_pt(bone_archer, foot_r, 0, 40, 58.8). fig_pt(bone_archer, foot_r, 1, 45.6, 58.6). fig_pt(bone_archer, foot_r, 2, 47.8, 61.4). fig_pt(bone_archer, foot_r, 3, 39.2, 61.4).
+fig_part(bone_archer, humerus_l, 380, fill). fig_limb(bone_archer, humerus_l, 38.5, 22.5, 44.5, 25, 1.6, 1.4, 0).
+fig_part(bone_archer, forearm_l, 390, fill). fig_limb(bone_archer, forearm_l, 44.5, 25, 50.5, 26.5, 1.4, 1.2, 0).
+fig_part(bone_archer, humerus_r, 400, fill). fig_limb(bone_archer, humerus_r, 25.5, 22.5, 17.5, 23.5, 1.6, 1.4, 0).
+fig_part(bone_archer, forearm_r, 410, fill). fig_limb(bone_archer, forearm_r, 17.5, 23.5, 34, 25, 1.4, 1.2, 0).
+fig_part(bone_archer, hand_r, 420, fill). fig_oval(bone_archer, hand_r, 35.5, 25, 1.9, 1.7).
+fig_part(bone_archer, bow_top, 430, fill). fig_bend(bone_archer, bow_top, 52.5, 27, 57, 13, 48.5, 3.5, 2, 0.8).
+fig_part(bone_archer, bow_low, 440, fill). fig_bend(bone_archer, bow_low, 52.5, 27, 57, 41, 48.5, 50.5, 2, 0.8).
+fig_part(bone_archer, string, 450, fill). fig_line(bone_archer, string, 0.45). fig_pt(bone_archer, string, 0, 48.5, 3.5). fig_pt(bone_archer, string, 1, 36, 25). fig_pt(bone_archer, string, 2, 48.5, 50.5).
+fig_part(bone_archer, grip, 460, join). fig_oval(bone_archer, grip, 52.5, 27, 2, 2.6).
+fig_part(bone_archer, arrow, 470, fill). fig_line(bone_archer, arrow, 0.75). fig_pt(bone_archer, arrow, 0, 36.5, 25.2). fig_pt(bone_archer, arrow, 1, 59.5, 25.8).
+fig_part(bone_archer, arrow_head, 480, join). fig_pt(bone_archer, arrow_head, 0, 59, 23.6). fig_pt(bone_archer, arrow_head, 1, 63.8, 25.9). fig_pt(bone_archer, arrow_head, 2, 59, 28).
+fig_part(bone_archer, fletch, 490, join). fig_pt(bone_archer, fletch, 0, 37.5, 25.2). fig_pt(bone_archer, fletch, 1, 41.5, 22.8). fig_pt(bone_archer, fletch, 2, 41.5, 27.6).
+
+% ---------------------------------------------------------------- the bone archer's poses
+% the coil: the bow drawn full, the string back past its jaw, the bow bent deep
+fig_like(bone_archer_coil, bone_archer).
+fig_drop(bone_archer_coil, Id) :- bone_archer_coil_part(Id).
+bone_archer_coil_part(bow_top). bone_archer_coil_part(bow_low). bone_archer_coil_part(grip). bone_archer_coil_part(string). bone_archer_coil_part(arrow). bone_archer_coil_part(arrow_head). bone_archer_coil_part(fletch). bone_archer_coil_part(humerus_r). bone_archer_coil_part(forearm_r). bone_archer_coil_part(hand_r).
+fig_part(bone_archer_coil, p_humerus_r, 400, fill). fig_limb(bone_archer_coil, p_humerus_r, 25.5, 22.5, 15.75, 23.5, 1.6, 1.4, 0).
+fig_part(bone_archer_coil, p_forearm_r, 410, fill). fig_limb(bone_archer_coil, p_forearm_r, 15.75, 23.5, 24, 25, 1.4, 1.2, 0).
+fig_part(bone_archer_coil, p_hand_r, 420, fill). fig_oval(bone_archer_coil, p_hand_r, 25.5, 25, 1.9, 1.7).
+fig_part(bone_archer_coil, p_bow_top, 430, fill). fig_bend(bone_archer_coil, p_bow_top, 52.5, 27, 60.5, 13, 45, 3.5, 2, 0.8).
+fig_part(bone_archer_coil, p_bow_low, 440, fill). fig_bend(bone_archer_coil, p_bow_low, 52.5, 27, 60.5, 41, 45, 50.5, 2, 0.8).
+fig_part(bone_archer_coil, p_string, 450, fill). fig_line(bone_archer_coil, p_string, 0.45). fig_pt(bone_archer_coil, p_string, 0, 45, 3.5). fig_pt(bone_archer_coil, p_string, 1, 26, 25). fig_pt(bone_archer_coil, p_string, 2, 45, 50.5).
+fig_part(bone_archer_coil, p_grip, 460, join). fig_oval(bone_archer_coil, p_grip, 52.5, 27, 2, 2.6).
+fig_part(bone_archer_coil, p_arrow, 470, fill). fig_line(bone_archer_coil, p_arrow, 0.75). fig_pt(bone_archer_coil, p_arrow, 0, 26.5, 25.2). fig_pt(bone_archer_coil, p_arrow, 1, 59.5, 25.8).
+fig_part(bone_archer_coil, p_arrow_head, 480, join). fig_pt(bone_archer_coil, p_arrow_head, 0, 59, 23.6). fig_pt(bone_archer_coil, p_arrow_head, 1, 63.8, 25.9). fig_pt(bone_archer_coil, p_arrow_head, 2, 59, 28).
+fig_part(bone_archer_coil, p_fletch, 490, join). fig_pt(bone_archer_coil, p_fletch, 0, 27.5, 25.2). fig_pt(bone_archer_coil, p_fletch, 1, 31.5, 22.8). fig_pt(bone_archer_coil, p_fletch, 2, 31.5, 27.6).
+% the strike: loosed - the string snapped straight, the drawing hand flung back, the arrow gone, flying off
+% to the right with speed lines after it
+fig_like(bone_archer_strike, bone_archer).
+fig_drop(bone_archer_strike, Id) :- bone_archer_strike_part(Id).
+bone_archer_strike_part(bow_top). bone_archer_strike_part(bow_low). bone_archer_strike_part(grip). bone_archer_strike_part(string). bone_archer_strike_part(arrow). bone_archer_strike_part(arrow_head). bone_archer_strike_part(fletch). bone_archer_strike_part(humerus_r). bone_archer_strike_part(forearm_r). bone_archer_strike_part(hand_r).
+fig_part(bone_archer_strike, p_bow_top, 430, fill). fig_bend(bone_archer_strike, p_bow_top, 52.5, 27, 57, 13, 48.5, 3.5, 2, 0.8).
+fig_part(bone_archer_strike, p_bow_low, 440, fill). fig_bend(bone_archer_strike, p_bow_low, 52.5, 27, 57, 41, 48.5, 50.5, 2, 0.8).
+fig_part(bone_archer_strike, p_string, 450, fill). fig_line(bone_archer_strike, p_string, 0.45). fig_pt(bone_archer_strike, p_string, 0, 48.5, 3.5). fig_pt(bone_archer_strike, p_string, 1, 47, 25). fig_pt(bone_archer_strike, p_string, 2, 48.5, 50.5).
+fig_part(bone_archer_strike, p_grip, 460, join). fig_oval(bone_archer_strike, p_grip, 52.5, 27, 2, 2.6).
+fig_part(bone_archer_strike, p_humerus_r, 600, fill). fig_limb(bone_archer_strike, p_humerus_r, 25.5, 22.5, 17, 20, 1.6, 1.4, 0).
+fig_part(bone_archer_strike, p_forearm_r, 610, fill). fig_limb(bone_archer_strike, p_forearm_r, 17, 20, 13, 13.5, 1.4, 1.2, 0).
+fig_part(bone_archer_strike, p_hand_r, 620, fill). fig_oval(bone_archer_strike, p_hand_r, 12.5, 12, 1.9, 1.7).
+fig_part(bone_archer_strike, p_arrow, 630, fill). fig_line(bone_archer_strike, p_arrow, 0.75). fig_pt(bone_archer_strike, p_arrow, 0, 57.5, 25.8). fig_pt(bone_archer_strike, p_arrow, 1, 61.5, 25.8).
+fig_part(bone_archer_strike, p_arrow_head, 640, join). fig_pt(bone_archer_strike, p_arrow_head, 0, 61, 23.8). fig_pt(bone_archer_strike, p_arrow_head, 1, 64, 25.8). fig_pt(bone_archer_strike, p_arrow_head, 2, 61, 27.8).
+fig_part(bone_archer_strike, p_speed_1, 650, fill). fig_line(bone_archer_strike, p_speed_1, 0.7). fig_pt(bone_archer_strike, p_speed_1, 0, 56.5, 21.5). fig_pt(bone_archer_strike, p_speed_1, 1, 62, 21.5).
+fig_part(bone_archer_strike, p_speed_2, 660, fill). fig_line(bone_archer_strike, p_speed_2, 0.7). fig_pt(bone_archer_strike, p_speed_2, 0, 56.5, 30). fig_pt(bone_archer_strike, p_speed_2, 1, 62, 30).
+% the step: the legs in the other phase, the left forward, the right drawn back
+fig_like(bone_archer_step, bone_archer).
+fig_drop(bone_archer_step, Id) :- bone_archer_step_part(Id).
+bone_archer_step_part(femur_l). bone_archer_step_part(knee_l). bone_archer_step_part(shin_l). bone_archer_step_part(foot_l). bone_archer_step_part(femur_r). bone_archer_step_part(knee_r). bone_archer_step_part(shin_r). bone_archer_step_part(foot_r).
+fig_part(bone_archer_step, p_femur_l, 500, fill). fig_limb(bone_archer_step, p_femur_l, 28, 44.6, 27, 51.6, 1.95, 1.6, 0).
+fig_part(bone_archer_step, p_knee_l, 510, fill). fig_oval(bone_archer_step, p_knee_l, 26.8, 52.8, 2, 1.8).
+fig_part(bone_archer_step, p_shin_l, 520, fill). fig_limb(bone_archer_step, p_shin_l, 26.6, 54.6, 22.6, 58.6, 1.7, 1.4, 0).
+fig_part(bone_archer_step, p_foot_l, 530, fill). fig_round(bone_archer_step, p_foot_l, 1).
+    fig_pt(bone_archer_step, p_foot_l, 0, 19, 58.8). fig_pt(bone_archer_step, p_foot_l, 1, 24.4, 58.6). fig_pt(bone_archer_step, p_foot_l, 2, 25.2, 61.4). fig_pt(bone_archer_step, p_foot_l, 3, 16.8, 61.4).
+fig_part(bone_archer_step, p_femur_r, 540, fill). fig_limb(bone_archer_step, p_femur_r, 35, 44.6, 36.5, 51.6, 1.95, 1.6, 0).
+fig_part(bone_archer_step, p_knee_r, 550, fill). fig_oval(bone_archer_step, p_knee_r, 36.8, 52.8, 2, 1.8).
+fig_part(bone_archer_step, p_shin_r, 560, fill). fig_limb(bone_archer_step, p_shin_r, 37, 54.6, 43.4, 57.6, 1.7, 1.4, 0).
+fig_part(bone_archer_step, p_foot_r, 570, fill). fig_round(bone_archer_step, p_foot_r, 1).
+    fig_pt(bone_archer_step, p_foot_r, 0, 42, 56.8). fig_pt(bone_archer_step, p_foot_r, 1, 47.6, 57.6). fig_pt(bone_archer_step, p_foot_r, 2, 48.8, 60.4). fig_pt(bone_archer_step, p_foot_r, 3, 41.2, 60.4).

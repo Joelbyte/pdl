@@ -1,0 +1,274 @@
+% monsters/samurai.view - Lydia, the samurai, turned foe: the figure the map calls samurai (figure.view says
+% what each fact means). Grid 64, y down, facing the viewer a little turned; l and r are as you look at
+% Lydia. Drawn after Lydia's portrait: the long hair loose under a topknot, a headband, the face masked
+% below the eyes, a scarf; a lacquered shoulder guard on the r shoulder only, a sash tied in a knot, armoured
+% skirt plates over wide hakama, shin guards, sandals; the katana held low in the l hand, the blade down
+% across the front, two more swords sheathed at the r hip, the r hand on a hilt. Swift, a reach of one to
+% two squares; the stance is calm, still water.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- Lydia at rest, the blade low
+fig_grid(samurai, 64).
+% the legs, wide and low: the hakama, each leg a segment of its own, flared and ragged at the hem;
+% shin guards, a band round each; sandalled feet
+fig_part(samurai, hakama_l, 10, fill). fig_round(samurai, hakama_l, 2).
+    fig_pt(samurai, hakama_l, 0, 23, 37.5). fig_pt(samurai, hakama_l, 1, 30.5, 37.5). fig_pt(samurai, hakama_l, 2, 29.5, 46).
+    fig_pt(samurai, hakama_l, 3, 25.5, 53). fig_pt(samurai, hakama_l, 4, 21, 54.5). fig_pt(samurai, hakama_l, 5, 16.5, 53.5).
+    fig_pt(samurai, hakama_l, 6, 17.5, 48). fig_pt(samurai, hakama_l, 7, 20.5, 42).
+fig_part(samurai, hakama_r, 20, fill). fig_round(samurai, hakama_r, 2).
+    fig_pt(samurai, hakama_r, 0, 32, 37.5). fig_pt(samurai, hakama_r, 1, 39.5, 37.5). fig_pt(samurai, hakama_r, 2, 42.5, 42).
+    fig_pt(samurai, hakama_r, 3, 45.5, 48). fig_pt(samurai, hakama_r, 4, 46.5, 53.5). fig_pt(samurai, hakama_r, 5, 42, 54.5).
+    fig_pt(samurai, hakama_r, 6, 37.5, 53). fig_pt(samurai, hakama_r, 7, 33.5, 46).
+fig_part(samurai, hakama_crease_l, 30, cut). fig_line(samurai, hakama_crease_l, 0.5).
+    fig_pt(samurai, hakama_crease_l, 0, 30.5, 37.5). fig_pt(samurai, hakama_crease_l, 1, 23.75, 52.25).
+fig_part(samurai, hakama_crease_r, 40, cut). fig_line(samurai, hakama_crease_r, 0.5).
+    fig_pt(samurai, hakama_crease_r, 0, 32, 37.5). fig_pt(samurai, hakama_crease_r, 1, 45.5, 49.25).
+fig_part(samurai, shin_l, 50, fill). fig_limb(samurai, shin_l, 20.8, 53.5, 18.6, 58.5, 2.4, 2, 0).
+fig_part(samurai, shin_band_l, 55, cut). fig_line(samurai, shin_band_l, 0.45).
+    fig_pt(samurai, shin_band_l, 0, 17.1, 56). fig_pt(samurai, shin_band_l, 1, 22.3, 56).
+fig_part(samurai, shin_r, 60, fill). fig_limb(samurai, shin_r, 42.2, 53.5, 44.4, 58.5, 2.4, 2, 0).
+fig_part(samurai, shin_band_r, 65, cut). fig_line(samurai, shin_band_r, 0.45).
+    fig_pt(samurai, shin_band_r, 0, 40.7, 56). fig_pt(samurai, shin_band_r, 1, 45.9, 56).
+fig_part(samurai, foot_l, 70, fill). fig_round(samurai, foot_l, 1).
+    fig_pt(samurai, foot_l, 0, 16, 59). fig_pt(samurai, foot_l, 1, 21.5, 59). fig_pt(samurai, foot_l, 2, 22, 62.8).
+    fig_pt(samurai, foot_l, 3, 13, 63). fig_pt(samurai, foot_l, 4, 13.5, 61).
+fig_part(samurai, foot_r, 80, fill). fig_round(samurai, foot_r, 1).
+    fig_pt(samurai, foot_r, 0, 41.5, 59). fig_pt(samurai, foot_r, 1, 47, 59). fig_pt(samurai, foot_r, 2, 50, 61).
+    fig_pt(samurai, foot_r, 3, 50.5, 63). fig_pt(samurai, foot_r, 4, 41, 62.8).
+% the body: the armoured coat, its collar crossed, the rows of plates laced across the chest
+fig_part(samurai, body, 100, fill). fig_round(samurai, body, 3).
+    fig_pt(samurai, body, 0, 22.5, 17.5). fig_pt(samurai, body, 1, 39.5, 17.5). fig_pt(samurai, body, 2, 41.5, 23).
+    fig_pt(samurai, body, 3, 39.8, 33.5). fig_pt(samurai, body, 4, 22.2, 33.5). fig_pt(samurai, body, 5, 20.5, 23).
+fig_part(samurai, lapel, 110, cut). fig_line(samurai, lapel, 0.5).
+    fig_pt(samurai, lapel, 0, 25.5, 20). fig_pt(samurai, lapel, 1, 31, 27). fig_pt(samurai, lapel, 2, 34, 32.5).
+fig_part(samurai, plates_1, 120, cut). fig_line(samurai, plates_1, 0.5).
+    fig_pt(samurai, plates_1, 0, 22.6, 27.5). fig_pt(samurai, plates_1, 1, 28.6, 27.5).
+fig_part(samurai, plates_2, 130, cut). fig_line(samurai, plates_2, 0.5).
+    fig_pt(samurai, plates_2, 0, 22.6, 30.3). fig_pt(samurai, plates_2, 1, 31, 30.3).
+fig_part(samurai, plates_3, 140, cut). fig_line(samurai, plates_3, 0.5).
+    fig_pt(samurai, plates_3, 0, 33.4, 27.5). fig_pt(samurai, plates_3, 1, 39.6, 27.5).
+fig_part(samurai, plates_4, 150, cut). fig_line(samurai, plates_4, 0.5). fig_fine(samurai, plates_4).
+    fig_pt(samurai, plates_4, 0, 33.4, 30.3). fig_pt(samurai, plates_4, 1, 39.4, 30.3).
+% the sash: wound twice round, tied in a knot at the front, its two ends hanging, ragged
+fig_part(samurai, obi, 160, fill). fig_round(samurai, obi, 1).
+    fig_pt(samurai, obi, 0, 21.5, 33.2). fig_pt(samurai, obi, 1, 40.5, 33.2). fig_pt(samurai, obi, 2, 41, 37).
+    fig_pt(samurai, obi, 3, 21, 37).
+fig_part(samurai, obi_wrap, 170, cut). fig_line(samurai, obi_wrap, 0.45).
+    fig_pt(samurai, obi_wrap, 0, 21.4, 35.1). fig_pt(samurai, obi_wrap, 1, 40.8, 35.1).
+fig_part(samurai, knot, 180, fill). fig_oval(samurai, knot, 29.4, 35.4, 2.5, 2.1).
+fig_part(samurai, knot_tie, 190, cut). fig_line(samurai, knot_tie, 0.45).
+    fig_pt(samurai, knot_tie, 0, 28.2, 34). fig_pt(samurai, knot_tie, 1, 30.6, 36.8).
+fig_part(samurai, sash_end_l, 200, fill). fig_round(samurai, sash_end_l, 1).
+    fig_pt(samurai, sash_end_l, 0, 27.4, 37.6). fig_pt(samurai, sash_end_l, 1, 29.6, 37.6). fig_pt(samurai, sash_end_l, 2, 28.6, 44).
+    fig_pt(samurai, sash_end_l, 3, 29, 47.5). fig_pt(samurai, sash_end_l, 4, 27.4, 45.8). fig_pt(samurai, sash_end_l, 5, 26, 47).
+    fig_pt(samurai, sash_end_l, 6, 26.3, 42).
+fig_part(samurai, sash_end_r, 210, fill). fig_round(samurai, sash_end_r, 1).
+    fig_pt(samurai, sash_end_r, 0, 30.4, 37.6). fig_pt(samurai, sash_end_r, 1, 32.4, 37.6). fig_pt(samurai, sash_end_r, 2, 33.4, 43).
+    fig_pt(samurai, sash_end_r, 3, 33.2, 48.5). fig_pt(samurai, sash_end_r, 4, 31.8, 46.5). fig_pt(samurai, sash_end_r, 5, 30.6, 48).
+    fig_pt(samurai, sash_end_r, 6, 30.6, 42).
+% the skirt plates over the hips: two, rows of lames cut across each
+fig_part(samurai, tasset_l, 220, fill). fig_round(samurai, tasset_l, 1).
+    fig_pt(samurai, tasset_l, 0, 21.2, 37.8). fig_pt(samurai, tasset_l, 1, 25.6, 37.8). fig_pt(samurai, tasset_l, 2, 25.4, 46.5).
+    fig_pt(samurai, tasset_l, 3, 18.6, 45.5).
+fig_part(samurai, tasset_l_1, 230, cut). fig_line(samurai, tasset_l_1, 0.45).
+    fig_pt(samurai, tasset_l_1, 0, 20.2, 40.7). fig_pt(samurai, tasset_l_1, 1, 25.6, 40.9).
+fig_part(samurai, tasset_l_2, 240, cut). fig_line(samurai, tasset_l_2, 0.45).
+    fig_pt(samurai, tasset_l_2, 0, 19.4, 43.4). fig_pt(samurai, tasset_l_2, 1, 25.5, 43.8).
+fig_part(samurai, tasset_r, 250, fill). fig_round(samurai, tasset_r, 1).
+    fig_pt(samurai, tasset_r, 0, 34.4, 37.8). fig_pt(samurai, tasset_r, 1, 40.8, 37.8). fig_pt(samurai, tasset_r, 2, 43.4, 45.5).
+    fig_pt(samurai, tasset_r, 3, 34.6, 46.5).
+fig_part(samurai, tasset_r_1, 260, cut). fig_line(samurai, tasset_r_1, 0.45).
+    fig_pt(samurai, tasset_r_1, 0, 34.4, 40.9). fig_pt(samurai, tasset_r_1, 1, 41.8, 40.7).
+fig_part(samurai, tasset_r_2, 270, cut). fig_line(samurai, tasset_r_2, 0.45).
+    fig_pt(samurai, tasset_r_2, 0, 34.5, 43.8). fig_pt(samurai, tasset_r_2, 1, 42.6, 43.4).
+% the shoulder guard, on the r shoulder only: rows of laced lames, cut
+fig_part(samurai, sode, 300, fill). fig_round(samurai, sode, 1).
+    fig_pt(samurai, sode, 0, 39.6, 15.6). fig_pt(samurai, sode, 1, 47.6, 17.4). fig_pt(samurai, sode, 2, 47.4, 28.6).
+    fig_pt(samurai, sode, 3, 40.2, 27.4).
+fig_part(samurai, sode_1, 310, cut). fig_line(samurai, sode_1, 0.45).
+    fig_pt(samurai, sode_1, 0, 39.8, 19.5). fig_pt(samurai, sode_1, 1, 47.6, 20.9).
+fig_part(samurai, sode_2, 320, cut). fig_line(samurai, sode_2, 0.45).
+    fig_pt(samurai, sode_2, 0, 39.9, 23). fig_pt(samurai, sode_2, 1, 47.5, 24.3).
+fig_part(samurai, sode_lace, 330, cut). fig_line(samurai, sode_lace, 0.45). fig_fine(samurai, sode_lace).
+    fig_pt(samurai, sode_lace, 0, 43.6, 17). fig_pt(samurai, sode_lace, 1, 43.7, 27.8).
+% the head: the face masked below the eyes; the hair over the brow, ragged; the headband between, its tails
+% flying; the eyes narrow and level, the mask's edge across the nose, a fold in it
+fig_part(samurai, face, 400, fill). fig_round(samurai, face, 3).
+    fig_pt(samurai, face, 0, 27.2, 7.4). fig_pt(samurai, face, 1, 27.9, 4.6). fig_pt(samurai, face, 2, 31, 3.6).
+    fig_pt(samurai, face, 3, 34.1, 4.6). fig_pt(samurai, face, 4, 34.8, 7.4). fig_pt(samurai, face, 5, 34.6, 11.2).
+    fig_pt(samurai, face, 6, 33.3, 14). fig_pt(samurai, face, 7, 31, 15.3). fig_pt(samurai, face, 8, 28.7, 14).
+    fig_pt(samurai, face, 9, 27.4, 11.2).
+fig_part(samurai, fringe, 410, fill). fig_round(samurai, fringe, 1).
+    fig_pt(samurai, fringe, 0, 26.8, 6). fig_pt(samurai, fringe, 1, 27.3, 3.8). fig_pt(samurai, fringe, 2, 29, 2.5).
+    fig_pt(samurai, fringe, 3, 31, 2.1). fig_pt(samurai, fringe, 4, 33, 2.5). fig_pt(samurai, fringe, 5, 34.7, 3.8).
+    fig_pt(samurai, fringe, 6, 35.2, 6). fig_pt(samurai, fringe, 7, 33.6, 4.8). fig_pt(samurai, fringe, 8, 31, 5.2).
+    fig_pt(samurai, fringe, 9, 28.4, 4.8).
+fig_part(samurai, band, 420, fill).
+    fig_pt(samurai, band, 0, 26.7, 6.4). fig_pt(samurai, band, 1, 35.3, 6.4). fig_pt(samurai, band, 2, 35.2, 8.2).
+    fig_pt(samurai, band, 3, 26.8, 8.2).
+fig_part(samurai, eye_l, 430, cut). fig_line(samurai, eye_l, 0.75).
+    fig_pt(samurai, eye_l, 0, 28.5, 9.7). fig_pt(samurai, eye_l, 1, 30.3, 10.1).
+fig_part(samurai, eye_r, 440, cut). fig_line(samurai, eye_r, 0.75).
+    fig_pt(samurai, eye_r, 0, 31.7, 10.1). fig_pt(samurai, eye_r, 1, 33.5, 9.7).
+fig_part(samurai, mask_edge, 450, cut). fig_line(samurai, mask_edge, 0.5).
+    fig_pt(samurai, mask_edge, 0, 27.6, 11.6). fig_pt(samurai, mask_edge, 1, 31, 12.1). fig_pt(samurai, mask_edge, 2, 34.4, 11.6).
+fig_part(samurai, mask_fold, 460, cut). fig_line(samurai, mask_fold, 0.45). fig_fine(samurai, mask_fold).
+    fig_pt(samurai, mask_fold, 0, 29.2, 13.2). fig_pt(samurai, mask_fold, 1, 31, 14). fig_pt(samurai, mask_fold, 2, 32.8, 13.2).
+fig_part(samurai, topknot, 470, fill). fig_oval(samurai, topknot, 31, 1.3, 1.9, 1.3).
+fig_part(samurai, band_tail_1, 480, fill). fig_bend(samurai, band_tail_1, 35.8, 6.8, 41, 4.2, 46.5, 7.2, 0.8, 0.3).
+fig_part(samurai, band_tail_2, 490, fill). fig_bend(samurai, band_tail_2, 35.8, 7.8, 41.5, 9.6, 46.5, 12.2, 0.7, 0.25).
+% the scarf round the neck, over the shoulders, a fold in it
+fig_part(samurai, scarf, 500, fill). fig_round(samurai, scarf, 2).
+    fig_pt(samurai, scarf, 0, 26.6, 14.6). fig_pt(samurai, scarf, 1, 35.4, 14.6). fig_pt(samurai, scarf, 2, 39.2, 17.4).
+    fig_pt(samurai, scarf, 3, 36.6, 21). fig_pt(samurai, scarf, 4, 31, 22.6). fig_pt(samurai, scarf, 5, 25.4, 21).
+    fig_pt(samurai, scarf, 6, 22.8, 17.4).
+fig_part(samurai, scarf_fold, 510, cut). fig_line(samurai, scarf_fold, 0.5).
+    fig_pt(samurai, scarf_fold, 0, 25.6, 18). fig_pt(samurai, scarf_fold, 1, 31, 20.4). fig_pt(samurai, scarf_fold, 2, 36.4, 18).
+% the sheathed swords at the r hip, pointing back: two scabbards, a band at the long one's end; the r arm, bent under the
+% shoulder guard, the hand on a hilt at the sash
+fig_part(samurai, saya_1, 600, fill). fig_limb(samurai, saya_1, 40, 36, 58, 42.5, 1, 0.9, 0).
+fig_part(samurai, saya_2, 610, fill). fig_limb(samurai, saya_2, 39.5, 38.6, 55.5, 48.5, 0.95, 0.85, 0).
+fig_part(samurai, saya_1_cap, 615, cut). fig_line(samurai, saya_1_cap, 0.4).
+    fig_pt(samurai, saya_1_cap, 0, 55.5, 40.2). fig_pt(samurai, saya_1_cap, 1, 54.5, 43.4).
+fig_part(samurai, hilt_r, 620, fill). fig_limb(samurai, hilt_r, 39.5, 35, 34.2, 32.6, 0.95, 0.9, 0).
+fig_part(samurai, arm_r, 630, fill). fig_limb(samurai, arm_r, 42.4, 21.5, 45.6, 29, 2.5, 2.2, 0.5).
+fig_part(samurai, fore_r, 640, join). fig_limb(samurai, fore_r, 45.6, 29, 40.6, 33.6, 2.2, 1.9, 0.3).
+fig_part(samurai, bracer_r, 650, cut). fig_line(samurai, bracer_r, 0.45).
+    fig_pt(samurai, bracer_r, 0, 44.6, 32.6). fig_pt(samurai, bracer_r, 1, 42.6, 29.8).
+fig_part(samurai, fist_r, 660, fill). fig_oval(samurai, fist_r, 39.4, 34.4, 2, 2).
+fig_part(samurai, fist_r_finger, 670, cut). fig_line(samurai, fist_r_finger, 0.45).
+    fig_pt(samurai, fist_r_finger, 0, 38.4, 33). fig_pt(samurai, fist_r_finger, 1, 38.6, 35.8).
+% the sword arm, down at the l side, the bracer's band; the katana low in the fist, the blade down across the
+% front: the wrapped grip, the round guard, the blade curving a little to its point
+fig_part(samurai, arm_l, 700, fill). fig_limb(samurai, arm_l, 22.8, 20.5, 19.2, 29, 3.1, 2.4, 1.1).
+fig_part(samurai, fore_l, 702, join). fig_limb(samurai, fore_l, 19.2, 29, 17.6, 38.6, 2.5, 2.0, 0.5).
+fig_part(samurai, bracer_l, 704, cut). fig_line(samurai, bracer_l, 0.45).
+    fig_pt(samurai, bracer_l, 0, 15.64, 34.52). fig_pt(samurai, bracer_l, 1, 20.77, 35.38).
+fig_part(samurai, tsuka, 720, fill). fig_limb(samurai, tsuka, 14, 33.8, 16.7, 37.4, 0.95, 0.95, 0).
+fig_part(samurai, tsuka_wrap, 722, cut). fig_line(samurai, tsuka_wrap, 0.4).
+    fig_pt(samurai, tsuka_wrap, 0, 15.92, 34.36). fig_pt(samurai, tsuka_wrap, 1, 14, 35.8).
+fig_part(samurai, tsuba, 724, fill). fig_oval(samurai, tsuba, 19.04, 40.52, 1.5, 1.5).
+fig_part(samurai, blade, 726, fill). fig_bend(samurai, blade, 19.76, 41.48, 27.32, 49.56, 32.96, 59.08, 1.3, 0.35).
+fig_part(samurai, fist_l, 740, fill). fig_oval(samurai, fist_l, 17.6, 38.6, 2.1, 2.1).
+fig_part(samurai, fist_l_finger, 742, cut). fig_line(samurai, fist_l_finger, 0.45).
+    fig_pt(samurai, fist_l_finger, 0, 18.28, 37.34). fig_pt(samurai, fist_l_finger, 1, 16.2, 38.9).
+% the hair: long and loose behind the head, blown out to both sides, strands cut through it
+fig_part(samurai, hair, 800, behind). fig_round(samurai, hair, 1).
+    fig_pt(samurai, hair, 0, 27, 6). fig_pt(samurai, hair, 1, 26.4, 2.4). fig_pt(samurai, hair, 2, 29, 0.4).
+    fig_pt(samurai, hair, 3, 33.2, 0.4). fig_pt(samurai, hair, 4, 35.8, 2.4). fig_pt(samurai, hair, 5, 38.6, 4.6).
+    fig_pt(samurai, hair, 6, 42.5, 4.4). fig_pt(samurai, hair, 7, 40, 7). fig_pt(samurai, hair, 8, 43.5, 9.6).
+    fig_pt(samurai, hair, 9, 39.6, 10.4). fig_pt(samurai, hair, 10, 41.5, 14.2). fig_pt(samurai, hair, 11, 36.8, 13.6).
+    fig_pt(samurai, hair, 12, 36, 15). fig_pt(samurai, hair, 13, 26, 15). fig_pt(samurai, hair, 14, 22.6, 18.6).
+    fig_pt(samurai, hair, 15, 23.2, 15.4). fig_pt(samurai, hair, 16, 17.6, 21). fig_pt(samurai, hair, 17, 19.6, 15.4).
+    fig_pt(samurai, hair, 18, 13.2, 17.6). fig_pt(samurai, hair, 19, 17.4, 12.4). fig_pt(samurai, hair, 20, 12.2, 11.6).
+    fig_pt(samurai, hair, 21, 18, 8.4). fig_pt(samurai, hair, 22, 14.6, 5). fig_pt(samurai, hair, 23, 20.6, 5.6).
+    fig_pt(samurai, hair, 24, 19.8, 2.4). fig_pt(samurai, hair, 25, 24.6, 4).
+fig_part(samurai, hair_strand_1, 810, cut). fig_line(samurai, hair_strand_1, 0.5).
+    fig_pt(samurai, hair_strand_1, 0, 25.4, 5.8). fig_pt(samurai, hair_strand_1, 1, 21.4, 9.4). fig_pt(samurai, hair_strand_1, 2, 17.4, 14.6).
+fig_part(samurai, hair_strand_2, 820, cut). fig_line(samurai, hair_strand_2, 0.45).
+    fig_pt(samurai, hair_strand_2, 0, 25.8, 9.4). fig_pt(samurai, hair_strand_2, 1, 22.6, 13). fig_pt(samurai, hair_strand_2, 2, 21.2, 17).
+fig_part(samurai, hair_strand_3, 830, cut). fig_line(samurai, hair_strand_3, 0.45).
+    fig_pt(samurai, hair_strand_3, 0, 37, 4.6). fig_pt(samurai, hair_strand_3, 1, 39.6, 7.6).
+
+% ---------------------------------------------------------------- the coil: the katana raised
+% the wind-up: the sword arm raised, the fist by the head, the blade up and back over the l shoulder
+fig_like(samurai_coil, samurai).
+fig_drop(samurai_coil, arm_l). fig_drop(samurai_coil, fore_l). fig_drop(samurai_coil, bracer_l). fig_drop(samurai_coil, tsuka). fig_drop(samurai_coil, tsuka_wrap). fig_drop(samurai_coil, tsuba).
+fig_drop(samurai_coil, blade). fig_drop(samurai_coil, fist_l). fig_drop(samurai_coil, fist_l_finger).
+fig_part(samurai_coil, p_arm_l, 700, fill). fig_limb(samurai_coil, p_arm_l, 22.8, 20.5, 14.6, 22.5, 3.1, 2.4, 1.1).
+fig_part(samurai_coil, p_fore_l, 702, fill). fig_limb(samurai_coil, p_fore_l, 14.6, 22.5, 19.4, 13.6, 2.5, 2.0, 0.5).
+fig_part(samurai_coil, p_bracer_l, 704, cut). fig_line(samurai_coil, p_bracer_l, 0.45).
+    fig_pt(samurai_coil, p_bracer_l, 0, 19.86, 18.22). fig_pt(samurai_coil, p_bracer_l, 1, 15.29, 15.75).
+fig_part(samurai_coil, p_tsuka, 720, fill). fig_limb(samurai_coil, p_tsuka, 22.53, 16.09, 20.57, 14.53, 0.95, 0.95, 0).
+fig_part(samurai_coil, p_tsuka_wrap, 722, cut). fig_line(samurai_coil, p_tsuka_wrap, 0.4).
+    fig_pt(samurai_coil, p_tsuka_wrap, 0, 20.53, 16.03). fig_pt(samurai_coil, p_tsuka_wrap, 1, 22.03, 14.15).
+fig_part(samurai_coil, p_tsuba, 724, fill). fig_oval(samurai_coil, p_tsuba, 17.52, 12.11, 1.5, 1.5).
+fig_part(samurai_coil, p_blade, 726, fill). fig_bend(samurai_coil, p_blade, 16.58, 11.36, 8.91, 6.54, 2.49, 0.16, 1.3, 0.35).
+fig_part(samurai_coil, p_fist_l, 740, fill). fig_oval(samurai_coil, p_fist_l, 19.4, 13.6, 2.1, 2.1).
+fig_part(samurai_coil, p_fist_l_finger, 742, cut). fig_line(samurai_coil, p_fist_l_finger, 0.45).
+    fig_pt(samurai_coil, p_fist_l_finger, 0, 19.06, 14.99). fig_pt(samurai_coil, p_fist_l_finger, 1, 20.68, 12.96).
+
+% ---------------------------------------------------------------- the strike: the cut, down and across
+% the blow: a cut down and across, the arm swept over the body, the blade out low to the r;
+% the swoosh: an arc on the r where its point went, two short lines behind the blade
+fig_like(samurai_strike, samurai).
+fig_drop(samurai_strike, arm_l). fig_drop(samurai_strike, fore_l). fig_drop(samurai_strike, bracer_l). fig_drop(samurai_strike, tsuka). fig_drop(samurai_strike, tsuka_wrap). fig_drop(samurai_strike, tsuba).
+fig_drop(samurai_strike, blade). fig_drop(samurai_strike, fist_l). fig_drop(samurai_strike, fist_l_finger).
+fig_part(samurai_strike, p_arm_l, 700, fill). fig_limb(samurai_strike, p_arm_l, 22.8, 20.5, 22.8, 31, 3.1, 2.4, 1.1).
+fig_part(samurai_strike, p_fore_l, 702, fill). fig_limb(samurai_strike, p_fore_l, 22.8, 31, 34.2, 42.6, 2.5, 2.0, 0.5).
+fig_part(samurai_strike, p_bracer_l, 704, cut). fig_line(samurai_strike, p_bracer_l, 0.45).
+    fig_pt(samurai_strike, p_bracer_l, 0, 28.01, 40.01). fig_pt(samurai_strike, p_bracer_l, 1, 31.72, 36.37).
+fig_part(samurai_strike, p_tsuka, 720, fill). fig_limb(samurai_strike, p_tsuka, 30.33, 40.3, 32.91, 41.83, 0.95, 0.95, 0).
+fig_part(samurai_strike, p_tsuka_wrap, 722, cut). fig_line(samurai_strike, p_tsuka_wrap, 0.4).
+    fig_pt(samurai_strike, p_tsuka_wrap, 0, 32.32, 40.09). fig_pt(samurai_strike, p_tsuka_wrap, 1, 31.09, 42.15).
+fig_part(samurai_strike, p_tsuba, 724, fill). fig_oval(samurai_strike, p_tsuba, 36.26, 43.82, 1.5, 1.5).
+fig_part(samurai_strike, p_blade, 726, fill). fig_bend(samurai_strike, p_blade, 37.3, 44.44, 47.11, 51.42, 57.94, 56.68, 1.3, 0.35).
+fig_part(samurai_strike, p_fist_l, 740, fill). fig_oval(samurai_strike, p_fist_l, 34.2, 42.6, 2.1, 2.1).
+fig_part(samurai_strike, p_fist_l_finger, 742, cut). fig_line(samurai_strike, p_fist_l_finger, 0.45).
+    fig_pt(samurai_strike, p_fist_l_finger, 0, 34.35, 41.18). fig_pt(samurai_strike, p_fist_l_finger, 1, 33.02, 43.41).
+fig_part(samurai_strike, p_swoosh, 800, fill). fig_bend(samurai_strike, p_swoosh, 50.5, 9, 64, 26, 62.6, 50.5, 1, 0.35).
+fig_part(samurai_strike, p_speed_1, 810, fill). fig_line(samurai_strike, p_speed_1, 0.6).
+    fig_pt(samurai_strike, p_speed_1, 0, 45, 47.5). fig_pt(samurai_strike, p_speed_1, 1, 53.5, 52.5).
+fig_part(samurai_strike, p_speed_2, 820, fill). fig_line(samurai_strike, p_speed_2, 0.5).
+    fig_pt(samurai_strike, p_speed_2, 0, 43.5, 51.5). fig_pt(samurai_strike, p_speed_2, 1, 50, 55.3).
+
+% ---------------------------------------------------------------- the step: the r foot lifted
+% a step, light: the r knee lifted, the hakama drawn up with it, the foot off the ground; the l leg under
+% the body
+fig_like(samurai_step, samurai).
+fig_drop(samurai_step, hakama_l). fig_drop(samurai_step, hakama_r). fig_drop(samurai_step, hakama_crease_l). fig_drop(samurai_step, hakama_crease_r). fig_drop(samurai_step, shin_l). fig_drop(samurai_step, shin_band_l).
+fig_drop(samurai_step, shin_r). fig_drop(samurai_step, shin_band_r). fig_drop(samurai_step, foot_l). fig_drop(samurai_step, foot_r).
+fig_part(samurai_step, p_hakama_l, 10, fill). fig_round(samurai_step, p_hakama_l, 2).
+    fig_pt(samurai_step, p_hakama_l, 0, 23, 37.5). fig_pt(samurai_step, p_hakama_l, 1, 30.5, 37.5). fig_pt(samurai_step, p_hakama_l, 2, 30, 46).
+    fig_pt(samurai_step, p_hakama_l, 3, 27.5, 53). fig_pt(samurai_step, p_hakama_l, 4, 23, 54.5). fig_pt(samurai_step, p_hakama_l, 5, 18.5, 53.5).
+    fig_pt(samurai_step, p_hakama_l, 6, 19, 48). fig_pt(samurai_step, p_hakama_l, 7, 21, 42).
+fig_part(samurai_step, p_hakama_r, 20, fill). fig_round(samurai_step, p_hakama_r, 2).
+    fig_pt(samurai_step, p_hakama_r, 0, 32, 37.5). fig_pt(samurai_step, p_hakama_r, 1, 39.5, 37.5). fig_pt(samurai_step, p_hakama_r, 2, 44, 40.5).
+    fig_pt(samurai_step, p_hakama_r, 3, 49, 44.5). fig_pt(samurai_step, p_hakama_r, 4, 50, 49.5). fig_pt(samurai_step, p_hakama_r, 5, 45, 50.5).
+    fig_pt(samurai_step, p_hakama_r, 6, 40, 49.5). fig_pt(samurai_step, p_hakama_r, 7, 34, 45).
+fig_part(samurai_step, p_hakama_crease_l, 30, cut). fig_line(samurai_step, p_hakama_crease_l, 0.5).
+    fig_pt(samurai_step, p_hakama_crease_l, 0, 30.5, 37.5). fig_pt(samurai_step, p_hakama_crease_l, 1, 25.75, 52.25).
+fig_part(samurai_step, p_hakama_crease_r, 40, cut). fig_line(samurai_step, p_hakama_crease_r, 0.5).
+    fig_pt(samurai_step, p_hakama_crease_r, 0, 32, 37.5). fig_pt(samurai_step, p_hakama_crease_r, 1, 49, 45.5).
+fig_part(samurai_step, p_shin_l, 50, fill). fig_limb(samurai_step, p_shin_l, 22.8, 53.5, 21.4, 58.5, 2.4, 2, 0).
+fig_part(samurai_step, p_shin_band_l, 55, cut). fig_line(samurai_step, p_shin_band_l, 0.45).
+    fig_pt(samurai_step, p_shin_band_l, 0, 19.5, 56). fig_pt(samurai_step, p_shin_band_l, 1, 24.7, 56).
+fig_part(samurai_step, p_shin_r, 60, fill). fig_limb(samurai_step, p_shin_r, 46.6, 50, 47.6, 54.6, 2.4, 2, 0).
+fig_part(samurai_step, p_shin_band_r, 65, cut). fig_line(samurai_step, p_shin_band_r, 0.45).
+    fig_pt(samurai_step, p_shin_band_r, 0, 44.5, 52.3). fig_pt(samurai_step, p_shin_band_r, 1, 49.7, 52.3).
+fig_part(samurai_step, p_foot_l, 70, fill). fig_round(samurai_step, p_foot_l, 1).
+    fig_pt(samurai_step, p_foot_l, 0, 18.8, 59). fig_pt(samurai_step, p_foot_l, 1, 24.3, 59). fig_pt(samurai_step, p_foot_l, 2, 24.8, 62.8).
+    fig_pt(samurai_step, p_foot_l, 3, 15.8, 63). fig_pt(samurai_step, p_foot_l, 4, 16.3, 61).
+fig_part(samurai_step, p_foot_r, 80, fill). fig_round(samurai_step, p_foot_r, 1).
+    fig_pt(samurai_step, p_foot_r, 0, 44.6, 55.2). fig_pt(samurai_step, p_foot_r, 1, 50, 55.2). fig_pt(samurai_step, p_foot_r, 2, 53, 57.2).
+    fig_pt(samurai_step, p_foot_r, 3, 53.4, 59.2). fig_pt(samurai_step, p_foot_r, 4, 44.2, 59).
+
+% ---------------------------------------------------------------- the sword arm bare, as in the portrait
+% Lydia's sword arm (the l, as you look) has no armour: the sleeve torn away at the shoulder, ragged; the
+% shoulder bare, the coat ripped open down that side of the chest; the arm itself muscled - a biceps that
+% swells, its line and the forearm's cut in it (in each pose where the arm goes), the bracer on the forearm
+fig_part(samurai, deltoid_l, 698, join). fig_oval(samurai, deltoid_l, 21.6, 21, 2.9, 2.5).
+fig_part(samurai, sleeve_rag, 706, fill). fig_round(samurai, sleeve_rag, 1).
+    fig_pt(samurai, sleeve_rag, 0, 19.2, 16.0). fig_pt(samurai, sleeve_rag, 1, 25.8, 15.4). fig_pt(samurai, sleeve_rag, 2, 26.2, 17.8).
+    fig_pt(samurai, sleeve_rag, 3, 25, 19.0). fig_pt(samurai, sleeve_rag, 4, 24.1, 17.8). fig_pt(samurai, sleeve_rag, 5, 23.2, 19.3).
+    fig_pt(samurai, sleeve_rag, 6, 22.2, 17.7). fig_pt(samurai, sleeve_rag, 7, 21.1, 18.9). fig_pt(samurai, sleeve_rag, 8, 20.4, 17.5).
+    fig_pt(samurai, sleeve_rag, 9, 19.1, 18.2).
+fig_part(samurai, coat_rip, 160, cut). fig_line(samurai, coat_rip, 0.55).
+    fig_pt(samurai, coat_rip, 0, 25.6, 18.2). fig_pt(samurai, coat_rip, 1, 24.6, 20.6). fig_pt(samurai, coat_rip, 2, 25.8, 22.2). fig_pt(samurai, coat_rip, 3, 24.8, 24.4). fig_pt(samurai, coat_rip, 4, 26, 26.2).
+fig_part(samurai, pec_l, 165, cut). fig_line(samurai, pec_l, 0.45).
+    fig_pt(samurai, pec_l, 0, 22.4, 23.6). fig_pt(samurai, pec_l, 1, 23.6, 24.6). fig_pt(samurai, pec_l, 2, 24.4, 23.8).
+fig_part(samurai, biceps_l, 701, cut). fig_line(samurai, biceps_l, 0.45). fig_pt(samurai, biceps_l, 0, 20.8, 22.66). fig_pt(samurai, biceps_l, 1, 19.29, 26.23).
+fig_part(samurai, tendon_l, 703, cut). fig_line(samurai, tendon_l, 0.4). fig_pt(samurai, tendon_l, 0, 18.32, 30.04). fig_pt(samurai, tendon_l, 1, 17.9, 32.53).
+fig_part(samurai_coil, p_biceps_l, 701, cut). fig_line(samurai_coil, p_biceps_l, 0.45). fig_pt(samurai_coil, p_biceps_l, 0, 20.1, 20.13). fig_pt(samurai_coil, p_biceps_l, 1, 16.66, 20.97).
+fig_part(samurai_coil, p_tendon_l, 703, cut). fig_line(samurai_coil, p_tendon_l, 0.4). fig_pt(samurai_coil, p_tendon_l, 0, 14.56, 21.1). fig_pt(samurai_coil, p_tendon_l, 1, 15.81, 18.79).
+fig_drop(samurai_coil, biceps_l). fig_drop(samurai_coil, tendon_l).
+fig_part(samurai_strike, p_biceps_l, 701, cut). fig_line(samurai_strike, p_biceps_l, 0.45). fig_pt(samurai_strike, p_biceps_l, 0, 21.8, 23.65). fig_pt(samurai_strike, p_biceps_l, 1, 21.8, 28.06).
+fig_part(samurai_strike, p_tendon_l, 703, cut). fig_line(samurai_strike, p_tendon_l, 0.4). fig_pt(samurai_strike, p_tendon_l, 0, 23.67, 32.88). fig_pt(samurai_strike, p_tendon_l, 1, 26.63, 35.9).
+fig_drop(samurai_strike, biceps_l). fig_drop(samurai_strike, tendon_l).
+fig_part(samurai, deltoid_line, 699, cut). fig_line(samurai, deltoid_line, 0.45).
+    fig_pt(samurai, deltoid_line, 0, 19.2, 22.4). fig_pt(samurai, deltoid_line, 1, 21.4, 23.6). fig_pt(samurai, deltoid_line, 2, 23.6, 23).
+fig_part(samurai, triceps_l, 701, cut). fig_line(samurai, triceps_l, 0.4). fig_pt(samurai, triceps_l, 0, 22.74, 24.48). fig_pt(samurai, triceps_l, 1, 21.37, 27.71).
+fig_part(samurai_coil, p_triceps_l, 701, cut). fig_line(samurai_coil, p_triceps_l, 0.4). fig_pt(samurai_coil, p_triceps_l, 0, 19.88, 22.76). fig_pt(samurai_coil, p_triceps_l, 1, 16.76, 23.52).
+fig_drop(samurai_coil, triceps_l).
+fig_part(samurai_strike, p_triceps_l, 701, cut). fig_line(samurai_strike, p_triceps_l, 0.4). fig_pt(samurai_strike, p_triceps_l, 0, 24.3, 24.7). fig_pt(samurai_strike, p_triceps_l, 1, 24.3, 28.69).
+fig_drop(samurai_strike, triceps_l).

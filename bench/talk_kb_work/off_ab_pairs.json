@@ -1,0 +1,2045 @@
+[
+ {
+  "id": 0,
+  "A": [
+   [
+    "do you have a brother?",
+    "Come in. Mind the lintel; it has a temper. My brother Corwin, elder by two years. We delved together twenty years. He went down to the fifth and didn't come up."
+   ],
+   [
+    "what happened to him?",
+    "We went down together, to the fifth level. I turned back on the stairs; he went on toward the ember, and the warden kept him."
+   ],
+   [
+    "how do you know the warden got him? did you see it?",
+    "I didn't see it. I found his lantern on the stairs of the fifth level. No bones, no Corwin. That's all the knowing I have."
+   ],
+   [
+    "so you weren't there",
+    "I went down after him twice and found his lantern on the fifth-level stairs, and nothing else. The warden is the only thing down there that keeps."
+   ],
+   [
+    "when was this?",
+    "Twelve years ago, near enough."
+   ],
+   [
+    "and you never went back for him?",
+    "I went down after him twice. I found his lantern on the fifth-level stairs, and nothing else. After that, I opened a shop."
+   ]
+  ],
+  "B": [
+   [
+    "do you have a brother?",
+    "Come in. Mind the lintel; it has a temper. I do. Corwin, the elder. We delved together twenty years. He went to the fifth and the warden kept him."
+   ],
+   [
+    "what happened to him?",
+    "We went down together, to the fifth level. I turned back on the stairs; he went on toward the ember, and the warden kept him."
+   ],
+   [
+    "how do you know the warden got him? did you see it?",
+    "I didn't see it. I found his lantern on the stairs of the fifth level. No bones, no Corwin. That's all the knowing I have."
+   ],
+   [
+    "so you weren't there",
+    "Not at the end. We went down together, but on the fifth-level stairs he went on and I turned back. I never saw what the warden did."
+   ],
+   [
+    "when was this?",
+    "Twelve years ago, near enough."
+   ],
+   [
+    "and you never went back for him?",
+    "I think it every night. Then my knees and my one eye remind me. I went down twice; a third time would only give the warden a second Ashby."
+   ]
+  ]
+ },
+ {
+  "id": 1,
+  "A": [
+   [
+    "who's the warden?",
+    "Come in. Mind the lintel; it has a temper. Called the warden because that's what it does: it wards the ember. Delvers aren't poets."
+   ],
+   [
+    "who put it there?",
+    "Who made it is a better question than I can answer. Maybe the same thing that made the ember. Maybe not."
+   ],
+   [
+    "who told you that?",
+    "Village talk. Some of it's even true. Who set the warden to guard the ember, nobody knows. Plenty say they do."
+   ],
+   [
+    "you said Hathe put it there",
+    "I never said that."
+   ],
+   [
+    "ok. does it ever sleep?",
+    "It never rests and never tires. I've known men who planned to wait it out. Known, I said."
+   ],
+   [
+    "how would you know if it did",
+    "Hm? Say it another way - I'm old, not deaf, but close."
+   ]
+  ],
+  "B": [
+   [
+    "who's the warden?",
+    "Come in. Mind the lintel; it has a temper. The thing at the bottom. Big, armoured, awake. That's what I'll tell anyone. The rest I tell friends."
+   ],
+   [
+    "who put it there?",
+    "If I knew who put it there, I'd have words with them. Several words, none polite."
+   ],
+   [
+    "who told you that?",
+    "Village talk. Some of it's even true. Who set the warden to guard the ember, nobody knows. Plenty say they do."
+   ],
+   [
+    "you said Hathe put it there",
+    "If he made it, it's the only thing of his still standing. His keep's half a roof and broken walls."
+   ],
+   [
+    "ok. does it ever sleep?",
+    "When nothing near you is awake. Not before. Tired is better than surrounded."
+   ],
+   [
+    "how would you know if it did",
+    "Rest only when nothing is awake around you. Not nearly nothing. Nothing."
+   ]
+  ]
+ },
+ {
+  "id": 3,
+  "A": [
+   [
+    "what happened to your eye?",
+    "Come in. Mind the lintel; it has a temper. A wraith, fourth level. Cold fingers on my face, and then half the world went dark. Corwin said I looked better for it."
+   ],
+   [
+    "which level was that on?",
+    "The fourth level, where the wraiths drift. I'd been down there many times before. That time it found me first."
+   ],
+   [
+    "I heard wraiths only live on the fifth",
+    "Not up top. The first level is rats and kobolds. Wraiths drift on the fourth, and you'll have earned your stairs by then."
+   ],
+   [
+    "where did you hear that it was a wraith, though? maybe it was something else",
+    "The stairs are always in the room farthest from where you came down."
+   ],
+   [
+    "does it still hurt?",
+    "I never fought one, so I won't pretend to know."
+   ]
+  ],
+  "B": [
+   [
+    "what happened to your eye?",
+    "Come in. Mind the lintel; it has a temper. A wraith, fourth level. Cold fingers on my face, and then half the world went dark. Corwin said I looked better for it."
+   ],
+   [
+    "which level was that on?",
+    "The fourth level, where the wraiths drift. I'd been down there many times before. That time it found me first."
+   ],
+   [
+    "I heard wraiths only live on the fifth",
+    "Cold things on the fourth level, more shadow than body. Ghost is near enough. My least favourite, and you can guess why."
+   ],
+   [
+    "where did you hear that it was a wraith, though? maybe it was something else",
+    "Do you mean a wraith touched Brannoc's face, and the eye went cold and dark, or by the game's rules wraiths drift only on the fifth level, like cold breath; fight them fast, for the longer they linger the colder you get? The answer's not the same."
+   ],
+   [
+    "does it still hurt?",
+    "Pain? No. A wraith has no blood to spill and no bones to break. It feels steel the way smoke feels a hand: it goes, and comes back. So be quick."
+   ]
+  ]
+ },
+ {
+  "id": 4,
+  "A": [
+   [
+    "who was Lord Hathe?",
+    "Come in. Mind the lintel; it has a temper. The man who owned all this, once. He wanted silver; he got the ember. A greedy man who dug where he should have stopped."
+   ],
+   [
+    "what happened to him?",
+    "He went down after the ember and never came up. Whether he died down there, nobody knows; nobody went looking."
+   ],
+   [
+    "when was that?",
+    "Fifty-five years ago. I don't keep a calendar, but I keep that."
+   ],
+   [
+    "were you alive then?",
+    "I don't know. Nobody saw him again, and that was long ago. If he's alive down there, he's not having a good time of it."
+   ],
+   [
+    "so how do you know any of it?",
+    "That's Hollin talk. Take it or leave it. Lord Hathe followed his ember into the dark and that was the end of him, as far as anyone knows. Greed walks you a long way down."
+   ],
+   [
+    "who told them?",
+    "They ran when he did not come back up, and never came back. His miners ran when he did not come back up."
+   ]
+  ],
+  "B": [
+   [
+    "who was Lord Hathe?",
+    "Come in. Mind the lintel; it has a temper. The man who owned all this, once. He wanted silver; he got the ember. A greedy man who dug where he should have stopped."
+   ],
+   [
+    "what happened to him?",
+    "Nobody knows. He went down after the ember, and nobody saw him again. His miners ran when he didn't come back up."
+   ],
+   [
+    "when was that?",
+    "Fifty-five years ago. I don't keep a calendar, but I keep that."
+   ],
+   [
+    "were you alive then?",
+    "Aye, a good one. Corwin and I mapped every level to the fifth. We were good, right up until we weren't."
+   ],
+   [
+    "so how do you know any of it?",
+    "My own business, but I'll tell you. Two brothers, twenty years, five levels. He had the courage. I had the rope. Between us we had one good delver."
+   ],
+   [
+    "who told them?",
+    "The vaults drip and scratch all night, and something far below howls now and then. You get used to it."
+   ]
+  ]
+ },
+ {
+  "id": 5,
+  "A": [
+   [
+    "how old is this keep",
+    "Come in. Mind the lintel; it has a temper. Older than me, and I'm old. The keep's storeroom, before Lord Hathe dug too deep. It drips only when it wants attention."
+   ],
+   [
+    "who built it",
+    "Lord Hathe built it. A lord's keep, once. The lord dug too deep, and the vaults took the rest."
+   ],
+   [
+    "why did he dig under it",
+    "For silver, the greedy fool. He dug too deep, found the ember, and went down after it."
+   ],
+   [
+    "did they find any silver?",
+    "Say that again, slower. My good ear is on the other side."
+   ],
+   [
+    "what did they find instead",
+    "A coal that never cools, five levels down. Hathe went down after it, and his miners didn't wait to see what else they'd find."
+   ],
+   [
+    "and the miners, what happened to them?",
+    "Off down the road, and they never came back. Whether any settled in Hollin, Hollin won't say; they don't like talking about the keep up there."
+   ]
+  ],
+  "B": [
+   [
+    "how old is this keep",
+    "Come in. Mind the lintel; it has a temper. Lord Hathe's keep. Broken walls and leaves now. My shop is its old storeroom; the vaults are its cellar, after a fashion."
+   ],
+   [
+    "who built it",
+    "Lord Hathe built it. A lord's keep, once. The lord dug too deep, and the vaults took the rest."
+   ],
+   [
+    "why did he dig under it",
+    "Hathe went down after the ember, and nobody saw him again. Fifty-five years back, near enough, before I was born."
+   ],
+   [
+    "did they find any silver?",
+    "Say that again, slower. My good ear is on the other side."
+   ],
+   [
+    "what did they find instead",
+    "Third level: skeletons. Bring something heavy, and swing it like you mean it."
+   ],
+   [
+    "and the miners, what happened to them?",
+    "Some in Hollin say they are Lord Hathe's guards, still at their posts. Nobody can prove it. I don't look too closely."
+   ]
+  ]
+ },
+ {
+  "id": 6,
+  "A": [
+   [
+    "is that your cat?",
+    "Come in. Mind the lintel; it has a temper. Wick. My cat, or I'm his man, depending who you ask. He kills more rats than any delver I've sold to."
+   ],
+   [
+    "what's his name?",
+    "Wick. He came with no name, and that one was short enough that he'd answer to it. He doesn't, but he could."
+   ],
+   [
+    "where did he come from?",
+    "Up the stairs from the vaults, one morning, on his own four feet. Walked in, sat under the counter, and that was that."
+   ],
+   [
+    "which stairs though",
+    "Every level has its stairs in the room farthest from where you came down."
+   ],
+   [
+    "you said he came up from the vaults",
+    "I did say it, and I meant it. Which stairs did he come up? I'll leave that to you. He came up cross, and he's stayed cross."
+   ],
+   [
+    "how old is he?",
+    "Wick won't say how old he is, and I didn't ask. Old enough to be cross about it."
+   ],
+   [
+    "does he catch rats?",
+    "Aye. More rats than any delver I've sold to. He leaves the tails on the doorstep like a bill."
+   ]
+  ],
+  "B": [
+   [
+    "is that your cat?",
+    "Come in. Mind the lintel; it has a temper. Aye, that's Wick. Shop cat, rat-catcher, and the real owner of the place. Mind your fingers."
+   ],
+   [
+    "what's his name?",
+    "Wick. He came with no name, and that one was short enough that he'd answer to it. He doesn't, but he could."
+   ],
+   [
+    "where did he come from?",
+    "The children swear he came up from the vaults. I neither agree nor argue. He arrived one morning, cross, and stayed."
+   ],
+   [
+    "which stairs though",
+    "Every level has its stairs in the room farthest from where you came down."
+   ],
+   [
+    "you said he came up from the vaults",
+    "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "how old is he?",
+    "Wick won't say how old he is, and I didn't ask. Old enough to be cross about it."
+   ],
+   [
+    "does he catch rats?",
+    "Aye. More rats than any delver I've sold to. He leaves the tails on the doorstep like a bill."
+   ]
+  ]
+ },
+ {
+  "id": 7,
+  "A": [
+   [
+    "what lives on the first level?",
+    "Come in. Mind the lintel; it has a temper. First level: rats and kobolds. The first room is right through that door, and nothing in it has ever looked out."
+   ],
+   [
+    "what about the second?",
+    "Spiders live on level 2."
+   ],
+   [
+    "tell me more about the spiders",
+    "Spiders leap crookedly, the way a knight moves on a chessboard. Two one way, one the other."
+   ],
+   [
+    "how do you know they jump like that?",
+    "I saw it myself. Watch a spider's jump. It goes like a knight in chess, never straight at you. Stand where that move can't land."
+   ],
+   [
+    "going back to the first level, are the rats dangerous?",
+    "One rat, no. Ten rats in an open room, yes. Count them before you laugh."
+   ],
+   [
+    "do you sell anything for them?",
+    "Healing potions on the left, finer blades on the right. Ask a price."
+   ]
+  ],
+  "B": [
+   [
+    "what lives on the first level?",
+    "Come in. Mind the lintel; it has a temper. Rats, kobolds and fire beetles. Nuisances, mostly, but nuisances have killed better delvers than you. Fight in corridors."
+   ],
+   [
+    "what about the second?",
+    "Spiders live on level 2."
+   ],
+   [
+    "tell me more about the spiders",
+    "Spiders leap crookedly, the way a knight moves on a chessboard. Two one way, one the other."
+   ],
+   [
+    "how do you know they jump like that?",
+    "I saw it myself. Watch a spider's jump. It goes like a knight in chess, never straight at you. Stand where that move can't land."
+   ],
+   [
+    "going back to the first level, are the rats dangerous?",
+    "Rats on the first level, and they leave coins about. My favourite monster, if I must have one. Wick's too, for other reasons."
+   ],
+   [
+    "do you sell anything for them?",
+    "Healing potions on the left, finer blades on the right. Ask a price."
+   ]
+  ]
+ },
+ {
+  "id": 8,
+  "A": [
+   [
+    "what do you sell?",
+    "Come in. Mind the lintel; it has a temper. Red bottles and good steel. All a delver needs, bar luck."
+   ],
+   [
+    "how much for a healing potion?",
+    "14 gold buys you 1 healing potion. Shall I wrap it?"
+   ],
+   [
+    "who makes them?",
+    "Red, bitter, and it closes a wound while you watch. The herb-wife in Hollin brews them; I carry them down the hill."
+   ],
+   [
+    "does she ever come down here?",
+    "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "why not?",
+    "Sold: 1 healing potion for 14 gold. Bring it back used, not lost."
+   ],
+   [
+    "do you buy stuff? I found a comb",
+    "I sell; I don't buy. Every copper I have is already on these shelves."
+   ]
+  ],
+  "B": [
+   [
+    "what do you sell?",
+    "Come in. Mind the lintel; it has a temper. Red bottles and good steel. All a delver needs, bar luck."
+   ],
+   [
+    "how much for a healing potion?",
+    "14 gold buys you 1 healing potion. Shall I wrap it?"
+   ],
+   [
+    "who makes them?",
+    "Herbs, she says. I never asked for more, and she never offered."
+   ],
+   [
+    "does she ever come down here?",
+    "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "why not?",
+    "Sold: 1 healing potion for 14 gold. Bring it back used, not lost."
+   ],
+   [
+    "do you buy stuff? I found a comb",
+    "I sell; I don't buy. Every copper I have is already on these shelves."
+   ]
+  ]
+ },
+ {
+  "id": 9,
+  "A": [
+   [
+    "how far is Hollin?",
+    "Come in. Mind the lintel; it has a temper. Not far. Up the road from the keep, past the broken gate; an hour on foot."
+   ],
+   [
+    "what's it like?",
+    "Quiet. Thatch roofs, a muddy green, one inn, one baker, and everyone knows your business by noon. Good bread, though."
+   ],
+   [
+    "do they like you there?",
+    "That I can't tell you."
+   ],
+   [
+    "why not?",
+    "Treasure, glory, and the ember. Fools think it grants wishes. Most come for the gold lying in the rooms and leave the wishing to the dead."
+   ],
+   [
+    "who sends you bread?",
+    "From Hollin. The baker's family sends down a loaf every week. I don't bake; I'd burn the shop down."
+   ],
+   [
+    "tell me about her",
+    "Ghouls, ogres and wraiths. The fourth is where delvers start turning back, and where I lost my eye."
+   ]
+  ],
+  "B": [
+   [
+    "how far is Hollin?",
+    "Come in. Mind the lintel; it has a temper. Not far. Up the road from the keep, past the broken gate; an hour on foot."
+   ],
+   [
+    "what's it like?",
+    "Quiet. Thatch roofs, a muddy green, one inn, one baker, and everyone knows your business by noon. Good bread, though."
+   ],
+   [
+    "do they like you there?",
+    "That I can't tell you."
+   ],
+   [
+    "why not?",
+    "Treasure, glory, and the ember. Fools think it grants wishes. Most come for the gold lying in the rooms and leave the wishing to the dead."
+   ],
+   [
+    "who sends you bread?",
+    "From Hollin. The baker's family sends down a loaf every week. I don't bake; I'd burn the shop down."
+   ],
+   [
+    "tell me about her",
+    "Potions, gold and finer blades lie about in the rooms, left by those who went before. Pick them up. The owners won't mind any more."
+   ]
+  ]
+ },
+ {
+  "id": 10,
+  "A": [
+   [
+    "what's on level five?",
+    "Come in. Mind the lintel; it has a temper. Every level has its stairs in the room farthest from where you came down."
+   ],
+   [
+    "is that where your brother went?",
+    "We went down together, to the fifth level. The warden kept him, and I came up alone. Nobody has found his bones."
+   ],
+   [
+    "when was that?",
+    "Twelve years ago. I don't keep a calendar, but I keep that."
+   ],
+   [
+    "was that before or after you opened the shop?",
+    "Before."
+   ],
+   [
+    "why did he go down alone?",
+    "The ember. He didn't want to wish on it; he wanted it gone. He went down braver than me, and less careful."
+   ],
+   [
+    "you said you were with him",
+    "Which do you mean - the warden kept Corwin, or the shop opened the spring after Brannoc came up alone?"
+   ]
+  ],
+  "B": [
+   [
+    "what's on level five?",
+    "Come in. Mind the lintel; it has a temper. Every level has its stairs in the room farthest from where you came down."
+   ],
+   [
+    "is that where your brother went?",
+    "He went to the fifth level and the warden kept him. Nobody has found his bones."
+   ],
+   [
+    "when was that?",
+    "Twelve years ago. I don't keep a calendar, but I keep that."
+   ],
+   [
+    "was that before or after you opened the shop?",
+    "Before."
+   ],
+   [
+    "why did he go down alone?",
+    "I was with him. I turned back on the fifth-level stairs; he went on. Then I climbed up alone."
+   ],
+   [
+    "you said you were with him",
+    "As far as the stairs. We went down together, to the fifth level. I turned back there and came up alone. I never saw what it did with him."
+   ]
+  ]
+ },
+ {
+  "id": 11,
+  "A": [
+   [
+    "whose lantern is that?",
+    "Come in. Mind the lintel; it has a temper. My brother's lantern. Found it on the stairs of the fifth level. I keep it for looking at, not using."
+   ],
+   [
+    "why do you keep it lit?",
+    "Brannoc Ashby. I went down those stairs for twenty years, and came up one eye short. Now I sell to those who still go."
+   ],
+   [
+    "where did you find it?",
+    "The fifth-level stairs. Just the lantern, sitting there like he'd set it down to tie a boot."
+   ],
+   [
+    "were you there when he lost it?",
+    "I wasn't there for that. I found the signs of it myself. His lantern hangs on the stairs into the fifth. That's where I found it, and that's all I found."
+   ],
+   [
+    "do you think he's alive?",
+    "That's a longer story than I have breath for."
+   ],
+   [
+    "I don't believe you. you clearly do",
+    "Say what you like. It's so."
+   ]
+  ],
+  "B": [
+   [
+    "whose lantern is that?",
+    "Come in. Mind the lintel; it has a temper. My brother's lantern. Found it on the stairs of the fifth level. I keep it for looking at, not using."
+   ],
+   [
+    "why do you keep it lit?",
+    "Habit. Someone ought to keep a light at the top of those stairs. Leave it there."
+   ],
+   [
+    "where did you find it?",
+    "The fifth-level stairs. Just the lantern, sitting there like he'd set it down to tie a boot."
+   ],
+   [
+    "were you there when he lost it?",
+    "I wasn't there for that. I found the signs of it myself. His lantern hangs on the stairs into the fifth. That's where I found it, and that's all I found."
+   ],
+   [
+    "do you think he's alive?",
+    "Aye. Every day. I talk to the cat instead, and the cat is a poor substitute. Don't tell Wick."
+   ],
+   [
+    "I don't believe you. you clearly do",
+    "Say what you like. It's so."
+   ]
+  ]
+ },
+ {
+  "id": 12,
+  "A": [
+   [
+    "what's the deepest you've been?",
+    "Come in. Mind the lintel; it has a temper. The fifth level is the warden's. Quiet, warm, and the ember glows in the far room. Go down there rested, with potions, or don't go."
+   ],
+   [
+    "what was it like?",
+    "The fifth belongs to the warden. Everything else down there is just keeping the chairs warm."
+   ],
+   [
+    "did you see the warden?",
+    "Aye. It never looked at me. It didn't need to. It knew I wasn't coming any closer."
+   ],
+   [
+    "what did it look like?",
+    "It's what you'd draw if you were asked to draw a guard and you hated guards. Horns, plate, polearm, fire."
+   ],
+   [
+    "how did you get away?",
+    "I don't sell away. Ask the smith in Hollin; he might."
+   ],
+   [
+    "can i get a sword before i go down",
+    "56 gold buys you 1 finer blade. Shall I wrap it?"
+   ]
+  ],
+  "B": [
+   [
+    "what's the deepest you've been?",
+    "Come in. Mind the lintel; it has a temper. The fifth level is the warden's. Quiet, warm, and the ember glows in the far room. Go down there rested, with potions, or don't go."
+   ],
+   [
+    "what was it like?",
+    "Hm. I don't know, and I won't pretend."
+   ],
+   [
+    "did you see the warden?",
+    "Aye. It never looked at me. It didn't need to. It knew I wasn't coming any closer."
+   ],
+   [
+    "what did it look like?",
+    "It's what you'd draw if you were asked to draw a guard and you hated guards. Horns, plate, polearm, fire."
+   ],
+   [
+    "how did you get away?",
+    "I don't sell away. Ask the smith in Hollin; he might."
+   ],
+   [
+    "can i get a sword before i go down",
+    "56 gold buys you 1 finer blade. Shall I wrap it?"
+   ]
+  ]
+ },
+ {
+  "id": 14,
+  "A": [
+   [
+    "what's that slate by the door?",
+    "Come in. Mind the lintel; it has a temper. I keep a slate by the door. A name goes on when someone goes down and comes off when they come up. Some names have been there a long while. One has been there eleven years."
+   ],
+   [
+    "whose name is that one",
+    "Brannoc Ashby, trader. I used to be the one buying."
+   ],
+   [
+    "how long has it been up there?",
+    "Eleven years now, and twenty years of delving before that. Feels longer on wet days."
+   ],
+   [
+    "eleven years? I thought you said twelve",
+    "That's a longer story than I have breath for, and it ends the same way: here, behind this counter."
+   ],
+   [
+    "so which is it",
+    "I've told you what I know of that. The rest the vaults kept."
+   ],
+   [
+    "will you take it down ever?",
+    "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ]
+  ],
+  "B": [
+   [
+    "what's that slate by the door?",
+    "Come in. Mind the lintel; it has a temper. My slate. Names on when they go down, off when they come up. One has been there eleven years."
+   ],
+   [
+    "whose name is that one",
+    "Brannoc Ashby, trader. I used to be the one buying."
+   ],
+   [
+    "how long has it been up there?",
+    "Eleven years now, and twenty years of delving before that. Feels longer on wet days."
+   ],
+   [
+    "eleven years? I thought you said twelve",
+    "That's a longer story than I have breath for, and it ends the same way: here, behind this counter."
+   ],
+   [
+    "so which is it",
+    "I keep a slate by the door. A name goes on when someone goes down and comes off when they come up. Some names have been there a long while. One has been there eleven years."
+   ],
+   [
+    "will you take it down ever?",
+    "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ]
+  ]
+ },
+ {
+  "id": 15,
+  "A": [
+   [
+    "what are skeletons like down there?",
+    "Come in. Mind the lintel; it has a temper. Bones that walk, on the third level. Tireless, bloodless, and they don't talk. Bring something heavy."
+   ],
+   [
+    "where do they come from?",
+    "Some in Hollin say they are Lord Hathe's guards, still at their posts. Nobody can prove it. I don't look too closely."
+   ],
+   [
+    "who says that?",
+    "I saw it. Twenty years of stairs will show you most things. Skeletons begin on the third level. From there down you'll never be short of them."
+   ],
+   [
+    "do you believe it?",
+    "Ask me that over an ale some day. Not today."
+   ],
+   [
+    "what about the ghouls",
+    "Dead things that are always hungry, on the fourth level. Fast, and their claws leave you weak. Nasty is fair."
+   ],
+   [
+    "you said ghouls start on four, the other delver said three",
+    "Ghouls on the fourth level. Hungry things, quicker than they look. Keep a potion close; their claws leave you weak for a while."
+   ]
+  ],
+  "B": [
+   [
+    "what are skeletons like down there?",
+    "Come in. Mind the lintel; it has a temper. Bones that walk, on the third level. Tireless, bloodless, and they don't talk. Bring something heavy."
+   ],
+   [
+    "where do they come from?",
+    "I never asked, and they never said. I don't look too closely. I'd rather not know if I knew any of them."
+   ],
+   [
+    "who says that?",
+    "I saw it. Twenty years of stairs will show you most things. Skeletons begin on the third level. From there down you'll never be short of them."
+   ],
+   [
+    "do you believe it?",
+    "Ask me that over an ale some day. Not today."
+   ],
+   [
+    "what about the ghouls",
+    "Dead things that are always hungry, on the fourth level. Fast, and their claws leave you weak. Nasty is fair."
+   ],
+   [
+    "you said ghouls start on four, the other delver said three",
+    "Ghouls on the fourth level. Hungry things, quicker than they look. Keep a potion close; their claws leave you weak for a while."
+   ]
+  ]
+ },
+ {
+  "id": 16,
+  "A": [
+   [
+    "do the vaults get hotter as you go down?",
+    "Come in. Mind the lintel; it has a temper. Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "why is that?",
+    "Some things just are. The vaults don't explain themselves."
+   ],
+   [
+    "how do you know it's the ember?",
+    "Saw it, aye, glowing in the far room. Touched it, no. Nobody touches it while the warden stands there."
+   ],
+   [
+    "has anyone tested that?",
+    "Hm. I don't know, and I won't pretend."
+   ],
+   [
+    "what else does it do",
+    "That's the lot on the ember's cradle. I've nothing more."
+   ],
+   [
+    "is it alive?",
+    "Hm. I don't know, and I won't pretend."
+   ]
+  ],
+  "B": [
+   [
+    "do the vaults get hotter as you go down?",
+    "Come in. Mind the lintel; it has a temper. Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "why is that?",
+    "Some things just are. The vaults don't explain themselves."
+   ],
+   [
+    "how do you know it's the ember?",
+    "The thing everyone comes asking after. A coal that never cools. Fools think it grants wishes; I've only seen it take."
+   ],
+   [
+    "has anyone tested that?",
+    "Plenty. Brave ones, greedy ones, young ones mostly. The young ones are the ones I remember."
+   ],
+   [
+    "what else does it do",
+    "Two years older, my brother. Born on the same farm. He got there first, as with everything."
+   ],
+   [
+    "is it alive?",
+    "I don't know. Nobody has found his bones, and I tell myself that means something."
+   ]
+  ]
+ },
+ {
+  "id": 17,
+  "A": [
+   [
+    "what's the best thing you ever found down there?",
+    "Come in. Mind the lintel; it has a temper. A silver comb, second level, under a sleeping kobold. Worth more than any blade I ever carried up."
+   ],
+   [
+    "where was it?",
+    "Right next door. My shop is beside the vaults' first room. The stairs down are in the farthest room from there."
+   ],
+   [
+    "what did you do with it?",
+    "Yes. Twenty years down those stairs. I don't go down any more; my knees and my one eye both voted no."
+   ],
+   [
+    "is she still alive?",
+    "Every day the stairs are quiet. One small ale at night, raised to Corwin. That's most of my evening."
+   ],
+   [
+    "where does she live?",
+    "The fifth level. I found his lantern on its stairs. Past that, only the warden knows."
+   ],
+   [
+    "going back to the comb, was it Hathe's?",
+    "Hm. I don't know, and I won't pretend."
+   ]
+  ],
+  "B": [
+   [
+    "what's the best thing you ever found down there?",
+    "Come in. Mind the lintel; it has a temper. A silver comb, second level, under a sleeping kobold. Worth more than any blade I ever carried up."
+   ],
+   [
+    "where was it?",
+    "Right next door. My shop is beside the vaults' first room. The stairs down are in the farthest room from there."
+   ],
+   [
+    "what did you do with it?",
+    "Best haul of my life: a silver comb, under a sleeping kobold on the second level. I gave it to my mother."
+   ],
+   [
+    "is she still alive?",
+    "Dangerous, yes. Five levels, each worse than the last. Go slowly, drink before you need to, and always know where the way back up is."
+   ],
+   [
+    "where does she live?",
+    "Second level: spiders, and the odd kobold that wandered down. Look up when you enter a room."
+   ],
+   [
+    "going back to the comb, was it Hathe's?",
+    "Hm. I don't know, and I won't pretend."
+   ]
+  ]
+ },
+ {
+  "id": 18,
+  "A": [
+   [
+    "why do you keep a jar under the counter?",
+    "Come in. Mind the lintel; it has a temper. Savings, for whoever finally deals with the ember. Most of my coin goes on stock; the rest goes in the jar."
+   ],
+   [
+    "how much is in it?",
+    "Say which. I don't sell maybes."
+   ],
+   [
+    "who's it for?",
+    "This was the keep's old storeroom, before Lord Hathe dug too deep. Four walls, half a roof, one lintel with a temper. I patched it myself. It drips only when it wants attention."
+   ],
+   [
+    "has anyone ever claimed it?",
+    "No one. You'd hear it from Hollin's inn to the coast if they had. The village has a great many opinions; that'd be one."
+   ],
+   [
+    "why not?",
+    "Scared? Aye. Scared is what kept me alive twenty years. Corwin never had enough of it."
+   ],
+   [
+    "what if I bring you the ember instead",
+    "Should you take it? Better you than the next Hathe. But take it to the sea, not home."
+   ]
+  ],
+  "B": [
+   [
+    "why do you keep a jar under the counter?",
+    "Come in. Mind the lintel; it has a temper. Savings, for whoever finally deals with the ember. Most of my coin goes on stock; the rest goes in the jar."
+   ],
+   [
+    "how much is in it?",
+    "Say which. I don't sell maybes."
+   ],
+   [
+    "who's it for?",
+    "This was the keep's old storeroom, before Lord Hathe dug too deep. Four walls, half a roof, one lintel with a temper. I patched it myself. It drips only when it wants attention."
+   ],
+   [
+    "has anyone ever claimed it?",
+    "No one. You'd hear it from Hollin's inn to the coast if they had. The village has a great many opinions; that'd be one."
+   ],
+   [
+    "why not?",
+    "Keep it? On a shelf beside the potions? It would draw delvers to my door till the end of days. No."
+   ],
+   [
+    "what if I bring you the ember instead",
+    "The ember is dangerous. The ember is a coal that never cools. Fools think the ember grants wishes. The ember lies on level 5."
+   ]
+  ]
+ },
+ {
+  "id": 20,
+  "A": [
+   [
+    "what do the miners say about Hathe?",
+    "Come in. Mind the lintel; it has a temper. Hired picks and shovels. They dug what he told them. When he went down after the ember and stayed, they had the sense to run."
+   ],
+   [
+    "there are still miners?",
+    "They ran when he did not come back up, and never came back. Sensible men. The keep fell to ruin behind them."
+   ],
+   [
+    "where did you hear about him then?",
+    "Village talk. Some of it's even true. He set miners to dig for silver under the keep. They were good at it. That was the trouble."
+   ],
+   [
+    "was there a bell?",
+    "Before my time. Long enough ago that the keep is a ruin and my shop was its storeroom. I never met him, and I'm not sorry."
+   ],
+   [
+    "you never mentioned a bell",
+    "Lost an eye, not my ears. That'll be noted on your bill."
+   ],
+   [
+    "who told you about it?",
+    "Everyone in Hollin knows it; the miners talked once they'd stopped running. And the ember is there. I've seen it."
+   ]
+  ],
+  "B": [
+   [
+    "what do the miners say about Hathe?",
+    "Come in. Mind the lintel; it has a temper. Hired picks and shovels. They dug what he told them. When he went down after the ember and stayed, they had the sense to run."
+   ],
+   [
+    "there are still miners?",
+    "They ran when he did not come back up, and never came back. Sensible men. The keep fell to ruin behind them."
+   ],
+   [
+    "where did you hear about him then?",
+    "Village talk. Some of it's even true. He set miners to dig for silver under the keep. They were good at it. That was the trouble."
+   ],
+   [
+    "was there a bell?",
+    "Everyone in Hollin knows it; the miners talked once they'd stopped running. And the ember is there. I've seen it."
+   ],
+   [
+    "you never mentioned a bell",
+    "Lost an eye, not my ears. That'll be noted on your bill."
+   ],
+   [
+    "who told you about it?",
+    "Twenty years delving with Corwin, all five levels mapped. The Hathe part is Hollin's telling, from their grandparents. The rest cost me an eye."
+   ]
+  ]
+ },
+ {
+  "id": 21,
+  "A": [
+   [
+    "what's an ogre like?",
+    "Come in. Mind the lintel; it has a temper. Aye, on the fourth level. Big, slow and strong. Not giants, but near enough when one is swinging at you."
+   ],
+   [
+    "which level?",
+    "The fourth level, with the ghouls and wraiths. None up top, thank the stairs."
+   ],
+   [
+    "how hard do they hit?",
+    "Ogres begin on the fourth level. Big and slow, and one fills four squares of floor by itself."
+   ],
+   [
+    "have you fought one?",
+    "No fought here. Potions and blades, that's the whole shop."
+   ],
+   [
+    "how did that go",
+    "A long walk, every level. Take the corridors and fight one thing at a time on the way."
+   ],
+   [
+    "what's the trick then",
+    "In a corridor, so they come one at a time. Back to a wall, never in the open, and kill them fast before more come to see why."
+   ]
+  ],
+  "B": [
+   [
+    "what's an ogre like?",
+    "Come in. Mind the lintel; it has a temper. Aye, on the fourth level. Big, slow and strong. Not giants, but near enough when one is swinging at you."
+   ],
+   [
+    "which level?",
+    "The fourth level, with the ghouls and wraiths. None up top, thank the stairs."
+   ],
+   [
+    "how hard do they hit?",
+    "Tired. Missing my brother. Open for business."
+   ],
+   [
+    "have you fought one?",
+    "No fought here. Potions and blades, that's the whole shop."
+   ],
+   [
+    "how did that go",
+    "Always. Corwin and I mapped every level down to the fifth. Farthest room, every one."
+   ],
+   [
+    "what's the trick then",
+    "Hm? Say it another way - I'm old, not deaf, but close."
+   ]
+  ]
+ },
+ {
+  "id": 22,
+  "A": [
+   [
+    "why did you stop delving?",
+    "Come in. Mind the lintel; it has a temper. A wraith took my eye, and the warden took my brother. The day I climbed up alone was the last day I delved."
+   ],
+   [
+    "when?",
+    "Twelve years ago, give or take."
+   ],
+   [
+    "and before that how long did you go down",
+    "Twenty years, give or take a winter. We were good, right up until we weren't."
+   ],
+   [
+    "who went with you?",
+    "Twenty years of it. Corwin and I mapped every level down to the fifth. Then a wraith took my eye and the warden took my brother, and I stopped."
+   ],
+   [
+    "he went first?",
+    "Nothing, at first. Then I'd tell him the sign leans and the shop has a cat, and he'd laugh, and that would do."
+   ],
+   [
+    "why did you open a shop here of all places?",
+    "Someone has to sell potions to the brave. And if Corwin ever climbs those stairs, someone ought to be at the top of them."
+   ]
+  ],
+  "B": [
+   [
+    "why did you stop delving?",
+    "Come in. Mind the lintel; it has a temper. A wraith took my eye, and the warden took my brother. The day I climbed up alone was the last day I delved."
+   ],
+   [
+    "when?",
+    "Twelve years ago, give or take."
+   ],
+   [
+    "and before that how long did you go down",
+    "Twelve years ago. I sat on the top stair until the lamp burned out. Then I went down for him, twice."
+   ],
+   [
+    "who went with you?",
+    "Twenty years of it. Corwin and I mapped every level down to the fifth. Then a wraith took my eye and the warden took my brother, and I stopped."
+   ],
+   [
+    "he went first?",
+    "Two brothers, twenty years, five levels. He had the courage. I had the rope. Between us we had one good delver."
+   ],
+   [
+    "why did you open a shop here of all places?",
+    "Someone ought to sell them potions before they go down, and count them when they come up. I would rather it was me."
+   ]
+  ]
+ },
+ {
+  "id": 23,
+  "A": [
+   [
+    "is the ember dangerous?",
+    "Come in. Mind the lintel; it has a temper. Dangerous, aye. It burns, but the burn's the small part. It makes people want it, and wanting kills down there."
+   ],
+   [
+    "who told you it grants wishes?",
+    "Not that I believe. Fools think so. I've been a fool about plenty, but never about that."
+   ],
+   [
+    "I never said that, you did",
+    "True as the slate by my door. The vaults are warm at the bottom for a reason."
+   ],
+   [
+    "fine. does it grant wishes?",
+    "No. Folk want it because they think it grants wishes, and that wanting is the only magic I've seen it do."
+   ],
+   [
+    "how do you know?",
+    "That's Hollin talk. Take it or leave it. Wishes, they say. A coal that grants wishes. If it did, you'd think the vaults would be a nicer place."
+   ],
+   [
+    "what happens if someone takes it out of the cradle?",
+    "Gone from there? Then maybe things stop living down there. Folk say the ember's warmth is why anything does."
+   ]
+  ],
+  "B": [
+   [
+    "is the ember dangerous?",
+    "Come in. Mind the lintel; it has a temper. Dangerous, aye. It burns, but the burn's the small part. It makes people want it, and wanting kills down there."
+   ],
+   [
+    "who told you it grants wishes?",
+    "Not that I believe. Fools think so. I've been a fool about plenty, but never about that."
+   ],
+   [
+    "I never said that, you did",
+    "True as the slate by my door. The vaults are warm at the bottom for a reason."
+   ],
+   [
+    "fine. does it grant wishes?",
+    "No. Folk want it because they think it grants wishes, and that wanting is the only magic I've seen it do."
+   ],
+   [
+    "how do you know?",
+    "That's Hollin talk. Take it or leave it. Wishes, they say. A coal that grants wishes. If it did, you'd think the vaults would be a nicer place."
+   ],
+   [
+    "what happens if someone takes it out of the cradle?",
+    "When it is lifted from its cradle, the vaults fall silent. That much is known. What comes after, nobody has told."
+   ]
+  ]
+ },
+ {
+  "id": 24,
+  "A": [
+   [
+    "tell me about the warden",
+    "Come in. Mind the lintel; it has a temper. The thing at the bottom. Big, armoured, awake. That's what I'll tell anyone. The rest I tell friends."
+   ],
+   [
+    "it kept your brother?",
+    "Aye. Corwin went to the fifth level and the warden kept him. Nobody has found his bones, and I tell myself that means something."
+   ],
+   [
+    "what does kept mean",
+    "The warden keeps what comes down. It does not always kill it. I chose the word on purpose, and I'll keep it."
+   ],
+   [
+    "so he could be alive",
+    "I don't know. Nobody has found his bones, and I tell myself that means something."
+   ],
+   [
+    "you said he was dead",
+    "Aye, as far as the stairs. He went on and I didn't. I've asked myself why for twelve years."
+   ],
+   [
+    "where are his bones then?",
+    "Aye. Bring it up, and bring yourself with it. If there are bones, I'd bury them in the sun, somewhere that grows upward."
+   ]
+  ],
+  "B": [
+   [
+    "tell me about the warden",
+    "Come in. Mind the lintel; it has a temper. The thing at the bottom. Big, armoured, awake. That's what I'll tell anyone. The rest I tell friends."
+   ],
+   [
+    "it kept your brother?",
+    "Aye. Corwin went to the fifth level and the warden kept him. Nobody has found his bones, and I tell myself that means something."
+   ],
+   [
+    "what does kept mean",
+    "I don't know how. He went on past the stairs and didn't come up. The warden keeps what reaches it. I won't say killed until someone shows me."
+   ],
+   [
+    "so he could be alive",
+    "I don't know. Nobody has found his bones, and I tell myself that means something."
+   ],
+   [
+    "you said he was dead",
+    "I saw him go down the stairs, singing. He said he'd be up for supper. I've kept the stew on since, more or less."
+   ],
+   [
+    "where are his bones then?",
+    "Skeletons live on level 3."
+   ]
+  ]
+ },
+ {
+  "id": 25,
+  "A": [
+   [
+    "what's that arch thing in some rooms?",
+    "Come in. Mind the lintel; it has a temper. Every level is rooms and corridors. Things sleep in the rooms until they see you. The stairs down are always in the farthest one."
+   ],
+   [
+    "where do they lead?",
+    "Always in the room farthest from where you came down. Every level. Cross the whole thing and you'll find them."
+   ],
+   [
+    "have you been through one?",
+    "I don't sell been. Ask the smith in Hollin; he might."
+   ],
+   [
+    "why not?",
+    "A traveller told me the sea is very large, very cold and very honest. That's what I want holding the ember."
+   ],
+   [
+    "what comes out of them?",
+    "The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down."
+   ],
+   [
+    "how do I close it",
+    "The stairs are in the farthest room. Don't wander, head out."
+   ]
+  ],
+  "B": [
+   [
+    "what's that arch thing in some rooms?",
+    "Come in. Mind the lintel; it has a temper. Every level is rooms and corridors. Things sleep in the rooms until they see you. The stairs down are always in the farthest one."
+   ],
+   [
+    "where do they lead?",
+    "Always in the room farthest from where you came down. Every level. Cross the whole thing and you'll find them."
+   ],
+   [
+    "have you been through one?",
+    "I don't sell been. Ask the smith in Hollin; he might."
+   ],
+   [
+    "why not?",
+    "Some things just are. The vaults don't explain themselves."
+   ],
+   [
+    "what comes out of them?",
+    "The lord dug them, looking for silver. What moved in afterward, nobody invited."
+   ],
+   [
+    "how do I close it",
+    "Right next door. My shop is beside the vaults' first room. The stairs down are in the farthest room from there."
+   ]
+  ]
+ },
+ {
+  "id": 26,
+  "A": [
+   [
+    "how did you hurt your leg?",
+    "Come in. Mind the lintel; it has a temper. That's a longer story than I have breath for."
+   ],
+   [
+    "the stairs? really?",
+    "One down from every level, always in the room farthest from where you came down. The way back up is where you came in. Remember both."
+   ],
+   [
+    "when?",
+    "When? That I couldn't tell you."
+   ],
+   [
+    "what about the scar on your arm?",
+    "Every scar has a level. This one on the arm is a kobold, second level. The eye was the fourth."
+   ],
+   [
+    "who gave you that?",
+    "Every scar has a level. This one on the arm is a kobold, second level. The limp is the stairs themselves; they always win in the end."
+   ],
+   [
+    "going back to the leg, does it slow you down?",
+    "Hm. I don't know, and I won't pretend."
+   ]
+  ],
+  "B": [
+   [
+    "how did you hurt your leg?",
+    "Come in. Mind the lintel; it has a temper. That's a longer story than I have breath for."
+   ],
+   [
+    "the stairs? really?",
+    "Every level has its stairs in the room farthest from where you came down. Always. Plan for a long walk."
+   ],
+   [
+    "when?",
+    "When? That I couldn't tell you."
+   ],
+   [
+    "what about the scar on your arm?",
+    "Every scar has a level. This one on the arm is a kobold, second level. The eye was the fourth."
+   ],
+   [
+    "who gave you that?",
+    "Every scar has a level. This one on the arm is a kobold, second level. The limp is the stairs themselves; they always win in the end."
+   ],
+   [
+    "going back to the leg, does it slow you down?",
+    "Hm. I don't know, and I won't pretend."
+   ]
+  ]
+ },
+ {
+  "id": 27,
+  "A": [
+   [
+    "who found the stairs under the keep?",
+    "Come in. Mind the lintel; it has a temper. It was Corwin found the stairs, thirty-odd years back. He came running to fetch me like he'd found treasure."
+   ],
+   [
+    "when was that?",
+    "Thirty-one years ago, give or take."
+   ],
+   [
+    "how old were you?",
+    "Fifty-one, I think. Old enough to know better, young enough to do it anyway."
+   ],
+   [
+    "were you with him when he found them?",
+    "I saw it myself. About thirty-one years ago Corwin found the stairs under the keep. I wish he'd found a nice field."
+   ],
+   [
+    "what did he say?",
+    "Braver than me, and less careful. Kinder, too. He climbed everything as a boy and I fetched him down. I'm still trying."
+   ],
+   [
+    "is that your shield holding up the counter?",
+    "My old shield props up the counter and my rope holds up the shelf. Gear should keep working after its owner stops."
+   ]
+  ],
+  "B": [
+   [
+    "who found the stairs under the keep?",
+    "Come in. Mind the lintel; it has a temper. It was Corwin found the stairs, thirty-odd years back. He came running to fetch me like he'd found treasure."
+   ],
+   [
+    "when was that?",
+    "Thirty-one years ago, give or take."
+   ],
+   [
+    "how old were you?",
+    "I am fifty-one, or fifty-two - I stopped counting."
+   ],
+   [
+    "were you with him when he found them?",
+    "I saw it myself. About thirty-one years ago Corwin found the stairs under the keep. I wish he'd found a nice field."
+   ],
+   [
+    "what did he say?",
+    "Louder than me by twenty years. Warm and cheerful, a laugh that went ahead of him down the stairs. He told the kobold joke better, because he did the faces."
+   ],
+   [
+    "is that your shield holding up the counter?",
+    "My old shield props up the counter and my rope holds up the shelf. Gear should keep working after its owner stops."
+   ]
+  ]
+ },
+ {
+  "id": 28,
+  "A": [
+   [
+    "what do the kids in Hollin say about this place?",
+    "Come in. Mind the lintel; it has a temper. Aye, they come daring each other. A carved kobold and a scowl sends them home. They collect the kobolds now; I think that's the real reason they come."
+   ],
+   [
+    "do they come down here?",
+    "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "what do you do when they do?",
+    "Every level has its stairs in the room farthest from where you came down."
+   ],
+   [
+    "who carves those?",
+    "Hathe's miners cut the first of them, looking for silver. The deeper ones, nobody knows; the vaults, maybe. They were there when Corwin and I went down."
+   ],
+   [
+    "can I buy one?",
+    "Which, then: something to drink or something to swing?"
+   ],
+   [
+    "what do they say about the cat?",
+    "The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down."
+   ]
+  ],
+  "B": [
+   [
+    "what do the kids in Hollin say about this place?",
+    "Come in. Mind the lintel; it has a temper. Aye, they come daring each other. A carved kobold and a scowl sends them home. They collect the kobolds now; I think that's the real reason they come."
+   ],
+   [
+    "do they come down here?",
+    "Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "what do you do when they do?",
+    "You won't miss them. You may wish you had. Count rooms, mind the way back, and keep going away from where you started."
+   ],
+   [
+    "who carves those?",
+    "The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down."
+   ],
+   [
+    "can I buy one?",
+    "Which, then: something to drink or something to swing?"
+   ],
+   [
+    "what do they say about the cat?",
+    "As I told you: The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down."
+   ]
+  ]
+ },
+ {
+  "id": 29,
+  "A": [
+   [
+    "what happened to your father?",
+    "Come in. Mind the lintel; it has a temper. I had a mother, and a fierce one: goats and opinions. Father sailed off when we were small, and the sea kept him, the way the vaults kept Corwin."
+   ],
+   [
+    "when?",
+    "I don't know when."
+   ],
+   [
+    "did you see the sea?",
+    "Not once. I've never been further than the coast road. One day, though, with something warm in my pack."
+   ],
+   [
+    "why not?",
+    "A traveller told me the sea is very large, very cold and very honest. That's what I want holding the ember."
+   ],
+   [
+    "how far have you been?",
+    "Aye, I've seen it. Folk think seeing it makes you wise. It made me a shopkeeper."
+   ],
+   [
+    "that's not true, you went to the fifth level",
+    "Joking? Do I look like a man who jokes about the fifth level? Look at the eye."
+   ]
+  ],
+  "B": [
+   [
+    "what happened to your father?",
+    "Come in. Mind the lintel; it has a temper. I had a mother, and a fierce one: goats and opinions. Father sailed off when we were small, and the sea kept him, the way the vaults kept Corwin."
+   ],
+   [
+    "when?",
+    "I don't know when."
+   ],
+   [
+    "did you see the sea?",
+    "Not once. I've never been further than the coast road. One day, though, with something warm in my pack."
+   ],
+   [
+    "why not?",
+    "The shop. Eleven years and not one day shut. Someone has to mind the lamp and the slate by the door."
+   ],
+   [
+    "how far have you been?",
+    "The fifth-level stairs, three times: once with Corwin, twice after him. I never went past them. Nobody who did came back."
+   ],
+   [
+    "that's not true, you went to the fifth level",
+    "Believe what you like. The vaults will settle it."
+   ]
+  ]
+ },
+ {
+  "id": 30,
+  "A": [
+   [
+    "do you ever sleep?",
+    "Come in. Mind the lintel; it has a temper. In the back, on a cot, with one ear open and Wick on my chest. The stairs need watching even at night."
+   ],
+   [
+    "where?",
+    "Right through there. My shop was the keep's storeroom, and the vaults' first room is next door. Mind the step."
+   ],
+   [
+    "do you dream?",
+    "The fifth level, every time. Warm, quiet, a lantern on the stairs. I always wake before the end. Wick sees to that."
+   ],
+   [
+    "about what?",
+    "Ask about the vaults, or my wares, or me. I know most things worth knowing."
+   ],
+   [
+    "why a lantern?",
+    "My brother's lantern. Found it on the stairs of the fifth level. I keep it for looking at, not using."
+   ],
+   [
+    "does the cat help?",
+    "Hm. I don't know, and I won't pretend."
+   ]
+  ],
+  "B": [
+   [
+    "do you ever sleep?",
+    "Come in. Mind the lintel; it has a temper. In the back, on a cot, with one ear open and Wick on my chest. The stairs need watching even at night."
+   ],
+   [
+    "where?",
+    "The far room on the fifth. Corwin found the way. I'll not draw you a map, but the stairs rule holds all the way down."
+   ],
+   [
+    "do you dream?",
+    "The fifth level, every time. Warm, quiet, a lantern on the stairs. I always wake before the end. Wick sees to that."
+   ],
+   [
+    "about what?",
+    "Wraiths drift through the deep levels like cold breath. Their touch takes the warmth out of you; the longer they linger, the colder you get. One took my eye."
+   ],
+   [
+    "why a lantern?",
+    "My brother's lantern. Found it on the stairs of the fifth level. I keep it for looking at, not using."
+   ],
+   [
+    "does the cat help?",
+    "He kills more rats than any delver I've sold to, and wakes me before the bad part of my dreams. That's two jobs; he wants paying for both."
+   ]
+  ]
+ },
+ {
+  "id": 31,
+  "A": [
+   [
+    "what wakes the monsters down there?",
+    "Come in. Mind the lintel; it has a temper. Rats and kobolds first. Then spiders, then skeletons. The fourth has ghouls, ogres and wraiths. And at the bottom, the warden."
+   ],
+   [
+    "all of them?",
+    "Yes. Monsters are only hungry; that doesn't make them less dangerous. A rat alone is nothing to fear. The rest, mind."
+   ],
+   [
+    "how do you know that?",
+    "I saw it. Twenty years of stairs will show you most things. Five levels under the keep, each worse than the last. Rooms joined by passages cut through the rock."
+   ],
+   [
+    "what about the warden, does it wake up too?",
+    "No bed, no cot, no corner. It stands. I've slept better on a shop counter than that thing ever has."
+   ],
+   [
+    "you told me it never sleeps",
+    "I did say it, and I meant it. It doesn't tire. It doesn't sleep. It doesn't come up. That last one's the only comfort I've got."
+   ],
+   [
+    "ok so what's the best way to sneak past things",
+    "The stairs are in the farthest room. Don't wander, head out."
+   ]
+  ],
+  "B": [
+   [
+    "what wakes the monsters down there?",
+    "Come in. Mind the lintel; it has a temper. Rats and kobolds first. Then spiders, then skeletons. The fourth has ghouls, ogres and wraiths. And at the bottom, the warden."
+   ],
+   [
+    "all of them?",
+    "The warden, if you ever reach it. Short of that, the ogres hit hardest and the wraiths are cruellest; one of them took my eye."
+   ],
+   [
+    "how do you know that?",
+    "I saw it. Twenty years of stairs will show you most things. It strikes two squares out, every way, and it's by far the strongest thing in the vaults."
+   ],
+   [
+    "what about the warden, does it wake up too?",
+    "Woke it? Hm. If he did, he's the only man who ever saw it asleep. Not much comfort, that."
+   ],
+   [
+    "you told me it never sleeps",
+    "Sneak past? It stands by the ember. There's no past. There's only toward it."
+   ],
+   [
+    "ok so what's the best way to sneak past things",
+    "Large enough that the flames at its feet look like candles. And they're not candles."
+   ]
+  ]
+ },
+ {
+  "id": 32,
+  "A": [
+   [
+    "any advice before I go down?",
+    "Come in. Mind the lintel; it has a temper. Drink before you're desperate. Desperate hands drop bottles."
+   ],
+   [
+    "why corridors?",
+    "Rooms and corridors, every level. Things sleep in the rooms until they see you. The stairs down are always in the farthest one."
+   ],
+   [
+    "what else?",
+    "Healing draughts and finer blades. Everything else, the vaults keep."
+   ],
+   [
+    "where are the stairs on each level?",
+    "Every level has its stairs in the room farthest from where you came down. Always. Plan for a long walk."
+   ],
+   [
+    "always?",
+    "Always. Corwin and I mapped every level down to the fifth. Farthest room, every one."
+   ],
+   [
+    "who figured that out?",
+    "Yes, by the same stairs you went down. Always know where the way back up is. And come back; your name is on my slate."
+   ]
+  ],
+  "B": [
+   [
+    "any advice before I go down?",
+    "Come in. Mind the lintel; it has a temper. Drink before you're desperate. Desperate hands drop bottles."
+   ],
+   [
+    "why corridors?",
+    "Rooms and corridors, every level. Things sleep in the rooms until they see you. The stairs down are always in the farthest one."
+   ],
+   [
+    "what else?",
+    "Healing draughts and finer blades. Everything else, the vaults keep."
+   ],
+   [
+    "where are the stairs on each level?",
+    "Every level has its stairs in the room farthest from where you came down. Always. Plan for a long walk."
+   ],
+   [
+    "always?",
+    "Always. Corwin and I mapped every level down to the fifth. Farthest room, every one."
+   ],
+   [
+    "who figured that out?",
+    "Every level, every time. Twenty years I went down them. If they ever moved closer, they never told me."
+   ]
+  ]
+ },
+ {
+  "id": 33,
+  "A": [
+   [
+    "did anyone ever come back from the fifth level?",
+    "Come in. Mind the lintel; it has a temper. I did, from its stairs. That's how I know it's quiet and warm. Those who went past the stairs, I never saw again."
+   ],
+   [
+    "how many times?",
+    "Four. I lost an eye, not my sums. I count stairs and coins all day."
+   ],
+   [
+    "and what did you find?",
+    "Not riches. A silver comb, for my mother. And I came back up, most times. That's the best find there is."
+   ],
+   [
+    "nothing else?",
+    "As you like. The shelves will wait."
+   ],
+   [
+    "when was the last time you went?",
+    "I thought you might be. Glad to be wrong. I'm wrong less often than I'd like."
+   ],
+   [
+    "why did you stop?",
+    "I quit the day Corwin didn't come up. Went down after him twice. Found his lantern on the fifth level stairs, and nothing else."
+   ]
+  ],
+  "B": [
+   [
+    "did anyone ever come back from the fifth level?",
+    "Come in. Mind the lintel; it has a temper. I did, from its stairs. That's how I know it's quiet and warm. Those who went past the stairs, I never saw again."
+   ],
+   [
+    "how many times?",
+    "Four. I lost an eye, not my sums. I count stairs and coins all day."
+   ],
+   [
+    "and what did you find?",
+    "Not riches. A silver comb, for my mother. And I came back up, most times. That's the best find there is."
+   ],
+   [
+    "nothing else?",
+    "Tired? It's stood by that coal longer than I've been alive. If it tired, it would have sat down by now."
+   ],
+   [
+    "when was the last time you went?",
+    "I thought you might be. Glad to be wrong. I'm wrong less often than I'd like."
+   ],
+   [
+    "why did you stop?",
+    "I quit the day Corwin didn't come up. Went down after him twice. Found his lantern on the fifth level stairs, and nothing else."
+   ]
+  ]
+ },
+ {
+  "id": 34,
+  "A": [
+   [
+    "what's the weather like up top today",
+    "Come in. Mind the lintel; it has a temper. No idea. The weather stops at my door. Wick went out an hour ago and came back dry, so I'd guess it isn't raining."
+   ],
+   [
+    "fair enough. what does Hollin trade with you?",
+    "Ask me that over an ale some day. Not today."
+   ],
+   [
+    "who makes your blades?",
+    "Good with a hammer, bad with stairs. He won't come within a mile of the keep. Sensible man; I carry his blades down myself."
+   ],
+   [
+    "is he any good?",
+    "Hm. I don't know, and I won't pretend."
+   ],
+   [
+    "does he ever come by?",
+    "That I can't tell you."
+   ],
+   [
+    "why's he so scared of the keep?",
+    "Hm. I don't know, and I won't pretend."
+   ]
+  ],
+  "B": [
+   [
+    "what's the weather like up top today",
+    "Come in. Mind the lintel; it has a temper. No idea. The weather stops at my door. Wick went out an hour ago and came back dry, so I'd guess it isn't raining."
+   ],
+   [
+    "fair enough. what does Hollin trade with you?",
+    "Ask me that over an ale some day. Not today."
+   ],
+   [
+    "who makes your blades?",
+    "Good with a hammer, bad with stairs. He won't come within a mile of the keep. Sensible man; I carry his blades down myself."
+   ],
+   [
+    "is he any good?",
+    "No. Garrow won't come within a mile of the keep. His grandfather was one of Hathe's miners, one who ran."
+   ],
+   [
+    "does he ever come by?",
+    "That I can't tell you."
+   ],
+   [
+    "why's he so scared of the keep?",
+    "Silver. Lord Hathe dug for silver under the keep, and found the ember instead. He should have stopped at silver."
+   ]
+  ]
+ },
+ {
+  "id": 35,
+  "A": [
+   [
+    "what happens when you go down to a new level?",
+    "Come in. Mind the lintel; it has a temper. No. Twenty years and two searches was enough. I keep the top of the stairs now."
+   ],
+   [
+    "what kind of gifts?",
+    "The deep's welcome, aye. Each new level offers you one gift in three. Some call it a kindness. I call it a lure."
+   ],
+   [
+    "who gives them?",
+    "The lord dug them, looking for silver. What moved in afterward, nobody invited."
+   ],
+   [
+    "do you trust it?",
+    "Not yet. Trust comes up the stairs slowly, and you've only just started down them."
+   ],
+   [
+    "why not?",
+    "Because of how you've talked to me. Manners count for a lot, at the top of a pit."
+   ],
+   [
+    "did you take them when you went down?",
+    "Brannoc Ashby. I went down those stairs for twenty years, and came up one eye short. Now I sell to those who still go."
+   ]
+  ],
+  "B": [
+   [
+    "what happens when you go down to a new level?",
+    "Come in. Mind the lintel; it has a temper. Five levels under the keep, each worse than the last. The stairs are always in the farthest room."
+   ],
+   [
+    "what kind of gifts?",
+    "You'll be offered something on every new level. Strength, toughness, reach. Take it, by all means. Just don't thank it."
+   ],
+   [
+    "who gives them?",
+    "The lord dug them, looking for silver. What moved in afterward, nobody invited."
+   ],
+   [
+    "do you trust it?",
+    "Ask me that over an ale some day. Not today."
+   ],
+   [
+    "why not?",
+    "Because folk dig. Hathe dug. Somebody always will. The bottom of the sea is the one place no lord can sink a mine."
+   ],
+   [
+    "did you take them when you went down?",
+    "Brannoc Ashby. I went down those stairs for twenty years, and came up one eye short. Now I sell to those who still go."
+   ]
+  ]
+ },
+ {
+  "id": 36,
+  "A": [
+   [
+    "what's the cat's name again?",
+    "Come in. Mind the lintel; it has a temper. Wick. He doesn't answer to it, but he doesn't answer to anything."
+   ],
+   [
+    "is he friendly?",
+    "Then you're honoured. He doesn't do that for me unless supper's late."
+   ],
+   [
+    "he sat on my feet",
+    "No idea how he lived down there. Rats, I expect. He won't say, and he's not dangerous unless you're a rat or my ankle."
+   ],
+   [
+    "you said he never does that",
+    "From the vaults, aye. Not a monster; monsters don't purr. He just knew the way up better than most delvers do."
+   ],
+   [
+    "does he ever go down the stairs?",
+    "He stops at the first step. He came up once and he isn't going back. Smartest one of us."
+   ],
+   [
+    "back to the warden for a second, is it the same one Corwin met?",
+    "Corwin. Braver than me, and less careful. He went to the fifth level and the warden kept him."
+   ]
+  ],
+  "B": [
+   [
+    "what's the cat's name again?",
+    "Come in. Mind the lintel; it has a temper. Wick. He doesn't answer to it, but he doesn't answer to anything."
+   ],
+   [
+    "is he friendly?",
+    "Then you're honoured. He doesn't do that for me unless supper's late."
+   ],
+   [
+    "he sat on my feet",
+    "Wick likes nobody, which makes it worth something when he tolerates you. Don't move; he hates fuss."
+   ],
+   [
+    "you said he never does that",
+    "Yes. The evenings are long, so I talk to the cat. He never answers, which helps."
+   ],
+   [
+    "does he ever go down the stairs?",
+    "He stops at the first step. He came up once and he isn't going back. Smartest one of us."
+   ],
+   [
+    "back to the warden for a second, is it the same one Corwin met?",
+    "Corwin. Braver than me, and less careful. He went to the fifth level and the warden kept him."
+   ]
+  ]
+ },
+ {
+  "id": 37,
+  "A": [
+   [
+    "what do you think the warden is?",
+    "Come in. Mind the lintel; it has a temper. I think of it more than I'd like. That's an opinion of a kind."
+   ],
+   [
+    "some people say it's Hathe",
+    "Lord Hathe built the keep and dug for silver under it. He found the ember instead. Nobody saw him again, and his miners ran."
+   ],
+   [
+    "who says that?",
+    "My own finding. Paid for in scars. The warden kept him. I went down after; I found his lantern on the stairs, and nothing else."
+   ],
+   [
+    "what do you think?",
+    "Every day the stairs are quiet. One small ale at night, raised to Corwin. That's most of my evening."
+   ],
+   [
+    "why would Hathe guard it?",
+    "There's a guard because there's something worth guarding, or something worth keeping in. I've never decided which."
+   ],
+   [
+    "you said Hathe built the warden",
+    "Maybe. It kept Corwin. Nobody saw Hathe again after he went down after the ember, so I'd not bet against it."
+   ]
+  ],
+  "B": [
+   [
+    "what do you think the warden is?",
+    "Come in. Mind the lintel; it has a temper. I think of it more than I'd like. That's an opinion of a kind."
+   ],
+   [
+    "some people say it's Hathe",
+    "Some say Hathe set it there. Some say the ember made it. I say nobody knows, and those who say otherwise are guessing."
+   ],
+   [
+    "who says that?",
+    "Village talk. Some of it's even true. Who set the warden to guard the ember, nobody knows. Plenty say they do."
+   ],
+   [
+    "what do you think?",
+    "I respect anything that never sleeps on duty. I'd hire it, if it hadn't kept my brother."
+   ],
+   [
+    "why would Hathe guard it?",
+    "It guards because it guards. Asking why is like asking the stairs why they go down."
+   ],
+   [
+    "you said Hathe built the warden",
+    "Not that anyone can show. The miners never spoke of building any guard. They spoke of digging, and running."
+   ]
+  ]
+ },
+ {
+  "id": 38,
+  "A": [
+   [
+    "is there anything below the fifth level?",
+    "Come in. Mind the lintel; it has a temper. Five levels. It does not go on forever; it only feels that way on the stairs."
+   ],
+   [
+    "how do you know?",
+    "I was there, more than once. Rooms and passages, five levels down, and every level teaches you the one above was easy."
+   ],
+   [
+    "did you look?",
+    "Yes. Twenty years down those stairs. I don't go down any more; my knees and my one eye both voted no."
+   ],
+   [
+    "what about the old rooms, who built those?",
+    "Been everywhere, has he? I've been to the fifth level and back. I'd trade him a story for a story. Ask him if the sea is as cold as they say."
+   ],
+   [
+    "the miners?",
+    "Fled. Off up the road and away. Some of their grandchildren buy carvings from me in Hollin, I'd wager."
+   ],
+   [
+    "where did you hear that some are older?",
+    "Where? That I couldn't tell you."
+   ]
+  ],
+  "B": [
+   [
+    "is there anything below the fifth level?",
+    "Come in. Mind the lintel; it has a temper. The warden and the ember. It's warm and quiet, which is the worst kind of place. That is where Corwin went, and where he stayed."
+   ],
+   [
+    "how do you know?",
+    "I was there, more than once. The fifth belongs to the warden. Everything else down there is just keeping the chairs warm."
+   ],
+   [
+    "did you look?",
+    "Saw it, aye, glowing in the far room. Touched it, no. Nobody touches it while the warden stands there."
+   ],
+   [
+    "what about the old rooms, who built those?",
+    "Where's the ember? In its cradle, in the deepest hall, with the warden right beside it. Plan accordingly."
+   ],
+   [
+    "the miners?",
+    "Hired picks and shovels. They dug what he told them. When he went down after the ember and stayed, they had the sense to run."
+   ],
+   [
+    "where did you hear that some are older?",
+    "Corwin was the elder, by two years. He'd be fifty-three or so now, if the warden lets him count."
+   ]
+  ]
+ },
+ {
+  "id": 39,
+  "A": [
+   [
+    "what would you do if someone brought the ember up?",
+    "Come in. Mind the lintel; it has a temper. A coal that never cools, on the fifth level. Fools think it grants wishes. I think it should be thrown in the sea."
+   ],
+   [
+    "and then?",
+    "What happens after? Nobody knows. Nobody's done it. I'd like to find out before I'm too old to care."
+   ],
+   [
+    "why the sea?",
+    "Destroy it, if you know how. I don't. Next best is the bottom of the sea, where nobody digs."
+   ],
+   [
+    "and your brother?",
+    "Corwin. My elder brother, braver than me and less careful. He went to the fifth level and the warden kept him."
+   ],
+   [
+    "you said you'd never go down again",
+    "I did say it, and I meant it. Fifty-odd years, and the farthest I've been is the coast road past Hollin. The sea I know only from what folk say."
+   ],
+   [
+    "how much is a finer blade?",
+    "74 gold buys you 1 finer blade. Shall I wrap it?"
+   ],
+   [
+    "what happens after that?",
+    "After? Something I've not had in a long while: a day with nothing down those stairs worth worrying about."
+   ]
+  ],
+  "B": [
+   [
+    "what would you do if someone brought the ember up?",
+    "Come in. Mind the lintel; it has a temper. Can you have it? It's not mine to give. If you take it, it's yours to be rid of, quickly."
+   ],
+   [
+    "and then?",
+    "On winter nights, so the children say, the ember breathes, and you can hear it from the top stair."
+   ],
+   [
+    "why the sea?",
+    "A coal that never cools wants a lot of water, and the sea is the most there is. And down there nothing can wish on it."
+   ],
+   [
+    "and your brother?",
+    "Corwin. My elder brother, braver than me and less careful. He went to the fifth level and the warden kept him."
+   ],
+   [
+    "you said you'd never go down again",
+    "I did say it, and I meant it. Fifty-odd years, and the farthest I've been is the coast road past Hollin. The sea I know only from what folk say."
+   ],
+   [
+    "how much is a finer blade?",
+    "74 gold buys you 1 finer blade. Shall I wrap it?"
+   ],
+   [
+    "what happens after that?",
+    "If it were sunk? I'd shut the shop for a day. First time in eleven years. Then I'd open it again; habits are habits."
+   ]
+  ]
+ }
+]

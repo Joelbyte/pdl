@@ -1,0 +1,135 @@
+% (kept in pdl's look, not PLATO's: each matrix is a signed weight map, sign and size both read at a glance as teal and amber)
+% neural_2_step.view - part 2's page: a step of gradient descent. neural_2_step.lp takes the
+% network's weights (w/4, b/3), evaluates it on the 160 training points, derives the gradients by
+% reverse-mode differentiation of its own rules (:- gradient: gw/4, gb/3) and the next
+% weights (w1/4, b1/3). The view includes it (a step takes some 20 ms on the CPU) and keeps
+% the weights as its state - the program's facts the start: each step the next weights
+% become the weights. It draws every weight and bias as a matrix, three times: before the
+% step, the gradient, after the step (amber positive, teal negative, brighter larger; the
+% gradients on a scale of their own). Point at a cell: its three values. Step (→) takes one
+% step, Train (t) a step a tick, Reset (r) goes back to the start; the loss falls beside.
+%! device cpu
+:- include('neural_2_step.lp').
+
+% ================================================================ the state
+:- state w/4.          % the weights (a parameter: neural_2_step.lp's facts the start)
+:- state b/3.
+:- state start_w/4.    % (the start, to go back to)
+:- state start_b/3.
+:- state booted/0.
+:- state training/0.
+:- state losses/2.     % losses(Step, Loss): the loss before each step taken
+:- state at/3.         % at(L, I, J): the weight pointed at (I = bias: a bias)
+taken(0).              % the steps taken
+
+add booted :- \+ booted.
+add start_w(L, I, J, W) :- \+ booted, w(L, I, J, W).
+add start_b(L, J, B) :- \+ booted, b(L, J, B).
+
+% ================================================================ stepping
+stepping :- clicked(controls, step).
+stepping :- pressed(arrowright).
+stepping :- ticked(train), training.
+del w(L, I, J, W) :- stepping, w(L, I, J, W).
+add w(L, I, J, W) :- stepping, w1(L, I, J, W).
+del b(L, J, B) :- stepping, b(L, J, B).
+add b(L, J, B) :- stepping, b1(L, J, B).
+add losses(N, E) :- stepping, taken(N), loss(E).
+add taken(N) :- stepping, taken(N0), N is N0 + 1.
+del taken(N) :- stepping, taken(N).
+toggle :- clicked(controls, train).
+toggle :- pressed(t).
+add training :- toggle, \+ training.
+del training :- toggle, training.
+timer(train, 30) :- training.
+restart :- clicked(controls, reset).
+restart :- pressed(r).
+del w(L, I, J, W) :- restart, w(L, I, J, W).
+add w(L, I, J, W) :- restart, start_w(L, I, J, W).
+del b(L, J, B) :- restart, b(L, J, B).
+add b(L, J, B) :- restart, start_b(L, J, B).
+del losses(N, E) :- restart, losses(N, E).
+add taken(0) :- restart.
+del taken(N) :- restart, taken(N).
+del training :- restart, training.
+key(arrowright). key(t). key(r).
+
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, step, "Step").  button_note(controls, step, "→").
+button(controls, 1, 2, train, "Train") :- \+ training.
+button(controls, 1, 2, train, "Pause") :- training.
+button_note(controls, train, "t").
+button(controls, 1, 3, reset, "Reset").  button_note(controls, reset, "r").
+span(controls, 1, 4, key, "steps").
+span(controls, 1, 5, strong, N) :- taken(N).
+
+% ================================================================ where things are
+% each matrix: rows the unit fed (J), columns the unit feeding (I); layer 3 (one output) turned
+% up (rows I), beside layer 2's rows; each layer's biases a column of their own
+place(1, I, J, X, J) :- w(1, I, J, _), X is I.
+place(2, I, J, X, J) :- w(2, I, J, _), X is 5 + I.
+place(3, I, 0, 20, I) :- w(3, I, 0, _).
+place(L, bias, J, X, J) :- b(L, J, _), bias_column(L, X).
+bias_column(1, 3). bias_column(2, 18). bias_column(3, 22).
+heading(1, 0, "layer 1"). heading(2, 5, "layer 2"). heading(3, 20, "out").
+% the values: w and w1 (weights and biases alike, bias as I), the gradients
+value(before, L, I, J, W) :- w(L, I, J, W).
+value(before, L, bias, J, B) :- b(L, J, B).
+value(after, L, I, J, W) :- w1(L, I, J, W).
+value(after, L, bias, J, B) :- b1(L, J, B).
+value(gradient, L, I, J, G) :- gw(L, I, J, G).
+value(gradient, L, bias, J, G) :- gb(L, J, G).
+:- table wmax(max), gmax(max).
+wmax(A) :- value(before, _, _, _, V), A is abs(V).
+wmax(A) :- value(after, _, _, _, V), A is abs(V).
+gmax(A) :- value(gradient, _, _, _, V), A is abs(V).
+scaled(K, L, I, J, S) :- value(K, L, I, J, V), K \== gradient, wmax(M), S is max(-1, min(1, V / M)).
+scaled(gradient, L, I, J, S) :- value(gradient, L, I, J, V), gmax(M), S is max(-1, min(1, V / M)).
+
+% ================================================================ the picture
+title("A step of gradient descent").
+subtitle("The network's weights before a step, their gradients (derived by pdl from the rules: :- gradient), and after it (part 2: neural_2_step.lp).").
+status(Tx) :- accuracy(K, N), loss(E), taken(S), Er is round(E * 10000) / 10000,
+    atomics_to_string(["step ", S, " · loss ", Er, " · ", K, " of ", N, " training points right · → a step · t: train · point at a weight"], Tx).
+kind(before, 0, "before the step: w, b").
+kind(gradient, 1, "the gradient: gw, gb (the step goes against it)").
+kind(after, 2, "after the step: w1, b1").
+region(K, -0.5, -3, 23.5, 12.5) :- kind(K, _, _).
+region_order(K, O) :- kind(K, O, _).
+hover(K) :- kind(K, _, _).
+cells(K, m(K), X, Y, S) :- scaled(K, L, I, J, S), place(L, I, J, X, Y).
+ramp(m(K), signed) :- kind(K, _, _).
+text(K, name(K), -0.5, -2.2, T) :- kind(K, _, T).
+style(name(K), tone, soft) :- kind(K, _, _).
+text(K, head(K, L), X, -0.6, T) :- kind(K, _, _), heading(L, X, T).
+text(K, bhead(K, L), X, -0.6, "b") :- kind(K, _, _), bias_column(L, X).
+style(head(K, L), tone, muted) :- kind(K, _, _), heading(L, _, _).
+style(head(K, L), size, 10) :- kind(K, _, _), heading(L, _, _).
+style(bhead(K, L), tone, muted) :- kind(K, _, _), bias_column(L, _).
+style(bhead(K, L), size, 10) :- kind(K, _, _), bias_column(L, _).
+% the weight pointed at, in all three
+add at(L, I, J) :- point(K, X, Y), kind(K, _, _), FX is floor(X), FY is floor(Y), place(L, I, J, FX, FY).
+del at(L, I, J) :- point(_, _, _), at(L, I, J).
+box(K, pointed, X, Y, X1, Y1) :- kind(K, _, _), at(L, I, J), place(L, I, J, X, Y), X1 is X + 1, Y1 is Y + 1.
+style(pointed, tone, hot).  style(pointed, width, 1.4).
+% its values
+panel(weight, "The weight pointed at", 1).
+span(weight, 1, 1, strong, Tx) :- at(L, I, J), I \== bias, atomics_to_string(["layer ", L, ": from unit ", I, " to unit ", J], Tx).
+span(weight, 1, 1, strong, Tx) :- at(L, bias, J), atomics_to_string(["layer ", L, ": the bias of unit ", J], Tx).
+span(weight, 1, 1, note, "point at a cell") :- \+ at(_, _, _).
+span(weight, O, 1, key, Name) :- at(L, I, J), kind(K, O0, _), O is O0 + 2, value(K, L, I, J, _), short(K, Name).
+span(weight, O, 2, strong, Tx) :- at(L, I, J), kind(K, O0, _), O is O0 + 2, value(K, L, I, J, V), Vr is round(V * 1000000) / 1000000,
+    atomics_to_string([Vr], Tx).
+short(before, "w"). short(gradient, "gradient"). short(after, "w1 = w - rate × gradient").
+% the loss, step by step
+region(loss, 0, 1.12, 4, -0.05) :- losses(_, _).
+region_order(loss, 3).  region_scale(loss, 0.6).
+:- table loss_top(max), last_step(max).
+loss_top(E) :- losses(_, E).
+last_step(N) :- losses(N, _).
+polyline(loss, curve, N, X, Y) :- losses(N, E), last_step(M), loss_top(T), X is 4 * N / max(100, M), Y is E / T.
+style(curve, tone, hi).  style(curve, width, 1.4).
+line(loss, axis, 0, 0, 4, 0) :- losses(_, _).
+style(axis, tone, dim).  style(axis, glow, false).
+text(loss, loss_label, 0, 1.1, T) :- last_step(N), losses(N, E), Er is round(E * 1000) / 1000, atomics_to_string(["loss ", Er, " · step ", N], T).
+style(loss_label, tone, soft).

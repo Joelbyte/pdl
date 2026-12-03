@@ -1,0 +1,121 @@
+% start.view - the page of 01_start.lp, as rules: the family tree its parent/2 facts make, and
+% what its rules derive about the person you touch - ancestors, descendants, siblings, cousins,
+% the generation. Everything shown is the program's answers, read as it is: edit a rule (or add
+% a parent), Run, and the picture follows - a wrong rule shows as a wrong mark.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: each person
+% on the row of the generation the program derives, the parent facts as plain brackets (down,
+% across, down), the names and what the rules say of each written beside the marks, clear of lines.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('01_start.lp').
+
+% ================================================================ the state
+:- state sel/1.         % the person touched
+add sel(X) :- clicked(node, X), person(X).
+del sel(_) :- clicked(node, _).
+
+% ================================================================ the tree
+person(X) :- parent(X, _).
+person(X) :- parent(_, X).
+:- table gen(_, min), deepest(max).
+gen(X, G) :- generation(X, G), person(X).
+deepest(G) :- gen(_, G).
+deepest(0) :- person(_).
+% each person on the row of its generation (the program's generation/2); none: a row above
+row(X, G) :- gen(X, G).
+row(X, -1) :- person(X), \+ gen(X, _).
+% the columns: each childless person a column of their own, in the order of a walk down the tree
+% (by the path of names from the top; one with two parents hangs under the first by name), a parent
+% over the middle of the columns below them (anyone the walk misses - a loop of parents - at the end)
+first_parent(X, P) :- parent(P, X), \+ earlier_parent(X, P).
+earlier_parent(X, P) :- parent(P, X), parent(Q, X), Q @< P.
+path_of(X, T, 0) :- person(X), \+ parent(_, X), atom_string(X, T).
+path_of(X, T, N) :- first_parent(X, P), path_of(P, T0, N0), N0 < 30, N is N0 + 1, atomics_to_string([T0, "/", X], T).
+walked(X) :- path_of(X, _, _).
+leaf(X) :- walked(X), \+ first_parent(_, X).
+:- table leaves(sum).
+leaves(N) :- leaf(_), N = 1.
+leaf_slot(X, I) :- leaf(X), path_of(X, T, _), aggregate_all(count, (leaf(Y), path_of(Y, U, _), U @< T), I).
+leaf_slot(X, I) :- person(X), \+ walked(X), leaves(N), aggregate_all(count, (person(Y), \+ walked(Y), Y @< X), K), I is N + K.
+leaf_slot(X, I) :- person(X), \+ walked(X), \+ leaf(_), aggregate_all(count, (person(Y), \+ walked(Y), Y @< X), I).
+under(X, Y) :- first_parent(Y, X).
+under(X, Z) :- under(X, Y), first_parent(Z, Y), walked(Z).
+:- table lo_leaf(_, min), hi_leaf(_, max), widest(max).
+lo_leaf(X, I) :- leaf_slot(X, I).
+lo_leaf(X, I) :- under(X, Y), leaf_slot(Y, I).
+hi_leaf(X, I) :- leaf_slot(X, I).
+hi_leaf(X, I) :- under(X, Y), leaf_slot(Y, I).
+at(X, PX, PY) :- row(X, G), lo_leaf(X, A), hi_leaf(X, B), PX is 1.5 * (A + B), PY is 1.5 * G.
+widest(X) :- at(_, X, _).
+region(tree, -3.4, -2.6, X1, Y1) :- widest(W), deepest(G), X1 is W + 3, Y1 is 1.5 * G + 1.
+region_order(tree, 0).
+node(tree, X, PX, PY) :- at(X, PX, PY).
+size(X, 1.2) :- person(X).
+% each name to the right of its mark, where no line runs; under it, what the rules say of them
+text(tree, name(X), PX, PY, X) :- at(X, X0, PY), PX is X0 + 0.32.
+style(name(X), tone, hot) :- sel(X).
+style(name(X), tone, hi) :- person(X), \+ sel(X), \+ dim(X).
+style(name(X), tone, dim) :- dim(X).
+style(name(X), size, 20) :- person(X).
+text(tree, says(X), PX, PY, T) :- at(X, X0, Y0), PX is X0 + 0.32, PY is Y0 + 0.42, sel(P),
+    aggregate_all(set(K), kin(P, X, K), L), L \== [], atomic_list_concat(L, ", ", T).
+style(says(X), tone, mid) :- person(X).
+style(says(X), size, 15) :- person(X).
+% the parent facts: a bracket each - down from the parent, along a bar over the child's row, down
+bracket(P, C, X0, Y0, X0, YB) :- parent(P, C), at(P, X0, Y0), at(C, _, Y1), YB is Y1 - 0.75.
+bracket(P, C, X0, YB, X1, YB) :- parent(P, C), at(P, X0, _), at(C, X1, Y1), YB is Y1 - 0.75, X0 =\= X1.
+bracket(P, C, X1, YB, X1, Y1) :- parent(P, C), at(C, X1, Y1), at(P, _, _), YB is Y1 - 0.75.
+line(tree, pe(P, C), X0, Y0, X1, Y1) :- bracket(P, C, X0, Y0, X1, Y1).
+style(pe(P, C), tone, dim) :- parent(P, C).
+text(tree, nogen, X, -2.1, "no generation derived:") :- row(_, -1), widest(W), X is W / 2.
+style(nogen, tone, hot).  style(nogen, anchor, middle).  style(nogen, size, 16).
+text(tree, g(G), -0.6, Y, T) :- deepest(M), between(0, M, G), Y is 1.5 * G, atomics_to_string(["generation ", G], T).
+style(g(G), tone, dim) :- deepest(M), between(0, M, G).
+style(g(G), size, 14) :- deepest(M), between(0, M, G).
+style(g(G), anchor, end) :- deepest(M), between(0, M, G).
+
+% what the program says about the person touched, as marks on the others
+kin(P, X, "ancestor") :- sel(P), ancestor(X, P).
+kin(P, X, "descendant") :- sel(P), ancestor(P, X).
+kin(P, X, "sibling") :- sel(P), sibling(P, X).
+kin(P, X, "cousin") :- sel(P), cousin(P, X).
+kin(P, P, "itself?") :- sel(P), ancestor(P, P).     % (what a wrong rule might say)
+kin(P, P, "itself?") :- sel(P), sibling(P, P).
+kin(P, P, "itself?") :- sel(P), cousin(P, P).
+cursor(P) :- sel(P).
+fill(X) :- sel(P), kin(P, X, _).
+dim(X) :- sel(P), person(X), X \== P, \+ kin(P, X, _).
+halo(X) :- sel(P), kin(P, X, "cousin").
+halo(X) :- sel(P), kin(P, X, "sibling").
+line(tree, lit, X0, Y0, X1, Y1) :- sel(P), parent(X, Y), line_of(P, X), line_of(P, Y), bracket(X, Y, X0, Y0, X1, Y1).
+style(lit, tone, hot).  style(lit, width, 2).
+line_of(P, P) :- sel(P).
+line_of(P, X) :- sel(P), ancestor(X, P).
+line_of(P, X) :- sel(P), ancestor(P, X).
+
+% ================================================================ the page
+title("A family tree").
+subtitle("01_start.lp: parent/2 facts, and rules for ancestors, siblings, cousins and generations. Touch a person: what the rules say about them.").
+status(T) :- aggregate_all(count, person(_), N), aggregate_all(count, parent(_, _), E), aggregate_all(count, ancestor(_, _), A),
+    atomics_to_string([N, " people · ", E, " parent facts · ", A, " ancestor pairs derived · touch a person"], T).
+panel(who, "Person", 1).
+span(who, 0, 1, note, "touch a person: their kin, as the rules derive them") :- \+ sel(_).
+span(who, 1, 1, big, P) :- sel(P).
+span(who, 2, 1, key, "generation") :- sel(_).
+span(who, 2, 2, plain, L) :- sel(P), aggregate_all(set(G), generation(P, G), L), L \== [].
+span(who, 2, 2, hot, "none derived") :- sel(P), \+ generation(P, _).
+rel_row(3, "ancestor(X, P)", "ancestor").
+rel_row(4, "ancestor(P, X)", "descendant").
+rel_row(5, "sibling(P, X)", "sibling").
+rel_row(6, "cousin(P, X)", "cousin").
+span(who, O, 1, key, Q) :- sel(_), rel_row(O, Q, _).
+span(who, O, 2, plain, L) :- sel(P), rel_row(O, _, K), aggregate_all(set(X), kin(P, X, K), L), L \== [].
+span(who, O, 2, note, "none") :- sel(P), rel_row(O, _, K), \+ kin(P, _, K).
+span(who, 9, 1, note, "the queries at the end of 01_start.lp ask the same: try ?- cousin(dan, X).") :- sel(_).
+panel(rows, "Derived", 2).
+count_of(1, "ancestor", N) :- aggregate_all(count, ancestor(_, _), N).
+count_of(2, "sibling", N) :- aggregate_all(count, sibling(_, _), N).
+count_of(3, "cousin", N) :- aggregate_all(count, cousin(_, _), N).
+count_of(4, "generation", N) :- aggregate_all(count, generation(_, _), N).
+span(rows, O, 1, key, R) :- count_of(O, R, _).
+span(rows, O, 2, plain, T) :- count_of(O, _, N), atomics_to_string([N, " rows"], T).

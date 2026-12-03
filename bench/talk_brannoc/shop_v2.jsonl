@@ -1,0 +1,43 @@
+{"text": "how much is the dried meat", "intent": "ask_price"}
+{"text": "how much for a waterskin", "intent": "ask_price"}
+{"text": "what does hardtack cost", "intent": "ask_price"}
+{"text": "price of the cheese", "intent": "ask_price"}
+{"text": "how much are sausages", "intent": "ask_price"}
+{"text": "how much for roast game", "intent": "ask_price"}
+{"text": "what do iron rations cost", "intent": "ask_price"}
+{"text": "how much is a wineskin", "intent": "ask_price"}
+{"text": "how much for an armour upgrade", "intent": "ask_price"}
+{"text": "what does the master's edge cost", "intent": "ask_price"}
+{"text": "how much is a strong potion", "intent": "ask_price"}
+{"text": "price of a strong healing draught", "intent": "ask_price"}
+{"text": "how much to improve my armour", "intent": "ask_price"}
+{"text": "how much for a better edge", "intent": "ask_price"}
+{"text": "i'll take two sausages", "intent": "buy"}
+{"text": "give me some hardtack", "intent": "buy"}
+{"text": "i want to buy food", "intent": "buy"}
+{"text": "one waterskin please", "intent": "buy"}
+{"text": "i'll buy the dried meat", "intent": "buy"}
+{"text": "sell me some cheese", "intent": "buy"}
+{"text": "two iron rations please", "intent": "buy"}
+{"text": "i'll take the armour upgrade", "intent": "buy"}
+{"text": "a strong potion please", "intent": "buy"}
+{"text": "i want the master's edge", "intent": "buy"}
+{"text": "upgrade my armour please", "intent": "buy"}
+{"text": "sharpen my blade, i'll pay", "intent": "buy"}
+{"text": "i'll have a strong healing draught", "intent": "buy"}
+{"text": "buy a wineskin", "intent": "buy"}
+{"text": "do you sell food", "intent": "ask_wares"}
+{"text": "what food do you have", "intent": "ask_wares"}
+{"text": "anything to eat for sale", "intent": "ask_wares"}
+{"text": "what's in the back room", "intent": "ask_wares"}
+{"text": "what special wares do you have", "intent": "ask_wares"}
+{"text": "do you have anything better", "intent": "ask_wares"}
+{"text": "show me your special stock", "intent": "ask_wares"}
+{"text": "what can friends buy", "intent": "ask_wares"}
+{"text": "make it 60 gold instead", "intent": "haggle"}
+{"text": "can i have gold instead of the spear", "intent": "haggle"}
+{"text": "i want coin, not armour", "intent": "haggle"}
+{"text": "100 gold for your brother", "intent": "haggle"}
+{"text": "fine, i'll take the plate", "intent": "accept"}
+{"text": "ok, the spear will do", "intent": "accept"}
+{"text": "deal, the spell is fine", "intent": "accept"}

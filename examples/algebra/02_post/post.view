@@ -1,0 +1,254 @@
+% post.view - the page of 02_post.lp, as rules: what it shows, and how it answers a touch.
+% pdl/view.py makes it a program (state, events), pdl/web/static/view.js draws the scene it
+% derives (that file lists the scene's relations). Nothing here computes anything about clones:
+% the program does; the view only says where and how its answers are shown.
+:- include('02_post.lp').
+
+% ================================================================ the state
+mode(incl).      % the construction shown: incl, chom, minion
+lens(none).      % what each clone shows more: none, type (its TCT type), a congruence condition
+farity(2).       % the function editor: its arity, the inputs where f is 1 (fbit/1)
+rarity(2).       % the relation editor: its arity, the tuples in it (rbit/1)
+% sel(C): the clone touched. prob(P): the problem whose complexity colours the clones.
+% ask_fun(I, N, Code), ask_rel(I, M, T): the questions, the program's own inputs.
+% fresh(Q): a question just asked (its answer is touched once the program has it).
+% warn(W): something said once, until the next touch.
+
+add mode(M) :- clicked(modes, M).
+del mode(_) :- clicked(modes, _).
+del prob(P) :- clicked(modes, M), \+ keeps_complexity(M, P).
+add lens(V) :- chose(lens, V).
+del lens(_) :- chose(lens, _).
+add prob(P) :- clicked(cx, P), P \== none.
+del prob(_) :- clicked(cx, _).
+add sel(C) :- clicked(node, C), C \== none.
+del sel(_) :- clicked(node, _).
+add sel(C) :- clicked(clone, C).
+del sel(_) :- clicked(clone, _).
+% the questions: a truth table, then ADD; the tuples of a relation, then ADD
+add farity(N) :- clicked(fun, arity(N)).
+del farity(_) :- clicked(fun, arity(_)).
+del fbit(_) :- clicked(fun, arity(_)).
+add fbit(X) :- clicked(fun, x(X)), \+ fbit(X).
+del fbit(X) :- clicked(fun, x(X)).
+add ask_fun(I, N, Code) :- clicked(fun, add), fun_next(I), farity(N), fcode(Code).
+del ask_fun(_, _, _) :- clicked(fun, clear).
+add fresh(fun) :- clicked(fun, add).
+add rarity(M) :- clicked(rel, arity(M)).
+del rarity(_) :- clicked(rel, arity(_)).
+del rbit(_) :- clicked(rel, arity(_)).
+add rbit(T) :- clicked(rel, x(T)), \+ rbit(T).
+del rbit(T) :- clicked(rel, x(T)).
+add ask_rel(I, M, T) :- clicked(rel, add), rel_next(I), rarity(M), rbit(T).
+del ask_rel(_, _, _) :- clicked(rel, clear).
+add fresh(rel) :- clicked(rel, add), rbit(_).
+add warn(empty) :- clicked(rel, add), \+ rbit(_).
+del warn(_) :- clicked(_, _).
+% an answer, once there: the clone it names is touched
+add sel(C) :- fresh(fun), generated(C).
+add sel(C) :- fresh(rel), pol(asked, C).
+del sel(_) :- fresh(fun), generated(_).
+del sel(_) :- fresh(rel), pol(asked, _).
+del fresh(_).
+
+fcode(C) :- farity(_), aggregate_all(sum(V), (fbit(X), V is 1 << X), C).
+fun_next(I) :- aggregate_all(count, ask_fun(_, _, _), N), I is N + 1.
+rel_next(I) :- aggregate_all(set(J), ask_rel(J, _, _), S), length(S, N), I is N + 1.
+
+% ================================================================ a few words
+theme(plato).    % (after a PLATO IV terminal: see pdl/web/static/view.html)
+title("POST'S LATTICE").
+subtitle("every clone of Boolean functions, computed by 02_post.lp - click one").
+here(C, R) :- mode(M), rep(M, C, R).                    % (where C is drawn now: its class's place)
+size_of(R, K) :- mode(M), shown(R), rep(M, R, R), aggregate_all(count, (shown(C), rep(M, C, R)), K).
+merged(R, K) :- mode(M), M \== incl, size_of(R, K), K > 1.
+counted(C, K, T) :- merged(C, K), name(C, N), atomics_to_string([N, "·", K], T).
+% bits(X, L, S): X's first L bits (bit 0 first)
+need(X, N) :- farity(N), T is (1 << N) - 1, between(0, T, X).
+need(X, M) :- rarity(M), T is (1 << M) - 1, between(0, T, X).
+need(C, L) :- ask_fun(_, N, C), L is 1 << N.
+need(T, M) :- ask_rel(_, M, T).
+bstr(X, L, 0, "") :- need(X, L).
+bstr(X, L, K, S) :- bstr(X, L, K0, S0), K0 < L, K is K0 + 1, B is (X >> K0) /\ 1, number_string(B, D), string_concat(S0, D, S).
+bits(X, L, S) :- bstr(X, L, L, S).
+% the constructions in order, each coarser than the one before
+depth(K, 0) :- construction(K, _, _, _), \+ finer(_, K).
+depth(K, D) :- finer(J, K), depth(J, D0), D is D0 + 1.
+% how a complexity class looks: easy classes round and warm, harder ones sharper and redder
+look(trivial, "#9c7440", ring).    look(aczero, "#f0d39a", dot).    look(logspace, "#c3ea72", hexagon).
+look(nl, "#62e3c9", triangle).     look(parityl, "#c8a9ff", diamond).
+look(ptime_c, plasma, circle).     look(ptime, plasma, circle).       look(fp, plasma, circle).
+look(np, "#ff6f7d", square).       look(conp, "#ff9fb0", square_open). look(sharpp, "#ff6f7d", square).
+look(sigma2, "#ff4d6a", star).     look(pspace, "#ff3355", octagon).
+porder(sat, 1). porder(count, 2). porder(qbf, 3). porder(surj, 4). porder(pabd, 5). porder(symabd, 6).
+
+% ================================================================ the panel
+node(C, X, Y) :- mode(incl), shown(C), at(C, X, Y).
+layer(R, Y, H) :- mode(M), M \== incl, shown(R), rep(M, R, R), qlevel(M, R, Y), at(R, H, _).
+with(C, R) :- mode(M), M \== incl, shown(C), rep(M, C, R), C \== R.
+hide(C) :- with(C, _).
+label(C, T) :- shown(C), name(C, T), \+ merged(C, _).
+label(C, T) :- counted(C, _, T).
+halo(R) :- merged(R, _).
+flash(R) :- merged(R, _).
+size(C, S) :- shown(C), scale(C, S).
+dot(C) :- lens(none), shown(C), \+ cprop(C, _).                          % (BF: every function)
+fill(C) :- lens(V), shown(C), satisfies(C, V).
+dim(C) :- lens(V), V \== none, V \== type, shown(C), \+ satisfies(C, V).
+mark(C, T) :- lens(type), shown(C), tct(C, T).
+shape(C, S) :- prob(P), shown(C), here(C, R), complexity(P, R, X), look(X, _, S).
+color(C, Col) :- prob(P), shown(C), here(C, R), complexity(P, R, X), look(X, Col, _).
+cursor(R) :- sel(C), here(C, R).
+pulse(R) :- generated(C), here(C, R).
+frame(R) :- pol(asked, C), here(C, R).
+edge(A, B) :- mode(M), qcover(M, A, B).
+edge_style(A, B, dotted) :- mode(M), qendless(M, A, B).
+edge_mark(A, B, "⋮") :- mode(M), qendless(M, A, B).
+edge_style(A, B, lit) :- mode(M), qcover(M, A, B), sel(C), here(C, A).
+edge_style(A, B, lit) :- mode(M), qcover(M, A, B), sel(C), here(C, B).
+
+status(T) :- mode(incl), aggregate_all(count, shown(_), N), lens_text(L),
+    atomics_to_string([N, " CLONES DRAWN · ⋮ INFINITELY MANY MORE", L], T).
+status(T) :- mode(M), M \== incl, construction(M, _, Rel, _), string_upper(Rel, U), lens_text(L),
+    aggregate_all(count, shown(_), N), aggregate_all(count, size_of(_, _), K),
+    atomics_to_string([N, " CLONES → ", K, " CLASSES UP TO ", U, L], T).
+lens_text("") :- lens(none).
+lens_text(" · THE TYPE OF EACH ({0,1}; C): 1 UNARY 2 AFFINE 3 BOOLEAN 4 LATTICE 5 SEMILATTICE") :- lens(type).
+lens_text(T) :- lens(V), variety(V, _, D), string_upper(D, U), atomics_to_string([" · LIT: ", U], T).
+
+% ================================================================ the header: constructions, the lens
+panel(modes, "", 0).  bar(modes).
+button(modes, 1, D, M, U) :- construction(M, _, Rel, _), depth(M, D), string_upper(Rel, U).
+button_note(modes, M, Maps) :- construction(M, Maps, _, _).
+tip(modes, M, T) :- construction(M, _, _, T).
+on(modes, M) :- mode(M).
+panel(lens, "SHOW", 1).  bar(lens).
+option(lens, 1, none, "—").
+option(lens, 1, type, "TCT TYPE").
+option(lens, 1, V, U) :- variety(V, S, _), string_upper(S, U).
+on(lens, V) :- lens(V).
+
+% ================================================================ complexity
+panel(cx, "COMPLEXITY", 1).
+button(cx, 1, 0, none, "NONE").
+button(cx, 1, O, P, N) :- problem(P, N, _, _), porder(P, O).
+on(cx, none) :- \+ prob(_).
+on(cx, P) :- prob(P).
+off(cx, P) :- problem(P, _, _, _), mode(M), \+ keeps_complexity(M, P).
+tip(cx, P, W) :- problem(P, _, W, _), mode(M), keeps_complexity(M, P).
+tip(cx, P, T) :- problem(P, _, _, _), mode(M), \+ keeps_complexity(M, P), construction(M, _, Rel, _),
+    atomics_to_string(["not kept by ", Rel, ": classes there can hold problems of different complexity"], T).
+span(cx, 2, 1, note, "choose a problem: each clone C coloured by the complexity of the problem over a finite Γ with Pol(Γ) = C") :- \+ prob(_).
+span(cx, 2, 1, strong, N) :- prob(P), problem(P, N, _, _).
+span(cx, 2, 2, key, W) :- prob(P), problem(P, _, W, _).
+span(cx, l(99, z), 1, note, Src) :- prob(P), problem(P, _, _, Src).
+legend(X, K) :- prob(P), complexity(P, _, X), aggregate_all(count, (size_of(R, _), complexity(P, R, X)), K), K > 0.
+icon(cx, l(H, X), 1, S, Col) :- legend(X, _), cclass(X, _, H), look(X, Col, S).
+span(cx, l(H, X), 2, plain, N) :- legend(X, _), cclass(X, N, H).
+span(cx, l(H, X), 3, key, T) :- legend(X, K), cclass(X, _, H), atomics_to_string([" · ", K], T).
+
+% ================================================================ the clone touched
+panel(clone, "CLONE", 2).
+span(clone, 0, 1, note, "touch a clone on the panel") :- \+ sel(_).
+span(clone, 1, 1, big, N) :- sel(C), name(C, N).
+span(clone, 2, 1, key, "base") :- sel(_).
+span(clone, 2, 2, plain, T) :- sel(C), findall(F, (base(C, B), fn(B, _, F)), Fs), atomic_list_concat(Fs, ", ", J),
+    atomics_to_string(["[", J, "]"], T).
+span(clone, 3, 1, key, "co-clone") :- sel(_).
+span(clone, 3, 2, plain, T) :- sel(C), coname(C, N), findall(R, (rbase(C, Q), rel(Q, _, R)), Rs), atomic_list_concat(Rs, ", ", J),
+    atomics_to_string([N, " = ⟨", J, "⟩"], T).
+span(clone, 4, 1, key, "properties") :- sel(_).
+tag(clone, 5, P, T, on) :- sel(C), prop(P, T), cprop(C, P).
+tag(clone, 5, P, T, off) :- sel(C), prop(P, T), \+ cprop(C, P).
+tag(clone, 5, sep(K), T, on) :- sel(C), deg(C, K, D), atomics_to_string([K, "-separating: ", D], T).
+tip(clone, P, T) :- sel(_), prop(P, T).
+span(clone, 6, 1, key, "identities") :- sel(_).
+tag(clone, 7, W, T, on) :- sel(C), spaced(W, T), holds(W, C).
+tag(clone, 7, W, T, off) :- sel(C), spaced(W, T), \+ holds(W, C).
+tip(clone, W, T) :- sel(_), cond(W, full, T).
+tip(clone, W, T) :- sel(_), cond(W, h1, D), atomics_to_string([D, " (height 1)"], T).
+sep(C, 0, D) :- cdeg0(C, D).
+sep(C, 1, D) :- cdeg1(C, D).
+deg(C, K, "∞") :- sel(C), sep(C, K, D), D >= 99.
+deg(C, K, D) :- sel(C), sep(C, K, D), D < 99.
+spaced(W, T) :- cond(W, _, _), atomic_list_concat(Ps, "_", W), atomic_list_concat(Ps, " ", T).   % (quasi_majority: quasi majority)
+% congruences: the type of 0 ≺ 1 (and the polynomials that decide it), the variety's conditions
+span(clone, 8, 1, key, "congruences") :- sel(_).
+span(clone, 8, 2, plain, T) :- sel(C), name(C, N), atomics_to_string(["A = ({0,1}; ", N, ") is simple: Con A = {0, 1}"], T).
+span(clone, 9, 1, plain, "type of 0 ≺ 1:") :- sel(_).
+span(clone, 9, 2, strong, T) :- sel(C), tct(C, K), tct_name(K, N), atomics_to_string([K, " ", N], T).
+span(clone, 9, 3, key, T) :- sel(C), polys(C, P), name(P, N), atomics_to_string(["(its polynomials: ", N, ")"], T).
+span(clone, 10, 1, key, "the variety HSP(A)") :- sel(_).
+tag(clone, 11, V, T, on) :- sel(C), condition(C, V, T), satisfies(C, V).
+tag(clone, 11, V, T, off) :- sel(C), condition(C, V, T), \+ satisfies(C, V).
+tip(clone, V, T) :- sel(_), variety(V, _, T).
+condition(C, npermutable, T) :- measure(C, npermutable, M), atomics_to_string([M, "-permutable"], T).
+condition(C, cd, T) :- measure(C, cd, M), variety(cd, D, _), atomics_to_string([D, " (Jónsson n = ", M, ")"], T).
+condition(C, V, T) :- clone(C), variety(V, T, _), \+ measure(C, V, _).
+span(clone, 12, 1, plain, T) :- sel(C), tct(C, K), findall(Y, may_type(C, Y), Ys), atomic_list_concat(Ys, ", ", J),
+    atomics_to_string(["typ{HSP(A)} ∋ ", K, ", ⊆ {", J, "}"], T).
+% complexity: each problem over Γ with Pol(Γ) = this clone
+span(clone, 13, 1, key, T) :- sel(C), name(C, N), atomics_to_string(["complexity, Γ with Pol(Γ) = ", N], T).
+icon(clone, c(O), 1, S, Col) :- sel(C), porder(P, O), complexity(P, C, X), look(X, Col, S).
+span(clone, c(O), 2, strong, N) :- sel(_), porder(P, O), problem(P, N, _, _).
+span(clone, c(O), 3, plain, N) :- sel(C), porder(P, O), complexity(P, C, X), cclass(X, N, _).
+span(clone, c(9), 1, note, "(a limit: the Pol of no finite Γ - the class is for infinite Γ)") :- sel(C), family(C, _).
+% its neighbours, in the construction's order; its class
+span(clone, n(1), 1, key, "below") :- sel(_).
+link(clone, n(1), D, D, N) :- sel(C), here(C, R), mode(M), qcover(M, D, R), name(D, N).
+span(clone, n(1), z, key, "-") :- sel(C), here(C, R), mode(M), \+ qcover(M, _, R).
+span(clone, n(2), 1, key, "above") :- sel(_).
+link(clone, n(2), D, D, N) :- sel(C), here(C, R), mode(M), qcover(M, R, D), name(D, N).
+span(clone, n(2), z, key, "-") :- sel(C), here(C, R), mode(M), \+ qcover(M, R, _).
+span(clone, n(3), 1, key, T) :- sel(C), here(C, R), merged(R, K), mode(M), construction(M, _, Rel, _),
+    atomics_to_string(["up to ", Rel, ": ", K, " clones"], T).
+link(clone, n(4), D, D, N) :- sel(C), here(C, R), merged(R, _), shown(D), here(D, R), name(D, N).
+span(clone, n(5), 1, key, "by:") :- sel(C), here(C, R), merged(R, _).
+span(clone, n(5), 2, key, L) :- sel(C), here(C, R), merged(R, _), mode(M),
+    aggregate_all(set(W), (collapse(M, A, B, W), here(A, R), here(B, R)), L).
+
+% ================================================================ the collapses of a construction
+panel(why, "COLLAPSES", 3) :- mode(M), M \== incl.
+reason(W) :- mode(M), collapse(M, _, _, W).
+span(why, r(W, 1), 1, hot, U) :- reason(W), string_upper(W, U).
+span(why, r(W, 1), 2, key, T) :- reason(W), why(W, T).
+span(why, r(W, 2), 1, plain, join(" · ", L)) :- reason(W), mode(M),
+    findall(T, (collapse(M, A, B, W), shown(A), shown(B), \+ twice(W, A, B), name(A, NA), name(B, NB),
+                atomics_to_string([NA, "≡", NB], T)), L).
+twice(dual, A, B) :- collapse(_, A, B, dual), A @> B.
+
+% ================================================================ questions: functions -> clone
+panel(fun, "FUNCTIONS → CLONE", 4).
+span(fun, 1, 1, note, "a truth table (x y z: the argument bits); the smallest clone containing them all").
+span(fun, 2, 0, key, "ARITY").
+button(fun, 2, N, arity(N), N) :- between(1, 3, N).
+on(fun, arity(N)) :- farity(N).
+cell(fun, 3, X, x(X), Top, V) :- farity(N), need(X, N), X < 1 << N, bits(X, N, Top), fval(X, V).
+on(fun, x(X)) :- fbit(X).
+fval(X, "1") :- fbit(X).
+fval(X, "0") :- farity(N), need(X, N), \+ fbit(X).
+button(fun, 4, 1, add, "ADD").  button(fun, 4, 2, clear, "CLEAR").
+tag(fun, 5, I, T, on) :- ask_fun(I, N, C), L is 1 << N, bits(C, L, B), atomics_to_string(["f", I, "/", N, ": ", B], T).
+tip(fun, I, "truth table, input 0 first") :- ask_fun(I, _, _).
+span(fun, 6, 1, plain, "they generate") :- generated(_).
+span(fun, 6, 2, strong, N) :- generated(C), name(C, N).
+span(fun, 6, 3, note, "(beyond the drawn part of its chain)") :- generated(C), \+ shown(C).
+
+% ================================================================ questions: relations -> co-clone
+panel(rel, "RELATIONS → CO-CLONE", 5).
+span(rel, 1, 1, note, "the tuples of a relation; the co-clone they generate, Inv(Pol(Γ))").
+span(rel, 2, 0, key, "ARITY").
+button(rel, 2, M, arity(M), M) :- between(1, 3, M).
+on(rel, arity(M)) :- rarity(M).
+cell(rel, 3, T, x(T), Top, V) :- rarity(M), need(T, M), T < 1 << M, bits(T, M, Top), rval(T, V).
+on(rel, x(T)) :- rbit(T).
+rval(T, "∈") :- rbit(T).
+rval(T, "·") :- rarity(M), need(T, M), \+ rbit(T).
+button(rel, 4, 1, add, "ADD").  button(rel, 4, 2, clear, "CLEAR").
+tag(rel, 5, I, T, on) :- ask_rel(I, M, _), findall(B, (ask_rel(I, M, X), bits(X, M, B)), Bs), atomic_list_concat(Bs, " ", J),
+    atomics_to_string(["R", I, "/", M, ": {", J, "}"], T).
+span(rel, 6, 1, plain, "they generate") :- pol(asked, _).
+span(rel, 6, 2, strong, N) :- pol(asked, C), coname(C, N).
+span(rel, 6, 3, plain, T) :- pol(asked, C), name(C, N), atomics_to_string(["= Inv(", N, "): Pol(Γ) ="], T).
+span(rel, 6, 4, strong, N) :- pol(asked, C), name(C, N).
+span(rel, 6, 1, note, "an empty relation: choose some tuples") :- warn(empty).

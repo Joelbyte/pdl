@@ -1,0 +1,155 @@
+% 16_tables.view - the page of 16_tables.lp, as rules: weighted tables, a semiring value per
+% assignment of a finite-domain variable. The knapsack's table best(I, W, V) is drawn as a grid
+% - a row for each prefix of the items, a column for each total weight W (0..10), each cell the
+% best value (the view probes the stored table one weight at a time) - or, switched, the
+% counting table ways(I, W, N). Click a cell: the items of its best packing, traced back through
+% the table, lit and packed into the knapsack's strip. The items and the coins are the view's
+% state (parameters): change a weight or a value, toggle a coin, and the tables are solved again.
+% Below, fewest(A, K): the fewest coins for each amount, through the cycle of (min, +).
+% Drawn in PLATO's orange, in shades (docs/plato.md): a table's values are a graded heat map
+% under the numbers, which one bit's dither would blur; the packed items and the coins' bars are
+% outlines with a faint tint, words in the theme's tones. (The theme alone, theme(plato), not the
+% kit: the page needs no figures, and the kit's board brings negative numbers, which a program
+% with weighted sums takes none of.)
+:- include('16_tables.lp').
+theme(plato).          % (PLATO's orange in shades: the heat map keeps its grades)
+
+% ================================================================ the state
+:- state item/3.
+:- state coin/1.
+table_shown(best).     % best, ways
+:- state sel/2.        % the cell clicked: (I, W)
+
+add table_shown(T) :- clicked(tabs, T).
+del table_shown(_) :- clicked(tabs, _).
+pointer(grid).
+add sel(I, W) :- down(grid, X, Y), W is floor(X), I is floor(Y), wt(W), row(I).
+del sel(_, _) :- down(grid, _, _).
+del sel(_, _) :- clicked(items, _).
+new_item(I, W1, V) :- clicked(items, wdown(I)), item(I, W, V), W > 1, W1 is W - 1.
+new_item(I, W1, V) :- clicked(items, wup(I)), item(I, W, V), W < 10, W1 is W + 1.
+new_item(I, W, V1) :- clicked(items, vdown(I)), item(I, W, V), V > 1, V1 is V - 1.
+new_item(I, W, V1) :- clicked(items, vup(I)), item(I, W, V), V < 20, V1 is V + 1.
+add item(I, W, V) :- new_item(I, W, V).
+del item(I, W, V) :- new_item(I, _, _), item(I, W, V).
+add coin(C) :- clicked(coins, C), \+ coin(C).
+del coin(C) :- clicked(coins, C), coin(C).
+
+% ================================================================ the tables, probed a weight at a time
+wt(W) :- between(0, 10, W).
+row(0).
+row(I) :- item(I, _, _).
+bv(I, W0, max(V)) :- wt(W0), best(I ; W, V), W = W0.
+wv(I, W0, sum(N)) :- wt(W0), ways(I ; W, N), W = W0.
+fw(A0, min(K)) :- wt(A0), fewest(; A, K), A = A0.
+:- table most_ways(max).
+most_ways(N) :- wv(_, _, N).
+% the best packing of a cell, back through the table: item I left out if the row above has the
+% same value at the same weight, else taken
+start(I, W) :- sel(I, W), bv(I, W, _).
+start(4, W) :- \+ sel(_, _), opt(V), aggregate_all(min(X), bv(4, X, V), W).
+tb(I, W) :- start(I, W).
+tb(I0, W) :- tb(I, W), I > 0, bv(I, W, V), I0 is I - 1, bv(I0, W, V).
+tb(I0, W0) :- taken(I, W0), I0 is I - 1.
+taken(I, W0) :- tb(I, W), I > 0, bv(I, W, V), I0 is I - 1, \+ bv(I0, W, V), item(I, WI, VI), W0 is W - WI, V0 is V - VI, bv(I0, W0, V0).
+packed(I) :- taken(I, _).
+
+% ================================================================ the grid: W across, I down
+region(grid, -2.7, -1.35, 11.2, 5.3).
+region_order(grid, 0).
+cells(grid, tab, W, I, F) :- table_shown(best), bv(I, W, V), opt(M), F is 0.1 + 0.52 * V / max(M, 1).   % (to orange, not white: the numbers read on it)
+cells(grid, tab, W, I, F) :- table_shown(ways), wv(I, W, N), most_ways(M), F is 0.1 + 0.52 * N / max(M, 1).
+ramp(tab, heat).
+text(grid, c(I, W), X, Y, V) :- table_shown(best), bv(I, W, V), X is W + 0.5, Y is I + 0.5.
+text(grid, c(I, W), X, Y, N) :- table_shown(ways), wv(I, W, N), X is W + 0.5, Y is I + 0.5.
+style(c(I, W), anchor, middle) :- row(I), wt(W).
+style(c(I, W), size, 13) :- row(I), wt(W).
+style(c(I, W), tone, hot) :- row(I), wt(W).
+text(grid, wl(W), X, -0.45, W) :- wt(W), X is W + 0.5.
+style(wl(W), anchor, middle) :- wt(W).
+style(wl(W), size, 13) :- wt(W).
+style(wl(W), tone, mid) :- wt(W).
+text(grid, il(I), -0.2, Y, T) :- row(I), I > 0, Y is I + 0.5, atomics_to_string(["items 1..", I], T).
+text(grid, il(0), -0.2, 0.5, "none").
+style(il(I), anchor, end) :- row(I).
+style(il(I), tone, mid) :- row(I).
+style(il(I), size, 13) :- row(I).
+text(grid, gtitle, -2.5, -1.05, T) :- table_shown(best), atomics_to_string(["best(I, W, V): the best value of items 1..I weighing W"], T).
+text(grid, gtitle, -2.5, -1.05, "ways(I, W, N): the subsets of items 1..I weighing W") :- table_shown(ways).
+style(gtitle, tone, hi).  style(gtitle, size, 13).
+box(grid, trace, X0, Y0, X1, Y1) :- table_shown(best), tb(I, W), X0 is W + 0.06, Y0 is I + 0.06, X1 is W + 0.94, Y1 is I + 0.94.
+style(trace, tone, hot).  style(trace, width, 1.3).
+
+% ================================================================ the knapsack: the packed items along its capacity
+region(sack, -0.4, -0.9, 10.4, 1.3).
+region_order(sack, 1).
+region_scale(sack, 0.7).
+box(sack, cap, 0, 0, 10, 1).
+style(cap, tone, dim).
+offset(I, X) :- packed(I), aggregate_all(sum(W), (packed(J), J < I, item(J, W, _)), X).
+box(sack, it(I), X0, 0.1, X1, 0.9) :- offset(I, X), item(I, W, _), X0 is X + 0.05, X1 is X + W - 0.05.
+style(it(I), tone, line) :- item(I, _, _).
+style(it(I), fill, line) :- item(I, _, _).
+style(it(I), fill_alpha, 0.18) :- item(I, _, _).
+% (each item's words inside its box: shorter as the box is narrower)
+text(sack, pk(I), X, 0.5, T) :- offset(I, X0), item(I, W, V), X is X0 + W / 2, pk_text(I, W, V, T).
+pk_text(I, W, V, T) :- item(I, W, V), W >= 3, atomics_to_string([I, ": ", W, " kg, ", V], T).
+pk_text(I, 2, V, T) :- item(I, 2, V), atomics_to_string([I, ": 2, ", V], T).
+pk_text(I, 1, V, T) :- item(I, 1, V), atomics_to_string([I], T).
+style(pk(I), anchor, middle) :- item(I, _, _).
+style(pk(I), size, 14) :- item(I, _, _).
+style(pk(I), tone, hi) :- item(I, _, _).
+text(sack, stitle, 0, -0.5, T) :- start(I, W), bv(I, W, V), atomics_to_string(["packed: best(", I, ", ", W, ", ", V, ")"], T).
+style(stitle, tone, hi).  style(stitle, size, 16).
+
+% ================================================================ the fewest coins: a bar for each amount
+region(coins, -0.6, 4.8, 11.2, -1.2).
+region_order(coins, 2).
+region_scale(coins, 0.7).
+% (bars to scale, lower when a coin set needs many coins: the chart keeps under its title)
+:- table most_coins(max).
+most_coins(K) :- fw(_, K).
+bar_k(H) :- most_coins(M), H is min(1.0, 3.4 / max(M, 1)).
+box(coins, bar(A), X0, 0, X1, Y) :- fw(A, K), K > 0, bar_k(H), X0 is A + 0.15, X1 is A + 0.85, Y is K * H.
+style(bar(A), tone, line) :- wt(A).
+style(bar(A), fill, line) :- wt(A).
+style(bar(A), fill_alpha, 0.25) :- wt(A).
+text(coins, k(A), X, Y, K) :- fw(A, K), bar_k(H), X is A + 0.5, Y is K * H + 0.4.
+text(coins, none(A), X, 0.35, "-") :- wt(A), \+ fw(A, _), X is A + 0.5.
+text(coins, al(A), X, -0.6, A) :- wt(A), X is A + 0.5.
+style(k(A), anchor, middle) :- wt(A).
+style(k(A), size, 16) :- wt(A).
+style(k(A), tone, hi) :- wt(A).
+style(none(A), size, 16) :- wt(A).
+style(al(A), size, 16) :- wt(A).
+style(none(A), anchor, middle) :- wt(A).
+style(none(A), tone, dim) :- wt(A).
+style(al(A), anchor, middle) :- wt(A).
+style(al(A), tone, mid) :- wt(A).
+text(coins, ctitle, 0, 4.4, T) :- findall(C, coin(C), L), atomic_list_concat(L, ", ", J), atomics_to_string(["fewest(A, K): fewest coins of ", J, " (-: none)"], T).
+style(ctitle, tone, hi).  style(ctitle, size, 16).
+
+% ================================================================ the panels
+title("Weighted tables").
+subtitle("a finite-domain table carries a value per assignment: the knapsack (max, +), counting subsets (sum), fewest coins (min, +).").
+status(T) :- opt(V), atomics_to_string(["opt(", V, "): the best value in capacity 10 · click a cell: its packing · change the items, toggle coins"], T).
+
+panel(tabs, "", 1).  bar(tabs).
+button(tabs, 1, 1, best, "best (max, +)").
+button(tabs, 1, 2, ways, "ways (sum)").
+on(tabs, T) :- table_shown(T).
+
+panel(items, "Items", 2).
+span(items, I, 1, key, T) :- item(I, _, _), atomics_to_string(["item ", I], T).
+button(items, I, 2, wdown(I), "−") :- item(I, _, _).
+span(items, I, 3, plain, T) :- item(I, W, _), atomics_to_string([W, " kg"], T).
+button(items, I, 4, wup(I), "+") :- item(I, _, _).
+button(items, I, 5, vdown(I), "−") :- item(I, _, _).
+span(items, I, 6, plain, T) :- item(I, _, V), atomics_to_string(["value ", V], T).
+button(items, I, 7, vup(I), "+") :- item(I, _, _).
+span(items, 9, 1, note, "best(I, W, V) :- item(I, WI, VI), I0 is I - 1, best(I0, W0, V0), W is W0 + WI, V is V0 + VI.").
+
+panel(coins, "Coins", 3).
+button(coins, 1, C, C, C) :- between(1, 7, C).
+on(coins, C) :- coin(C).
+span(coins, 2, 1, note, "fewest(A, K) :- fewest(A0, K0), coin(C), A is A0 + C, K is K0 + 1.").

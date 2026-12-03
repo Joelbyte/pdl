@@ -1,0 +1,258 @@
+% 12_symbolic.view - the page of 12_symbolic.lp, as rules: symbolic differentiation, drawn as
+% three trees side by side - f, its derivative as d/3's rules build it, and that derivative
+% simplified by the lesson's simplifier. Choose an f: the trees are redrawn, and in the middle one
+% the places where the simplifier acts (a sum with 0, a product with 0 or 1) are framed. Click a
+% node of any tree: its subterm, and in f the rule of d/3 that differentiates it.
+%
+% The page cannot include the program: d/3 builds new terms, so it is answered only on demand
+% (a call d(E, x, D) with E given), and a view is evaluated bottom-up. So the page restates d/3
+% the way the program's own simplifier works: bottom-up over the subterms of the one term it
+% is given (sub/1, s/2 in the program). The rules are the program's, clause for clause, each
+% guarded by fsub/1; tests/test_views_tour.py checks that they give the program's answers.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: the trees
+% in characters and lines, as PLATO drew them; no points.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+
+% ================================================================ the state
+expr(e1).              % the f chosen
+:- state pick/2.       % the node clicked: its tree, its place
+
+add expr(E) :- clicked(fs, E), ex(E, _, _).
+del expr(_) :- clicked(fs, E), ex(E, _, _).
+del pick(_, _) :- clicked(fs, _).
+add pick(R, I) :- down(R, X, Y), near(R, X, Y, I).
+del pick(_, _) :- down(_, _, _).
+
+% ================================================================ the expressions offered
+% ex(Id, F, Text): the first two are the program's own queries
+ex(e1, plus(pow(x, 3), times(2, x)), "x^3 + 2·x").
+ex(e2, exp(times(x, x)), "exp(x·x)").
+ex(e3, ln(plus(pow(x, 2), 1)), "ln(x^2 + 1)").
+ex(e4, times(x, exp(x)), "x·exp(x)").
+ex(e5, pow(plus(x, 1), 3), "(x + 1)^3").
+ex(e6, times(x, ln(x)), "x·ln(x)").
+f(F) :- expr(E), ex(E, F, _).
+
+% ================================================================ d/3, bottom-up over f's subterms
+fsub(T) :- f(T).
+fsub(A) :- fsub(plus(A, _)).
+fsub(B) :- fsub(plus(_, B)).
+fsub(A) :- fsub(times(A, _)).
+fsub(B) :- fsub(times(_, B)).
+fsub(A) :- fsub(pow(A, _)).
+fsub(A) :- fsub(exp(A)).
+fsub(A) :- fsub(ln(A)).
+% dd(E, D): d(E, x, D), for E a subterm of f (the program's seven clauses, in its order)
+dd(T, plus(DU, DV)) :- fsub(T), T = plus(U, V), dd(U, DU), dd(V, DV).
+dd(T, plus(times(DU, V), times(U, DV))) :- fsub(T), T = times(U, V), dd(U, DU), dd(V, DV).
+dd(T, times(times(N, pow(U, N1)), DU)) :- fsub(T), T = pow(U, N), integer(N), N > 0, N1 is N - 1, dd(U, DU).
+dd(T, times(exp(U), DU)) :- fsub(T), T = exp(U), dd(U, DU).
+dd(T, times(inv(U), DU)) :- fsub(T), T = ln(U), dd(U, DU).
+dd(x, 1) :- fsub(x).
+dd(C, 0) :- fsub(C), atomic(C), C \= x.
+rule_of(T, "d(plus(U, V), X, plus(DU, DV))") :- fsub(T), T = plus(_, _).
+rule_of(T, "d(times(U, V), X, plus(times(DU, V), times(U, DV)))") :- fsub(T), T = times(_, _).
+rule_of(T, "d(pow(U, N), X, times(times(N, pow(U, N1)), DU))") :- fsub(T), T = pow(_, _).
+rule_of(T, "d(exp(U), X, times(exp(U), DU))") :- fsub(T), T = exp(_).
+rule_of(T, "d(ln(U), X, times(inv(U), DU))") :- fsub(T), T = ln(_).
+rule_of(x, "d(X, X, 1) :- atom(X).") :- fsub(x).
+rule_of(C, "d(C, X, 0) :- atomic(C), C \\= X.") :- fsub(C), atomic(C), C \= x.
+df(D) :- f(F), dd(F, D).
+
+% ================================================================ the simplifier, over f′'s subterms
+% the program's s/2, sp/3, st/3 and val/1 as written, with sub/1 over the derivative; the page adds
+% clauses for the functors d/3 makes that the lesson's simplifier does not take apart (pow, exp,
+% ln, inv: their arguments simplified; x^1 is x, x^0 is 1)
+sub(T) :- df(T).
+sub(A) :- sub(plus(A, _)).
+sub(B) :- sub(plus(_, B)).
+sub(A) :- sub(times(A, _)).
+sub(B) :- sub(times(_, B)).
+sub(A) :- sub(pow(A, _)).
+sub(A) :- sub(exp(A)).
+sub(A) :- sub(ln(A)).
+sub(A) :- sub(inv(A)).
+s(T, T) :- sub(T), atomic(T).
+s(T, S) :- sub(T), T = plus(A, B), s(A, SA), s(B, SB), sp(SA, SB, S).
+s(T, S) :- sub(T), T = times(A, B), s(A, SA), s(B, SB), st(SA, SB, S).
+sp(0, B, B) :- val(B).
+sp(A, 0, A) :- val(A), A \= 0.
+sp(A, B, plus(A, B)) :- val(A), val(B), A \= 0, B \= 0.
+st(0, B, 0) :- val(B).
+st(A, 0, 0) :- val(A), A \= 0.
+st(1, B, B) :- val(B), B \= 0.
+st(A, 1, A) :- val(A), A \= 0, A \= 1.
+st(A, B, times(A, B)) :- val(A), val(B), A \= 0, A \= 1, B \= 0, B \= 1.
+val(V) :- s(_, V).
+val(T) :- sub(T), atomic(T).
+% (the page's: pow, exp, ln, inv)
+s(T, S) :- sub(T), T = pow(A, N), s(A, SA), spw(SA, N, S).
+s(T, exp(SA)) :- sub(T), T = exp(A), s(A, SA).
+s(T, ln(SA)) :- sub(T), T = ln(A), s(A, SA).
+s(T, inv(SA)) :- sub(T), T = inv(A), s(A, SA).
+expo(N) :- sub(pow(_, N)).
+spw(A, 0, 1) :- val(A), expo(0).
+spw(A, 1, A) :- val(A), expo(1).
+spw(A, N, pow(A, N)) :- val(A), expo(N), N > 1.
+sf(S) :- df(D), s(D, S).
+
+% ================================================================ terms as text, as one writes them
+% (a product's and a power's operands in brackets when they are sums; 1/(...) around a compound)
+shown(T) :- f(T).
+shown(T) :- df(T).
+shown(T) :- sf(T).
+psub(T) :- shown(T).
+psub(A) :- psub(plus(A, _)).
+psub(B) :- psub(plus(_, B)).
+psub(A) :- psub(times(A, _)).
+psub(B) :- psub(times(_, B)).
+psub(A) :- psub(pow(A, _)).
+psub(A) :- psub(exp(A)).
+psub(A) :- psub(ln(A)).
+psub(A) :- psub(inv(A)).
+pp(T, S) :- psub(T), atomic(T), term_to_atom(T, S).
+pp(T, S) :- psub(T), T = plus(A, B), pp(A, SA), pp(B, SB), atomics_to_string([SA, " + ", SB], S).
+pp(T, S) :- psub(T), T = times(A, B), pq(A, SA), pq(B, SB), atomics_to_string([SA, "·", SB], S).
+pp(T, S) :- psub(T), T = pow(A, N), pq(A, SA), atomics_to_string([SA, "^", N], S).
+pp(T, S) :- psub(T), T = exp(A), pp(A, SA), atomics_to_string(["exp(", SA, ")"], S).
+pp(T, S) :- psub(T), T = ln(A), pp(A, SA), atomics_to_string(["ln(", SA, ")"], S).
+pp(T, S) :- psub(T), T = inv(A), atomic(A), pp(A, SA), atomics_to_string(["1/", SA], S).
+pp(T, S) :- psub(T), T = inv(A), \+ atomic(A), pp(A, SA), atomics_to_string(["1/(", SA, ")"], S).
+pq(T, S) :- pp(T, S0), bracketed(T), atomics_to_string(["(", S0, ")"], S).
+pq(T, S) :- pp(T, S), \+ bracketed(T).
+bracketed(T) :- psub(T), T = plus(_, _).
+bracketed(T) :- psub(T), T = inv(_).
+tt(T, S) :- shown(T), term_to_atom(T, S).
+
+% ================================================================ the trees: a node a place
+% tn(R, I, T): the subterm T at place I of tree R, numbered as a heap (the root 1, the arguments
+% of I at 2I and 2I + 1); its depth D. Each leaf a column of its own, in order, at its place
+% read as a binary fraction (I / 2^D); an operator over the middle of its arguments.
+root(f, T) :- f(T).
+root(df, T) :- df(T).
+root(sf, T) :- sf(T).
+tn(R, 1, T, 0) :- root(R, T).
+tn(R, J, A, D) :- tn(R, I, plus(A, _), D0), J is 2 * I, D is D0 + 1.
+tn(R, J, B, D) :- tn(R, I, plus(_, B), D0), J is 2 * I + 1, D is D0 + 1.
+tn(R, J, A, D) :- tn(R, I, times(A, _), D0), J is 2 * I, D is D0 + 1.
+tn(R, J, B, D) :- tn(R, I, times(_, B), D0), J is 2 * I + 1, D is D0 + 1.
+tn(R, J, A, D) :- tn(R, I, pow(A, _), D0), J is 2 * I, D is D0 + 1.
+tn(R, J, N, D) :- tn(R, I, pow(_, N), D0), J is 2 * I + 1, D is D0 + 1.
+tn(R, J, A, D) :- tn(R, I, exp(A), D0), J is 2 * I, D is D0 + 1.
+tn(R, J, A, D) :- tn(R, I, ln(A), D0), J is 2 * I, D is D0 + 1.
+tn(R, J, A, D) :- tn(R, I, inv(A), D0), J is 2 * I, D is D0 + 1.
+leaf(R, I, K) :- tn(R, I, T, D), atomic(T), K is I / 2 ** D.
+col(R, I, C) :- leaf(R, I, K), aggregate_all(count, (leaf(R, J, K2), K2 < K), C).
+binary(R, I) :- tn(R, I, T, _), \+ atomic(T), J is 2 * I + 1, tn(R, J, _, _).
+unary(R, I) :- tn(R, I, T, _), \+ atomic(T), J is 2 * I + 1, \+ tn(R, J, _, _).
+cx(R, I, X) :- col(R, I, C), X is 1.0 * C.
+cx(R, I, X) :- binary(R, I), L is 2 * I, H is 2 * I + 1, cx(R, L, A), cx(R, H, B), X is (A + B) / 2.
+cx(R, I, X) :- unary(R, I), L is 2 * I, cx(R, L, X).
+gap(1.5).    % (a column's width)
+step(1.25).  % (a row's height)
+at(R, I, X, Y) :- cx(R, I, C), tn(R, I, _, D), gap(G), step(S), X is C * G, Y is D * S.
+% the operator's character, or the leaf itself
+word(R, I, "+") :- tn(R, I, plus(_, _), _).
+word(R, I, "×") :- tn(R, I, times(_, _), _).
+word(R, I, "^") :- tn(R, I, pow(_, _), _).
+word(R, I, "exp") :- tn(R, I, exp(_), _).
+word(R, I, "ln") :- tn(R, I, ln(_), _).
+word(R, I, "1/") :- tn(R, I, inv(_), _).
+word(R, I, W) :- tn(R, I, T, _), atomic(T), term_to_atom(T, W).
+% the trees share one size, so their characters do too: as wide as the widest, as deep as the deepest
+:- table cols(max), depth(max).
+cols(C) :- col(_, _, C).
+depth(D) :- tn(_, _, _, D).
+region(R, X0, -1.6, X1, Y1) :- root(R, _), cols(C), depth(D), gap(G), step(S),
+    X0 is -0.9 * G, X1 is (C + 0.9) * G, Y1 is D * S + 0.9.
+region_order(f, 0).  region_order(sf, 1).  region_order(df, 2).   % (f and its simplified derivative side by side; the rules' output, the largest, under them)
+pointer(R) :- root(R, _).
+text(R, head, X, -1.05, T) :- root(R, _), gap(G), X is -0.75 * G, heading(R, T).
+heading(f, "f").  heading(df, "f′  as d/3 builds it").  heading(sf, "f′  simplified").
+style(head, tone, mid).  style(head, size, 18).
+% (a character on its place, a line from an operator down to each argument: from under the one to
+% over the other)
+text(R, n(R, I), X, Y, W) :- at(R, I, X, Y0), word(R, I, W), Y is Y0 + 0.17.
+style(n(R, I), anchor, middle) :- tn(R, I, _, _).
+style(n(R, I), size, 26) :- tn(R, I, _, _).
+style(n(R, I), tone, hi) :- tn(R, I, T, _), \+ atomic(T).
+style(n(R, I), tone, hot) :- tn(R, I, x, _).
+style(n(R, I), tone, line) :- tn(R, I, T, _), atomic(T), T \= x.
+line(R, e(R, J), X0, Y0, X1, Y1) :- tn(R, J, _, _), J > 1, I is J // 2, at(R, I, PX, PY), at(R, J, CX, CY),
+    X0 is PX + 0.12 * (CX - PX), Y0 is PY + 0.3, X1 is CX - 0.12 * (CX - PX), Y1 is CY - 0.35.
+style(e(R, J), tone, dim) :- tn(R, J, _, _).
+% where the simplifier acts: a sum with a 0, a product with a 0 or a 1, a power of 1 or 0
+acts(I) :- tn(df, I, plus(A, B), _), s(A, SA), s(B, SB), zero_in(SA, SB).
+acts(I) :- tn(df, I, times(A, B), _), s(A, SA), s(B, SB), unit_in(SA, SB).
+acts(I) :- tn(df, I, pow(_, N), _), N < 2.
+zero_in(0, B) :- val(B).
+zero_in(A, 0) :- val(A).
+unit_in(A, B) :- zero_in(A, B).
+unit_in(1, B) :- val(B).
+unit_in(A, 1) :- val(A).
+box(df, a(I), X0, Y0, X1, Y1) :- acts(I), at(df, I, X, Y), X0 is X - 0.5, Y0 is Y - 0.48, X1 is X + 0.5, Y1 is Y + 0.42.
+style(a(I), tone, hot) :- acts(I).
+style(a(I), dash, 3) :- acts(I).
+% the node clicked: the nearest within half a column
+dist2(R, X, Y, I, Q) :- down(R, X, Y), at(R, I, PX, PY), Q is (PX - X) ** 2 + (PY - Y) ** 2.
+:- table nearest(_, _, _, min).
+nearest(R, X, Y, Q) :- dist2(R, X, Y, _, Q).
+near(R, X, Y, I) :- nearest(R, X, Y, Q), dist2(R, X, Y, I, Q), Q < 0.6.
+picked(R, I, T) :- pick(R, I), tn(R, I, T, _).
+% a node clicked in f: where its derivative is in the rules' output, read off how each clause of d/3
+% places DU and DV in what it builds (plus(DU, DV); plus(times(DU, V), times(U, DV)); times(.., DU))
+dpos(1, 1) :- root(f, _).
+dpos(L, J2) :- dpos(I, J), tn(f, I, plus(_, _), _), L is 2 * I, J2 is 2 * J.
+dpos(L, J2) :- dpos(I, J), tn(f, I, plus(_, _), _), L is 2 * I + 1, J2 is 2 * J + 1.
+dpos(L, J2) :- dpos(I, J), tn(f, I, times(_, _), _), L is 2 * I, J2 is 4 * J.
+dpos(L, J2) :- dpos(I, J), tn(f, I, times(_, _), _), L is 2 * I + 1, J2 is 4 * J + 3.
+dpos(L, J2) :- dpos(I, J), tn(f, I, pow(_, _), _), L is 2 * I, J2 is 2 * J + 1.
+dpos(L, J2) :- dpos(I, J), tn(f, I, exp(_), _), L is 2 * I, J2 is 2 * J + 1.
+dpos(L, J2) :- dpos(I, J), tn(f, I, ln(_), _), L is 2 * I, J2 is 2 * J + 1.
+lit_d(J) :- pick(f, I), dpos(I, J), tn(df, J, _, _).
+lit_d(K) :- lit_d(J), tn(df, K, _, _), K > 1, J =:= K // 2.
+:- table lit_x0(min), lit_x1(max), lit_y0(min), lit_y1(max).
+lit_x0(X) :- lit_d(J), at(df, J, X, _).
+lit_x1(X) :- lit_d(J), at(df, J, X, _).
+lit_y0(Y) :- lit_d(J), at(df, J, _, Y).
+lit_y1(Y) :- lit_d(J), at(df, J, _, Y).
+box(df, dsub, X0, Y0, X1, Y1) :- lit_x0(A), lit_x1(B), lit_y0(C), lit_y1(D),
+    X0 is A - 0.7, X1 is B + 0.7, Y0 is C - 0.62, Y1 is D + 0.56.
+style(dsub, tone, hi).  style(dsub, width, 2).
+box(R, sel, X0, Y0, X1, Y1) :- pick(R, I), at(R, I, X, Y), X0 is X - 0.55, Y0 is Y - 0.5, X1 is X + 0.55, Y1 is Y + 0.46.
+style(sel, tone, hi).  style(sel, width, 2).
+
+% ================================================================ the panels
+title("Symbolic differentiation").
+subtitle("d/3 differentiates a term by its functor; the lesson's simplifier then removes the 0s and 1s it leaves.").
+status("choose f · framed: where the simplifier acts · click a node: its subterm and its rule").
+
+panel(fs, "f(x)", 1).
+button(fs, O, 1, E, T) :- ex(E, _, T), atom_concat(e, N, E), atom_number(N, O).
+on(fs, E) :- expr(E).
+span(fs, 10, 1, key, "f") :- f(_).
+span(fs, 10, 2, strong, T) :- f(F), pp(F, T).
+span(fs, 11, 1, key, "f′") :- df(_).
+span(fs, 11, 2, plain, T) :- df(D), pp(D, T).
+span(fs, 12, 1, key, "simplified") :- sf(_).
+span(fs, 12, 2, hot, T) :- sf(S), pp(S, T).
+
+panel(terms, "As the program answers", 2).
+span(terms, 1, 1, key, T) :- f(F), term_to_atom(F, A), atomics_to_string(["?- d(", A, ", x, D)."], T).
+span(terms, 2, 1, plain, T) :- df(D), term_to_atom(D, A), atomics_to_string(["D = ", A, "."], T).
+span(terms, 3, 1, key, "?- s(D, S).") :- df(_).
+span(terms, 4, 1, plain, T) :- sf(S), term_to_atom(S, A), atomics_to_string(["S = ", A, "."], T).
+
+panel(node, "Node", 3).
+span(node, 1, 1, note, "click a node of a tree") :- \+ pick(_, _).
+span(node, 1, 1, key, T) :- pick(R, _), heading(R, T).
+span(node, 2, 1, strong, T) :- picked(_, _, S), pp(S, T).
+span(node, 3, 1, plain, T) :- picked(_, _, S), term_to_atom(S, A), atomics_to_string(["the term ", A], T).
+span(node, 4, 1, note, "its rule") :- picked(f, _, S), rule_of(S, _).
+span(node, 5, 1, plain, T) :- picked(f, _, S), rule_of(S, T).
+span(node, 6, 1, key, "its derivative") :- picked(f, _, S), dd(S, _).
+span(node, 7, 1, plain, T) :- picked(f, _, S), dd(S, D), pp(D, T).
+span(node, 8, 1, note, "outlined in the rules' output") :- pick(f, I), dpos(I, _).
+span(node, 4, 1, note, "the simplifier acts here") :- pick(df, I), acts(I).
+span(node, 5, 1, plain, T) :- pick(df, I), acts(I), tn(df, I, S, _), s(S, V), pp(V, P), atomics_to_string(["it becomes ", P], T).

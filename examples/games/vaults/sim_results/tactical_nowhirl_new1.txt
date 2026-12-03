@@ -1,0 +1,3 @@
+bot tactical_off, rules vaults_new1.lp (new), 20 games, 619s
+hero       games  won dead timeout  depth  rooms rooms@death  kills  turns
+barbarian     20    1   12       7   4.45  30.20       30.00   86.3    772

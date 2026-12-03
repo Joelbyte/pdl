@@ -1,0 +1,200 @@
+% flocks.view - the page of flocks.lp, neighbours and flocks, as rules. Squads of units
+% walk to their beacons; each tick the view gives flocks.lp every unit's grid cell (at/3: cells 2
+% units wide, its input), and flocks.lp answers which units are near (the same or an adjacent
+% cell: a spatial-hash join) and which flock each is in (a connected component of the near
+% graph, named by its smallest unit). The view pushes near units apart, and
+% colours each flock: squads that meet become one flock; new orders split them again.
+% Drawn with the PLATO kit (pdl/views/plato.view; docs/plato.md), one bit a dot: no hues, so a
+% flock (or, By squad, a squad) is a shape - a disc, a block, a triangle, a diamond, a ring, an
+% open square, a cross, a star - the near pairs lines between them; a squad's beacon is its flag,
+% that shape on it (squads.view's flags: ../squads/squads_dots.py), shown By squad.
+:- use_view(plato).
+:- include('flocks.lp').
+
+% ================================================================ the state
+:- state at/3.          % flocks.lp's input: at(CX, CY, A), unit A in grid cell CX, CY (from 1)
+:- state unit/6.        % unit(U, Squad, X, Y, VX, VY): where each unit is, how it moves (world units, a second)
+:- state beacon/3.      % beacon(S, X, Y): where squad S walks
+world(48).              % the world: 48 x 48 units, 24 x 24 grid cells
+units(200).
+squads(6).
+tick(0).
+:- state on/1.          % on(paused), on(squads) (colour by squad, not flock), on(links)
+on(links).
+:- state sel/1.         % the unit touched
+want_units.
+
+% the units: spread by a hash, squads in turn, at rest
+respawn :- slid(sizes, units, _).
+respawn :- slid(sizes, squads, _).
+add units(N) :- slid(sizes, units, N).
+del units(_) :- slid(sizes, units, _).
+add squads(K) :- slid(sizes, squads, K).
+del squads(_) :- slid(sizes, squads, _).
+add want_units :- respawn.
+del unit(U, S, X, Y, VX, VY) :- respawn, unit(U, S, X, Y, VX, VY).
+del at(CX, CY, U) :- respawn, at(CX, CY, U).
+del sel(U) :- respawn, sel(U).
+spawn(U, S, X, Y) :- want_units, units(N), squads(K), world(W), N1 is N - 1, between(0, N1, U), S is U mod K,
+    X is 1 + (U * 7919 + 13) * 40503 mod 1000003 mod ((W - 2) * 100) / 100,
+    Y is 1 + (U * 104729 + 7) * 40503 mod 1000003 mod ((W - 2) * 100) / 100.
+add unit(U, S, X, Y, 0.0, 0.0) :- spawn(U, S, X, Y).
+add at(CX, CY, U) :- spawn(U, _, X, Y), CX is floor(X / 2) + 1, CY is floor(Y / 2) + 1.
+del want_units :- want_units.
+% orders: a beacon for every squad, scattered over the world (or near a click, all close together)
+orders_at(X, Y, R) :- want_units, world(W), X is W / 2, Y is W / 2, R is W * 0.4.
+orders_at(X, Y, R) :- ticked(clock), tick(T), T > 0, T mod 150 =:= 0, world(W), X is W / 2, Y is W / 2, R is W * 0.4.
+orders_at(X, Y, R) :- clicked(controls, orders), world(W), X is W / 2, Y is W / 2, R is W * 0.4.
+orders_at(X, Y, R) :- pressed(o), world(W), X is W / 2, Y is W / 2, R is W * 0.4.
+orders_at(X, Y, 5) :- down(map, X, Y), \+ on_unit(X, Y).
+on_unit(X, Y) :- down(map, X, Y), unit(_, _, UX, UY, _, _), (UX - X) ** 2 + (UY - Y) ** 2 < 1.5.   % (a touch on a unit: that unit)
+% (the squads' beacons at even angles round the place, a turn of the whole at random, each at
+% least Dmin out: then two flags are at least a flag's width, 4.2, apart - at random angles they
+% fell on one another)
+new_beacon(S, X, Y) :- orders_at(CX, CY, R), squads(K), K1 is K - 1, between(0, K1, S), seed(Q), world(W),
+    Th is 2 * pi / max(K, 2), Dmin is 4.2 / sin(min(Th, pi / 2)), Dmax is max(R, Dmin),
+    A is S * 2 * pi / K + (Q * 40503 mod 1000003) / 1000003 * 2 * pi,
+    D is Dmin + (Dmax - Dmin) * (0.35 + 0.65 * ((S * 104729 + Q) * 40503 mod 997) / 997),
+    X is max(2, min(W - 2, CX + D * cos(A))), Y is max(2, min(W - 2, CY + D * sin(A))).
+del beacon(S, X, Y) :- new_beacon(_, _, _), beacon(S, X, Y).
+add beacon(S, X, Y) :- new_beacon(S, X, Y).
+
+% ================================================================ a tick: walk, keep apart
+timer(clock, 100) :- \+ on(paused).
+add tick(T1) :- ticked(clock), tick(T), T1 is T + 1.
+del tick(T) :- ticked(clock), tick(T).
+% (flocks.lp's near(A, B): A < B in the same or adjacent cells; pushed apart closer than 1 unit)
+push(A, B, PX, PY) :- near(A, B), unit(A, _, XA, YA, _, _), unit(B, _, XB, YB, _, _), DX is XA - XB, DY is YA - YB,
+    D2 is DX * DX + DY * DY, D2 < 1.0, D2 > 0.000001, D is sqrt(D2), P is (1.0 - D) / D * 2.5, PX is DX * P, PY is DY * P.
+:- table push_x(_, sum), push_y(_, sum).
+push_x(A, PX) :- push(A, B, PX, _), B >= 0.
+push_x(B, QX) :- push(A, B, PX, _), A >= 0, QX is -PX.
+push_y(A, PY) :- push(A, B, _, PY), B >= 0.
+push_y(B, QY) :- push(A, B, _, PY), A >= 0, QY is -PY.
+px(U, P) :- push_x(U, P).
+px(U, 0) :- unit(U, _, _, _, _, _), \+ push_x(U, _).
+py(U, P) :- push_y(U, P).
+py(U, 0) :- unit(U, _, _, _, _, _), \+ push_y(U, _).
+% toward the beacon at 3 units a second (milling about once there), the velocity eased in
+aim(U, TX, TY) :- ticked(clock), tick(T), unit(U, S, X, Y, _, _), beacon(S, BX, BY), DX is BX - X, DY is BY - Y,
+    L is sqrt(DX * DX + DY * DY), J is ((U * 7919 + T * 104729) * 40503 mod 1000003) / 1000003 * 2 * pi,
+    G is min(3, L * 0.8), TX is DX / max(L, 0.01) * G + 0.6 * cos(J), TY is DY / max(L, 0.01) * G + 0.6 * sin(J).
+moved(U, S, X2, Y2, VX2, VY2) :- aim(U, TX, TY), unit(U, S, X, Y, VX, VY), px(U, PX), py(U, PY), world(W),
+    VX2 is VX + (TX - VX) * 0.4 + PX, VY2 is VY + (TY - VY) * 0.4 + PY,
+    X2 is max(0.2, min(W - 0.2, X + VX2 * 0.1)), Y2 is max(0.2, min(W - 0.2, Y + VY2 * 0.1)).
+del unit(U, S, X, Y, VX, VY) :- moved(U, _, _, _, _, _), unit(U, S, X, Y, VX, VY).
+add unit(U, S, X, Y, VX, VY) :- moved(U, S, X, Y, VX, VY).
+del at(CX, CY, U) :- moved(U, _, _, _, _, _), at(CX, CY, U).
+add at(CX, CY, U) :- moved(U, _, X, Y, _, _), CX is floor(X / 2) + 1, CY is floor(Y / 2) + 1.
+
+% ================================================================ what you do
+pointer(map).
+key(space). key(o). key(f). key(l).
+flip(paused) :- pressed(space).
+flip(squads) :- pressed(f).
+flip(links) :- pressed(l).
+flip(T) :- clicked(controls, T), member(T, [paused, squads, links]).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T).
+add sel(U) :- clicked(node, u(U)).
+del sel(_) :- clicked(node, _).
+
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, paused, "Pause") :- \+ on(paused).
+button(controls, 1, 1, paused, "Play") :- on(paused).
+button_note(controls, paused, "space").
+button(controls, 1, 2, orders, "New orders").  button_note(controls, orders, "o").
+button(controls, 1, 3, squads, "By squad").  button_note(controls, squads, "f").
+on(controls, squads) :- on(squads).
+tip(controls, squads, "shape each unit by its squad, not by its flock; the beacons their squads' flags").
+button(controls, 1, 4, links, "Links").  button_note(controls, links, "l").
+on(controls, links) :- on(links).
+tip(controls, links, "the near pairs flocks.lp finds: the flocks are their connected components").
+panel(sizes, "", 2).  bar(sizes).
+span(sizes, 1, 1, key, "units").
+range(sizes, 1, 2, units, 40, 480, N) :- units(N).
+span(sizes, 1, 3, key, "squads").
+range(sizes, 1, 4, squads, 1, 12, K) :- squads(K).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: the grid, the pairs and the units are lines and shapes - no shade carries a value)
+title("Neighbours and flocks").
+subtitle("flocks.lp: which units are near (a spatial-hash join over grid cells) and their flocks (connected components, named by the smallest unit).").
+:- table flock_size(_, sum), flocks(sum), pairs(sum), biggest(max).
+flock_size(L, 1) :- flock(A, L), A >= 0.
+flocks(1) :- flock_size(_, _).
+pairs(1) :- near(_, _).
+biggest(N) :- flock_size(_, N).
+status(T) :- units(N), flocks(F), biggest(B), pairs(P), tick(K), R is (150 - K mod 150) // 10,
+    atomics_to_string([N, " units · ", P, " near pairs · ", F, " flocks, the biggest ", B,
+                       " · new orders in ", R, " s"], T).
+region(map, 0, 0, W, W) :- world(W).
+point_size(map, 1.6).
+tween(100).
+% the grid of the spatial hash: cells 2 units wide
+line(map, grid, X, 0, X, W) :- world(W), M is W // 2, between(0, M, I), X is 2 * I.
+line(map, grid, 0, Y, W, Y) :- world(W), M is W // 2, between(0, M, I), Y is 2 * I.
+style(grid, tone, faint).  style(grid, width, 0.3).  style(grid, glow, false).
+% the near pairs, dim; the units, a shape a flock (or a squad); the beacons
+line(map, links, XA, YA, XB, YB) :- on(links), near(A, B), shown_at(A, XA, YA), shown_at(B, XB, YB).
+style(links, tone, dim).  style(links, width, 0.35).  style(links, glow, false).
+% a unit's shape: its flock's (named by its least unit; the eight shapes go round) or its squad's
+squad_shape(0, circle). squad_shape(1, square). squad_shape(2, triangle). squad_shape(3, diamond).
+squad_shape(4, ring). squad_shape(5, square_open). squad_shape(6, cross). squad_shape(7, star).
+kind(U, I) :- on(squads), unit(U, S, _, _, _, _), I is S mod 8.
+kind(U, I) :- \+ on(squads), flock(U, L), unit(L, _, _, _, _, _), I is L * 3 mod 8.
+% (places to a 32nd of a unit: shorter numbers to send, the same picture)
+shown_at(U, X, Y) :- unit(U, _, X0, Y0, _, _), X is round(X0 * 32) / 32, Y is round(Y0 * 32) / 32.
+node(map, u(U), X, Y) :- shown_at(U, X, Y).
+shape(u(U), Sh) :- kind(U, I), squad_shape(I, Sh).
+color(u(U), line) :- unit(U, _, _, _, _, _), \+ faded(U).
+color(u(U), dim) :- faded(U).
+size(u(U), 0.8) :- unit(U, _, _, _, _, _).
+% the beacons: By squad, each squad's flag (its emblem the squad's shape); else a quiet target
+node(map, b(S), X, Y) :- beacon(S, X, Y).
+glyph(b(S), F) :- on(squads), beacon(S, _, _), I is S mod 8, atom_concat(flag_, I, F).
+size(b(S), 2.4) :- on(squads), beacon(S, _, _).
+style(b(S), tone, line) :- on(squads), beacon(S, _, _).
+style(b(S), z, 1) :- beacon(S, _, _).   % (over the units milling round it)
+% (a dark plate under a flag, over the units: the flag reads whoever stands there)
+% (a plate under a beacon in both looks: the links ran across its target)
+node(map, plate(S), X, Y) :- beacon(S, X, Y).
+shape(plate(S), square) :- beacon(S, _, _).
+color(plate(S), bg) :- beacon(S, _, _).
+size(plate(S), 3.2) :- \+ on(squads), beacon(S, _, _).
+style(plate(S), z, 0.5) :- \+ on(squads), beacon(S, _, _).
+size(plate(S), 4.6) :- on(squads), beacon(S, _, _).   % (a square plate of size 2.1 F is as wide as a picture of size F)
+style(plate(S), z, 0.5) :- on(squads), beacon(S, _, _).
+glyph(b(S), target) :- \+ on(squads), beacon(S, _, _).
+size(b(S), 1.5) :- \+ on(squads), beacon(S, _, _).
+style(b(S), tone, mid) :- \+ on(squads), beacon(S, _, _).
+% the unit touched: its neighbours, its flock
+cursor(u(U)) :- sel(U).
+halo(u(B)) :- sel(A), near(A, B).
+halo(u(A)) :- sel(B), near(A, B).
+faded(U) :- sel(A), flock(A, L), unit(U, _, _, _, _, _), \+ flock(U, L).   % (not of its flock: dim)
+panel(unit, "Unit", 3).
+span(unit, 0, 1, note, "touch a unit: its neighbours and its flock; touch the ground: every beacon there") :- \+ sel(_).
+span(unit, 1, 1, big, T) :- sel(U), atomics_to_string(["unit ", U], T).
+span(unit, 2, 1, key, "squad") :- sel(_).
+span(unit, 2, 2, plain, S) :- sel(U), unit(U, S, _, _, _, _).
+span(unit, 3, 1, key, "grid cell") :- sel(_).
+span(unit, 3, 2, plain, T) :- sel(U), at(CX, CY, U), atomics_to_string([CX, ", ", CY], T).
+span(unit, 4, 1, key, "near") :- sel(_).
+span(unit, 4, 2, plain, K) :- sel(A), aggregate_all(count, near_either(A, _), K).
+near_either(A, B) :- near(A, B).
+near_either(A, B) :- near(B, A).
+span(unit, 5, 1, key, "flock") :- sel(_).
+span(unit, 5, 2, plain, T) :- sel(U), flock(U, L), flock_size(L, N), atomics_to_string(["of unit ", L, ": ", N, " units"], T).
+
+% the squads' flags (16 x 16 dots: two of PLATO's 8 x 16 characters each)
+% @dots begin (made by squads_dots.py: python -m pdl.dots write squads_dots.py squads.view - and flocks.view)
+dots(flag_0, 0, "................"). dots(flag_0, 1, "..#############."). dots(flag_0, 2, "..#...........#."). dots(flag_0, 3, "..#.....###...#."). dots(flag_0, 4, "..#....#####..#."). dots(flag_0, 5, "..#....#####..#."). dots(flag_0, 6, "..#....#####..#."). dots(flag_0, 7, "..#.....###...#."). dots(flag_0, 8, "..#...........#."). dots(flag_0, 9, "..#############."). dots(flag_0, 10, "..#............."). dots(flag_0, 11, "..#............."). dots(flag_0, 12, "..#............."). dots(flag_0, 13, "..#............."). dots(flag_0, 14, "..#............."). dots(flag_0, 15, "######..........").
+dots(flag_1, 0, "................"). dots(flag_1, 1, "..#############."). dots(flag_1, 2, "..#...........#."). dots(flag_1, 3, "..#....#####..#."). dots(flag_1, 4, "..#....#####..#."). dots(flag_1, 5, "..#....#####..#."). dots(flag_1, 6, "..#....#####..#."). dots(flag_1, 7, "..#....#####..#."). dots(flag_1, 8, "..#...........#."). dots(flag_1, 9, "..#############."). dots(flag_1, 10, "..#............."). dots(flag_1, 11, "..#............."). dots(flag_1, 12, "..#............."). dots(flag_1, 13, "..#............."). dots(flag_1, 14, "..#............."). dots(flag_1, 15, "######..........").
+dots(flag_2, 0, "................"). dots(flag_2, 1, "..#############."). dots(flag_2, 2, "..#...........#."). dots(flag_2, 3, "..#......#....#."). dots(flag_2, 4, "..#......#....#."). dots(flag_2, 5, "..#.....###...#."). dots(flag_2, 6, "..#.....###...#."). dots(flag_2, 7, "..#....#####..#."). dots(flag_2, 8, "..#...........#."). dots(flag_2, 9, "..#############."). dots(flag_2, 10, "..#............."). dots(flag_2, 11, "..#............."). dots(flag_2, 12, "..#............."). dots(flag_2, 13, "..#............."). dots(flag_2, 14, "..#............."). dots(flag_2, 15, "######..........").
+dots(flag_3, 0, "................"). dots(flag_3, 1, "..#############."). dots(flag_3, 2, "..#...........#."). dots(flag_3, 3, "..#......#....#."). dots(flag_3, 4, "..#.....###...#."). dots(flag_3, 5, "..#....#####..#."). dots(flag_3, 6, "..#.....###...#."). dots(flag_3, 7, "..#......#....#."). dots(flag_3, 8, "..#...........#."). dots(flag_3, 9, "..#############."). dots(flag_3, 10, "..#............."). dots(flag_3, 11, "..#............."). dots(flag_3, 12, "..#............."). dots(flag_3, 13, "..#............."). dots(flag_3, 14, "..#............."). dots(flag_3, 15, "######..........").
+dots(flag_4, 0, "................"). dots(flag_4, 1, "..#############."). dots(flag_4, 2, "..#...........#."). dots(flag_4, 3, "..#.....###...#."). dots(flag_4, 4, "..#....#...#..#."). dots(flag_4, 5, "..#....#...#..#."). dots(flag_4, 6, "..#....#...#..#."). dots(flag_4, 7, "..#.....###...#."). dots(flag_4, 8, "..#...........#."). dots(flag_4, 9, "..#############."). dots(flag_4, 10, "..#............."). dots(flag_4, 11, "..#............."). dots(flag_4, 12, "..#............."). dots(flag_4, 13, "..#............."). dots(flag_4, 14, "..#............."). dots(flag_4, 15, "######..........").
+dots(flag_5, 0, "................"). dots(flag_5, 1, "..#############."). dots(flag_5, 2, "..#...........#."). dots(flag_5, 3, "..#....#####..#."). dots(flag_5, 4, "..#....#...#..#."). dots(flag_5, 5, "..#....#...#..#."). dots(flag_5, 6, "..#....#...#..#."). dots(flag_5, 7, "..#....#####..#."). dots(flag_5, 8, "..#...........#."). dots(flag_5, 9, "..#############."). dots(flag_5, 10, "..#............."). dots(flag_5, 11, "..#............."). dots(flag_5, 12, "..#............."). dots(flag_5, 13, "..#............."). dots(flag_5, 14, "..#............."). dots(flag_5, 15, "######..........").
+dots(flag_6, 0, "................"). dots(flag_6, 1, "..#############."). dots(flag_6, 2, "..#...........#."). dots(flag_6, 3, "..#....#...#..#."). dots(flag_6, 4, "..#.....#.#...#."). dots(flag_6, 5, "..#......#....#."). dots(flag_6, 6, "..#.....#.#...#."). dots(flag_6, 7, "..#....#...#..#."). dots(flag_6, 8, "..#...........#."). dots(flag_6, 9, "..#############."). dots(flag_6, 10, "..#............."). dots(flag_6, 11, "..#............."). dots(flag_6, 12, "..#............."). dots(flag_6, 13, "..#............."). dots(flag_6, 14, "..#............."). dots(flag_6, 15, "######..........").
+dots(flag_7, 0, "................"). dots(flag_7, 1, "..#############."). dots(flag_7, 2, "..#...........#."). dots(flag_7, 3, "..#......#....#."). dots(flag_7, 4, "..#....#####..#."). dots(flag_7, 5, "..#.....###...#."). dots(flag_7, 6, "..#.....#.#...#."). dots(flag_7, 7, "..#....#...#..#."). dots(flag_7, 8, "..#...........#."). dots(flag_7, 9, "..#############."). dots(flag_7, 10, "..#............."). dots(flag_7, 11, "..#............."). dots(flag_7, 12, "..#............."). dots(flag_7, 13, "..#............."). dots(flag_7, 14, "..#............."). dots(flag_7, 15, "######..........").
+% @dots end

@@ -1,0 +1,171 @@
+% things/gear.view - the hero's gear as figures (pdl/views/figure.view): the pack's grid shows them,
+% and the map some. Grid 64, y down. Weapons and the torch lie corner to corner, lower left to upper
+% right; the mail, the robes, the shield and the pouch stand upright, facing the viewer. (The
+% longsword is the figure `sword`, drawn elsewhere.)
+:- use_view(figure).
+
+% the quarterstaff: gnarled, knotted, a knob at its head and an iron shoe at its foot; lying corner to corner
+fig_grid(staff, 64).
+% the shaft: four crooked lengths, a knot at each bend
+fig_part(staff, shaft_1, 10, fill). fig_limb(staff, shaft_1, 7.96, 56.04, 19.27, 43.31, 2.7, 2.9, 0.3).
+fig_part(staff, knot_1, 20, join). fig_oval(staff, knot_1, 19.27, 43.31, 3.5, 3.5).
+fig_part(staff, shaft_2, 30, join). fig_limb(staff, shaft_2, 19.27, 43.31, 33.56, 32.14, 2.9, 3, 0.3).
+fig_part(staff, knot_2, 40, join). fig_oval(staff, knot_2, 33.56, 32.14, 3.6, 3.6).
+fig_part(staff, shaft_3, 50, join). fig_limb(staff, shaft_3, 33.56, 32.14, 44.37, 18.92, 3, 3.1, 0.3).
+fig_part(staff, knot_3, 60, join). fig_oval(staff, knot_3, 44.37, 18.92, 3.7, 3.7).
+fig_part(staff, shaft_4, 70, join). fig_limb(staff, shaft_4, 44.37, 18.92, 50.74, 13.97, 3.1, 3.6, 0).
+% the head: a gnarled knob, a hole worn through it, a twig curling off
+fig_part(staff, knob, 80, join). fig_round(staff, knob, 2). fig_pt(staff, knob, 0, 46, 10.65). fig_pt(staff, knob, 1, 49.04, 5.91). fig_pt(staff, knob, 2, 53.5, 4.56). fig_pt(staff, knob, 3, 57.81, 6.9). fig_pt(staff, knob, 4, 59.29, 12.06). fig_pt(staff, knob, 5, 56.75, 15.74). fig_pt(staff, knob, 6, 52.51, 17.72).
+fig_part(staff, knob_hole, 90, cut). fig_oval(staff, knob_hole, 53.85, 10.57, 1.5, 1.5).
+fig_part(staff, twig, 100, join). fig_bend(staff, twig, 50.95, 6.54, 48.4, 3.15, 44.3, 6.69, 1.7, 0.6).
+% the gnarls: short cuts round the knots
+fig_part(staff, gnarl_1, 110, cut). fig_line(staff, gnarl_1, 0.7). fig_pt(staff, gnarl_1, 0, 19.13, 39.78). fig_pt(staff, gnarl_1, 1, 21.68, 40.91). fig_pt(staff, gnarl_1, 2, 22.81, 43.74).
+fig_part(staff, gnarl_2, 120, cut). fig_line(staff, gnarl_2, 0.7). fig_pt(staff, gnarl_2, 0, 33.56, 28.46). fig_pt(staff, gnarl_2, 1, 36.1, 29.6). fig_pt(staff, gnarl_2, 2, 37.23, 32.42).
+fig_part(staff, gnarl_3, 130, cut). fig_line(staff, gnarl_3, 0.7). fig_pt(staff, gnarl_3, 0, 44.3, 15.17). fig_pt(staff, gnarl_3, 1, 46.92, 16.37). fig_pt(staff, gnarl_3, 2, 48.12, 19.27).
+fig_part(staff, gnarl_4, 140, cut). fig_line(staff, gnarl_4, 0.6). fig_pt(staff, gnarl_4, 0, 24.65, 36.53). fig_pt(staff, gnarl_4, 1, 29.74, 37.09).
+fig_part(staff, gnarl_5, 150, cut). fig_line(staff, gnarl_5, 0.6). fig_pt(staff, gnarl_5, 0, 36.95, 24.5). fig_pt(staff, gnarl_5, 1, 41.9, 25.21).
+fig_part(staff, gnarl_6, 160, cut). fig_line(staff, gnarl_6, 0.6). fig_pt(staff, gnarl_6, 0, 11.78, 49.11). fig_pt(staff, gnarl_6, 1, 16.59, 49.96).
+% the iron shoe at its foot
+fig_part(staff, shoe, 170, cut). fig_line(staff, shoe, 0.8). fig_pt(staff, shoe, 0, 8.1, 51.37). fig_pt(staff, shoe, 1, 12.63, 55.9).
+
+% the greataxe: a long two-handed haft, a double head of two crescent blades and a spike; corner to corner
+fig_grid(greataxe, 64).
+% the haft, its wrapped grip and an iron knob at its butt
+fig_part(greataxe, haft, 10, fill). fig_limb(greataxe, haft, 7.04, 56.96, 47.56, 16.44, 2.3, 2.2, 0).
+fig_part(greataxe, knob, 20, fill). fig_oval(greataxe, knob, 5.27, 58.73, 2.7, 2.7).
+fig_part(greataxe, wrap_1, 30, cut). fig_line(greataxe, wrap_1, 0.6). fig_pt(greataxe, wrap_1, 0, 14.96, 45.08). fig_pt(greataxe, wrap_1, 1, 20.76, 47.2).
+fig_part(greataxe, wrap_2, 40, cut). fig_line(greataxe, wrap_2, 0.6). fig_pt(greataxe, wrap_2, 0, 12.48, 47.56). fig_pt(greataxe, wrap_2, 1, 18.28, 49.68).
+fig_part(greataxe, wrap_3, 50, cut). fig_line(greataxe, wrap_3, 0.6). fig_pt(greataxe, wrap_3, 0, 10.01, 50.03). fig_pt(greataxe, wrap_3, 1, 15.81, 52.15).
+fig_part(greataxe, wrap_4, 60, cut). fig_line(greataxe, wrap_4, 0.6). fig_pt(greataxe, wrap_4, 0, 7.53, 52.51). fig_pt(greataxe, wrap_4, 1, 13.33, 54.63).
+% the head: a socket on the haft, two crescent blades and a spike, one forging
+fig_part(greataxe, socket, 70, fill). fig_round(greataxe, socket, 1). fig_pt(greataxe, socket, 0, 43.88, 15.6). fig_pt(greataxe, socket, 1, 48.4, 20.12). fig_pt(greataxe, socket, 2, 37.44, 31.08). fig_pt(greataxe, socket, 3, 32.92, 26.56).
+fig_part(greataxe, blade_l, 80, join). fig_round(greataxe, blade_l, 2). fig_pt(greataxe, blade_l, 0, 43.67, 17.5). fig_pt(greataxe, blade_l, 1, 40.49, 12.2). fig_pt(greataxe, blade_l, 2, 40.84, 4.07). fig_pt(greataxe, blade_l, 3, 34.55, 4.85). fig_pt(greataxe, blade_l, 4, 27.12, 9.44). fig_pt(greataxe, blade_l, 5, 22.52, 16.87). fig_pt(greataxe, blade_l, 6, 21.75, 23.16). fig_pt(greataxe, blade_l, 7, 29.53, 23.16). fig_pt(greataxe, blade_l, 8, 34.83, 26.34).
+fig_part(greataxe, blade_r, 90, join). fig_round(greataxe, blade_r, 2). fig_pt(greataxe, blade_r, 0, 46.5, 20.33). fig_pt(greataxe, blade_r, 1, 51.8, 23.51). fig_pt(greataxe, blade_r, 2, 59.93, 23.16). fig_pt(greataxe, blade_r, 3, 59.15, 29.45). fig_pt(greataxe, blade_r, 4, 54.56, 36.88). fig_pt(greataxe, blade_r, 5, 47.13, 41.48). fig_pt(greataxe, blade_r, 6, 40.84, 42.25). fig_pt(greataxe, blade_r, 7, 40.84, 34.47). fig_pt(greataxe, blade_r, 8, 37.66, 29.17).
+fig_part(greataxe, spike, 100, join). fig_pt(greataxe, spike, 0, 44.66, 17.08). fig_pt(greataxe, spike, 1, 52.22, 11.78). fig_pt(greataxe, spike, 2, 46.92, 19.34).
+% the edges, ground bright: a cut along each; the socket's two rivets
+fig_part(greataxe, edge_l, 110, cut). fig_line(greataxe, edge_l, 0.7). fig_pt(greataxe, edge_l, 0, 39.78, 6.4). fig_pt(greataxe, edge_l, 1, 34.55, 7.11). fig_pt(greataxe, edge_l, 2, 28.82, 11.14). fig_pt(greataxe, edge_l, 3, 24.79, 16.87). fig_pt(greataxe, edge_l, 4, 24.08, 22.1).
+fig_part(greataxe, edge_r, 120, cut). fig_line(greataxe, edge_r, 0.7). fig_pt(greataxe, edge_r, 0, 57.6, 24.22). fig_pt(greataxe, edge_r, 1, 56.89, 29.45). fig_pt(greataxe, edge_r, 2, 52.86, 35.18). fig_pt(greataxe, edge_r, 3, 47.13, 39.21). fig_pt(greataxe, edge_r, 4, 41.9, 39.92).
+fig_part(greataxe, cheek_l, 130, cut). fig_line(greataxe, cheek_l, 0.6). fig_pt(greataxe, cheek_l, 0, 41.9, 17.86). fig_pt(greataxe, cheek_l, 1, 34.83, 24.93).
+fig_part(greataxe, cheek_r, 140, cut). fig_line(greataxe, cheek_r, 0.6). fig_pt(greataxe, cheek_r, 0, 46.14, 22.1). fig_pt(greataxe, cheek_r, 1, 39.07, 29.17).
+fig_part(greataxe, rivet_1, 150, cut). fig_oval(greataxe, rivet_1, 43.31, 20.69, 0.85, 0.85).
+fig_part(greataxe, rivet_2, 160, cut). fig_oval(greataxe, rivet_2, 38.01, 25.99, 0.85, 0.85).
+
+% the mail shirt: short sleeves, a round collar, a ragged hem; rows of rings across it
+fig_grid(chain_mail, 64).
+fig_part(chain_mail, shirt, 10, fill). fig_round(chain_mail, shirt, 1). fig_pt(chain_mail, shirt, 0, 24, 6.5). fig_pt(chain_mail, shirt, 1, 40, 6.5). fig_pt(chain_mail, shirt, 2, 50, 9). fig_pt(chain_mail, shirt, 3, 58.5, 15). fig_pt(chain_mail, shirt, 4, 62, 31). fig_pt(chain_mail, shirt, 5, 52, 33). fig_pt(chain_mail, shirt, 6, 49.5, 25). fig_pt(chain_mail, shirt, 7, 50, 55). fig_pt(chain_mail, shirt, 8, 47, 58.5). fig_pt(chain_mail, shirt, 9, 43, 56.5). fig_pt(chain_mail, shirt, 10, 39.5, 59.5). fig_pt(chain_mail, shirt, 11, 35.5, 57). fig_pt(chain_mail, shirt, 12, 32, 60). fig_pt(chain_mail, shirt, 13, 28.5, 57). fig_pt(chain_mail, shirt, 14, 24.5, 59.5). fig_pt(chain_mail, shirt, 15, 21, 56.5). fig_pt(chain_mail, shirt, 16, 17, 58.5). fig_pt(chain_mail, shirt, 17, 14, 55). fig_pt(chain_mail, shirt, 18, 14.5, 25). fig_pt(chain_mail, shirt, 19, 12, 33). fig_pt(chain_mail, shirt, 20, 2, 31). fig_pt(chain_mail, shirt, 21, 5.5, 15). fig_pt(chain_mail, shirt, 22, 14, 9).
+fig_part(chain_mail, collar, 20, cut). fig_oval(chain_mail, collar, 32, 6.5, 6.4, 4.4).
+fig_part(chain_mail, collar_rim, 30, cut). fig_line(chain_mail, collar_rim, 0.6). fig_pt(chain_mail, collar_rim, 0, 23.6, 9.6). fig_pt(chain_mail, collar_rim, 1, 28, 12.6). fig_pt(chain_mail, collar_rim, 2, 32, 13.4). fig_pt(chain_mail, collar_rim, 3, 36, 12.6). fig_pt(chain_mail, collar_rim, 4, 40.4, 9.6).
+fig_part(chain_mail, seam_l, 40, cut). fig_line(chain_mail, seam_l, 0.8). fig_pt(chain_mail, seam_l, 0, 14.4, 9.6). fig_pt(chain_mail, seam_l, 1, 15, 18). fig_pt(chain_mail, seam_l, 2, 14.8, 25).
+fig_part(chain_mail, seam_r, 50, cut). fig_line(chain_mail, seam_r, 0.8). fig_pt(chain_mail, seam_r, 0, 49.6, 9.6). fig_pt(chain_mail, seam_r, 1, 49, 18). fig_pt(chain_mail, seam_r, 2, 49.2, 25).
+% the rings: a row of links every few units, down the body and along the sleeves
+fig_part(chain_mail, rings_1, 60, cut). fig_line(chain_mail, rings_1, 0.55). fig_pt(chain_mail, rings_1, 0, 16.6, 17). fig_pt(chain_mail, rings_1, 1, 18.22, 17.9). fig_pt(chain_mail, rings_1, 2, 19.84, 17). fig_pt(chain_mail, rings_1, 3, 21.46, 17.9). fig_pt(chain_mail, rings_1, 4, 23.08, 17). fig_pt(chain_mail, rings_1, 5, 24.71, 17.9). fig_pt(chain_mail, rings_1, 6, 26.33, 17). fig_pt(chain_mail, rings_1, 7, 27.95, 17.9). fig_pt(chain_mail, rings_1, 8, 29.57, 17). fig_pt(chain_mail, rings_1, 9, 31.19, 17.9). fig_pt(chain_mail, rings_1, 10, 32.81, 17). fig_pt(chain_mail, rings_1, 11, 34.43, 17.9). fig_pt(chain_mail, rings_1, 12, 36.05, 17). fig_pt(chain_mail, rings_1, 13, 37.67, 17.9). fig_pt(chain_mail, rings_1, 14, 39.29, 17). fig_pt(chain_mail, rings_1, 15, 40.92, 17.9). fig_pt(chain_mail, rings_1, 16, 42.54, 17). fig_pt(chain_mail, rings_1, 17, 44.16, 17.9). fig_pt(chain_mail, rings_1, 18, 45.78, 17). fig_pt(chain_mail, rings_1, 19, 47.4, 17.9).
+fig_part(chain_mail, rings_2, 70, cut). fig_line(chain_mail, rings_2, 0.55). fig_pt(chain_mail, rings_2, 0, 16.6, 21.5). fig_pt(chain_mail, rings_2, 1, 18.22, 22.4). fig_pt(chain_mail, rings_2, 2, 19.84, 21.5). fig_pt(chain_mail, rings_2, 3, 21.46, 22.4). fig_pt(chain_mail, rings_2, 4, 23.08, 21.5). fig_pt(chain_mail, rings_2, 5, 24.71, 22.4). fig_pt(chain_mail, rings_2, 6, 26.33, 21.5). fig_pt(chain_mail, rings_2, 7, 27.95, 22.4). fig_pt(chain_mail, rings_2, 8, 29.57, 21.5). fig_pt(chain_mail, rings_2, 9, 31.19, 22.4). fig_pt(chain_mail, rings_2, 10, 32.81, 21.5). fig_pt(chain_mail, rings_2, 11, 34.43, 22.4). fig_pt(chain_mail, rings_2, 12, 36.05, 21.5). fig_pt(chain_mail, rings_2, 13, 37.67, 22.4). fig_pt(chain_mail, rings_2, 14, 39.29, 21.5). fig_pt(chain_mail, rings_2, 15, 40.92, 22.4). fig_pt(chain_mail, rings_2, 16, 42.54, 21.5). fig_pt(chain_mail, rings_2, 17, 44.16, 22.4). fig_pt(chain_mail, rings_2, 18, 45.78, 21.5). fig_pt(chain_mail, rings_2, 19, 47.4, 22.4).
+fig_part(chain_mail, rings_3, 80, cut). fig_line(chain_mail, rings_3, 0.55). fig_pt(chain_mail, rings_3, 0, 16.6, 26). fig_pt(chain_mail, rings_3, 1, 18.22, 26.9). fig_pt(chain_mail, rings_3, 2, 19.84, 26). fig_pt(chain_mail, rings_3, 3, 21.46, 26.9). fig_pt(chain_mail, rings_3, 4, 23.08, 26). fig_pt(chain_mail, rings_3, 5, 24.71, 26.9). fig_pt(chain_mail, rings_3, 6, 26.33, 26). fig_pt(chain_mail, rings_3, 7, 27.95, 26.9). fig_pt(chain_mail, rings_3, 8, 29.57, 26). fig_pt(chain_mail, rings_3, 9, 31.19, 26.9). fig_pt(chain_mail, rings_3, 10, 32.81, 26). fig_pt(chain_mail, rings_3, 11, 34.43, 26.9). fig_pt(chain_mail, rings_3, 12, 36.05, 26). fig_pt(chain_mail, rings_3, 13, 37.67, 26.9). fig_pt(chain_mail, rings_3, 14, 39.29, 26). fig_pt(chain_mail, rings_3, 15, 40.92, 26.9). fig_pt(chain_mail, rings_3, 16, 42.54, 26). fig_pt(chain_mail, rings_3, 17, 44.16, 26.9). fig_pt(chain_mail, rings_3, 18, 45.78, 26). fig_pt(chain_mail, rings_3, 19, 47.4, 26.9).
+fig_part(chain_mail, rings_4, 90, cut). fig_line(chain_mail, rings_4, 0.55). fig_pt(chain_mail, rings_4, 0, 16.6, 30.5). fig_pt(chain_mail, rings_4, 1, 18.22, 31.4). fig_pt(chain_mail, rings_4, 2, 19.84, 30.5). fig_pt(chain_mail, rings_4, 3, 21.46, 31.4). fig_pt(chain_mail, rings_4, 4, 23.08, 30.5). fig_pt(chain_mail, rings_4, 5, 24.71, 31.4). fig_pt(chain_mail, rings_4, 6, 26.33, 30.5). fig_pt(chain_mail, rings_4, 7, 27.95, 31.4). fig_pt(chain_mail, rings_4, 8, 29.57, 30.5). fig_pt(chain_mail, rings_4, 9, 31.19, 31.4). fig_pt(chain_mail, rings_4, 10, 32.81, 30.5). fig_pt(chain_mail, rings_4, 11, 34.43, 31.4). fig_pt(chain_mail, rings_4, 12, 36.05, 30.5). fig_pt(chain_mail, rings_4, 13, 37.67, 31.4). fig_pt(chain_mail, rings_4, 14, 39.29, 30.5). fig_pt(chain_mail, rings_4, 15, 40.92, 31.4). fig_pt(chain_mail, rings_4, 16, 42.54, 30.5). fig_pt(chain_mail, rings_4, 17, 44.16, 31.4). fig_pt(chain_mail, rings_4, 18, 45.78, 30.5). fig_pt(chain_mail, rings_4, 19, 47.4, 31.4).
+fig_part(chain_mail, rings_5, 100, cut). fig_line(chain_mail, rings_5, 0.55). fig_pt(chain_mail, rings_5, 0, 16.6, 35). fig_pt(chain_mail, rings_5, 1, 18.22, 35.9). fig_pt(chain_mail, rings_5, 2, 19.84, 35). fig_pt(chain_mail, rings_5, 3, 21.46, 35.9). fig_pt(chain_mail, rings_5, 4, 23.08, 35). fig_pt(chain_mail, rings_5, 5, 24.71, 35.9). fig_pt(chain_mail, rings_5, 6, 26.33, 35). fig_pt(chain_mail, rings_5, 7, 27.95, 35.9). fig_pt(chain_mail, rings_5, 8, 29.57, 35). fig_pt(chain_mail, rings_5, 9, 31.19, 35.9). fig_pt(chain_mail, rings_5, 10, 32.81, 35). fig_pt(chain_mail, rings_5, 11, 34.43, 35.9). fig_pt(chain_mail, rings_5, 12, 36.05, 35). fig_pt(chain_mail, rings_5, 13, 37.67, 35.9). fig_pt(chain_mail, rings_5, 14, 39.29, 35). fig_pt(chain_mail, rings_5, 15, 40.92, 35.9). fig_pt(chain_mail, rings_5, 16, 42.54, 35). fig_pt(chain_mail, rings_5, 17, 44.16, 35.9). fig_pt(chain_mail, rings_5, 18, 45.78, 35). fig_pt(chain_mail, rings_5, 19, 47.4, 35.9).
+fig_part(chain_mail, rings_6, 110, cut). fig_line(chain_mail, rings_6, 0.55). fig_pt(chain_mail, rings_6, 0, 16.6, 39.5). fig_pt(chain_mail, rings_6, 1, 18.22, 40.4). fig_pt(chain_mail, rings_6, 2, 19.84, 39.5). fig_pt(chain_mail, rings_6, 3, 21.46, 40.4). fig_pt(chain_mail, rings_6, 4, 23.08, 39.5). fig_pt(chain_mail, rings_6, 5, 24.71, 40.4). fig_pt(chain_mail, rings_6, 6, 26.33, 39.5). fig_pt(chain_mail, rings_6, 7, 27.95, 40.4). fig_pt(chain_mail, rings_6, 8, 29.57, 39.5). fig_pt(chain_mail, rings_6, 9, 31.19, 40.4). fig_pt(chain_mail, rings_6, 10, 32.81, 39.5). fig_pt(chain_mail, rings_6, 11, 34.43, 40.4). fig_pt(chain_mail, rings_6, 12, 36.05, 39.5). fig_pt(chain_mail, rings_6, 13, 37.67, 40.4). fig_pt(chain_mail, rings_6, 14, 39.29, 39.5). fig_pt(chain_mail, rings_6, 15, 40.92, 40.4). fig_pt(chain_mail, rings_6, 16, 42.54, 39.5). fig_pt(chain_mail, rings_6, 17, 44.16, 40.4). fig_pt(chain_mail, rings_6, 18, 45.78, 39.5). fig_pt(chain_mail, rings_6, 19, 47.4, 40.4).
+fig_part(chain_mail, rings_7, 120, cut). fig_line(chain_mail, rings_7, 0.55). fig_pt(chain_mail, rings_7, 0, 16.6, 44). fig_pt(chain_mail, rings_7, 1, 18.22, 44.9). fig_pt(chain_mail, rings_7, 2, 19.84, 44). fig_pt(chain_mail, rings_7, 3, 21.46, 44.9). fig_pt(chain_mail, rings_7, 4, 23.08, 44). fig_pt(chain_mail, rings_7, 5, 24.71, 44.9). fig_pt(chain_mail, rings_7, 6, 26.33, 44). fig_pt(chain_mail, rings_7, 7, 27.95, 44.9). fig_pt(chain_mail, rings_7, 8, 29.57, 44). fig_pt(chain_mail, rings_7, 9, 31.19, 44.9). fig_pt(chain_mail, rings_7, 10, 32.81, 44). fig_pt(chain_mail, rings_7, 11, 34.43, 44.9). fig_pt(chain_mail, rings_7, 12, 36.05, 44). fig_pt(chain_mail, rings_7, 13, 37.67, 44.9). fig_pt(chain_mail, rings_7, 14, 39.29, 44). fig_pt(chain_mail, rings_7, 15, 40.92, 44.9). fig_pt(chain_mail, rings_7, 16, 42.54, 44). fig_pt(chain_mail, rings_7, 17, 44.16, 44.9). fig_pt(chain_mail, rings_7, 18, 45.78, 44). fig_pt(chain_mail, rings_7, 19, 47.4, 44.9).
+fig_part(chain_mail, rings_8, 130, cut). fig_line(chain_mail, rings_8, 0.55). fig_pt(chain_mail, rings_8, 0, 16.6, 48.5). fig_pt(chain_mail, rings_8, 1, 18.22, 49.4). fig_pt(chain_mail, rings_8, 2, 19.84, 48.5). fig_pt(chain_mail, rings_8, 3, 21.46, 49.4). fig_pt(chain_mail, rings_8, 4, 23.08, 48.5). fig_pt(chain_mail, rings_8, 5, 24.71, 49.4). fig_pt(chain_mail, rings_8, 6, 26.33, 48.5). fig_pt(chain_mail, rings_8, 7, 27.95, 49.4). fig_pt(chain_mail, rings_8, 8, 29.57, 48.5). fig_pt(chain_mail, rings_8, 9, 31.19, 49.4). fig_pt(chain_mail, rings_8, 10, 32.81, 48.5). fig_pt(chain_mail, rings_8, 11, 34.43, 49.4). fig_pt(chain_mail, rings_8, 12, 36.05, 48.5). fig_pt(chain_mail, rings_8, 13, 37.67, 49.4). fig_pt(chain_mail, rings_8, 14, 39.29, 48.5). fig_pt(chain_mail, rings_8, 15, 40.92, 49.4). fig_pt(chain_mail, rings_8, 16, 42.54, 48.5). fig_pt(chain_mail, rings_8, 17, 44.16, 49.4). fig_pt(chain_mail, rings_8, 18, 45.78, 48.5). fig_pt(chain_mail, rings_8, 19, 47.4, 49.4).
+fig_part(chain_mail, rings_9, 140, cut). fig_line(chain_mail, rings_9, 0.55). fig_pt(chain_mail, rings_9, 0, 16.6, 53). fig_pt(chain_mail, rings_9, 1, 18.22, 53.9). fig_pt(chain_mail, rings_9, 2, 19.84, 53). fig_pt(chain_mail, rings_9, 3, 21.46, 53.9). fig_pt(chain_mail, rings_9, 4, 23.08, 53). fig_pt(chain_mail, rings_9, 5, 24.71, 53.9). fig_pt(chain_mail, rings_9, 6, 26.33, 53). fig_pt(chain_mail, rings_9, 7, 27.95, 53.9). fig_pt(chain_mail, rings_9, 8, 29.57, 53). fig_pt(chain_mail, rings_9, 9, 31.19, 53.9). fig_pt(chain_mail, rings_9, 10, 32.81, 53). fig_pt(chain_mail, rings_9, 11, 34.43, 53.9). fig_pt(chain_mail, rings_9, 12, 36.05, 53). fig_pt(chain_mail, rings_9, 13, 37.67, 53.9). fig_pt(chain_mail, rings_9, 14, 39.29, 53). fig_pt(chain_mail, rings_9, 15, 40.92, 53.9). fig_pt(chain_mail, rings_9, 16, 42.54, 53). fig_pt(chain_mail, rings_9, 17, 44.16, 53.9). fig_pt(chain_mail, rings_9, 18, 45.78, 53). fig_pt(chain_mail, rings_9, 19, 47.4, 53.9).
+fig_part(chain_mail, sleeve_l_1, 150, cut). fig_line(chain_mail, sleeve_l_1, 0.55). fig_pt(chain_mail, sleeve_l_1, 0, 7, 19). fig_pt(chain_mail, sleeve_l_1, 1, 8.55, 20.05). fig_pt(chain_mail, sleeve_l_1, 2, 10.1, 19.3). fig_pt(chain_mail, sleeve_l_1, 3, 11.65, 20.35). fig_pt(chain_mail, sleeve_l_1, 4, 13.2, 19.6).
+fig_part(chain_mail, sleeve_r_1, 160, cut). fig_line(chain_mail, sleeve_r_1, 0.55). fig_pt(chain_mail, sleeve_r_1, 0, 50.8, 19.6). fig_pt(chain_mail, sleeve_r_1, 1, 52.35, 20.35). fig_pt(chain_mail, sleeve_r_1, 2, 53.9, 19.3). fig_pt(chain_mail, sleeve_r_1, 3, 55.45, 20.05). fig_pt(chain_mail, sleeve_r_1, 4, 57, 19).
+fig_part(chain_mail, sleeve_l_2, 170, cut). fig_line(chain_mail, sleeve_l_2, 0.55). fig_pt(chain_mail, sleeve_l_2, 0, 5.6, 24). fig_pt(chain_mail, sleeve_l_2, 1, 7.08, 25.02). fig_pt(chain_mail, sleeve_l_2, 2, 8.56, 24.24). fig_pt(chain_mail, sleeve_l_2, 3, 10.04, 25.26). fig_pt(chain_mail, sleeve_l_2, 4, 11.52, 24.48). fig_pt(chain_mail, sleeve_l_2, 5, 13, 25.5).
+fig_part(chain_mail, sleeve_r_2, 180, cut). fig_line(chain_mail, sleeve_r_2, 0.55). fig_pt(chain_mail, sleeve_r_2, 0, 51, 24.6). fig_pt(chain_mail, sleeve_r_2, 1, 52.48, 25.38). fig_pt(chain_mail, sleeve_r_2, 2, 53.96, 24.36). fig_pt(chain_mail, sleeve_r_2, 3, 55.44, 25.14). fig_pt(chain_mail, sleeve_r_2, 4, 56.92, 24.12). fig_pt(chain_mail, sleeve_r_2, 5, 58.4, 24.9).
+fig_part(chain_mail, sleeve_l_3, 190, cut). fig_line(chain_mail, sleeve_l_3, 0.55). fig_pt(chain_mail, sleeve_l_3, 0, 4.4, 28.4). fig_pt(chain_mail, sleeve_l_3, 1, 6.04, 29.42). fig_pt(chain_mail, sleeve_l_3, 2, 7.68, 28.64). fig_pt(chain_mail, sleeve_l_3, 3, 9.32, 29.66). fig_pt(chain_mail, sleeve_l_3, 4, 10.96, 28.88). fig_pt(chain_mail, sleeve_l_3, 5, 12.6, 29.9).
+fig_part(chain_mail, sleeve_r_3, 200, cut). fig_line(chain_mail, sleeve_r_3, 0.55). fig_pt(chain_mail, sleeve_r_3, 0, 51.4, 29). fig_pt(chain_mail, sleeve_r_3, 1, 53.04, 29.78). fig_pt(chain_mail, sleeve_r_3, 2, 54.68, 28.76). fig_pt(chain_mail, sleeve_r_3, 3, 56.32, 29.54). fig_pt(chain_mail, sleeve_r_3, 4, 57.96, 28.52). fig_pt(chain_mail, sleeve_r_3, 5, 59.6, 29.3).
+
+% the wizard's robes: a pointed hood, wide sleeves, a rope belt, stars stitched on the hem and sleeves
+fig_grid(robes, 64).
+fig_part(robes, hood, 10, fill). fig_round(robes, hood, 2). fig_pt(robes, hood, 0, 32, 1). fig_pt(robes, hood, 1, 38.5, 5.5). fig_pt(robes, hood, 2, 42, 13). fig_pt(robes, hood, 3, 42, 20). fig_pt(robes, hood, 4, 22, 20). fig_pt(robes, hood, 5, 22, 13). fig_pt(robes, hood, 6, 25.5, 5.5).
+fig_part(robes, hood_dark, 20, cut). fig_round(robes, hood_dark, 2). fig_pt(robes, hood_dark, 0, 32, 6.2). fig_pt(robes, hood_dark, 1, 36.6, 10.4). fig_pt(robes, hood_dark, 2, 37.6, 17.4). fig_pt(robes, hood_dark, 3, 26.4, 17.4). fig_pt(robes, hood_dark, 4, 27.4, 10.4).
+fig_part(robes, robe, 30, fill). fig_round(robes, robe, 1). fig_pt(robes, robe, 0, 22.5, 20.5). fig_pt(robes, robe, 1, 41.5, 20.5). fig_pt(robes, robe, 2, 46, 25). fig_pt(robes, robe, 3, 47, 36). fig_pt(robes, robe, 4, 50, 48). fig_pt(robes, robe, 5, 54, 61.5). fig_pt(robes, robe, 6, 10, 61.5). fig_pt(robes, robe, 7, 14, 48). fig_pt(robes, robe, 8, 17, 36). fig_pt(robes, robe, 9, 18, 25).
+fig_part(robes, sleeve_l, 40, fill). fig_round(robes, sleeve_l, 1). fig_pt(robes, sleeve_l, 0, 19, 21.5). fig_pt(robes, sleeve_l, 1, 13.5, 25). fig_pt(robes, sleeve_l, 2, 7.5, 36). fig_pt(robes, sleeve_l, 3, 3.5, 46). fig_pt(robes, sleeve_l, 4, 15.5, 46.5). fig_pt(robes, sleeve_l, 5, 17, 37).
+fig_part(robes, sleeve_r, 50, fill). fig_round(robes, sleeve_r, 1). fig_pt(robes, sleeve_r, 0, 45, 21.5). fig_pt(robes, sleeve_r, 1, 50.5, 25). fig_pt(robes, sleeve_r, 2, 56.5, 36). fig_pt(robes, sleeve_r, 3, 60.5, 46). fig_pt(robes, sleeve_r, 4, 48.5, 46.5). fig_pt(robes, sleeve_r, 5, 47, 37).
+% the rope belt, its knot and two tails
+fig_part(robes, belt, 60, fill). fig_pt(robes, belt, 0, 16.6, 33.4). fig_pt(robes, belt, 1, 47.4, 33.4). fig_pt(robes, belt, 2, 47.8, 36.6). fig_pt(robes, belt, 3, 16.2, 36.6).
+fig_part(robes, knot, 70, fill). fig_oval(robes, knot, 35.5, 35, 2.2, 2.2).
+fig_part(robes, tail_1, 80, fill). fig_limb(robes, tail_1, 35, 37.5, 33.6, 48, 1.1, 0.9, 0).
+fig_part(robes, tail_2, 90, fill). fig_limb(robes, tail_2, 36.6, 37.5, 39, 46.5, 1.1, 0.9, 0).
+% the folds, the hem
+fig_part(robes, fold_1, 100, cut). fig_line(robes, fold_1, 0.6). fig_pt(robes, fold_1, 0, 24, 39). fig_pt(robes, fold_1, 1, 21, 56).
+fig_part(robes, fold_2, 110, cut). fig_line(robes, fold_2, 0.6). fig_pt(robes, fold_2, 0, 30, 40). fig_pt(robes, fold_2, 1, 29.4, 56).
+fig_part(robes, fold_3, 120, cut). fig_line(robes, fold_3, 0.6). fig_pt(robes, fold_3, 0, 42, 39). fig_pt(robes, fold_3, 1, 44.6, 55).
+fig_part(robes, hem, 130, cut). fig_line(robes, hem, 0.6). fig_pt(robes, hem, 0, 11.4, 57.8). fig_pt(robes, hem, 1, 52.6, 57.8).
+fig_part(robes, cuff_l, 140, cut). fig_line(robes, cuff_l, 0.6). fig_pt(robes, cuff_l, 0, 5, 43.2). fig_pt(robes, cuff_l, 1, 16, 43.6).
+fig_part(robes, cuff_r, 150, cut). fig_line(robes, cuff_r, 0.6). fig_pt(robes, cuff_r, 0, 48, 43.6). fig_pt(robes, cuff_r, 1, 59, 43.2).
+% the stars, stitched
+fig_part(robes, star_1, 160, cut). fig_pt(robes, star_1, 0, 17, 50.8). fig_pt(robes, star_1, 1, 17.54, 52.25). fig_pt(robes, star_1, 2, 19.09, 52.32). fig_pt(robes, star_1, 3, 17.88, 53.29). fig_pt(robes, star_1, 4, 18.29, 54.78). fig_pt(robes, star_1, 5, 17, 53.92). fig_pt(robes, star_1, 6, 15.71, 54.78). fig_pt(robes, star_1, 7, 16.12, 53.29). fig_pt(robes, star_1, 8, 14.91, 52.32). fig_pt(robes, star_1, 9, 16.46, 52.25).
+fig_part(robes, star_2, 170, cut). fig_pt(robes, star_2, 0, 26, 47.2). fig_pt(robes, star_2, 1, 26.44, 48.39). fig_pt(robes, star_2, 2, 27.71, 48.44). fig_pt(robes, star_2, 3, 26.72, 49.23). fig_pt(robes, star_2, 4, 27.06, 50.46). fig_pt(robes, star_2, 5, 26, 49.76). fig_pt(robes, star_2, 6, 24.94, 50.46). fig_pt(robes, star_2, 7, 25.28, 49.23). fig_pt(robes, star_2, 8, 24.29, 48.44). fig_pt(robes, star_2, 9, 25.56, 48.39).
+fig_part(robes, star_3, 180, cut). fig_pt(robes, star_3, 0, 37, 50.2). fig_pt(robes, star_3, 1, 37.54, 51.65). fig_pt(robes, star_3, 2, 39.09, 51.72). fig_pt(robes, star_3, 3, 37.88, 52.69). fig_pt(robes, star_3, 4, 38.29, 54.18). fig_pt(robes, star_3, 5, 37, 53.32). fig_pt(robes, star_3, 6, 35.71, 54.18). fig_pt(robes, star_3, 7, 36.12, 52.69). fig_pt(robes, star_3, 8, 34.91, 51.72). fig_pt(robes, star_3, 9, 36.46, 51.65).
+fig_part(robes, star_4, 190, cut). fig_pt(robes, star_4, 0, 46, 46.7). fig_pt(robes, star_4, 1, 46.44, 47.89). fig_pt(robes, star_4, 2, 47.71, 47.94). fig_pt(robes, star_4, 3, 46.72, 48.73). fig_pt(robes, star_4, 4, 47.06, 49.96). fig_pt(robes, star_4, 5, 46, 49.26). fig_pt(robes, star_4, 6, 44.94, 49.96). fig_pt(robes, star_4, 7, 45.28, 48.73). fig_pt(robes, star_4, 8, 44.29, 47.94). fig_pt(robes, star_4, 9, 45.56, 47.89).
+fig_part(robes, star_5, 200, cut). fig_pt(robes, star_5, 0, 10.4, 37.7). fig_pt(robes, star_5, 1, 10.84, 38.89). fig_pt(robes, star_5, 2, 12.11, 38.94). fig_pt(robes, star_5, 3, 11.12, 39.73). fig_pt(robes, star_5, 4, 11.46, 40.96). fig_pt(robes, star_5, 5, 10.4, 40.26). fig_pt(robes, star_5, 6, 9.34, 40.96). fig_pt(robes, star_5, 7, 9.68, 39.73). fig_pt(robes, star_5, 8, 8.69, 38.94). fig_pt(robes, star_5, 9, 9.96, 38.89).
+fig_part(robes, star_6, 210, cut). fig_pt(robes, star_6, 0, 53.4, 37.7). fig_pt(robes, star_6, 1, 53.84, 38.89). fig_pt(robes, star_6, 2, 55.11, 38.94). fig_pt(robes, star_6, 3, 54.12, 39.73). fig_pt(robes, star_6, 4, 54.46, 40.96). fig_pt(robes, star_6, 5, 53.4, 40.26). fig_pt(robes, star_6, 6, 52.34, 40.96). fig_pt(robes, star_6, 7, 52.68, 39.73). fig_pt(robes, star_6, 8, 51.69, 38.94). fig_pt(robes, star_6, 9, 52.96, 38.89).
+fig_part(robes, star_7, 220, cut). fig_pt(robes, star_7, 0, 32, 26.2). fig_pt(robes, star_7, 1, 32.44, 27.39). fig_pt(robes, star_7, 2, 33.71, 27.44). fig_pt(robes, star_7, 3, 32.72, 28.23). fig_pt(robes, star_7, 4, 33.06, 29.46). fig_pt(robes, star_7, 5, 32, 28.76). fig_pt(robes, star_7, 6, 30.94, 29.46). fig_pt(robes, star_7, 7, 31.28, 28.23). fig_pt(robes, star_7, 8, 30.29, 27.44). fig_pt(robes, star_7, 9, 31.56, 27.39).
+
+% the kite shield: a raised cross on its field, rivets round the rim, dented and scored
+fig_grid(shield, 64).
+fig_part(shield, shield, 10, fill). fig_round(shield, shield, 2). fig_pt(shield, shield, 0, 12, 6). fig_pt(shield, shield, 1, 32, 3). fig_pt(shield, shield, 2, 52, 6). fig_pt(shield, shield, 3, 54.5, 15). fig_pt(shield, shield, 4, 52.5, 29). fig_pt(shield, shield, 5, 45, 45). fig_pt(shield, shield, 6, 32, 62.5). fig_pt(shield, shield, 7, 19, 45). fig_pt(shield, shield, 8, 11.5, 29). fig_pt(shield, shield, 9, 9.5, 15).
+fig_part(shield, rim, 20, cut). fig_line(shield, rim, 0.7). fig_pt(shield, rim, 0, 14, 9). fig_pt(shield, rim, 1, 32, 6.4). fig_pt(shield, rim, 2, 50, 9). fig_pt(shield, rim, 3, 51.6, 15.4). fig_pt(shield, rim, 4, 49.8, 28.4). fig_pt(shield, rim, 5, 42.6, 43.4). fig_pt(shield, rim, 6, 32, 57.6). fig_pt(shield, rim, 7, 21.4, 43.4). fig_pt(shield, rim, 8, 14.2, 28.4). fig_pt(shield, rim, 9, 12.4, 15.4). fig_pt(shield, rim, 10, 14, 9).
+% the dents: bites out of the rim, scores across the field
+fig_part(shield, dent_1, 30, cut). fig_oval(shield, dent_1, 47.5, 4.8, 2.2, 2.2).
+fig_part(shield, dent_2, 40, cut). fig_oval(shield, dent_2, 10.2, 24.5, 1.6, 1.6).
+fig_part(shield, score_1, 50, cut). fig_line(shield, score_1, 0.6). fig_pt(shield, score_1, 0, 39.5, 35). fig_pt(shield, score_1, 1, 44.5, 30.5).
+fig_part(shield, score_2, 60, cut). fig_line(shield, score_2, 0.6). fig_pt(shield, score_2, 0, 19, 30.5). fig_pt(shield, score_2, 1, 21.5, 35.5).
+fig_part(shield, score_3, 70, cut). fig_line(shield, score_3, 0.6). fig_pt(shield, score_3, 0, 35.2, 48.5). fig_pt(shield, score_3, 1, 37.2, 46.2). fig_pt(shield, score_3, 2, 36.4, 44).
+% the cross, raised: each its gap round it
+fig_part(shield, cross_v, 80, fill). fig_limb(shield, cross_v, 32, 11, 32, 49, 2.6, 2.6, 0).
+fig_part(shield, cross_h, 90, join). fig_limb(shield, cross_h, 18, 22, 46, 22, 2.6, 2.6, 0).
+% the rivets inside the rim
+fig_part(shield, rivet_1, 100, cut). fig_oval(shield, rivet_1, 16.4, 11.6, 0.9, 0.9).
+fig_part(shield, rivet_2, 110, cut). fig_oval(shield, rivet_2, 32, 9.4, 0.9, 0.9).
+fig_part(shield, rivet_3, 120, cut). fig_oval(shield, rivet_3, 47.6, 11.6, 0.9, 0.9).
+fig_part(shield, rivet_4, 130, cut). fig_oval(shield, rivet_4, 48.4, 24, 0.9, 0.9).
+fig_part(shield, rivet_5, 140, cut). fig_oval(shield, rivet_5, 15.6, 24, 0.9, 0.9).
+fig_part(shield, rivet_6, 150, cut). fig_oval(shield, rivet_6, 43.6, 38, 0.9, 0.9).
+fig_part(shield, rivet_7, 160, cut). fig_oval(shield, rivet_7, 20.4, 38, 0.9, 0.9).
+fig_part(shield, rivet_8, 170, cut). fig_oval(shield, rivet_8, 32, 53, 0.9, 0.9).
+
+% the gold pouch: a fat bag, its neck drawn tight with a string, a ruffled top; coins spilled at its foot
+fig_grid(pouch, 64).
+fig_part(pouch, ruffle, 10, fill). fig_round(pouch, ruffle, 1). fig_pt(pouch, ruffle, 0, 26.5, 20). fig_pt(pouch, ruffle, 1, 22.5, 11.5). fig_pt(pouch, ruffle, 2, 26.5, 13.6). fig_pt(pouch, ruffle, 3, 28.6, 8). fig_pt(pouch, ruffle, 4, 32, 12.4). fig_pt(pouch, ruffle, 5, 35.4, 8). fig_pt(pouch, ruffle, 6, 37.5, 13.6). fig_pt(pouch, ruffle, 7, 41.5, 11.5). fig_pt(pouch, ruffle, 8, 37.5, 20).
+fig_part(pouch, bag, 20, fill). fig_round(pouch, bag, 3). fig_pt(pouch, bag, 0, 27.5, 21.5). fig_pt(pouch, bag, 1, 36.5, 21.5). fig_pt(pouch, bag, 2, 40, 25). fig_pt(pouch, bag, 3, 49, 32). fig_pt(pouch, bag, 4, 54, 43). fig_pt(pouch, bag, 5, 52, 53). fig_pt(pouch, bag, 6, 44, 58). fig_pt(pouch, bag, 7, 20, 58). fig_pt(pouch, bag, 8, 12, 53). fig_pt(pouch, bag, 9, 10, 43). fig_pt(pouch, bag, 10, 15, 32). fig_pt(pouch, bag, 11, 24, 25).
+% the drawstring: a cord round the neck, a knot, its ends hanging over the bag
+fig_part(pouch, string, 30, fill). fig_limb(pouch, string, 25.4, 22.4, 38.6, 22.4, 1.3, 1.3, 0).
+fig_part(pouch, string_knot, 40, fill). fig_oval(pouch, string_knot, 39.6, 23, 1.8, 1.8).
+fig_part(pouch, string_end_1, 50, fill). fig_bend(pouch, string_end_1, 40.4, 24.6, 44.6, 27, 43.4, 34, 0.9, 0.7).
+fig_part(pouch, string_end_2, 60, fill). fig_bend(pouch, string_end_2, 41.4, 23.8, 48, 24.4, 49.6, 29.6, 0.9, 0.7).
+% the folds of the bag, gathered at its neck
+fig_part(pouch, fold_1, 70, cut). fig_line(pouch, fold_1, 0.6). fig_pt(pouch, fold_1, 0, 28, 26.5). fig_pt(pouch, fold_1, 1, 25, 32). fig_pt(pouch, fold_1, 2, 23.5, 40).
+fig_part(pouch, fold_2, 80, cut). fig_line(pouch, fold_2, 0.6). fig_pt(pouch, fold_2, 0, 32, 27). fig_pt(pouch, fold_2, 1, 31.6, 36).
+fig_part(pouch, fold_3, 90, cut). fig_line(pouch, fold_3, 0.6). fig_pt(pouch, fold_3, 0, 36, 26.5). fig_pt(pouch, fold_3, 1, 39, 32.5).
+fig_part(pouch, seam, 100, cut). fig_line(pouch, seam, 0.6). fig_pt(pouch, seam, 0, 14, 51.6). fig_pt(pouch, seam, 1, 24, 54.4). fig_pt(pouch, seam, 2, 40, 54.4). fig_pt(pouch, seam, 3, 50, 51.6).
+% the coins: each a rim and a face
+fig_part(pouch, coin_1, 110, fill). fig_oval(pouch, coin_1, 13, 60, 6, 2.8).
+fig_part(pouch, coin_1_rim, 120, cut). fig_oval(pouch, coin_1_rim, 13, 59.8, 4.4, 1.7).
+fig_part(pouch, coin_1_face, 130, join). fig_oval(pouch, coin_1_face, 13, 59.8, 3.4, 1).
+fig_part(pouch, coin_2, 140, fill). fig_oval(pouch, coin_2, 49, 61.2, 6, 2.8).
+fig_part(pouch, coin_2_rim, 150, cut). fig_oval(pouch, coin_2_rim, 49, 61, 4.4, 1.7).
+fig_part(pouch, coin_2_face, 160, join). fig_oval(pouch, coin_2_face, 49, 61, 3.4, 1).
+fig_part(pouch, coin_3, 170, fill). fig_oval(pouch, coin_3, 50, 57.6, 6, 2.8).
+fig_part(pouch, coin_3_rim, 180, cut). fig_oval(pouch, coin_3_rim, 50, 57.4, 4.4, 1.7).
+fig_part(pouch, coin_3_face, 190, join). fig_oval(pouch, coin_3_face, 50, 57.4, 3.4, 1).
+fig_part(pouch, coin_4, 200, fill). fig_oval(pouch, coin_4, 51, 54, 6, 2.8).
+fig_part(pouch, coin_4_rim, 210, cut). fig_oval(pouch, coin_4_rim, 51, 53.8, 4.4, 1.7).
+fig_part(pouch, coin_4_face, 220, join). fig_oval(pouch, coin_4_face, 51, 53.8, 3.4, 1).
+
+% the hand torch: a haft, a rag-wrapped head, its flame rising straight up; tilted as the weapons are
+fig_grid(torch, 64).
+fig_part(torch, haft, 10, fill). fig_limb(torch, haft, 13.11, 60.87, 37.73, 29.35, 2.3, 2.8, 0).
+fig_part(torch, haft_grain_1, 20, cut). fig_line(torch, haft_grain_1, 0.5). fig_pt(torch, haft_grain_1, 0, 31.26, 36.99). fig_pt(torch, haft_grain_1, 1, 26.81, 43.66).
+fig_part(torch, haft_grain_2, 30, cut). fig_line(torch, haft_grain_2, 0.5). fig_pt(torch, haft_grain_2, 0, 23.27, 48.51). fig_pt(torch, haft_grain_2, 1, 18.49, 53.66).
+fig_part(torch, haft_butt, 40, cut). fig_line(torch, haft_butt, 0.6). fig_pt(torch, haft_butt, 0, 12.69, 57.5). fig_pt(torch, haft_butt, 1, 16.47, 60.46).
+% the head: rags bound round it
+fig_part(torch, head, 50, fill). fig_round(torch, head, 2). fig_pt(torch, head, 0, 41.8, 16.67). fig_pt(torch, head, 1, 49.05, 22.33). fig_pt(torch, head, 2, 40.75, 33.61). fig_pt(torch, head, 3, 32.87, 27.45).
+fig_part(torch, rag_1, 60, cut). fig_line(torch, rag_1, 0.7). fig_pt(torch, rag_1, 0, 38.31, 20.16). fig_pt(torch, rag_1, 1, 47.99, 24.67).
+fig_part(torch, rag_2, 70, cut). fig_line(torch, rag_2, 0.7). fig_pt(torch, rag_2, 0, 35.85, 23.31). fig_pt(torch, rag_2, 1, 45.52, 27.82).
+fig_part(torch, rag_3, 80, cut). fig_line(torch, rag_3, 0.7). fig_pt(torch, rag_3, 0, 33.39, 26.46). fig_pt(torch, rag_3, 1, 43.06, 30.98).
+% the flame: tongues licking up, hollow at its heart; two sparks
+fig_part(torch, flame, 90, fill). fig_round(torch, flame, 2). fig_pt(torch, flame, 0, 39.34, 19.11). fig_pt(torch, flame, 1, 37.34, 12.61). fig_pt(torch, flame, 2, 39.34, 7.61). fig_pt(torch, flame, 3, 41.74, 10.71). fig_pt(torch, flame, 4, 42.74, 4.61). fig_pt(torch, flame, 5, 45.34, 8.91). fig_pt(torch, flame, 6, 47.14, 3.11). fig_pt(torch, flame, 7, 49.14, 8.51). fig_pt(torch, flame, 8, 51.14, 6.11). fig_pt(torch, flame, 9, 51.74, 11.11). fig_pt(torch, flame, 10, 53.94, 14.11). fig_pt(torch, flame, 11, 52.14, 19.11).
+fig_part(torch, flame_heart, 100, cut). fig_oval(torch, flame_heart, 45.94, 14.51, 1.9, 3).
+fig_part(torch, spark_1, 110, fill). fig_oval(torch, spark_1, 35.74, 5.61, 0.9, 0.9).
+fig_part(torch, spark_2, 120, fill). fig_oval(torch, spark_2, 55.34, 4.11, 0.8, 0.8).

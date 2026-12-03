@@ -1,0 +1,128 @@
+% knapsack.view - the page of knapsack.lp, as rules: the items as bars (as wide as they are
+% heavy, as tall as they are worth), the ones in the best choice lit and packed into the sack
+% below, and the program's dynamic-programming table st(I, W, V) as a table (the best value
+% of items 1..I weighing W), the way back through it framed. The view finds the choice by
+% walking st/3 back from best/1; every value is the program's. cap/1 and item/3, the program's
+% facts, are the view's state (parameters): sliders change the capacity and each item.
+% Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: the chosen
+% items' bars dithered and lit, the others outlined and dim, the sack in outlines; the table its
+% numbers alone, brighter as they are larger, the way back framed.
+:- use_view(plato).
+:- include('knapsack.lp').
+
+% ================================================================ the state
+:- state cap/1.        % the capacity (knapsack.lp's own, as it starts)
+:- state item/3.       % the items: item(I, Weight, Value)
+:- state orig/3.
+:- state booted/0.
+
+add booted :- \+ booted.
+add orig(I, W, V) :- \+ booted, item(I, W, V).
+
+add cap(K) :- slid(sack, cap, V), K is round(V).
+del cap(K) :- slid(sack, cap, _), cap(K).
+add item(I, W, V) :- slid(items, w(I), X), item(I, _, V), W is round(X).
+del item(I, W, V) :- slid(items, w(I), _), item(I, W, V).
+add item(I, W, V) :- slid(items, v(I), X), item(I, W, _), V is round(X).
+del item(I, W, V) :- slid(items, v(I), _), item(I, W, V).
+add item(I, W, V) :- clicked(items, reset), orig(I, W, V).
+del item(I, W, V) :- clicked(items, reset), item(I, W, V).
+
+% ================================================================ the best choice, walked back through st/3
+% from the lightest final state with the best value: an item is left out when the row above
+% has the same weight and value, else taken (the row above then has its weight and value less)
+:- table end_w(min).
+end_w(W) :- n(N), best(V), st(N, W, V).
+back(N, W, V) :- n(N), end_w(W), best(V).
+back(I0, W, V) :- back(I, W, V), I > 0, I0 is I - 1, st(I0, W, V).
+back(I0, W0, V0) :- back(I, W, V), I > 0, I0 is I - 1, \+ st(I0, W, V), item(I, WI, VI),
+    W0 is W - WI, V0 is V - VI, st(I0, W0, V0).
+taken(I) :- back(I, W, V), I > 0, I0 is I - 1, \+ st(I0, W, V).
+:- table used(sum).
+used(W) :- taken(I), item(I, W, _).
+used_or_0(W) :- used(W).
+used_or_0(0) :- \+ used(_).
+packed_at(I, O) :- taken(I), aggregate_all(sum(W), (taken(J), J < I, item(J, W, _)), O).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: bars and the table dithered, the rest lines and characters)
+title("Knapsack").
+subtitle("0/1 knapsack as dynamic programming in the (max, +) semiring: knapsack.lp's st(I, W, V) and best/1.").
+status(T) :- best(V), used_or_0(W), cap(K),
+    atomics_to_string(["best value ", V, " · weight ", W, " of ", K, " · the chosen items lit · slide the capacity or an item"], T).
+% ---------------------------------------------------------------- the items: bars, the chosen ones lit
+% (a bar V x 0.3 high: a flat chart, so that the three regions' words can be large at 800 x 600)
+region(items, -1, 20, 49, -13).
+region_order(items, 0).
+box(items, bar(I), X0, 0, X1, H) :- item(I, W, V), X0 is (I - 1) * 12 + 1, X1 is X0 + W, H is 0.3 * V.
+style(bar(I), tone, hot) :- taken(I).
+style(bar(I), fill, hot) :- taken(I).
+style(bar(I), fill_alpha, 0.22) :- taken(I).
+style(bar(I), tone, dim) :- item(I, _, _), \+ taken(I).
+text(items, name(I), X, -2.6, T) :- item(I, _, _), X is (I - 1) * 12 + 1, atomics_to_string(["#", I], T).
+text(items, wv(I), X, -6.6, T) :- item(I, W, _), X is (I - 1) * 12 + 1, atomics_to_string(["w ", W], T).
+text(items, vv(I), X, -10.4, T) :- item(I, _, V), X is (I - 1) * 12 + 1, atomics_to_string(["v ", V], T).
+style(vv(I), size, 16) :- item(I, _, _).
+style(vv(I), tone, hi) :- taken(I).
+style(vv(I), tone, mid) :- item(I, _, _), \+ taken(I).
+style(name(I), size, 18) :- item(I, _, _).
+style(wv(I), size, 16) :- item(I, _, _).
+style(wv(I), tone, hi) :- taken(I).
+style(wv(I), tone, mid) :- item(I, _, _), \+ taken(I).
+style(name(I), tone, hot) :- taken(I).
+style(name(I), tone, mid) :- item(I, _, _), \+ taken(I).
+line(items, ground, -1, 0, 49, 0).
+style(ground, tone, dim).  style(ground, glow, false).
+% ---------------------------------------------------------------- the sack: the capacity, the chosen items packed
+region(sack, -0.5, -1.2, 20.5, 2).
+region_order(sack, 1).
+box(sack, frame, 0, 0, K, 1) :- cap(K).
+style(frame, tone, line).
+box(sack, packed(I), O, 0.15, X1, 0.85) :- packed_at(I, O), item(I, W, _), X1 is O + W.
+style(packed(I), tone, hot) :- taken(I).
+text(sack, packed_name(I), X, 1.5, T) :- packed_at(I, O), item(I, W, _), X is O + W / 2, atomics_to_string(["#", I], T).
+style(packed_name(I), anchor, middle) :- taken(I).
+style(packed_name(I), tone, hot) :- taken(I).
+style(packed_name(I), size, 16) :- taken(I).
+text(sack, sack_label, 0, -0.6, T) :- cap(K), used_or_0(W), atomics_to_string(["the sack: ", W, " of ", K], T).
+style(sack_label, tone, line).  style(sack_label, size, 20).
+% ---------------------------------------------------------------- the table st(I, W, V): rows I, columns W
+region(table, -0.2, -0.9, K1, N1) :- cap(K), n(N), K1 is K + 1.2, N1 is N + 1.2.
+region_order(table, 2).
+% (no raster: in one bit a cell is too few dots to show a value and a number at once - the number
+% is the value, brighter as it is larger)
+text(table, v(I, W), X, Y, V) :- st(I, W, V), X is W + 0.5, Y is I + 0.5.
+style(v(I, W), anchor, middle) :- st(I, W, _).
+style(v(I, W), size, S) :- st(I, W, _), cap(K), S is min(15, 240 / (K + 1.2)).   % (smaller as the columns narrow)
+share(I, W, F) :- st(I, W, V), best(B), F is V / max(B, 1).
+style(v(I, W), tone, hot) :- share(I, W, F), F >= 0.75.
+style(v(I, W), tone, hi) :- share(I, W, F), F >= 0.4, F < 0.75.
+style(v(I, W), tone, line) :- share(I, W, F), F > 0, F < 0.4.
+style(v(I, W), tone, mid) :- share(I, W, F), F =< 0.
+box(table, way(I, W), W, I, X1, Y1) :- back(I, W, _), X1 is W + 1, Y1 is I + 1.
+style(way(I, W), tone, hot) :- back(I, W, _).
+style(way(I, W), width, 1.6) :- back(I, W, _).
+text(table, col(W), X, -0.45, W) :- cap(K), K =< 12, between(0, K, W), X is W + 0.5.
+text(table, col(W), X, -0.45, W) :- cap(K), K > 12, between(0, K, W), W mod 2 =:= 0, X is W + 0.5.   % (narrow columns: every other)
+style(col(W), anchor, middle) :- cap(K), between(0, K, W).
+style(col(W), tone, mid) :- cap(K), between(0, K, W).
+style(col(W), size, 15) :- cap(K), between(0, K, W).
+text(table, row(I), X, Y, I) :- n(N), between(0, N, I), cap(K), X is K + 1.1, Y is I + 0.5.
+style(row(I), tone, mid) :- n(N), between(0, N, I).
+style(row(I), size, 15) :- n(N), between(0, N, I).
+
+% ================================================================ the panels
+panel(sack, "Capacity", 1).
+span(sack, 1, 1, key, "cap").
+range(sack, 1, 2, cap, 0, 20, K) :- cap(K).
+span(sack, 1, 3, hot, K) :- cap(K).
+span(sack, 2, 1, note, "the table: a row per item considered (I), a column per total weight (W); framed, the way back to the best").
+
+panel(items, "Items", 2).
+span(items, I, 1, strong, T) :- item(I, _, _), atomics_to_string(["#", I], T).
+span(items, I, 2, key, "w") :- item(I, _, _).
+range(items, I, 3, w(I), 1, 10, W) :- item(I, W, _).
+span(items, I, 4, key, "v") :- item(I, _, _).
+range(items, I, 5, v(I), 0, 60, V) :- item(I, _, V).
+tag(items, I, 6, "in", on) :- taken(I).
+button(items, z, 1, reset, "Reset").

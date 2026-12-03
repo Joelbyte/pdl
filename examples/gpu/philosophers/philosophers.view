@@ -1,0 +1,234 @@
+% philosophers.view - the dining philosophers' page, as rules. philosophers.lp interprets a
+% language of boolean guarded commands whose state is one integer (a bit a variable:
+% philosopher I holds its first fork 3I, eats 3I+1; fork J lies on the table 3J+2) and finds
+% every state both protocols reach, breadth-first, and their deadlocks. It runs beside the
+% page (n given by the view: 15 seats, about 1 s on the GPU, or fewer). The view runs the
+% same commands (phil:cmd/5, the program's own) one at a time on a state of its own - the
+% bits tested and set with integer operations, as the program's interpreter does - and draws
+% the table: the philosophers thinking, holding a fork or eating, the forks where they are,
+% and the states over time. Click a philosopher: it does what it can; Run lets a scheduler
+% choose (at random, or greedy: a free first fork before anything else - the naive protocol
+% then deadlocks, the ordered one never does).
+% Drawn in PLATO IV's look (the PLATO kit, docs/plato.md), one bit a dot: each philosopher a
+% seated figure (below) in three poses - chin in hand thinking (cool, dull red), an arm raised
+% with one fork, both hands at the mouth eating (white-hot) - the forks as line characters; the
+% last 48 steps a strip of patterns (one fork checkered, eating solid), the search's levels two
+% lines (naive solid, ordered dashed).
+:- use_view(plato).
+plato_theme(plato1).
+:- program(phil, 'philosophers.lp', [], []).
+% (no `%! device` here: philosophers.lp runs on its own, the GPU - 1 s for 15 seats, 1.9 s on the CPU - and
+% the view on the server's device, the CPU by default: a step of the walk takes some 16 ms there, 130 ms on the GPU)
+
+% ================================================================ the state
+seats(15).             % the seats chosen
+% the program's n/1: the seats chosen - in a browser (the static site: no GPU, a Python of a few GB)
+% at most 13, whose 190,000 states and deadlock check fit there; 15 seats' check joins 46 million rows
+seated(N) :- seats(N), \+ in_browser.
+seated(N) :- seats(S), in_browser, N is min(S, 13).
+protocol(naive).       % naive or ordered
+policy(random).        % the scheduler: random or greedy
+:- state now_state/1.  % the state of the walk (one integer; none: the start)
+:- state clock/1.      % the walk's steps
+:- state hist/2.       % hist(K, State): the last 48 states
+:- state running/0.
+:- state last_act/2.   % last_act(Philosopher, Kind): the command made last
+
+'phil:n'(N) :- seated(N).
+phil(I) :- seated(N), N1 is N - 1, between(0, N1, I).
+cur(M) :- now_state(M).
+cur(M) :- \+ now_state(_), protocol(P), phil:start(P, M).
+tick_no(K) :- clock(K).
+tick_no(0) :- \+ clock(_).
+
+% ================================================================ the commands, as the program has them
+% each command is one philosopher's: take the first fork (sets 3I), the second (sets 3I+1), put both down (clears 3I+1)
+kind(take1, "takes its first fork"). kind(take2, "takes its second fork, eats"). kind(release, "puts both forks down").
+owner(I, take1, Need, Forbid, Off, On) :- protocol(P), phil:cmd(P, Need, Forbid, Off, On), phil(I), On =:= 1 << (3 * I).
+owner(I, take2, Need, Forbid, Off, On) :- protocol(P), phil:cmd(P, Need, Forbid, Off, On), phil(I), On =:= 1 << (3 * I + 1).
+owner(I, release, Need, Forbid, Off, On) :- protocol(P), phil:cmd(P, Need, Forbid, Off, On), phil(I), Off =:= 1 << (3 * I + 1).
+% enabled: Need in the state, Forbid not; the next state: Off out, On in
+enabled(I, K, M2) :- cur(M), owner(I, K, Need, Forbid, Off, On), M /\ Need =:= Need, M /\ Forbid =:= 0, M2 is (M xor Off) \/ On.
+deadlocked :- cur(_), phil:cmd(_, _, _, _, _), \+ enabled(_, _, _).
+% the scheduler: a hash of the page's random number per command (greedy: first forks first)
+kind_no(take1, 0). kind_no(take2, 1). kind_no(release, 2).
+:- table chosen_key(min).
+chosen_key(Q) :- enabled(I, K, _), kind_no(K, KN), seed(S), policy(Po), urgency(Po, K, U),
+    Q is U * 1000000000 + ((S + I * 7919 + KN * 104729) * 69069 + 12345) mod 1000003 * 100 + I * 3 + KN.
+urgency(random, K, 0) :- kind_no(K, _).
+urgency(greedy, take1, 0).
+urgency(greedy, K, 1) :- member(K, [take2, release]).
+picked(I, K) :- chosen_key(Q), R is Q mod 100, I is R // 3, KN is R mod 3, kind_no(K, KN).
+
+% ================================================================ a step of the walk
+act(I, K) :- clicked(node, ph(I)), enabled(I, K, _).
+act(I, K) :- ticked(walk), running, picked(I, K).
+act(I, K) :- clicked(controls, step), picked(I, K).
+act(I, K) :- pressed(arrowright), picked(I, K).
+add now_state(M2) :- act(I, K), enabled(I, K, M2).
+del now_state(M) :- act(_, _), now_state(M).
+add clock(K1) :- act(_, _), tick_no(K), K1 is K + 1.
+del clock(K) :- act(_, _), clock(K).
+add hist(K1, M2) :- act(I, Kd), enabled(I, Kd, M2), tick_no(K), K1 is K + 1.
+add hist(0, M) :- \+ hist(_, _), cur(M).
+del hist(K0, M) :- act(_, _), hist(K0, M), tick_no(K), K0 < K - 46.
+add last_act(I, K) :- act(I, K).
+del last_act(I, K) :- act(_, _), last_act(I, K).
+del running :- running, deadlocked.
+% starting over: the button, a new protocol or table
+restart :- clicked(controls, reset).
+restart :- pressed(escape).
+restart :- chose(protocols, _).
+restart :- clicked(sizes, _).
+del now_state(M) :- restart, now_state(M).
+del clock(K) :- restart, clock(K).
+del hist(K, M) :- restart, hist(K, M).
+del last_act(I, K) :- restart, last_act(I, K).
+del running :- restart, running.
+add protocol(P) :- chose(protocols, P).
+del protocol(P0) :- chose(protocols, _), protocol(P0).
+add seats(N) :- clicked(sizes, N).
+del seats(N0) :- clicked(sizes, _), seats(N0).
+add policy(P) :- chose(policies, P).
+del policy(P0) :- chose(policies, _), policy(P0).
+flip :- clicked(controls, run).
+flip :- pressed(space).
+add running :- flip, \+ running, \+ deadlocked.
+del running :- flip, running.
+timer(walk, 260) :- running.
+key(space). key(arrowright). key(escape).
+
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, run, "Run") :- \+ running.
+button(controls, 1, 1, run, "Pause") :- running.
+button_note(controls, run, "space").
+button(controls, 1, 2, step, "Step").  button_note(controls, step, "→").
+button(controls, 1, 3, reset, "Start over").  button_note(controls, reset, "esc").
+off(controls, run) :- deadlocked.
+off(controls, step) :- deadlocked.
+panel(protocols, "", 2).  bar(protocols).
+option(protocols, 1, naive, "naive: everyone left fork first").
+option(protocols, 1, ordered, "ordered: philosopher 0 right fork first").
+on(protocols, P) :- protocol(P).
+panel(policies, "", 3).  bar(policies).
+option(policies, 1, random, "scheduler: at random").
+option(policies, 1, greedy, "scheduler: greedy (free first forks first)").
+on(policies, P) :- policy(P).
+panel(sizes, "", 4).  bar(sizes).
+span(sizes, 1, 0, key, "seats").
+button(sizes, 1, N, N, N) :- \+ in_browser, member(N, [3, 5, 7, 10, 15]).
+button(sizes, 1, N, N, N) :- in_browser, member(N, [3, 5, 7, 10, 13]).
+on(sizes, N) :- seated(N).
+
+% ================================================================ the panels
+panel(walk, "", 1).
+span(walk, 1, 1, big, "Deadlock") :- deadlocked.
+span(walk, 1, 1, big, T) :- \+ deadlocked, tick_no(K), atomics_to_string(["step ", K], T).
+span(walk, 2, 1, note, "every philosopher holds one fork and waits for the other, for ever") :- deadlocked.
+span(walk, 2, 1, note, T) :- last_act(I, K), kind(K, Tx), \+ deadlocked, atomics_to_string(["philosopher ", I, " ", Tx], T).
+span(walk, 2, 1, note, "click a philosopher, or Run") :- \+ last_act(_, _), \+ deadlocked.
+span(walk, 3, 1, key, "eating").  span(walk, 3, 2, strong, N) :- eaters(N).
+span(walk, 3, 2, strong, 0) :- \+ eaters(_), cur(_).
+:- table eaters(sum).
+eaters(N) :- doing(_, eating), N = 1.
+panel(space, "Every state, breadth-first", 2).
+span(space, O, 1, key, P) :- protocol_no(P, O).
+span(space, O, 2, strong, T) :- protocol_no(P, O), phil:states(P, N), atomics_to_string([N, " states"], T).
+span(space, O, 3, hot, T) :- protocol_no(P, O), phil:deadlocks(P, N), atomics_to_string([N, " deadlocked"], T).
+span(space, O, 3, hi, "no deadlock") :- protocol_no(P, O), phil:states(P, _), \+ phil:deadlocks(P, _).
+span(space, 3, 1, note, "philosophers.lp is searching every state…") :- \+ phil:states(_, _).
+protocol_no(naive, 1). protocol_no(ordered, 2).
+
+% ================================================================ the picture
+title("Dining philosophers").
+subtitle("A language whose whole state is one integer, its interpreter one rule: every state of both protocols, breadth-first, and the deadlocks (philosophers.lp).").
+status(T) :- seated(N), protocol(P), cur(M), atomics_to_string([N, " philosophers · ", P, " · state ", M, " · click one to act"], T).
+% what each philosopher is doing (from the bits), and who holds which fork
+bit(M, B) :- cur(M), phil(I), between(0, 2, K), B is 3 * I + K, (M >> B) /\ 1 =:= 1.
+doing(I, eating) :- eats(I).
+doing(I, holding) :- one_fork(I).
+doing(I, thinking) :- phil(I), \+ eats(I), \+ one_fork(I).
+eats(I) :- phil(I), cur(M), E is 3 * I + 1, bit(M, E).
+one_fork(I) :- phil(I), cur(M), H is 3 * I, bit(M, H).
+fork_of(I, J1, J2) :- protocol(P), phil:forks(P, I, F, G), J1 is (F - 2) // 3, J2 is (G - 2) // 3.
+holds(I, J) :- doing(I, holding), fork_of(I, J, _).
+holds(I, J) :- doing(I, eating), fork_of(I, J, _).
+holds(I, J) :- doing(I, eating), fork_of(I, _, J).
+fork(J) :- phil(J).
+% the table: philosopher I at angle 90 - 360 I / n (clockwise from the top), fork J between J - 1 and J
+region(table, -1.66, 1.66, 1.66, -1.66).  region_order(table, 0).
+arc(table, board, 0, 0, 0.72, 0, 359.9).
+style(board, tone, dim).  style(board, width, 1.2).  style(board, glow, false).
+angle(I, A) :- phil(I), seated(N), A is pi / 2 - 2 * pi * I / N.
+node(table, ph(I), X, Y) :- angle(I, A), X is 1.18 * cos(A), Y is 1.18 * sin(A).
+% the philosophers: figures (below), a pose a doing, its heat the state (eating white-hot)
+pose(thinking, phil_think, 0.55).  pose(holding, phil_hold, 1.0).  pose(eating, phil_eat, 1.5).
+glyph(ph(I), F) :- doing(I, D), pose(D, F, _).
+style(ph(I), fig_heat, H) :- doing(I, D), pose(D, _, H).
+size(ph(I), 1.5) :- phil(I).
+% their numbers written outside the ring (a point's label is placed beside it, and fell between a
+% figure and a fork held next to it)
+text(table, num(I), X, Y, I) :- angle(I, A), X is 1.52 * cos(A), Y is 1.52 * sin(A).
+style(num(I), anchor, middle) :- phil(I).
+style(num(I), size, 17) :- phil(I).
+style(num(I), tone, mid) :- phil(I).
+pulse(ph(I)) :- deadlocked, doing(I, holding).
+flash(ph(I)) :- last_act(I, _).
+glyph_path(fork, "M0 11V-1M-4 -11V-5C-4 -1 4 -1 4 -5V-11M0 -11V-2").
+fork_angle(J, A) :- fork(J), seated(N), A is pi / 2 - 2 * pi * (J - 0.5) / N.
+node(table, fk(J), X, Y) :- fork(J), \+ holds(_, J), fork_angle(J, A), X is 0.55 * cos(A), Y is 0.55 * sin(A).
+node(table, fk(J), X, Y) :- holds(I, J), fork_angle(J, B), angle(I, A0), D is atan2(sin(B - A0), cos(B - A0)),
+    A is A0 + 0.45 * D, X is 0.9 * cos(A), Y is 0.9 * sin(A).
+glyph(fk(J), fork) :- fork(J).
+size(fk(J), 0.8) :- fork(J).
+color(fk(J), dim) :- fork(J), \+ holds(_, J).
+color(fk(J), hot) :- holds(_, J).
+% the states over time: a row a philosopher, a column a step (dark: thinking; checkered: one fork; solid: eating)
+region(time, -0.5, -2.8, 48.5, N) :- seated(N).
+region_order(time, 1).  region_scale(time, 0.75).
+cells(time, doings, X, I, V) :- hist(K, M), tick_no(T), X is 47 - (T - K), X >= 0, phil(I),
+    H is (M >> (3 * I)) /\ 1, E is (M >> (3 * I + 1)) /\ 1, tone_of(H, E, V).
+tone_of(1, 0, "s1"). tone_of(0, 1, "s0").
+text(time, time_label, -0.5, -1.5, "the last 48 steps").
+style(time_label, tone, mid).  style(time_label, size, 22).
+span(walk, 4, 1, note, "in the strip: checkered one fork, solid eating").
+% the breadth-first levels: states at each depth, both protocols
+region(levels, -1, 36, 101, -2).  region_order(levels, 2).  region_scale(levels, 0.75).   % (30 units high: a chart, not a strip)
+:- table level_top(max), depth_top(max).
+level_top(K) :- phil:level(_, _, K).
+depth_top(D) :- phil:level(_, D, _).
+polyline(levels, lv(P), D, X, Y) :- phil:level(P, D, K), level_top(T), depth_top(M), X is 100 * D / M, Y is 30 * K / T.
+style(lv(naive), tone, s0).  style(lv(ordered), tone, s1).
+style(lv(P), width, W) :- protocol(P0), member(P, [naive, ordered]), lw(P, P0, W).
+lw(P, P, 1.8) :- member(P, [naive, ordered]).
+lw(P, Q, 0.9) :- member(P, [naive, ordered]), member(Q, [naive, ordered]), P \== Q.
+line(levels, base, 0, 0, 100, 0).
+style(base, tone, dim).  style(base, glow, false).
+text(levels, levels_label, 0, 34.5, "states at each depth").
+style(levels_label, tone, mid).  style(levels_label, size, 22).
+span(space, 4, 1, note, "in the chart: naive solid, ordered dashed") :- phil:states(_, _).
+
+% ================================================================ the figures
+% a philosopher on a stool, seen from the front (pdl/views/figure.view; 16 units a side, y down):
+% one body, three poses told apart by the arms
+fig_grid(phil_base, 16).
+fig_part(phil_base, head, 1, fill).    fig_oval(phil_base, head, 8, 3, 2.0, 2.0).
+fig_part(phil_base, body, 2, fill).    fig_limb(phil_base, body, 8, 6.4, 8, 10.4, 1.7, 1.5, 0.2).
+fig_part(phil_base, stool, 3, fill).   fig_limb(phil_base, stool, 3.2, 12, 12.8, 12, 0.8, 0.8, 0).
+fig_part(phil_base, leg_l, 4, fill).   fig_limb(phil_base, leg_l, 7.2, 11, 5.8, 15.4, 0.9, 0.7, 0).
+fig_part(phil_base, leg_r, 5, fill).   fig_limb(phil_base, leg_r, 8.8, 11, 10.2, 15.4, 0.9, 0.7, 0).
+% thinking: chin in the right hand, the left on the lap
+fig_like(phil_think, phil_base).
+fig_part(phil_think, arm_l, 6, fill).  fig_limb(phil_think, arm_l, 5.6, 6.6, 4.6, 10.2, 0.7, 0.55, 0).
+fig_part(phil_think, arm_r, 7, fill).  fig_limb(phil_think, arm_r, 10.4, 6.6, 13.4, 7.4, 0.7, 0.6, 0).
+fig_part(phil_think, hand_r, 8, join). fig_limb(phil_think, hand_r, 13.4, 7.4, 10, 4.8, 0.6, 0.5, 0).
+% holding a fork: the right arm raised
+fig_like(phil_hold, phil_base).
+fig_part(phil_hold, arm_l, 6, fill).   fig_limb(phil_hold, arm_l, 5.6, 6.6, 4.6, 10.2, 0.7, 0.55, 0).
+fig_part(phil_hold, arm_r, 7, fill).   fig_limb(phil_hold, arm_r, 10.4, 6.6, 13.6, 1.8, 0.7, 0.55, 0).
+% eating: both hands at the mouth, the elbows out
+fig_like(phil_eat, phil_base).
+fig_part(phil_eat, arm_l, 6, fill).    fig_limb(phil_eat, arm_l, 5.6, 6.6, 2.8, 8.6, 0.7, 0.6, 0).
+fig_part(phil_eat, hand_l, 7, join).   fig_limb(phil_eat, hand_l, 2.8, 8.6, 5.8, 4.6, 0.6, 0.5, 0).
+fig_part(phil_eat, arm_r, 8, fill).    fig_limb(phil_eat, arm_r, 10.4, 6.6, 13.2, 8.6, 0.7, 0.6, 0).
+fig_part(phil_eat, hand_r, 9, join).   fig_limb(phil_eat, hand_r, 13.2, 8.6, 10.2, 4.6, 0.6, 0.5, 0).

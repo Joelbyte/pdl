@@ -1,0 +1,221 @@
+% neural.view - part 1's page (the neural network), as rules. neural.lp evaluates the network a
+% layer at a time on the training points and the corners of a grid, and finds the field's
+% contour lines; this view draws them, the training points and the network (its edges the
+% weights, its units filled with their activation where the pointer is). Part 2,
+% neural_2_step.lp, beside it, trains: a step of gradient descent a run, a batch of runs a
+% tick, its weights carried; each batch's weights become the ones drawn (w/4, b/3: neural.lp's
+% own, as they start).
+% Drawn in PLATO IV's look (the PLATO kit, docs/plato.md), one bit a dot, as the parts after it
+% are: the two arms as the two kinds of dither (the signed ramp) - arm 1 dots, arm 0 dashes, as
+% many lit as the network is sure - under the contour lines (arm 0's side dashed, arm 1's dotted,
+% the boundary white-hot); the training points dots (arm 0) and crosses (arm 1); the network's
+% weights as lines (solid positive, dashed negative, wider and brighter the stronger), each
+% unit's activation where the pointer is a square of the same dither inside its ring (dots +,
+% dashes -).
+%! device cpu
+:- use_view(plato).
+plato_theme(plato1).
+:- include('neural.lp').
+:- program(trainer, 'neural_2_step.lp', [w - w1, b - b1], []).
+% (the CPU: a network this small is faster there - 20 training steps: 0.08 s, on the GPU 0.6 s)
+
+% ================================================================ the state
+:- state w/4.          % the weights drawn: neural.lp's own (learnt by PyTorch), or the trainer's
+:- state b/3.
+:- state off/2.        % silenced units
+:- state show/2.       % the unit whose field is drawn (none: the output)
+:- state learnt_w/4.   % (neural.lp's own, to go back to)
+:- state learnt_b/3.
+:- state booted/0.
+:- state training/0.
+:- state steps/1.      % training: the steps taken (none: the weights are neural.lp's own)
+:- state losses/2.     % losses(Step, Loss)
+corner_at(20, 20).     % the grid corner pointed at
+
+add booted :- \+ booted.
+add learnt_w(L, I, J, W) :- \+ booted, w(L, I, J, W).
+add learnt_b(L, J, B) :- \+ booted, b(L, J, B).
+
+% ================================================================ training
+toggle_train :- clicked(controls, train).
+toggle_train :- pressed(t).
+toggle_train :- pressed(space).
+from_start :- clicked(controls, scratch).
+from_start :- toggle_train, \+ training, \+ steps(_).
+from_start :- toggle_train, \+ training, steps(N), N >= 3000.
+reset(trainer) :- from_start.
+add training :- toggle_train, \+ training.
+add training :- from_start.
+del training :- toggle_train, training.
+del training :- training, steps(N), N >= 3000.
+del steps(N) :- from_start, steps(N).
+del losses(N, L) :- from_start, losses(N, L).
+timer(train, 20) :- training.
+run(trainer, 200, 30) :- ticked(train).   % (a short batch a tick: the picture follows smoothly)
+add steps(N) :- ran(trainer, K), steps(N0), N is N0 + K.
+add steps(K) :- ran(trainer, K), \+ steps(_).
+del steps(N) :- ran(trainer, _), steps(N).
+add losses(N, E) :- ran(trainer, K), steps(N0), N is N0 + K, trainer:loss(E).
+add losses(K, E) :- ran(trainer, K), \+ steps(_), trainer:loss(E).
+del w(L, I, J, W) :- ran(trainer, _), w(L, I, J, W).
+add w(L, I, J, W) :- ran(trainer, _), trainer:w1(L, I, J, W).
+del b(L, J, B) :- ran(trainer, _), b(L, J, B).
+add b(L, J, B) :- ran(trainer, _), trainer:b1(L, J, B).
+% back to neural.lp's own weights
+learnt :- clicked(controls, learnt).
+del training :- learnt, training.
+del steps(N) :- learnt, steps(N).
+del losses(N, L) :- learnt, losses(N, L).
+del w(L, I, J, W) :- learnt, w(L, I, J, W).
+add w(L, I, J, W) :- learnt, learnt_w(L, I, J, W).
+del b(L, J, B) :- learnt, b(L, J, B).
+add b(L, J, B) :- learnt, learnt_b(L, J, B).
+
+% ================================================================ choosing, silencing units
+add show(L, J) :- clicked(node, u(L, J)), hidden(L), \+ show(L, J).
+del show(L0, J0) :- clicked(node, u(_, _)), show(L0, J0).
+del show(L0, J0) :- to_output, show(L0, J0).
+to_output :- clicked(controls, output).
+to_output :- pressed(o).
+silence(L, J) :- clicked(controls, silence), show(L, J).
+silence(L, J) :- pressed(s), show(L, J).
+add off(L, J) :- silence(L, J), \+ off(L, J).
+del off(L, J) :- silence(L, J), off(L, J).
+del off(L, J) :- restore, off(L, J).
+restore :- clicked(controls, restore).
+restore :- pressed(r).
+key(t). key(space). key(o). key(s). key(r).
+hover(field).
+add corner_at(GX, GY) :- point(field, X, Y), res(R), GX is max(0, min(R, round(X - 0.5))), GY is max(0, min(R, round(Y - 0.5))).
+del corner_at(GX, GY) :- point(field, _, _), corner_at(GX, GY).
+
+panel(controls, "", 1).  bar(controls).
+span(controls, 1, 0, key, "learn").
+button(controls, 1, 1, train, "Pause") :- training.
+button(controls, 1, 1, train, "Resume") :- \+ training, resumable.
+button(controls, 1, 1, train, "Train") :- \+ training, \+ resumable.
+resumable :- steps(N), N < 3000.
+button_note(controls, train, "t").
+button(controls, 1, 2, scratch, "From the start").
+button(controls, 1, 3, learnt, "Learnt").
+span(controls, 1, 4, key, "field").
+button(controls, 1, 5, output, "Output").  button_note(controls, output, "o").
+on(controls, output) :- \+ show(_, _).
+span(controls, 1, 6, key, "unit").
+button(controls, 1, 7, silence, "Silence") :- \+ silent_shown.
+button(controls, 1, 7, silence, "Speak") :- silent_shown.
+silent_shown :- show(L, J), off(L, J).
+button_note(controls, silence, "s").
+button(controls, 1, 8, restore, "Restore all").  button_note(controls, restore, "r").
+
+% ================================================================ the picture
+title("Neural network").
+subtitle("A perceptron that tells two spirals apart, evaluated by neural.lp one layer at a time and trained by neural_2_step.lp.").
+status(T) :- accuracy(K, N), weights_are(Wt), atomics_to_string([K, " of ", N, " points right · weights: ", Wt, " · click a unit: its field"], T).
+weights_are("neural.lp's own") :- \+ steps(_).
+weights_are(T) :- steps(N), losses(N, E), Ex is round(E * 1000) / 1000, atomics_to_string(["step ", N, ", loss ", Ex], T).
+% ---------------------------------------------------------------- the field (grid units: corner GX at GX + 0.5)
+region(field, 0, 41, 41, 0).
+region_order(field, 0).
+grid(K, O) :- res(R), extent(E), K is R / (2 * E), O is R / 2 + 0.5.   % (a point x: K x + O)
+% the two arms: dots where the network says arm 1, dashes where arm 0, as many as it is sure
+cells(field, arms, GX, GY, V) :- field(GX, GY, U), V is 0.16 * (U - 0.5).   % (at most 8 % of the dots: dashes, not rows - the lines on it stay clear)
+ramp(arms, signed).
+% the contour lines, every 0.1 (the boundary brightest; arm 0's side dashed, arm 1's dotted)
+line(field, level(K), A, B, C, D) :- grid(Gk, Go), contour(K, X1, Y1, X2, Y2), A is X1 * Gk + Go, B is Y1 * Gk + Go, C is X2 * Gk + Go, D is Y2 * Gk + Go.
+style(level(5), tone, hot).  style(level(5), width, 1.8).
+style(level(K), tone, T) :- level(K, _), K =\= 5, D is abs(K - 5), contour_tone(D, T).
+contour_tone(D, line) :- between(1, 2, D).
+contour_tone(D, mid) :- between(3, 9, D).
+style(level(K), dash, [4, 3]) :- level(K, _), K < 5.
+style(level(K), dash, [1, 3]) :- level(K, _), K > 5.
+style(level(K), glow, false) :- level(K, _), K =\= 5.
+box(field, frame, 0.5, 0.5, 40.5, 40.5).
+style(frame, tone, dim).  style(frame, glow, false).
+% the training points: arm 0 dots, arm 1 crosses; the wrong ones ringed
+arc(field, dot0, A, B, 0.28, 0, 359.9) :- grid(Gk, Go), train(_, X, Y, 0), A is X * Gk + Go, B is Y * Gk + Go.
+style(dot0, tone, hi).  style(dot0, fill, hi).  style(dot0, fill_alpha, 1).  style(dot0, glow, false).
+line(field, cross1, A0, B0, A1, B1) :- grid(Gk, Go), train(_, X, Y, 1), A is X * Gk + Go, B is Y * Gk + Go, A0 is A - 0.28, B0 is B - 0.28, A1 is A + 0.28, B1 is B + 0.28.
+line(field, cross1, A0, B1, A1, B0) :- grid(Gk, Go), train(_, X, Y, 1), A is X * Gk + Go, B is Y * Gk + Go, A0 is A - 0.28, B0 is B - 0.28, A1 is A + 0.28, B1 is B + 0.28.
+style(cross1, tone, hi).  style(cross1, width, 1.3).  style(cross1, glow, false).
+arc(field, miss, A, B, 0.75, 0, 359.9) :- grid(Gk, Go), wrong(S), train(S, X, Y, _), A is X * Gk + Go, B is Y * Gk + Go.
+style(miss, tone, hot).  style(miss, width, 1.3).
+% the corner pointed at, and what the network says there
+node(field, here, X, Y) :- corner_at(GX, GY), X is GX + 0.5, Y is GY + 0.5.
+% the value under the pointer, written on a plate of its own beside it (a label sat on the contours):
+% above and to the right, or to the left / below near the frame's right / top edge
+readout(T) :- value_shown(V), Vr is round(V * 100) / 100, atomics_to_string([Vr], T).
+plate_x(X0) :- corner_at(GX, _), X is GX + 0.5, X =< 33, X0 is X + 0.9.
+plate_x(X0) :- corner_at(GX, _), X is GX + 0.5, X > 33, X0 is X - 6.1.
+plate_y(Y0) :- corner_at(_, GY), Y is GY + 0.5, Y =< 36, Y0 is Y + 0.5.
+plate_y(Y0) :- corner_at(_, GY), Y is GY + 0.5, Y > 36, Y0 is Y - 2.6.
+box(field, readout_plate, X0, Y0, X1, Y1) :- readout(_), plate_x(X0), plate_y(Y0), X1 is X0 + 5.2, Y1 is Y0 + 2.1.
+style(readout_plate, tone, dim).  style(readout_plate, fill, bg).  style(readout_plate, fill_alpha, 1).  style(readout_plate, glow, false).
+text(field, readout, X, Y, T) :- readout(T), plate_x(X0), plate_y(Y0), X is X0 + 0.4, Y is Y0 + 1.05.
+style(readout, tone, hot).  style(readout, size, 17).
+style(here, tone, hot).
+line(field, hair, X, 0.5, X, 40.5) :- corner_at(GX, _), X is GX + 0.5.
+line(field, hair, 0.5, Y, 40.5, Y) :- corner_at(_, GY), Y is GY + 0.5.
+style(hair, tone, faint).  style(hair, dash, [0.15, 0.3]).  style(hair, glow, false).
+value_shown(V) :- shown(L, J), act(L, J, V).
+act(L, J, V) :- corner_at(GX, GY), probe(GX, GY, L, J, V).
+% ---------------------------------------------------------------- the network: units in layers, the weights between
+region(net, -2.4, -2, 20.2, 25.2).
+region_order(net, 1).
+point_size(net, 1).    % (a unit's ring (size 5) about 1.55 units wide: its activation square, 1 x 1, inside)
+layer_name(0, "input"). layer_name(1, "hidden"). layer_name(2, "hidden"). layer_name(3, "output").   % ("hidden 1", "hidden 2" touched)
+text(net, name(L), X, -1, T) :- layer_name(L, T), X is L * 5.
+style(name(L), anchor, middle) :- layer_name(L, _).
+style(name(L), tone, mid) :- layer_name(L, _).
+style(name(L), size, 17) :- layer_name(L, _).
+:- table layer_size(_, sum).
+layer_size(L, 1) :- unit(L, _).
+at_net(L, J, X, Y) :- unit(L, J), layer_size(L, N), X is L * 5, Y is (J + 0.5) * 24 / N.
+node(net, u(L, J), X, Y) :- at_net(L, J, X, Y).
+% the inputs' and the output's names written on the side no edge leaves from (a label sat on the edges)
+text(net, input_name(J), -1.2, Y, T) :- at_net(0, J, _, Y), member(J - T, [0 - "x", 1 - "y"]).
+style(input_name(J), anchor, end) :- unit(0, J).
+style(input_name(J), size, 17) :- unit(0, J).
+style(input_name(J), tone, line) :- unit(0, J).
+text(net, p_out, X, Y, T) :- output(L), at_net(L, 0, X0, Y), X is X0 + 1.2, act(L, 0, P), Pr is round(P * 100) / 100, atomics_to_string(["p ", Pr], T).
+style(p_out, size, 17).  style(p_out, tone, hi).
+% each unit's activation where the pointer is (the output: 0..1 as -1..1): a square of dither
+% inside its ring, dots above 0, dashes below, as many as it is strong
+level_of(L, J, V) :- act(L, J, A), hidden(L), V is max(-1, min(1, A)).
+level_of(0, J, V) :- act(0, J, A), V is max(-1, min(1, A)).
+level_of(L, 0, V) :- act(L, 0, P), output(L), V is 2 * P - 1.
+cells(net, activation, X0, Y0, V) :- level_of(L, J, V0), \+ off(L, J), at_net(L, J, X, Y), X0 is X - 0.5, Y0 is Y - 0.5, V is 0.85 * V0.
+ramp(activation, signed).
+style(u(L, J), dash, [0.4, 0.4]) :- off(L, J).
+dim(u(L, J)) :- off(L, J).
+halo(u(L, J)) :- shown(L, J).
+size(u(L, J), 5) :- unit(L, J).
+style(u(L, J), fill, none) :- unit(L, J).   % (a ring: the activation shows through)
+% the weights: solid positive, dashed negative, wider and brighter the stronger; a silenced unit's dotted
+% the weights: a line from the right of a unit's ring to the left of the next one's (from their
+% centres, the steep ones crossed their neighbours' rings: between the columns, they cross none)
+line(net, wt(K, I, L, J), X0, YA, X1, YB) :- w(L, I, J, _), K is L - 1, at_net(K, I, XA, YA), at_net(L, J, XB, YB),
+    X0 is XA + 0.8, X1 is XB - 0.8.
+style(wt(K, I, L, J), alpha, 0.85) :- w(L, I, J, _), K is L - 1.
+:- table max_w(max).
+max_w(A) :- w(_, _, _, W), A is abs(W).
+strength(L, I, J, W, Kw) :- w(L, I, J, W), max_w(M), Kw is abs(W) / max(M, 0.000001).
+style(wt(K, I, L, J), tone, T) :- strength(L, I, J, _, Kw), K is L - 1, \+ off(K, I), S is floor(min(0.99, Kw) * 4), weight_tone(S, T).
+style(wt(K, I, L, J), tone, faint) :- w(L, I, J, _), K is L - 1, off(K, I).
+weight_tone(0, faint). weight_tone(1, dim). weight_tone(2, mid). weight_tone(3, line).   % (by quarters of the strongest)
+style(wt(K, I, L, J), width, Wd) :- strength(L, I, J, _, Kw), K is L - 1, Wd is 0.5 + 1.8 * Kw.
+style(wt(K, I, L, J), dash, [4, 3]) :- w(L, I, J, W), W =< 0, K is L - 1, \+ off(K, I).
+style(wt(K, I, L, J), dash, [1, 4]) :- w(L, I, J, _), K is L - 1, off(K, I).
+style(wt(K, I, L, J), glow, false) :- w(L, I, J, _), K is L - 1.
+% ---------------------------------------------------------------- the loss, once training has begun
+region(loss, 0, 1.35, 4, -0.05) :- losses(_, _).
+region_order(loss, 2).  region_scale(loss, 0.7).
+:- table loss_top(max), last_step(max).
+loss_top(E) :- losses(_, E).
+last_step(N) :- losses(N, _).
+polyline(loss, curve, N, X, Y) :- losses(N, E), last_step(M), loss_top(T), X is 4 * N / max(1000, M), Y is E / max(0.75, T).
+style(curve, tone, hi).  style(curve, width, 1.4).
+line(loss, axis, 0, 0, 4, 0) :- losses(_, _).
+style(axis, tone, dim).  style(axis, glow, false).
+text(loss, loss_label, 0, 1.22, T) :- last_step(N), losses(N, E), Er is round(E * 1000) / 1000, atomics_to_string(["loss ", Er, " · step ", N], T).
+style(loss_label, tone, mid).  style(loss_label, size, 24).

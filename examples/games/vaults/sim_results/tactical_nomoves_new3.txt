@@ -1,0 +1,5 @@
+bot tactical_nomoves, rules vaults_new3.lp (new), 60 games, 2577s
+hero       games  won dead timeout  depth  rooms rooms@death  kills  turns
+knight        20    0   12       8   3.50  24.40       24.08   57.2   1047
+wizard        20    0   10      10   1.95  11.75       12.00   22.1    946
+barbarian     20    0   14       6   3.05  21.60       22.50   51.8    949

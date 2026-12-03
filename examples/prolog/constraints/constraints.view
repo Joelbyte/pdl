@@ -1,0 +1,252 @@
+% constraints.view - the page of constraints.pl, the tour of library(gpu), and of constraints.lp,
+% the knapsack table it loads: two of its programs, live. constraints.lp derives best(I ; W, V)
+% over weighted finite domains (W constrained, 0..10: a stage's whole table is one tuple); the
+% view reads it at each weight and draws the table, the query ?- best(I, W, V). framed (a cell
+% clicked) and the items that make its value walked back through the table. The graph
+% program's clauses, which constraints.pl gives as Prolog clauses and library(gpu) translates
+% (no file to include), are restated below as rules, the same three: links drawn as arrows,
+% reach/2 from the node chosen lit, fanout/2 under each node. The inputs are the view's state:
+% item/3 (constraints.lp's input, as gpu_load/3 gives it there) and link/2 (constraints.pl's
+% dynamic facts). The first program, the tour's 13_timed.lp, whose answers are zones, has its
+% own page, tour/13_timed/13_timed.view.
+% Drawn in PLATO's look (docs/plato.md), one bit a dot: the table its
+% numbers alone (brighter as they are larger: a cell is too few dots for a dither and a number at
+% once), the query framed hot, the way back framed; the graph in lines, the node chosen and what it
+% reaches lit and filled, reach/2 where no link is dotted and dim. (The theme alone, not the kit:
+% the kit's facts hold negative integers, and with them the engine misreads best(I ; W, V)'s
+% constrained W over finite domains - the table comes out as one cell at W = -4.)
+:- include('constraints.lp').
+
+% ================================================================ the state
+% constraints.pl's facts: the items (gpu_load(knap, item/3, ...)), the links
+item(1, 3, 4). item(2, 4, 5). item(3, 2, 3). item(4, 5, 8).
+link(a, b). link(b, c). link(a, c). link(c, d).
+q(4, 10).              % the query ?- best(I, W, V).: the cell (I, W)
+sel(a).                % the query ?- fanout(X, N).: the node X
+:- state item/3, link/2, q/2, sel/1.
+:- state orig_item/3, orig_link/2, booted/0.
+
+add booted :- \+ booted.
+add orig_item(I, W, V) :- \+ booted, item(I, W, V).
+add orig_link(A, B) :- \+ booted, link(A, B).
+
+% the items: a slider each for weight and value; one more, one less, as they were
+stages(N) :- aggregate_all(max(I), item(I, _, _), N).
+add item(I, W, V) :- slid(items, w(I), X), item(I, _, V), W is round(X).
+del item(I, W, V) :- slid(items, w(I), _), item(I, W, V).
+add item(I, W, V) :- slid(items, v(I), X), item(I, W, _), V is round(X).
+del item(I, W, V) :- slid(items, v(I), _), item(I, W, V).
+add item(I, 2, 3) :- clicked(items, more), stages(N), N < 6, I is N + 1.
+del item(N, W, V) :- clicked(items, less), stages(N), N > 1, item(N, W, V).
+add item(I, W, V) :- clicked(items, reset), orig_item(I, W, V).
+del item(I, W, V) :- clicked(items, reset), item(I, W, V).
+
+% the query cell: a click on the table, or the arrow keys (guards first: no negative numbers
+% in a program over finite domains, not even in rows a guard would drop)
+pointer(table).
+hit(I, W) :- down(table, X, Y), X >= 0.0, Y >= 0.0, X < 11.0, W is floor(X), I is floor(Y), stages(N), I =< N.
+add q(I, W) :- hit(I, W).
+del q(I, W) :- hit(_, _), q(I, W).
+key(arrowleft). key(arrowright). key(arrowup). key(arrowdown).
+add q(I, W1) :- pressed(arrowleft), query(I, W), W > 0, W1 is W - 1.
+add q(I, W1) :- pressed(arrowright), query(I, W), W < 10, W1 is W + 1.
+add q(I1, W) :- pressed(arrowup), query(I, W), I > 0, I1 is I - 1.
+add q(I1, W) :- pressed(arrowdown), query(I, W), stages(N), I < N, I1 is I + 1.
+moved_q :- pressed(arrowleft), query(_, W), W > 0.
+moved_q :- pressed(arrowright), query(_, W), W < 10.
+moved_q :- pressed(arrowup), query(I, _), I > 0.
+moved_q :- pressed(arrowdown), query(I, _), stages(N), I < N.
+del q(I, W) :- moved_q, q(I, W).
+query(I, W) :- q(I0, W), stages(N), I is min(I0, N).    % (fewer items: the last row)
+
+% the graph: a node touched is the query's X; the links, a cell each in the Links panel
+vertex(a). vertex(b). vertex(c). vertex(d). vertex(e). vertex(f).
+add sel(X) :- clicked(node, X), vertex(X).
+del sel(Y) :- clicked(node, X), vertex(X), sel(Y).
+add link(A, B) :- clicked(links, l(A, B)), \+ link(A, B).
+del link(A, B) :- clicked(links, l(A, B)), link(A, B).
+del link(A, B) :- clicked(links, clear), link(A, B).
+add link(A, B) :- clicked(links, reset), orig_link(A, B).
+del link(A, B) :- clicked(links, reset), link(A, B).
+
+% ================================================================ the programs' answers
+% constraints.lp's best(I ; W, V), read at each weight: the table
+weight(C) :- between(0, 10, C).
+:- table table_best(_, _, max).
+table_best(I, C, V) :- weight(C), best(I ; W, V0), W #= C, V = V0.
+:- table top(max).
+top(V) :- table_best(_, _, V).
+% the query's answer, and the items that make it: walked back through the table (an item is
+% left out where the row above has the same value at the same weight; else taken, and the row
+% above has its weight and value less - no subtraction, as said above)
+answer(V) :- query(I, W), table_best(I, W, V).
+back(I, W, V) :- query(I, W), table_best(I, W, V).
+back(I0, W, V) :- back(I, W, V), succ(I0, I), table_best(I0, W, V).
+back(I0, W0, V0) :- back(I, W, V), succ(I0, I), \+ table_best(I0, W, V), item(I, WI, VI),
+    table_best(I0, W0, V0), W =:= W0 + WI, V =:= V0 + VI.
+taken(I) :- back(I, W, V), succ(I0, I), \+ table_best(I0, W, V).
+taken_text(T) :- findall(I, taken(I), L), L \== [], atomic_list_concat(L, ", ", J), atomics_to_string(["items ", J], T).
+taken_text("no item") :- answer(_), \+ taken(_).
+
+% the graph program, as constraints.pl gives it (gpu_program(graph, [...]): Prolog clauses)
+reach(X, Y) :- link(X, Y).
+reach(X, Z) :- reach(X, Y), link(Y, Z).
+fanout(X, N) :- link(X, _), aggregate_all(count, reach(X, _), N).
+reached(Y) :- sel(X), reach(X, Y).
+reach_text(T) :- sel(X), findall(Y, reach(X, Y), L), L \== [], sort(L, S), atomic_list_concat(S, ", ", J),
+    atomics_to_string(["reaches ", J], T).
+
+% ================================================================ the picture
+theme(plato1).   % (one bit a dot: numbers, frames and arrows are characters and lines)
+title("Asked from Prolog").
+subtitle("constraints.pl's programs, live: the knapsack table constraints.lp derives over weighted finite domains, best(I ; W, V), and the graph its Prolog clauses reach over.").
+best_part(T) :- query(I, W), answer(V), taken_text(X), atomics_to_string(["best(", I, ", ", W, ", V): V = ", V, " (", X, ")"], T).
+best_part(T) :- query(I, W), \+ answer(_), atomics_to_string(["best(", I, ", ", W, ", V): false, no choice weighs ", W], T).
+fan_part(T) :- sel(X), fanout(X, N), atomics_to_string(["fanout(", X, ", N): N = ", N], T).
+fan_part(T) :- sel(X), \+ fanout(X, _), atomics_to_string(["fanout(", X, ", N): false, no link from ", X], T).
+fan_part("touch a node: fanout(X, N)") :- \+ sel(_).
+status(T) :- best_part(A), fan_part(B), atomics_to_string([A, " · ", B], T).   % (what to click: the queries panel)
+tween(400).
+
+% ---------------------------------------------------------------- best(I ; W, V): a row per stage I, a column per weight W
+region(table, -1.4, -1.1, 16.6, H) :- stages(N), H is N + 1.4.
+region_order(table, 0).  region_scale(table, 1.3).
+text(table, bv(I, C), X, Y, V) :- table_best(I, C, V), X is C + 0.5, Y is I + 0.5.
+style(bv(I, C), anchor, middle) :- table_best(I, C, _).
+style(bv(I, C), size, 15) :- table_best(I, C, _).
+share(I, C, F) :- table_best(I, C, V), top(M), F is V / max(M, 1).
+style(bv(I, C), tone, hot) :- share(I, C, F), F >= 0.75.
+style(bv(I, C), tone, hi) :- share(I, C, F), F >= 0.4, F < 0.75.
+style(bv(I, C), tone, line) :- share(I, C, F), F > 0, F < 0.4.
+style(bv(I, C), tone, mid) :- share(I, C, F), F =< 0.
+box(table, grid, 0, 0, 11, H) :- stages(N), H is N + 1.
+style(grid, tone, faint).
+% the query, framed; the way back to it, lit
+box(table, way(I, C), C, I, X1, Y1) :- back(I, C, _), X1 is C + 1, Y1 is I + 1.
+style(way(I, C), tone, hi) :- back(I, C, _).
+style(way(I, C), width, 1.2) :- back(I, C, _).
+box(table, ask, C, I, X1, Y1) :- query(I, C), X1 is C + 1, Y1 is I + 1.
+style(ask, tone, hot).  style(ask, width, 2.2).
+style(ask, dash, [3, 3]) :- \+ answer(_).
+% the axes: W across, I down; each row's item on its right, lit when taken
+text(table, wcol(C), X, -0.45, C) :- weight(C), X is C + 0.5.
+style(wcol(C), anchor, middle) :- weight(C).
+style(wcol(C), tone, mid) :- weight(C).
+style(wcol(C), size, 13) :- weight(C).
+text(table, wname, -0.3, -0.45, "W").
+style(wname, anchor, end).  style(wname, tone, line).  style(wname, size, 13).
+text(table, irow(I), -0.3, Y, T) :- stages(N), between(0, N, I), Y is I + 0.5, atomics_to_string(["I ", I], T).
+style(irow(I), anchor, end) :- stages(N), between(0, N, I).
+style(irow(I), tone, mid) :- stages(N), between(0, N, I).
+style(irow(I), size, 13) :- stages(N), between(0, N, I).
+text(table, it(I), 11.4, Y, T) :- item(I, W, V), Y is I + 0.5, atomics_to_string(["+ #", I, "  w ", W, "  v ", V], T).
+style(it(I), tone, hot) :- taken(I).
+style(it(I), tone, mid) :- item(I, _, _), \+ taken(I).
+style(it(I), size, 14) :- item(I, _, _).
+text(table, it0, 11.4, 0.5, "(no items yet)").
+style(it0, tone, mid).  style(it0, size, 14).
+text(table, cap, 0, H, "best(I ; W, V): the best value of items 1..I weighing W (W in 0..10)") :- stages(N), H is N + 1.75.
+style(cap, tone, line).  style(cap, size, 11).
+
+% ---------------------------------------------------------------- the graph: link/2, reach/2 from the node chosen, fanout/2
+region(graph, 90, 40, 910, 640).
+region_order(graph, 1).  region_scale(graph, 0.8).
+place(V, K) :- vertex(V), aggregate_all(count, (vertex(U), U @< V), K).
+node(graph, V, X, Y) :- place(V, K), A is pi - K * pi / 3, X is 500 + 290 * cos(A), Y is 320 - 225 * sin(A).
+% (each node's name and its fanout outside the ring - the links run inside it - so no arrow crosses
+% them: above a top node, below a bottom one, beside the two at the sides)
+ang(V, A) :- place(V, K), A is pi - K * pi / 3.
+at_side(V, top) :- ang(V, A), sin(A) > 0.1.
+at_side(V, bottom) :- ang(V, A), sin(A) < -0.1.
+at_side(V, left) :- ang(V, A), abs(sin(A)) =< 0.1, cos(A) < 0.
+at_side(V, right) :- ang(V, A), abs(sin(A)) =< 0.1, cos(A) > 0.
+% (floats: a negative integer anywhere in the view makes the engine misread best/3's constrained W)
+offs(top, 0.0, -66.0, 0.0, -38.0, middle).
+offs(bottom, 0.0, 44.0, 0.0, 72.0, middle).
+offs(left, -38.0, 0.0, -38.0, 28.0, end).
+offs(right, 38.0, 0.0, 38.0, 28.0, start).
+text(graph, vname(V), X, Y, V) :- at(V, X0, Y0), at_side(V, S), offs(S, DX, DY, _, _, _), X is X0 + DX, Y is Y0 + DY.
+text(graph, vfan(V), X, Y, T) :- at(V, X0, Y0), fanout(V, N), at_side(V, S), offs(S, _, _, DX, DY, _), X is X0 + DX, Y is Y0 + DY,
+    atomics_to_string(["fanout ", N], T).
+style(vname(V), anchor, A) :- at_side(V, S), offs(S, _, _, _, _, A).
+style(vfan(V), anchor, A) :- at_side(V, S), offs(S, _, _, _, _, A).
+style(vname(V), size, 20) :- vertex(V).
+style(vfan(V), size, 17) :- vertex(V).
+style(vname(V), tone, hot) :- sel(V).
+style(vname(V), tone, hi) :- vertex(V), \+ sel(V), \+ dimmed(V).
+style(vname(V), tone, dim) :- dimmed(V).
+style(vfan(V), tone, line) :- vertex(V).
+dimmed(V) :- vertex(V), \+ sel(V), \+ reached(V), \+ linked(V).
+size(V, 1.4) :- vertex(V).
+color(V, hot) :- sel(V).
+color(V, hi) :- reached(V), \+ sel(V).
+color(V, dim) :- dimmed(V).
+color(V, line) :- vertex(V), \+ sel(V), \+ reached(V), linked(V).
+linked(V) :- link(V, _).
+linked(V) :- link(_, V).
+fill(V) :- sel(V).
+fill(V) :- reached(V).
+cursor(V) :- sel(V).
+halo(V) :- reached(V).
+% the links, as arrows (drawn as shapes, their ends short of the nodes: an arrow's head shows);
+% lit, those reach/2 follows from the node chosen; reach/2 from it where no link is, dotted
+at(V, X, Y) :- node(graph, V, X, Y).
+arc_of(A, B, X1, Y1, X2, Y2) :- arc_pair(A, B), at(A, XA, YA), at(B, XB, YB),
+    DX is XB - XA, DY is YB - YA, L is sqrt(DX * DX + DY * DY),
+    X1 is XA + 30 * DX / L, Y1 is YA + 30 * DY / L, X2 is XB - 34 * DX / L, Y2 is YB - 34 * DY / L.
+arc_pair(A, B) :- link(A, B), A \== B.
+arc_pair(X, Y) :- sel(X), reach(X, Y), X \== Y, \+ link(X, Y).
+curve(graph, lk(A, B), X1, Y1, X2, Y2, 18) :- link(A, B), arc_of(A, B, X1, Y1, X2, Y2).
+curve(graph, rc(A, B), X1, Y1, X2, Y2, 18) :- arc_of(A, B, X1, Y1, X2, Y2), \+ link(A, B).
+arrow(lk(A, B)) :- link(A, B).
+arrow(rc(A, B)) :- arc_pair(A, B), \+ link(A, B).
+followed(A, B) :- link(A, B), sel(A).
+followed(A, B) :- link(A, B), reached(A).
+style(lk(A, B), tone, hot) :- followed(A, B).
+style(lk(A, B), width, 1.5) :- followed(A, B).
+style(lk(A, B), tone, line) :- link(A, B), \+ followed(A, B).
+style(lk(A, B), width, 1) :- link(A, B), \+ followed(A, B).
+style(rc(A, B), tone, mid) :- arc_pair(A, B), \+ link(A, B).
+style(rc(A, B), dash, [2, 4]) :- arc_pair(A, B), \+ link(A, B).
+mark(X, "↺") :- reach(X, X).
+
+% ================================================================ the panels
+panel(ask, "The queries", 1).
+span(ask, 1, 1, key, T) :- query(I, W), atomics_to_string(["?- best(", I, ", ", W, ", V)."], T).
+span(ask, 1, 2, hot, T) :- answer(V), atomics_to_string(["V = ", V], T).
+span(ask, 1, 2, strong, "false.") :- query(_, _), \+ answer(_).
+span(ask, 1, 3, note, T) :- taken_text(T).
+span(ask, 1, 3, note, T) :- query(_, W), \+ answer(_), atomics_to_string(["no choice of the items weighs ", W], T).
+span(ask, 2, 1, key, T) :- sel(X), atomics_to_string(["?- fanout(", X, ", N)."], T).
+span(ask, 2, 2, hot, T) :- sel(X), fanout(X, N), atomics_to_string(["N = ", N], T).
+span(ask, 2, 2, strong, "false.") :- sel(X), \+ fanout(X, _).
+span(ask, 2, 3, note, T) :- reach_text(T).
+span(ask, 2, 3, note, "no link from it") :- sel(X), \+ link(X, _).
+span(ask, 2, 1, note, "touch a node: ?- fanout(X, N).") :- \+ sel(_).
+span(ask, 3, 1, note, "a cell of the table: best(I, W, V) (or the arrow keys); a node: fanout(X, N)").
+span(ask, 4, 1, note, "13_timed.lp, the tour's first program, answers with zones: tour/13_timed/13_timed.view draws them").
+
+panel(items, "Items: item(I, W, V)", 2).
+span(items, 0, 1, note, "w: weight · v: value · lit: in the choice that makes the query's value").
+span(items, I, 1, hot, T) :- taken(I), atomics_to_string(["#", I], T).
+span(items, I, 1, strong, T) :- item(I, _, _), \+ taken(I), atomics_to_string(["#", I], T).
+span(items, I, 2, key, "w") :- item(I, _, _).
+range(items, I, 3, w(I), 1, 8, W) :- item(I, W, _).
+span(items, I, 4, key, "v") :- item(I, _, _).
+range(items, I, 5, v(I), 1, 10, V) :- item(I, _, V).
+span(items, I, 6, plain, T) :- item(I, W, V), atomics_to_string([W, " / ", V], T).
+button(items, z, 1, more, "+ item").
+button(items, z, 2, less, "− item").
+button(items, z, 3, reset, "Reset").
+off(items, more) :- stages(6).
+off(items, less) :- stages(1).
+
+panel(links, "Links: link(A, B)", 3).
+span(links, 0, 1, note, "a cell: a link from the row's node to the column's. In the picture: lit, what reach/2 follows from the node chosen; dotted, reach/2 where no link is; fanout/2 under each node").
+span(links, r(A), 0, key, A) :- vertex(A).
+cell(links, r(A), B, l(A, B), B, "→") :- vertex(A), vertex(B), link(A, B).
+cell(links, r(A), B, l(A, B), B, "·") :- vertex(A), vertex(B), \+ link(A, B).
+on(links, l(A, B)) :- link(A, B).
+button(links, z, 1, clear, "Clear").
+button(links, z, 2, reset, "Reset").
+off(links, clear) :- \+ link(_, _).

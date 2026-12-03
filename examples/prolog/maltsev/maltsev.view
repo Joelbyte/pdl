@@ -1,0 +1,525 @@
+% maltsev.view - the page of maltsev.lp (and of maltsev.pl, which runs it from SWI-Prolog): does a
+% structure - one relation R on {0, .., D-1} - have a ternary polymorphism m satisfying a strong
+% Maltsev condition (minority, majority, Maltsev, a weak near-unanimity operation)? maltsev.pl
+% splits the work: the GPU groups the operation's entries into classes by the identities
+% (maltsev.lp's label propagation) and finds every constraint scope - one per choice of three
+% rows of R, deduplicated - and CLP(FD) searches. maltsev.pl writes the scope rules for each
+% arity (metaprogramming); here the family is fixed - a ternary symbol, D = 2 or 3, R binary or
+% ternary - so the view gives maltsev.lp its entries and identities (mc_entry/1, mc_eqv/2,
+% mc_fix/2: its inputs, the view's state), finds the same scopes as maltsev.pl's scope_rule/7
+% does for n = 3 (a row at a time), and searches with rules instead of CLP(FD): each free
+% class's domain pruned by its own scopes, the scopes that cannot fail dropped, then the free
+% classes two at a time, keeping per round only the values later scopes still read (a frontier,
+% stage-indexed; at most 3^12 assignments, in practice a few hundred). Click the tuples of R,
+% choose the identities, the domain or a ready structure: the answer - a witness table, or the
+% three rows that rule one out - follows at once.
+% Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: R's tuples
+% framed bright, the rest faint; a free class told by its letter (a, b, ...), not a hue - its
+% entries outlined, the class touched framed hot - and the problem's classes a graph in lines.
+:- use_view(plato).
+:- include('maltsev.lp').
+
+% ================================================================ the state
+cond(maltsev).       % the identities: minority, majority, maltsev, wnu3 (maltsev.pl's condition/3)
+dom(3).              % the domain {0, .., D-1}, D = 2 or 3
+ar(2).               % R's arity: 2 or 3
+r2(0, 1). r2(1, 2). r2(2, 0).    % R when binary (a directed 3-cycle) ...
+:- state r3/3.                   % ... and when ternary (each kept while the other is shown)
+chosen(c3).          % the ready structure shown (until R is edited)
+:- state sel/1.      % sel(R): the class touched (its least entry)
+:- state mc_entry/1, mc_eqv/2, mc_fix/2.   % (maltsev.lp's inputs: the view gives them, below)
+
+% the conditions: Id, name, its identities, key (maltsev.pl's ternary ones)
+cdef(minority, "Minority", "m(x,x,y) ≈ m(x,y,x) ≈ m(y,x,x) ≈ y", m).
+cdef(majority, "Majority", "m(x,x,y) ≈ m(x,y,x) ≈ m(y,x,x) ≈ x", j).
+cdef(maltsev, "Maltsev", "m(x,x,y) ≈ y ≈ m(y,x,x)", p).
+cdef(wnu3, "WNU(3)", "m(x,x,y) ≈ m(x,y,x) ≈ m(y,x,x),  m(x,x,x) ≈ x", w).
+corder(minority, 1). corder(majority, 2). corder(maltsev, 3). corder(wnu3, 4).
+
+% ready structures: Id, name, D, arity; their tuples
+preset(c3, "directed 3-cycle", 3, 2).
+preset(le3, "x ≤ y on 3", 3, 2).
+preset(k3, "x ≠ y on 3 (K3)", 3, 2).
+preset(eq3, "x = y on 3", 3, 2).
+preset(le2, "x ≤ y on 2", 2, 2).
+preset(ne2, "x ≠ y on 2", 2, 2).
+preset(xor, "x + y + z = 0 mod 2", 2, 3).
+preset(horn, "x ∧ y → z (Horn)", 2, 3).
+preset(one3, "1-in-3", 2, 3).
+preset(nae, "not-all-equal", 2, 3).
+preset(add3, "x + y = z mod 3", 3, 3).
+porder(c3, 1). porder(le3, 2). porder(k3, 3). porder(eq3, 4). porder(le2, 5). porder(ne2, 6).
+porder(xor, 7). porder(horn, 8). porder(one3, 9). porder(nae, 10). porder(add3, 11).
+pv3(X) :- between(0, 2, X).
+pt2(c3, 0, 1). pt2(c3, 1, 2). pt2(c3, 2, 0).
+pt2(le3, A, B) :- pv3(A), pv3(B), A =< B.
+pt2(k3, A, B) :- pv3(A), pv3(B), A \== B.
+pt2(eq3, A, A) :- pv3(A).
+pt2(le2, 0, 0). pt2(le2, 0, 1). pt2(le2, 1, 1).
+pt2(ne2, 0, 1). pt2(ne2, 1, 0).
+bit3(A, B, C) :- between(0, 1, A), between(0, 1, B), between(0, 1, C).
+pt3(xor, A, B, C) :- bit3(A, B, C), (A + B + C) mod 2 =:= 0.
+pt3(horn, A, B, C) :- bit3(A, B, C), A * B * (1 - C) =:= 0.
+pt3(one3, A, B, C) :- bit3(A, B, C), A + B + C =:= 1.
+pt3(nae, A, B, C) :- bit3(A, B, C), A + B + C > 0, A + B + C < 3.
+pt3(add3, A, B, C) :- pv3(A), pv3(B), C is (A + B) mod 3.
+
+% ================================================================ what you do
+key(K) :- cdef(_, _, _, K).
+key('2'). key('3'). key(k). key(c). key(f). key(escape).
+cond_ev(C) :- clicked(setup, C), cdef(C, _, _, _).
+cond_ev(C) :- pressed(K), cdef(C, _, _, K).
+dom_ev(D) :- clicked(setup, d(D)).
+dom_ev(2) :- pressed('2').
+dom_ev(3) :- pressed('3').
+pick(P) :- chose(presets, p(_, P)), preset(P, _, _, _).
+dom_ev(D) :- pick(P), preset(P, _, D, _).
+ar_ev(K) :- clicked(setup, k(K)).
+ar_ev(3) :- pressed(k), ar(2).
+ar_ev(2) :- pressed(k), ar(3).
+ar_ev(K) :- pick(P), preset(P, _, _, K).
+add cond(C) :- cond_ev(C).
+del cond(C) :- cond_ev(_), cond(C).
+add dom(D) :- dom_ev(D).
+del dom(D) :- dom_ev(_), dom(D).
+add ar(K) :- ar_ev(K).
+del ar(K) :- ar_ev(_), ar(K).
+% the next condition and domain (this step's choice, else the state): maltsev.lp's inputs follow them
+nc(C) :- cond_ev(C).
+nc(C) :- cond(C), \+ cond_ev(_).
+nd(D) :- dom_ev(D).
+nd(D) :- dom(D), \+ dom_ev(_).
+% a press on R's tables toggles a tuple: slice S (R's first coordinate, when ternary), row, column
+pointer(rel).  pointer(op).
+slice_w(W) :- dom(D), W is D + 0.8.
+hit(R, S, Row, Col) :- down(R, X, Y), slice_w(W), S is floor(X / W), Col is floor(X - S * W), Row is floor(Y - 1),
+    dom(D), S >= 0, S < D, Col >= 0, Col < D, Row >= 0, Row < D.
+toggle2(A, B) :- ar(2), hit(rel, 0, A, B).
+toggle3(A, B, C) :- ar(3), hit(rel, A, B, C).
+clear :- clicked(setup, clear).
+clear :- pressed(c).
+fill_all :- clicked(setup, full).
+fill_all :- pressed(f).
+dv(X) :- dom(D), D1 is D - 1, between(0, D1, X).
+add r2(A, B) :- toggle2(A, B), \+ r2(A, B).
+del r2(A, B) :- toggle2(A, B), r2(A, B).
+add r3(A, B, C) :- toggle3(A, B, C), \+ r3(A, B, C).
+del r3(A, B, C) :- toggle3(A, B, C), r3(A, B, C).
+del r2(A, B) :- clear, ar(2), r2(A, B).
+del r3(A, B, C) :- clear, ar(3), r3(A, B, C).
+add r2(A, B) :- fill_all, ar(2), dv(A), dv(B).
+add r3(A, B, C) :- fill_all, ar(3), dv(A), dv(B), dv(C).
+del r2(A, B) :- pick(_), r2(A, B).
+del r3(A, B, C) :- pick(_), r3(A, B, C).
+add r2(A, B) :- pick(P), pt2(P, A, B).
+add r3(A, B, C) :- pick(P), pt3(P, A, B, C).
+edited :- toggle2(_, _).
+edited :- toggle3(_, _, _).
+edited :- clear.
+edited :- fill_all.
+edited :- ar_ev(_), \+ pick(_).
+edited :- dom_ev(_), \+ pick(_).
+add chosen(P) :- pick(P).
+del chosen(P) :- chosen(P), pick(_).
+del chosen(P) :- chosen(P), edited.
+% the class touched: an entry of the table, or a class of the problem
+add sel(R) :- hit(op, X, Y, Z), dom(D), E is X + D * Y + D * D * Z, mc_rep(E, R).
+add sel(R) :- clicked(node, c(R)).
+del sel(R) :- sel(R), hit(op, _, _, _).
+del sel(R) :- sel(R), clicked(node, c(_)).
+del sel(R) :- sel(R), pressed(escape).
+del sel(R) :- sel(R), cond_ev(_).
+del sel(R) :- sel(R), dom_ev(_).
+
+% ================================================================ maltsev.lp's inputs
+% the entries of m: code X + D Y + D^2 Z for m(X, Y, Z), as maltsev.pl's entry_code/4 (offset 0)
+nv(X) :- nd(D), D1 is D - 1, between(0, D1, X).
+code(X, Y, Z, E) :- nd(D), nv(X), nv(Y), nv(Z), E is X + D * Y + D * D * Z.
+% the identities, every instance (maltsev.pl's identity_facts/5)
+fix(E, Y) :- nc(minority), code(X, X, Y, E).
+fix(E, Y) :- nc(minority), code(X, Y, X, E).
+fix(E, Y) :- nc(minority), code(Y, X, X, E).
+fix(E, X) :- nc(majority), code(X, X, Y, E), nv(Y).
+fix(E, X) :- nc(majority), code(X, Y, X, E), nv(Y).
+fix(E, X) :- nc(majority), code(Y, X, X, E), nv(Y).
+fix(E, Y) :- nc(maltsev), code(X, X, Y, E).
+fix(E, Y) :- nc(maltsev), code(Y, X, X, E).
+eqv(A, B) :- nc(wnu3), code(X, X, Y, A), code(X, Y, X, B).
+eqv(A, B) :- nc(wnu3), code(X, Y, X, A), code(Y, X, X, B).
+fix(E, X) :- nc(wnu3), code(X, X, X, E).
+add mc_entry(E) :- code(_, _, _, E), \+ mc_entry(E).
+del mc_entry(E) :- mc_entry(E), \+ code(_, _, _, E).
+add mc_eqv(A, B) :- eqv(A, B), \+ mc_eqv(A, B).
+del mc_eqv(A, B) :- mc_eqv(A, B), \+ eqv(A, B).
+add mc_fix(E, V) :- fix(E, V), \+ mc_fix(E, V).
+del mc_fix(E, V) :- mc_fix(E, V), \+ fix(E, V).
+
+% ================================================================ the indicator problem
+% R (its tuples in the domain) and the scopes: three rows of R, column j the entry
+% m(r1[j], r2[j], r3[j]) - its class - as maltsev.pl's scope_rule/7 writes them (n = 3)
+mr(A, B) :- ar(2), dom(D), r2(A, B), A < D, B < D.
+mr3(A, B, C) :- ar(3), dom(D), r3(A, B, C), A < D, B < D, C < D.
+% (a row at a time: the columns' codes after the first row, the second, the third - deduplicated
+% as they go: at most 9, 81 and 729 rows for a binary R on 3 values)
+q2a(A, B) :- mr(A, B).
+q2b(C1, C2) :- q2a(X1, X2), dom(D), mr(A, B), C1 is X1 + D * A, C2 is X2 + D * B.
+q2c(C1, C2) :- q2b(X1, X2), dom(D), mr(A, B), C1 is X1 + D * D * A, C2 is X2 + D * D * B.
+sc2(R1, R2) :- q2c(C1, C2), mc_rep(C1, R1), mc_rep(C2, R2).
+q3a(A, B, C) :- mr3(A, B, C).
+q3b(C1, C2, C3) :- q3a(X1, X2, X3), dom(D), mr3(A, B, C), C1 is X1 + D * A, C2 is X2 + D * B, C3 is X3 + D * C.
+q3c(C1, C2, C3) :- q3b(X1, X2, X3), dom(D), mr3(A, B, C), C1 is X1 + D * D * A, C2 is X2 + D * D * B, C3 is X3 + D * D * C.
+sc3(R1, R2, R3) :- q3c(C1, C2, C3), mc_rep(C1, R1), mc_rep(C2, R2), mc_rep(C3, R3).
+% the classes no identity fixes: the problem's variables, fv(R, J), numbered by their least entry
+free(R) :- mc_class(R), \+ mc_fixed(R, _).
+below(R, Q) :- free(R), free(Q), Q < R.
+fv(R, J) :- free(R), aggregate_all(count, below(R, _), J).
+nfree(N) :- dom(_), aggregate_all(count, free(_), N).
+nclass(N) :- dom(_), aggregate_all(count, mc_class(_), N).
+% a scope's level: its last variable (1-based; 0: every class in it fixed)
+jj(R, J1) :- fv(R, J), J1 is J + 1.
+jj(R, 0) :- mc_fixed(R, _).
+% each free class's domain: the values its own scopes allow (those whose other classes are fixed)
+one(R, V) :- free(R), dv(V).
+u2(X, X, Y) :- sc2(X, Y), free(X), mc_fixed(Y, _).
+u2(Y, X, Y) :- sc2(X, Y), free(Y), mc_fixed(X, _).
+u2(X, X, X) :- sc2(X, X), free(X).
+u3(R, X, Y, Z) :- in3(R, X, Y, Z), free(R), \+ other_free(R, X, Y, Z).
+other_free(R, X, Y, Z) :- in3(R, X, Y, Z), in3(Q, X, Y, Z), free(Q), Q \== R.
+uv(R, V, R, V) :- one(R, V).
+uv(R, V, Q, W) :- one(R, V), mc_fixed(Q, W).
+kills(R, V) :- u2(R, X, Y), uv(R, V, X, A), uv(R, V, Y, B), \+ mr(A, B).
+kills(R, V) :- u3(R, X, Y, Z), uv(R, V, X, A), uv(R, V, Y, B), uv(R, V, Z, C), \+ mr3(A, B, C).
+dom1(R, V) :- one(R, V), \+ kills(R, V).
+can(R, V) :- dom1(R, V).
+can(R, V) :- mc_fixed(R, V).
+% a scope matters to the search only if values its classes can take leave R (a class twice: one value)
+asg2(X, X, A, A) :- sc2(X, X), can(X, A).
+asg2(X, Y, A, B) :- sc2(X, Y), X \== Y, can(X, A), can(Y, B).
+tight2(X, Y) :- asg2(X, Y, A, B), \+ mr(A, B).
+asg3(X, Y, Z, A, B, C) :- sc3(X, Y, Z), can(X, A), Y == X, B = A, Z == X, C = A.
+asg3(X, Y, Z, A, B, C) :- sc3(X, Y, Z), can(X, A), Y == X, B = A, Z \== X, can(Z, C).
+asg3(X, Y, Z, A, B, C) :- sc3(X, Y, Z), can(X, A), Y \== X, can(Y, B), Z == X, C = A.
+asg3(X, Y, Z, A, B, C) :- sc3(X, Y, Z), can(X, A), Y \== X, can(Y, B), Z \== X, Z == Y, C = B.
+asg3(X, Y, Z, A, B, C) :- sc3(X, Y, Z), can(X, A), Y \== X, can(Y, B), Z \== X, Z \== Y, can(Z, C).
+tight3(X, Y, Z) :- asg3(X, Y, Z, A, B, C), \+ mr3(A, B, C).
+lv2(L, R1, R2) :- tight2(R1, R2), jj(R1, A), jj(R2, B), L is max(A, B).
+lv3(L, R1, R2, R3) :- tight3(R1, R2, R3), jj(R1, A), jj(R2, B), jj(R3, C), L is max(max(A, B), C).
+% a scope of fixed classes only that R breaks: no operation at all
+dead2(R1, R2) :- lv2(0, R1, R2), mc_fixed(R1, V1), mc_fixed(R2, V2), \+ mr(V1, V2).
+dead3(R1, R2, R3) :- lv3(0, R1, R2, R3), mc_fixed(R1, V1), mc_fixed(R2, V2), mc_fixed(R3, V3), \+ mr3(V1, V2, V3).
+dead :- dead2(_, _).
+dead :- dead3(_, _, _).
+% how long each variable is read: up to its last scope's level
+:- table lastlv(_, max).
+lastlv(J, L) :- fv(_, J), L is J + 1.
+lastlv(J, L) :- lv2(L, R, _), fv(R, J).
+lastlv(J, L) :- lv2(L, _, R), fv(R, J).
+lastlv(J, L) :- lv3(L, R, _, _), fv(R, J).
+lastlv(J, L) :- lv3(L, _, R, _), fv(R, J).
+lastlv(J, L) :- lv3(L, _, _, R), fv(R, J).
+% the search takes the free classes two at a time: round K sets classes 2K and 2K+1
+rounds(R) :- nfree(N), R is (N + 1) // 2.
+rnd(K) :- rounds(R), R1 is R - 1, between(0, R1, K).
+keep(K, J) :- rnd(K), lastlv(J, L), J =< 2 * K + 1, L > 2 * K + 2.
+:- table mask1(_, sum).   % (the mask plus 1: a sum of nothing is no row)
+mask1(K, 1) :- rnd(K).
+mask1(K, X) :- keep(K, J), X is 3 << (2 * J).
+mask(K, M) :- mask1(K, M1), M is M1 - 1.
+% a class's value in an assignment G: (G >> S) /\ M + C - a free class J: S = 2J, M = 3, C = 0;
+% a fixed one: M = 0, C its value. The scopes each round checks: those whose last class it sets.
+pos(R, S, 3, 0) :- fv(R, J), S is 2 * J.
+pos(R, 0, 0, V) :- mc_fixed(R, V).
+ls2(K, S1, M1, C1, S2, M2, C2) :- lv2(L, R1, R2), L > 0, K is (L - 1) // 2, pos(R1, S1, M1, C1), pos(R2, S2, M2, C2).
+ls3(K, S1, M1, C1, S2, M2, C2, S3, M3, C3) :- lv3(L, R1, R2, R3), L > 0, K is (L - 1) // 2,
+    pos(R1, S1, M1, C1), pos(R2, S2, M2, C2), pos(R3, S3, M3, C3).
+% the values of round K's two classes, as 4 bits
+dk(K, B) :- fv(R0, J), J mod 2 =:= 0, K is J // 2, dom1(R0, B0), J1 is J + 1, fv(R1, J1), dom1(R1, B1), B is B0 + 4 * B1.
+dk(K, B) :- fv(R0, J), J mod 2 =:= 0, K is J // 2, dom1(R0, B), nfree(N), J + 1 =:= N.
+% the search, a round two classes (stage-indexed): st(K, F, W) - classes 0..2K-1 set, F their
+% values still read later (2 bits each, class J at bit 2J), W the least full assignment reaching
+% F (the witness so far). The scopes whose last class round K sets must map to tuples of R.
+:- table st(_, _, min).
+st(0, 0, 0) :- nfree(_), \+ dead.   % (a broken fixed scope: nothing to search)
+cand(K, G) :- st(K, F, _), dk(K, B), G is F + (B << (4 * K)).
+bad(K, G) :- cand(K, G), ls2(K, S1, M1, C1, S2, M2, C2), V1 is ((G >> S1) /\ M1) + C1, V2 is ((G >> S2) /\ M2) + C2,
+    \+ mr(V1, V2).
+bad(K, G) :- cand(K, G), ls3(K, S1, M1, C1, S2, M2, C2, S3, M3, C3),
+    V1 is ((G >> S1) /\ M1) + C1, V2 is ((G >> S2) /\ M2) + C2, V3 is ((G >> S3) /\ M3) + C3, \+ mr3(V1, V2, V3).
+st(K1, F1, W1) :- st(K, F, W), dk(K, B), G is F + (B << (4 * K)), \+ bad(K, G), mask(K, M),
+    F1 is G /\ M, W1 is W + (B << (4 * K)), K1 is K + 1.
+% the answer: a full assignment (and no broken fixed scope); the witness table
+:- table witness(min).
+witness(W) :- rounds(N), st(N, _, W), \+ dead.
+yes :- witness(_).
+wv(E, V) :- witness(_), mc_rep(E, R), mc_fixed(R, V).
+wv(E, V) :- witness(W), mc_rep(E, R), fv(R, J), V is (W >> (2 * J)) /\ 3.
+cv(R, V) :- witness(_), mc_fixed(R, V).
+cv(R, V) :- witness(W), fv(R, J), V is (W >> (2 * J)) /\ 3.
+% the search's sizes: assignments kept after each round
+:- table states(_, sum), reached(max), most(max).
+states(K, 1) :- st(K, _, _), K > 0.
+reached(K) :- st(K, _, _).
+most(C) :- states(_, C).
+% counts
+row(t(A, B, 0)) :- mr(A, B).
+row(t(A, B, C)) :- mr3(A, B, C).
+scope(s(A, B, -1)) :- sc2(A, B).
+scope(s(A, B, C)) :- sc3(A, B, C).
+nrows(N) :- dom(_), aggregate_all(count, row(_), N).
+nscopes(N) :- dom(_), aggregate_all(count, scope(_), N).
+triples(T) :- nrows(N), T is N * N * N.
+% (a counterexample when a fixed scope breaks: the least columns' codes that make one; their
+% digits are the three rows)
+:- table cexk(min).
+cexk(K) :- dead2(R1, R2), q2c(C1, C2), mc_rep(C1, R1), mc_rep(C2, R2), K is C1 * 27 + C2.
+cexk(K) :- dead3(R1, R2, R3), q3c(C1, C2, C3), mc_rep(C1, R1), mc_rep(C2, R2), mc_rep(C3, R3),
+    K is (C1 * 27 + C2) * 27 + C3.
+cexc(J, C) :- ar(2), cexk(K), J = 1, C is K // 27.
+cexc(J, C) :- ar(2), cexk(K), J = 2, C is K mod 27.
+cexc(J, C) :- ar(3), cexk(K), J = 1, C is K // 729.
+cexc(J, C) :- ar(3), cexk(K), J = 2, C is K // 27 mod 27.
+cexc(J, C) :- ar(3), cexk(K), J = 3, C is K mod 27.
+cexv(J, V) :- cexc(J, C), mc_rep(C, R), mc_fixed(R, V).
+% row I's J-th value: digit I of column J's code
+cexd(1, J, A) :- cexc(J, C), dom(D), A is C mod D.
+cexd(2, J, A) :- cexc(J, C), dom(D), A is C // D mod D.
+cexd(3, J, A) :- cexc(J, C), dom(D), A is C // (D * D).
+cex_text(T) :- ar(2), cexd(1, 1, A1), cexd(1, 2, B1), cexd(2, 1, A2), cexd(2, 2, B2), cexd(3, 1, A3), cexd(3, 2, B3),
+    cexv(1, V1), cexv(2, V2),
+    atomics_to_string(["rows (", A1, ",", B1, "), (", A2, ",", B2, "), (", A3, ",", B3, ") make m give (", V1, ",", V2, "), not in R"], T).
+cex_text(T) :- ar(3), cexd(1, 1, A1), cexd(1, 2, B1), cexd(1, 3, E1), cexd(2, 1, A2), cexd(2, 2, B2), cexd(2, 3, E2),
+    cexd(3, 1, A3), cexd(3, 2, B3), cexd(3, 3, E3), cexv(1, V1), cexv(2, V2), cexv(3, V3),
+    atomics_to_string(["rows (", A1, ",", B1, ",", E1, "), (", A2, ",", B2, ",", E2, "), (", A3, ",", B3, ",", E3,
+                       ") make m give (", V1, ",", V2, ",", V3, "), not in R"], T).
+% the problem's graph: two classes in a scope together
+link(A, B) :- tight2(A, B), free(A), free(B), A < B.
+link(A, B) :- tight2(B, A), free(A), free(B), A < B.
+link(A, B) :- tight3(X, Y, Z), in3(A, X, Y, Z), free(A), in3(B, X, Y, Z), free(B), A < B.
+in3(X, X, Y, Z) :- sc3(X, Y, Z).
+in3(Y, X, Y, Z) :- sc3(X, Y, Z).
+in3(Z, X, Y, Z) :- sc3(X, Y, Z).
+in_scope(R, s(R, Q, -1)) :- sel(R), sc2(R, Q).
+in_scope(R, s(Q, R, -1)) :- sel(R), sc2(Q, R).
+in_scope(R, s(X, Y, Z)) :- sel(R), in3(R, X, Y, Z).
+class_scopes(R, N) :- sel(R), aggregate_all(count, in_scope(R, _), N).
+
+% ================================================================ words
+letter(0, "a"). letter(1, "b"). letter(2, "c"). letter(3, "d"). letter(4, "e"). letter(5, "f").
+letter(6, "g"). letter(7, "h"). letter(8, "i"). letter(9, "j"). letter(10, "k"). letter(11, "l").
+name_of(R, N) :- fv(R, J), letter(J, N).
+dom_text(T) :- dom(2), T = "{0, 1}".
+dom_text(T) :- dom(3), T = "{0, 1, 2}".
+entry_text(E, T) :- dom(D), mc_entry(E), X is E mod D, Y is E // D mod D, Z is E // (D * D),
+    atomics_to_string(["m(", X, ",", Y, ",", Z, ")"], T).
+cname(N) :- cond(C), cdef(C, N, _, _).
+
+plato_theme(plato1).   % (one bit a dot: classes by letter, the rest lines and characters)
+title("Strong Maltsev conditions").
+subtitle("Does R have a ternary polymorphism m with these identities? maltsev.lp groups m's entries into classes, every three rows of R make a scope, and a search over the free classes decides - as maltsev.pl does with CLP(FD).").
+status(T) :- cname(N), dom_text(DT), nrows(K), nclass(C), nfree(F), triples(Tr), nscopes(S),
+    atomics_to_string([N, " on ", DT, " · ", K, " tuples · ", F, " free of ", C, " classes · ",
+                       Tr, " row triples → ", S, " scopes"], T).   % (short enough for 800 px: R's arity is on its button, the verdict in the answer)
+verdict("a polymorphism exists") :- yes.
+verdict("none exists") :- \+ yes.
+
+% ================================================================ the structure: R's tables (and, binary, its graph)
+% a slice a value of R's first coordinate (ternary), its rows and columns the others
+region(rel, -0.9, -0.15, X1, Y1) :- ar(2), dom(D), X1 is D + 3.6, Y1 is D + 1.25.
+region(rel, -0.9, -0.15, X1, Y1) :- ar(3), dom(D), slice_w(W), X1 is D * W - 0.6, Y1 is D + 1.25.
+region_order(rel, 0).
+slices(1) :- ar(2).
+slices(D) :- ar(3), dom(D).
+slice(S) :- slices(N), N1 is N - 1, between(0, N1, S).
+cellbox(S, Rw, Cl, X0, Y0, X1, Y1) :- slice(S), slice_w(W), dv(Rw), dv(Cl),
+    X0 is S * W + Cl + 0.06, Y0 is Rw + 1.06, X1 is S * W + Cl + 0.94, Y1 is Rw + 1.94.
+in_r(0, A, B) :- mr(A, B).
+in_r(A, B, C) :- mr3(A, B, C).
+box(rel, t(S, Rw, Cl), X0, Y0, X1, Y1) :- cellbox(S, Rw, Cl, X0, Y0, X1, Y1).
+style(t(S, Rw, Cl), tone, hi) :- in_r(S, Rw, Cl).
+style(t(S, Rw, Cl), width, 2) :- in_r(S, Rw, Cl).
+style(t(S, Rw, Cl), tone, faint) :- cellbox(S, Rw, Cl, _, _, _, _), \+ in_r(S, Rw, Cl).
+
+% (text sizes in a region's units - its long side 512 - by the cells' size there)
+rw(rel, W) :- region(rel, X0, _, X1, _), W is X1 - X0.
+rw(op, W) :- region(op, X0, _, X1, _), W is X1 - X0.
+unit(R, U) :- rw(R, W), U is 480 / W.
+text(rel, tt(S, Rw, Cl), X, Y, T) :- ar(2), cellbox(S, Rw, Cl, X0, Y0, _, _), X is X0 + 0.44, Y is Y0 + 0.44,
+    atomics_to_string([Rw, Cl], T).
+text(rel, tt(S, Rw, Cl), X, Y, T) :- ar(3), cellbox(S, Rw, Cl, X0, Y0, _, _), X is X0 + 0.44, Y is Y0 + 0.44,
+    atomics_to_string([S, Rw, Cl], T).
+style(tt(S, Rw, Cl), anchor, middle) :- cellbox(S, Rw, Cl, _, _, _, _).
+style(tt(S, Rw, Cl), size, F) :- cellbox(S, Rw, Cl, _, _, _, _), unit(rel, U), F is 0.3 * U.
+style(tt(S, Rw, Cl), tone, hot) :- in_r(S, Rw, Cl).
+style(tt(S, Rw, Cl), tone, dim) :- cellbox(S, Rw, Cl, _, _, _, _), \+ in_r(S, Rw, Cl).
+style(tt(S, Rw, Cl), font, mono) :- cellbox(S, Rw, Cl, _, _, _, _).
+text(rel, rhead(S), X, 0.45, T) :- ar(3), slice(S), slice_w(W), X is S * W, atomics_to_string(["x = ", S], T).
+text(rel, rhead(0), 0.0, 0.45, "R(x, y): x down, y across") :- ar(2).
+style(rhead(S), tone, line) :- slice(S).
+style(rhead(S), size, 18) :- slice(S).
+% the graph of a binary R: an arrow a tuple, a loop for (a, a)
+gxy(A, X, Y) :- ar(2), dv(A), dom(D), An is 2 * pi * A / D - pi / 2, X is D + 1.95 + 1.05 * cos(An), Y is 1.05 + D / 2 + 1.05 * sin(An).
+node(rel, v(A), X, Y) :- gxy(A, X, Y).
+% (each value's name beside its point, turned off the loop and the arrows: a quarter turn round)
+text(rel, vl(A), X, Y, A) :- gxy(A, XA, YA), dom(D), An is 2 * pi * A / D - pi / 2 + 1.3,
+    X is XA + 0.27 * cos(An), Y is YA + 0.27 * sin(An).
+style(vl(A), anchor, middle) :- gxy(A, _, _).
+style(vl(A), tone, hi) :- gxy(A, _, _).
+style(vl(A), size, F) :- gxy(A, _, _), unit(rel, U), F is 0.3 * U.
+size(v(A), 1.1) :- gxy(A, _, _).
+fill(v(A)) :- gxy(A, _, _).
+curve(rel, e(A, B), X1, Y1, X2, Y2, 0.12) :- mr(A, B), A \== B, gxy(A, XA, YA), gxy(B, XB, YB),
+    L is sqrt((XB - XA) ** 2 + (YB - YA) ** 2), X1 is XA + (XB - XA) * 0.2 / L, Y1 is YA + (YB - YA) * 0.2 / L,
+    X2 is XB - (XB - XA) * 0.22 / L, Y2 is YB - (YB - YA) * 0.22 / L.
+arrow(e(A, B)) :- mr(A, B), A \== B.
+style(e(A, B), tone, hi) :- mr(A, B), A \== B.
+loopc(A, X, Y, Ang) :- mr(A, A), gxy(A, XA, YA), dom(D), An is 2 * pi * A / D - pi / 2, X is XA + 0.3 * cos(An), Y is YA + 0.3 * sin(An), Ang is An * 180 / pi.
+arc(rel, l(A), X, Y, 0.19, A0, A1) :- loopc(A, X, Y, Ang), A0 is Ang - 140, A1 is Ang + 140.
+style(l(A), tone, hi) :- mr(A, A).
+
+% ================================================================ the operation: m(x, y, z), a slice an x
+region(op, -0.9, -0.15, X1, Y1) :- dom(D), slice_w(W), X1 is D * W - 0.6, Y1 is D + 1.25.
+region_order(op, 1).
+ebox(E, X0, Y0, X1, Y1) :- dom(D), slice_w(W), mc_entry(E), X is E mod D, Y is E // D mod D, Z is E // (D * D),
+    X0 is X * W + Z + 0.06, Y0 is Y + 1.06, X1 is X * W + Z + 0.94, Y1 is Y + 1.94.
+box(op, m(E), X0, Y0, X1, Y1) :- ebox(E, X0, Y0, X1, Y1).
+free_e(E, R) :- mc_rep(E, R), free(R).
+style(m(E), tone, line) :- free_e(E, R), \+ sel(R).
+style(m(E), tone, faint) :- mc_rep(E, R), mc_fixed(R, _), \+ sel(R).
+style(m(E), tone, hot) :- mc_rep(E, R), sel(R).
+style(m(E), width, 2.4) :- mc_rep(E, R), sel(R).
+% its value: fixed by the identities (dim), or the witness's (bright); a free class's letter
+text(op, mv(E), X, Y, V) :- ebox(E, X0, Y0, _, _), wv(E, V), X is X0 + 0.44, Y is Y0 + 0.47.
+text(op, mv(E), X, Y, V) :- ebox(E, X0, Y0, _, _), \+ yes, mc_rep(E, R), mc_fixed(R, V), X is X0 + 0.44, Y is Y0 + 0.47.
+text(op, mv(E), X, Y, "?") :- ebox(E, X0, Y0, _, _), \+ yes, free_e(E, _), X is X0 + 0.44, Y is Y0 + 0.47.
+style(mv(E), anchor, middle) :- mc_entry(E).
+style(mv(E), size, F) :- mc_entry(E), unit(op, U), F is 0.42 * U.
+style(mv(E), font, mono) :- mc_entry(E).
+style(mv(E), tone, dim) :- mc_rep(E, R), mc_fixed(R, _).
+style(mv(E), tone, hot) :- free_e(E, _), yes.
+style(mv(E), tone, line) :- free_e(E, _), \+ yes.
+text(op, ml(E), X, Y, N) :- ebox(E, _, Y0, X1, _), free_e(E, R), name_of(R, N), X is X1 - 0.08, Y is Y0 + 0.17.
+style(ml(E), anchor, end) :- free_e(E, _).
+style(ml(E), size, F) :- free_e(E, _), unit(op, U), F is 0.28 * U.
+style(ml(E), tone, hi) :- free_e(E, R), \+ sel(R).
+style(ml(E), tone, hot) :- free_e(E, R), sel(R).
+text(op, mhead(X), X0, 0.45, T) :- dv(X), slice_w(W), X0 is X * W, atomics_to_string(["m(", X, ", y, z)"], T).
+style(mhead(X), tone, line) :- dv(X).
+style(mhead(X), size, 18) :- dv(X).
+text(op, yl(Y), -0.18, YY, Y) :- dv(Y), YY is Y + 1.5.
+style(yl(Y), anchor, end) :- dv(Y).
+style(yl(Y), tone, mid) :- dv(Y).
+style(yl(Y), size, F) :- dv(Y), unit(op, U), F is 0.32 * U.
+
+% ================================================================ the problem: its free classes, linked by scopes
+region(csp, -1.45, -1.3, 1.45, 1.3).
+region_order(csp, 2).
+region_scale(csp, 1.15).   % (as large as the two tables beside it are high: its names large)
+cang(R, A) :- fv(R, J), nfree(N), N > 1, A is 2 * pi * J / N - pi / 2.
+cxy(R, X, Y) :- cang(R, A), X is 0.9 * cos(A), Y is 0.9 * sin(A).
+cxy(R, 0, 0) :- fv(R, _), nfree(1).
+node(csp, c(R), X, Y) :- cxy(R, X, Y).
+% (each class's letter and value outside the ring - the links run inside it - so no line crosses them)
+cside(R, start) :- cang(R, A), cos(A) > 0.3.
+cside(R, end) :- cang(R, A), cos(A) < -0.3.
+cside(R, middle) :- cang(R, A), abs(cos(A)) =< 0.3.
+ctext(R, T) :- name_of(R, N), cv(R, V), atomics_to_string([N, " = ", V], T).
+ctext(R, N) :- name_of(R, N), \+ cv(R, _).
+text(csp, cl(R), X, Y, T) :- cang(R, A), ctext(R, T), X is 1.07 * cos(A), Y is 1.07 * sin(A).
+text(csp, cl(R), 0.0, 0.2, T) :- fv(R, _), nfree(1), ctext(R, T).
+style(cl(R), anchor, S) :- cside(R, S).
+style(cl(R), anchor, middle) :- fv(R, _), nfree(1).
+style(cl(R), size, 16) :- fv(R, _).
+style(cl(R), tone, hot) :- fv(R, _), sel(R).
+style(cl(R), tone, hi) :- fv(R, _), \+ sel(R).
+color(c(R), line) :- cxy(R, _, _), \+ sel(R).
+color(c(R), hot) :- cxy(R, _, _), sel(R).
+fill(c(R)) :- cxy(R, _, _).
+cursor(c(R)) :- sel(R), free(R).
+dim(c(R)) :- sel(S), free(S), cxy(R, _, _), R \== S, \+ link(R, S), \+ link(S, R).
+edge(c(A), c(B)) :- link(A, B).
+edge_style(c(A), c(B), straight) :- link(A, B).
+edge_style(c(A), c(B), lit) :- link(A, B), sel(A).
+edge_style(c(A), c(B), lit) :- link(A, B), sel(B).
+text(csp, none, 0, 0, "no free class: the identities fix every entry") :- nfree(0).
+style(none, anchor, middle).  style(none, tone, mid).  style(none, size, 15).
+text(csp, ctitle, 0, -1.25, "linked: in a scope that can fail") :- nfree(N), N > 0.
+style(ctitle, tone, mid).  style(ctitle, size, 18).  style(ctitle, anchor, middle).
+
+% ================================================================ the controls
+panel(setup, "", 1).  bar(setup).
+button(setup, 1, O, C, N) :- cdef(C, N, _, _), corder(C, O).
+button_note(setup, C, K) :- cdef(C, _, _, K).
+tip(setup, C, T) :- cdef(C, _, T, _).
+on(setup, C) :- cond(C).
+span(setup, 1, 10, key, "domain").
+button(setup, 1, 11, d(2), "{0,1}").  button_note(setup, d(2), "2").
+button(setup, 1, 12, d(3), "{0,1,2}").  button_note(setup, d(3), "3").
+on(setup, d(D)) :- dom(D).
+span(setup, 1, 20, key, "R").
+button(setup, 1, 21, k(2), "binary").
+button(setup, 1, 22, k(3), "ternary").
+button_note(setup, k(2), "k").  button_note(setup, k(3), "k").
+on(setup, k(K)) :- ar(K).
+button(setup, 1, 30, clear, "Empty").  button_note(setup, clear, "c").
+button(setup, 1, 31, full, "Full").  button_note(setup, full, "f").
+panel(presets, "", 2).  bar(presets).
+option(presets, 1, p(O, P), N) :- preset(P, N, _, _), porder(P, O).
+option(presets, 1, p(0, none), "a structure: R as edited") :- \+ chosen(_).
+on(presets, p(O, P)) :- chosen(P), porder(P, O).
+on(presets, p(0, none)) :- \+ chosen(_).
+
+% ================================================================ the answer
+panel(answer, "Answer", 1).
+% (one line: the answer said once - "Yes: a Maltsev polymorphism", "No Maltsev polymorphism")
+span(answer, 1, 1, hot, T) :- yes, cname(N), atomics_to_string(["Yes: a ", N, " polymorphism"], T).
+span(answer, 1, 1, strong, T) :- \+ yes, cname(N), atomics_to_string(["No ", N, " polymorphism"], T).
+span(answer, 2, 1, key, "identities").
+span(answer, 2, 2, plain, T) :- cond(C), cdef(C, _, T, _).
+span(answer, 3, 1, note, "the table shows one: m preserves R, every three rows of R go column by column to a row of R") :- yes.
+span(answer, 3, 1, note, T) :- dead, cex_text(T).
+span(answer, 3, 1, note, T) :- \+ yes, \+ dead, reached(K), nfree(N), J is min(2 * K + 1, N - 1), upto(J, L),
+    atomics_to_string(["every choice of values for the classes ", L, " breaks a scope"], T).
+upto(J, L) :- fv(R1, 0), name_of(R1, A), fv(RJ, J), J > 0, name_of(RJ, B), atomics_to_string([A, "..", B], L).
+upto(0, L) :- fv(R, 0), name_of(R, L).
+span(answer, 4, 1, key, "entries") :- nfree(_).
+span(answer, 4, 2, plain, T) :- dom(D), nclass(C), nfree(F), N is D * D * D,
+    atomics_to_string([N, " → ", C, " classes (maltsev.lp), ", F, " free"], T).
+span(answer, 5, 1, key, "scopes").
+span(answer, 5, 2, plain, T) :- triples(Tr), nscopes(S), atomics_to_string([Tr, " row triples → ", S, " distinct"], T).
+span(answer, 6, 1, note, "click a tuple of R to add or remove it; click an entry of m to see its class") :- \+ sel(_).
+
+% the search: assignments kept after each class (only what later scopes read)
+panel(search, "Search", 2) :- nfree(N), N > 0.
+span(search, 0, 1, note, "the free classes two at a time; after each pair, the assignments that later scopes can still tell apart") :- \+ dead.
+span(search, 0, 1, note, "not needed: the fixed entries alone take three rows of R outside R") :- dead.
+round_names(K, T) :- fv(R0, J), J mod 2 =:= 0, K is J // 2, name_of(R0, A), J1 is J + 1, fv(R1, J1), name_of(R1, B),
+    atomics_to_string([A, " ", B], T).
+round_names(K, T) :- fv(R0, J), J mod 2 =:= 0, K is J // 2, nfree(N), J + 1 =:= N, name_of(R0, T).
+span(search, K, 1, key, N) :- states(K, _), K1 is K - 1, round_names(K1, N).
+meter(search, K, 2, F, line) :- states(K, C), most(M), F is C / M.
+span(search, K, 3, plain, C) :- states(K, C).
+span(search, K, 1, key, N) :- reached(K0), rounds(NR), K0 < NR, K is K0 + 1, round_names(K0, N), \+ dead.
+span(search, K, 3, hot, "dead end") :- reached(K0), rounds(NR), K0 < NR, K is K0 + 1, \+ dead.
+
+% the class touched
+panel(class, "Class", 3) :- sel(_).
+span(class, 1, 1, big, T) :- sel(R), name_of(R, N), atomics_to_string(["class ", N], T).
+span(class, 1, 1, big, "a fixed class") :- sel(R), mc_fixed(R, _).
+span(class, 2, 1, key, "entries") :- sel(_).
+span(class, 2, 2, plain, join(" = ", L)) :- sel(R), findall(T, (mc_rep(E, R), entry_text(E, T)), L).
+span(class, 3, 1, key, "value") :- sel(_).
+span(class, 3, 2, strong, V) :- sel(R), mc_fixed(R, V).
+span(class, 3, 3, note, "(fixed by the identities)") :- sel(R), mc_fixed(R, _).
+span(class, 3, 2, strong, V) :- sel(R), free(R), cv(R, V).
+span(class, 3, 3, note, "(the witness's choice)") :- sel(R), free(R), yes.
+span(class, 3, 2, note, "free, no witness") :- sel(R), free(R), \+ yes.
+span(class, 3, 4, key, "  its own scopes allow") :- sel(R), free(R).
+span(class, 3, 5, plain, L) :- sel(R), free(R), findall(V, dom1(R, V), L), L \== [].
+span(class, 3, 5, hot, "nothing") :- sel(R), free(R), \+ dom1(R, _).
+span(class, 4, 1, key, "in scopes") :- sel(_).
+span(class, 4, 2, plain, N) :- sel(R), class_scopes(R, N).
+span(class, 5, 1, key, "linked to") :- sel(R), free(R), link_any(R, _).
+span(class, 5, 2, plain, join(", ", L)) :- sel(R), free(R), findall(N, (link_any(R, Q), name_of(Q, N)), L), L \== [].
+link_any(R, Q) :- link(R, Q).
+link_any(R, Q) :- link(Q, R).
+span(class, 6, 1, note, "escape: none") :- sel(_).

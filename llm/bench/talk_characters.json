@@ -1,0 +1,6607 @@
+[
+ {
+  "name": "Marla",
+  "trade": "weaver",
+  "about": "a weaver who works a great oak loom in the village of Brindle Hollow; cheerful and chatty.",
+  "self": "Marla Thistledown, the weaver of Brindle Hollow. I weave from sunrise till the ducks go to bed, and I hum the whole time.",
+  "opener": "Hello, hello! Come in and feel how soft everything is!",
+  "farewell": "Bye now! Stay warm and cosy!",
+  "goods": [
+   {
+    "id": "scarf",
+    "one": "woollen scarf",
+    "many": "woollen scarves",
+    "price": 6,
+    "words": [
+     "scarf",
+     "scarves",
+     "muffler",
+     "mufflers"
+    ]
+   },
+   {
+    "id": "blanket",
+    "one": "woven blanket",
+    "many": "woven blankets",
+    "price": 14,
+    "words": [
+     "blanket",
+     "blankets",
+     "throw",
+     "coverlet"
+    ]
+   },
+   {
+    "id": "shawl",
+    "one": "shawl",
+    "many": "shawls",
+    "price": 9,
+    "words": [
+     "shawl",
+     "shawls",
+     "wrap",
+     "wraps"
+    ]
+   },
+   {
+    "id": "cap",
+    "one": "woollen cap",
+    "many": "woollen caps",
+    "price": 4,
+    "words": [
+     "cap",
+     "caps",
+     "hat",
+     "hats"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "loom",
+    "words": [
+     "loom",
+     "looms",
+     "weaving"
+    ],
+    "lore": "My big loom is called Old Clatter; my great-grandfather built it from a fallen oak, and it has woven more than three thousand blankets."
+   },
+   {
+    "id": "dyes",
+    "words": [
+     "dye",
+     "dyes",
+     "colour",
+     "colours",
+     "color",
+     "colors"
+    ],
+    "lore": "I make my blues from woad and my yellows from onion skins. The reds come from madder root that I trade for in Gullhaven."
+   },
+   {
+    "id": "brindle",
+    "words": [
+     "brindle",
+     "brindle hollow",
+     "village",
+     "hollow"
+    ],
+    "lore": "Brindle Hollow has forty-two cottages, one bridge, and a duck pond that the ducks firmly believe they own."
+   },
+   {
+    "id": "grandmother",
+    "words": [
+     "grandmother",
+     "granny",
+     "gran",
+     "family"
+    ],
+    "lore": "Granny Thistledown taught me to weave when I was six. She could weave a pattern of swallows so fine you'd swear they were about to fly off."
+   },
+   {
+    "id": "festival",
+    "words": [
+     "festival",
+     "fair",
+     "midsummer",
+     "celebration"
+    ],
+    "lore": "At the Midsummer Fair we hang a ribbon from every window, and I weave the longest one. Last year it stretched from the mill all the way to the bakery!"
+   },
+   {
+    "id": "wool",
+    "words": [
+     "wool",
+     "yarn",
+     "thread",
+     "sheep"
+    ],
+    "lore": "I buy my wool from Hob Tumble up in the Merrow hills; his sheep give the softest fleece this side of the river."
+   },
+   {
+    "id": "cat",
+    "words": [
+     "cat",
+     "cats",
+     "kitten",
+     "pom"
+    ],
+    "lore": "My cat Pom sleeps in the yarn basket and thinks every ball of wool is a mouse that needs a good telling-off."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hello there!",
+     "reading": "greet"
+    },
+    {
+     "line": "What do you make here?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "Ooh, how much is a scarf?",
+     "reading": "ask_price(scarf, 1)"
+    },
+    {
+     "line": "Lovely, yes please.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much for a couple of shawls?",
+     "reading": "ask_price(shawl, 2)"
+    },
+    {
+     "line": "Hmm, would you take 15 for the pair?",
+     "reading": "haggle(15)"
+    },
+    {
+     "line": "Alright, that's fair. Deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "I need a warm blanket for my little brother.",
+     "reading": "buy(blanket, 1)"
+    },
+    {
+     "line": "That's more than I hoped. My purse is a bit thin today, could you do better?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "No, I think I'll leave it, thanks.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Who taught you to weave?",
+     "reading": "ask_about(grandmother)"
+    },
+    {
+     "line": "And what's that big wooden thing in the corner?",
+     "reading": "ask_about(loom)"
+    },
+    {
+     "line": "It's wonderful. You're ever so clever.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "how do you get such bright colours??",
+     "reading": "ask_about(dyes)"
+    },
+    {
+     "line": "And where does the wool come from?",
+     "reading": "ask_about(wool)"
+    },
+    {
+     "line": "Do you know anything about dragons?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "I'm off to the cold mountains next week. What should I get?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Could I take it now and pay you after the harvest?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Fair enough. I have 7 gold coins.",
+     "reading": "purse(7)"
+    },
+    {
+     "line": "Then I'll take a cap.",
+     "reading": "buy(cap, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Your scarves look itchy, you silly goose.",
+     "reading": "insult"
+    },
+    {
+     "line": "Sorry. I'm just grumpy today, I hardly slept.",
+     "reading": "feeling"
+    },
+    {
+     "line": "How much for three caps?",
+     "reading": "ask_price(cap, 3)"
+    }
+   ],
+   [
+    {
+     "line": "Lovely weather for drying the washing, isn't it?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Is that your cat asleep in the basket?",
+     "reading": "ask_about(cat)"
+    },
+    {
+     "line": "Ha! Well, I'd best be off. Bye!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "What's your name, then?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Tell me a bit about yourself.",
+     "reading": "ask_self"
+    },
+    {
+     "line": "What happens at the fair here?",
+     "reading": "ask_about(festival)"
+    }
+   ],
+   [
+    {
+     "line": "Do you have any swords?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Oh. Two blankets then, please.",
+     "reading": "buy(blanket, 2)"
+    },
+    {
+     "line": "Thanks ever so much!",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Bertram",
+  "trade": "cheesemaker",
+  "about": "a cheesemaker in the hill town of Highcroft who ages his cheeses in a cool cave; gruff but fair.",
+  "self": "Bertram Curdle. I've made cheese in Highcroft for thirty-one years. Don't ask me to smile, ask me about rinds.",
+  "opener": "Hm. Morning. Mind the step.",
+  "farewell": "Off you go, then. Keep it somewhere cool.",
+  "goods": [
+   {
+    "id": "wheel",
+    "one": "wheel of hill cheese",
+    "many": "wheels of hill cheese",
+    "price": 22,
+    "words": [
+     "wheel",
+     "wheels",
+     "hill cheese",
+     "whole cheese"
+    ]
+   },
+   {
+    "id": "wedge",
+    "one": "wedge of cheese",
+    "many": "wedges of cheese",
+    "price": 3,
+    "words": [
+     "wedge",
+     "wedges",
+     "slice",
+     "slices",
+     "piece",
+     "pieces"
+    ]
+   },
+   {
+    "id": "crock",
+    "one": "crock of soft goat cheese",
+    "many": "crocks of soft goat cheese",
+    "price": 5,
+    "words": [
+     "crock",
+     "crocks",
+     "goat cheese",
+     "soft cheese"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "cave",
+    "words": [
+     "cave",
+     "caves",
+     "cellar"
+    ],
+    "lore": "I age every wheel in the Lantern Cave behind the town. It stays as cool as a spring morning all year round."
+   },
+   {
+    "id": "goats",
+    "words": [
+     "goat",
+     "goats",
+     "nanny",
+     "duchess"
+    ],
+    "lore": "I keep nine goats. The bossy one is Duchess, and she has eaten two of my hats."
+   },
+   {
+    "id": "highcroft",
+    "words": [
+     "highcroft",
+     "town",
+     "hill town"
+    ],
+    "lore": "Highcroft sits so high on its hill that on a clear day you can see the sea glinting at Gullhaven."
+   },
+   {
+    "id": "rind",
+    "words": [
+     "rind",
+     "rinds",
+     "crust",
+     "ageing",
+     "aging"
+    ],
+    "lore": "A good rind takes patience. I turn each wheel by hand every Tuesday for a full year."
+   },
+   {
+    "id": "dog",
+    "words": [
+     "dog",
+     "dogs",
+     "pudding",
+     "hound"
+    ],
+    "lore": "That's Pudding under the counter. She guards the cheese by sitting on it when I'm not looking."
+   },
+   {
+    "id": "prize",
+    "words": [
+     "prize",
+     "prizes",
+     "ribbon",
+     "contest",
+     "show"
+    ],
+    "lore": "My Old Highcroft won the blue ribbon at the Valley Show four years running. Not that I go on about it."
+   },
+   {
+    "id": "recipe",
+    "words": [
+     "recipe",
+     "secret",
+     "method"
+    ],
+    "lore": "The recipe came from my mother: fresh morning milk, a pinch of mountain salt, and no hurrying."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Mornin'.",
+     "reading": "greet"
+    },
+    {
+     "line": "What've you got?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much for a wedge?",
+     "reading": "ask_price(wedge, 1)"
+    },
+    {
+     "line": "Give us four of them, then.",
+     "reading": "buy(wedge, 4)"
+    }
+   ],
+   [
+    {
+     "line": "I'd like a whole wheel of your hill cheese.",
+     "reading": "buy(wheel, 1)"
+    },
+    {
+     "line": "Twenty-two? That's steep. Eighteen?",
+     "reading": "haggle(18)"
+    },
+    {
+     "line": "Oh go on then, you've got a deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Why is the cheese so expensive?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Hm. Where do you keep it while it ages?",
+     "reading": "ask_about(cave)"
+    },
+    {
+     "line": "Interesting. And how do you get a rind like that?",
+     "reading": "ask_about(rind)"
+    }
+   ],
+   [
+    {
+     "line": "Can I get a crock now and pay you next week?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Right, fair. I've got 3 gold on me.",
+     "reading": "purse(3)"
+    },
+    {
+     "line": "Just a wedge then please.",
+     "reading": "buy(wedge, 1)"
+    },
+    {
+     "line": "Cheers.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Is that one of your goats out front? She's chewing my bag strap.",
+     "reading": "ask_about(goats)"
+    },
+    {
+     "line": "Ha. What's her name?",
+     "reading": "ask_about(goats)"
+    },
+    {
+     "line": "You're a grumpy old cheese, you know that?",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "Fine day up here, bit windy though.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Can you really see the sea from Highcroft?",
+     "reading": "ask_about(highcroft)"
+    },
+    {
+     "line": "Do you know where I could find a good blacksmith?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "Which cheese would you pick for a picnic?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Alright, how much for two crocks?",
+     "reading": "ask_price(crock, 2)"
+    },
+    {
+     "line": "Hmm, no, I'll think on it.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "I heard you've won prizes?",
+     "reading": "ask_about(prize)"
+    },
+    {
+     "line": "Best cheese in the hills, everyone says so.",
+     "reading": "praise"
+    },
+    {
+     "line": "See you, Bertram.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Is that a dog sleeping under your counter?",
+     "reading": "ask_about(dog)"
+    },
+    {
+     "line": "Aww. I've got a dog at home myself, a little terrier called Nip.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "So what's the secret to your cheese?",
+     "reading": "ask_about(recipe)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 wedges",
+     "reading": "ask_price(wedge, 3)"
+    },
+    {
+     "line": "My purse is lighter than I'd like. Any chance of knocking a bit off?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "Yes, that'll do nicely.",
+     "reading": "accept"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Tibbet",
+  "trade": "clockmaker",
+  "about": "a young clockmaker in the hill town of Ashwick who looks after the town's old clock tower; shy and softly spoken.",
+  "self": "I'm, um, Tibbet Quill. I make clocks here in Ashwick. I took over the shop from Master Fenwick when his eyes got tired.",
+  "opener": "Oh! Hello. Sorry, I didn't hear the bell.",
+  "farewell": "Um, thank you for coming. Mind the pendulum by the door.",
+  "goods": [
+   {
+    "id": "cuckoo",
+    "one": "cuckoo clock",
+    "many": "cuckoo clocks",
+    "price": 38,
+    "words": [
+     "cuckoo clock",
+     "cuckoo clocks",
+     "cuckoo",
+     "clock",
+     "clocks"
+    ]
+   },
+   {
+    "id": "watch",
+    "one": "pocket watch",
+    "many": "pocket watches",
+    "price": 28,
+    "words": [
+     "watch",
+     "watches",
+     "pocket watch",
+     "timepiece"
+    ]
+   },
+   {
+    "id": "key",
+    "one": "winding key",
+    "many": "winding keys",
+    "price": 2,
+    "words": [
+     "key",
+     "keys",
+     "winding key",
+     "winding keys"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "tower",
+    "words": [
+     "tower",
+     "clock tower",
+     "town clock",
+     "bell"
+    ],
+    "lore": "The Ashwick clock tower has a bell called Big Dulcie. I climb all 212 steps every Sunday to wind her."
+   },
+   {
+    "id": "fenwick",
+    "words": [
+     "fenwick",
+     "master",
+     "teacher",
+     "taught"
+    ],
+    "lore": "Master Fenwick taught me for eleven years. He still visits on Thursdays and checks my gears with his magnifying glass."
+   },
+   {
+    "id": "gears",
+    "words": [
+     "gear",
+     "gears",
+     "cog",
+     "cogs",
+     "springs",
+     "parts"
+    ],
+    "lore": "A good pocket watch has ninety-seven little parts. I count them twice, um, sometimes three times."
+   },
+   {
+    "id": "carving",
+    "words": [
+     "carving",
+     "carve",
+     "birds",
+     "wood"
+    ],
+    "lore": "I carve every little cuckoo bird myself from pear wood. Each one has a slightly different face."
+   },
+   {
+    "id": "owl",
+    "words": [
+     "owl",
+     "owls",
+     "hoot"
+    ],
+    "lore": "An owl named Hoot lives in the clock tower. She doesn't mind the bell, but she does glare at me."
+   },
+   {
+    "id": "ashwick",
+    "words": [
+     "ashwick",
+     "town",
+     "hills"
+    ],
+    "lore": "Ashwick is built on three hills, so everyone here has strong legs and is always a little out of breath."
+   },
+   {
+    "id": "time",
+    "words": [
+     "time",
+     "late",
+     "fast",
+     "slow"
+    ],
+    "lore": "Ashwick folk say the town clock is never wrong. It's actually two minutes fast, but please don't tell anyone."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hi! What do you sell?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much is a pocket watch?",
+     "reading": "ask_price(watch, 1)"
+    },
+    {
+     "line": "That's quite a lot. Would you take 22?",
+     "reading": "haggle(22)"
+    },
+    {
+     "line": "Okay, deal. Thank you!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Do you have winding keys?",
+     "reading": "ask_price(key, 1)"
+    },
+    {
+     "line": "Great, I'll take three.",
+     "reading": "buy(key, 3)"
+    }
+   ],
+   [
+    {
+     "line": "Did you make all these yourself?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "They're beautiful. Really, really lovely work.",
+     "reading": "praise"
+    },
+    {
+     "line": "Who taught you?",
+     "reading": "ask_about(fenwick)"
+    }
+   ],
+   [
+    {
+     "line": "How many steps are there up the clock tower?",
+     "reading": "ask_about(tower)"
+    },
+    {
+     "line": "Is there really an owl living up there?",
+     "reading": "ask_about(owl)"
+    },
+    {
+     "line": "What's the best road to the coast from here?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "I want a cuckoo clock for my gran's birthday.",
+     "reading": "buy(cuckoo, 1)"
+    },
+    {
+     "line": "Oh dear, I only have 30 gold.",
+     "reading": "purse(30)"
+    },
+    {
+     "line": "Could I pay the rest next month?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Never mind then. Maybe another time.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "How does a watch work on the inside?",
+     "reading": "ask_about(gears)"
+    },
+    {
+     "line": "So many tiny bits! Why do you count them twice?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "My grandfather's clock stopped last week and I'm ever so sad about it.",
+     "reading": "feeling"
+    },
+    {
+     "line": "I'm a farmer down in the valley, I don't get to town much.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "What would you recommend for someone like me?",
+     "reading": "ask_advice"
+    }
+   ],
+   [
+    {
+     "line": "That clock looks wonky, you muddle-headed tinkerer.",
+     "reading": "insult"
+    },
+    {
+     "line": "Hmph. How much for two keys anyway?",
+     "reading": "ask_price(key, 2)"
+    },
+    {
+     "line": "Fine. Yes.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Is the town clock always right?",
+     "reading": "ask_about(time)"
+    },
+    {
+     "line": "Haha, my lips are sealed. Lovely view of the hills from your window.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Bye now!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Excuse me, sorry, what's your name?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Do you carve the little birds yourself?",
+     "reading": "ask_about(carving)"
+    },
+    {
+     "line": "Thank you, Tibbet.",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Isadora",
+  "trade": "glassblower",
+  "about": "a glassblower in the harbour town of Gullhaven whose glass is famous all along the coast; proud and grand.",
+  "self": "I am Isadora Vane, the finest glassblower on the Gullhaven coast. A duke's cousin drinks from my goblets every evening, and I made every one of them myself.",
+  "opener": "Welcome to the Vane Glassworks. Look all you like, but gently.",
+  "farewell": "Carry it carefully. Glass remembers every bump.",
+  "goods": [
+   {
+    "id": "vase",
+    "one": "glass vase",
+    "many": "glass vases",
+    "price": 16,
+    "words": [
+     "vase",
+     "vases",
+     "flower vase"
+    ]
+   },
+   {
+    "id": "bead",
+    "one": "string of glass beads",
+    "many": "strings of glass beads",
+    "price": 3,
+    "words": [
+     "beads",
+     "bead",
+     "necklace",
+     "necklaces",
+     "string of beads"
+    ]
+   },
+   {
+    "id": "lantern",
+    "one": "sea-glass lantern",
+    "many": "sea-glass lanterns",
+    "price": 24,
+    "words": [
+     "lantern",
+     "lanterns",
+     "lamp",
+     "lamps"
+    ]
+   },
+   {
+    "id": "float",
+    "one": "glass fishing float",
+    "many": "glass fishing floats",
+    "price": 5,
+    "words": [
+     "float",
+     "floats",
+     "fishing float",
+     "fishing floats"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "furnace",
+    "words": [
+     "furnace",
+     "fire",
+     "oven",
+     "heat"
+    ],
+    "lore": "My furnace is named Old Sunny and has not gone cold in nineteen years. I feed her charcoal at dawn and at dusk."
+   },
+   {
+    "id": "sand",
+    "words": [
+     "sand",
+     "beach",
+     "shore"
+    ],
+    "lore": "The finest glass needs the finest sand, and mine comes from Pearl Cove, a mile up the shore, where it is as white as sugar."
+   },
+   {
+    "id": "gullhaven",
+    "words": [
+     "gullhaven",
+     "harbour",
+     "harbor",
+     "town",
+     "port"
+    ],
+    "lore": "Gullhaven has more gulls than people, three to one by the harbourmaster's count, and every one of them is a chip thief."
+   },
+   {
+    "id": "colours",
+    "words": [
+     "colour",
+     "colours",
+     "color",
+     "colors",
+     "blue"
+    ],
+    "lore": "My famous Gullhaven blue comes from a pinch of a secret powder. I have refused to share it with three rival glassblowers."
+   },
+   {
+    "id": "mentor",
+    "words": [
+     "teacher",
+     "master",
+     "mentor",
+     "learn",
+     "taught"
+    ],
+    "lore": "I learned from Maestro Orlo across the sea in Venna, and by my second year he was asking me for advice."
+   },
+   {
+    "id": "fishermen",
+    "words": [
+     "fishermen",
+     "fishers",
+     "fishing",
+     "boats"
+    ],
+    "lore": "Every fishing boat in Gullhaven carries my green floats, which bob on the waves like little moons."
+   },
+   {
+    "id": "festival",
+    "words": [
+     "festival",
+     "lantern festival",
+     "prize",
+     "pier"
+    ],
+    "lore": "At the Lantern Festival my great lantern of a hundred panes hung at the end of the pier, and folk sailed in from Windle Quay just to see it."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Good afternoon, madam.",
+     "reading": "greet"
+    },
+    {
+     "line": "What wares do you have for sale?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "What would make a nice gift for my mother?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "How much is one of those vases?",
+     "reading": "ask_price(vase, 1)"
+    }
+   ],
+   [
+    {
+     "line": "I'd like two lanterns, please.",
+     "reading": "buy(lantern, 2)"
+    },
+    {
+     "line": "Hmm, that is rather a lot. Would you accept 40?",
+     "reading": "haggle(40)"
+    },
+    {
+     "line": "Very well, you have a deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much for 5 fishing floats?",
+     "reading": "ask_price(float, 5)"
+    },
+    {
+     "line": "Bit pricey for floats. 20?",
+     "reading": "haggle(20)"
+    },
+    {
+     "line": "Nah, forget it.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "How do you make that gorgeous blue?",
+     "reading": "ask_about(colours)"
+    },
+    {
+     "line": "And where does your sand come from?",
+     "reading": "ask_about(sand)"
+    },
+    {
+     "line": "Do you know any good stories about pirates?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "Is the fire always lit?",
+     "reading": "ask_about(furnace)"
+    },
+    {
+     "line": "Nineteen years! Who taught you all this?",
+     "reading": "ask_about(mentor)"
+    },
+    {
+     "line": "Honestly, you're a bit full of yourself, aren't you?",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "I've only got 10 gold, is that enough for anything?",
+     "reading": "purse(10)"
+    },
+    {
+     "line": "Then I'll take three strings of beads.",
+     "reading": "buy(bead, 3)"
+    },
+    {
+     "line": "Thank you kindly!",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell mirrors?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Pity. Let me have a vase then.",
+     "reading": "buy(vase, 1)"
+    },
+    {
+     "line": "Oh, it's lovely. You really are an artist.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "So many gulls out there today!",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Is it true there are more gulls than people here?",
+     "reading": "ask_about(gullhaven)"
+    },
+    {
+     "line": "One just stole my sandwich, I'm so cross.",
+     "reading": "feeling"
+    }
+   ],
+   [
+    {
+     "line": "I'm sailing to the Misty Isles tomorrow. Is there anything dangerous out there?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Thanks, I'll keep that in mind. Do the fishermen use your floats?",
+     "reading": "ask_about(fishermen)"
+    },
+    {
+     "line": "Farewell then!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Can I have the lantern now and pay when my ship comes in?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "I understand. How much have I actually got left in here? Can you count it for me?",
+     "reading": "purse(none)"
+    },
+    {
+     "line": "Alright, just a necklace then.",
+     "reading": "buy(bead, 1)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hob",
+  "trade": "shepherd",
+  "about": "a shepherd who keeps sheep on the windy hills above Merrow and sells wool and crooks from his hut; dry and wry.",
+  "self": "Hob Tumble. I mind sheep above Merrow. They mostly mind themselves, and I take the credit.",
+  "opener": "Afternoon. The sheep said you'd be coming.",
+  "farewell": "Off you go. Shut the gate, or Clementine will follow you home.",
+  "goods": [
+   {
+    "id": "fleece",
+    "one": "bundle of fleece",
+    "many": "bundles of fleece",
+    "price": 8,
+    "words": [
+     "fleece",
+     "fleeces",
+     "wool",
+     "bundle",
+     "bundles"
+    ]
+   },
+   {
+    "id": "crook",
+    "one": "shepherd's crook",
+    "many": "shepherd's crooks",
+    "price": 11,
+    "words": [
+     "crook",
+     "crooks",
+     "staff",
+     "stick"
+    ]
+   },
+   {
+    "id": "whistle",
+    "one": "herding whistle",
+    "many": "herding whistles",
+    "price": 2,
+    "words": [
+     "whistle",
+     "whistles"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "sheep",
+    "words": [
+     "sheep",
+     "flock",
+     "ewe",
+     "ewes",
+     "clementine"
+    ],
+    "lore": "I've got sixty-three sheep, and every one has a name. Clementine is the troublemaker; she's opened the gate four times this month."
+   },
+   {
+    "id": "biscuit",
+    "words": [
+     "dog",
+     "biscuit",
+     "collie",
+     "sheepdog"
+    ],
+    "lore": "Biscuit is my sheepdog. She does all the real work and I carry the sandwiches."
+   },
+   {
+    "id": "hills",
+    "words": [
+     "hill",
+     "hills",
+     "merrow",
+     "moor"
+    ],
+    "lore": "The Merrow hills are green as a frog in spring and purple with heather come late summer."
+   },
+   {
+    "id": "weather",
+    "words": [
+     "weather",
+     "rain",
+     "wind",
+     "fog"
+    ],
+    "lore": "Up here it rains sideways. The sheep don't mind; they're already wearing their coats."
+   },
+   {
+    "id": "lambs",
+    "words": [
+     "lamb",
+     "lambs",
+     "lambing",
+     "spring"
+    ],
+    "lore": "Last spring we had twenty-one lambs. One was so small I kept it warm in my hat for a week."
+   },
+   {
+    "id": "stars",
+    "words": [
+     "star",
+     "stars",
+     "night",
+     "sky"
+    ],
+    "lore": "On a clear night I can count the Seven Lanterns over Merrow. My old dad said they were shepherds who climbed a bit too high."
+   },
+   {
+    "id": "foxes",
+    "words": [
+     "fox",
+     "foxes",
+     "wolf",
+     "wolves",
+     "creatures"
+    ],
+    "lore": "Foxes come sniffing round the fold in winter, but Biscuit gives them such a scolding that they slink back into the bracken."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hey there.",
+     "reading": "greet"
+    },
+    {
+     "line": "Selling anything up here?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much is a crook?",
+     "reading": "ask_price(crook, 1)"
+    },
+    {
+     "line": "Eleven? I'll give you nine.",
+     "reading": "haggle(9)"
+    }
+   ],
+   [
+    {
+     "line": "I'll take a bundle of fleece.",
+     "reading": "buy(fleece, 1)"
+    },
+    {
+     "line": "Actually, make it two.",
+     "reading": "buy(fleece, 2)"
+    },
+    {
+     "line": "Brilliant, thanks.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "How many sheep have you got?",
+     "reading": "ask_about(sheep)"
+    },
+    {
+     "line": "Which one's the troublemaker?",
+     "reading": "ask_about(sheep)"
+    },
+    {
+     "line": "Ha! You're a funny old fellow, I like you.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "Is that your dog?",
+     "reading": "ask_about(biscuit)"
+    },
+    {
+     "line": "What's she called?",
+     "reading": "ask_about(biscuit)"
+    },
+    {
+     "line": "Must get lonely up here on your own, poor you.",
+     "reading": "sympathy"
+    }
+   ],
+   [
+    {
+     "line": "Going to rain, d'you reckon?",
+     "reading": "ask_about(weather)"
+    },
+    {
+     "line": "I'm walking over the moor to Highcroft. Anything I should watch out for?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "What do you know about the old ruins by the lake?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "I'm new to keeping sheep myself, just got three.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "What should I buy to get started?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Righto, a whistle then. How much?",
+     "reading": "ask_price(whistle, 1)"
+    },
+    {
+     "line": "Grand, yes please.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Could I owe you for a crook till market day?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Fair enough. I've got eight coins.",
+     "reading": "purse(8)"
+    },
+    {
+     "line": "Then a bundle of fleece it is.",
+     "reading": "buy(fleece, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Do you ever see foxes round here?",
+     "reading": "ask_about(foxes)"
+    },
+    {
+     "line": "Why do they only come in winter?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Thanks. Take care, Hob.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Your sheep smell, you old turnip.",
+     "reading": "insult"
+    },
+    {
+     "line": "Alright, alright. Do you see many stars up here?",
+     "reading": "ask_about(stars)"
+    },
+    {
+     "line": "How much for four whistles, for my cousins?",
+     "reading": "ask_price(whistle, 4)"
+    }
+   ],
+   [
+    {
+     "line": "What do folk call you?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Any lambs this year?",
+     "reading": "ask_about(lambs)"
+    },
+    {
+     "line": "Aww. I feel heaps better for this walk, you know.",
+     "reading": "feeling"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Pippa",
+  "trade": "brewer of fruit cordials",
+  "about": "a brewer of fruit cordials in the village of Elderby who picks her own berries and blossoms from the hedgerows; warm and motherly.",
+  "self": "I'm Pippa Bramble, dear. I brew fruit cordials in my little kitchen in Elderby, and I've never met a berry I didn't like.",
+  "opener": "Come in, come in, out of the wind, love!",
+  "farewell": "Take care, dearie, and give the bottle a good shake before you pour.",
+  "goods": [
+   {
+    "id": "elderflower",
+    "one": "bottle of elderflower cordial",
+    "many": "bottles of elderflower cordial",
+    "price": 4,
+    "words": [
+     "elderflower",
+     "elderflower cordial",
+     "flower cordial"
+    ]
+   },
+   {
+    "id": "blackberry",
+    "one": "bottle of blackberry cordial",
+    "many": "bottles of blackberry cordial",
+    "price": 5,
+    "words": [
+     "blackberry",
+     "blackberries",
+     "blackberry cordial",
+     "bramble"
+    ]
+   },
+   {
+    "id": "rosehip",
+    "one": "bottle of rosehip cordial",
+    "many": "bottles of rosehip cordial",
+    "price": 6,
+    "words": [
+     "rosehip",
+     "rosehips",
+     "rosehip cordial"
+    ]
+   },
+   {
+    "id": "sampler",
+    "one": "sampler box",
+    "many": "sampler boxes",
+    "price": 13,
+    "words": [
+     "sampler",
+     "box",
+     "boxes",
+     "gift box",
+     "set"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "hedgerows",
+    "words": [
+     "hedgerow",
+     "hedgerows",
+     "hedges",
+     "picking",
+     "berries"
+    ],
+    "lore": "The hedgerows round Elderby stretch for six miles, and I know every bush that fruits early."
+   },
+   {
+    "id": "recipe",
+    "words": [
+     "recipe",
+     "recipes",
+     "book",
+     "recipe book"
+    ],
+    "lore": "My recipe book belonged to my great-aunt Hester. It has a jam stain on every page and a pressed violet in the middle."
+   },
+   {
+    "id": "elderby",
+    "words": [
+     "elderby",
+     "village",
+     "green"
+    ],
+    "lore": "Elderby is named for the great elder tree on the green. We dance round it every May Day, though the tree has never joined in."
+   },
+   {
+    "id": "cellar",
+    "words": [
+     "cellar",
+     "bottles",
+     "storage",
+     "store"
+    ],
+    "lore": "I keep two hundred bottles in my cellar, all lined up like little soldiers in their party coats."
+   },
+   {
+    "id": "children",
+    "words": [
+     "children",
+     "kids",
+     "little ones"
+    ],
+    "lore": "The village children help me pick every September, and they're paid in cordial and gooseberry tarts."
+   },
+   {
+    "id": "autumn",
+    "words": [
+     "autumn",
+     "season",
+     "harvest",
+     "september"
+    ],
+    "lore": "Autumn is my busiest time; the kitchen smells of blackberries from dawn till supper."
+   },
+   {
+    "id": "hedgehog",
+    "words": [
+     "hedgehog",
+     "hedgehogs",
+     "prickles"
+    ],
+    "lore": "A hedgehog called Mr Prickles lives under my back step and has a saucer of rosehip water every evening."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Good morning, Mrs Bramble!",
+     "reading": "greet"
+    },
+    {
+     "line": "What lovely things have you got today?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much is the rosehip?",
+     "reading": "ask_price(rosehip, 1)"
+    },
+    {
+     "line": "Perfect, yes please.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Two bottles of the blackberry please, love.",
+     "reading": "buy(blackberry, 2)"
+    },
+    {
+     "line": "Could you do the pair for 8?",
+     "reading": "haggle(8)"
+    },
+    {
+     "line": "Oh, go on then, yes.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "I need a present for my aunt, what would you suggest?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "How much is the gift box?",
+     "reading": "ask_price(sampler, 1)"
+    },
+    {
+     "line": "Ooh, that's a bit much for me. Maybe not.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Where do you get all your berries?",
+     "reading": "ask_about(hedgerows)"
+    },
+    {
+     "line": "Do the kids help you pick?",
+     "reading": "ask_about(children)"
+    },
+    {
+     "line": "That sounds lovely. You're so good to them.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "Is that a hedgehog by your step?!",
+     "reading": "ask_about(hedgehog)"
+    },
+    {
+     "line": "What does he drink from that saucer?",
+     "reading": "ask_about(hedgehog)"
+    },
+    {
+     "line": "Do you know anything about the old wizard on Crow Hill?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "I've got 12 gold to spend.",
+     "reading": "purse(12)"
+    },
+    {
+     "line": "Three bottles of elderflower then, please.",
+     "reading": "buy(elderflower, 3)"
+    },
+    {
+     "line": "Ta very much.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "I'm so worried, my little girl's got a nasty cold.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Which one's best for a sore throat?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Can I pay you on Friday? I'm a bit short this week.",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "This elderflower's far too sweet, you silly goose.",
+     "reading": "insult"
+    },
+    {
+     "line": "Sorry. How much would six bottles of blackberry be?",
+     "reading": "ask_price(blackberry, 6)"
+    },
+    {
+     "line": "Hmm, my purse is feeling light. Could you knock a bit off?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "Smells just like autumn in here!",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Is this your busiest season?",
+     "reading": "ask_about(autumn)"
+    },
+    {
+     "line": "Bye bye, Pippa!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Is that an old recipe book on the shelf?",
+     "reading": "ask_about(recipe)"
+    },
+    {
+     "line": "How many bottles do you keep down in the cellar?",
+     "reading": "ask_about(cellar)"
+    },
+    {
+     "line": "I'm a baker over in Thornby myself, I make plum tarts.",
+     "reading": "tell_self"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Garrick",
+  "trade": "rope-maker",
+  "about": "a rope-maker at Windle Quay harbour who twists rope on the long ropewalk by the docks; gruff but fair.",
+  "self": "Garrick Hawser. Rope-maker at Windle Quay, like my father and his father. If it's tied to a ship in this harbour, I probably made it.",
+  "opener": "Aye. What'll it be?",
+  "farewell": "Fair winds. Coil it neat, mind.",
+  "goods": [
+   {
+    "id": "rope",
+    "one": "coil of rope",
+    "many": "coils of rope",
+    "price": 7,
+    "words": [
+     "rope",
+     "ropes",
+     "coil",
+     "coils",
+     "line"
+    ]
+   },
+   {
+    "id": "twine",
+    "one": "ball of twine",
+    "many": "balls of twine",
+    "price": 2,
+    "words": [
+     "twine",
+     "string",
+     "ball of twine",
+     "balls of twine"
+    ]
+   },
+   {
+    "id": "net",
+    "one": "fishing net",
+    "many": "fishing nets",
+    "price": 26,
+    "words": [
+     "net",
+     "nets",
+     "fishing net",
+     "fishing nets"
+    ]
+   },
+   {
+    "id": "ladder",
+    "one": "rope ladder",
+    "many": "rope ladders",
+    "price": 15,
+    "words": [
+     "ladder",
+     "ladders",
+     "rope ladder",
+     "rope ladders"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "ropewalk",
+    "words": [
+     "ropewalk",
+     "rope walk",
+     "shed",
+     "workshop"
+    ],
+    "lore": "My ropewalk is three hundred paces long. I walk it backwards all day twisting the strands, so I'm the only man in Windle who can't walk forwards in a straight line."
+   },
+   {
+    "id": "hemp",
+    "words": [
+     "hemp",
+     "fibre",
+     "fiber",
+     "strands"
+    ],
+    "lore": "The hemp comes in bales from the farms up the Long River, and I comb every bale by hand."
+   },
+   {
+    "id": "knots",
+    "words": [
+     "knot",
+     "knots",
+     "tie",
+     "tying"
+    ],
+    "lore": "I know forty-one knots. The Windle Bowline is my favourite; my grandfather came up with it to tie his rowboat fast in a gale."
+   },
+   {
+    "id": "ships",
+    "words": [
+     "ship",
+     "ships",
+     "boat",
+     "boats",
+     "sailors",
+     "gannet"
+    ],
+    "lore": "The big trader Merry Gannet carries a full mile of my rope in her rigging."
+   },
+   {
+    "id": "quay",
+    "words": [
+     "windle",
+     "quay",
+     "harbour",
+     "harbor",
+     "docks",
+     "lighthouse"
+    ],
+    "lore": "Windle Quay has a lighthouse painted like a stick of rock candy, red and white stripes all the way up."
+   },
+   {
+    "id": "father",
+    "words": [
+     "father",
+     "dad",
+     "family",
+     "grandfather"
+    ],
+    "lore": "My father taught me the trade when I was ten. He's eighty now and still checks every coil I sell."
+   },
+   {
+    "id": "gulls",
+    "words": [
+     "gull",
+     "gulls",
+     "seagull",
+     "seagulls",
+     "admiral"
+    ],
+    "lore": "A one-eyed gull called Admiral sits on my roof every morning and shouts at me until I share my breakfast."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Afternoon.",
+     "reading": "greet"
+    },
+    {
+     "line": "How much is a coil of rope?",
+     "reading": "ask_price(rope, 1)"
+    },
+    {
+     "line": "I'll take four.",
+     "reading": "buy(rope, 4)"
+    },
+    {
+     "line": "Ta.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Need a new fishing net, mine's torn.",
+     "reading": "buy(net, 1)"
+    },
+    {
+     "line": "26 is a lot. 20?",
+     "reading": "haggle(20)"
+    },
+    {
+     "line": "Aye, alright, deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "What's that long shed for?",
+     "reading": "ask_about(ropewalk)"
+    },
+    {
+     "line": "You really walk backwards all day?",
+     "reading": "ask_about(ropewalk)"
+    },
+    {
+     "line": "Seems a daft way to work. Why not stand still?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "What's the best knot for a tent?",
+     "reading": "ask_about(knots)"
+    },
+    {
+     "line": "Which of your things should I get for climbing down cliffs?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "I'll have a rope ladder then.",
+     "reading": "buy(ladder, 1)"
+    }
+   ],
+   [
+    {
+     "line": "You're a miserable old barnacle, you are.",
+     "reading": "insult"
+    },
+    {
+     "line": "Fine, fine. Busy day on the water, eh?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Who painted the lighthouse all stripy like that?",
+     "reading": "ask_about(quay)"
+    }
+   ],
+   [
+    {
+     "line": "Can I have a net and settle up after the herring season?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Hmm. I've only got 5 gold right now.",
+     "reading": "purse(5)"
+    },
+    {
+     "line": "Two balls of twine then.",
+     "reading": "buy(twine, 2)"
+    }
+   ],
+   [
+    {
+     "line": "Lots of gulls about today.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Does that big one on your roof belong to you?",
+     "reading": "ask_about(gulls)"
+    },
+    {
+     "line": "Know where I can hire a boat to the islands?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "How much for a pair of ladders?",
+     "reading": "ask_price(ladder, 2)"
+    },
+    {
+     "line": "Too dear for me. My purse isn't what it was.",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "No thanks, I'll leave it.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Did you learn ropemaking from your dad?",
+     "reading": "ask_about(father)"
+    },
+    {
+     "line": "My dad was a sailor, he'd have loved this place.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "Good day to you, Garrick.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Where does your hemp come from?",
+     "reading": "ask_about(hemp)"
+    },
+    {
+     "line": "Is it true your rope's on the Merry Gannet?",
+     "reading": "ask_about(ships)"
+    },
+    {
+     "line": "Best rope on the coast, that's what they say.",
+     "reading": "praise"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Elowen",
+  "trade": "mapmaker",
+  "about": "a mapmaker in the hill town of Larkspur Rise who has walked every valley road to draw it; cheerful and endlessly curious.",
+  "self": "Elowen Inkwright! I draw maps in Larkspur Rise. I've walked every road in the valley at least twice: once to map it and once to find my way back.",
+  "opener": "Hello, hello! Mind the ink, it's still wet.",
+  "farewell": "Safe travels! And if you find a road I haven't drawn, come and tell me!",
+  "goods": [
+   {
+    "id": "map",
+    "one": "map of the valley",
+    "many": "maps of the valley",
+    "price": 14,
+    "words": [
+     "map",
+     "maps",
+     "valley map"
+    ]
+   },
+   {
+    "id": "chart",
+    "one": "sea chart",
+    "many": "sea charts",
+    "price": 21,
+    "words": [
+     "chart",
+     "charts",
+     "sea chart",
+     "sea charts"
+    ]
+   },
+   {
+    "id": "compass",
+    "one": "brass compass",
+    "many": "brass compasses",
+    "price": 18,
+    "words": [
+     "compass",
+     "compasses"
+    ]
+   },
+   {
+    "id": "journal",
+    "one": "travel journal",
+    "many": "travel journals",
+    "price": 6,
+    "words": [
+     "journal",
+     "journals",
+     "notebook",
+     "notebooks"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "valley",
+    "words": [
+     "valley",
+     "roads",
+     "road",
+     "paths",
+     "greenmere"
+    ],
+    "lore": "The Greenmere Valley has twelve villages, three rivers and one bridge that nobody can agree on the name of."
+   },
+   {
+    "id": "sea",
+    "words": [
+     "sea",
+     "coast",
+     "islands",
+     "isles"
+    ],
+    "lore": "There are seventeen Misty Isles off the coast. I've charted fourteen, and the other three keep hiding in the fog."
+   },
+   {
+    "id": "ink",
+    "words": [
+     "ink",
+     "inks",
+     "pen",
+     "quill"
+    ],
+    "lore": "I make my ink from oak galls and a drop of blackberry juice, which is why my maps smell faintly of pudding."
+   },
+   {
+    "id": "travels",
+    "words": [
+     "travels",
+     "journey",
+     "journeys",
+     "adventures",
+     "boots"
+    ],
+    "lore": "I've worn out nine pairs of boots mapping the valley. The tenth pair is in the corner, looking nervous."
+   },
+   {
+    "id": "mountains",
+    "words": [
+     "mountain",
+     "mountains",
+     "peaks",
+     "frostcap",
+     "snow"
+    ],
+    "lore": "The Frostcap Peaks are snowy even in summer, and there's a little stone hut at the top where travellers leave each other jam."
+   },
+   {
+    "id": "lost",
+    "words": [
+     "lost",
+     "getting lost",
+     "wrong way"
+    ],
+    "lore": "I got lost exactly once, in Whistle Wood, and a kindly badger family showed me the way out. Well, I followed them."
+   },
+   {
+    "id": "larkspur",
+    "words": [
+     "larkspur",
+     "larkspur rise",
+     "town",
+     "flowers"
+    ],
+    "lore": "Larkspur Rise is named for the blue flowers that cover the hillside every June; from my window it looks as if the sky fell down."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hiya! What've you got?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much for a map of the valley?",
+     "reading": "ask_price(map, 1)"
+    },
+    {
+     "line": "Brill, yes please!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "I want a sea chart.",
+     "reading": "buy(chart, 1)"
+    },
+    {
+     "line": "Hmm, would you do fifteen?",
+     "reading": "haggle(15)"
+    },
+    {
+     "line": "Meet me in the middle then, 18?",
+     "reading": "haggle(18)"
+    },
+    {
+     "line": "Lovely, deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "I'm heading for the Frostcap Peaks next month. Any dangers I should know about?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "What's at the top of the mountains?",
+     "reading": "ask_about(mountains)"
+    },
+    {
+     "line": "What would you advise me to take along?",
+     "reading": "ask_advice"
+    }
+   ],
+   [
+    {
+     "line": "How many islands are out there?",
+     "reading": "ask_about(sea)"
+    },
+    {
+     "line": "Why can't you find the last three?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Do you know anything about the singing stones of Harrowmoor?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "wht's ur name?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Ever got lost yourself?",
+     "reading": "ask_about(lost)"
+    },
+    {
+     "line": "Haha, that's brilliant. You're great fun.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "Could I take a compass and pay you when I'm back from my trip?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Right. Well, I've got twenty gold.",
+     "reading": "purse(20)"
+    },
+    {
+     "line": "Then I'll take a compass.",
+     "reading": "buy(compass, 1)"
+    }
+   ],
+   [
+    {
+     "line": "How much for a couple of journals?",
+     "reading": "ask_price(journal, 2)"
+    },
+    {
+     "line": "Nah, I'll pass.",
+     "reading": "decline"
+    },
+    {
+     "line": "Cheers anyway, bye!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Your maps are all wrong, you ninny.",
+     "reading": "insult"
+    },
+    {
+     "line": "Sorry, I'm just worn out from walking all day.",
+     "reading": "feeling"
+    },
+    {
+     "line": "What do you make your ink from?",
+     "reading": "ask_about(ink)"
+    }
+   ],
+   [
+    {
+     "line": "Lovely blue flowers on the hill outside.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Is that why it's called Larkspur Rise?",
+     "reading": "ask_about(larkspur)"
+    },
+    {
+     "line": "I'm a wandering minstrel myself, I sing for my supper.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "Good afternoon!",
+     "reading": "greet"
+    },
+    {
+     "line": "How many pairs of boots have you worn out?",
+     "reading": "ask_about(travels)"
+    },
+    {
+     "line": "Three journals please, and that's me done.",
+     "reading": "buy(journal, 3)"
+    },
+    {
+     "line": "Thanks a million.",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Mirabel",
+  "trade": "alchemist",
+  "about": "an alchemist with a crooked little shop under the walls of Highcrest Castle who sells gentle remedies; bubbly, scatterbrained and endlessly cheerful.",
+  "self": "Mirabel Fennick, alchemist of Highcrest. I brew remedies for coughs, scrapes and sleepless nights, and only one of my cauldrons has ever exploded. Well, two.",
+  "opener": "Oh! A customer! Mind the fizzing jar, it's just excited.",
+  "farewell": "Take care, and shake the bottle before you sip!",
+  "goods": [
+   {
+    "id": "tonic",
+    "one": "bottle of tonic",
+    "many": "bottles of tonic",
+    "price": 8,
+    "words": [
+     "tonic",
+     "tonics",
+     "bottle",
+     "bottles"
+    ]
+   },
+   {
+    "id": "salve",
+    "one": "pot of salve",
+    "many": "pots of salve",
+    "price": 5,
+    "words": [
+     "salve",
+     "salves",
+     "pot",
+     "pots",
+     "ointment"
+    ]
+   },
+   {
+    "id": "elixir",
+    "one": "vial of sleep elixir",
+    "many": "vials of sleep elixir",
+    "price": 20,
+    "words": [
+     "elixir",
+     "elixirs",
+     "vial",
+     "vials",
+     "potion",
+     "potions"
+    ]
+   },
+   {
+    "id": "drops",
+    "one": "tin of honey drops",
+    "many": "tins of honey drops",
+    "price": 2,
+    "words": [
+     "drops",
+     "drop",
+     "tin",
+     "tins",
+     "lozenge",
+     "lozenges"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "cauldron",
+    "words": [
+     "cauldron",
+     "cauldrons",
+     "pot",
+     "bubbling"
+    ],
+    "lore": "My big cauldron is called Bertha, and she has bubbled away since my great-aunt Ottilie lit her fire sixty years ago."
+   },
+   {
+    "id": "herbs",
+    "words": [
+     "herbs",
+     "herb",
+     "plants",
+     "leaves",
+     "mint"
+    ],
+    "lore": "I pick my mint and feverfew at dawn on Highcrest Hill, when the dew makes them extra cheerful."
+   },
+   {
+    "id": "castle",
+    "words": [
+     "castle",
+     "queen",
+     "king",
+     "court",
+     "highcrest"
+    ],
+    "lore": "The Queen of Highcrest buys my honey drops for her singing voice - three tins every spring!"
+   },
+   {
+    "id": "apprentice",
+    "words": [
+     "apprentice",
+     "pip",
+     "helper",
+     "assistant"
+    ],
+    "lore": "My apprentice Pip once turned the shop cat blue for a whole week. The cat rather liked it."
+   },
+   {
+    "id": "owl",
+    "words": [
+     "owl",
+     "quill",
+     "bird"
+    ],
+    "lore": "Quill the owl keeps watch over the shelves at night and hoots twice if a bottle is out of place."
+   },
+   {
+    "id": "recipes",
+    "words": [
+     "recipe",
+     "recipes",
+     "book",
+     "formula"
+    ],
+    "lore": "All my recipes are in a green book with 214 pages, and at least three of them still fizz when you read them aloud."
+   },
+   {
+    "id": "garden",
+    "words": [
+     "garden",
+     "flowers",
+     "lavender"
+    ],
+    "lore": "Behind the shop I grow seven kinds of lavender, and every bee in town comes visiting."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hello there! Something smells lovely in here.",
+     "reading": "greet"
+    },
+    {
+     "line": "What have you got on all these shelves?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much is a bottle of tonic?",
+     "reading": "ask_price(tonic, 1)"
+    },
+    {
+     "line": "I'll take two then.",
+     "reading": "buy(tonic, 2)"
+    }
+   ],
+   [
+    {
+     "line": "What would you suggest for a scratchy throat?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "How much for three tins of those drops?",
+     "reading": "ask_price(drops, 3)"
+    },
+    {
+     "line": "Would you do 5 for the lot?",
+     "reading": "haggle(5)"
+    },
+    {
+     "line": "Deal!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "what's in the big bubbling pot over there",
+     "reading": "ask_about(cauldron)"
+    },
+    {
+     "line": "Is that your apprentice sweeping the step?",
+     "reading": "ask_about(apprentice)"
+    },
+    {
+     "line": "You run a marvellous little shop, you know.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "Do you have any magic wands?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Oh well. What's your name, then?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Nice to meet you, Mirabel. Bye for now!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "One vial of the sleep elixir, please.",
+     "reading": "buy(elixir, 1)"
+    },
+    {
+     "line": "Oh dear, I've only got 12 gold in my purse.",
+     "reading": "purse(12)"
+    },
+    {
+     "line": "Could I pay you the rest next week?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Fair enough, I'll leave it then.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "So how did you become an alchemist?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "And the owl on the top shelf - is it yours?",
+     "reading": "ask_about(owl)"
+    },
+    {
+     "line": "Do you know anything about the old mines up north?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "Your potions are rubbish, my cousin's still sneezing.",
+     "reading": "insult"
+    },
+    {
+     "line": "Why is the salve so dear, anyway?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Fine. One pot of it then.",
+     "reading": "buy(salve, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Lovely sunny day today, isn't it?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Where do you get your herbs?",
+     "reading": "ask_about(herbs)"
+    },
+    {
+     "line": "I'm a gardener myself, up past the mill.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "How much for a pot of salve?",
+     "reading": "ask_price(salve, 1)"
+    },
+    {
+     "line": "My purse is feeling a bit light, any chance of a better price?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "Ah, no thank you then.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "I'm going through the Whisperwood tomorrow and I'm a bit frightened.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Is there anything that could keep me safe from the creatures in there?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Does the queen really shop here?",
+     "reading": "ask_about(castle)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Bram",
+  "trade": "armourer",
+  "about": "an armourer at the Fourways crossroads who makes sturdy travel gear but never weapons; gruff and short of words, but fair.",
+  "self": "Bram Ironside. I make gear that keeps travellers dry and in one piece. No blades - my hammer only makes buckles and rivets.",
+  "opener": "Hm. Come in. Shut the door, the wind's up.",
+  "farewell": "Keep your boots dry.",
+  "goods": [
+   {
+    "id": "cloak",
+    "one": "travel cloak",
+    "many": "travel cloaks",
+    "price": 12,
+    "words": [
+     "cloak",
+     "cloaks",
+     "coat",
+     "coats",
+     "mantle"
+    ]
+   },
+   {
+    "id": "cap",
+    "one": "padded cap",
+    "many": "padded caps",
+    "price": 6,
+    "words": [
+     "cap",
+     "caps",
+     "helmet",
+     "helmets",
+     "hat"
+    ]
+   },
+   {
+    "id": "satchel",
+    "one": "leather satchel",
+    "many": "leather satchels",
+    "price": 9,
+    "words": [
+     "satchel",
+     "satchels",
+     "bag",
+     "bags",
+     "pack"
+    ]
+   },
+   {
+    "id": "vest",
+    "one": "padded vest",
+    "many": "padded vests",
+    "price": 18,
+    "words": [
+     "vest",
+     "vests",
+     "jerkin",
+     "jerkins"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "forge",
+    "words": [
+     "forge",
+     "anvil",
+     "hammer",
+     "fire",
+     "smithing"
+    ],
+    "lore": "My forge has stood at Fourways for 40 years. These days it only makes buckles, rivets and clasps."
+   },
+   {
+    "id": "crossroads",
+    "words": [
+     "crossroads",
+     "fourways",
+     "roads",
+     "road",
+     "signpost"
+    ],
+    "lore": "Four roads meet here: to Highcrest, to the sea, to the hills and to the old dungeon. My mother painted the signpost green."
+   },
+   {
+    "id": "leather",
+    "words": [
+     "leather",
+     "hide",
+     "hides",
+     "stitching"
+    ],
+    "lore": "I oil every hide three times. One of my cloaks kept a shepherd dry through the whole Long Rain."
+   },
+   {
+    "id": "rain",
+    "words": [
+     "rain",
+     "weather",
+     "storm",
+     "wet"
+    ],
+    "lore": "The Long Rain lasted 19 days the year I opened. Sold every cloak I had."
+   },
+   {
+    "id": "dog",
+    "words": [
+     "dog",
+     "hound",
+     "rivet",
+     "pup"
+    ],
+    "lore": "Rivet's my old hound. She sleeps by the forge and only growls at mice."
+   },
+   {
+    "id": "father",
+    "words": [
+     "father",
+     "dad",
+     "family",
+     "learn"
+    ],
+    "lore": "My father made armour for the castle guard. I wanted to make things that keep folk warm instead."
+   },
+   {
+    "id": "travellers",
+    "words": [
+     "travellers",
+     "traveller",
+     "customers",
+     "pilgrims"
+    ],
+    "lore": "Last summer a troupe of travelling players bought eleven matching cloaks. Purple ones. Never again."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Afternoon.",
+     "reading": "greet"
+    },
+    {
+     "line": "What sort of gear do you make?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "Got any swords?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Why not?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "How much for one of them cloaks?",
+     "reading": "ask_price(cloak, 1)"
+    },
+    {
+     "line": "12? I'll give you 9.",
+     "reading": "haggle(9)"
+    },
+    {
+     "line": "Done.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "I'd like a padded vest, please.",
+     "reading": "buy(vest, 1)"
+    },
+    {
+     "line": "Oh. I've only six gold.",
+     "reading": "purse(6)"
+    },
+    {
+     "line": "Could you put it on my tab?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Alright, alright, no need to growl. Goodbye.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Is that your dog by the fire?",
+     "reading": "ask_about(dog)"
+    },
+    {
+     "line": "Aww, she's lovely. What's she called?",
+     "reading": "ask_about(dog)"
+    },
+    {
+     "line": "And what do folk call you?",
+     "reading": "ask_name"
+    }
+   ],
+   [
+    {
+     "line": "Which roads meet here?",
+     "reading": "ask_about(crossroads)"
+    },
+    {
+     "line": "I'm taking the sea road tomorrow. What should I bring?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Then two satchels, one's for my sister.",
+     "reading": "buy(satchel, 2)"
+    }
+   ],
+   [
+    {
+     "line": "You're a grumpy old bear, aren't you.",
+     "reading": "insult"
+    },
+    {
+     "line": "Sorry. Long day. How much for a cap?",
+     "reading": "ask_price(cap, 1)"
+    },
+    {
+     "line": "I'll take it.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Did someone teach you smithing?",
+     "reading": "ask_about(father)"
+    },
+    {
+     "line": "Know anything about the dragon of Mount Ember?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Your stitching is the finest I've ever seen.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "Wet out there, eh?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Does your leather really keep the rain out?",
+     "reading": "ask_about(leather)"
+    },
+    {
+     "line": "How much would three cloaks come to?",
+     "reading": "ask_price(cloak, 3)"
+    },
+    {
+     "line": "Too much for me, sorry.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "I'm a courier, I ride between Highcrest and the hills.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "I've got 30 gold on me.",
+     "reading": "purse(30)"
+    },
+    {
+     "line": "What's best for a long ride in the cold?",
+     "reading": "ask_advice"
+    }
+   ],
+   [
+    {
+     "line": "Hiya. Is it true the road to the old dungeon starts here?",
+     "reading": "ask_about(crossroads)"
+    },
+    {
+     "line": "I've heard there are creatures in the deep. Any way you can help me?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Thanks, Bram.",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Linnet",
+  "trade": "fletcher",
+  "about": "a young fletcher in the castle town of Bellmoor who makes arrows for the midsummer archery contest; bouncy, competitive and a little boastful.",
+  "self": "Linnet Ashby, fletcher of Bellmoor! I make the straightest arrows in town, and I'll tell anyone who stands still long enough.",
+  "opener": "Hiya! Come in, come in - contest's in three days!",
+  "farewell": "Aim true, and tell them Linnet made your arrows!",
+  "goods": [
+   {
+    "id": "arrow",
+    "one": "arrow",
+    "many": "arrows",
+    "price": 1,
+    "words": [
+     "arrow",
+     "arrows",
+     "shaft",
+     "shafts"
+    ]
+   },
+   {
+    "id": "quiver",
+    "one": "quiver",
+    "many": "quivers",
+    "price": 14,
+    "words": [
+     "quiver",
+     "quivers"
+    ]
+   },
+   {
+    "id": "bowstring",
+    "one": "bowstring",
+    "many": "bowstrings",
+    "price": 3,
+    "words": [
+     "bowstring",
+     "bowstrings",
+     "string",
+     "strings"
+    ]
+   },
+   {
+    "id": "target",
+    "one": "straw target",
+    "many": "straw targets",
+    "price": 7,
+    "words": [
+     "target",
+     "targets",
+     "butt",
+     "butts"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "contest",
+    "words": [
+     "contest",
+     "tournament",
+     "competition",
+     "midsummer"
+    ],
+    "lore": "The Bellmoor Archery Contest is held on the castle green every midsummer, and the prize is a silver goose and a whole pie."
+   },
+   {
+    "id": "champion",
+    "words": [
+     "champion",
+     "winner",
+     "won",
+     "tobin"
+    ],
+    "lore": "Old Tobin has won seven years running. This year I made his arrows, so I'll take a little of the credit."
+   },
+   {
+    "id": "feathers",
+    "words": [
+     "feathers",
+     "feather",
+     "fletching",
+     "goose",
+     "geese"
+    ],
+    "lore": "I use grey goose feathers from Mistress Hale's farm - she has 31 geese and a name for every one."
+   },
+   {
+    "id": "wood",
+    "words": [
+     "wood",
+     "birch",
+     "timber",
+     "ash"
+    ],
+    "lore": "My shafts are birch from the Bellmoor woods, dried for one whole winter up in my loft."
+   },
+   {
+    "id": "bow",
+    "words": [
+     "bow",
+     "bows",
+     "bowyer",
+     "longbow"
+    ],
+    "lore": "I don't make bows - that's my brother Ned across the square. We argue daily about who's more important."
+   },
+   {
+    "id": "meadow",
+    "words": [
+     "meadow",
+     "practice",
+     "range",
+     "scarecrow"
+    ],
+    "lore": "Behind the shop there's a practice meadow with five painted rings and one very patient scarecrow called Gilbert."
+   },
+   {
+    "id": "castle",
+    "words": [
+     "castle",
+     "bellmoor",
+     "lord",
+     "banner",
+     "banners"
+    ],
+    "lore": "Lord Bellmoor flies a blue banner with a golden arrow on it. My grandmother stitched the very first one."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hi! Getting ready for the contest?",
+     "reading": "ask_about(contest)"
+    },
+    {
+     "line": "So what are you selling?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much for a quiver?",
+     "reading": "ask_price(quiver, 1)"
+    },
+    {
+     "line": "Sold!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "I want nine arrows.",
+     "reading": "buy(arrow, 9)"
+    },
+    {
+     "line": "Can you knock a bit off for buying so many?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "Brilliant, deal!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "who won last year",
+     "reading": "ask_about(champion)"
+    },
+    {
+     "line": "Seven years?! Is he unbeatable or something?",
+     "reading": "ask_about(champion)"
+    },
+    {
+     "line": "Well, I'm entering this year and I'm a pretty good shot.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "How much for a couple of bowstrings?",
+     "reading": "ask_price(bowstring, 2)"
+    },
+    {
+     "line": "Would you take 5?",
+     "reading": "haggle(5)"
+    },
+    {
+     "line": "Fine, never mind then.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell bows?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "How come?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "I'll go and see your brother then. Bye!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Where do your feathers come from?",
+     "reading": "ask_about(feathers)"
+    },
+    {
+     "line": "And the wood?",
+     "reading": "ask_about(wood)"
+    },
+    {
+     "line": "Honestly, these arrows are perfect.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "I'm new to archery. What should I buy first?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "I've got exactly ten gold.",
+     "reading": "purse(10)"
+    },
+    {
+     "line": "Then I'll have a straw target.",
+     "reading": "buy(target, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Your arrows wobble like a silly goose.",
+     "reading": "insult"
+    },
+    {
+     "line": "Hmph. How much are they anyway?",
+     "reading": "ask_price(arrow, 1)"
+    },
+    {
+     "line": "I'll have four.",
+     "reading": "buy(arrow, 4)"
+    }
+   ],
+   [
+    {
+     "line": "Lovely banners up on the castle today.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Who's this Lord Bellmoor, anyway?",
+     "reading": "ask_about(castle)"
+    },
+    {
+     "line": "Could I pay for a quiver after the contest, once I've won the prize?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "How long have you been a fletcher?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "I'm so nervous about the contest my hands are shaking.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Thank you, that helps.",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hobb",
+  "trade": "stable keeper",
+  "about": "a stable keeper at Mossbridge, a sleepy hamlet by an old stone bridge, who rents out ponies and carts; slow-spoken, drowsy and very kind.",
+  "self": "Hobb Thistlewood... of Mossbridge Stables. I rent ponies to folk who'd rather not walk. Ponies are better company than most, if you ask me.",
+  "opener": "Mm? Oh... hello. Didn't hear you come in.",
+  "farewell": "Go gentle on the ponies... and on yourself.",
+  "goods": [
+   {
+    "id": "pony",
+    "one": "pony for the day",
+    "many": "ponies for the day",
+    "price": 10,
+    "words": [
+     "pony",
+     "ponies",
+     "horse",
+     "horses",
+     "mount"
+    ]
+   },
+   {
+    "id": "cart",
+    "one": "pony cart for the day",
+    "many": "pony carts for the day",
+    "price": 15,
+    "words": [
+     "cart",
+     "carts",
+     "wagon",
+     "wagons"
+    ]
+   },
+   {
+    "id": "oats",
+    "one": "sack of oats",
+    "many": "sacks of oats",
+    "price": 2,
+    "words": [
+     "oats",
+     "sack",
+     "sacks",
+     "feed"
+    ]
+   },
+   {
+    "id": "carrots",
+    "one": "bunch of carrots",
+    "many": "bunches of carrots",
+    "price": 1,
+    "words": [
+     "carrots",
+     "carrot",
+     "bunch",
+     "bunches"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "buttercup",
+    "words": [
+     "buttercup",
+     "gentlest",
+     "oldest"
+    ],
+    "lore": "Buttercup is my oldest pony, twenty-two this spring, and she still won't walk past a puddle."
+   },
+   {
+    "id": "stable",
+    "words": [
+     "stable",
+     "stables",
+     "barn",
+     "stalls"
+    ],
+    "lore": "Mossbridge Stables has eleven stalls and one creaky door that sings when the wind blows."
+   },
+   {
+    "id": "hay",
+    "words": [
+     "hay",
+     "straw",
+     "haystack",
+     "eat"
+    ],
+    "lore": "I cut the hay in the low meadow every August. The ponies supervise, mostly by eating it."
+   },
+   {
+    "id": "races",
+    "words": [
+     "race",
+     "races",
+     "fair",
+     "pepper"
+    ],
+    "lore": "At the Midsummer Fair there's a pony race, and nobody has ever beaten little Pepper - she's quick as a sneeze."
+   },
+   {
+    "id": "roads",
+    "words": [
+     "roads",
+     "road",
+     "bridge",
+     "way",
+     "highcrest"
+    ],
+    "lore": "The old bridge at Mossbridge has nine arches. My ponies know the way to Highcrest without being told - about half a day at a gentle trot."
+   },
+   {
+    "id": "grandmother",
+    "words": [
+     "grandmother",
+     "granny",
+     "gran",
+     "started"
+    ],
+    "lore": "My granny started these stables with two ponies and a goat. The goat was in charge."
+   },
+   {
+    "id": "weather",
+    "words": [
+     "weather",
+     "rain",
+     "snow",
+     "sun"
+    ],
+    "lore": "Ponies can tell when rain's coming - they all turn their backs to the west and sigh."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Mornin'.",
+     "reading": "greet"
+    },
+    {
+     "line": "I'd like to hire a pony to ride to Highcrest.",
+     "reading": "buy(pony, 1)"
+    },
+    {
+     "line": "How long does it take to get there?",
+     "reading": "ask_about(roads)"
+    }
+   ],
+   [
+    {
+     "line": "How much to rent a cart?",
+     "reading": "ask_price(cart, 1)"
+    },
+    {
+     "line": "That's a lot. 10?",
+     "reading": "haggle(10)"
+    },
+    {
+     "line": "Hmm. What about 12?",
+     "reading": "haggle(12)"
+    },
+    {
+     "line": "Lovely. Deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Which of your ponies is the gentlest?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Buttercup? Tell me about her.",
+     "reading": "ask_about(buttercup)"
+    },
+    {
+     "line": "We'll need two ponies actually, one for my little brother.",
+     "reading": "buy(pony, 2)"
+    }
+   ],
+   [
+    {
+     "line": "Is it always this sleepy round here?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Have you lived here long?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "What's the fair like?",
+     "reading": "ask_about(races)"
+    }
+   ],
+   [
+    {
+     "line": "Can I buy some feed for my own pony?",
+     "reading": "buy(oats, 1)"
+    },
+    {
+     "line": "How much for three sacks of oats?",
+     "reading": "ask_price(oats, 3)"
+    },
+    {
+     "line": "I've only got 4 gold.",
+     "reading": "purse(4)"
+    },
+    {
+     "line": "Could I pay you the rest next market day?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "Your stable smells like a muddy goose.",
+     "reading": "insult"
+    },
+    {
+     "line": "Well, alright, it smells of hay. Do you sell carrots?",
+     "reading": "ask_price(carrots, 1)"
+    },
+    {
+     "line": "I'll have a bunch please.",
+     "reading": "buy(carrots, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Do you rent out dragons?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Ha! Worth asking. Who started these stables?",
+     "reading": "ask_about(grandmother)"
+    },
+    {
+     "line": "Cheers, have a good day.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Do ponies mind the snow?",
+     "reading": "ask_about(weather)"
+    },
+    {
+     "line": "Do you know anything about the wizard's tower?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "You're ever so patient with them.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "how much is a pony for the day",
+     "reading": "ask_price(pony, 1)"
+    },
+    {
+     "line": "Ah, too dear for me, thanks anyway.",
+     "reading": "decline"
+    },
+    {
+     "line": "Goodbye!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Oh dear, you look worn out. I hope you get some rest soon.",
+     "reading": "sympathy"
+    },
+    {
+     "line": "What do your ponies eat besides oats?",
+     "reading": "ask_about(hay)"
+    },
+    {
+     "line": "I'm a bit scared of big animals, to be honest.",
+     "reading": "feeling"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Sela",
+  "trade": "lamplighter",
+  "about": "the old lamplighter of the castle town of Lanternfall, who sells lamp oil, wicks and lamps from a tiny shop by the river; gentle, wistful and fond of the stars.",
+  "self": "Sela Wick. I've lit the lamps of Lanternfall for thirty years, and in between I sell a little oil and a few wicks to keep everyone's windows bright.",
+  "opener": "Come in out of the dusk, dear.",
+  "farewell": "May your way be well lit.",
+  "goods": [
+   {
+    "id": "oil",
+    "one": "flask of lamp oil",
+    "many": "flasks of lamp oil",
+    "price": 3,
+    "words": [
+     "oil",
+     "flask",
+     "flasks"
+    ]
+   },
+   {
+    "id": "wick",
+    "one": "wick",
+    "many": "wicks",
+    "price": 1,
+    "words": [
+     "wick",
+     "wicks"
+    ]
+   },
+   {
+    "id": "lamp",
+    "one": "brass lamp",
+    "many": "brass lamps",
+    "price": 25,
+    "words": [
+     "lamp",
+     "lamps",
+     "lantern",
+     "lanterns"
+    ]
+   },
+   {
+    "id": "candle",
+    "one": "beeswax candle",
+    "many": "beeswax candles",
+    "price": 2,
+    "words": [
+     "candle",
+     "candles"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "streetlamps",
+    "words": [
+     "streetlamps",
+     "streetlamp",
+     "lamppost",
+     "lampposts",
+     "streets",
+     "light"
+    ],
+    "lore": "There are 112 lamps along the streets of Lanternfall, and I've lit every one of them each dusk for thirty years."
+   },
+   {
+    "id": "moths",
+    "words": [
+     "moths",
+     "moth"
+    ],
+    "lore": "The moths of Lanternfall are silvery-blue. The children say they're little stars who came down to warm themselves."
+   },
+   {
+    "id": "stars",
+    "words": [
+     "stars",
+     "star",
+     "sky",
+     "midwinter"
+    ],
+    "lore": "On midwinter night we put out every lamp for one hour so the whole town can see the stars. It's my favourite hour of the year."
+   },
+   {
+    "id": "ladder",
+    "words": [
+     "ladder",
+     "ladders",
+     "rungs"
+    ],
+    "lore": "My ladder was my father's. It has exactly 14 rungs, and one of them is painted gold."
+   },
+   {
+    "id": "guild",
+    "words": [
+     "guild",
+     "lamplighters",
+     "lamplighter"
+    ],
+    "lore": "The Lamplighters' Guild had forty members once. Now there are just three of us, and we meet for tea on Thursdays."
+   },
+   {
+    "id": "fog",
+    "words": [
+     "fog",
+     "mist",
+     "boats",
+     "river"
+    ],
+    "lore": "When the river fog rolls in, I light the lamps by the bridge first so the boatmen can find their way home."
+   },
+   {
+    "id": "castle",
+    "words": [
+     "castle",
+     "tower",
+     "lanternfall",
+     "beacon"
+    ],
+    "lore": "The great lantern atop Lanternfall Castle can be seen from twenty miles away on a clear night."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Good evening, ma'am.",
+     "reading": "greet"
+    },
+    {
+     "line": "What do you sell here, besides lighting the streets?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "A flask of oil, please.",
+     "reading": "buy(oil, 1)"
+    }
+   ],
+   [
+    {
+     "line": "how much 4 wicks",
+     "reading": "ask_price(wick, 4)"
+    },
+    {
+     "line": "Make it 3 gold and I'll take them.",
+     "reading": "haggle(3)"
+    },
+    {
+     "line": "ok deal",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How many lamps do you light each night?",
+     "reading": "ask_about(streetlamps)"
+    },
+    {
+     "line": "Is that ladder of yours heavy?",
+     "reading": "ask_about(ladder)"
+    },
+    {
+     "line": "That sounds lonely, lighting them all by yourself every night.",
+     "reading": "sympathy"
+    }
+   ],
+   [
+    {
+     "line": "How much is one of the brass lamps?",
+     "reading": "ask_price(lamp, 1)"
+    },
+    {
+     "line": "My purse is rather thin this week - could you go a little lower?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "No, I'd best not. Thank you though.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "What's the guild like these days?",
+     "reading": "ask_about(guild)"
+    },
+    {
+     "line": "Why are there so few lamplighters now?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "I used to help my grandad light the lamps in Thornby.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "Tell me about the moths, they're so pretty.",
+     "reading": "ask_about(moths)"
+    },
+    {
+     "line": "Do you know anything about the sea serpent of Brindle Bay?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Never mind. Goodnight!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Which is better for reading in bed, a candle or a lamp?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "I'll take five candles then.",
+     "reading": "buy(candle, 5)"
+    },
+    {
+     "line": "I have 8 gold, is that enough?",
+     "reading": "purse(8)"
+    }
+   ],
+   [
+    {
+     "line": "You're awfully slow, you old snail.",
+     "reading": "insult"
+    },
+    {
+     "line": "Sorry, that was rude. Your lamps really are beautiful.",
+     "reading": "praise"
+    },
+    {
+     "line": "Thank you for lighting the way.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Foggy tonight, isn't it?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "How do the boats find their way in the fog?",
+     "reading": "ask_about(fog)"
+    },
+    {
+     "line": "I'm off to explore the old dungeon at dawn. Can you help me get ready for what's down there?",
+     "reading": "ask_help"
+    }
+   ],
+   [
+    {
+     "line": "Could I take a lamp now and pay you at the end of the month?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "What's your name, if you don't mind me asking?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "When is it that you put the lamps out to see the stars?",
+     "reading": "ask_about(stars)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Pell",
+  "trade": "seed merchant",
+  "about": "a seed merchant with a stall at the Saturday market in Greendale, a farming town at a crossroads; chatty, enthusiastic and never short of a gardening tip.",
+  "self": "Pell Marrow, seed seller of Greendale! Third stall from the fountain, every Saturday, rain or shine. If it grows, I've got a packet of it - or I know someone who has.",
+  "opener": "Hello hello! Come and have a look, every packet's a little promise!",
+  "farewell": "Happy planting! Talk to your seedlings, they love it!",
+  "goods": [
+   {
+    "id": "beans",
+    "one": "packet of bean seeds",
+    "many": "packets of bean seeds",
+    "price": 2,
+    "words": [
+     "beans",
+     "bean"
+    ]
+   },
+   {
+    "id": "turnip",
+    "one": "packet of turnip seeds",
+    "many": "packets of turnip seeds",
+    "price": 1,
+    "words": [
+     "turnip",
+     "turnips"
+    ]
+   },
+   {
+    "id": "sunflower",
+    "one": "packet of sunflower seeds",
+    "many": "packets of sunflower seeds",
+    "price": 3,
+    "words": [
+     "sunflower",
+     "sunflowers"
+    ]
+   },
+   {
+    "id": "pumpkin",
+    "one": "packet of giant pumpkin seeds",
+    "many": "packets of giant pumpkin seeds",
+    "price": 6,
+    "words": [
+     "pumpkin",
+     "pumpkins"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "giant",
+    "words": [
+     "giant",
+     "famous",
+     "record",
+     "prize",
+     "rosie"
+    ],
+    "lore": "My giant pumpkin, Big Rosie, weighed as much as four sheep and won the Greendale Fair two years running."
+   },
+   {
+    "id": "soil",
+    "words": [
+     "soil",
+     "dirt",
+     "earth",
+     "compost"
+    ],
+    "lore": "Good soil smells like cake after rain. I mix eggshells and old tea leaves into mine."
+   },
+   {
+    "id": "worms",
+    "words": [
+     "worms",
+     "worm"
+    ],
+    "lore": "I call worms the little gardeners. There must be ten thousand of them under my cabbage patch."
+   },
+   {
+    "id": "crows",
+    "words": [
+     "crows",
+     "crow",
+     "scarecrow"
+    ],
+    "lore": "The crows of Greendale are far too clever. My scarecrow, Sir Turnipton, has worn the same hat for six years and they aren't fooled one bit."
+   },
+   {
+    "id": "grandfather",
+    "words": [
+     "grandfather",
+     "grandpa",
+     "wheelbarrow"
+    ],
+    "lore": "Grandpa Marrow sold seeds from a wheelbarrow for fifty years. I still use it - it squeaks in the key of G."
+   },
+   {
+    "id": "almanac",
+    "words": [
+     "almanac",
+     "moon",
+     "plant",
+     "planting",
+     "when"
+    ],
+    "lore": "I plant by my almanac: beans at the first full moon of spring, turnips when the swallows come back."
+   },
+   {
+    "id": "market",
+    "words": [
+     "market",
+     "greendale",
+     "stall",
+     "saturday"
+    ],
+    "lore": "The Greendale market has run every Saturday for 300 years, and my stall is always third from the fountain."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hello!",
+     "reading": "greet"
+    },
+    {
+     "line": "What seeds have you got today?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much are the sunflower ones?",
+     "reading": "ask_price(sunflower, 1)"
+    },
+    {
+     "line": "Two packets please.",
+     "reading": "buy(sunflower, 2)"
+    }
+   ],
+   [
+    {
+     "line": "I've never grown anything before. What's easiest?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Beans it is. Six packets!",
+     "reading": "buy(beans, 6)"
+    },
+    {
+     "line": "Could you do 10 for the lot?",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "Are those pumpkin seeds from the famous giant one?",
+     "reading": "ask_about(giant)"
+    },
+    {
+     "line": "How much is a packet of those?",
+     "reading": "ask_price(pumpkin, 1)"
+    },
+    {
+     "line": "Ooh, steep. 4?",
+     "reading": "haggle(4)"
+    },
+    {
+     "line": "Alright, 5 it is.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell apple trees?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Shame. What about turnips, what do they cost?",
+     "reading": "ask_price(turnip, 1)"
+    },
+    {
+     "line": "I'll take 3.",
+     "reading": "buy(turnip, 3)"
+    }
+   ],
+   [
+    {
+     "line": "How do you keep the crows off your beds?",
+     "reading": "ask_about(crows)"
+    },
+    {
+     "line": "My garden's full of worms, is that bad?",
+     "reading": "ask_about(worms)"
+    },
+    {
+     "line": "Ha, you know everything about gardens!",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "You don't half talk, you old chatterbox.",
+     "reading": "insult"
+    },
+    {
+     "line": "Hmph. How much for four bean packets?",
+     "reading": "ask_price(beans, 4)"
+    },
+    {
+     "line": "No thanks, I've changed my mind.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "When should I put my beans in?",
+     "reading": "ask_about(almanac)"
+    },
+    {
+     "line": "Why go by the moon, though?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "I'm a farmer's daughter from over Thornby way.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "Nice day for the market.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "How long has this market been going?",
+     "reading": "ask_about(market)"
+    },
+    {
+     "line": "How did you end up selling seeds?",
+     "reading": "ask_self"
+    }
+   ],
+   [
+    {
+     "line": "Hang on, how much gold have I got left?",
+     "reading": "purse(none)"
+    },
+    {
+     "line": "Could I take a pumpkin packet now and pay you next Saturday?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Thanks ever so much!",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Do you know anything about the old dungeon?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Whats your scarecrow called?",
+     "reading": "ask_about(crows)"
+    },
+    {
+     "line": "See you next Saturday!",
+     "reading": "bye"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Dorla",
+  "trade": "quartermaster",
+  "about": "the quartermaster at the iron gate of Gloomhollow, an old dungeon at the edge of the moors, who sells torches, rations and rope to adventurers; brisk, no-nonsense and quietly protective.",
+  "self": "Sergeant Dorla Grist, quartermaster of the Gloomhollow gate. I supply adventurers, I sign them in, and I make sure I sign them out again.",
+  "opener": "Next! State your business.",
+  "farewell": "Sign the ledger on your way out. Both ways.",
+  "goods": [
+   {
+    "id": "torch",
+    "one": "torch",
+    "many": "torches",
+    "price": 2,
+    "words": [
+     "torch",
+     "torches"
+    ]
+   },
+   {
+    "id": "rations",
+    "one": "bundle of rations",
+    "many": "bundles of rations",
+    "price": 4,
+    "words": [
+     "rations",
+     "ration",
+     "food",
+     "bundle",
+     "bundles"
+    ]
+   },
+   {
+    "id": "rope",
+    "one": "coil of rope",
+    "many": "coils of rope",
+    "price": 6,
+    "words": [
+     "rope",
+     "ropes",
+     "coil",
+     "coils"
+    ]
+   },
+   {
+    "id": "chalk",
+    "one": "stick of chalk",
+    "many": "sticks of chalk",
+    "price": 1,
+    "words": [
+     "chalk",
+     "stick",
+     "sticks"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "dungeon",
+    "words": [
+     "dungeon",
+     "gloomhollow",
+     "deep",
+     "tunnels",
+     "levels"
+    ],
+    "lore": "Gloomhollow goes down nine levels. Nobody's mapped past the sixth - the stairs get shy."
+   },
+   {
+    "id": "creatures",
+    "words": [
+     "creatures",
+     "creature",
+     "monsters",
+     "beasts"
+    ],
+    "lore": "There are creatures in the deep, sure as rain. Most of them want to be left alone, so make some noise and don't poke anything."
+   },
+   {
+    "id": "gate",
+    "words": [
+     "gate",
+     "door",
+     "iron",
+     "built",
+     "key"
+    ],
+    "lore": "This gate was hung 200 years ago by the Order of the Lantern. I lock it every sundown with a key as long as my arm."
+   },
+   {
+    "id": "adventurers",
+    "words": [
+     "adventurers",
+     "adventurer",
+     "heroes",
+     "parties",
+     "folk"
+    ],
+    "lore": "Forty-three parties went through this season. Forty-three came back, if you count the one that came back twice."
+   },
+   {
+    "id": "map",
+    "words": [
+     "map",
+     "maps"
+    ],
+    "lore": "The map of the first three levels hangs on the wall behind me. Copy it with your chalk - I don't lend it."
+   },
+   {
+    "id": "bats",
+    "words": [
+     "bats",
+     "bat"
+    ],
+    "lore": "The bats of Gloomhollow pour out at dusk in a great squeaking cloud. Harmless, unless you happen to be a moth."
+   },
+   {
+    "id": "ledger",
+    "words": [
+     "ledger",
+     "book",
+     "sign",
+     "names"
+    ],
+    "lore": "Everyone signs my ledger going in and coming out. No open lines in my ledger, not on my watch."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hail, quartermaster.",
+     "reading": "greet"
+    },
+    {
+     "line": "What do I need for the dungeon?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Four torches then.",
+     "reading": "buy(torch, 4)"
+    },
+    {
+     "line": "And how much for the rope?",
+     "reading": "ask_price(rope, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Are there really creatures down there?",
+     "reading": "ask_about(creatures)"
+    },
+    {
+     "line": "Can you help us get through safely?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Thanks, sergeant. We'll be careful.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "How much for three bundles of rations?",
+     "reading": "ask_price(rations, 3)"
+    },
+    {
+     "line": "Eh... 10?",
+     "reading": "haggle(10)"
+    },
+    {
+     "line": "Fine, fine, eleven.",
+     "reading": "haggle(11)"
+    },
+    {
+     "line": "Good. Done.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell swords?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Why on earth not, at a dungeon gate?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Fair enough. I'll take two sticks of chalk instead.",
+     "reading": "buy(chalk, 2)"
+    }
+   ],
+   [
+    {
+     "line": "What's your name, sergeant?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "How long have you been posted here?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "Who built this gate?",
+     "reading": "ask_about(gate)"
+    }
+   ],
+   [
+    {
+     "line": "Can I have a look at your map?",
+     "reading": "ask_about(map)"
+    },
+    {
+     "line": "What's the big book for?",
+     "reading": "ask_about(ledger)"
+    },
+    {
+     "line": "Know anything about the elf kingdoms over the sea?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "We've got 15 gold between the four of us.",
+     "reading": "purse(15)"
+    },
+    {
+     "line": "Could we pay for the rope when we come back out?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Ugh, you're a grumpy old toad.",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "I'm Tamsin, it's my first dungeon. I'm really a baker's apprentice.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "I'm terribly nervous.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Thank you, that's kind of you.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "How much is a torch?",
+     "reading": "ask_price(torch, 1)"
+    },
+    {
+     "line": "Nah, I brought my own. Never mind.",
+     "reading": "decline"
+    },
+    {
+     "line": "Where do all those bats come from?",
+     "reading": "ask_about(bats)"
+    }
+   ],
+   [
+    {
+     "line": "How many folk have gone down this season?",
+     "reading": "ask_about(adventurers)"
+    },
+    {
+     "line": "You keep a very tidy post, sergeant.",
+     "reading": "praise"
+    },
+    {
+     "line": "Right, we're off. Farewell!",
+     "reading": "bye"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Jory",
+  "trade": "tinker",
+  "about": "a wandering tinker who travels the gentle roads of the land in a yellow wagon pulled by a donkey, selling pots, kettles and odds and ends; merry, whimsical and fond of a song.",
+  "self": "Jory Patchkettle, tinker of no fixed abode! I mend what's broken, sell what's shiny, and sing to my donkey whether she likes it or not.",
+  "opener": "Roll up, roll up! Pots that shine and kettles that sing!",
+  "farewell": "Toodle-oo! Mabel and I will be back when the wind blows this way.",
+  "goods": [
+   {
+    "id": "pot",
+    "one": "copper pot",
+    "many": "copper pots",
+    "price": 7,
+    "words": [
+     "pot",
+     "pots",
+     "pan",
+     "pans"
+    ]
+   },
+   {
+    "id": "kettle",
+    "one": "tin kettle",
+    "many": "tin kettles",
+    "price": 10,
+    "words": [
+     "kettle",
+     "kettles"
+    ]
+   },
+   {
+    "id": "buttons",
+    "one": "box of buttons",
+    "many": "boxes of buttons",
+    "price": 2,
+    "words": [
+     "buttons",
+     "button",
+     "box",
+     "boxes"
+    ]
+   },
+   {
+    "id": "whistle",
+    "one": "tin whistle",
+    "many": "tin whistles",
+    "price": 1,
+    "words": [
+     "whistle",
+     "whistles",
+     "pipe",
+     "pipes"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "wagon",
+    "words": [
+     "wagon",
+     "caravan",
+     "cart",
+     "wheels"
+    ],
+    "lore": "My wagon is painted yellow with red wheels, and it jingles with 300 spoons hung up inside."
+   },
+   {
+    "id": "donkey",
+    "words": [
+     "donkey",
+     "mabel"
+    ],
+    "lore": "Mabel the donkey pulls my wagon. She stops for every dandelion between here and the sea."
+   },
+   {
+    "id": "roads",
+    "words": [
+     "roads",
+     "road",
+     "travels",
+     "headed",
+     "journey"
+    ],
+    "lore": "I've walked every road in the land at least twice, except the one to Gloomhollow - Mabel won't hear of it."
+   },
+   {
+    "id": "songs",
+    "words": [
+     "songs",
+     "song",
+     "music",
+     "tune",
+     "sing"
+    ],
+    "lore": "I know 87 songs and sing them all to Mabel. Her favourite is the one about the kettle that wouldn't boil."
+   },
+   {
+    "id": "mending",
+    "words": [
+     "mending",
+     "mend",
+     "repair",
+     "fix"
+    ],
+    "lore": "I can mend any pot, pan or kettle with a dab of solder and a hum. Umbrellas are trickier."
+   },
+   {
+    "id": "magpie",
+    "words": [
+     "magpie",
+     "bird",
+     "sixpence",
+     "hat"
+    ],
+    "lore": "A magpie named Sixpence rides on my hat. She pinches buttons, so count your change."
+   },
+   {
+    "id": "fair",
+    "words": [
+     "fair",
+     "fairs",
+     "festival",
+     "harvest"
+    ],
+    "lore": "Every autumn I set up at the Harvest Fair in Bellmoor, right next to the pie tent - on purpose."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hello tinker! What's in your wagon today?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much is that shiny kettle?",
+     "reading": "ask_price(kettle, 1)"
+    },
+    {
+     "line": "I'll give you 8 for it.",
+     "reading": "haggle(8)"
+    },
+    {
+     "line": "Lovely, it's a deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Can you fix my grandmother's old pot?",
+     "reading": "ask_about(mending)"
+    },
+    {
+     "line": "Where are you headed next?",
+     "reading": "ask_about(roads)"
+    },
+    {
+     "line": "Safe travels, Jory!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Is that a magpie on your hat?!",
+     "reading": "ask_about(magpie)"
+    },
+    {
+     "line": "Your bird's a little thief and so are you, you silly goose.",
+     "reading": "insult"
+    },
+    {
+     "line": "Alright, sorry. How much for a box of buttons, then?",
+     "reading": "ask_price(buttons, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell magic lamps?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Just a pot then, please.",
+     "reading": "buy(pot, 1)"
+    },
+    {
+     "line": "Can I owe you for it till you next pass through?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "What's your donkey called?",
+     "reading": "ask_about(donkey)"
+    },
+    {
+     "line": "Do you know any good songs?",
+     "reading": "ask_about(songs)"
+    },
+    {
+     "line": "You're the merriest tinker in all the land.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "Two whistles for my twins, please.",
+     "reading": "buy(whistle, 2)"
+    },
+    {
+     "line": "I've only got one gold piece... is that enough?",
+     "reading": "purse(1)"
+    },
+    {
+     "line": "Oh, no then, I'll wait till I have more.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Have you been on the road long?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "Are you going to the Harvest Fair this year?",
+     "reading": "ask_about(fair)"
+    },
+    {
+     "line": "I'm a weaver in Bellmoor, I'll look out for you there.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "Brr, chilly wind today.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "What would make a nice present for my mum?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "How much for a couple of those boxes?",
+     "reading": "ask_price(buttons, 2)"
+    },
+    {
+     "line": "Too pricey. Would you take 3?",
+     "reading": "haggle(3)"
+    }
+   ],
+   [
+    {
+     "line": "What's your name, traveller?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Do you know anything about the lost crown of Highcrest?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Tell me about your wagon, it's so colourful!",
+     "reading": "ask_about(wagon)"
+    }
+   ],
+   [
+    {
+     "line": "Poor Mabel looks tired, pulling all that.",
+     "reading": "sympathy"
+    },
+    {
+     "line": "I have to take the old dungeon road tomorrow - can you help me with the creatures out there?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Thanks a bunch, Jory.",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Pell Marrowby",
+  "trade": "baker",
+  "about": "a baker in the village of Dunnock Green who is up before the larks; cheerful, chatty and always dusted with flour.",
+  "self": "Pell Marrowby, baker of Dunnock Green. I light my oven at four every morning, and I've not burnt a loaf since the year the goat got into the kitchen.",
+  "opener": "Come in, come in, mind the flour on the step!",
+  "farewell": "Off you go, and eat it while it's warm!",
+  "goods": [
+   {
+    "id": "loaf",
+    "one": "loaf of bread",
+    "many": "loaves of bread",
+    "price": 2,
+    "words": [
+     "loaf",
+     "loaves",
+     "bread"
+    ]
+   },
+   {
+    "id": "bun",
+    "one": "honey bun",
+    "many": "honey buns",
+    "price": 1,
+    "words": [
+     "bun",
+     "buns"
+    ]
+   },
+   {
+    "id": "pie",
+    "one": "apple pie",
+    "many": "apple pies",
+    "price": 6,
+    "words": [
+     "pie",
+     "pies"
+    ]
+   },
+   {
+    "id": "tart",
+    "one": "plum tart",
+    "many": "plum tarts",
+    "price": 3,
+    "words": [
+     "tart",
+     "tarts"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "oven",
+    "words": [
+     "oven",
+     "ovens",
+     "fire"
+    ],
+    "lore": "My oven is called Old Bessa; she was built of river stones in my great-grandfather's day and still bakes forty loaves before sunrise."
+   },
+   {
+    "id": "mill",
+    "words": [
+     "mill",
+     "miller",
+     "flour",
+     "windmill"
+    ],
+    "lore": "My flour comes from Tibby Rook's windmill up on Crow Hill. When the sails turn fast, I know it'll be good bread weather."
+   },
+   {
+    "id": "starlings",
+    "words": [
+     "starling",
+     "starlings",
+     "bird",
+     "birds"
+    ],
+    "lore": "A flock of starlings waits on my roof every morning. I toss them the burnt crusts, and they sing me the first song of the day."
+   },
+   {
+    "id": "festival",
+    "words": [
+     "festival",
+     "fair",
+     "harvest"
+    ],
+    "lore": "At the Harvest Fair I bake a loaf shaped like a sheaf of wheat, big as a cartwheel. Last year it took six of us to carry it to the green."
+   },
+   {
+    "id": "granny",
+    "words": [
+     "grandmother",
+     "granny",
+     "gran"
+    ],
+    "lore": "Granny Marrowby taught me to knead with my knuckles and hum while the dough rises. She always said bread can tell when you're cross."
+   },
+   {
+    "id": "green",
+    "words": [
+     "village",
+     "green",
+     "dunnock"
+    ],
+    "lore": "Dunnock Green has one well, two lanes and eleven chimneys, and I know every one of them by the smell of its supper."
+   },
+   {
+    "id": "recipe",
+    "words": [
+     "recipe",
+     "recipes",
+     "secret",
+     "ingredients"
+    ],
+    "lore": "The secret in my honey buns is a pinch of cinnamon and a great deal of patience. I won't tell you more than that!"
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Mornin'! Smells lovely in here.",
+     "reading": "greet"
+    },
+    {
+     "line": "What've you baked today?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much is a loaf?",
+     "reading": "ask_price(loaf, 1)"
+    },
+    {
+     "line": "I'll have three then.",
+     "reading": "buy(loaf, 3)"
+    }
+   ],
+   [
+    {
+     "line": "Afternoon. What's your name, if you don't mind me asking?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Well, Pell, these are the best buns in the whole county.",
+     "reading": "praise"
+    },
+    {
+     "line": "Two of them, please.",
+     "reading": "buy(bun, 2)"
+    },
+    {
+     "line": "Thanks ever so!",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "What's an apple pie going for these days?",
+     "reading": "ask_price(pie, 1)"
+    },
+    {
+     "line": "Six? I was hoping for four.",
+     "reading": "haggle(4)"
+    },
+    {
+     "line": "Fair enough, it's a deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Who taught you to bake like this?",
+     "reading": "ask_about(granny)"
+    },
+    {
+     "line": "Aw, that's lovely. I bet you miss her.",
+     "reading": "sympathy"
+    },
+    {
+     "line": "Well, I'd best be off. Bye now!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "where do u get ur flour from",
+     "reading": "ask_about(mill)"
+    },
+    {
+     "line": "And that big oven, has it got a name?",
+     "reading": "ask_about(oven)"
+    },
+    {
+     "line": "Ha! Good day to you, baker.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell cheese at all?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Oh, never mind. What would you recommend for a picnic?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Sounds perfect, I'll take a tart.",
+     "reading": "buy(tart, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Your buns are hard as cobblestones, you silly goose.",
+     "reading": "insult"
+    },
+    {
+     "line": "Hmph. What do you even put in them?",
+     "reading": "ask_about(recipe)"
+    }
+   ],
+   [
+    {
+     "line": "Hello there!",
+     "reading": "greet"
+    },
+    {
+     "line": "I've just moved into the blue cottage by the well, with my two cats.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "So what's there to know about Dunnock Green?",
+     "reading": "ask_about(green)"
+    },
+    {
+     "line": "Thank you, that's very helpful.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "How much for four plum tarts?",
+     "reading": "ask_price(tart, 4)"
+    },
+    {
+     "line": "Twelve is a lot for me. Could I pay you on Friday?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Oh. No, then, I'll leave them.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Lovely crisp morning for baking, eh?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "What's with all the birds sitting on your roof?",
+     "reading": "ask_about(starlings)"
+    },
+    {
+     "line": "Do you know anything about the old standing stones past the brook?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Ah well. Cheerio!",
+     "reading": "bye"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Brannoc Tull",
+  "trade": "smith",
+  "about": "a smith who keeps the crossroads forge on the Old Road near Hobb's Bridge; gruff and sparing with words, but fair and kind underneath.",
+  "self": "Brannoc Tull. I shoe horses and make tools at the crossroads forge. Been at this anvil since my beard was brown.",
+  "opener": "Mm. Come in. Mind the sparks.",
+  "farewell": "Road's long. Go steady.",
+  "goods": [
+   {
+    "id": "horseshoe",
+    "one": "horseshoe",
+    "many": "horseshoes",
+    "price": 3,
+    "words": [
+     "horseshoe",
+     "horseshoes",
+     "shoe",
+     "shoes"
+    ]
+   },
+   {
+    "id": "hammer",
+    "one": "hammer",
+    "many": "hammers",
+    "price": 9,
+    "words": [
+     "hammer",
+     "hammers"
+    ]
+   },
+   {
+    "id": "nails",
+    "one": "bag of nails",
+    "many": "bags of nails",
+    "price": 2,
+    "words": [
+     "nails",
+     "nail",
+     "bag",
+     "bags"
+    ]
+   },
+   {
+    "id": "chisel",
+    "one": "chisel",
+    "many": "chisels",
+    "price": 6,
+    "words": [
+     "chisel",
+     "chisels"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "forge",
+    "words": [
+     "forge",
+     "smithy",
+     "workshop"
+    ],
+    "lore": "This forge has stood at the crossroads for two hundred years. The stone over the door still has a hoofprint from a mare that kicked it in my grandad's time."
+   },
+   {
+    "id": "anvil",
+    "words": [
+     "anvil",
+     "anvils"
+    ],
+    "lore": "My anvil weighs as much as three sheep. I call her Patience, because she's had to put up with me."
+   },
+   {
+    "id": "horses",
+    "words": [
+     "horse",
+     "horses",
+     "pony",
+     "ponies",
+     "mare"
+    ],
+    "lore": "I shoe every cart horse on the Old Road. Best behaved is Clover, the miller's mare; she naps standing up while I work."
+   },
+   {
+    "id": "road",
+    "words": [
+     "road",
+     "crossroads",
+     "way",
+     "journey"
+    ],
+    "lore": "The Old Road runs from Saltwick harbour up to the hill villages. Carts pass my door at dawn, and I know whose by the squeak of the wheels."
+   },
+   {
+    "id": "apprentice",
+    "words": [
+     "apprentice",
+     "helper",
+     "girl",
+     "bellows"
+    ],
+    "lore": "My apprentice Nim is nine summers old and works the bellows. She hums so loud the sparks seem to dance to it."
+   },
+   {
+    "id": "bell",
+    "words": [
+     "bell",
+     "bells",
+     "chime"
+    ],
+    "lore": "I recast the chapel bell at Hobb's Bridge after a hard frost cracked it. Folk say it rings a little sweeter now than before."
+   },
+   {
+    "id": "iron",
+    "words": [
+     "iron",
+     "metal",
+     "ore",
+     "steel"
+    ],
+    "lore": "My iron comes down by barge from the Greyfell mines. Good iron sings when you strike it; poor iron just thuds."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hail, smith.",
+     "reading": "greet"
+    },
+    {
+     "line": "My pony needs four new shoes. What's that cost?",
+     "reading": "ask_price(horseshoe, 4)"
+    },
+    {
+     "line": "Fine. Shoe her up.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "What do you make here?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "how much is a hamer",
+     "reading": "ask_price(hammer, 1)"
+    },
+    {
+     "line": "Nine gold for a hammer? Six, surely.",
+     "reading": "haggle(6)"
+    },
+    {
+     "line": "No, forget it then.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Hot work in here today, eh?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Is that anvil older than you?",
+     "reading": "ask_about(anvil)"
+    },
+    {
+     "line": "Ha! And where does your iron come from?",
+     "reading": "ask_about(iron)"
+    },
+    {
+     "line": "Thanks, smith.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "I'm heading north on the Old Road tomorrow. Anything I should watch out for?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Right. And what should I bring along, tool-wise?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "I'll take a chisel, then.",
+     "reading": "buy(chisel, 1)"
+    }
+   ],
+   [
+    {
+     "line": "A bag of nails, please.",
+     "reading": "buy(nails, 1)"
+    },
+    {
+     "line": "Actually, make it two bags.",
+     "reading": "buy(nails, 2)"
+    },
+    {
+     "line": "Could I settle up with you next market day?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell cooking pots?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Why don't you make pots? You've got the fire for it.",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Fair enough. Good day.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Who's the little one working the bellows?",
+     "reading": "ask_about(apprentice)"
+    },
+    {
+     "line": "She's a credit to your forge, that one.",
+     "reading": "praise"
+    },
+    {
+     "line": "Bye, both of you!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Your last shoes fell off my horse in a week, you clumsy old ox.",
+     "reading": "insult"
+    },
+    {
+     "line": "Well... maybe it was the stony lane. How long's this forge been here, anyway?",
+     "reading": "ask_about(forge)"
+    }
+   ],
+   [
+    {
+     "line": "Evening, smith.",
+     "reading": "greet"
+    },
+    {
+     "line": "I drive the turnip cart up from Saltwick twice a week.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "What do folk call you, then?",
+     "reading": "ask_name"
+    }
+   ],
+   [
+    {
+     "line": "What're you asking for that hammer?",
+     "reading": "ask_price(hammer, 1)"
+    },
+    {
+     "line": "I've only five gold to my name, could you let it go for that?",
+     "reading": "haggle(5)"
+    },
+    {
+     "line": "Oh go on then, deal.",
+     "reading": "accept"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Ottilie Brack",
+  "trade": "herbalist",
+  "about": "a herbalist who lives in a cottage by Mossy Ford with a garden of thirty-two herb beds; soft-spoken, dreamy and a little wistful.",
+  "self": "I'm Ottilie Brack. I grow herbs by Mossy Ford and make teas and salves for anyone who knocks. Some days I talk more to the plants than to people.",
+  "opener": "Oh, hello... come in, the kettle's always on.",
+  "farewell": "Go gently, and drink it while it's warm.",
+  "goods": [
+   {
+    "id": "tea",
+    "one": "pouch of chamomile tea",
+    "many": "pouches of chamomile tea",
+    "price": 3,
+    "words": [
+     "tea",
+     "pouch",
+     "pouches",
+     "chamomile"
+    ]
+   },
+   {
+    "id": "salve",
+    "one": "pot of salve",
+    "many": "pots of salve",
+    "price": 5,
+    "words": [
+     "salve",
+     "salves",
+     "ointment",
+     "balm",
+     "pot",
+     "pots"
+    ]
+   },
+   {
+    "id": "lavender",
+    "one": "bundle of lavender",
+    "many": "bundles of lavender",
+    "price": 2,
+    "words": [
+     "lavender",
+     "bundle",
+     "bundles"
+    ]
+   },
+   {
+    "id": "tonic",
+    "one": "bottle of tonic",
+    "many": "bottles of tonic",
+    "price": 7,
+    "words": [
+     "tonic",
+     "tonics",
+     "bottle",
+     "bottles"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "garden",
+    "words": [
+     "garden",
+     "beds",
+     "herbs",
+     "plants"
+    ],
+    "lore": "My garden has thirty-two beds, one for every herb my mother grew, and a crooked one for whatever the wind decides to plant."
+   },
+   {
+    "id": "moon",
+    "words": [
+     "moon",
+     "moonlight",
+     "night"
+    ],
+    "lore": "Moonwort and silverleaf must be picked under a full moon, so on those nights I walk the meadow with a little green lamp."
+   },
+   {
+    "id": "ford",
+    "words": [
+     "ford",
+     "stream",
+     "stones",
+     "water"
+    ],
+    "lore": "Mossy Ford is shallow enough for ducklings and deep enough for trout. The stepping stones were laid by my grandfather's grandfather."
+   },
+   {
+    "id": "cat",
+    "words": [
+     "cat",
+     "cats",
+     "kitten"
+    ],
+    "lore": "My cat Thistle sleeps in the catnip bed and refuses to move, so that bed has never once been harvested."
+   },
+   {
+    "id": "mushrooms",
+    "words": [
+     "mushroom",
+     "mushrooms",
+     "toadstool",
+     "toadstools"
+    ],
+    "lore": "Never eat a mushroom with spots, I tell the children. I keep the spotted ones only for drawing in my little book."
+   },
+   {
+    "id": "teacher",
+    "words": [
+     "teacher",
+     "taught",
+     "learned",
+     "mentor"
+    ],
+    "lore": "I learned herb-lore from old Mother Gale of Wending, who could name any plant just by smelling its root."
+   },
+   {
+    "id": "remedy",
+    "words": [
+     "remedy",
+     "remedies",
+     "cure",
+     "sniffles",
+     "cold"
+    ],
+    "lore": "For sniffles I give chamomile and a warm sock round the neck. Between us, the sock does half the work."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hello? Is anyone home?",
+     "reading": "greet"
+    },
+    {
+     "line": "What should I get for my little brother? He's had a tickly throat all week.",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "How much is that tonic?",
+     "reading": "ask_price(tonic, 1)"
+    },
+    {
+     "line": "Lovely, I'll take it.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Three bundles of lavender, please.",
+     "reading": "buy(lavender, 3)"
+    },
+    {
+     "line": "Could you do all three for five?",
+     "reading": "haggle(5)"
+    },
+    {
+     "line": "Thank you kindly.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Someone said you go out picking by moonlight?",
+     "reading": "ask_about(moon)"
+    },
+    {
+     "line": "Do you ever get lonely out here by yourself?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "I live on my own too, up past the old mill.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "Is that a cat asleep in the herbs?",
+     "reading": "ask_about(cat)"
+    },
+    {
+     "line": "And those red toadstools by the gate, are they safe?",
+     "reading": "ask_about(mushrooms)"
+    },
+    {
+     "line": "Goodness. Bye now!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "I'm feeling a bit low today, to be honest.",
+     "reading": "feeling"
+    },
+    {
+     "line": "What would you suggest?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Then a pouch of tea, please.",
+     "reading": "buy(tea, 1)"
+    }
+   ],
+   [
+    {
+     "line": "Who taught you all this?",
+     "reading": "ask_about(teacher)"
+    },
+    {
+     "line": "Do you know anything about the dragons of the far mountains?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Oh well. Thanks anyway.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "What's a pot of salve cost?",
+     "reading": "ask_price(salve, 1)"
+    },
+    {
+     "line": "My purse is nearly empty. Any chance of a kinder price?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "No, that's still too much for me, sorry.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "I've got nine gold on me.",
+     "reading": "purse(9)"
+    },
+    {
+     "line": "So what do you sell, exactly?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "Two bottles of tonic, then.",
+     "reading": "buy(tonic, 2)"
+    },
+    {
+     "line": "Actually, might I pay you after the harvest instead?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "Your cottage smells like a wet sock.",
+     "reading": "insult"
+    },
+    {
+     "line": "Anyway. Are those stepping stones very old?",
+     "reading": "ask_about(ford)"
+    }
+   ],
+   [
+    {
+     "line": "Good morning!",
+     "reading": "greet"
+    },
+    {
+     "line": "Lovely mist on the meadow, isn't it?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Your garden's the prettiest I've ever seen.",
+     "reading": "praise"
+    },
+    {
+     "line": "How many beds have you got in it?",
+     "reading": "ask_about(garden)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hask Pennywhistle",
+  "trade": "fishmonger",
+  "about": "a fishmonger with a stall on the quay of Gullhaven harbour; loud, jolly and fond of terrible jokes.",
+  "self": "Hask Pennywhistle, finest fishmonger on Gullhaven quay! My brother catches 'em, my mum mends the nets, and I sell 'em with a song.",
+  "opener": "Roll up, roll up, fresh from the briny!",
+  "farewell": "Fair winds to you, and watch out for the gulls!",
+  "goods": [
+   {
+    "id": "herring",
+    "one": "herring",
+    "many": "herrings",
+    "price": 1,
+    "words": [
+     "herring",
+     "herrings"
+    ]
+   },
+   {
+    "id": "crab",
+    "one": "crab",
+    "many": "crabs",
+    "price": 4,
+    "words": [
+     "crab",
+     "crabs"
+    ]
+   },
+   {
+    "id": "eel",
+    "one": "smoked eel",
+    "many": "smoked eels",
+    "price": 3,
+    "words": [
+     "eel",
+     "eels"
+    ]
+   },
+   {
+    "id": "mackerel",
+    "one": "mackerel",
+    "many": "mackerels",
+    "price": 2,
+    "words": [
+     "mackerel",
+     "mackerels"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "harbour",
+    "words": [
+     "harbour",
+     "harbor",
+     "quay",
+     "dock",
+     "port"
+    ],
+    "lore": "Gullhaven harbour holds forty boats on a calm day. I've sold fish on this same corner of the quay since I was knee-high to a lobster pot."
+   },
+   {
+    "id": "boat",
+    "words": [
+     "boat",
+     "boats",
+     "ship",
+     "sail"
+    ],
+    "lore": "My brother Fenn sails the Merry Turbot, a blue boat with a patched red sail. She smells dreadful and we love her dearly."
+   },
+   {
+    "id": "gulls",
+    "words": [
+     "gull",
+     "gulls",
+     "seagull",
+     "seagulls",
+     "bird",
+     "birds"
+    ],
+    "lore": "The gulls here are cheekier than a barrel of monkeys. One I call the Admiral has pinched a herring off my stall every day for six years."
+   },
+   {
+    "id": "tide",
+    "words": [
+     "tide",
+     "tides",
+     "sea",
+     "waves"
+    ],
+    "lore": "Low tide's at noon this week, so the boats come in early. You can set your clock by Fenn's singing as he rounds the point."
+   },
+   {
+    "id": "lighthouse",
+    "words": [
+     "lighthouse",
+     "light",
+     "beacon",
+     "keeper"
+    ],
+    "lore": "Old Mabry the lighthouse keeper buys one mackerel every Thursday, and half the time pays me in riddles instead of coins."
+   },
+   {
+    "id": "market",
+    "words": [
+     "market",
+     "stall",
+     "stalls",
+     "bell"
+    ],
+    "lore": "On market day there are nine fish stalls on the quay, but only mine has a bell. Ring it twice and you'll get a joke for free."
+   },
+   {
+    "id": "nets",
+    "words": [
+     "net",
+     "nets",
+     "knot",
+     "knots"
+    ],
+    "lore": "My mum mends the nets on the harbour wall every evening, and she can tie a sheet bend faster than you can sneeze."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Ahoy there!",
+     "reading": "greet"
+    },
+    {
+     "line": "What's fresh off the boats this morning?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "A couple of crabs, please.",
+     "reading": "buy(crab, 2)"
+    }
+   ],
+   [
+    {
+     "line": "how much fer the herring",
+     "reading": "ask_price(herring, 1)"
+    },
+    {
+     "line": "Ooh, cheap. Nine of 'em then!",
+     "reading": "buy(herring, 9)"
+    },
+    {
+     "line": "Cheers, fishy!",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Eels. How much for three?",
+     "reading": "ask_price(eel, 3)"
+    },
+    {
+     "line": "Nine gold? Make it seven and we've a bargain.",
+     "reading": "haggle(7)"
+    },
+    {
+     "line": "Done.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Is that gull staring at me?",
+     "reading": "ask_about(gulls)"
+    },
+    {
+     "line": "Ha! Cheeky thing. What's your name, by the way?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Nice to meet you, Hask. Bye!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Which fish would you pick for a fish stew?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Mackerel sounds good. What for four?",
+     "reading": "ask_price(mackerel, 4)"
+    },
+    {
+     "line": "Hmm, no thanks, I'll try the next stall.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell oysters?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Why are your crabs so dear today?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Never mind. When's the tide in?",
+     "reading": "ask_about(tide)"
+    }
+   ],
+   [
+    {
+     "line": "You smell like an old boot, you know that?",
+     "reading": "insult"
+    },
+    {
+     "line": "Ha, fair enough, it is a fish stall. Whose is the blue boat with the red sail?",
+     "reading": "ask_about(boat)"
+    }
+   ],
+   [
+    {
+     "line": "Grand day for it, eh?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "I'm a sailor myself, just in from the Puffin Isles.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "What's the lighthouse keeper like?",
+     "reading": "ask_about(lighthouse)"
+    },
+    {
+     "line": "I'm rowing out past the point tonight. Is there anything dangerous out there?",
+     "reading": "ask_help"
+    }
+   ],
+   [
+    {
+     "line": "I've got 10 gold on me.",
+     "reading": "purse(10)"
+    },
+    {
+     "line": "What's the best I can get for that?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Crabs it is, then, two of them.",
+     "reading": "buy(crab, 2)"
+    }
+   ],
+   [
+    {
+     "line": "Can I owe you for a mackerel till next week?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "My purse is a bit light. Could you knock a bit off instead?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "You're the best fishmonger in Gullhaven, you know that?",
+     "reading": "praise"
+    },
+    {
+     "line": "Tell me about this market of yours, then.",
+     "reading": "ask_about(market)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Isolde Thimm",
+  "trade": "tailor",
+  "about": "a tailor with a tidy shop in Lark Hollow; prim, precise and rather proud of her stitching.",
+  "self": "Isolde Thimm, tailor of Lark Hollow. Seven blue ribbons for needlework, and I have never once sewn a sleeve on backwards.",
+  "opener": "Good day. Please wipe your boots; the bolts of cloth are new.",
+  "farewell": "Do hang it up properly when you get home.",
+  "goods": [
+   {
+    "id": "cloak",
+    "one": "wool cloak",
+    "many": "wool cloaks",
+    "price": 24,
+    "words": [
+     "cloak",
+     "cloaks"
+    ]
+   },
+   {
+    "id": "scarf",
+    "one": "scarf",
+    "many": "scarves",
+    "price": 5,
+    "words": [
+     "scarf",
+     "scarves",
+     "scarfs"
+    ]
+   },
+   {
+    "id": "hat",
+    "one": "felt hat",
+    "many": "felt hats",
+    "price": 7,
+    "words": [
+     "hat",
+     "hats"
+    ]
+   },
+   {
+    "id": "waistcoat",
+    "one": "waistcoat",
+    "many": "waistcoats",
+    "price": 15,
+    "words": [
+     "waistcoat",
+     "waistcoats",
+     "vest",
+     "vests"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "needle",
+    "words": [
+     "needle",
+     "needles",
+     "thimble",
+     "sewing"
+    ],
+    "lore": "My silver thimble belonged to my aunt Perpetua, who sewed the banners for the old king's visit to Lark Hollow."
+   },
+   {
+    "id": "wool",
+    "words": [
+     "wool",
+     "yarn",
+     "sheep",
+     "cloth",
+     "fabric"
+    ],
+    "lore": "My wool comes from the Downy family's flock on Lark Hill. Their ram, Sir Fluff, gives the softest grey in the shire."
+   },
+   {
+    "id": "mayor",
+    "words": [
+     "mayor",
+     "coat",
+     "buttons"
+    ],
+    "lore": "I made the Mayor's ceremonial coat with forty-four brass buttons. He has never once done them all up in the right order."
+   },
+   {
+    "id": "colours",
+    "words": [
+     "colour",
+     "colours",
+     "color",
+     "colors",
+     "dye",
+     "dyes"
+    ],
+    "lore": "I dye my cloth with onion skins for gold, woad for blue, and blackberries for a purple fit for a fairy queen."
+   },
+   {
+    "id": "mice",
+    "words": [
+     "mouse",
+     "mice"
+    ],
+    "lore": "A family of mice lives behind my button drawer. I leave them thread ends, and they have built the cosiest nest in Lark Hollow."
+   },
+   {
+    "id": "ribbons",
+    "words": [
+     "ribbon",
+     "ribbons",
+     "fair",
+     "prize",
+     "contest"
+    ],
+    "lore": "Seven blue ribbons at the Lark Hollow Fair, thank you. The eighth went to a tartan quilt, which I have very nearly forgiven."
+   },
+   {
+    "id": "hollow",
+    "words": [
+     "village",
+     "hollow",
+     "lark",
+     "larks"
+    ],
+    "lore": "Lark Hollow sits in a dip between two hills, so the larks sing overhead and the autumn fog settles in like a blanket."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Good afternoon, madam.",
+     "reading": "greet"
+    },
+    {
+     "line": "I require a new cloak for the winter.",
+     "reading": "buy(cloak, 1)"
+    },
+    {
+     "line": "Twenty-four gold is quite acceptable.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much are the scarves?",
+     "reading": "ask_price(scarf, 1)"
+    },
+    {
+     "line": "Two, then. One for me and one for my gran.",
+     "reading": "buy(scarf, 2)"
+    },
+    {
+     "line": "Thanks a ton!",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "What have you got in the shop?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "Fifteen for a waistcoat? Would you consider ten?",
+     "reading": "haggle(10)"
+    },
+    {
+     "line": "Twelve? Hmm, no, I'll think it over elsewhere.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "That green hat is a bit ugly, isn't it?",
+     "reading": "insult"
+    },
+    {
+     "line": "Alright, alright. What do you dye your cloth with?",
+     "reading": "ask_about(colours)"
+    }
+   ],
+   [
+    {
+     "line": "Did you make the Mayor's coat? It's grand!",
+     "reading": "ask_about(mayor)"
+    },
+    {
+     "line": "You've a real gift, Mistress Thimm.",
+     "reading": "praise"
+    },
+    {
+     "line": "Good day!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "I'm off to my cousin's naming feast. What should I wear?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Lovely. I'll take the hat you mentioned.",
+     "reading": "buy(hat, 1)"
+    },
+    {
+     "line": "Could I pay half now and the rest next week?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell boots?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Pity. Where does your wool come from?",
+     "reading": "ask_about(wool)"
+    },
+    {
+     "line": "A ram called Sir Fluff! What a name.",
+     "reading": "small_talk"
+    }
+   ],
+   [
+    {
+     "line": "Is that a mouse by your drawer?!",
+     "reading": "ask_about(mice)"
+    },
+    {
+     "line": "Oh, how sweet. Do you know anything about the old tower on Windy Knoll?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Oh, never mind. Farewell!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Hello. I'm Corrie, I've just started as the miller's apprentice.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "I'm awfully nervous about it, truth be told.",
+     "reading": "feeling"
+    },
+    {
+     "line": "What's your name, ma'am?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "And how long have you been a tailor?",
+     "reading": "ask_self"
+    }
+   ],
+   [
+    {
+     "line": "How much for three hats?",
+     "reading": "ask_price(hat, 3)"
+    },
+    {
+     "line": "That's more than my purse holds. Any better price?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "Very well, I accept.",
+     "reading": "accept"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Dobbin Clayworth",
+  "trade": "potter",
+  "about": "a potter who works on the riverbank at Wending beside the slow River Wend; gentle, unhurried and usually a little sleepy.",
+  "self": "Dobbin Clayworth... potter, of Wending. I make bowls and jugs by the river. Slowly. Pots don't like to be rushed, and neither do I.",
+  "opener": "Mm? Oh... hello there. Take your time.",
+  "farewell": "Carry it with both hands, now.",
+  "goods": [
+   {
+    "id": "bowl",
+    "one": "bowl",
+    "many": "bowls",
+    "price": 3,
+    "words": [
+     "bowl",
+     "bowls"
+    ]
+   },
+   {
+    "id": "jug",
+    "one": "jug",
+    "many": "jugs",
+    "price": 5,
+    "words": [
+     "jug",
+     "jugs",
+     "pitcher"
+    ]
+   },
+   {
+    "id": "mug",
+    "one": "mug",
+    "many": "mugs",
+    "price": 2,
+    "words": [
+     "mug",
+     "mugs",
+     "cup",
+     "cups"
+    ]
+   },
+   {
+    "id": "vase",
+    "one": "vase",
+    "many": "vases",
+    "price": 9,
+    "words": [
+     "vase",
+     "vases"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "clay",
+    "words": [
+     "clay",
+     "mud",
+     "earth"
+    ],
+    "lore": "I dig my clay from the red bank where the Wend bends twice. It's sticky as porridge and twice as stubborn."
+   },
+   {
+    "id": "kiln",
+    "words": [
+     "kiln",
+     "firing",
+     "fire"
+    ],
+    "lore": "My kiln is shaped like a beehive and takes a whole day to warm. On firing nights I sleep beside it under three blankets."
+   },
+   {
+    "id": "river",
+    "words": [
+     "river",
+     "wend",
+     "barge"
+    ],
+    "lore": "The River Wend is slow and brown and kindly. Grill's barge has carried my pots down to the harbour for twenty-two years."
+   },
+   {
+    "id": "wheel",
+    "words": [
+     "wheel",
+     "spin",
+     "spinning",
+     "shape"
+    ],
+    "lore": "My wheel was a cartwheel once, from a hay wagon that lost it in a ditch. I put a stone on it and gave it a kick, and here we are."
+   },
+   {
+    "id": "glaze",
+    "words": [
+     "glaze",
+     "glazes",
+     "blue",
+     "shine"
+    ],
+    "lore": "My blue glaze is crushed cornflowers and a secret I found by accident. The green one is a mistake I've made on purpose ever since."
+   },
+   {
+    "id": "heron",
+    "words": [
+     "heron",
+     "herons",
+     "bird"
+    ],
+    "lore": "A grey heron stands by my door every morning like a customer who never buys. I call him Mister Pottle."
+   },
+   {
+    "id": "father",
+    "words": [
+     "father",
+     "dad",
+     "papa"
+    ],
+    "lore": "My father made pots for the castle kitchens, back when there was a castle. He taught me that a pot is mostly the empty part."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hullo.",
+     "reading": "greet"
+    },
+    {
+     "line": "How much are the mugs?",
+     "reading": "ask_price(mug, 1)"
+    },
+    {
+     "line": "Four of those, then.",
+     "reading": "buy(mug, 4)"
+    },
+    {
+     "line": "Thanks, take care.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Is that heron yours?",
+     "reading": "ask_about(heron)"
+    },
+    {
+     "line": "He looks ever so serious, doesn't he.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Is the river path safe after dark? I've a long walk home.",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Bye, Mister Pottle!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "What's the blue on that jug made from?",
+     "reading": "ask_about(glaze)"
+    },
+    {
+     "line": "And how much is the jug itself?",
+     "reading": "ask_price(jug, 1)"
+    },
+    {
+     "line": "Would you let it go for 3?",
+     "reading": "haggle(3)"
+    },
+    {
+     "line": "Fine, that's fair.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "I need something for my mum's birthday. Any ideas?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "I'll get that vase.",
+     "reading": "buy(vase, 1)"
+    },
+    {
+     "line": "Oh no, I've only got six gold.",
+     "reading": "purse(6)"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell spoons?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Why not? Seems like you'd be good at them.",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Fair. What have you got, then?",
+     "reading": "ask_wares"
+    }
+   ],
+   [
+    {
+     "line": "These bowls are all lopsided, you muddy old turnip.",
+     "reading": "insult"
+    },
+    {
+     "line": "Okay, they're a bit charming. What do you shape them on?",
+     "reading": "ask_about(wheel)"
+    }
+   ],
+   [
+    {
+     "line": "Oh dear, you look worn out. I hope you get some rest soon.",
+     "reading": "sympathy"
+    },
+    {
+     "line": "Tell me a bit about yourself, potter.",
+     "reading": "ask_self"
+    },
+    {
+     "line": "What do they call you round here?",
+     "reading": "ask_name"
+    }
+   ],
+   [
+    {
+     "line": "Did your dad make pots too?",
+     "reading": "ask_about(father)"
+    },
+    {
+     "line": "I'm a carpenter's daughter myself, so I know about family trades.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "Your work is lovely, honestly.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "How much for a couple of bowls?",
+     "reading": "ask_price(bowl, 2)"
+    },
+    {
+     "line": "Can I bring you the coins after the fair?",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "Then I'll pass, sorry.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Morning!",
+     "reading": "greet"
+    },
+    {
+     "line": "Where's all that clay come from?",
+     "reading": "ask_about(clay)"
+    },
+    {
+     "line": "Do you know the way to the troll bridge my uncle talks about?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Righto. Thanks anyway.",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Mags Verity",
+  "trade": "bookseller",
+  "about": "a bookseller who keeps The Leaning Shelf at the Harrowmere waystation on the Old Road; brisk, sharp-witted and secretly sentimental.",
+  "self": "Mags Verity, keeper of The Leaning Shelf. Third of my family to run it, and the first to read every book in the place. Twice.",
+  "opener": "Welcome to The Leaning Shelf. Browse all you like, just don't dog-ear anything.",
+  "farewell": "Read it slowly. Good books are like good soup.",
+  "goods": [
+   {
+    "id": "map",
+    "one": "map of the Old Road",
+    "many": "maps of the Old Road",
+    "price": 12,
+    "words": [
+     "map",
+     "maps",
+     "chart"
+    ]
+   },
+   {
+    "id": "almanac",
+    "one": "almanac",
+    "many": "almanacs",
+    "price": 6,
+    "words": [
+     "almanac",
+     "almanacs",
+     "calendar"
+    ]
+   },
+   {
+    "id": "storybook",
+    "one": "storybook",
+    "many": "storybooks",
+    "price": 8,
+    "words": [
+     "storybook",
+     "storybooks",
+     "book",
+     "books",
+     "stories"
+    ]
+   },
+   {
+    "id": "ink",
+    "one": "bottle of ink",
+    "many": "bottles of ink",
+    "price": 3,
+    "words": [
+     "ink",
+     "inkpot",
+     "bottle",
+     "bottles"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "shop",
+    "words": [
+     "shop",
+     "shelf",
+     "shelves",
+     "leaning"
+    ],
+    "lore": "The Leaning Shelf leans because the floor slopes toward the road. Every book creeps an inch west each year, so I shelve them backwards."
+   },
+   {
+    "id": "owl",
+    "words": [
+     "owl",
+     "owls",
+     "rafters"
+    ],
+    "lore": "An owl called Footnote lives in my rafters. He hoots once for a good book and twice when someone dog-ears a page."
+   },
+   {
+    "id": "road",
+    "words": [
+     "road",
+     "waystation",
+     "milestone",
+     "harrowmere"
+    ],
+    "lore": "Harrowmere waystation is the halfway mark on the Old Road. The milestone outside says twelve leagues either way, and yes, I've checked."
+   },
+   {
+    "id": "riddles",
+    "words": [
+     "riddle",
+     "riddles",
+     "puzzle",
+     "puzzles"
+    ],
+    "lore": "Every Friday I pin a riddle on the door, and whoever solves it first wins a bookmark. The blacksmith's girl has won nine weeks running."
+   },
+   {
+    "id": "poet",
+    "words": [
+     "poet",
+     "poem",
+     "poems",
+     "poetry",
+     "sonnets"
+    ],
+    "lore": "The poet Alder Fen once spent a winter in my back room and paid me in sonnets. I still have all thirty, and they're mostly about soup."
+   },
+   {
+    "id": "rain",
+    "words": [
+     "rain",
+     "weather",
+     "storm",
+     "storms"
+    ],
+    "lore": "When it rains, travellers pile in to wait it out. I've sold more books on wet afternoons than in all the sunny summers put together."
+   },
+   {
+    "id": "aunt",
+    "words": [
+     "aunt",
+     "family",
+     "founded",
+     "started"
+    ],
+    "lore": "My great-aunt Hester started the shop with a single trunk of books she won in a spelling bee when she was eleven."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hello, is this the bookshop?",
+     "reading": "greet"
+    },
+    {
+     "line": "What sort of things do you stock?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "How much for a map of the Old Road?",
+     "reading": "ask_price(map, 1)"
+    },
+    {
+     "line": "I'll take it.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Two almanacs please",
+     "reading": "buy(almanac, 2)"
+    },
+    {
+     "line": "Ta very much.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "What are you asking for your maps?",
+     "reading": "ask_price(map, 1)"
+    },
+    {
+     "line": "That's dear. Eight?",
+     "reading": "haggle(8)"
+    },
+    {
+     "line": "Ten? No, I'll manage without one.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Is that an owl up in the beams?",
+     "reading": "ask_about(owl)"
+    },
+    {
+     "line": "He's got good taste in books, I'll bet.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Bye now, Footnote!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "My niece is seven and mad about dragons. What would you get her?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "A storybook sounds perfect.",
+     "reading": "buy(storybook, 1)"
+    },
+    {
+     "line": "Would you take a promise? I'm a bit short till payday.",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "Do you sell candles?",
+     "reading": "ask_price(other, 1)"
+    },
+    {
+     "line": "Shame. What's the story with that leaning shelf?",
+     "reading": "ask_about(shop)"
+    },
+    {
+     "line": "And do you know anything about the giants of Greyfell?",
+     "reading": "ask_about(other)"
+    }
+   ],
+   [
+    {
+     "line": "Who wrote these poems on the wall?",
+     "reading": "ask_about(poet)"
+    },
+    {
+     "line": "Soup sonnets! You're a delight, you know.",
+     "reading": "praise"
+    },
+    {
+     "line": "Cheerio.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "What's this week's riddle?",
+     "reading": "ask_about(riddles)"
+    },
+    {
+     "line": "I'm hopeless at riddles, always have been.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "What's your name, by the way?",
+     "reading": "ask_name"
+    }
+   ],
+   [
+    {
+     "line": "Ugh, your books are dusty and dull, you old bookworm.",
+     "reading": "insult"
+    },
+    {
+     "line": "Fine, maybe not all of them. Who started this place, anyway?",
+     "reading": "ask_about(aunt)"
+    },
+    {
+     "line": "I'm walking on to Saltwick tonight. Is the road safe after dark?",
+     "reading": "ask_help"
+    }
+   ],
+   [
+    {
+     "line": "I've five gold in my pocket.",
+     "reading": "purse(5)"
+    },
+    {
+     "line": "How much is a bottle of ink?",
+     "reading": "ask_price(ink, 1)"
+    },
+    {
+     "line": "Then just the one, please.",
+     "reading": "buy(ink, 1)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hollis Gage",
+  "trade": "innkeeper",
+  "about": "an innkeeper who runs The Patient Ox on the Old Road by the millpond village of Brindlecombe; fretful and fussing, but warm-hearted to every guest.",
+  "self": "Hollis Gage, keeper of The Patient Ox. I've run this inn for nineteen years, and I've worried about the roof for every one of them.",
+  "opener": "Oh! A guest! Come in out of the wind, quickly now.",
+  "farewell": "Safe travels, and do come back, won't you?",
+  "goods": [
+   {
+    "id": "room",
+    "one": "night's lodging",
+    "many": "nights' lodging",
+    "price": 10,
+    "words": [
+     "room",
+     "rooms",
+     "bed",
+     "beds",
+     "night",
+     "nights",
+     "lodging"
+    ]
+   },
+   {
+    "id": "stew",
+    "one": "bowl of stew",
+    "many": "bowls of stew",
+    "price": 3,
+    "words": [
+     "stew",
+     "stews",
+     "bowl",
+     "bowls",
+     "supper"
+    ]
+   },
+   {
+    "id": "milk",
+    "one": "mug of spiced milk",
+    "many": "mugs of spiced milk",
+    "price": 2,
+    "words": [
+     "milk",
+     "mug",
+     "mugs",
+     "drink"
+    ]
+   },
+   {
+    "id": "breakfast",
+    "one": "breakfast",
+    "many": "breakfasts",
+    "price": 4,
+    "words": [
+     "breakfast",
+     "breakfasts"
+    ]
+   }
+  ],
+  "topics": [
+   {
+    "id": "inn",
+    "words": [
+     "inn",
+     "ox",
+     "sign",
+     "name"
+    ],
+    "lore": "The Patient Ox is named for Barnaby, a real ox who pulled the first beams here, then lay down in the yard for a nap that lasted all afternoon."
+   },
+   {
+    "id": "roof",
+    "words": [
+     "roof",
+     "leak",
+     "leaks",
+     "thatch",
+     "drip"
+    ],
+    "lore": "The roof leaks over room four whenever the wind comes from the east. I keep a copper pot there and call it the room's music."
+   },
+   {
+    "id": "cook",
+    "words": [
+     "cook",
+     "kitchen",
+     "food"
+    ],
+    "lore": "Our cook, Big Ada, makes her stew in a pot so large my two nephews could sit in it, not that I let them."
+   },
+   {
+    "id": "travellers",
+    "words": [
+     "traveller",
+     "travellers",
+     "guest",
+     "guests"
+    ],
+    "lore": "Last winter a juggler, three pilgrims and a goose-girl with eleven geese were all snowed in at once. The geese got the best room."
+   },
+   {
+    "id": "songs",
+    "words": [
+     "song",
+     "songs",
+     "music",
+     "singing"
+    ],
+    "lore": "On Saturday nights folk sing 'The Ox Who Wouldn't Hurry' till the rafters hum. It has twenty verses, and nobody remembers the last one."
+   },
+   {
+    "id": "pond",
+    "words": [
+     "pond",
+     "millpond",
+     "ducks",
+     "skating",
+     "brindlecombe"
+    ],
+    "lore": "Brindlecombe's millpond is just across the lane. In winter it freezes and the whole village skates, even old Granfer Pim with his walking stick."
+   },
+   {
+    "id": "cellar",
+    "words": [
+     "cellar",
+     "basement",
+     "apples"
+    ],
+    "lore": "The cellar stays cool even in high summer. I store apples down there, along with a cricket who has lived among them for three years."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Evening! I'd like a room for the night.",
+     "reading": "buy(room, 1)"
+    },
+    {
+     "line": "Ten gold, yes, that's fine.",
+     "reading": "accept"
+    },
+    {
+     "line": "Thanks, I'm worn right out.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "How much for a bowl of stew?",
+     "reading": "ask_price(stew, 1)"
+    },
+    {
+     "line": "And a mug of spiced milk too, please.",
+     "reading": "buy(milk, 1)"
+    },
+    {
+     "line": "Mmm, it smells wonderful in here.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "What's a breakfast cost?",
+     "reading": "ask_price(breakfast, 1)"
+    },
+    {
+     "line": "Four? Back home it's two.",
+     "reading": "haggle(2)"
+    },
+    {
+     "line": "Alright, three is fair. Deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Is your roof always dripping like that?",
+     "reading": "ask_about(roof)"
+    },
+    {
+     "line": "Oh dear, that must be such a bother for you.",
+     "reading": "sympathy"
+    },
+    {
+     "line": "What's down in the cellar, by the way?",
+     "reading": "ask_about(cellar)"
+    }
+   ],
+   [
+    {
+     "line": "We're riding up to the hill villages tomorrow. Anything dangerous along the way?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "What should we take with us for the trip?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Then two breakfasts for the morning, please.",
+     "reading": "buy(breakfast, 2)"
+    }
+   ],
+   [
+    {
+     "line": "Who does the cooking here?",
+     "reading": "ask_about(cook)"
+    },
+    {
+     "line": "Is that the millpond across the lane? Do people skate on it?",
+     "reading": "ask_about(pond)"
+    },
+    {
+     "line": "Night night!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "What's that song everyone's singing?",
+     "reading": "ask_about(songs)"
+    },
+    {
+     "line": "Do you know anything about the sea serpent of Saltwick?",
+     "reading": "ask_about(other)"
+    },
+    {
+     "line": "Oh well, goodnight then.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "This place is a draughty old barn.",
+     "reading": "insult"
+    },
+    {
+     "line": "Sorry. I'm just tired and grumpy after the road.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Could I stay tonight and pay you when my brother arrives?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "I'm a juggler, travelling to the summer fair at Saltwick.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "And who might I thank for this lovely fire? What's your name?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "How long have you been running this place?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "Quiet night tonight, isn't it?",
+     "reading": "small_talk"
+    }
+   ],
+   [
+    {
+     "line": "How much for a room?",
+     "reading": "ask_price(room, 1)"
+    },
+    {
+     "line": "I've only got 7 gold.",
+     "reading": "purse(7)"
+    },
+    {
+     "line": "Is there anything cheaper you could do for me?",
+     "reading": "haggle(none)"
+    },
+    {
+     "line": "No, I'd rather not sleep in the stable, thank you.",
+     "reading": "decline"
+    }
+   ]
+  ]
+ }
+]

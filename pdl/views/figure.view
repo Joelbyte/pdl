@@ -1,0 +1,88 @@
+% figure.view - figures as data, in the manner of Game & Watch: a view library
+% (:- use_view(figure).). pdl/figure.py draws the same facts in Python (pictures, tests).
+%
+% A figure is parts laid down in order on its grid (fig_grid(Name, N): N units a side, y down).
+% A part is fig_part(Name, Id, Order, Op), Op one of
+%   fill    a solid part, the canvas round it cleared first by a gap (so parts never touch)
+%   join    a solid part with no gap: one body with what is there (a limb on a torso)
+%   cut     a detail taken out of what is there: a white line, a hole
+%   behind  a part laid only where the canvas is empty, a gap from all that is there (hair
+%           behind a head, a cloak behind a body)
+% and has one shape:
+%   fig_limb(Name, Id, X1, Y1, X2, Y2, R1, R2, Bulge)  a tapered limb, radius R1 to R2, swelling
+%                                                      by Bulge at its middle (a muscle)
+%   fig_bend(Name, Id, X1, Y1, CX, CY, X2, Y2, R1, R2) a limb that curves: from X1, Y1 to X2, Y2,
+%                                                      drawn towards CX, CY (a quadratic Bezier),
+%                                                      radius R1 to R2 (a tail, a horn, a claw)
+%   fig_oval(Name, Id, X, Y, RX, RY)                   an ellipse (a dot: RX = RY)
+%   fig_pt(Name, Id, I, X, Y)                          an outline, its points in I's order: a
+%                                                      polygon; fig_round(Name, Id, K): rounded,
+%                                                      K passes of corner cutting; fig_line(Name,
+%                                                      Id, W): not closed, a line W units wide
+% fig_fine(Name, Id): drawn only on a fine screen (1.4 dots a unit or more). fig_gap(Name, G):
+% the gap, in units (else 0.8; never under one dot).
+%
+% A point shows a figure as it shows a picture of dots: glyph(Id, Name). The page renders it from
+% its segments (pdl/web/static/view.js, a shader): sharp, at the screen's own resolution, in a look -
+% style(Id, fig_look, L): glow (the default: the segments' light round them, flickering a little),
+% night (PLATO's colours, Game & Watch's glass: each segment's shadow darkening what lies behind -
+% the floor, its light), amber (dark segments, an amber backlight round the figure only), lcd (dark
+% segments on a grey-green panel: a screen of its own), or bloom (a picture, the page's bloom over
+% it). style(Id, fig_P, V) sets one thing of a look: fig_glow, fig_glow_r (grid units), fig_flicker,
+% fig_shadow, fig_ghost, fig_ink and fig_back (colours), fig_back_r (the backlight's reach round the
+% figure, grid units; 0: a square panel); and molten's fig_amb (the light on the figure's square,
+% a colour), fig_heat (the ground's: below 1 cools it, above heats it), fig_foe (1: a foe's crimson
+% metal) and beat (ms a beat, when no music sets it).
+% fig_ghost(Name, Other): Other's segments, faint and unlit behind Name's - as a Game & Watch shows
+% every pose it has. fig_dots(Name, D): as a picture of D x D plasma dots instead.
+:- dynamic fig_grid/2, fig_part/4, fig_limb/9, fig_bend/10, fig_oval/6, fig_pt/5, fig_round/3, fig_line/3, fig_fine/2, fig_gap/2,
+           fig_dots/2, fig_ghost/2.
+
+% fig_like(New, Old): New is drawn as Old is (and may say more: fig_dots(New, 64) - Old on a screen
+% of dots; a part of its own, a later fig_part(New, ...)); fig_drop(New, Id): but without Old's
+% part Id (a hand that now holds something else, a shield put away).
+:- dynamic fig_like/2, fig_drop/2, fig_seq/4.
+% fig_seq(Seq, Step, Pose, Ms): a few poses played in turn, as a Game & Watch plays a move: a point
+% showing figure G, given style(Id, fig_play, Seq) and a new style(Id, fig_play_at, T) (a turn, say),
+% shows G_Pose (a figure of that name) for Ms at each Step in order, then G again - each switch the
+% LCD's quick fade. fig_ghost(G, G_Pose) for each pose: the unlit poses there, faint, as on the glass.
+%
+% A thing that lives loops instead, round and round while it shows: style(Id, fig_loop, Seq), each
+% point at a phase of its own (a row of torches does not pulse as one); the pose rest is G itself, f1
+% and f2 its frames, G_f1 and G_f2 (often fig_like G, a few parts dropped and drawn anew). The loops
+% every page has:
+%   flicker    140 / 120 / 130 ms  a flame: a torch, an ember
+%   spin       170 ms a frame      a vortex turning; spin_fast, 80 ms a frame: turning hard
+%   life       420 / 380 / 400 ms  slow life: a fish swimming, water rippling, lava bubbling
+fig_seq(flicker, 1, rest, 140).  fig_seq(flicker, 2, f1, 120).  fig_seq(flicker, 3, f2, 130).
+fig_seq(spin, 1, rest, 170).  fig_seq(spin, 2, f1, 170).  fig_seq(spin, 3, f2, 170).
+fig_seq(spin_fast, 1, rest, 80).  fig_seq(spin_fast, 2, f1, 80).  fig_seq(spin_fast, 3, f2, 80).
+fig_seq(life, 1, rest, 420).  fig_seq(life, 2, f1, 380).  fig_seq(life, 3, f2, 400).
+fig_grid(N, G) :- fig_like(N, F), fig_grid(F, G).
+fig_gap(N, G) :- fig_like(N, F), fig_gap(F, G).
+fig_part(N, I, O, Op) :- fig_like(N, F), fig_part(F, I, O, Op), \+ fig_drop(N, I).
+fig_limb(N, I, X1, Y1, X2, Y2, R1, R2, B) :- fig_like(N, F), fig_limb(F, I, X1, Y1, X2, Y2, R1, R2, B).
+fig_oval(N, I, X, Y, RX, RY) :- fig_like(N, F), fig_oval(F, I, X, Y, RX, RY).
+fig_bend(N, I, X1, Y1, CX, CY, X2, Y2, R1, R2) :- fig_like(N, F), fig_bend(F, I, X1, Y1, CX, CY, X2, Y2, R1, R2).
+fig_pt(N, I, J, X, Y) :- fig_like(N, F), fig_pt(F, I, J, X, Y).
+fig_round(N, I, K) :- fig_like(N, F), fig_round(F, I, K).
+fig_line(N, I, W) :- fig_like(N, F), fig_line(F, I, W).
+fig_fine(N, I) :- fig_like(N, F), fig_fine(F, I).
+
+% fig_moved(New, Old, DX, DY, SX, SY): New is Old moved and stretched, whole - every point x, y of it at
+% x * SX + DX, y * SY + DY, each radius by (SX + SY) / 2 (a figure lifted in a leap, squashed in a
+% crouch, with all it holds); fig_drop(New, Id) leaves a part out, as with fig_like.
+:- dynamic fig_moved/6.
+fig_grid(N, G) :- fig_moved(N, F, _, _, _, _), fig_grid(F, G).
+fig_part(N, I, O, Op) :- fig_moved(N, F, _, _, _, _), fig_part(F, I, O, Op), \+ fig_drop(N, I).
+fig_limb(N, I, A1, B1, A2, B2, Q1, Q2, Bu) :- fig_moved(N, F, DX, DY, SX, SY), fig_limb(F, I, X1, Y1, X2, Y2, R1, R2, B),
+    A1 is X1 * SX + DX, B1 is Y1 * SY + DY, A2 is X2 * SX + DX, B2 is Y2 * SY + DY, K is (SX + SY) / 2, Q1 is R1 * K, Q2 is R2 * K, Bu is B * K.
+fig_oval(N, I, A, B, RA, RB) :- fig_moved(N, F, DX, DY, SX, SY), fig_oval(F, I, X, Y, RX, RY),
+    A is X * SX + DX, B is Y * SY + DY, RA is RX * SX, RB is RY * SY.
+fig_bend(N, I, A1, B1, AC, BC, A2, B2, Q1, Q2) :- fig_moved(N, F, DX, DY, SX, SY), fig_bend(F, I, X1, Y1, CX, CY, X2, Y2, R1, R2),
+    A1 is X1 * SX + DX, B1 is Y1 * SY + DY, AC is CX * SX + DX, BC is CY * SY + DY, A2 is X2 * SX + DX, B2 is Y2 * SY + DY,
+    K is (SX + SY) / 2, Q1 is R1 * K, Q2 is R2 * K.
+fig_pt(N, I, J, A, B) :- fig_moved(N, F, DX, DY, SX, SY), fig_pt(F, I, J, X, Y), A is X * SX + DX, B is Y * SY + DY.
+fig_round(N, I, K) :- fig_moved(N, F, _, _, _, _), fig_round(F, I, K).
+fig_line(N, I, W) :- fig_moved(N, F, _, _, SX, SY), fig_line(F, I, W0), W is W0 * (SX + SY) / 2.
+fig_fine(N, I) :- fig_moved(N, F, _, _, _, _), fig_fine(F, I).

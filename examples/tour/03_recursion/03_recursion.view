@@ -1,0 +1,160 @@
+% 03_recursion.view - the page of 03_recursion.lp, as rules: the graph of edge/2 with the
+% transitive closure path/2 computed by the program, and the family tree of up/2 with its
+% same-generation pairs sg/2. Click a node: it lights everything it reaches (path/2) and the
+% edges that lead there; the round slider replays the fixpoint - after round k, the paths of
+% at most k edges are known (semi-naive iteration finds each path in the round of its length).
+% Click a person in the family: everyone of the same generation (sg/2) lights up.
+% (edge/2 is the program's own: the scene draws its facts as they are.)
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: the graph's
+% names outside its ring, clear of every chord; the family as plain brackets, names beside marks.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('03_recursion.lp').
+
+% ================================================================ the state
+:- state sel/1.        % the node clicked
+:- state who/1.        % the person clicked
+round(99).             % the round replayed (99: the fixpoint, every round)
+
+add sel(X) :- clicked(node, X), node(X).
+del sel(_) :- clicked(node, _).
+add who(X) :- clicked(node, p(X)).
+del who(_) :- clicked(node, _).
+add round(K) :- slid(rounds, round, K0), last_round(M), K0 < M, K = K0.
+add round(99) :- slid(rounds, round, K0), last_round(M), K0 >= M.
+del round(_) :- slid(rounds, round, _).
+add round(99) :- clicked(rounds, all).
+del round(_) :- clicked(rounds, all).
+add round(1) :- clicked(rounds, first).
+del round(_) :- clicked(rounds, first).
+add round(K) :- clicked(rounds, next), round(K0), K0 < 99, last_round(M), K0 + 1 < M, K is K0 + 1.
+add round(99) :- clicked(rounds, next), round(K0), last_round(M), K0 + 1 >= M.
+del round(_) :- clicked(rounds, next).
+key(arrowright). key(arrowleft).
+add round(K) :- pressed(arrowright), round(K0), K0 < 99, last_round(M), K0 + 1 < M, K is K0 + 1.
+add round(99) :- pressed(arrowright), round(K0), last_round(M), K0 + 1 >= M.
+del round(_) :- pressed(arrowright).
+add round(K) :- pressed(arrowleft), round(K0), K0 > 1, K0 < 99, K is K0 - 1.
+add round(M1) :- pressed(arrowleft), round(99), last_round(M), M1 is M - 1.
+del round(_) :- pressed(arrowleft), round(K0), K0 > 1.
+
+% ================================================================ the rounds of the fixpoint
+% hops(X, Y, K): the fewest edges from X to Y - the round in which path(X, Y) first appears
+:- table hops(_, _, min).
+hops(X, Y, 1) :- edge(X, Y).
+hops(X, Z, K) :- hops(X, Y, K0), edge(Y, Z), K is K0 + 1.
+:- table last_round(max).
+last_round(K) :- hops(_, _, K0), K is K0 + 1.   % (the round that finds nothing new)
+known(X, Y) :- hops(X, Y, K), round(R), K =< R.
+:- table known_count(sum).
+known_count(N) :- known(_, _), N = 1.
+
+% ================================================================ the graph: on a circle
+:- table nodes(sum).
+nodes(N) :- node(_), N = 1.
+rank(X, I) :- node(X), aggregate_all(count, (node(Y), Y @< X), I).
+region(graph, -1.6, -1.4, 1.6, 1.4).
+region_order(graph, 0).
+node(graph, X, PX, PY) :- rank(X, I), nodes(N), A is 2 * pi * I / N - pi / 2, PX is cos(A), PY is sin(A).
+% the names outside the ring, clear of every chord: to the side a point is on
+ring(X, A) :- rank(X, I), nodes(N), A is 2 * pi * I / N - pi / 2.
+side(X, start) :- ring(X, A), cos(A) > 0.3.
+side(X, end) :- ring(X, A), cos(A) < -0.3.
+side(X, middle) :- ring(X, A), abs(cos(A)) =< 0.3.
+text(graph, name(X), TX, TY, X) :- ring(X, A), side(X, S), S \== middle, TX is 1.17 * cos(A), TY is 1.17 * sin(A).
+text(graph, name(X), TX, TY, X) :- ring(X, A), side(X, middle), TX is cos(A), TY is 1.24 * sin(A).
+style(name(X), anchor, S) :- side(X, S).
+style(name(X), size, 17) :- node(X).
+style(name(X), tone, hot) :- sel(X).
+style(name(X), tone, dim) :- dim(X).
+style(name(X), tone, hi) :- node(X), \+ sel(X), \+ dim(X).
+size(X, 1.3) :- node(X).
+halo(X) :- on_cycle(X).
+cursor(X) :- sel(X).
+reaches(Y) :- sel(X), known(X, Y).
+fill(Y) :- reaches(Y).
+dim(Y) :- sel(X), node(Y), \+ known(X, Y), Y \== X.
+pulse(Y) :- sel(X), round(R), hops(X, Y, R).
+edge_style(A, B, arrow) :- edge(A, B).
+from_sel(A) :- sel(A).
+from_sel(A) :- reaches(A).
+edge_style(A, B, lit) :- edge(A, B), from_sel(A).
+% before a node is chosen: the round's new paths, as dotted chords
+line(graph, fresh, X1, Y1, X2, Y2) :- \+ sel(_), round(R), R < 99, hops(A, B, R), R > 1, A \== B,
+    node(graph, A, X1, Y1), node(graph, B, X2, Y2).
+style(fresh, tone, hi).  style(fresh, dash, [0.04, 0.04]).  style(fresh, width, 1).
+arrow(fresh).
+
+% ================================================================ the family: same generation
+% Generations in rows, each leaf a column of its own in the order of a depth-first walk (by the path
+% of names from the root), a parent over the middle of its leaves; each up/2 fact a bracket (up from
+% the child, along a bar, up to the parent), each name to the right of its mark, where no line runs.
+depth(X, 0) :- up(_, X), \+ up(X, _).
+depth(X, D) :- up(X, P), depth(P, D0), D is D0 + 1.
+fam(X) :- depth(X, _).
+path_of(X, T) :- depth(X, 0), atom_string(X, T).
+path_of(X, T) :- up(X, P), path_of(P, T0), atomics_to_string([T0, "/", X], T).
+leaf(X) :- fam(X), \+ up(_, X).
+leaf_slot(X, I) :- leaf(X), path_of(X, T), aggregate_all(count, (leaf(Y), path_of(Y, U), U @< T), I).
+below(X, Y) :- up(Y, X).
+below(X, Z) :- below(X, Y), up(Z, Y).
+:- table lo_leaf(_, min), hi_leaf(_, max), widest(max), deepest(max).
+lo_leaf(X, I) :- leaf_slot(X, I).
+lo_leaf(X, I) :- below(X, Y), leaf_slot(Y, I).
+hi_leaf(X, I) :- leaf_slot(X, I).
+hi_leaf(X, I) :- below(X, Y), leaf_slot(Y, I).
+at(X, PX, PY) :- depth(X, D), lo_leaf(X, A), hi_leaf(X, B), PX is A + B, PY is 2 * D.
+widest(X) :- at(_, X, _).
+deepest(Y) :- at(_, _, Y).
+region(family, -0.6, -0.8, X1, Y1) :- widest(W), deepest(D), X1 is W + 1.6, Y1 is D + 0.8.
+region_order(family, 1).
+region_scale(family, 0.75).
+node(family, p(X), PX, PY) :- at(X, PX, PY).
+text(family, pname(X), PX, PY, X) :- at(X, X0, PY), PX is X0 + 0.35.
+style(pname(X), size, 22) :- fam(X).
+style(pname(X), tone, hot) :- who(X).
+style(pname(X), tone, dim) :- dim(p(X)).
+style(pname(X), tone, hi) :- fam(X), \+ who(X), \+ dim(p(X)).
+bracket(C, P, X0, Y0, X0, Y1) :- up(C, P), at(P, X0, Y0), Y1 is Y0 + 1.
+bracket(C, P, X0, Y1, X1, Y1) :- up(C, P), at(P, X0, Y0), at(C, X1, _), Y1 is Y0 + 1, X0 =\= X1.
+bracket(C, P, X1, Y1, X1, Y2) :- up(C, P), at(P, _, Y0), at(C, X1, Y2), Y1 is Y0 + 1.
+line(family, kin, X0, Y0, X1, Y1) :- bracket(_, _, X0, Y0, X1, Y1).
+style(kin, tone, mid).  style(kin, width, 1).
+cursor(p(X)) :- who(X).
+fill(p(Y)) :- who(X), sg(X, Y).
+dim(p(Y)) :- who(X), fam(Y), \+ sg(X, Y).
+
+% ================================================================ the panels
+title("Recursion").
+subtitle("path/2, the transitive closure of edge/2, by semi-naive iteration to a fixpoint; sg/2, the same generation.").
+status("click a node: what it reaches · slide the rounds: the fixpoint as it grows · click a person: their generation").
+status_note(T) :- round(99), known_count(N), last_round(M), atomics_to_string(["the fixpoint: ", N, " path facts, found in ", M, " rounds (the last finds nothing new)"], T).
+status_note(T) :- round(R), R < 99, known_count(N), atomics_to_string(["after round ", R, ": ", N, " path facts"], T).
+
+panel(rounds, "", 1).  bar(rounds).
+span(rounds, 1, 0, key, "round").
+range(rounds, 1, 1, round, 1, M, R) :- last_round(M), round(R0), R is min(R0, M).
+button(rounds, 1, 2, first, "First").
+button(rounds, 1, 3, next, "Next").  button_note(rounds, next, "→").
+button(rounds, 1, 4, all, "Fixpoint").
+on(rounds, all) :- round(99).
+span(rounds, 2, 1, note, T) :- status_note(T).
+
+panel(about, "Reach", 2).
+span(about, 1, 1, note, "click a node of the graph") :- \+ sel(_).
+span(about, 1, 1, big, X) :- sel(X).
+span(about, 2, 1, key, "path(X, Y) for Y in") :- sel(_).
+span(about, 2, 2, strong, L) :- sel(X), findall(Y, known(X, Y), L), L \== [].
+span(about, 2, 2, note, "nothing") :- sel(X), \+ known(X, _).
+span(about, 3, 1, key, "reached from") :- sel(_).
+span(about, 3, 2, plain, L) :- sel(X), findall(Y, known(Y, X), L), L \== [].
+span(about, 3, 2, note, "nothing") :- sel(X), \+ known(_, X).
+span(about, 4, 1, hot, "on a cycle: path(X, X)") :- sel(X), on_cycle(X).
+span(about, 5, 1, key, "rounds") :- sel(_).
+span(about, 5, 2, plain, T) :- sel(X), findall(S, (hops(X, Y, K), atomics_to_string([Y, " in ", K], S)), L),
+    atomic_list_concat(L, " · ", T).
+span(about, 6, 1, note, "a halo: on a cycle (on_cycle/1)").
+
+panel(gen, "Same generation", 3).
+span(gen, 1, 1, note, "click a person in the family tree") :- \+ who(_).
+span(gen, 1, 1, strong, T) :- who(X), findall(Y, sg(X, Y), L), atomic_list_concat(L, ", ", J), atomics_to_string(["sg(", X, ", Y): ", J], T).

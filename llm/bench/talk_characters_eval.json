@@ -1,0 +1,469 @@
+[
+  {
+    "name": "Juniper",
+    "trade": "jeweller",
+    "about": "a jeweller who sets stones in silver in a tidy little shop on Lantern Lane; neat, patient and quietly proud of her work.",
+    "self": "Juniper, the jeweller of Lantern Lane. I set stones in silver, and I have never lost a single one down the floorboards.",
+    "opener": "Welcome, come in out of the damp.",
+    "farewell": "Wear it well, and keep it dry.",
+    "goods": [
+      {"id": "ring", "one": "silver ring", "many": "silver rings", "price": 20, "words": ["ring", "rings"]},
+      {"id": "brooch", "one": "brooch", "many": "brooches", "price": 14, "words": ["brooch", "brooches"]}
+    ],
+    "topics": [
+      {"id": "stones", "words": ["stones", "gems", "stone"], "lore": "Blue stones come from the mountain streams, if you are patient."},
+      {"id": "silver", "words": ["silver"], "lore": "Silver tarnishes in damp air, so I keep a fire going."},
+      {"id": "shop", "words": ["shop", "store", "lane"], "lore": "My grandmother opened this shop on Lantern Lane forty years ago, and her little brass scales still sit on the counter."},
+      {"id": "teacher", "words": ["teacher", "master", "apprentice", "taught", "trade"], "lore": "I learned under old Master Hollin, who could set a stone with his eyes shut. I was his apprentice for seven years."},
+      {"id": "cat", "words": ["cat", "kitten"], "lore": "My cat Pebble sleeps in the window and guards the tray of buttons. She has never stolen a ring, only the odd ribbon."},
+      {"id": "fair", "words": ["fair", "festival", "market"], "lore": "Every autumn I take a stall at the Harvest Fair in Millbrook. Last year I sold out of brooches by noon."}
+    ],
+    "conversations": [
+      [
+        {"line": "Good morning!", "reading": "greet"},
+        {"line": "What do you sell here?", "reading": "ask_wares"},
+        {"line": "How much is a silver ring?", "reading": "ask_price(ring, 1)"},
+        {"line": "Lovely, I'll have one please.", "reading": "buy(ring, 1)"}
+      ],
+      [
+        {"line": "hi there", "reading": "greet"},
+        {"line": "how much for a couple of brooches", "reading": "ask_price(brooch, 2)"},
+        {"line": "28?? would you do 22", "reading": "haggle(22)"},
+        {"line": "fine, deal", "reading": "accept"}
+      ],
+      [
+        {"line": "Where do your stones come from, if you don't mind my asking?", "reading": "ask_about(stones)"},
+        {"line": "And how do you keep the silver so bright?", "reading": "ask_about(silver)"},
+        {"line": "Fascinating. Thank you.", "reading": "thanks"}
+      ],
+      [
+        {"line": "I've got 15 gold to spend.", "reading": "purse(15)"},
+        {"line": "What would you recommend for my mum?", "reading": "ask_advice"},
+        {"line": "The brooch, then. Wrap it up for me?", "reading": "buy(brooch, 1)"}
+      ],
+      [
+        {"line": "Could I take a ring today and pay you next week?", "reading": "ask_credit"},
+        {"line": "Oh. How much is a brooch, then?", "reading": "ask_price(brooch, 1)"},
+        {"line": "No, I'll leave it for now, thanks.", "reading": "decline"}
+      ],
+      [
+        {"line": "Do you sell crowns? Proper ones, with jewels?", "reading": "ask_price(other, 1)"},
+        {"line": "What's your name, by the way?", "reading": "ask_name"},
+        {"line": "Cheers, bye!", "reading": "bye"}
+      ],
+      [
+        {"line": "Your work is beautiful, truly.", "reading": "praise"},
+        {"line": "Who taught you the trade?", "reading": "ask_about(teacher)"},
+        {"line": "Tell me a little about yourself.", "reading": "ask_self"}
+      ],
+      [
+        {"line": "These rings are overpriced trinkets, you silly goose.", "reading": "insult"},
+        {"line": "Fine. How much for three rings?", "reading": "ask_price(ring, 3)"},
+        {"line": "Forget it.", "reading": "decline"}
+      ],
+      [
+        {"line": "Grey old day out there, isn't it?", "reading": "small_talk"},
+        {"line": "Is that your cat asleep in the window?", "reading": "ask_about(cat)"},
+        {"line": "Do you ever go to the harvest fair?", "reading": "ask_about(fair)"},
+        {"line": "Bye now!", "reading": "bye"}
+      ],
+      [
+        {"line": "I'm a travelling minstrel from the coast.", "reading": "tell_self"},
+        {"line": "Do you know anything about dragons?", "reading": "ask_about(other)"},
+        {"line": "Pity. Farewell then!", "reading": "bye"}
+      ],
+      [
+        {"line": "I need two rings for a wedding.", "reading": "buy(ring, 2)"},
+        {"line": "Oof. My purse is feeling light, any chance of a better price?", "reading": "haggle(none)"},
+        {"line": "Yes, that works, thank you.", "reading": "accept"}
+      ],
+      [
+        {"line": "How long has your shop been here?", "reading": "ask_about(shop)"},
+        {"line": "Why does that brooch look blue in one light and green in another?", "reading": "ask_why"},
+        {"line": "Oh, I'm sorry, that sounds like a lot of work.", "reading": "sympathy"},
+        {"line": "Im feeling a bit tired today honestly.", "reading": "feeling"}
+      ]
+    ]
+  },
+  {
+    "name": "Edric",
+    "trade": "beekeeper",
+    "about": "a beekeeper who keeps bees on a sunny hill above Applemere; slow-spoken, gentle and fond of his hives.",
+    "self": "Edric, the beekeeper of Applemere. I keep bees on a sunny hill, twelve hives of them, and I talk to every one.",
+    "opener": "Hello, hello! Mind the bees, they are friendly.",
+    "farewell": "Sweet days to you.",
+    "goods": [
+      {"id": "honey", "one": "jar of honey", "many": "jars of honey", "price": 4, "words": ["honey", "jar", "jars"]},
+      {"id": "comb", "one": "piece of honeycomb", "many": "pieces of honeycomb", "price": 3, "words": ["comb", "honeycomb", "piece", "pieces"]}
+    ],
+    "topics": [
+      {"id": "bees", "words": ["bees", "bee", "hive", "hives", "swarm", "sting"], "lore": "My bees know me; they only grumble a little when I visit."},
+      {"id": "meadow", "words": ["meadow", "clover", "field", "flowers"], "lore": "The meadow turns purple with clover in June."},
+      {"id": "hill", "words": ["hill", "sunny", "slope"], "lore": "Bramble Hill catches the sun from dawn till dusk, which is why my bees wake earlier than anyone in Applemere."},
+      {"id": "winter", "words": ["winter", "cold", "snow"], "lore": "In winter the bees huddle together to keep warm, and I wrap each hive in straw. One hard winter I lost a hive, and I still miss its hum."},
+      {"id": "dog", "words": ["dog", "puppy", "hound"], "lore": "My old dog Barley sleeps beside the hives. The bees decided long ago that he is part of the furniture."},
+      {"id": "wax", "words": ["wax", "candles", "beeswax"], "lore": "My sister Mabel turns the leftover wax into candles that smell of summer. She sells them at the Thursday market."}
+    ],
+    "conversations": [
+      [
+        {"line": "Hello, beekeeper!", "reading": "greet"},
+        {"line": "What have you got for sale today?", "reading": "ask_wares"},
+        {"line": "Three jars of honey, please.", "reading": "buy(honey, 3)"},
+        {"line": "Here you are. Thanks!", "reading": "thanks"}
+      ],
+      [
+        {"line": "How much is a piece of honeycomb?", "reading": "ask_price(comb, 1)"},
+        {"line": "And for five pieces?", "reading": "ask_price(comb, 5)"},
+        {"line": "Would you take 12 for the five?", "reading": "haggle(12)"},
+        {"line": "Lovely, deal.", "reading": "accept"}
+      ],
+      [
+        {"line": "Do your bees ever sting you?", "reading": "ask_about(bees)"},
+        {"line": "What grows down in that meadow?", "reading": "ask_about(meadow)"},
+        {"line": "Sounds lovely. Goodbye!", "reading": "bye"}
+      ],
+      [
+        {"line": "I've only got 6 gold on me.", "reading": "purse(6)"},
+        {"line": "What should I get with that?", "reading": "ask_advice"},
+        {"line": "I'll take the jar then.", "reading": "buy(honey, 1)"}
+      ],
+      [
+        {"line": "Could I owe you for a jar till market day?", "reading": "ask_credit"},
+        {"line": "Alright, how much is one jar, then?", "reading": "ask_price(honey, 1)"},
+        {"line": "Yes please, I'll have it.", "reading": "accept"}
+      ],
+      [
+        {"line": "Do you sell candles?", "reading": "ask_price(other, 1)"},
+        {"line": "What happens to the bees in winter?", "reading": "ask_about(winter)"},
+        {"line": "Oh, I'm sorry about the hive you lost.", "reading": "sympathy"},
+        {"line": "Thank you kindly for telling me.", "reading": "thanks"}
+      ],
+      [
+        {"line": "Your honey is the best in the whole land!", "reading": "praise"},
+        {"line": "What's your name, sir?", "reading": "ask_name"},
+        {"line": "How did you come to be a beekeeper?", "reading": "ask_self"}
+      ],
+      [
+        {"line": "Ugh, this honey tastes like old boots.", "reading": "insult"},
+        {"line": "Well, how much for a pair of jars anyway?", "reading": "ask_price(honey, 2)"},
+        {"line": "Nah, not today.", "reading": "decline"}
+      ],
+      [
+        {"line": "Is that your dog sleeping by the hives?", "reading": "ask_about(dog)"},
+        {"line": "Why are your bees so calm around him?", "reading": "ask_why"},
+        {"line": "Bye then!", "reading": "bye"}
+      ],
+      [
+        {"line": "I'm a farmer from down the valley, my apple trees could use some bees.", "reading": "tell_self"},
+        {"line": "Do you know anything about the old castle on the ridge?", "reading": "ask_about(other)"},
+        {"line": "Thanks anyway.", "reading": "thanks"}
+      ],
+      [
+        {"line": "Four jars of honey please.", "reading": "buy(honey, 4)"},
+        {"line": "That's a lot for honey, isn't it?", "reading": "haggle(none)"},
+        {"line": "Yes, 14 is fair.", "reading": "accept"}
+      ],
+      [
+        {"line": "Nice and sunny up here, isn't it?", "reading": "small_talk"},
+        {"line": "I'm so happy today, the sun always cheers me up.", "reading": "feeling"},
+        {"line": "Who makes candles from your wax?", "reading": "ask_about(wax)"},
+        {"line": "Let me see what's left in my purse...", "reading": "purse(none)"}
+      ]
+    ]
+  },
+  {
+    "name": "Saffi",
+    "trade": "outfitter",
+    "about": "an outfitter who sells gear to travellers at the town gate of Fernwick; brisk, practical and full of trail tips.",
+    "self": "Saffi, the outfitter at Fernwick gate. I sell rope, tents and torches, and I have walked every trail out of this town at least twice.",
+    "opener": "Heading out? You've come to the right stall.",
+    "farewell": "Safe travels, and sing for the bears.",
+    "goods": [
+      {"id": "rope", "one": "coil of rope", "many": "coils of rope", "price": 3, "words": ["rope", "ropes", "coil"]},
+      {"id": "tent", "one": "tent", "many": "tents", "price": 18, "words": ["tent", "tents"]},
+      {"id": "torch", "one": "torch", "many": "torches", "price": 1, "words": ["torch", "torches"]}
+    ],
+    "topics": [
+      {"id": "trails", "words": ["trails", "trail", "path", "paths", "road", "roads"], "lore": "The north trail is shorter, but the south trail has the better views."},
+      {"id": "bears", "words": ["bears", "bear"], "lore": "The bears here are shy; sing as you walk and they keep away."},
+      {"id": "weather", "words": ["weather", "rain", "storm", "fog"], "lore": "If the fog sits on Grey Peak in the morning, it will rain by supper. It has been right nine times out of ten."},
+      {"id": "gate", "words": ["gate", "wall", "town"], "lore": "My stall has stood by Fernwick gate for eleven years. The gatekeeper, old Tobin, brings me a hot pie every Friday."},
+      {"id": "river", "words": ["river", "ford", "bridge"], "lore": "The Silverrun ford is knee-deep in summer, but in spring you should walk the extra mile to the stone bridge."},
+      {"id": "inn", "words": ["inn", "lodging", "bed", "tavern"], "lore": "The Sleepy Otter, two days up the south trail, has the softest beds and the best barley soup in the hills."}
+    ],
+    "conversations": [
+      [
+        {"line": "Hey! What do you sell?", "reading": "ask_wares"},
+        {"line": "How much is a tent?", "reading": "ask_price(tent, 1)"},
+        {"line": "Okay, I'll take it.", "reading": "accept"}
+      ],
+      [
+        {"line": "I need a few torches.", "reading": "buy(torch, 3)"},
+        {"line": "And a coil of rope as well.", "reading": "buy(rope, 1)"},
+        {"line": "Thanks, that's everything.", "reading": "thanks"}
+      ],
+      [
+        {"line": "Which trail would you take, north or south?", "reading": "ask_about(trails)"},
+        {"line": "Are there bears up there?", "reading": "ask_about(bears)"},
+        {"line": "So what should I buy before I go?", "reading": "ask_advice"}
+      ],
+      [
+        {"line": "Can I pay you when I come back down the mountain?", "reading": "ask_credit"},
+        {"line": "Then just the one torch, please.", "reading": "buy(torch, 1)"},
+        {"line": "Cheers.", "reading": "thanks"}
+      ],
+      [
+        {"line": "Good afternoon.", "reading": "greet"},
+        {"line": "What would a tent cost me?", "reading": "ask_price(tent, 1)"},
+        {"line": "How about 14?", "reading": "haggle(14)"},
+        {"line": "15 then. Agreed.", "reading": "accept"}
+      ],
+      [
+        {"line": "Do you sell maps?", "reading": "ask_price(other, 1)"},
+        {"line": "I'm heading through the high pass tomorrow, anything I should watch out for?", "reading": "ask_help"},
+        {"line": "Thanks, goodbye.", "reading": "bye"}
+      ],
+      [
+        {"line": "What's your name, friend?", "reading": "ask_name"},
+        {"line": "Have you been by the gate long?", "reading": "ask_about(gate)"},
+        {"line": "Nice talking, see you around!", "reading": "bye"}
+      ],
+      [
+        {"line": "You're a swindler, these ropes look frayed.", "reading": "insult"},
+        {"line": "Whatever. Two coils, how much?", "reading": "ask_price(rope, 2)"},
+        {"line": "No thanks.", "reading": "decline"}
+      ],
+      [
+        {"line": "Looks like rain later.", "reading": "small_talk"},
+        {"line": "Will the weather hold for a crossing tomorrow?", "reading": "ask_about(weather)"},
+        {"line": "Is the river ford safe this time of year?", "reading": "ask_about(river)"}
+      ],
+      [
+        {"line": "I've got 20 gold, not a coin more.", "reading": "purse(20)"},
+        {"line": "I'll get a tent then.", "reading": "buy(tent, 1)"},
+        {"line": "Any discount for a poor traveller?", "reading": "haggle(none)"},
+        {"line": "Alright, I'll pay the 18.", "reading": "accept"}
+      ],
+      [
+        {"line": "I'm a pilgrim walking all the way to the sea.", "reading": "tell_self"},
+        {"line": "Where's a good inn along the way?", "reading": "ask_about(inn)"},
+        {"line": "Do you know anything about wizards?", "reading": "ask_about(other)"}
+      ],
+      [
+        {"line": "Your gear is top quality, everyone says so.", "reading": "praise"},
+        {"line": "Why is the north way shorter?", "reading": "ask_why"},
+        {"line": "Tell me about yourself, Saffi.", "reading": "ask_self"},
+        {"line": "I'm a bit nervous about this trip, to be honest.", "reading": "feeling"}
+      ]
+    ]
+  },
+  {
+    "name": "Brannoc Ashby",
+    "trade": "shopkeeper",
+    "about": "a one-eyed former vault-delver who keeps a shop beside the first room of the vaults below the keep; dry, wry, and fair to the polite.",
+    "self": "Brannoc Ashby. I delved these vaults for twenty years and left one eye down there. Now I sell potions and blades to those foolish enough to follow.",
+    "opener": "Another delver. Come in, wipe your boots.",
+    "farewell": "Mind the stairs. They have opinions.",
+    "goods": [
+      {"id": "potion", "one": "healing potion", "many": "healing potions", "price": 15, "words": ["potion", "potions", "bottle"]},
+      {"id": "blade", "one": "finer blade", "many": "finer blades", "price": 60, "words": ["blade", "blades", "sword"]}
+    ],
+    "topics": [
+      {"id": "afterward", "words": ["afterward", "afterwards", "later"], "lore": ""},
+      {"id": "age", "words": ["age", "old", "years"], "lore": ""},
+      {"id": "ale", "words": ["ale", "beer", "drink"], "lore": ""},
+      {"id": "barbarians", "words": ["barbarians", "barbarian"], "lore": ""},
+      {"id": "blade", "words": ["blade", "sword", "weapon"], "lore": ""},
+      {"id": "books", "words": ["books", "book", "reading", "read"], "lore": ""},
+      {"id": "brother", "words": ["brother"], "lore": ""},
+      {"id": "building", "words": ["building", "built", "walls"], "lore": ""},
+      {"id": "cat", "words": ["cat", "kitten"], "lore": ""},
+      {"id": "childhood", "words": ["childhood", "boy", "young", "growing"], "lore": ""},
+      {"id": "children", "words": ["children", "kids", "child"], "lore": ""},
+      {"id": "company", "words": ["company", "party", "companions", "friends"], "lore": ""},
+      {"id": "corwin_person", "words": ["corwin"], "lore": ""},
+      {"id": "customers", "words": ["customers", "customer", "visitors"], "lore": ""},
+      {"id": "danger", "words": ["danger", "dangerous", "safe"], "lore": ""},
+      {"id": "death", "words": ["death", "die", "dying"], "lore": ""},
+      {"id": "deep", "words": ["deep", "deeper", "depths", "bottom"], "lore": ""},
+      {"id": "delving", "words": ["delving", "delve", "delver", "delvers"], "lore": ""},
+      {"id": "dragons", "words": ["dragons", "dragon"], "lore": ""},
+      {"id": "dreams", "words": ["dreams", "dream"], "lore": ""},
+      {"id": "ember", "words": ["ember"], "lore": ""},
+      {"id": "eye", "words": ["eye", "patch", "eyepatch"], "lore": ""},
+      {"id": "fear", "words": ["fear", "afraid", "scared"], "lore": ""},
+      {"id": "food", "words": ["food", "eat", "meal", "stew"], "lore": ""},
+      {"id": "future", "words": ["future", "plans", "tomorrow"], "lore": ""},
+      {"id": "gear", "words": ["gear", "equipment", "kit", "pack"], "lore": ""},
+      {"id": "ghoul", "words": ["ghoul", "ghouls"], "lore": ""},
+      {"id": "gods", "words": ["gods", "god", "pray", "temple"], "lore": ""},
+      {"id": "heroes", "words": ["heroes", "hero"], "lore": ""},
+      {"id": "hobbies", "words": ["hobbies", "hobby", "pastime", "spare"], "lore": ""},
+      {"id": "hope", "words": ["hope", "hopeful"], "lore": ""},
+      {"id": "jokes", "words": ["jokes", "joke", "funny"], "lore": ""},
+      {"id": "keep", "words": ["keep", "castle"], "lore": ""},
+      {"id": "knights", "words": ["knights", "knight"], "lore": ""},
+      {"id": "kobold", "words": ["kobold", "kobolds"], "lore": ""},
+      {"id": "light", "words": ["light", "lantern", "lamp", "dark"], "lore": ""},
+      {"id": "lord", "words": ["lord", "lady", "ruler"], "lore": ""},
+      {"id": "luck", "words": ["luck", "lucky", "charm"], "lore": ""},
+      {"id": "magic", "words": ["magic", "spells", "wizard", "mage"], "lore": ""},
+      {"id": "missing", "words": ["missing", "lost", "vanished"], "lore": ""},
+      {"id": "monsterfav", "words": ["favourite", "favorite"], "lore": ""},
+      {"id": "monsters", "words": ["monsters", "monster", "creatures", "beasts"], "lore": ""},
+      {"id": "music", "words": ["music", "song", "songs", "sing"], "lore": ""},
+      {"id": "neighbours", "words": ["neighbours", "neighbors", "neighbour"], "lore": ""},
+      {"id": "nights", "words": ["nights", "night", "evenings"], "lore": ""},
+      {"id": "noise", "words": ["noise", "noises", "sound", "sounds"], "lore": ""},
+      {"id": "ogre", "words": ["ogre", "ogres"], "lore": ""},
+      {"id": "opened", "words": ["opened", "open", "began", "started"], "lore": ""},
+      {"id": "parents", "words": ["parents", "mother", "father"], "lore": ""},
+      {"id": "potion", "words": ["potion", "potions", "brew"], "lore": ""},
+      {"id": "prize", "words": ["prize", "proudest", "find", "found"], "lore": ""},
+      {"id": "quit", "words": ["quit", "stop", "stopped"], "lore": ""},
+      {"id": "rat", "words": ["rat", "rats"], "lore": ""},
+      {"id": "rest", "words": ["rest", "sleep", "camp"], "lore": ""},
+      {"id": "retirement", "words": ["retirement", "retire", "retired"], "lore": ""},
+      {"id": "rooms", "words": ["rooms", "room", "chamber", "chambers"], "lore": ""},
+      {"id": "scars", "words": ["scars", "scar"], "lore": ""},
+      {"id": "sea", "words": ["sea", "ocean", "coast"], "lore": ""},
+      {"id": "seasons", "words": ["seasons", "season", "winter", "summer"], "lore": ""},
+      {"id": "sign", "words": ["sign", "signboard"], "lore": ""},
+      {"id": "skeleton", "words": ["skeleton", "skeletons", "bones"], "lore": ""},
+      {"id": "spider", "words": ["spider", "spiders", "webs"], "lore": ""},
+      {"id": "stairs", "words": ["stairs", "stair", "steps", "staircase"], "lore": ""},
+      {"id": "stay", "words": ["stay", "staying", "settle"], "lore": ""},
+      {"id": "suppliers", "words": ["suppliers", "supplier", "stock", "supplies"], "lore": ""},
+      {"id": "sweetheart", "words": ["sweetheart", "married", "wife", "love"], "lore": ""},
+      {"id": "treasure", "words": ["treasure", "treasures", "loot", "hoard"], "lore": ""},
+      {"id": "vaults", "words": ["vaults", "vault", "dungeon"], "lore": ""},
+      {"id": "village", "words": ["village", "town", "home"], "lore": ""},
+      {"id": "warden", "words": ["warden"], "lore": ""},
+      {"id": "wealth", "words": ["wealth", "rich", "fortune", "money"], "lore": ""},
+      {"id": "wisdom", "words": ["wisdom", "wise", "wisest", "lesson", "lessons"], "lore": ""},
+      {"id": "worstday", "words": ["worst", "hardest"], "lore": ""},
+      {"id": "wraith", "words": ["wraith", "wraiths", "ghost"], "lore": ""}
+    ],
+    "conversations": [
+      [
+        {"line": "Hello there.", "reading": "greet"},
+        {"line": "What's for sale?", "reading": "ask_wares"},
+        {"line": "How much is a healing potion?", "reading": "ask_price(potion, 1)"},
+        {"line": "I'll take two of those.", "reading": "buy(potion, 2)"}
+      ],
+      [
+        {"line": "If you don't mind me asking, how did you lose your eye?", "reading": "ask_about(eye)"},
+        {"line": "Do the scars still bother you?", "reading": "ask_about(scars)"},
+        {"line": "That sounds awful, I'm sorry.", "reading": "sympathy"},
+        {"line": "How old are you, anyway?", "reading": "ask_about(age)"}
+      ],
+      [
+        {"line": "Tell me about the vaults.", "reading": "ask_about(vaults)"},
+        {"line": "How deep do they go?", "reading": "ask_about(deep)"},
+        {"line": "Are there skeletons in the first rooms?", "reading": "ask_about(skeleton)"},
+        {"line": "Any way you can help me get through down there alive?", "reading": "ask_help"}
+      ],
+      [
+        {"line": "People say your brother went down and never came back.", "reading": "ask_about(brother)"},
+        {"line": "Was his name Corwin?", "reading": "ask_about(corwin_person)"},
+        {"line": "Has anyone else gone missing down there?", "reading": "ask_about(missing)"},
+        {"line": "I'm sorry. I truly hope he turns up.", "reading": "sympathy"}
+      ],
+      [
+        {"line": "How much for a finer blade?", "reading": "ask_price(blade, 1)"},
+        {"line": "60?! I'll give you 45.", "reading": "haggle(45)"},
+        {"line": "Fifty, and not a copper more.", "reading": "haggle(50)"},
+        {"line": "Fine, done.", "reading": "accept"}
+      ],
+      [
+        {"line": "Who is this warden everyone whispers about?", "reading": "ask_about(warden)"},
+        {"line": "And what's the ember?", "reading": "ask_about(ember)"},
+        {"line": "Why would anyone guard a little ember like that?", "reading": "ask_why"},
+        {"line": "Is there magic in it?", "reading": "ask_about(magic)"}
+      ],
+      [
+        {"line": "You old pirate, I bet your potions are pond water.", "reading": "insult"},
+        {"line": "Fine, how much for three?", "reading": "ask_price(potion, 3)"},
+        {"line": "Nah, forget it.", "reading": "decline"}
+      ],
+      [
+        {"line": "Can I have a potion now and pay you when I come back up?", "reading": "ask_credit"},
+        {"line": "I've only got 10 gold.", "reading": "purse(10)"},
+        {"line": "Are there rats in the first room at least?", "reading": "ask_about(rat)"},
+        {"line": "Alright. Goodbye, then.", "reading": "bye"}
+      ],
+      [
+        {"line": "Ever seen a dragon?", "reading": "ask_about(dragons)"},
+        {"line": "What's your favourite monster?", "reading": "ask_about(monsterfav)"},
+        {"line": "Are there spiders down there? I really hate spiders.", "reading": "ask_about(spider)"},
+        {"line": "What about wraiths?", "reading": "ask_about(wraith)"}
+      ],
+      [
+        {"line": "Is that your cat on the counter?", "reading": "ask_about(cat)"},
+        {"line": "Do you get many customers down here?", "reading": "ask_about(customers)"},
+        {"line": "Where do you get your stock from?", "reading": "ask_about(suppliers)"},
+        {"line": "Do you get on with the neighbours?", "reading": "ask_about(neighbours)"}
+      ],
+      [
+        {"line": "Why did you quit?", "reading": "ask_about(quit)"},
+        {"line": "Do you miss delving?", "reading": "ask_about(delving)"},
+        {"line": "What did you do afterwards, when you came up for good?", "reading": "ask_about(afterward)"},
+        {"line": "Will you ever properly retire?", "reading": "ask_about(retirement)"}
+      ],
+      [
+        {"line": "What's your name, shopkeeper?", "reading": "ask_name"},
+        {"line": "Tell me about yourself, then.", "reading": "ask_self"},
+        {"line": "I'm a squire from Westmarch, come to prove myself.", "reading": "tell_self"},
+        {"line": "Do you know many knights?", "reading": "ask_about(knights)"}
+      ],
+      [
+        {"line": "What should a first-timer buy?", "reading": "ask_advice"},
+        {"line": "The potion, then. Just the one.", "reading": "buy(potion, 1)"},
+        {"line": "Do you believe in luck?", "reading": "ask_about(luck)"},
+        {"line": "Thanks, old man.", "reading": "thanks"}
+      ],
+      [
+        {"line": "Tell me a joke.", "reading": "ask_about(jokes)"},
+        {"line": "Do you play any music?", "reading": "ask_about(music)"},
+        {"line": "What do you do in your spare time?", "reading": "ask_about(hobbies)"},
+        {"line": "Read any good books lately?", "reading": "ask_about(books)"}
+      ],
+      [
+        {"line": "What was the worst day you ever had down there?", "reading": "ask_about(worstday)"},
+        {"line": "Were you ever afraid?", "reading": "ask_about(fear)"},
+        {"line": "What's the best thing you ever found?", "reading": "ask_about(prize)"},
+        {"line": "Did you find much treasure?", "reading": "ask_about(treasure)"}
+      ],
+      [
+        {"line": "What was your childhood like?", "reading": "ask_about(childhood)"},
+        {"line": "Are your parents still around?", "reading": "ask_about(parents)"},
+        {"line": "Any children of your own?", "reading": "ask_about(children)"},
+        {"line": "Do you have a sweetheart?", "reading": "ask_about(sweetheart)"}
+      ],
+      [
+        {"line": "Have you ever seen the sea?", "reading": "ask_about(sea)"},
+        {"line": "Do you sell boats, by any chance?", "reading": "ask_price(other, 1)"},
+        {"line": "Ever heard of the Moon Tower?", "reading": "ask_about(other)"},
+        {"line": "Who's the lord around here?", "reading": "ask_about(lord)"}
+      ],
+      [
+        {"line": "Quiet evening, isn't it?", "reading": "small_talk"},
+        {"line": "I'm so excited, it's my first delve tomorrow!", "reading": "feeling"},
+        {"line": "Are the stairs down slippery?", "reading": "ask_about(stairs)"},
+        {"line": "Where can a body rest before going down?", "reading": "ask_about(rest)"}
+      ],
+      [
+        {"line": "Who painted that sign over your door?", "reading": "ask_about(sign)"},
+        {"line": "Best shop in the whole keep, if you ask me.", "reading": "praise"},
+        {"line": "When did you open it?", "reading": "ask_about(opened)"},
+        {"line": "And who built this place?", "reading": "ask_about(building)"}
+      ],
+      [
+        {"line": "Two finer blades, please.", "reading": "buy(blade, 2)"},
+        {"line": "That is a lot for two. My purse is feeling rather light.", "reading": "haggle(none)"},
+        {"line": "Yes, 110 is fair. Deal.", "reading": "accept"},
+        {"line": "What's the wisest thing you ever learned?", "reading": "ask_about(wisdom)"}
+      ]
+    ]
+  }
+]

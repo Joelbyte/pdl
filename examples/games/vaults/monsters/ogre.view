@@ -1,0 +1,151 @@
+% monsters/ogre.view - the ogre as a figure (pdl/views/figure.view; figures.view uses it). Grid 64,
+% y down, facing you a little turned; l and r as you look at it. It fills two squares by two on the
+% map, so it is shown twice as large as the others: a huge belly, a small head sunk in the shoulders,
+% short bowed legs, and the club.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the ogre
+% at rest, slow to wake: the club on its shoulder, the free fist hanging by the belly
+fig_grid(ogre, 64).
+% the legs: short, thick, bowed under the weight (one skin with the body)
+fig_part(ogre, thigh_l, 10, join). fig_limb(ogre, thigh_l, 26, 42, 22, 51, 6.2, 4.8, 0.6).
+fig_part(ogre, shin_l, 20, join). fig_limb(ogre, shin_l, 22, 51, 20.5, 57.5, 4.6, 3.8, 0.4).
+fig_part(ogre, thigh_r, 30, join). fig_limb(ogre, thigh_r, 40, 42, 44, 51, 6.2, 4.8, 0.6).
+fig_part(ogre, shin_r, 40, join). fig_limb(ogre, shin_r, 44, 51, 45.5, 57.5, 4.6, 3.8, 0.4).
+% the body: the chest and shoulders hunched high, the great belly hanging under them
+fig_part(ogre, chest, 50, join). fig_round(ogre, chest, 3).
+    fig_pt(ogre, chest, 0, 15, 20). fig_pt(ogre, chest, 1, 19, 14). fig_pt(ogre, chest, 2, 27, 11.5). fig_pt(ogre, chest, 3, 40, 11.5).
+    fig_pt(ogre, chest, 4, 48, 14). fig_pt(ogre, chest, 5, 52, 20). fig_pt(ogre, chest, 6, 50, 27). fig_pt(ogre, chest, 7, 45, 31).
+    fig_pt(ogre, chest, 8, 22, 31). fig_pt(ogre, chest, 9, 17, 27).
+fig_part(ogre, belly, 60, join). fig_oval(ogre, belly, 33, 34, 14.5, 11.5).
+% the head, small and low, the jaw wider than the skull
+fig_part(ogre, head, 70, join). fig_round(ogre, head, 3).
+    fig_pt(ogre, head, 0, 28.5, 7.5). fig_pt(ogre, head, 1, 30, 3.5). fig_pt(ogre, head, 2, 33.5, 2.5). fig_pt(ogre, head, 3, 37, 3.5).
+    fig_pt(ogre, head, 4, 38.5, 7.5). fig_pt(ogre, head, 5, 40, 11.5). fig_pt(ogre, head, 6, 38.5, 15.5). fig_pt(ogre, head, 7, 33.5, 17).
+    fig_pt(ogre, head, 8, 28.5, 15.5). fig_pt(ogre, head, 9, 27, 11.5).
+% the arms: the l one hanging, its fist by the belly; the r one bent, its fist at the shoulder
+fig_part(ogre, arm_l, 80, join). fig_limb(ogre, arm_l, 18, 19, 12, 31, 5.4, 4.5, 1.2).
+fig_part(ogre, fore_l, 90, join). fig_limb(ogre, fore_l, 12, 31, 11, 41, 4.5, 3.7, 0.5).
+fig_part(ogre, fist_l, 100, join). fig_oval(ogre, fist_l, 11, 44.5, 3.8, 3.5).
+fig_part(ogre, arm_r, 110, join). fig_limb(ogre, arm_r, 49, 19, 55, 30, 5.4, 4.5, 1.2).
+fig_part(ogre, fore_r, 120, fill). fig_limb(ogre, fore_r, 55, 30, 53, 19, 4.3, 3.6, 0.6).
+fig_part(ogre, elbow_r, 125, join). fig_oval(ogre, elbow_r, 55, 30, 4.3, 4.2).
+% the club: a knotted log, held at the shoulder, leaning back over it; its grain and a knot cut in
+fig_part(ogre, club, 130, fill). fig_limb(ogre, club, 52, 17, 59.5, 5, 1.6, 4.4, 0.4).
+fig_part(ogre, club_grain_1, 140, cut). fig_line(ogre, club_grain_1, 0.5). fig_pt(ogre, club_grain_1, 0, 56, 9.5). fig_pt(ogre, club_grain_1, 1, 59, 4.5).
+fig_part(ogre, club_grain_2, 150, cut). fig_line(ogre, club_grain_2, 0.5). fig_pt(ogre, club_grain_2, 0, 59, 9). fig_pt(ogre, club_grain_2, 1, 61.5, 5).
+fig_part(ogre, club_knot, 160, cut). fig_oval(ogre, club_knot, 56.4, 12.2, 0.7, 0.7).
+fig_part(ogre, fist_r, 170, fill). fig_oval(ogre, fist_r, 52.5, 17.5, 3.6, 3.4).
+% the loincloth of hides, its hem ragged, the rope belt and its knot over it
+fig_part(ogre, hide, 180, fill). fig_round(ogre, hide, 1).
+    fig_pt(ogre, hide, 0, 19.5, 40.5). fig_pt(ogre, hide, 1, 46.5, 40.5). fig_pt(ogre, hide, 2, 48, 46). fig_pt(ogre, hide, 3, 45.5, 50.5).
+    fig_pt(ogre, hide, 4, 43, 47.5). fig_pt(ogre, hide, 5, 40, 51.5). fig_pt(ogre, hide, 6, 37, 48). fig_pt(ogre, hide, 7, 34, 52.5).
+    fig_pt(ogre, hide, 8, 31, 48). fig_pt(ogre, hide, 9, 28, 51.5). fig_pt(ogre, hide, 10, 25, 47.5). fig_pt(ogre, hide, 11, 22.5, 50.5).
+    fig_pt(ogre, hide, 12, 18.5, 46).
+fig_part(ogre, rope, 190, cut). fig_line(ogre, rope, 0.55).
+    fig_pt(ogre, rope, 0, 20, 42.6). fig_pt(ogre, rope, 1, 26, 43.4). fig_pt(ogre, rope, 2, 33, 43.6). fig_pt(ogre, rope, 3, 40, 43.4).
+    fig_pt(ogre, rope, 4, 46.5, 42.6).
+fig_part(ogre, rope_knot, 200, cut). fig_oval(ogre, rope_knot, 37.5, 45.4, 1, 1).
+fig_part(ogre, hide_1, 210, cut). fig_line(ogre, hide_1, 0.45). fig_pt(ogre, hide_1, 0, 25, 45.2). fig_pt(ogre, hide_1, 1, 24, 48.4).
+fig_part(ogre, hide_2, 220, cut). fig_line(ogre, hide_2, 0.45). fig_pt(ogre, hide_2, 0, 31, 45.6). fig_pt(ogre, hide_2, 1, 30.6, 49).
+fig_part(ogre, hide_3, 230, cut). fig_line(ogre, hide_3, 0.45). fig_pt(ogre, hide_3, 0, 42, 45.2). fig_pt(ogre, hide_3, 1, 43, 48.4).
+% the feet: wide, flat, each a segment of its own; the toes cut
+fig_part(ogre, foot_l, 240, fill). fig_round(ogre, foot_l, 1).
+    fig_pt(ogre, foot_l, 0, 15, 58). fig_pt(ogre, foot_l, 1, 25, 58). fig_pt(ogre, foot_l, 2, 26.5, 63). fig_pt(ogre, foot_l, 3, 11.5, 63).
+    fig_pt(ogre, foot_l, 4, 12.5, 60.5).
+fig_part(ogre, foot_r, 250, fill). fig_round(ogre, foot_r, 1).
+    fig_pt(ogre, foot_r, 0, 41, 58). fig_pt(ogre, foot_r, 1, 51, 58). fig_pt(ogre, foot_r, 2, 53.5, 60.5). fig_pt(ogre, foot_r, 3, 54.5, 63).
+    fig_pt(ogre, foot_r, 4, 39.5, 63).
+fig_part(ogre, toes_l_1, 260, cut). fig_line(ogre, toes_l_1, 0.5). fig_pt(ogre, toes_l_1, 0, 14.6, 61). fig_pt(ogre, toes_l_1, 1, 14.4, 63.5).
+fig_part(ogre, toes_l_2, 270, cut). fig_line(ogre, toes_l_2, 0.5). fig_pt(ogre, toes_l_2, 0, 17.4, 61). fig_pt(ogre, toes_l_2, 1, 17.2, 63.5).
+fig_part(ogre, toes_l_3, 280, cut). fig_line(ogre, toes_l_3, 0.5). fig_pt(ogre, toes_l_3, 0, 20.2, 61). fig_pt(ogre, toes_l_3, 1, 20, 63.5).
+fig_part(ogre, toes_r_1, 290, cut). fig_line(ogre, toes_r_1, 0.5). fig_pt(ogre, toes_r_1, 0, 45.8, 61). fig_pt(ogre, toes_r_1, 1, 46, 63.5).
+fig_part(ogre, toes_r_2, 300, cut). fig_line(ogre, toes_r_2, 0.5). fig_pt(ogre, toes_r_2, 0, 48.6, 61). fig_pt(ogre, toes_r_2, 1, 48.8, 63.5).
+fig_part(ogre, toes_r_3, 310, cut). fig_line(ogre, toes_r_3, 0.5). fig_pt(ogre, toes_r_3, 0, 51.4, 61). fig_pt(ogre, toes_r_3, 1, 51.6, 63.5).
+% flesh: the shoulders, the sagging chest, the line of the belly, the navel, the biceps, the knees
+fig_part(ogre, delt_l, 320, cut). fig_line(ogre, delt_l, 0.55). fig_pt(ogre, delt_l, 0, 20.5, 15.5). fig_pt(ogre, delt_l, 1, 21.5, 19.5). fig_pt(ogre, delt_l, 2, 20.5, 23.5).
+fig_part(ogre, delt_r, 330, cut). fig_line(ogre, delt_r, 0.55). fig_pt(ogre, delt_r, 0, 46.5, 15.5). fig_pt(ogre, delt_r, 1, 45.5, 19.5). fig_pt(ogre, delt_r, 2, 46.5, 23.5).
+fig_part(ogre, pec_l, 340, cut). fig_line(ogre, pec_l, 0.55). fig_pt(ogre, pec_l, 0, 23.5, 22.5). fig_pt(ogre, pec_l, 1, 27, 25). fig_pt(ogre, pec_l, 2, 31.5, 24).
+fig_part(ogre, pec_r, 350, cut). fig_line(ogre, pec_r, 0.55). fig_pt(ogre, pec_r, 0, 43.5, 22.5). fig_pt(ogre, pec_r, 1, 40, 25). fig_pt(ogre, pec_r, 2, 35.5, 24).
+fig_part(ogre, belly_line, 360, cut). fig_line(ogre, belly_line, 0.5). fig_pt(ogre, belly_line, 0, 24, 29.5). fig_pt(ogre, belly_line, 1, 33.5, 27.5). fig_pt(ogre, belly_line, 2, 43, 29.5).
+fig_part(ogre, navel, 370, cut). fig_oval(ogre, navel, 33.5, 36.5, 0.8, 0.6).
+fig_part(ogre, biceps_l, 380, cut). fig_line(ogre, biceps_l, 0.55). fig_pt(ogre, biceps_l, 0, 15.2, 24). fig_pt(ogre, biceps_l, 1, 14.5, 28).
+fig_part(ogre, biceps_r, 390, cut). fig_line(ogre, biceps_r, 0.55). fig_pt(ogre, biceps_r, 0, 51.8, 24). fig_pt(ogre, biceps_r, 1, 52.5, 28).
+fig_part(ogre, knee_l, 400, cut). fig_line(ogre, knee_l, 0.55). fig_pt(ogre, knee_l, 0, 19.5, 52). fig_pt(ogre, knee_l, 1, 24, 52.6).
+fig_part(ogre, knee_r, 410, cut). fig_line(ogre, knee_r, 0.55). fig_pt(ogre, knee_r, 0, 42, 52.6). fig_pt(ogre, knee_r, 1, 46.5, 52).
+fig_part(ogre, knuckles_l, 420, cut). fig_line(ogre, knuckles_l, 0.5). fig_pt(ogre, knuckles_l, 0, 8.4, 44). fig_pt(ogre, knuckles_l, 1, 11, 45.4). fig_pt(ogre, knuckles_l, 2, 13.6, 44).
+% the ears, pointed, apart from the head
+fig_part(ogre, ear_l, 430, fill). fig_round(ogre, ear_l, 1).
+    fig_pt(ogre, ear_l, 0, 27.6, 7.5). fig_pt(ogre, ear_l, 1, 22.5, 4.5). fig_pt(ogre, ear_l, 2, 24.5, 10). fig_pt(ogre, ear_l, 3, 27, 11).
+fig_part(ogre, ear_r, 440, fill). fig_round(ogre, ear_r, 1).
+    fig_pt(ogre, ear_r, 0, 39.4, 7.5). fig_pt(ogre, ear_r, 1, 44.5, 4.5). fig_pt(ogre, ear_r, 2, 42.5, 10). fig_pt(ogre, ear_r, 3, 40, 11).
+% the face: one heavy brow, small eyes under it, a squashed nose, a wide scowl, two tusks up from the jaw
+fig_part(ogre, brow, 450, cut). fig_line(ogre, brow, 0.85).
+    fig_pt(ogre, brow, 0, 29.2, 7.4). fig_pt(ogre, brow, 1, 33.5, 9.2). fig_pt(ogre, brow, 2, 37.8, 7.4).
+fig_part(ogre, eye_l, 460, cut). fig_oval(ogre, eye_l, 31.2, 9.9, 0.8, 0.7).
+fig_part(ogre, eye_r, 470, cut). fig_oval(ogre, eye_r, 35.8, 9.9, 0.8, 0.7).
+fig_part(ogre, nose, 480, cut). fig_line(ogre, nose, 0.5).
+    fig_pt(ogre, nose, 0, 32.2, 12.2). fig_pt(ogre, nose, 1, 33.5, 11.4). fig_pt(ogre, nose, 2, 34.8, 12.2).
+fig_part(ogre, mouth, 490, cut). fig_line(ogre, mouth, 0.75).
+    fig_pt(ogre, mouth, 0, 29.6, 13.6). fig_pt(ogre, mouth, 1, 33.5, 14.6). fig_pt(ogre, mouth, 2, 37.4, 13.6).
+fig_part(ogre, tusk_l, 500, fill). fig_pt(ogre, tusk_l, 0, 29.8, 15.4). fig_pt(ogre, tusk_l, 1, 31.6, 15.2). fig_pt(ogre, tusk_l, 2, 30, 11.8).
+fig_part(ogre, tusk_r, 510, fill). fig_pt(ogre, tusk_r, 0, 37.2, 15.4). fig_pt(ogre, tusk_r, 1, 35.4, 15.2). fig_pt(ogre, tusk_r, 2, 37, 11.8).
+% the scruff on its crown and the shaggy fur over its shoulders: behind it all, a gap between
+fig_part(ogre, scruff, 520, behind).
+    fig_pt(ogre, scruff, 0, 28.5, 6). fig_pt(ogre, scruff, 1, 29, 1.5). fig_pt(ogre, scruff, 2, 31.2, 3). fig_pt(ogre, scruff, 3, 33.5, 0.3).
+    fig_pt(ogre, scruff, 4, 35.8, 3). fig_pt(ogre, scruff, 5, 38, 1.5). fig_pt(ogre, scruff, 6, 38.5, 6).
+fig_part(ogre, mantle, 530, behind).
+    fig_pt(ogre, mantle, 0, 12, 24). fig_pt(ogre, mantle, 1, 12.5, 18). fig_pt(ogre, mantle, 2, 15, 18.5). fig_pt(ogre, mantle, 3, 15.5, 13).
+    fig_pt(ogre, mantle, 4, 18.5, 14.5). fig_pt(ogre, mantle, 5, 20.5, 9.5). fig_pt(ogre, mantle, 6, 23, 12). fig_pt(ogre, mantle, 7, 26, 8.5).
+    fig_pt(ogre, mantle, 8, 28, 12). fig_pt(ogre, mantle, 9, 39, 12). fig_pt(ogre, mantle, 10, 41, 8.5). fig_pt(ogre, mantle, 11, 44, 12).
+    fig_pt(ogre, mantle, 12, 46.5, 9.5). fig_pt(ogre, mantle, 13, 48.5, 14.5). fig_pt(ogre, mantle, 14, 51, 14). fig_pt(ogre, mantle, 15, 33.5, 20).
+
+% ---------------------------------------------------------------- its poses
+% the parts of the club arm, which every pose puts elsewhere
+ogre_club_arm(arm_r). ogre_club_arm(fore_r). ogre_club_arm(elbow_r). ogre_club_arm(fist_r). ogre_club_arm(biceps_r).
+ogre_club_arm(club). ogre_club_arm(club_grain_1). ogre_club_arm(club_grain_2). ogre_club_arm(club_knot).
+
+% the wind-up: crouched low, the club arm thrown up high, the club raised over its head
+fig_moved(ogre_coil, ogre, 0, 5, 1, 0.92).
+fig_drop(ogre_coil, I) :- ogre_club_arm(I).
+fig_part(ogre_coil, p_arm_r, 110, join). fig_limb(ogre_coil, p_arm_r, 49, 22.5, 56, 14, 5.4, 4.5, 1.2).
+fig_part(ogre_coil, p_fore_r, 120, join). fig_limb(ogre_coil, p_fore_r, 56, 14, 51.5, 6.5, 4.4, 3.6, 0.5).
+fig_part(ogre_coil, p_biceps_r, 125, cut). fig_line(ogre_coil, p_biceps_r, 0.55). fig_pt(ogre_coil, p_biceps_r, 0, 51, 16). fig_pt(ogre_coil, p_biceps_r, 1, 53.5, 13.5).
+fig_part(ogre_coil, p_club, 130, fill). fig_limb(ogre_coil, p_club, 51, 5.5, 34.5, 3.4, 1.6, 3.9, 0.4).
+fig_part(ogre_coil, p_club_grain_1, 140, cut). fig_line(ogre_coil, p_club_grain_1, 0.5). fig_pt(ogre_coil, p_club_grain_1, 0, 41, 3.6). fig_pt(ogre_coil, p_club_grain_1, 1, 33, 2).
+fig_part(ogre_coil, p_club_grain_2, 150, cut). fig_line(ogre_coil, p_club_grain_2, 0.5). fig_pt(ogre_coil, p_club_grain_2, 0, 40, 5.4). fig_pt(ogre_coil, p_club_grain_2, 1, 33, 4.2).
+fig_part(ogre_coil, p_fist_r, 170, fill). fig_oval(ogre_coil, p_fist_r, 51.5, 5.5, 3.5, 3.3).
+
+% the blow: hunched over, the club brought down at its side to the floor, the arm out straight; the
+% swoosh of its head coming down, and the floor cracking where it lands
+fig_moved(ogre_strike, ogre, 0, 3.2, 1, 0.95).
+fig_drop(ogre_strike, I) :- ogre_club_arm(I).
+fig_part(ogre_strike, p_arm_r, 110, join). fig_limb(ogre_strike, p_arm_r, 49, 21, 55, 29, 5.4, 4.5, 1.2).
+fig_part(ogre_strike, p_fore_r, 120, join). fig_limb(ogre_strike, p_fore_r, 55, 29, 56, 36.5, 4.4, 3.6, 0.5).
+fig_part(ogre_strike, p_club, 130, fill). fig_limb(ogre_strike, p_club, 56, 39.5, 58.6, 56.8, 1.8, 5.2, 0.4).
+fig_part(ogre_strike, p_club_grain_1, 140, cut). fig_line(ogre_strike, p_club_grain_1, 0.5). fig_pt(ogre_strike, p_club_grain_1, 0, 57.4, 50). fig_pt(ogre_strike, p_club_grain_1, 1, 57.6, 59).
+fig_part(ogre_strike, p_club_grain_2, 150, cut). fig_line(ogre_strike, p_club_grain_2, 0.5). fig_pt(ogre_strike, p_club_grain_2, 0, 60.2, 50.5). fig_pt(ogre_strike, p_club_grain_2, 1, 60.8, 58.5).
+fig_part(ogre_strike, p_fist_r, 170, fill). fig_oval(ogre_strike, p_fist_r, 56, 39.5, 3.6, 3.4).
+fig_part(ogre_strike, p_swoosh, 540, fill). fig_bend(ogre_strike, p_swoosh, 52, 3, 63.5, 6, 63, 40, 0.5, 1.6).
+fig_part(ogre_strike, p_speed_1, 550, fill). fig_line(ogre_strike, p_speed_1, 0.7). fig_pt(ogre_strike, p_speed_1, 0, 59.5, 14). fig_pt(ogre_strike, p_speed_1, 1, 60.5, 26).
+fig_part(ogre_strike, p_speed_2, 560, fill). fig_line(ogre_strike, p_speed_2, 0.7). fig_pt(ogre_strike, p_speed_2, 0, 56.5, 13). fig_pt(ogre_strike, p_speed_2, 1, 57.5, 21).
+fig_part(ogre_strike, p_crack_1, 570, fill). fig_line(ogre_strike, p_crack_1, 0.7). fig_pt(ogre_strike, p_crack_1, 0, 53.2, 56.5). fig_pt(ogre_strike, p_crack_1, 1, 51, 53.5).
+fig_part(ogre_strike, p_crack_2, 580, fill). fig_line(ogre_strike, p_crack_2, 0.7). fig_pt(ogre_strike, p_crack_2, 0, 63.6, 51.5). fig_pt(ogre_strike, p_crack_2, 1, 63.6, 47.5).
+fig_part(ogre_strike, p_crack_3, 590, fill). fig_line(ogre_strike, p_crack_3, 0.7). fig_pt(ogre_strike, p_crack_3, 0, 55.6, 52.5). fig_pt(ogre_strike, p_crack_3, 1, 54.6, 49).
+
+% the stomp: the body sunk on its knees, the l foot lifted high and brought forward (the r one planted,
+% dust kicked up round it)
+fig_moved(ogre_step, ogre, 0, 1.8, 1, 0.97).
+fig_drop(ogre_step, thigh_l). fig_drop(ogre_step, shin_l). fig_drop(ogre_step, foot_l). fig_drop(ogre_step, knee_l).
+fig_drop(ogre_step, toes_l_1). fig_drop(ogre_step, toes_l_2). fig_drop(ogre_step, toes_l_3).
+fig_part(ogre_step, p_thigh_l, 10, join). fig_limb(ogre_step, p_thigh_l, 26, 42.5, 18, 45.5, 6.2, 4.8, 0.6).
+fig_part(ogre_step, p_shin_l, 20, join). fig_limb(ogre_step, p_shin_l, 18, 45.5, 16.5, 51, 4.6, 3.8, 0.4).
+fig_part(ogre_step, p_knee_l, 400, cut). fig_line(ogre_step, p_knee_l, 0.55). fig_pt(ogre_step, p_knee_l, 0, 14, 44.5). fig_pt(ogre_step, p_knee_l, 1, 17.5, 48).
+fig_part(ogre_step, p_foot_l, 240, fill). fig_round(ogre_step, p_foot_l, 1).
+    fig_pt(ogre_step, p_foot_l, 0, 11, 51.5). fig_pt(ogre_step, p_foot_l, 1, 21, 51.5). fig_pt(ogre_step, p_foot_l, 2, 22, 56).
+    fig_pt(ogre_step, p_foot_l, 3, 7, 56). fig_pt(ogre_step, p_foot_l, 4, 8, 54).
+fig_part(ogre_step, p_toes_l_1, 260, cut). fig_line(ogre_step, p_toes_l_1, 0.5). fig_pt(ogre_step, p_toes_l_1, 0, 10.1, 54.1). fig_pt(ogre_step, p_toes_l_1, 1, 9.9, 56.5).
+fig_part(ogre_step, p_toes_l_2, 270, cut). fig_line(ogre_step, p_toes_l_2, 0.5). fig_pt(ogre_step, p_toes_l_2, 0, 12.9, 54.1). fig_pt(ogre_step, p_toes_l_2, 1, 12.7, 56.5).
+fig_part(ogre_step, p_toes_l_3, 280, cut). fig_line(ogre_step, p_toes_l_3, 0.5). fig_pt(ogre_step, p_toes_l_3, 0, 15.7, 54.1). fig_pt(ogre_step, p_toes_l_3, 1, 15.5, 56.5).
+fig_part(ogre_step, p_dust_1, 600, fill). fig_line(ogre_step, p_dust_1, 0.6). fig_pt(ogre_step, p_dust_1, 0, 37, 62.5). fig_pt(ogre_step, p_dust_1, 1, 35, 60).
+fig_part(ogre_step, p_dust_2, 610, fill). fig_line(ogre_step, p_dust_2, 0.6). fig_pt(ogre_step, p_dust_2, 0, 57, 62.5). fig_pt(ogre_step, p_dust_2, 1, 59, 60).

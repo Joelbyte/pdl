@@ -1,0 +1,162 @@
+% monsters/wraith.view - the wraith as a figure (pdl/views/figure.view; figures.view uses it). Grid 64,
+% y down, facing the viewer, a little turned. A cold hood and nothing in it: its touch saps.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the wraith
+% a tattered hooded cloak, floating: the hood peaked, nothing inside it but a dark hollow and two
+% faint points of eyes; the cloak long and heavy, its hem torn into points that trail away in wisps
+% (no feet); wide ragged sleeves, the bony hands reaching out of them; behind, the cloak's torn
+% edges flaring out on both sides
+fig_grid(wraith, 64).
+% the cloak's torn edges, flaring behind (laid where nothing else is, a gap from it all)
+fig_part(wraith, flare_l, 10, behind). fig_round(wraith, flare_l, 1).
+    fig_pt(wraith, flare_l, 0, 20, 24). fig_pt(wraith, flare_l, 1, 14, 36). fig_pt(wraith, flare_l, 2, 9, 47). fig_pt(wraith, flare_l, 3, 12.5, 46).
+    fig_pt(wraith, flare_l, 4, 10.5, 53). fig_pt(wraith, flare_l, 5, 15, 49). fig_pt(wraith, flare_l, 6, 15.5, 55). fig_pt(wraith, flare_l, 7, 18, 46).
+fig_part(wraith, flare_r, 20, behind). fig_round(wraith, flare_r, 1).
+    fig_pt(wraith, flare_r, 0, 44, 24). fig_pt(wraith, flare_r, 1, 50, 35). fig_pt(wraith, flare_r, 2, 56, 45). fig_pt(wraith, flare_r, 3, 52.5, 44.5).
+    fig_pt(wraith, flare_r, 4, 55, 51). fig_pt(wraith, flare_r, 5, 50, 47.5). fig_pt(wraith, flare_r, 6, 49.5, 53). fig_pt(wraith, flare_r, 7, 46.5, 44).
+
+% the cloak: heavy, widening to a hem torn into points; long folds down it, a V at the breast
+fig_part(wraith, cloak, 30, fill). fig_round(wraith, cloak, 2).
+    fig_pt(wraith, cloak, 0, 24, 18). fig_pt(wraith, cloak, 1, 40, 18). fig_pt(wraith, cloak, 2, 44.5, 23). fig_pt(wraith, cloak, 3, 45.5, 32).
+    fig_pt(wraith, cloak, 4, 47, 42). fig_pt(wraith, cloak, 5, 49, 51). fig_pt(wraith, cloak, 6, 45.5, 49.5). fig_pt(wraith, cloak, 7, 44.5, 55).
+    fig_pt(wraith, cloak, 8, 41, 51.5). fig_pt(wraith, cloak, 9, 38.5, 57.5). fig_pt(wraith, cloak, 10, 35.5, 52.5). fig_pt(wraith, cloak, 11, 32, 58.5).
+    fig_pt(wraith, cloak, 12, 29.5, 52.5). fig_pt(wraith, cloak, 13, 25.5, 57). fig_pt(wraith, cloak, 14, 24, 51.5). fig_pt(wraith, cloak, 15, 19.5, 54.5).
+    fig_pt(wraith, cloak, 16, 19, 49.5). fig_pt(wraith, cloak, 17, 15.5, 51). fig_pt(wraith, cloak, 18, 17.5, 42). fig_pt(wraith, cloak, 19, 18.5, 32).
+    fig_pt(wraith, cloak, 20, 19.5, 23).
+fig_part(wraith, breast_v, 40, cut). fig_line(wraith, breast_v, 0.55).
+    fig_pt(wraith, breast_v, 0, 27, 21.5). fig_pt(wraith, breast_v, 1, 32, 28). fig_pt(wraith, breast_v, 2, 37, 21.5).
+fig_part(wraith, fold_1, 50, cut). fig_line(wraith, fold_1, 0.55).
+    fig_pt(wraith, fold_1, 0, 26, 27). fig_pt(wraith, fold_1, 1, 24.5, 40). fig_pt(wraith, fold_1, 2, 22.5, 51).
+fig_part(wraith, fold_2, 60, cut). fig_line(wraith, fold_2, 0.55).
+    fig_pt(wraith, fold_2, 0, 31, 31). fig_pt(wraith, fold_2, 1, 30.5, 42). fig_pt(wraith, fold_2, 2, 29.6, 52).
+fig_part(wraith, fold_3, 70, cut). fig_line(wraith, fold_3, 0.55).
+    fig_pt(wraith, fold_3, 0, 35.5, 31). fig_pt(wraith, fold_3, 1, 37, 42). fig_pt(wraith, fold_3, 2, 38.8, 52).
+fig_part(wraith, fold_4, 80, cut). fig_line(wraith, fold_4, 0.55).
+    fig_pt(wraith, fold_4, 0, 40.5, 27). fig_pt(wraith, fold_4, 1, 42.5, 39). fig_pt(wraith, fold_4, 2, 45, 49).
+
+% the hem trailing into wisps, thinning to nothing (no feet), curling a little as it drifts
+fig_part(wraith, wisp_1, 90, join). fig_bend(wraith, wisp_1, 19.6, 53.5, 17.5, 59.5, 12.5, 60.5, 1, 0.2).
+fig_part(wraith, wisp_2, 100, join). fig_bend(wraith, wisp_2, 25.5, 56, 25, 61.5, 20.5, 63, 1.1, 0.2).
+fig_part(wraith, wisp_3, 110, join). fig_bend(wraith, wisp_3, 32, 57.5, 32.5, 62.5, 28, 63.5, 1.1, 0.2).
+fig_part(wraith, wisp_4, 120, join). fig_bend(wraith, wisp_4, 38.5, 56.5, 39.5, 62, 35.5, 63.4, 1.1, 0.2).
+fig_part(wraith, wisp_5, 130, join). fig_bend(wraith, wisp_5, 44.6, 54, 46, 59.5, 42, 61.5, 1, 0.2).
+
+% the sleeves: wide, ragged at the cuff, a fold in each; the left reaching out and down, the right
+% out and up
+fig_part(wraith, sleeve_l, 140, fill). fig_round(wraith, sleeve_l, 1).
+    fig_pt(wraith, sleeve_l, 0, 22.5, 19). fig_pt(wraith, sleeve_l, 1, 25, 23.5). fig_pt(wraith, sleeve_l, 2, 21, 29.5). fig_pt(wraith, sleeve_l, 3, 16.5, 34).
+    fig_pt(wraith, sleeve_l, 4, 15, 38.5). fig_pt(wraith, sleeve_l, 5, 12.5, 36). fig_pt(wraith, sleeve_l, 6, 10.5, 39). fig_pt(wraith, sleeve_l, 7, 9, 35.5).
+    fig_pt(wraith, sleeve_l, 8, 6.5, 36). fig_pt(wraith, sleeve_l, 9, 9.5, 31). fig_pt(wraith, sleeve_l, 10, 15.5, 24).
+fig_part(wraith, sleeve_l_fold, 150, cut). fig_line(wraith, sleeve_l_fold, 0.5).
+    fig_pt(wraith, sleeve_l_fold, 0, 20, 23). fig_pt(wraith, sleeve_l_fold, 1, 13, 32).
+fig_part(wraith, sleeve_r, 160, fill). fig_round(wraith, sleeve_r, 1).
+    fig_pt(wraith, sleeve_r, 0, 41.5, 19). fig_pt(wraith, sleeve_r, 1, 48, 22). fig_pt(wraith, sleeve_r, 2, 54, 25). fig_pt(wraith, sleeve_r, 3, 57.5, 25.5).
+    fig_pt(wraith, sleeve_r, 4, 55.5, 28.5). fig_pt(wraith, sleeve_r, 5, 57, 31.5). fig_pt(wraith, sleeve_r, 6, 53, 30.5). fig_pt(wraith, sleeve_r, 7, 51.5, 33).
+    fig_pt(wraith, sleeve_r, 8, 48, 29.5). fig_pt(wraith, sleeve_r, 9, 42, 26).
+fig_part(wraith, sleeve_r_fold, 170, cut). fig_line(wraith, sleeve_r_fold, 0.5).
+    fig_pt(wraith, sleeve_r_fold, 0, 44, 22.5). fig_pt(wraith, sleeve_r_fold, 1, 53, 27.5).
+% the hands: bare bone, long fingers, hooked
+fig_part(wraith, hand_l, 180, fill). fig_oval(wraith, hand_l, 7, 39, 1.7, 1.6).
+fig_part(wraith, finger_l1, 190, join). fig_bend(wraith, finger_l1, 6, 40, 3.5, 41.5, 3, 45, 0.55, 0.25).
+fig_part(wraith, finger_l2, 200, join). fig_bend(wraith, finger_l2, 7, 40.5, 6, 43.5, 6.2, 47, 0.55, 0.25).
+fig_part(wraith, finger_l3, 210, join). fig_bend(wraith, finger_l3, 8.2, 40.2, 9, 43, 9.4, 46, 0.55, 0.25).
+fig_part(wraith, thumb_l, 220, join). fig_bend(wraith, thumb_l, 5.6, 38.2, 3.5, 38, 2.5, 40, 0.5, 0.25).
+fig_part(wraith, hand_r, 230, fill). fig_oval(wraith, hand_r, 59.5, 28.5, 1.7, 1.6).
+fig_part(wraith, finger_r1, 240, join). fig_bend(wraith, finger_r1, 60.8, 27.6, 62.5, 26, 63, 23, 0.55, 0.25).
+fig_part(wraith, finger_r2, 250, join). fig_bend(wraith, finger_r2, 61, 28.8, 63.2, 29, 63.3, 32, 0.55, 0.25).
+fig_part(wraith, finger_r3, 260, join). fig_bend(wraith, finger_r3, 60.2, 29.8, 61.2, 32, 60.6, 34.8, 0.55, 0.25).
+fig_part(wraith, thumb_r, 270, join). fig_bend(wraith, thumb_r, 59, 27.2, 59.5, 25, 61.5, 23.8, 0.5, 0.25).
+
+% the hood: peaked, a little turned; inside it nothing - a hollow, and two faint points of eyes
+fig_part(wraith, hood, 280, fill). fig_round(wraith, hood, 3).
+    fig_pt(wraith, hood, 0, 23.5, 18). fig_pt(wraith, hood, 1, 24, 10.5). fig_pt(wraith, hood, 2, 27.5, 5). fig_pt(wraith, hood, 3, 33, 2).
+    fig_pt(wraith, hood, 4, 37.5, 5.5). fig_pt(wraith, hood, 5, 40.5, 10.5). fig_pt(wraith, hood, 6, 41, 18). fig_pt(wraith, hood, 7, 38.5, 22.5).
+    fig_pt(wraith, hood, 8, 26, 22.5).
+fig_part(wraith, hood_seam, 290, cut). fig_line(wraith, hood_seam, 0.5).
+    fig_pt(wraith, hood_seam, 0, 25.5, 12). fig_pt(wraith, hood_seam, 1, 28, 6.8). fig_pt(wraith, hood_seam, 2, 33, 4).
+fig_part(wraith, void, 300, cut). fig_round(wraith, void, 2).
+    fig_pt(wraith, void, 0, 27.5, 13). fig_pt(wraith, void, 1, 29, 8.5). fig_pt(wraith, void, 2, 33, 6.8). fig_pt(wraith, void, 3, 36.5, 8.8).
+    fig_pt(wraith, void, 4, 38, 13). fig_pt(wraith, void, 5, 37, 17.5). fig_pt(wraith, void, 6, 33, 20.5). fig_pt(wraith, void, 7, 28.5, 17.5).
+fig_part(wraith, eye_l, 310, fill). fig_line(wraith, eye_l, 0.9). fig_pt(wraith, eye_l, 0, 30, 12.6). fig_pt(wraith, eye_l, 1, 31.6, 13.4).
+fig_part(wraith, eye_r, 320, fill). fig_line(wraith, eye_r, 0.9). fig_pt(wraith, eye_r, 0, 36, 12.6). fig_pt(wraith, eye_r, 1, 34.4, 13.4).
+
+% ---------------------------------------------------------------- the wraith's poses
+% the wind-up: rising (the whole of it lifted, drawn out a little, the hem off the ground), the arms
+% drawn in close to its sides, only the curled fingers out of the sleeves
+fig_moved(wraith_coil, wraith, 0, 0.3, 1, 0.92).
+wraith_arm_part(sleeve_l). wraith_arm_part(sleeve_l_fold). wraith_arm_part(hand_l). wraith_arm_part(finger_l1).
+wraith_arm_part(finger_l2). wraith_arm_part(finger_l3). wraith_arm_part(thumb_l).
+wraith_arm_part(sleeve_r). wraith_arm_part(sleeve_r_fold). wraith_arm_part(hand_r). wraith_arm_part(finger_r1).
+wraith_arm_part(finger_r2). wraith_arm_part(finger_r3). wraith_arm_part(thumb_r).
+fig_drop(wraith_coil, Id) :- wraith_arm_part(Id).
+fig_part(wraith_coil, p_sleeve_l, 140, fill). fig_round(wraith_coil, p_sleeve_l, 1).
+    fig_pt(wraith_coil, p_sleeve_l, 0, 22, 17). fig_pt(wraith_coil, p_sleeve_l, 1, 25.5, 20). fig_pt(wraith_coil, p_sleeve_l, 2, 26, 28).
+    fig_pt(wraith_coil, p_sleeve_l, 3, 25, 36). fig_pt(wraith_coil, p_sleeve_l, 4, 23, 34). fig_pt(wraith_coil, p_sleeve_l, 5, 21.5, 37.5).
+    fig_pt(wraith_coil, p_sleeve_l, 6, 19.5, 34.5). fig_pt(wraith_coil, p_sleeve_l, 7, 17.2, 36.5). fig_pt(wraith_coil, p_sleeve_l, 8, 18, 26).
+    fig_pt(wraith_coil, p_sleeve_l, 9, 19, 20).
+fig_part(wraith_coil, p_sleeve_l_fold, 150, cut). fig_line(wraith_coil, p_sleeve_l_fold, 0.5).
+    fig_pt(wraith_coil, p_sleeve_l_fold, 0, 21.8, 21). fig_pt(wraith_coil, p_sleeve_l_fold, 1, 21.4, 32).
+fig_part(wraith_coil, p_sleeve_r, 160, fill). fig_round(wraith_coil, p_sleeve_r, 1).
+    fig_pt(wraith_coil, p_sleeve_r, 0, 42, 17). fig_pt(wraith_coil, p_sleeve_r, 1, 38.5, 20). fig_pt(wraith_coil, p_sleeve_r, 2, 38, 28).
+    fig_pt(wraith_coil, p_sleeve_r, 3, 39, 36). fig_pt(wraith_coil, p_sleeve_r, 4, 41, 34). fig_pt(wraith_coil, p_sleeve_r, 5, 42.5, 37.5).
+    fig_pt(wraith_coil, p_sleeve_r, 6, 44.5, 34.5). fig_pt(wraith_coil, p_sleeve_r, 7, 46.8, 36.5). fig_pt(wraith_coil, p_sleeve_r, 8, 46, 26).
+    fig_pt(wraith_coil, p_sleeve_r, 9, 45, 20).
+fig_part(wraith_coil, p_sleeve_r_fold, 170, cut). fig_line(wraith_coil, p_sleeve_r_fold, 0.5).
+    fig_pt(wraith_coil, p_sleeve_r_fold, 0, 42.2, 21). fig_pt(wraith_coil, p_sleeve_r_fold, 1, 42.6, 32).
+fig_part(wraith_coil, p_finger_l1, 190, fill). fig_bend(wraith_coil, p_finger_l1, 19.5, 37.5, 19, 41, 21.5, 41.5, 0.6, 0.25).
+fig_part(wraith_coil, p_finger_l2, 200, fill). fig_bend(wraith_coil, p_finger_l2, 22.5, 38, 22.5, 41.5, 24.8, 41.2, 0.6, 0.25).
+fig_part(wraith_coil, p_finger_r1, 240, fill). fig_bend(wraith_coil, p_finger_r1, 44.5, 37.5, 45, 41, 42.5, 41.5, 0.6, 0.25).
+fig_part(wraith_coil, p_finger_r2, 250, fill). fig_bend(wraith_coil, p_finger_r2, 41.5, 38, 41.5, 41.5, 39.2, 41.2, 0.6, 0.25).
+
+% the strike: both hands thrust out to the right, the fingers spread, the sleeves stretched after
+% them; speed lines behind (on the left), where the arms came from
+fig_like(wraith_strike, wraith).
+fig_drop(wraith_strike, Id) :- wraith_arm_part(Id).
+fig_part(wraith_strike, p_sleeve_r, 160, fill). fig_round(wraith_strike, p_sleeve_r, 1).
+    fig_pt(wraith_strike, p_sleeve_r, 0, 41.5, 19). fig_pt(wraith_strike, p_sleeve_r, 1, 48, 21). fig_pt(wraith_strike, p_sleeve_r, 2, 55, 22.5).
+    fig_pt(wraith_strike, p_sleeve_r, 3, 56, 25). fig_pt(wraith_strike, p_sleeve_r, 4, 54, 26.5). fig_pt(wraith_strike, p_sleeve_r, 5, 55, 28.5).
+    fig_pt(wraith_strike, p_sleeve_r, 6, 50, 27). fig_pt(wraith_strike, p_sleeve_r, 7, 42, 26).
+fig_part(wraith_strike, p_hand_r, 230, fill). fig_oval(wraith_strike, p_hand_r, 58, 25, 1.7, 1.6).
+fig_part(wraith_strike, p_finger_r1, 240, join). fig_bend(wraith_strike, p_finger_r1, 59.2, 24, 61.5, 22.5, 63.5, 21.5, 0.55, 0.25).
+fig_part(wraith_strike, p_finger_r2, 250, join). fig_bend(wraith_strike, p_finger_r2, 59.6, 25, 62, 25, 63.8, 25.6, 0.55, 0.25).
+fig_part(wraith_strike, p_finger_r3, 260, join). fig_bend(wraith_strike, p_finger_r3, 59.2, 26, 61.4, 27.4, 63, 29, 0.55, 0.25).
+fig_part(wraith_strike, p_sleeve_l, 330, fill). fig_round(wraith_strike, p_sleeve_l, 1).
+    fig_pt(wraith_strike, p_sleeve_l, 0, 21, 20.5). fig_pt(wraith_strike, p_sleeve_l, 1, 28, 27). fig_pt(wraith_strike, p_sleeve_l, 2, 40, 31).
+    fig_pt(wraith_strike, p_sleeve_l, 3, 50, 32). fig_pt(wraith_strike, p_sleeve_l, 4, 53, 31.5). fig_pt(wraith_strike, p_sleeve_l, 5, 52, 34.5).
+    fig_pt(wraith_strike, p_sleeve_l, 6, 54, 37). fig_pt(wraith_strike, p_sleeve_l, 7, 48, 36.5). fig_pt(wraith_strike, p_sleeve_l, 8, 38, 36).
+    fig_pt(wraith_strike, p_sleeve_l, 9, 26, 32). fig_pt(wraith_strike, p_sleeve_l, 10, 19, 26).
+fig_part(wraith_strike, p_sleeve_l_fold, 340, cut). fig_line(wraith_strike, p_sleeve_l_fold, 0.5).
+    fig_pt(wraith_strike, p_sleeve_l_fold, 0, 25, 28). fig_pt(wraith_strike, p_sleeve_l_fold, 1, 38, 33.5). fig_pt(wraith_strike, p_sleeve_l_fold, 2, 48, 34.5).
+fig_part(wraith_strike, p_hand_l, 350, fill). fig_oval(wraith_strike, p_hand_l, 56.5, 34, 1.7, 1.6).
+fig_part(wraith_strike, p_finger_l1, 360, join). fig_bend(wraith_strike, p_finger_l1, 57.8, 33, 60, 31.8, 62.2, 31.6, 0.55, 0.25).
+fig_part(wraith_strike, p_finger_l2, 370, join). fig_bend(wraith_strike, p_finger_l2, 58.2, 34.2, 60.6, 34.6, 62.6, 35.6, 0.55, 0.25).
+fig_part(wraith_strike, p_finger_l3, 380, join). fig_bend(wraith_strike, p_finger_l3, 57.6, 35.2, 59.4, 37, 60.6, 39, 0.55, 0.25).
+fig_part(wraith_strike, p_speed_1, 600, fill). fig_line(wraith_strike, p_speed_1, 0.6). fig_pt(wraith_strike, p_speed_1, 0, 3, 24). fig_pt(wraith_strike, p_speed_1, 1, 13, 24).
+fig_part(wraith_strike, p_speed_2, 610, fill). fig_line(wraith_strike, p_speed_2, 0.6). fig_pt(wraith_strike, p_speed_2, 0, 1, 29). fig_pt(wraith_strike, p_speed_2, 1, 12, 29).
+fig_part(wraith_strike, p_speed_3, 620, fill). fig_line(wraith_strike, p_speed_3, 0.6). fig_pt(wraith_strike, p_speed_3, 0, 4, 34). fig_pt(wraith_strike, p_speed_3, 1, 12, 34).
+
+% the drift: bobbed up and to the left, the hem and its wisps swept the other way (out to the right,
+% trailing)
+fig_moved(wraith_step, wraith, -1.5, -1, 1, 1).
+wraith_hem_part(cloak). wraith_hem_part(wisp_1). wraith_hem_part(wisp_2). wraith_hem_part(wisp_3). wraith_hem_part(wisp_4).
+wraith_hem_part(wisp_5). wraith_hem_part(flare_l). wraith_hem_part(flare_r).
+fig_drop(wraith_step, Id) :- wraith_hem_part(Id).
+fig_part(wraith_step, p_flare_l, 10, behind). fig_round(wraith_step, p_flare_l, 1).
+    fig_pt(wraith_step, p_flare_l, 0, 18.5, 23). fig_pt(wraith_step, p_flare_l, 1, 14, 34). fig_pt(wraith_step, p_flare_l, 2, 12.5, 44). fig_pt(wraith_step, p_flare_l, 3, 15, 43).
+    fig_pt(wraith_step, p_flare_l, 4, 15.5, 50). fig_pt(wraith_step, p_flare_l, 5, 17.5, 46). fig_pt(wraith_step, p_flare_l, 6, 17, 41).
+fig_part(wraith_step, p_flare_r, 20, behind). fig_round(wraith_step, p_flare_r, 1).
+    fig_pt(wraith_step, p_flare_r, 0, 42.5, 23). fig_pt(wraith_step, p_flare_r, 1, 50, 33). fig_pt(wraith_step, p_flare_r, 2, 59, 42). fig_pt(wraith_step, p_flare_r, 3, 55, 42.5).
+    fig_pt(wraith_step, p_flare_r, 4, 60, 49.5). fig_pt(wraith_step, p_flare_r, 5, 53, 47). fig_pt(wraith_step, p_flare_r, 6, 53, 52). fig_pt(wraith_step, p_flare_r, 7, 47, 44).
+fig_part(wraith_step, p_cloak, 30, fill). fig_round(wraith_step, p_cloak, 2).
+    fig_pt(wraith_step, p_cloak, 0, 22.5, 17). fig_pt(wraith_step, p_cloak, 1, 38.5, 17). fig_pt(wraith_step, p_cloak, 2, 43, 22). fig_pt(wraith_step, p_cloak, 3, 44.5, 31).
+    fig_pt(wraith_step, p_cloak, 4, 47, 40). fig_pt(wraith_step, p_cloak, 5, 51.5, 48). fig_pt(wraith_step, p_cloak, 6, 47.5, 48). fig_pt(wraith_step, p_cloak, 7, 49, 53.5).
+    fig_pt(wraith_step, p_cloak, 8, 43.5, 51). fig_pt(wraith_step, p_cloak, 9, 43.5, 56.5). fig_pt(wraith_step, p_cloak, 10, 38.5, 52). fig_pt(wraith_step, p_cloak, 11, 37, 57.5).
+    fig_pt(wraith_step, p_cloak, 12, 32.5, 52). fig_pt(wraith_step, p_cloak, 13, 29.5, 56.5). fig_pt(wraith_step, p_cloak, 14, 27, 51). fig_pt(wraith_step, p_cloak, 15, 22.5, 54).
+    fig_pt(wraith_step, p_cloak, 16, 21.5, 49). fig_pt(wraith_step, p_cloak, 17, 17, 49.5). fig_pt(wraith_step, p_cloak, 18, 17, 41). fig_pt(wraith_step, p_cloak, 19, 17, 31).
+    fig_pt(wraith_step, p_cloak, 20, 18, 22).
+fig_part(wraith_step, p_wisp_1, 90, join). fig_bend(wraith_step, p_wisp_1, 22.6, 52.5, 25, 59, 29.5, 59.5, 1, 0.2).
+fig_part(wraith_step, p_wisp_2, 100, join). fig_bend(wraith_step, p_wisp_2, 29.6, 55, 31.5, 61.5, 36, 62, 1.1, 0.2).
+fig_part(wraith_step, p_wisp_3, 110, join). fig_bend(wraith_step, p_wisp_3, 37, 56, 39.5, 62.5, 44, 62.5, 1.1, 0.2).
+fig_part(wraith_step, p_wisp_4, 120, join). fig_bend(wraith_step, p_wisp_4, 43.6, 55, 46.5, 61, 51, 61, 1.1, 0.2).
+fig_part(wraith_step, p_wisp_5, 130, join). fig_bend(wraith_step, p_wisp_5, 49, 52, 53, 57.5, 57.5, 57, 1, 0.2).

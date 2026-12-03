@@ -1,0 +1,189 @@
+% divisors.view - the page of 01_divisors.lp, as rules: the lattice it computes, as a Hasse
+% diagram, and its laws. The program finds everything (covers, ranks, joins and meets, atoms,
+% join-irreducibles, the laws and their witnesses); the view only chooses the order shown -
+% the divisors of n, or the partitions of {1, 2, 3, 4} - and says where and how the answers
+% are drawn. Touch one element: what lies below and above it; touch a second: their join and
+% meet. A failing law shows its witness.
+:- include('01_divisors.lp').
+
+% ================================================================ the state
+% use/1 and n/1 are the program's parameters (its facts the start): the view changes them.
+% pick(K, X): the elements touched (K = 1, 2). lens(L): what the diagram shows more.
+lens(none).
+:- state pick/2.
+
+add n(N) :- slid(num, n, N).
+del n(_) :- slid(num, n, _).
+add n(N) :- clicked(num, N), integer(N).
+del n(_) :- clicked(num, N), integer(N).
+add n(N) :- typed(num, n, T), number_string(N, T), integer(N), N >= 1, N =< 1000.
+del n(_) :- typed(num, n, T), number_string(N, T), integer(N), N >= 1, N =< 1000.
+add use(divisors) :- new_n.
+del use(_) :- new_n.
+new_n :- slid(num, n, _).
+new_n :- clicked(num, N), integer(N).
+new_n :- typed(num, n, _).
+add use(partitions) :- clicked(num, partitions).
+del use(_) :- clicked(num, partitions).
+% a new order: nothing touched
+del pick(_, _) :- new_n.
+del pick(_, _) :- clicked(num, partitions).
+% a touch: the first pick, then the second, then the first again
+add pick(1, X) :- clicked(node, X), X \== none, \+ pick(1, _).
+add pick(2, X) :- clicked(node, X), X \== none, pick(1, A), A \== X, \+ pick(2, _).
+add pick(1, X) :- clicked(node, X), X \== none, pick(1, _), pick(2, _).
+del pick(_, _) :- clicked(node, X), X \== none, pick(1, _), pick(2, _).
+del pick(_, _) :- clicked(node, X), pick(_, X).
+del pick(_, _) :- clicked(node, none).
+add lens(L) :- chose(lens, L).
+del lens(_) :- chose(lens, _).
+
+% ================================================================ a few words
+theme(plato).    % (as Post's lattice, its sibling)
+title(T) :- use(divisors), n(N), atomics_to_string(["THE DIVISORS OF ", N], T).
+title("THE PARTITIONS OF {1, 2, 3, 4}") :- use(partitions).
+subtitle("a lattice from its order alone: covers, ranks, joins, meets and laws, computed by 01_divisors.lp - touch an element, then another").
+:- table count_elem(sum), count_cover(sum), top_rank(max).
+count_elem(1) :- elem(_).
+count_cover(1) :- cover(_, _).
+top_rank(R) :- rank(_, R).
+law_text("DISTRIBUTIVE") :- distributive.
+law_text("MODULAR, NOT DISTRIBUTIVE") :- modular, \+ distributive.
+law_text("A LATTICE, NOT MODULAR") :- lattice, \+ modular.
+law_text("NOT A LATTICE") :- \+ lattice.
+status(T) :- count_elem(K), count_cover(C), top_rank(R), law_text(L),
+    atomics_to_string([K, " ELEMENTS · ", C, " COVERS · HEIGHT ", R, " · ", L], T).
+
+% ================================================================ the diagram
+% each element on the row of its rank (the program's rank/2), the bottom at the bottom; the
+% page spreads every row and evens it towards its neighbours (layer/4). label/2 is the
+% program's own: 12, or 12|34.
+row_h(H) :- top_rank(R), H is 9 / max(1, R).
+region(hasse, 0, Y0, 12, Y1) :- top_rank(R), row_h(H), Y0 is R * H + 0.7 * H, Y1 is -0.7 * H.
+region_order(hasse, 0).
+layer(hasse, X, Y, X) :- rank(X, R), row_h(H), Y is R * H.
+edge(X, Y) :- cover(X, Y).
+size(X, 0.9) :- elem(X).
+
+% what a touch shows: one element, its down-set and up-set; two, their join and meet and the
+% intervals between them
+picked(X) :- pick(_, X).
+two(A, B, J, M) :- pick(1, A), pick(2, B), join(A, B, J), meet(A, B, M).
+one(A) :- pick(1, A), \+ pick(2, _).
+seen(X) :- one(A), leq(X, A).
+seen(X) :- one(A), leq(A, X).
+seen(X) :- two(A, _, J, _), leq(A, X), leq(X, J).
+seen(X) :- two(_, B, J, _), leq(B, X), leq(X, J).
+seen(X) :- two(A, _, _, M), leq(M, X), leq(X, A).
+seen(X) :- two(_, B, _, M), leq(M, X), leq(X, B).
+seen(X) :- wit(_, X).
+touched :- pick(_, _).
+touched :- shows_witness.
+cursor(X) :- picked(X).
+fill(X) :- picked(X).
+dim(X) :- touched, elem(X), \+ seen(X).
+frame(J) :- two(_, _, J, _).
+frame(M) :- two(_, _, _, M).
+halo(J) :- two(_, _, J, _).
+halo(M) :- two(_, _, _, M).
+mark(J, "∨") :- two(_, _, J, M), J \== M.
+mark(M, "∧") :- two(_, _, J, M), J \== M.
+edge_style(X, Y, lit) :- cover(X, Y), seen(X), seen(Y), touched, \+ shows_witness.
+
+% the lenses: atoms, join-irreducibles, a failing law's witness
+dot(X) :- lens(atoms), lattice_atom(X).
+dot(X) :- lens(irreducible), join_irreducible(X).
+halo(X) :- lens(atoms), lattice_atom(X).
+halo(X) :- lens(irreducible), join_irreducible(X).
+shows_witness :- lens(witness), wit(_, _).
+% a witness: the least triple that breaks the law (distributivity first, then modularity)
+broken(distributive) :- some_undistributive.
+broken(modular) :- some_unmodular.
+witness_list(distributive, L) :- broken(distributive), aggregate_all(set(w(X, Y, Z)), undistributive(X, Y, Z), L).
+witness_list(modular, L) :- broken(modular), aggregate_all(set(w(X, Y, Z)), unmodular(X, Y, Z), L).
+first_witness(Law, X, Y, Z) :- witness_list(Law, [w(X, Y, Z)|_]).
+law_shown(modular) :- broken(modular).
+law_shown(distributive) :- broken(distributive), \+ broken(modular).
+wit(x, X) :- law_shown(Law), first_witness(Law, X, _, _).
+wit(y, Y) :- law_shown(Law), first_witness(Law, _, Y, _).
+wit(z, Z) :- law_shown(Law), first_witness(Law, _, _, Z).
+% (the two sides that differ)
+sides(distributive, L, R) :- first_witness(distributive, X, Y, Z), join(Y, Z, J), meet(X, J, L),
+    meet(X, Y, A), meet(X, Z, B), join(A, B, R).
+sides(modular, L, R) :- first_witness(modular, X, Y, Z), meet(Y, Z, M), join(X, M, L), join(X, Y, J), meet(J, Z, R).
+cursor(X) :- shows_witness, wit(_, X).
+mark(X, T) :- shows_witness, wit(V, X), upcase_atom(V, T).
+pulse(L) :- shows_witness, law_shown(Law), sides(Law, L, _).
+pulse(R) :- shows_witness, law_shown(Law), sides(Law, _, R).
+edge_style(X, Y, lit) :- shows_witness, cover(X, Y), wit(_, X), wit(_, Y).
+
+% ================================================================ the header: the order, the lens
+panel(num, "", 0).  bar(num).
+span(num, 1, 0, key, "N").
+range(num, 1, 1, n, 1, 1000, N) :- n(N).
+field(num, 1, 2, n, "TYPE N").
+preset(1, 12). preset(2, 30). preset(3, 60). preset(4, 210). preset(5, 360). preset(6, 720).
+button(num, 1, I, N, N) :- preset(K, N), I is 2 + K.
+on(num, N) :- use(divisors), n(N).
+button(num, 1, 10, partitions, "PARTITIONS OF 4").
+on(num, partitions) :- use(partitions).
+tip(num, partitions, "the 15 partitions of {1, 2, 3, 4} under refinement: neither distributive nor modular").
+tip(num, n, "the divisors of n under divisibility (with many divisors the laws take a moment)").
+panel(lens, "SHOW", 1).  bar(lens).
+option(lens, 1, none, "—").
+option(lens, 1, atoms, "ATOMS").
+option(lens, 1, irreducible, "JOIN-IRREDUCIBLES").
+option(lens, 1, witness, "A FAILING LAW").
+on(lens, L) :- lens(L).
+
+% ================================================================ the laws
+panel(laws, "LAWS", 1).
+law(1, lattice, "LATTICE", "every two elements have a join and a meet").
+law(2, distributive, "DISTRIBUTIVE", "x ∧ (y ∨ z) = (x ∧ y) ∨ (x ∧ z)").
+law(3, modular, "MODULAR", "x ≤ z ⇒ x ∨ (y ∧ z) = (x ∨ y) ∧ z").
+holds(lattice) :- lattice.
+holds(distributive) :- distributive.
+holds(modular) :- modular.
+tag(laws, 1, I, T, on) :- law(I, L, T, _), holds(L).
+tag(laws, 1, I, T, off) :- law(I, L, T, _), \+ holds(L).
+tip(laws, I, W) :- law(I, _, _, W).
+span(laws, 2, 1, note, "every law holds: no witness") :- distributive.
+span(laws, 2, 1, key, U) :- law_shown(Law), string_upper(Law, S), atomics_to_string(["NOT ", S, " - THE WITNESS:"], U).
+span(laws, 3, 1, plain, T) :- law_shown(Law), first_witness(Law, X, Y, Z), label(X, A), label(Y, B), label(Z, C),
+    atomics_to_string(["X = ", A, ", Y = ", B, ", Z = ", C], T).
+span(laws, 4, 1, plain, T) :- law_shown(distributive), sides(distributive, L, R), label(L, A), label(R, B),
+    atomics_to_string(["X ∧ (Y ∨ Z) = ", A, " ≠ ", B, " = (X ∧ Y) ∨ (X ∧ Z)"], T).
+span(laws, 4, 1, plain, T) :- law_shown(modular), sides(modular, L, R), label(L, A), label(R, B),
+    atomics_to_string(["X ∨ (Y ∧ Z) = ", A, " ≠ ", B, " = (X ∨ Y) ∧ Z"], T).
+span(laws, 5, 1, note, "(choose SHOW: A FAILING LAW to see it)") :- law_shown(_), \+ lens(witness).
+span(laws, 6, 1, key, "atoms") :- lattice_atom(_).
+span(laws, 6, 2, plain, join(" ", L)) :- aggregate_all(set(X-T), (lattice_atom(X), label(X, T)), P),
+    pairs_values(P, L), L \== [].
+span(laws, 7, 1, key, "join-irreducible") :- join_irreducible(_).
+span(laws, 7, 2, plain, join(" ", L)) :- aggregate_all(set(X-T), (join_irreducible(X), label(X, T)), P),
+    pairs_values(P, L), L \== [].
+
+% ================================================================ the elements touched
+panel(sel, "TOUCHED", 2).
+span(sel, 0, 1, note, "touch an element: what lies below and above it; then another: their join and meet") :- \+ pick(_, _).
+span(sel, 1, 1, big, T) :- one(A), label(A, T).
+span(sel, 2, 1, key, "rank") :- one(_).
+span(sel, 2, 2, plain, R) :- one(A), rank(A, R).
+span(sel, 3, 1, key, "covers") :- one(_).
+span(sel, 3, 2, plain, join(" ", L)) :- one(A), aggregate_all(set(X-T), (cover(X, A), label(X, T)), P), pairs_values(P, L).
+span(sel, 4, 1, key, "covered by") :- one(_).
+span(sel, 4, 2, plain, join(" ", L)) :- one(A), aggregate_all(set(X-T), (cover(A, X), label(X, T)), P), pairs_values(P, L).
+span(sel, 5, 1, key, "below it") :- one(_).
+span(sel, 5, 2, plain, K) :- one(A), aggregate_all(count, lt(_, A), K).
+span(sel, 5, 3, key, "above it") :- one(_).
+span(sel, 5, 4, plain, K) :- one(A), aggregate_all(count, lt(A, _), K).
+tag(sel, 6, atom, "ATOM", on) :- one(A), lattice_atom(A).
+tag(sel, 6, irr, "JOIN-IRREDUCIBLE", on) :- one(A), join_irreducible(A).
+span(sel, 1, 1, big, T) :- two(A, B, _, _), label(A, X), label(B, Y), atomics_to_string([X, "  ·  ", Y], T).
+span(sel, 2, 1, key, "join ∨") :- two(_, _, _, _).
+span(sel, 2, 2, strong, T) :- two(_, _, J, _), label(J, T).
+span(sel, 2, 3, note, "(the least upper bound: for divisors, the lcm)") :- two(_, _, _, _), use(divisors).
+span(sel, 3, 1, key, "meet ∧") :- two(_, _, _, _).
+span(sel, 3, 2, strong, T) :- two(_, _, _, M), label(M, T).
+span(sel, 3, 3, note, "(the greatest lower bound: for divisors, the gcd)") :- two(_, _, _, _), use(divisors).
+span(sel, 4, 1, note, "the lit edges: the intervals from the meet up to each, and from each up to the join") :- two(_, _, _, _).

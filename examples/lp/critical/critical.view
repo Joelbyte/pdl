@@ -1,0 +1,152 @@
+% critical.view - the page of critical.lp, as rules: the project as a Gantt chart, each task
+% a box from its earliest start to its earliest finish (the program's finish/2, longest paths
+% in the (max, +) semiring), the precedences as arrows, the makespan (makespan/1) a line, and
+% the critical path lit: the tasks that cannot slip without the project slipping. The view
+% derives each task's slack (latest finish, a min back from the makespan) and the critical
+% path from finish/2; task/2, the program's facts, is the view's state (a parameter): a
+% slider changes a duration and the program answers again.
+% Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: the chart in
+% lines, a critical task's bar dithered and lit, the others outlined, the slack dashed and dim.
+:- use_view(plato).
+:- include('critical.lp').
+
+% ================================================================ the state
+:- state task/2.       % the durations (critical.lp's own, as they start)
+:- state orig/2.
+:- state booted/0.
+:- state sel/1.        % the task chosen (a click on its box's handle)
+
+add booted :- \+ booted.
+add orig(T, D) :- \+ booted, task(T, D).
+add task(T, D) :- slid(tasks, T, V), task(T, _), D is round(V).
+del task(T, D0) :- slid(tasks, T, _), task(T, D0).
+add task(T, D) :- clicked(tasks, reset), orig(T, D).
+del task(T, D) :- clicked(tasks, reset), task(T, D).
+add sel(T) :- clicked(node, h(T)).
+del sel(S) :- clicked(node, _), sel(S).
+
+% ================================================================ what the program says, and the slack
+begin(T, S) :- finish(T, F), task(T, D), S is F - D.
+% latest finish: the makespan for a last task, else the least of its successors' latest starts
+:- table latest(_, min).
+latest(T, M) :- task(T, _), \+ has_succ(T), makespan(M).
+latest(T, L) :- after(S, T), latest(S, LS), task(S, D), L is LS - D.
+has_succ(T) :- after(_, T).
+slack(T, K) :- finish(T, F), latest(T, L), K is L - F.
+critical(T) :- slack(T, 0).
+crit_link(T, P) :- after(T, P), critical(T), critical(P), begin(T, S), finish(P, F), S =:= F.
+% the rows: by earliest start, then name
+earlier(T2, T) :- begin(T2, S2), begin(T, S), S2 < S.
+earlier(T2, T) :- begin(T2, S), begin(T, S), T2 @< T.
+row(T, K) :- begin(T, _), aggregate_all(count, earlier(_, T), K).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: bars, arrows and words are lines and characters)
+title("Critical path").
+subtitle("Longest paths in the (max, +) semiring: critical.lp's earliest finish times finish/2 and the makespan, as a Gantt chart.").
+status(T) :- makespan(M), findall(K-X, (critical(X), row(X, K)), Ps), pairs_values(Ps, Cs), atomic_list_concat(Cs, " → ", C),
+    atomics_to_string(["makespan ", M, " · critical: ", C, " · slide a duration"], T).
+region(gantt, -3.4, -1.4, R, N) :- makespan(M), R is M + 3.2, aggregate_all(count, task(_, _), K), N is K + 0.2.
+% the time axis: a tick a unit, under the numbers (no grid through the bars: a bar's dots stay its own)
+line(gantt, tick(X), X, -0.3, X, -0.1) :- makespan(M), between(0, M, X).
+line(gantt, axis, 0, -0.1, M, -0.1) :- makespan(M).
+style(axis, tone, dim).  style(axis, glow, false).
+style(tick(X), tone, dim) :- makespan(M), between(0, M, X).
+style(tick(X), glow, false) :- makespan(M), between(0, M, X).
+text(gantt, tlabel(X), X, -0.55, X) :- makespan(M), between(0, M, X).
+style(tlabel(X), anchor, middle) :- makespan(M), between(0, M, X).
+style(tlabel(X), tone, mid) :- makespan(M), between(0, M, X).
+style(tlabel(X), size, 13) :- makespan(M), between(0, M, X).
+% the tasks: a box each, the slack a dashed box after it
+box(gantt, bar(T), S, Y0, F, Y1) :- begin(T, S), finish(T, F), row(T, K), Y0 is K + 0.18, Y1 is K + 0.82.
+style(bar(T), round, 0) :- task(T, _).
+style(bar(T), tone, hot) :- critical(T).
+style(bar(T), fill, hot) :- critical(T).
+style(bar(T), fill_alpha, 0.2) :- critical(T).
+style(bar(T), width, 1.6) :- critical(T).
+style(bar(T), tone, line) :- task(T, _), \+ critical(T).
+style(bar(T), width, 2.6) :- sel(T).
+box(gantt, slack(T), F, Y0, L, Y1) :- slack(T, K), K > 0, finish(T, F), latest(T, L), row(T, R), Y0 is R + 0.35, Y1 is R + 0.65.
+style(slack(T), tone, dim) :- slack(T, K), K > 0.
+style(slack(T), dash, [3, 3]) :- slack(T, K), K > 0.
+style(slack(T), glow, false) :- slack(T, K), K > 0.
+% (each task's name in a column on the left, as a Gantt chart has it: the bars carry no words)
+text(gantt, name(T), -0.35, Y, Txt) :- row(T, K), task(T, D), Y is K + 0.5, atomics_to_string([T, " ", D], Txt).
+style(name(T), anchor, end) :- task(T, _).
+style(name(T), tone, hot) :- critical(T).
+style(name(T), tone, line) :- task(T, _), \+ critical(T).
+style(name(T), size, 14) :- task(T, _).
+% a handle at each task's end: click it to choose the task
+node(gantt, h(T), F, Y) :- finish(T, F), row(T, K), Y is K + 0.5.
+size(h(T), 0.6) :- task(T, _).
+fill(h(T)) :- critical(T).
+cursor(h(T)) :- sel(T).
+% the precedences: from a task's finish to the next's start
+% a dependency: from the bottom of P's bar at its finish, along the gap under P's row (its upper
+% lane; the lower one is for coming back), then down
+% beside T's bar into its left end; or down just inside T's start into its top; and when a bar
+% between stands in the way of both, round the right of the rows between and back along the gap
+% above T's row. (A route may cross another task's slack, never its bar; curves from end to
+% start, bent over the rows between, ran through bars and slack and past handles.)
+dep_geo(T, P, FP, KP, S, KT) :- after(T, P), finish(P, FP), begin(T, S), row(P, KP), row(T, KT).
+between_row(T, P, Q) :- dep_geo(T, P, _, KP, _, KT), row(Q, K), K > KP, K < KT.
+in_way(T, P, side, soft) :- dep_geo(T, P, _, _, S, _), X is S - 0.22, between_row(T, P, Q), begin(Q, B), latest(Q, L), X >= B - 0.1, X =< L + 0.1.
+in_way(T, P, top, soft) :- dep_geo(T, P, _, _, S, _), X is S + 0.35, between_row(T, P, Q), begin(Q, B), latest(Q, L), X >= B - 0.1, X =< L + 0.1.
+in_way(T, P, side, hard) :- dep_geo(T, P, _, _, S, _), X is S - 0.22, between_row(T, P, Q), begin(Q, B), finish(Q, F), X >= B - 0.1, X =< F + 0.1.
+in_way(T, P, top, hard) :- dep_geo(T, P, _, _, S, _), X is S + 0.35, between_row(T, P, Q), begin(Q, B), finish(Q, F), X >= B - 0.1, X =< F + 0.1.
+route(T, P, side) :- dep_geo(T, P, _, _, _, _), \+ in_way(T, P, side, soft).
+route(T, P, top) :- dep_geo(T, P, _, _, _, _), in_way(T, P, side, soft), \+ in_way(T, P, top, soft).
+route(T, P, side) :- in_way(T, P, side, soft), in_way(T, P, top, soft), \+ in_way(T, P, side, hard).
+route(T, P, top) :- in_way(T, P, side, hard), in_way(T, P, top, soft), \+ in_way(T, P, top, hard).
+route(T, P, round) :- in_way(T, P, side, hard), in_way(T, P, top, hard).
+:- table round_x(_, _, max).
+round_x(T, P, X) :- between_row(T, P, Q), latest(Q, L), X is L + 0.6.
+dep_pt(T, P, 0, FP, Y) :- dep_geo(T, P, FP, KP, _, _), Y is KP + 0.82.
+dep_pt(T, P, 1, FP, Y) :- dep_geo(T, P, FP, KP, _, _), Y is KP + 0.93.
+dep_pt(T, P, 2, X, Y) :- route(T, P, side), dep_geo(T, P, _, KP, S, _), X is S - 0.22, Y is KP + 0.93.
+dep_pt(T, P, 3, X, Y) :- route(T, P, side), dep_geo(T, P, _, _, S, KT), X is S - 0.22, Y is KT + 0.5.
+dep_pt(T, P, 4, S, Y) :- route(T, P, side), dep_geo(T, P, _, _, S, KT), Y is KT + 0.5.
+dep_pt(T, P, 2, X, Y) :- route(T, P, top), dep_geo(T, P, _, KP, S, _), X is S + 0.35, Y is KP + 0.93.
+dep_pt(T, P, 3, X, Y) :- route(T, P, top), dep_geo(T, P, _, _, S, KT), X is S + 0.35, Y is KT + 0.18.
+dep_pt(T, P, 2, X, Y) :- route(T, P, round), round_x(T, P, X), dep_geo(T, P, _, KP, _, _), Y is KP + 0.93.
+dep_pt(T, P, 3, X, Y) :- route(T, P, round), round_x(T, P, X), dep_geo(T, P, _, _, _, KT), Y is KT + 0.07.
+dep_pt(T, P, 4, X, Y) :- route(T, P, round), dep_geo(T, P, _, _, S, KT), X is S - 0.22, Y is KT + 0.07.
+dep_pt(T, P, 5, X, Y) :- route(T, P, round), dep_geo(T, P, _, _, S, KT), X is S - 0.22, Y is KT + 0.5.
+dep_pt(T, P, 6, S, Y) :- route(T, P, round), dep_geo(T, P, _, _, S, KT), Y is KT + 0.5.
+polyline(gantt, dep(T, P), I, X, Y) :- dep_pt(T, P, I, X, Y).
+arrow(dep(T, P)) :- after(T, P).
+style(dep(T, P), tone, hot) :- crit_link(T, P).
+style(dep(T, P), tone, mid) :- after(T, P), \+ crit_link(T, P).
+style(dep(T, P), width, 0.8) :- after(T, P).
+% the makespan
+% (the makespan's line in pieces: through the gaps between the rows, and across a row only where
+% no bar ends there - one line from top to bottom ran through the last tasks' handles)
+line(gantt, span(K, gap), M, Y0, M, Y1) :- makespan(M), aggregate_all(count, task(_, _), N), between(0, N, K),
+    Y0 is max(-0.25, K - 0.18), Y1 is min(N, K + 0.18).
+line(gantt, span(K, row), M, Y0, M, Y1) :- makespan(M), row(T, K), finish(T, F), F < M, Y0 is K + 0.18, Y1 is K + 0.82.
+style(span(K, P), tone, hot) :- line(gantt, span(K, P), _, _, _, _).
+style(span(K, P), dash, [4, 3]) :- line(gantt, span(K, P), _, _, _, _).
+text(gantt, span_label, X, -1.15, T) :- makespan(M), X is M, atomics_to_string(["makespan ", M], T).
+style(span_label, tone, hot).  style(span_label, anchor, middle).  style(span_label, size, 14).
+
+% ================================================================ the panels
+panel(tasks, "Tasks", 1).
+span(tasks, 0, 1, note, "duration · finish/2 · slack · click a bar's end: that task").
+span(tasks, r(R), 1, strong, T) :- row(T, R).
+range(tasks, r(R), 2, T, 1, 9, D) :- row(T, R), task(T, D).
+span(tasks, r(R), 3, hot, D) :- row(T, R), task(T, D).
+span(tasks, r(R), 4, key, Txt) :- row(T, R), finish(T, F), atomics_to_string(["finish ", F], Txt).
+span(tasks, r(R), 5, plain, Txt) :- row(T, R), slack(T, K), K > 0, atomics_to_string(["slack ", K], Txt).
+tag(tasks, r(R), 5, "critical", on) :- row(T, R), critical(T).
+button(tasks, r(99), 1, reset, "Reset").
+
+panel(chosen, "Task", 2) :- sel(_).
+span(chosen, 1, 1, big, T) :- sel(T).
+span(chosen, 2, 1, key, "after") :- sel(_).
+span(chosen, 2, 2, plain, join(", ", L)) :- sel(T), findall(P, after(T, P), L), L \== [].
+span(chosen, 2, 2, note, "nothing: it can start at once") :- sel(T), \+ after(T, _).
+span(chosen, 3, 1, key, "before") :- sel(_).
+span(chosen, 3, 2, plain, join(", ", L)) :- sel(T), findall(S, after(S, T), L), L \== [].
+span(chosen, 3, 2, note, "nothing: a last task") :- sel(T), \+ after(_, T).
+span(chosen, 4, 1, plain, Txt) :- sel(T), begin(T, S), finish(T, F), latest(T, L),
+    atomics_to_string(["starts ", S, " at the earliest, finishes ", F, ", may finish as late as ", L], Txt).

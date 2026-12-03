@@ -1,0 +1,975 @@
+{"group": "brk_shop_what_is_this_place", "recs": ["shop_storeroom"]}
+{"group": "brk_shop_what_was_it_before", "recs": ["shop_storeroom", "shop_looks"]}
+{"group": "brk_shop_part_of_keep", "recs": ["shop_storeroom", "shop_looks"]}
+{"group": "brk_shop_how_long", "recs": ["shop_opened", "brannoc_who"]}
+{"group": "brk_shop_why_here", "recs": ["brannoc_keeps_lamp"]}
+{"group": "brk_shop_like_living_here", "recs": []}
+{"group": "brk_shop_monsters_come_up", "recs": ["monsters_wake_at_sight", "shop_storeroom"]}
+{"group": "brk_shop_noise_night", "recs": ["vaults_noises"]}
+{"group": "brk_shop_cold_night", "recs": []}
+{"group": "brk_shop_mid", "recs": []}
+{"group": "brk_shop_smells", "recs": []}
+{"group": "brk_shop_lovely", "recs": ["shop_looks"]}
+{"group": "brk_shop_doorframe_fix", "recs": ["shop_looks"]}
+{"group": "brk_shop_spooky", "recs": []}
+{"group": "brk_shop_hardest_part", "recs": ["slate_what"]}
+{"group": "brk_shop_like_job", "recs": []}
+{"group": "brk_shop_strangest", "recs": []}
+{"group": "brk_shop_many_come_back", "recs": ["slate_what"]}
+{"group": "brk_self_if_not_shopkeeper", "recs": ["brannoc_wants", "brannoc_dream_day"]}
+{"group": "brk_self_tell_about", "recs": ["brannoc_who"]}
+{"group": "brk_self_how_are_you", "recs": []}
+{"group": "brk_self_age", "recs": ["brannoc_age"]}
+{"group": "brk_self_thats_old", "recs": []}
+{"group": "brk_self_look_young", "recs": []}
+{"group": "brk_eye_how", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "brk_eye_where", "recs": ["eye_on_fourth"]}
+{"group": "brk_eye_did_it_hurt", "recs": ["eye_lost"]}
+{"group": "brk_eye_still_hurts", "recs": []}
+{"group": "brk_eye_sympathy", "recs": []}
+{"group": "brk_eye_scared", "recs": []}
+{"group": "brk_eye_killed_wraith", "recs": []}
+{"group": "brk_eye_get_away", "recs": ["wraith_where"]}
+{"group": "brk_self_pirate", "recs": ["eye_lost", "eye_on_fourth", "coast_road_farthest"]}
+{"group": "brk_self_name_ask", "recs": ["sign_words"]}
+{"group": "brk_self_name_origin", "recs": ["mother_ashby_what", "sign_words", "brannoc_born"]}
+{"group": "brk_self_before_delving", "recs": ["corwin_found_stairs", "brannoc_born"]}
+{"group": "brk_self_how_long_delved", "recs": ["brothers_delved"]}
+{"group": "brk_self_why_stop", "recs": ["brannoc_climbed_alone", "corwin_kept", "brannoc_went_back", "eye_lost"]}
+{"group": "brk_self_still_go_down", "recs": ["brannoc_went_back"]}
+{"group": "brk_self_miss_delving", "recs": []}
+{"group": "brk_self_go_back_down", "recs": ["brannoc_went_back", "brannoc_keeps_lamp"]}
+{"group": "brk_self_come_with_me", "recs": ["brannoc_went_back"]}
+{"group": "brk_self_deepest", "recs": ["brothers_delved"]}
+{"group": "brk_self_scariest", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "brk_self_bravest", "recs": ["brannoc_went_back", "brothers_delved"]}
+{"group": "brk_self_best_day", "recs": ["comb_found"]}
+{"group": "brk_self_worst_day", "recs": ["brannoc_climbed_alone", "brannoc_went_back"]}
+{"group": "brk_self_regrets", "recs": ["brannoc_climbed_alone"]}
+{"group": "brk_self_lonely", "recs": []}
+{"group": "brk_self_happy", "recs": []}
+{"group": "brk_self_what_makes_happy", "recs": []}
+{"group": "brk_self_fun", "recs": ["carvings_bought", "brannoc_whittles"]}
+{"group": "brk_carvings_what", "recs": ["carvings_bought", "children_dare"]}
+{"group": "brk_carve_wick", "recs": []}
+{"group": "brk_carve_warden", "recs": []}
+{"group": "brk_self_sleep", "recs": ["brannoc_hopes", "wick_kind"]}
+{"group": "brk_self_sleep_here", "recs": []}
+{"group": "brk_self_live_hollin", "recs": ["hollin_where", "carvings_bought"]}
+{"group": "brk_self_food", "recs": ["hollin_sends_food"]}
+{"group": "brk_self_drink", "recs": []}
+{"group": "brk_self_colour", "recs": []}
+{"group": "brk_self_wife", "recs": ["children_dare"]}
+{"group": "brk_self_wife_why_not", "recs": []}
+{"group": "brk_self_family", "recs": ["corwin_kept", "corwin_went_fifth"]}
+{"group": "brk_self_parents", "recs": ["mother_ashby_what", "father_kept_by_sea"]}
+{"group": "brk_parents_mother_like", "recs": ["mother_ashby_what", "comb_found"]}
+{"group": "brk_parents_look_like", "recs": []}
+{"group": "brk_self_grew_up", "recs": ["brannoc_born", "corwin_found_stairs", "coast_road_farthest"]}
+{"group": "brk_self_childhood_dream", "recs": ["father_kept_by_sea", "corwin_found_stairs"]}
+{"group": "brk_self_secret", "recs": ["coast_road_farthest", "father_kept_by_sea", "ember_to_sea"]}
+{"group": "brk_self_cry", "recs": []}
+{"group": "brk_self_fear", "recs": []}
+{"group": "brk_self_luck", "recs": []}
+{"group": "brk_self_laugh", "recs": ["corwin_laughed"]}
+{"group": "brk_self_cope", "recs": ["brannoc_went_back", "brannoc_keeps_lamp"]}
+{"group": "brk_self_best_friend", "recs": []}
+{"group": "brk_self_magic", "recs": []}
+{"group": "brk_self_sing", "recs": ["corwin_sang"]}
+{"group": "brk_brother_who", "recs": ["corwin_brother", "corwin_kept", "corwin_went_fifth"]}
+{"group": "brk_brother_what_happened", "recs": ["corwin_kept", "corwin_no_bones", "brannoc_climbed_alone", "brannoc_went_back"]}
+{"group": "brk_brother_like", "recs": ["corwin_brother", "corwin_laughed"]}
+{"group": "brk_brother_older", "recs": ["corwin_brother", "corwin_born", "brothers_delved"]}
+{"group": "brk_brother_why_went", "recs": ["brannoc_climbed_alone"]}
+{"group": "brk_brother_alone", "recs": ["brannoc_climbed_alone", "corwin_went_fifth"]}
+{"group": "brk_brother_stop_him", "recs": []}
+{"group": "brk_brother_search", "recs": ["brannoc_went_back", "lantern_on_stairs"]}
+{"group": "brk_brother_found", "recs": ["brannoc_went_back", "lantern_on_stairs", "corwin_no_bones", "lantern_in_shop"]}
+{"group": "brk_brother_alive", "recs": ["corwin_no_bones", "warden_keeps", "brannoc_keeps_lamp"]}
+{"group": "brk_brother_kept_how", "recs": ["corwin_no_bones", "warden_keeps", "lantern_on_stairs"]}
+{"group": "brk_brother_miss", "recs": []}
+{"group": "brk_brother_sorry", "recs": []}
+{"group": "brk_brother_fault", "recs": []}
+{"group": "brk_brother_when", "recs": ["corwin_went_fifth", "shop_opened", "slate_what"]}
+{"group": "brk_brother_boys", "recs": ["corwin_found_stairs"]}
+{"group": "brk_brother_delve_together", "recs": ["brothers_delved"]}
+{"group": "brk_brother_fighter", "recs": []}
+{"group": "brk_brother_brave_comfort", "recs": []}
+{"group": "brk_brother_like_me", "recs": ["corwin_laughed"]}
+{"group": "brk_brother_see_now", "recs": []}
+{"group": "brk_brother_came_back", "recs": []}
+{"group": "brk_brother_story", "recs": ["comb_found", "corwin_sang", "corwin_laughed"]}
+{"group": "brk_brother_fav_thing", "recs": ["corwin_laughed", "corwin_sang"]}
+{"group": "brk_brother_look", "recs": []}
+{"group": "brk_brother_carry", "recs": ["lantern_on_stairs", "lantern_in_shop", "brannoc_went_back"]}
+{"group": "brk_brother_bring_things", "recs": []}
+{"group": "brk_brother_will_find", "recs": []}
+{"group": "brk_brother_revenge", "recs": ["brannoc_wants", "ember_to_sea"]}
+{"group": "brk_brother_blame_warden", "recs": []}
+{"group": "brk_lantern_what", "recs": ["lantern_on_stairs", "lantern_in_shop"]}
+{"group": "brk_lantern_why_keep", "recs": ["lantern_in_shop"]}
+{"group": "brk_lantern_where_found", "recs": ["lantern_on_stairs", "brannoc_went_back", "lantern_in_shop"]}
+{"group": "brk_lantern_bring_back", "recs": ["lantern_in_shop"]}
+{"group": "brk_cat_have", "recs": ["wick_under_counter", "wick_came_up", "wick_rats"]}
+{"group": "brk_cat_name", "recs": []}
+{"group": "brk_cat_name_why", "recs": []}
+{"group": "brk_cat_sex", "recs": []}
+{"group": "brk_cat_age", "recs": ["wick_age", "wick_came_up"]}
+{"group": "brk_cat_origin", "recs": ["wick_from_vaults", "wick_came_up"]}
+{"group": "brk_cat_vaults", "recs": ["wick_from_vaults"]}
+{"group": "brk_cat_rats", "recs": ["wick_rats"]}
+{"group": "brk_cat_pet", "recs": ["wick_cross"]}
+{"group": "brk_cat_hissed", "recs": ["wick_cross"]}
+{"group": "brk_cat_likes_anyone", "recs": ["wick_cross"]}
+{"group": "brk_cat_cute", "recs": []}
+{"group": "brk_cat_food", "recs": ["wick_rats"]}
+{"group": "brk_cat_fish_gift", "recs": []}
+{"group": "brk_cat_buy", "recs": []}
+{"group": "brk_cat_love", "recs": []}
+{"group": "brk_cat_good", "recs": ["wick_cross"]}
+{"group": "brk_cat_under_counter", "recs": ["wick_under_counter"]}
+{"group": "brk_cat_bite", "recs": []}
+{"group": "brk_cat_magic", "recs": ["wick_from_vaults", "wick_came_up"]}
+{"group": "brk_cat_how_today", "recs": []}
+{"group": "brk_cat_outside", "recs": []}
+{"group": "brk_cat_dogs", "recs": []}
+{"group": "brk_cat_fear_wraith", "recs": ["wick_from_vaults"]}
+{"group": "brk_cat_come_here", "recs": []}
+{"group": "brk_cat_jokes", "recs": []}
+{"group": "brk_cat_greet_for_me", "recs": []}
+{"group": "brk_village_like", "recs": ["hollin_what", "hollin_where", "carvings_bought"]}
+{"group": "brk_village_far", "recs": ["hollin_where"]}
+{"group": "brk_village_go_often", "recs": []}
+{"group": "brk_village_who_lives", "recs": ["hollin_what", "potion_from_herbwife", "smith_grudge"]}
+{"group": "brk_village_think_of_you", "recs": ["carvings_bought", "hollin_what"]}
+{"group": "brk_village_bother", "recs": []}
+{"group": "brk_village_avoid_stairs", "recs": ["children_dare"]}
+{"group": "brk_village_monsters_up", "recs": ["hollin_what", "monsters_wake_at_sight", "shop_storeroom"]}
+{"group": "brk_village_inn", "recs": ["hollin_where", "hollin_what"]}
+{"group": "brk_village_baker", "recs": ["hollin_sends_food"]}
+{"group": "brk_village_baker_child", "recs": []}
+{"group": "brk_village_bread_gift", "recs": []}
+{"group": "brk_lord_who", "recs": ["hathe_built_keep", "hathe_set_miners_dig", "miners_found_ember", "hathe_vanished"]}
+{"group": "brk_lord_why_dig", "recs": ["hathe_set_miners_dig", "miners_found_ember", "hathe_greedy_verdict"]}
+{"group": "brk_lord_silver", "recs": ["miners_found_ember", "hathe_vanished", "comb_found"]}
+{"group": "brk_lord_fate", "recs": ["hathe_vanished", "miners_ran"]}
+{"group": "brk_lord_still_down", "recs": ["hathe_vanished"]}
+{"group": "brk_lord_warden_took", "recs": ["hathe_vanished", "corwin_kept"]}
+{"group": "brk_lord_opinion", "recs": ["hathe_greedy_verdict"]}
+{"group": "brk_lord_meet", "recs": []}
+{"group": "brk_lord_dug_himself", "recs": ["hathe_set_miners_dig", "miners_found_ember", "vaults_five_levels"]}
+{"group": "brk_miners_why_run", "recs": ["miners_ran", "hathe_vanished"]}
+{"group": "brk_miners_where", "recs": ["miners_ran"]}
+{"group": "brk_keep_ruined", "recs": ["keep_fell", "miners_ran", "hathe_vanished"]}
+{"group": "brk_keep_when", "recs": []}
+{"group": "brk_keep_haunted", "recs": []}
+{"group": "brk_keep_name", "recs": ["sign_words"]}
+{"group": "brk_keep_who_now", "recs": []}
+{"group": "brk_keep_towers", "recs": []}
+{"group": "brk_ember_what", "recs": ["ember_never_cools", "ember_looks", "ember_not_safe", "vaults_warm_from_ember"]}
+{"group": "brk_ember_do", "recs": ["ember_never_cools", "vaults_warm_from_ember", "cinders_sparks", "rock_warmer_deeper"]}
+{"group": "brk_ember_wishes", "recs": ["ember_wishes", "ember_to_sea", "gifts_lure"]}
+{"group": "brk_ember_why_want", "recs": ["ember_wishes"]}
+{"group": "brk_ember_sea", "recs": ["ember_to_sea", "sea_honest", "father_kept_by_sea", "jar_reward"]}
+{"group": "brk_ember_look", "recs": ["ember_looks"]}
+{"group": "brk_ember_seen", "recs": ["ember_in_hall"]}
+{"group": "brk_ember_touch", "recs": ["ember_not_safe", "ember_never_cools", "hathe_vanished"]}
+{"group": "brk_ember_origin", "recs": ["miners_found_ember", "who_dug_vaults", "smith_grandfather", "rock_warmer_deeper"]}
+{"group": "brk_ember_take", "recs": ["ember_to_sea", "jar_reward"]}
+{"group": "brk_ember_where", "recs": ["embers_hall_where", "ember_in_hall", "level5_warden"]}
+{"group": "brk_ember_fire", "recs": ["ember_never_cools", "ember_looks", "ember_not_safe"]}
+{"group": "brk_ember_can_i_have", "recs": ["ember_in_hall", "shop_sells", "ember_to_sea"]}
+{"group": "brk_ember_evil", "recs": ["ember_not_safe", "ember_to_sea"]}
+{"group": "brk_ember_warm", "recs": ["rock_warmer_deeper", "vaults_warmer_deeper", "vaults_warm_from_ember"]}
+{"group": "brk_ember_worse_deeper", "recs": ["vaults_warm_from_ember", "cinders_sparks", "vaults_five_levels"]}
+{"group": "brk_ember_no_cap", "recs": ["ember_never_cools"]}
+{"group": "brk_warden_who_guards", "recs": ["warden_set_guard", "ember_in_hall", "warden_never_sleeps", "warden_looks"]}
+{"group": "brk_warden_what", "recs": ["warden_looks", "warden_set_guard", "warden_maker_unknown", "corwin_kept"]}
+{"group": "brk_warden_why_guard", "recs": ["warden_maker_unknown", "warden_set_guard"]}
+{"group": "brk_warden_look", "recs": ["warden_looks"]}
+{"group": "brk_warden_big", "recs": ["warden_strongest", "warden_looks"]}
+{"group": "brk_warden_seen", "recs": []}
+{"group": "brk_warden_beaten", "recs": ["warden_never_sleeps", "jar_reward"]}
+{"group": "brk_warden_can_i_beat", "recs": ["warden_strongest", "each_kind_strikes"]}
+{"group": "brk_warden_weak_t0", "recs": ["warden_strongest", "warden_never_sleeps"]}
+{"group": "brk_warden_weak_t4", "recs": ["warden_side"]}
+{"group": "brk_warden_side_t0", "recs": ["warden_strongest"]}
+{"group": "brk_warden_side_t4", "recs": ["warden_side", "warden_strongest"]}
+{"group": "brk_warden_other_weakness", "recs": ["warden_never_sleeps", "warden_looks"]}
+{"group": "brk_warden_leave", "recs": ["warden_never_sleeps", "shop_storeroom"]}
+{"group": "brk_warden_why_not_leave", "recs": ["warden_set_guard", "warden_never_sleeps"]}
+{"group": "brk_warden_sleep", "recs": ["warden_never_sleeps", "warden_set_guard", "rest_advice", "monsters_wake_at_sight"]}
+{"group": "brk_warden_kill_me", "recs": ["warden_keeps", "slate_what"]}
+{"group": "brk_warden_scary", "recs": ["warden_never_sleeps", "corwin_kept", "ogre_strikes"]}
+{"group": "brk_warden_fear_more", "recs": ["eye_lost", "corwin_kept"]}
+{"group": "brk_warden_weapons", "recs": ["blade_from_smith", "warden_strongest", "every_blow_lands"]}
+{"group": "brk_warden_bring", "recs": ["blade_from_smith", "cinders_gather", "rest_advice", "warden_strongest"]}
+{"group": "brk_warden_worst", "recs": ["warden_strongest", "skeleton_tireless", "ogre_strikes", "kobold_reinforce"]}
+{"group": "brk_warden_after", "recs": ["eye_lost"]}
+{"group": "brk_warden_compare", "recs": ["ogre_strikes", "warden_strongest", "warden_never_sleeps", "warden_looks"]}
+{"group": "brk_warden_level", "recs": ["level5_warden", "embers_hall_where", "ember_in_hall", "warden_never_sleeps"]}
+{"group": "brk_levels_count", "recs": ["vaults_five_levels", "level5_warden"]}
+{"group": "brk_levels_lore_dump", "recs": ["vaults_five_levels", "miners_found_ember", "stairs_farthest", "monsters_wake_at_sight"]}
+{"group": "brk_levels_sounds_boring", "recs": []}
+{"group": "brk_level1", "recs": ["rat_where", "kobold_where", "shop_storeroom"]}
+{"group": "brk_level2", "recs": ["spider_where", "spider_look_up", "spider_looks"]}
+{"group": "brk_level3", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "brk_level4", "recs": ["ogre_looks", "eye_on_fourth"]}
+{"group": "brk_level5", "recs": ["level5_warden", "embers_hall_where", "ember_in_hall"]}
+{"group": "brk_level_hardest", "recs": ["level5_warden"]}
+{"group": "brk_level_start", "recs": ["rat_where", "kobold_where", "corridor_advice"]}
+{"group": "brk_monsters_weakest", "recs": ["rat_where"]}
+{"group": "brk_monsters_count", "recs": ["rat_where", "kobold_where", "spider_where", "skeleton_where"]}
+{"group": "brk_monsters_fear_most", "recs": []}
+{"group": "brk_monsters_why_wake", "recs": ["monsters_wake_at_sight", "shop_storeroom"]}
+{"group": "brk_wraith_vs_ogre", "recs": ["eye_lost"]}
+{"group": "brk_wraith_dangerous", "recs": ["eye_lost", "wraith_where"]}
+{"group": "brk_wraith_fight", "recs": ["wraith_where", "eye_lost"]}
+{"group": "brk_wraith_potion", "recs": []}
+{"group": "brk_wraith_ghosts", "recs": []}
+{"group": "brk_wraith_where", "recs": ["eye_on_fourth"]}
+{"group": "brk_wraith_hate", "recs": []}
+{"group": "brk_wraith_took_eye", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "brk_wraith_light", "recs": []}
+{"group": "brk_ghoul_what", "recs": ["ghoul_where_claim"]}
+{"group": "brk_ghoul_undead", "recs": []}
+{"group": "brk_ogre_undead", "recs": []}
+{"group": "brk_ghoul_vs_ogre", "recs": []}
+{"group": "brk_ghoul_vs_skeleton", "recs": []}
+{"group": "brk_ghoul_beat", "recs": ["corridor_advice"]}
+{"group": "brk_ogre_like", "recs": ["ogre_looks", "ogre_strikes"]}
+{"group": "brk_ogre_fight", "recs": ["ogre_strikes"]}
+{"group": "brk_ogre_killed", "recs": ["ogre_strikes"]}
+{"group": "brk_ogre_smart", "recs": ["ogre_looks"]}
+{"group": "brk_skeleton_origin", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "brk_skeleton_scary", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "brk_skeleton_blunt", "recs": ["skeleton_tireless"]}
+{"group": "brk_skeleton_vs_ogre", "recs": ["skeleton_where", "ogre_looks"]}
+{"group": "brk_spider_where", "recs": ["spider_where", "spider_look_up"]}
+{"group": "brk_spider_poison", "recs": ["spider_look_up"]}
+{"group": "brk_spider_big", "recs": ["spider_look_up", "spider_where"]}
+{"group": "brk_spider_advice", "recs": ["spider_look_up"]}
+{"group": "brk_spider_like", "recs": ["spider_look_up"]}
+{"group": "brk_spider_compare", "recs": ["spider_where", "skeleton_where", "vaults_five_levels"]}
+{"group": "brk_kobold_dangerous", "recs": ["kobold_reinforce", "corridor_advice"]}
+{"group": "brk_kobold_clever", "recs": ["kobold_reinforce"]}
+{"group": "brk_kobold_want", "recs": []}
+{"group": "brk_kobold_speak", "recs": ["corwin_laughed"]}
+{"group": "brk_kobold_corwin_kind", "recs": ["corwin_laughed"]}
+{"group": "brk_kobold_fight", "recs": ["corridor_advice", "kobold_reinforce"]}
+{"group": "brk_kobold_where", "recs": ["kobold_where"]}
+{"group": "brk_kobold_vs_rat", "recs": []}
+{"group": "brk_rat_dangerous", "recs": []}
+{"group": "brk_rat_eat", "recs": []}
+{"group": "brk_monsters_favourite", "recs": []}
+{"group": "brk_dragons", "recs": []}
+{"group": "brk_treasure", "recs": ["warden_set_guard"]}
+{"group": "brk_vaults_smell", "recs": []}
+{"group": "brk_stairs_where", "recs": ["stairs_farthest", "shop_storeroom"]}
+{"group": "brk_stairs_why_far", "recs": []}
+{"group": "brk_fifth_reached", "recs": []}
+{"group": "brk_player_my_name", "recs": []}
+{"group": "brk_player_remember_me", "recs": []}
+{"group": "brk_player_what_think", "recs": []}
+{"group": "brk_player_friends", "recs": []}
+{"group": "brk_player_brave", "recs": []}
+{"group": "brk_player_proud", "recs": []}
+{"group": "brk_player_coward", "recs": []}
+{"group": "brk_player_will_miss", "recs": ["slate_what"]}
+{"group": "brk_player_kind_thanks", "recs": []}
+{"group": "brk_player_thanks_shop", "recs": []}
+{"group": "brk_player_lost_parent", "recs": ["father_kept_by_sea"]}
+{"group": "brk_player_lost_sibling", "recs": []}
+{"group": "brk_player_lost_friend", "recs": []}
+{"group": "brk_player_my_fault", "recs": []}
+{"group": "brk_player_what_now", "recs": []}
+{"group": "brk_player_warden_has_them", "recs": ["warden_keeps", "corwin_no_bones"]}
+{"group": "brk_player_nervous", "recs": []}
+{"group": "brk_player_scared_dark", "recs": ["monsters_wake_at_sight"]}
+{"group": "brk_player_advice", "recs": ["rest_advice", "stairs_farthest", "corridor_advice"]}
+{"group": "brk_player_should_go", "recs": []}
+{"group": "brk_player_why_people_go", "recs": ["ember_wishes"]}
+{"group": "brk_player_promise_back", "recs": ["slate_what"]}
+{"group": "brk_player_will_get_ember", "recs": ["ember_to_sea", "warden_set_guard", "corwin_kept"]}
+{"group": "brk_player_beat_warden_lie", "recs": []}
+{"group": "brk_player_corwin_joke", "recs": []}
+{"group": "brk_player_jk", "recs": []}
+{"group": "brk_player_my_bad", "recs": []}
+{"group": "brk_player_sad_today", "recs": []}
+{"group": "brk_player_ok_sad", "recs": ["lantern_in_shop"]}
+{"group": "brk_player_personal", "recs": []}
+{"group": "brk_player_from_far", "recs": []}
+{"group": "brk_player_knight", "recs": []}
+{"group": "brk_player_wizard", "recs": []}
+{"group": "brk_player_age_seven", "recs": ["children_dare"]}
+{"group": "brk_player_has_dog", "recs": []}
+{"group": "brk_player_has_cat", "recs": []}
+{"group": "brk_player_killed_ogre", "recs": []}
+{"group": "brk_player_killed_small", "recs": []}
+{"group": "brk_player_kobold_banter", "recs": ["kobold_reinforce"]}
+{"group": "brk_player_hurt_back", "recs": []}
+{"group": "brk_player_bitten", "recs": []}
+{"group": "brk_player_look_bad", "recs": []}
+{"group": "brk_player_feel_better", "recs": []}
+{"group": "brk_player_song_about_you", "recs": ["corwin_sang"]}
+{"group": "brk_player_joke_told", "recs": ["corwin_laughed", "kobold_reinforce"]}
+{"group": "brk_player_jokes_like", "recs": ["kobold_reinforce", "corwin_laughed"]}
+{"group": "brk_world_weather", "recs": []}
+{"group": "brk_world_season", "recs": []}
+{"group": "brk_world_time", "recs": []}
+{"group": "brk_world_year", "recs": []}
+{"group": "brk_world_math", "recs": []}
+{"group": "brk_world_offworld", "recs": ["hollin_where"]}
+{"group": "brk_world_ai", "recs": []}
+{"group": "brk_world_who_made", "recs": ["brannoc_born"]}
+{"group": "brk_world_game", "recs": []}
+{"group": "brk_wares_potion_what", "recs": []}
+{"group": "brk_wares_potion_safe", "recs": []}
+{"group": "brk_wares_potion_maker", "recs": ["potion_from_herbwife"]}
+{"group": "brk_wares_potion_many", "recs": []}
+{"group": "brk_wares_blade_what", "recs": ["blade_from_smith", "smith_grudge"]}
+{"group": "followup_warden_why_guard", "recs": ["warden_maker_unknown", "warden_set_guard", "corwin_kept"]}
+{"group": "followup_warden_where", "recs": ["level5_warden", "embers_hall_where", "ember_in_hall", "warden_never_sleeps"]}
+{"group": "followup_warden_size", "recs": ["warden_strongest", "warden_looks"]}
+{"group": "followup_warden_look", "recs": ["warden_looks"]}
+{"group": "followup_warden_sleep", "recs": ["warden_never_sleeps", "monsters_wake_at_sight", "ember_in_hall"]}
+{"group": "followup_warden_leave", "recs": ["warden_never_sleeps", "shop_storeroom"]}
+{"group": "followup_warden_how_know", "recs": ["brannoc_went_back", "lantern_on_stairs", "warden_looks", "brothers_delved"]}
+{"group": "followup_warden_fought", "recs": ["brothers_delved", "brannoc_went_back"]}
+{"group": "followup_warden_fear", "recs": []}
+{"group": "followup_warden_hate", "recs": ["corwin_kept", "warden_never_sleeps"]}
+{"group": "followup_warden_killed", "recs": ["warden_keeps", "jar_reward", "warden_never_sleeps"]}
+{"group": "followup_warden_beat", "recs": ["warden_strongest", "each_kind_strikes", "rest_advice", "corridor_advice"]}
+{"group": "followup_warden_beat_trusted", "recs": ["warden_side"]}
+{"group": "followup_warden_why_side", "recs": []}
+{"group": "followup_warden_why_side_trusted", "recs": ["warden_side"]}
+{"group": "followup_warden_really", "recs": ["warden_never_sleeps", "monsters_wake_at_sight"]}
+{"group": "followup_ember_why_sea", "recs": ["ember_to_sea", "sea_honest", "father_kept_by_sea", "coast_road_farthest"]}
+{"group": "followup_ember_wishes", "recs": ["ember_wishes"]}
+{"group": "followup_ember_where", "recs": ["embers_hall_where", "stairs_farthest", "miners_found_ember", "vaults_warmer_deeper"]}
+{"group": "followup_ember_look", "recs": ["ember_looks", "ember_never_cools"]}
+{"group": "followup_ember_size", "recs": ["ember_looks", "ember_to_sea"]}
+{"group": "followup_ember_hot", "recs": ["ember_never_cools", "vaults_warm_from_ember", "rock_warmer_deeper", "ember_to_sea"]}
+{"group": "followup_ember_seen", "recs": ["ember_in_hall"]}
+{"group": "followup_ember_origin", "recs": ["miners_found_ember", "warden_maker_unknown", "who_dug_vaults"]}
+{"group": "followup_ember_dangerous", "recs": ["ember_not_safe", "ember_wishes", "ember_never_cools", "ember_to_sea"]}
+{"group": "followup_ember_take", "recs": ["ember_to_sea"]}
+{"group": "followup_ember_really", "recs": ["ember_never_cools", "rock_warmer_deeper", "ember_breathing_drafts"]}
+{"group": "followup_ember_and_warden", "recs": ["warden_set_guard", "warden_never_sleeps", "warden_maker_unknown", "corwin_kept"]}
+{"group": "followup_brother_alive", "recs": ["corwin_no_bones", "corwin_kept"]}
+{"group": "followup_brother_alive_trusted", "recs": ["warden_keeps", "corwin_no_bones", "brannoc_keeps_lamp", "slate_what"]}
+{"group": "followup_brother_like", "recs": ["corwin_brother", "corwin_laughed"]}
+{"group": "followup_brother_age", "recs": ["corwin_brother", "corwin_born"]}
+{"group": "followup_brother_why_go", "recs": ["corwin_found_stairs"]}
+{"group": "followup_brother_when", "recs": ["brannoc_climbed_alone", "shop_opened", "brannoc_went_back", "slate_what"]}
+{"group": "followup_brother_how_know", "recs": ["brannoc_went_back", "lantern_on_stairs", "corwin_no_bones", "warden_keeps"]}
+{"group": "followup_brother_miss", "recs": []}
+{"group": "followup_brother_why_not_save", "recs": ["brannoc_went_back", "lantern_on_stairs"]}
+{"group": "followup_brother_where", "recs": ["corwin_kept", "corwin_no_bones", "lantern_on_stairs"]}
+{"group": "followup_brother_look", "recs": []}
+{"group": "followup_brother_find", "recs": []}
+{"group": "followup_brother_and_then", "recs": ["brannoc_went_back", "lantern_on_stairs", "shop_opened", "brannoc_keeps_lamp"]}
+{"group": "followup_brother_and_parents", "recs": ["mother_ashby_what", "father_kept_by_sea"]}
+{"group": "followup_cat_name", "recs": ["wick_cross"]}
+{"group": "followup_cat_age", "recs": ["wick_age", "wick_came_up"]}
+{"group": "followup_cat_from", "recs": ["wick_came_up", "wick_from_vaults"]}
+{"group": "followup_cat_vaults", "recs": ["wick_from_vaults", "monsters_wake_at_sight"]}
+{"group": "followup_cat_grumpy", "recs": ["wick_cross", "wick_from_vaults"]}
+{"group": "followup_cat_pet", "recs": ["wick_cross"]}
+{"group": "followup_cat_rats", "recs": ["wick_rats"]}
+{"group": "followup_cat_look", "recs": []}
+{"group": "followup_cat_where", "recs": ["wick_under_counter"]}
+{"group": "followup_cat_talk", "recs": []}
+{"group": "followup_cat_sex", "recs": []}
+{"group": "followup_cat_nights", "recs": ["wick_kind", "brannoc_hopes"]}
+{"group": "followup_village_where", "recs": ["hollin_where"]}
+{"group": "followup_village_size", "recs": ["hollin_what"]}
+{"group": "followup_village_safe", "recs": ["hollin_what", "monsters_wake_at_sight"]}
+{"group": "followup_village_like_you", "recs": ["carvings_bought", "hollin_what", "hollin_sends_food"]}
+{"group": "followup_village_whats_there", "recs": ["hollin_what", "potion_from_herbwife", "blade_from_smith"]}
+{"group": "followup_village_why_not_live", "recs": ["brannoc_keeps_lamp"]}
+{"group": "followup_village_people", "recs": ["potion_from_herbwife", "smith_grudge", "children_dare", "carvings_bought"]}
+{"group": "followup_village_children", "recs": ["children_dare", "carvings_bought"]}
+{"group": "followup_village_and_herbwife", "recs": ["potion_from_herbwife"]}
+{"group": "followup_village_and_smith", "recs": ["blade_from_smith", "smith_grudge"]}
+{"group": "followup_shop_age", "recs": ["shop_opened", "shop_storeroom"]}
+{"group": "followup_shop_why_here", "recs": ["brannoc_keeps_lamp"]}
+{"group": "followup_shop_safe", "recs": ["monsters_wake_at_sight", "shop_storeroom"]}
+{"group": "followup_shop_before", "recs": ["shop_storeroom", "shop_looks"]}
+{"group": "followup_shop_roof", "recs": ["shop_looks"]}
+{"group": "followup_shop_doorframe", "recs": ["shop_looks"]}
+{"group": "followup_shop_sign", "recs": ["sign_words"]}
+{"group": "followup_shop_live", "recs": []}
+{"group": "followup_shop_business", "recs": []}
+{"group": "followup_shop_slate", "recs": ["slate_what"]}
+{"group": "followup_shop_really", "recs": ["monsters_wake_at_sight", "shop_storeroom"]}
+{"group": "followup_self_age", "recs": ["brannoc_age"]}
+{"group": "followup_self_why_quit", "recs": ["brannoc_climbed_alone", "brannoc_went_back", "lantern_on_stairs"]}
+{"group": "followup_self_how_long", "recs": ["brothers_delved", "brannoc_who"]}
+{"group": "followup_self_married", "recs": []}
+{"group": "followup_self_afraid", "recs": []}
+{"group": "followup_self_lonely", "recs": []}
+{"group": "followup_self_rich", "recs": ["jar_reward"]}
+{"group": "followup_self_why_stay", "recs": ["brannoc_keeps_lamp", "brannoc_wants"]}
+{"group": "followup_self_go_back", "recs": []}
+{"group": "followup_self_good", "recs": ["brothers_delved"]}
+{"group": "followup_self_from", "recs": ["brannoc_born", "corwin_found_stairs", "mother_ashby_what"]}
+{"group": "followup_self_hobby", "recs": ["brannoc_whittles", "carvings_bought"]}
+{"group": "followup_self_how_know", "recs": ["brothers_delved", "brannoc_who"]}
+{"group": "followup_eye_how", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "followup_eye_hurt", "recs": ["eye_lost"]}
+{"group": "followup_eye_when", "recs": ["eye_on_fourth"]}
+{"group": "followup_eye_which", "recs": []}
+{"group": "followup_eye_see", "recs": ["eye_lost"]}
+{"group": "followup_eye_patch", "recs": []}
+{"group": "followup_eye_fix", "recs": []}
+{"group": "followup_eye_and_wraith", "recs": ["wraith_where"]}
+{"group": "followup_eye_miss", "recs": []}
+{"group": "followup_eye_really", "recs": ["eye_lost"]}
+{"group": "followup_lord_who", "recs": ["hathe_built_keep", "hathe_set_miners_dig", "miners_found_ember", "hathe_vanished"]}
+{"group": "followup_lord_fate", "recs": ["hathe_vanished", "miners_ran"]}
+{"group": "followup_lord_why_dig", "recs": ["hathe_set_miners_dig", "miners_found_ember", "hathe_vanished"]}
+{"group": "followup_lord_like", "recs": ["hathe_greedy_verdict", "hathe_greedy"]}
+{"group": "followup_lord_miners", "recs": ["miners_ran", "keep_fell"]}
+{"group": "followup_lord_when", "recs": []}
+{"group": "followup_lord_how_know", "recs": []}
+{"group": "followup_lord_and_keep", "recs": ["keep_fell", "keep_looks", "shop_storeroom"]}
+{"group": "followup_keep_fate", "recs": ["keep_fell", "miners_ran", "hathe_vanished", "miners_found_ember"]}
+{"group": "followup_keep_where", "recs": ["shop_storeroom", "hollin_where"]}
+{"group": "followup_keep_old", "recs": ["hathe_built_keep", "keep_fell"]}
+{"group": "followup_keep_who_built", "recs": ["hathe_built_keep"]}
+{"group": "followup_keep_explore", "recs": ["keep_looks"]}
+{"group": "followup_keep_safe", "recs": ["shop_storeroom"]}
+{"group": "followup_keep_and_vaults", "recs": ["vaults_five_levels", "stairs_farthest", "shop_storeroom"]}
+{"group": "followup_vaults_deep", "recs": ["vaults_five_levels", "level5_warden", "ember_in_hall"]}
+{"group": "followup_vaults_who_dug", "recs": ["hathe_set_miners_dig"]}
+{"group": "followup_vaults_why_worse", "recs": ["vaults_five_levels"]}
+{"group": "followup_vaults_where", "recs": ["shop_storeroom", "stairs_farthest"]}
+{"group": "followup_vaults_rooms", "recs": ["vaults_five_levels", "monsters_wake_at_sight", "stairs_farthest", "corridor_advice"]}
+{"group": "followup_vaults_dark", "recs": []}
+{"group": "followup_vaults_treasure", "recs": ["comb_found"]}
+{"group": "followup_vaults_noise", "recs": ["vaults_noises"]}
+{"group": "followup_vaults_how_know", "recs": ["brothers_delved"]}
+{"group": "followup_vaults_danger", "recs": ["vaults_five_levels"]}
+{"group": "followup_levels_first", "recs": ["rat_where", "kobold_where", "corridor_advice"]}
+{"group": "followup_levels_second", "recs": ["spider_where", "spider_look_up"]}
+{"group": "followup_levels_third", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "followup_levels_fourth", "recs": ["ogre_strikes", "eye_on_fourth", "ogre_looks"]}
+{"group": "followup_levels_fifth", "recs": ["level5_warden", "embers_hall_where"]}
+{"group": "followup_levels_hardest", "recs": ["vaults_five_levels", "level5_warden", "rat_where", "kobold_where"]}
+{"group": "followup_levels_count", "recs": ["vaults_five_levels", "brothers_delved", "embers_hall_where"]}
+{"group": "followup_lantern_where_found", "recs": ["lantern_on_stairs"]}
+{"group": "followup_lantern_how_know", "recs": ["brothers_delved"]}
+{"group": "followup_lantern_look", "recs": []}
+{"group": "followup_lantern_why_keep", "recs": ["brannoc_keeps_lamp"]}
+{"group": "followup_lantern_anything_else", "recs": ["corwin_no_bones", "lantern_on_stairs"]}
+{"group": "followup_lantern_lamp", "recs": ["brannoc_keeps_lamp"]}
+{"group": "followup_stairs_where", "recs": ["stairs_farthest"]}
+{"group": "followup_stairs_why_far", "recs": []}
+{"group": "followup_stairs_how_know", "recs": ["stairs_farthest", "brothers_delved"]}
+{"group": "followup_stairs_long", "recs": ["brannoc_looks"]}
+{"group": "followup_stairs_safe", "recs": ["monsters_wake_at_sight", "rest_advice"]}
+{"group": "followup_stairs_back_up", "recs": []}
+{"group": "followup_rat_danger", "recs": []}
+{"group": "followup_rat_where", "recs": ["rat_where"]}
+{"group": "followup_rat_beat", "recs": ["corridor_advice"]}
+{"group": "followup_rat_big", "recs": []}
+{"group": "followup_rat_why_like", "recs": []}
+{"group": "followup_rat_and_kobolds", "recs": ["kobold_reinforce", "kobold_where", "corridor_advice"]}
+{"group": "followup_kobold_why_more", "recs": ["kobold_reinforce"]}
+{"group": "followup_kobold_beat", "recs": ["corridor_advice"]}
+{"group": "followup_kobold_look", "recs": ["kobold_where", "carvings_bought"]}
+{"group": "followup_kobold_where", "recs": ["kobold_where"]}
+{"group": "followup_kobold_loot", "recs": ["comb_found"]}
+{"group": "followup_kobold_dangerous", "recs": ["kobold_reinforce", "corridor_advice"]}
+{"group": "followup_kobold_and_spiders", "recs": ["spider_where", "spider_look_up"]}
+{"group": "followup_brother_kobolds", "recs": ["corwin_laughed"]}
+{"group": "followup_spider_where", "recs": ["spider_where", "spider_look_up"]}
+{"group": "followup_spider_big", "recs": []}
+{"group": "followup_spider_beat", "recs": ["spider_look_up"]}
+{"group": "followup_spider_bite", "recs": ["spider_look_up"]}
+{"group": "followup_spider_why_ceiling", "recs": ["spider_look_up"]}
+{"group": "followup_spider_and_skeletons", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "followup_skeleton_beat", "recs": ["skeleton_tireless"]}
+{"group": "followup_skeleton_why_tire", "recs": ["skeleton_tireless"]}
+{"group": "followup_skeleton_where", "recs": ["skeleton_where"]}
+{"group": "followup_skeleton_who", "recs": []}
+{"group": "followup_skeleton_look", "recs": ["skeleton_tireless"]}
+{"group": "followup_skeleton_and_ghouls", "recs": ["ghoul_where_claim"]}
+{"group": "followup_ghoul_where", "recs": ["ghoul_where_claim"]}
+{"group": "followup_ghoul_beat", "recs": ["corridor_advice"]}
+{"group": "followup_ghoul_fast", "recs": []}
+{"group": "followup_ghoul_claws", "recs": []}
+{"group": "followup_ghoul_hungry", "recs": []}
+{"group": "followup_ghoul_look", "recs": []}
+{"group": "followup_wraith_where", "recs": ["eye_on_fourth"]}
+{"group": "followup_wraith_beat", "recs": ["wraith_where"]}
+{"group": "followup_wraith_look", "recs": []}
+{"group": "followup_wraith_cold", "recs": ["wraith_where", "eye_lost"]}
+{"group": "followup_wraith_why_hate", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "followup_wraith_and_ogres", "recs": ["ogre_strikes", "ogre_looks"]}
+{"group": "followup_ogre_big", "recs": []}
+{"group": "followup_ogre_beat", "recs": ["ogre_strikes"]}
+{"group": "followup_ogre_slow", "recs": ["ogre_looks"]}
+{"group": "followup_ogre_hit", "recs": ["ogre_strikes"]}
+{"group": "followup_ogre_where", "recs": ["ogre_looks"]}
+{"group": "followup_ogre_and_warden", "recs": ["warden_strongest", "warden_looks", "level5_warden", "ogre_looks"]}
+{"group": "followup_dragons_real", "recs": []}
+{"group": "followup_dragons_book", "recs": []}
+{"group": "followup_dragons_why_not", "recs": []}
+{"group": "followup_monsters_why_wake", "recs": ["monsters_wake_at_sight"]}
+{"group": "followup_monsters_why_attack", "recs": ["monsters_hungry"]}
+{"group": "followup_monsters_worst", "recs": ["warden_strongest"]}
+{"group": "followup_monsters_come_up", "recs": ["monsters_wake_at_sight", "hollin_what", "shop_storeroom"]}
+{"group": "followup_monsters_how_many", "recs": []}
+{"group": "followup_monsters_favourite", "recs": []}
+{"group": "followup_ember_afterward", "recs": ["brannoc_dream_day", "jar_reward", "coast_road_farthest"]}
+{"group": "followup_ember_afterward_trusted", "recs": ["brannoc_dream_day", "brannoc_wants", "jar_reward", "corwin_no_bones"]}
+{"group": "followup_ember_sea", "recs": ["coast_road_farthest", "father_kept_by_sea", "ember_to_sea"]}
+{"group": "followup_warden_origin", "recs": ["warden_maker_unknown", "who_dug_vaults"]}
+{"group": "followup_self_future", "recs": ["brannoc_dream_day"]}
+{"group": "followup_shop_and_cat", "recs": ["wick_under_counter", "wick_came_up"]}
+{"group": "life_name", "recs": []}
+{"group": "life_who_are_you", "recs": ["brannoc_who"]}
+{"group": "life_nickname", "recs": []}
+{"group": "life_name_meaning", "recs": []}
+{"group": "life_surname", "recs": []}
+{"group": "life_age", "recs": ["brannoc_age"]}
+{"group": "life_age_look_older", "recs": []}
+{"group": "life_birthday", "recs": []}
+{"group": "life_when_start_delving", "recs": ["corwin_found_stairs", "brannoc_who"]}
+{"group": "life_where_from", "recs": ["brannoc_born", "coast_road_farthest"]}
+{"group": "life_childhood", "recs": ["mother_ashby_what"]}
+{"group": "life_were_you_delver", "recs": ["brothers_delved"]}
+{"group": "life_how_long_delved", "recs": ["brannoc_who", "brothers_delved"]}
+{"group": "life_why_start_delving", "recs": ["corwin_found_stairs", "brothers_delved"]}
+{"group": "life_delver_good", "recs": ["brothers_delved"]}
+{"group": "life_best_haul", "recs": ["comb_found"]}
+{"group": "life_comb_followup", "recs": ["comb_found"]}
+{"group": "life_how_deep", "recs": ["brothers_delved"]}
+{"group": "life_saw_ember", "recs": ["ember_in_hall", "ember_looks"]}
+{"group": "life_ember_turned_back", "recs": ["brothers_delved"]}
+{"group": "life_miss_delving", "recs": []}
+{"group": "life_still_delve", "recs": ["brannoc_went_back"]}
+{"group": "life_come_with_me", "recs": ["brannoc_keeps_lamp"]}
+{"group": "life_worst_day", "recs": ["brannoc_climbed_alone", "brannoc_went_back"]}
+{"group": "life_scariest", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "life_scars", "recs": ["brannoc_looks", "eye_on_fourth", "eye_lost"]}
+{"group": "life_limp", "recs": ["brannoc_looks", "eye_lost"]}
+{"group": "life_map", "recs": ["brothers_delved", "stairs_farthest"]}
+{"group": "life_old_gear", "recs": ["shop_fittings", "lantern_in_shop"]}
+{"group": "life_kill_count", "recs": ["monsters_hungry"]}
+{"group": "life_who_led", "recs": ["brothers_delved"]}
+{"group": "life_dragon_seen", "recs": []}
+{"group": "life_eye_how", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "life_eye_warden", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "life_eye_hurt", "recs": []}
+{"group": "life_eye_see", "recs": ["eye_lost"]}
+{"group": "life_eye_patch_compliment", "recs": ["coast_road_farthest"]}
+{"group": "life_eye_when", "recs": []}
+{"group": "life_wraith_fought", "recs": []}
+{"group": "life_wraith_feel", "recs": ["wraith_where", "eye_lost"]}
+{"group": "life_one_eye_life", "recs": ["sign_words"]}
+{"group": "life_eye_heal", "recs": []}
+{"group": "life_why_quit", "recs": ["brannoc_climbed_alone", "brannoc_went_back", "lantern_on_stairs"]}
+{"group": "life_quit_regret", "recs": []}
+{"group": "life_how_end_up_here", "recs": ["brannoc_climbed_alone", "brannoc_went_back"]}
+{"group": "life_why_stay", "recs": ["brannoc_keeps_lamp"]}
+{"group": "life_shop_how_long", "recs": ["shop_opened", "shop_storeroom"]}
+{"group": "life_first_day", "recs": []}
+{"group": "life_shop_building", "recs": ["shop_storeroom", "shop_looks"]}
+{"group": "life_roof", "recs": ["shop_looks"]}
+{"group": "life_lintel", "recs": ["shop_looks"]}
+{"group": "life_shop_safe", "recs": ["monsters_wake_at_sight", "shop_storeroom"]}
+{"group": "life_shop_name", "recs": ["sign_words"]}
+{"group": "life_sign_painter", "recs": ["sign_words"]}
+{"group": "life_sign_leans", "recs": ["sign_words"]}
+{"group": "life_sign_faded", "recs": []}
+{"group": "life_live_here", "recs": []}
+{"group": "life_neighbours", "recs": ["shop_storeroom", "hollin_where"]}
+{"group": "life_customers", "recs": []}
+{"group": "life_goat", "recs": []}
+{"group": "life_slate", "recs": ["slate_what"]}
+{"group": "life_slate_corwin", "recs": ["slate_what"]}
+{"group": "life_slate_mine", "recs": ["slate_what"]}
+{"group": "life_knock", "recs": []}
+{"group": "life_jar", "recs": ["jar_reward"]}
+{"group": "life_rich", "recs": ["jar_reward"]}
+{"group": "life_noise", "recs": ["vaults_noises"]}
+{"group": "life_lamp", "recs": ["brannoc_keeps_lamp"]}
+{"group": "life_lantern", "recs": ["lantern_on_stairs", "lantern_in_shop", "brannoc_went_back"]}
+{"group": "life_lantern_light", "recs": []}
+{"group": "life_lantern_give", "recs": []}
+{"group": "life_brother_who", "recs": ["corwin_brother", "corwin_kept", "corwin_went_fifth", "brothers_delved"]}
+{"group": "life_brother_what_happened", "recs": ["corwin_kept", "corwin_no_bones", "brannoc_went_back", "lantern_on_stairs"]}
+{"group": "life_brother_alive", "recs": ["corwin_no_bones", "warden_keeps", "brannoc_keeps_lamp"]}
+{"group": "life_brother_like", "recs": ["corwin_brother", "corwin_laughed"]}
+{"group": "life_brother_older", "recs": ["corwin_brother", "corwin_born"]}
+{"group": "life_brother_went_after", "recs": ["brannoc_went_back", "lantern_on_stairs"]}
+{"group": "life_brother_stop_looking", "recs": ["brannoc_keeps_lamp", "brannoc_went_back"]}
+{"group": "life_brother_why_fifth", "recs": []}
+{"group": "life_brother_warden_kill", "recs": ["corwin_kept", "warden_keeps", "corwin_no_bones"]}
+{"group": "life_brother_miss", "recs": []}
+{"group": "life_brother_sorry", "recs": ["lantern_in_shop"]}
+{"group": "life_brother_hope_guarded", "recs": []}
+{"group": "life_brother_hope", "recs": ["warden_keeps", "brannoc_keeps_lamp", "brannoc_hopes"]}
+{"group": "life_brother_find", "recs": ["lantern_in_shop"]}
+{"group": "life_brother_message", "recs": ["brannoc_keeps_lamp"]}
+{"group": "life_brother_bones", "recs": []}
+{"group": "life_brother_hero", "recs": []}
+{"group": "life_brother_childhood", "recs": ["corwin_found_stairs"]}
+{"group": "life_brother_looks", "recs": []}
+{"group": "life_brother_sing", "recs": ["corwin_sang"]}
+{"group": "life_joke", "recs": ["kobold_reinforce", "corwin_laughed"]}
+{"group": "life_brother_last", "recs": []}
+{"group": "life_brother_family", "recs": []}
+{"group": "life_brother_blame", "recs": []}
+{"group": "life_cat_who", "recs": ["wick_under_counter", "wick_came_up", "wick_rats"]}
+{"group": "life_cat_name_why", "recs": []}
+{"group": "life_cat_age", "recs": ["wick_age", "wick_came_up"]}
+{"group": "life_cat_from", "recs": ["wick_came_up", "wick_from_vaults"]}
+{"group": "life_cat_from_vaults", "recs": ["wick_from_vaults"]}
+{"group": "life_cat_pet", "recs": ["wick_cross"]}
+{"group": "life_cat_grumpy", "recs": ["wick_cross", "wick_from_vaults"]}
+{"group": "life_cat_like_me", "recs": []}
+{"group": "life_cat_food", "recs": ["wick_rats"]}
+{"group": "life_cat_rats", "recs": ["wick_rats"]}
+{"group": "life_cat_sleep", "recs": ["wick_under_counter", "wick_kind"]}
+{"group": "life_cat_looks", "recs": []}
+{"group": "life_cat_talk", "recs": []}
+{"group": "life_cat_sell", "recs": []}
+{"group": "life_cat_love", "recs": []}
+{"group": "life_cat_hello", "recs": []}
+{"group": "life_cat_gift", "recs": []}
+{"group": "life_cat_male", "recs": []}
+{"group": "life_village_what", "recs": ["hollin_where", "hollin_what", "carvings_bought"]}
+{"group": "life_village_where", "recs": ["hollin_where"]}
+{"group": "life_village_people", "recs": ["hollin_what", "carvings_bought", "hollin_sends_food"]}
+{"group": "life_village_live", "recs": ["hollin_what", "brannoc_keeps_lamp"]}
+{"group": "life_village_inn", "recs": []}
+{"group": "life_village_baker", "recs": ["hollin_sends_food"]}
+{"group": "life_village_herbwife", "recs": ["potion_from_herbwife"]}
+{"group": "life_village_smith", "recs": ["blade_from_smith", "smith_grudge"]}
+{"group": "life_village_children", "recs": ["children_dare", "carvings_bought"]}
+{"group": "life_village_market", "recs": []}
+{"group": "life_village_safe", "recs": ["hollin_what", "monsters_wake_at_sight"]}
+{"group": "life_food", "recs": ["hollin_sends_food"]}
+{"group": "life_food_vaults", "recs": []}
+{"group": "life_food_share", "recs": []}
+{"group": "life_drink", "recs": []}
+{"group": "life_drink_toast", "recs": []}
+{"group": "life_drink_with_me", "recs": []}
+{"group": "life_sleep", "recs": []}
+{"group": "life_sleep_well", "recs": ["wick_kind"]}
+{"group": "life_tired", "recs": []}
+{"group": "life_books", "recs": []}
+{"group": "life_books_dragon", "recs": []}
+{"group": "life_books_borrow", "recs": []}
+{"group": "life_carving", "recs": ["brannoc_whittles", "carvings_bought"]}
+{"group": "life_carving_what", "recs": []}
+{"group": "life_carving_buyers", "recs": ["carvings_bought", "children_dare"]}
+{"group": "life_carving_give", "recs": []}
+{"group": "life_hobbies", "recs": ["brannoc_whittles", "carvings_bought"]}
+{"group": "life_counting", "recs": []}
+{"group": "life_routine", "recs": []}
+{"group": "life_music", "recs": []}
+{"group": "life_lonely", "recs": []}
+{"group": "life_pray", "recs": []}
+{"group": "life_luck", "recs": []}
+{"group": "life_seasons", "recs": []}
+{"group": "life_afraid", "recs": []}
+{"group": "life_fear_most", "recs": ["corwin_kept"]}
+{"group": "life_fear_good", "recs": []}
+{"group": "life_death", "recs": []}
+{"group": "life_dreams", "recs": ["brannoc_hopes", "wick_kind"]}
+{"group": "life_dreams_wick", "recs": ["wick_kind"]}
+{"group": "life_wish", "recs": ["brannoc_wants"]}
+{"group": "life_op_monsters", "recs": ["monsters_hungry"]}
+{"group": "life_op_fav_monster", "recs": []}
+{"group": "life_op_rats_why", "recs": []}
+{"group": "life_op_kobolds", "recs": ["corwin_laughed", "brannoc_looks"]}
+{"group": "life_op_heroes", "recs": []}
+{"group": "life_op_knights", "recs": []}
+{"group": "life_op_wizards", "recs": []}
+{"group": "life_op_barbarians", "recs": []}
+{"group": "life_op_thieves", "recs": []}
+{"group": "life_op_elves", "recs": []}
+{"group": "life_op_ember", "recs": ["jar_reward", "ember_to_sea", "father_kept_by_sea"]}
+{"group": "life_op_ember_why", "recs": ["ember_to_sea", "father_kept_by_sea", "vaults_warm_from_ember", "keep_fell"]}
+{"group": "life_op_lord", "recs": ["hathe_greedy_verdict", "miners_found_ember"]}
+{"group": "life_op_warden_feel", "recs": ["brannoc_wants", "slate_what"]}
+{"group": "life_op_player", "recs": []}
+{"group": "life_wisdom", "recs": []}
+{"group": "life_father", "recs": ["father_kept_by_sea"]}
+{"group": "life_father_sea", "recs": ["father_kept_by_sea"]}
+{"group": "life_sea", "recs": ["coast_road_farthest", "father_kept_by_sea", "ember_to_sea"]}
+{"group": "life_sea_warm", "recs": ["ember_to_sea", "ember_never_cools"]}
+{"group": "life_mother", "recs": ["mother_ashby_what", "comb_found"]}
+{"group": "life_mother_alive", "recs": []}
+{"group": "life_mother_name", "recs": []}
+{"group": "life_goats", "recs": ["mother_ashby_what", "brannoc_born"]}
+{"group": "life_siblings_other", "recs": []}
+{"group": "life_married", "recs": []}
+{"group": "life_sweetheart_guarded", "recs": []}
+{"group": "life_sweetheart", "recs": ["baker_daughter_married"]}
+{"group": "life_sweetheart_more", "recs": ["baker_daughter_married"]}
+{"group": "life_children", "recs": ["children_dare"]}
+{"group": "life_regrets", "recs": []}
+{"group": "life_regret_eye", "recs": []}
+{"group": "life_retire", "recs": ["brannoc_wants", "brannoc_keeps_lamp"]}
+{"group": "life_future", "recs": ["brannoc_dream_day"]}
+{"group": "life_garden", "recs": ["brannoc_dream_day"]}
+{"group": "life_afterward_guarded", "recs": []}
+{"group": "life_afterward", "recs": ["brannoc_dream_day"]}
+{"group": "life_tomorrow", "recs": []}
+{"group": "life_leave", "recs": ["brannoc_keeps_lamp"]}
+{"group": "life_happy", "recs": []}
+{"group": "life_proud", "recs": ["comb_found", "slate_what"]}
+{"group": "life_name_slate_wipe", "recs": ["slate_what"]}
+{"group": "life_patch_why_wear", "recs": []}
+{"group": "life_cat_job", "recs": ["wick_rats", "wick_kind"]}
+{"group": "life_eye_today", "recs": []}
+{"group": "life_eye_which", "recs": []}
+{"group": "life_age_feel", "recs": []}
+{"group": "life_brother_kind", "recs": ["corwin_laughed"]}
+{"group": "life_brother_when", "recs": ["shop_opened", "slate_what"]}
+{"group": "life_brother_team", "recs": ["brothers_delved"]}
+{"group": "life_brother_laugh", "recs": ["corwin_laughed"]}
+{"group": "life_wraith_opinion", "recs": ["wraith_where", "eye_lost"]}
+{"group": "life_sign_why_dark", "recs": ["sign_words", "shop_storeroom", "monsters_wake_at_sight"]}
+{"group": "life_shopkeeping", "recs": []}
+{"group": "life_helpers", "recs": []}
+{"group": "life_village_name", "recs": []}
+{"group": "life_carving_time", "recs": []}
+{"group": "life_teach_carve", "recs": []}
+{"group": "life_books_why_reread", "recs": []}
+{"group": "life_lantern_where_found", "recs": ["lantern_on_stairs"]}
+{"group": "life_quit_eye", "recs": []}
+{"group": "life_best_friend", "recs": []}
+{"group": "life_secret", "recs": []}
+{"group": "life_why_help", "recs": []}
+{"group": "life_favourite_color", "recs": []}
+{"group": "life_how_end_eye_corwin", "recs": []}
+{"group": "lore_vaults_what", "recs": ["vaults_five_levels", "hathe_set_miners_dig", "miners_found_ember", "monsters_wake_at_sight"]}
+{"group": "lore_vaults_where", "recs": ["shop_storeroom"]}
+{"group": "lore_vaults_levels", "recs": ["vaults_five_levels"]}
+{"group": "lore_vaults_who_dug", "recs": ["hathe_set_miners_dig", "miners_found_ember", "hathe_vanished"]}
+{"group": "lore_vaults_how_old", "recs": []}
+{"group": "lore_vaults_layout", "recs": ["vaults_five_levels", "monsters_wake_at_sight", "stairs_farthest", "corridor_advice"]}
+{"group": "lore_vaults_what_lives", "recs": ["rat_where", "kobold_where", "spider_where", "skeleton_where"]}
+{"group": "lore_vaults_deeper_worse", "recs": ["vaults_five_levels"]}
+{"group": "lore_vaults_map", "recs": ["brothers_delved", "stairs_farthest"]}
+{"group": "lore_vaults_bottom", "recs": ["embers_hall_where", "ember_in_hall", "level5_warden"]}
+{"group": "lore_vaults_should_go", "recs": []}
+{"group": "lore_vaults_way_out", "recs": []}
+{"group": "lore_vaults_cold", "recs": ["vaults_warmer_deeper", "vaults_warm_from_ember", "level5_warden"]}
+{"group": "lore_vaults_noise", "recs": ["vaults_noises"]}
+{"group": "lore_vaults_other_people", "recs": ["slate_what"]}
+{"group": "lore_vaults_name", "recs": ["ember_never_cools", "miners_found_ember"]}
+{"group": "lore_vaults_fu_been", "recs": ["brothers_delved", "eye_lost", "corwin_kept"]}
+{"group": "lore_vaults_fu_dark", "recs": []}
+{"group": "lore_vaults_fu_long", "recs": ["stairs_farthest"]}
+{"group": "lore_vaults_fu_why_go", "recs": ["ember_wishes"]}
+{"group": "lore_vaults_fu_lost", "recs": ["stairs_farthest"]}
+{"group": "lore_level1_what", "recs": ["rat_where", "kobold_where", "corridor_advice"]}
+{"group": "lore_level2_what", "recs": ["spider_where", "spider_look_up"]}
+{"group": "lore_level3_what", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "lore_level4_what", "recs": ["ogre_strikes", "eye_on_fourth"]}
+{"group": "lore_level5_what", "recs": ["level5_warden", "embers_hall_where", "corwin_went_fifth"]}
+{"group": "lore_level_hardest", "recs": ["level5_warden", "eye_on_fourth"]}
+{"group": "lore_level_rooms_count", "recs": ["stairs_farthest"]}
+{"group": "lore_level_first_room", "recs": ["rat_where", "shop_storeroom"]}
+{"group": "lore_level1_fu_hard", "recs": ["kobold_reinforce", "corridor_advice"]}
+{"group": "lore_level1_fu_below", "recs": ["spider_where", "spider_look_up"]}
+{"group": "lore_level2_fu_below", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "lore_level2_fu_hard", "recs": ["spider_look_up"]}
+{"group": "lore_level3_fu_below", "recs": ["eye_on_fourth"]}
+{"group": "lore_level3_fu_why_bones", "recs": []}
+{"group": "lore_level4_fu_below", "recs": ["level5_warden", "embers_hall_where", "lantern_on_stairs"]}
+{"group": "lore_level4_fu_why_bad", "recs": ["ogre_strikes"]}
+{"group": "lore_level5_fu_hot", "recs": ["vaults_warm_from_ember", "ember_never_cools", "vaults_warmer_deeper"]}
+{"group": "lore_level5_fu_been", "recs": ["brannoc_went_back", "lantern_on_stairs", "brannoc_climbed_alone"]}
+{"group": "lore_level5_fu_below", "recs": ["vaults_five_levels", "embers_hall_where", "level5_warden"]}
+{"group": "lore_stairs_where", "recs": ["stairs_farthest"]}
+{"group": "lore_stairs_why_far", "recs": []}
+{"group": "lore_stairs_up", "recs": []}
+{"group": "lore_stairs_safe", "recs": ["monsters_wake_at_sight", "lantern_on_stairs"]}
+{"group": "lore_stairs_count", "recs": ["brannoc_age"]}
+{"group": "lore_stairs_fu_cant_find", "recs": ["stairs_farthest"]}
+{"group": "lore_stairs_fu_far", "recs": ["stairs_farthest", "corridor_advice"]}
+{"group": "lore_keep_what", "recs": ["hathe_built_keep", "keep_fell", "miners_ran", "shop_storeroom"]}
+{"group": "lore_keep_who_built", "recs": ["hathe_built_keep", "hathe_vanished", "hathe_greedy_verdict"]}
+{"group": "lore_keep_why_ruined", "recs": ["keep_fell", "hathe_vanished", "miners_ran"]}
+{"group": "lore_keep_where", "recs": ["shop_storeroom", "hollin_where"]}
+{"group": "lore_keep_haunted", "recs": []}
+{"group": "lore_keep_explore", "recs": ["keep_looks"]}
+{"group": "lore_keep_fu_when", "recs": ["corwin_found_stairs"]}
+{"group": "lore_keep_fu_safe", "recs": ["shop_storeroom"]}
+{"group": "lore_lord_who", "recs": ["hathe_built_keep", "hathe_set_miners_dig", "miners_found_ember", "hathe_vanished"]}
+{"group": "lore_lord_fate", "recs": ["hathe_vanished", "miners_ran"]}
+{"group": "lore_lord_why_dig", "recs": ["hathe_set_miners_dig", "miners_found_ember", "hathe_greedy"]}
+{"group": "lore_lord_opinion", "recs": ["hathe_greedy_verdict"]}
+{"group": "lore_lord_fu_dead", "recs": ["hathe_vanished"]}
+{"group": "lore_lord_fu_like", "recs": ["hathe_greedy_verdict", "hathe_greedy"]}
+{"group": "lore_lord_fu_silver", "recs": ["miners_found_ember"]}
+{"group": "lore_miners_who", "recs": ["hathe_set_miners_dig", "miners_ran"]}
+{"group": "lore_miners_fate", "recs": ["miners_ran"]}
+{"group": "lore_miners_fu_why", "recs": ["miners_ran", "hathe_vanished"]}
+{"group": "lore_history_story", "recs": ["hathe_built_keep", "miners_found_ember", "hathe_vanished", "keep_fell"]}
+{"group": "lore_history_monsters_origin", "recs": ["monsters_hungry"]}
+{"group": "lore_history_first_delvers", "recs": ["corwin_found_stairs", "brothers_delved", "hathe_vanished"]}
+{"group": "lore_history_anyone_reached", "recs": ["corwin_kept", "hathe_vanished", "jar_reward", "slate_what"]}
+{"group": "lore_ember_what", "recs": ["ember_never_cools", "miners_found_ember", "vaults_warm_from_ember", "cinders_sparks"]}
+{"group": "lore_ember_where", "recs": ["embers_hall_where", "ember_in_hall", "ember_looks", "vaults_warmer_deeper"]}
+{"group": "lore_ember_wishes", "recs": ["ember_wishes", "ember_to_sea", "hathe_vanished"]}
+{"group": "lore_ember_take", "recs": ["ember_to_sea", "shop_sells"]}
+{"group": "lore_ember_destroy", "recs": ["ember_to_sea", "smith_grudge", "jar_reward"]}
+{"group": "lore_ember_opinion", "recs": ["jar_reward", "ember_to_sea", "miners_ran"]}
+{"group": "lore_ember_looks", "recs": ["ember_looks"]}
+{"group": "lore_ember_found", "recs": ["miners_found_ember", "hathe_vanished", "smith_grandfather", "rock_warmer_deeper"]}
+{"group": "lore_ember_seen", "recs": ["ember_in_hall"]}
+{"group": "lore_ember_dangerous", "recs": ["ember_not_safe", "ember_never_cools", "jar_reward"]}
+{"group": "lore_ember_why_want", "recs": ["ember_wishes", "ember_never_cools"]}
+{"group": "lore_ember_plea_trusted", "recs": ["ember_to_sea", "brannoc_dream_day", "jar_reward", "sea_honest"]}
+{"group": "lore_ember_plea_guarded", "recs": ["ember_to_sea"]}
+{"group": "lore_ember_fu_hot", "recs": ["ember_never_cools", "vaults_warm_from_ember"]}
+{"group": "lore_ember_fu_why_sea", "recs": ["ember_to_sea", "sea_honest", "father_kept_by_sea", "coast_road_farthest"]}
+{"group": "lore_ember_fu_alive", "recs": ["ember_breathing_drafts", "vaults_warm_from_ember", "ember_never_cools"]}
+{"group": "lore_ember_fu_worth", "recs": ["jar_reward", "shop_sells", "ember_to_sea"]}
+{"group": "lore_warden_what", "recs": ["warden_set_guard", "warden_never_sleeps", "warden_keeps", "warden_looks"]}
+{"group": "lore_warden_looks", "recs": ["warden_looks", "warden_strongest"]}
+{"group": "lore_warden_where", "recs": ["level5_warden", "embers_hall_where", "ember_in_hall", "warden_never_sleeps"]}
+{"group": "lore_warden_sleep", "recs": ["warden_never_sleeps", "monsters_wake_at_sight", "rest_advice"]}
+{"group": "lore_warden_leave", "recs": ["warden_never_sleeps"]}
+{"group": "lore_warden_beaten", "recs": ["jar_reward"]}
+{"group": "lore_warden_fear", "recs": []}
+{"group": "lore_warden_opinion", "recs": ["corwin_kept"]}
+{"group": "lore_warden_why_guard", "recs": ["warden_maker_unknown", "warden_set_guard", "corwin_kept"]}
+{"group": "lore_warden_strong", "recs": ["warden_strongest", "corwin_kept", "warden_never_sleeps"]}
+{"group": "lore_warden_can_i_win", "recs": ["every_blow_lands", "slate_what", "corwin_kept"]}
+{"group": "lore_warden_name", "recs": []}
+{"group": "lore_warden_weakness_trusted", "recs": ["warden_side"]}
+{"group": "lore_warden_weakness_guarded", "recs": []}
+{"group": "lore_warden_fu_kill_trusted", "recs": ["warden_side", "warden_strongest"]}
+{"group": "lore_warden_fu_kill_guarded", "recs": ["warden_strongest"]}
+{"group": "lore_warden_fu_alive", "recs": ["warden_looks", "warden_never_sleeps", "corwin_kept"]}
+{"group": "lore_warden_fu_eat", "recs": ["warden_keeps", "monsters_hungry"]}
+{"group": "lore_warden_fu_fast", "recs": ["warden_never_sleeps", "warden_strongest"]}
+{"group": "lore_warden_fu_corwin", "recs": ["corwin_kept", "corwin_no_bones", "brannoc_went_back", "lantern_on_stairs"]}
+{"group": "lore_warden_fu_why_slow_to_turn", "recs": ["warden_side"]}
+{"group": "lore_monsters_wake", "recs": ["monsters_wake_at_sight", "warden_never_sleeps"]}
+{"group": "lore_monsters_fight", "recs": ["corridor_advice"]}
+{"group": "lore_monsters_eat", "recs": ["monsters_hungry"]}
+{"group": "lore_monsters_come_up", "recs": ["monsters_wake_at_sight", "shop_storeroom"]}
+{"group": "lore_monsters_friendly", "recs": ["corwin_laughed", "monsters_hungry", "wick_came_up"]}
+{"group": "lore_monsters_flee", "recs": []}
+{"group": "lore_monsters_undead", "recs": ["skeleton_where", "ghoul_where_claim"]}
+{"group": "lore_monsters_count", "recs": ["kobold_reinforce"]}
+{"group": "lore_dragons", "recs": []}
+{"group": "lore_monsters_fu_dangerous", "recs": ["monsters_hungry", "vaults_five_levels"]}
+{"group": "lore_monsters_fu_where", "recs": ["rat_where", "kobold_where", "spider_where", "skeleton_where"]}
+{"group": "lore_warden_fu_why_slow_to_turn_guarded", "recs": []}
+{"group": "lore_rat_what", "recs": ["rat_where"]}
+{"group": "lore_rat_danger", "recs": []}
+{"group": "lore_rat_fight", "recs": ["corridor_advice", "wick_rats"]}
+{"group": "lore_rat_looks", "recs": []}
+{"group": "lore_rat_eat", "recs": []}
+{"group": "lore_rat_fu_bite", "recs": []}
+{"group": "lore_rat_fu_where", "recs": ["rat_where"]}
+{"group": "lore_rat_fu_coins", "recs": []}
+{"group": "lore_kobold_what", "recs": ["kobold_reinforce", "kobold_where", "carvings_bought"]}
+{"group": "lore_kobold_danger", "recs": ["kobold_reinforce", "brannoc_looks"]}
+{"group": "lore_kobold_fight", "recs": ["corridor_advice"]}
+{"group": "lore_kobold_alone", "recs": ["kobold_reinforce"]}
+{"group": "lore_kobold_looks", "recs": ["kobold_where", "carvings_bought"]}
+{"group": "lore_kobold_eat", "recs": ["monsters_hungry"]}
+{"group": "lore_kobold_fu_more", "recs": ["kobold_reinforce", "corridor_advice"]}
+{"group": "lore_kobold_fu_where", "recs": ["kobold_where"]}
+{"group": "lore_kobold_fu_kind", "recs": ["corwin_laughed"]}
+{"group": "lore_spider_what", "recs": ["spider_look_up", "spider_where"]}
+{"group": "lore_spider_where", "recs": ["spider_look_up", "spider_where"]}
+{"group": "lore_spider_danger", "recs": ["spider_look_up"]}
+{"group": "lore_spider_fight", "recs": ["spider_look_up"]}
+{"group": "lore_spider_looks", "recs": []}
+{"group": "lore_spider_eat", "recs": ["monsters_hungry"]}
+{"group": "lore_spider_fu_look_up", "recs": ["spider_look_up"]}
+{"group": "lore_spider_fu_venom", "recs": []}
+{"group": "lore_skeleton_what", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "lore_skeleton_fight", "recs": ["skeleton_tireless"]}
+{"group": "lore_skeleton_danger", "recs": ["skeleton_tireless"]}
+{"group": "lore_skeleton_looks", "recs": []}
+{"group": "lore_skeleton_eat", "recs": ["skeleton_tireless"]}
+{"group": "lore_skeleton_fu_tire", "recs": ["skeleton_tireless"]}
+{"group": "lore_skeleton_fu_blunt", "recs": ["skeleton_tireless"]}
+{"group": "lore_ghoul_what", "recs": ["ghoul_where_claim"]}
+{"group": "lore_ghoul_fight", "recs": ["corridor_advice"]}
+{"group": "lore_ghoul_danger", "recs": []}
+{"group": "lore_ghoul_looks", "recs": []}
+{"group": "lore_ghoul_eat", "recs": []}
+{"group": "lore_ghoul_fu_weak", "recs": []}
+{"group": "lore_ghoul_fu_fast", "recs": []}
+{"group": "lore_ogre_what", "recs": ["ogre_strikes", "ogre_looks"]}
+{"group": "lore_ogre_fight", "recs": ["ogre_strikes"]}
+{"group": "lore_ogre_danger", "recs": ["ogre_strikes"]}
+{"group": "lore_ogre_looks", "recs": []}
+{"group": "lore_ogre_eat", "recs": []}
+{"group": "lore_ogre_fu_door", "recs": ["ogre_strikes"]}
+{"group": "lore_ogre_fu_slow", "recs": ["ogre_looks", "ogre_strikes"]}
+{"group": "lore_wraith_what", "recs": ["eye_lost", "wraith_where"]}
+{"group": "lore_wraith_danger", "recs": ["eye_lost", "eye_on_fourth", "wraith_where"]}
+{"group": "lore_wraith_fight", "recs": ["wraith_where"]}
+{"group": "lore_wraith_eye", "recs": ["eye_lost", "eye_on_fourth"]}
+{"group": "lore_wraith_looks", "recs": []}
+{"group": "lore_wraith_eat", "recs": ["wraith_where", "eye_lost"]}
+{"group": "lore_wraith_fu_cold", "recs": ["wraith_where", "eye_lost"]}
+{"group": "lore_wraith_fu_hate", "recs": []}
+{"group": "lore_cmp_worst", "recs": ["warden_strongest", "warden_never_sleeps", "corwin_kept", "eye_lost"]}
+{"group": "lore_cmp_worst_besides_warden", "recs": ["ogre_strikes", "eye_lost"]}
+{"group": "lore_cmp_easiest", "recs": ["rat_where", "kobold_where"]}
+{"group": "lore_cmp_favourite", "recs": []}
+{"group": "lore_cmp_ogre_warden", "recs": ["ogre_strikes", "warden_strongest", "warden_never_sleeps"]}
+{"group": "lore_cmp_rat_kobold", "recs": ["kobold_reinforce", "kobold_where", "rat_where", "corridor_advice"]}
+{"group": "lore_cmp_skeleton_ghoul", "recs": []}
+{"group": "lore_cmp_ogre_wraith", "recs": ["eye_lost", "wraith_where"]}
+{"group": "lore_cmp_spider_kobold", "recs": ["spider_where"]}
+{"group": "lore_cmp_undead_worst", "recs": ["eye_lost"]}
+{"group": "lore_treasure_what", "recs": []}
+{"group": "lore_treasure_where", "recs": []}
+{"group": "lore_treasure_take", "recs": []}
+{"group": "lore_treasure_best", "recs": ["comb_found"]}
+{"group": "lore_treasure_silver", "recs": ["hathe_set_miners_dig", "miners_found_ember"]}
+{"group": "lore_treasure_fu_worth", "recs": ["slate_what"]}
+{"group": "lore_treasure_fu_dead_owners", "recs": ["slate_what"]}
+{"group": "lore_light_need", "recs": []}
+{"group": "lore_light_monsters", "recs": ["monsters_wake_at_sight"]}
+{"group": "lore_light_fu_low", "recs": ["monsters_wake_at_sight"]}
+{"group": "lore_light_fu_out", "recs": []}
+{"group": "lore_rest_when", "recs": ["rest_advice", "corridor_advice"]}
+{"group": "lore_rest_where", "recs": ["rest_advice", "corridor_advice"]}
+{"group": "lore_rest_heal", "recs": ["rest_advice"]}
+{"group": "lore_rest_shop", "recs": ["shop_storeroom", "monsters_wake_at_sight"]}
+{"group": "lore_rest_fu_why_corridor", "recs": ["corridor_advice", "monsters_wake_at_sight"]}
+{"group": "lore_danger_tips", "recs": ["rest_advice", "spider_look_up", "corridor_advice"]}
+{"group": "lore_danger_biggest", "recs": []}
+{"group": "lore_danger_die", "recs": ["slate_what"]}
+{"group": "lore_danger_traps", "recs": ["spider_look_up"]}
+{"group": "lore_danger_alone", "recs": ["brothers_delved"]}
+{"group": "lore_danger_fu_why", "recs": []}
+{"group": "lore_keep_fu_who_lived", "recs": ["hathe_built_keep", "hathe_vanished", "hathe_greedy_verdict"]}
+{"group": "lore_vaults_fu_who_dug", "recs": ["hathe_set_miners_dig", "miners_found_ember", "miners_ran"]}
+{"group": "lore_vaults_fu_dangerous", "recs": ["vaults_five_levels", "monsters_wake_at_sight", "slate_what"]}
+{"group": "lore_ember_fu_where", "recs": ["embers_hall_where", "ember_in_hall", "vaults_warmer_deeper"]}
+{"group": "lore_ember_fu_wishes", "recs": ["ember_wishes"]}
+{"group": "lore_ember_fu_who_made", "recs": ["miners_found_ember", "who_dug_vaults"]}
+{"group": "lore_warden_fu_sleep", "recs": ["warden_never_sleeps", "rest_advice"]}
+{"group": "lore_warden_fu_leave", "recs": ["warden_never_sleeps", "lantern_on_stairs", "level5_warden", "warden_strongest"]}
+{"group": "lore_skeleton_fu_where", "recs": ["skeleton_where", "skeleton_tireless"]}
+{"group": "lore_ogre_fu_hurt", "recs": ["ogre_strikes"]}
+{"group": "lore_wraith_fu_where", "recs": ["eye_on_fourth"]}
+{"group": "lore_lord_fu_why_down", "recs": ["hathe_vanished"]}
+{"group": "lore_miners_fu_back", "recs": ["miners_ran"]}
+{"group": "lore_monsters_fu_fight", "recs": ["corridor_advice", "ogre_strikes", "skeleton_tireless"]}
+{"group": "lore_treasure_fu_where", "recs": []}
+{"group": "lore_rest_fu_safe", "recs": ["rest_advice", "monsters_wake_at_sight"]}
+{"group": "lore_level3_fu_hard", "recs": ["skeleton_tireless"]}
+{"group": "lore_level4_fu_eye", "recs": ["eye_lost", "eye_on_fourth"]}

@@ -1,0 +1,203 @@
+% life.view - Life's page, as rules, in PLATO IV's look (the PLATO kit, docs/plato.md), one bit a
+% dot: Life is native to the plasma panel - its 256 x 256 board fits the panel's 512 x 512 dots. life.lp
+% computes the generations (stage-indexed: the generation every predicate's first argument); it runs
+% beside the page with gens(1): a step is the next generation of the board in start/2, the last
+% carried into start for the next (the board stays in its engine), a few steps a tick. The page shows
+% each batch's last generation as dots: the living lit (the newborn solid and blooming, the others,
+% where a cell has room for it, with a dot of every four dark), the just dead fading as dither (a
+% half or a third of their dots); the population over time, as a line; and lets you draw, load a pattern, change the speed
+% and the board's size.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot: the board is a raster, its tones dither levels)
+:- program(life, 'life.lp', [start - last], [start]).
+
+% ================================================================ the state
+side(256).
+speed(4).              % an index into the speeds below
+gen(0).                % the generation shown
+:- state on/1.         % on(paused)
+:- state board/2.      % a board drawn or loaded (drawn/0), until the next batch takes it
+:- state drawn/0.
+:- state stroke/1.     % while you draw: 1 draws, 0 erases
+:- state seeding/0.    % (life.lp's own board wanted: when its engine has it)
+:- state booted/0.
+:- state pops/2.       % the population by generation (the last 120 batches)
+:- state stepping/0.
+
+% speeds: sp(Index, generations a second, generations a tick, ms a tick)
+sp(0, 1, 1, 1000). sp(1, 2, 1, 500). sp(2, 5, 1, 200). sp(3, 10, 1, 100). sp(4, 20, 1, 50).
+sp(5, 30, 2, 66). sp(6, 60, 3, 50). sp(7, 120, 6, 50). sp(8, 240, 12, 50).
+batch(K) :- speed(I), sp(I, _, K, _).
+
+% ================================================================ the program beside
+'life:side'(S) :- side(S).
+'life:gens'(1).
+'life:start'(X, Y) :- drawn, board(X, Y).
+'life:kept'.                         % (the board is the page's, even with none alive)
+'life:start'(-5, -5) :- drawn, \+ board(_, _).   % (none alive: a cell off the board, gone at once)
+
+timer(clock, Ms) :- \+ on(paused), \+ stroke(_), speed(I), sp(I, _, _, Ms).
+run(life, K, 45) :- ticked(clock), batch(K).
+add stepping :- clicked(controls, step).
+add stepping :- pressed(arrowright).
+run(life, 1, 1000) :- stepping.
+del stepping :- ran(life, _).
+add gen(G) :- ran(life, K), gen(G0), G is G0 + K.
+del gen(_) :- ran(life, _).
+del board(X, Y) :- ran(life, _), board(X, Y).
+del drawn :- ran(life, _).
+add pops(G, N) :- ran(life, K), gen(G0), G is G0 + K, life:population(1, N).
+add pops(G, 0) :- ran(life, K), gen(G0), G is G0 + K, \+ life:population(1, _).
+del pops(G, N) :- pops(G, N), gen(G1), batch(K), G < G1 - 120 * K.
+
+% ================================================================ what is shown
+shown(X, Y) :- drawn, board(X, Y).
+shown(X, Y) :- \+ drawn, life:last(X, Y).
+born(X, Y) :- \+ drawn, life:alive(1, X, Y), \+ life:alive(0, X, Y).
+died(X, Y) :- \+ drawn, life:alive(0, X, Y), \+ life:alive(1, X, Y).
+:- table alive_now(sum).
+alive_now(N) :- shown(_, _), N = 1.
+population(N) :- alive_now(N).
+population(0) :- \+ alive_now(_).
+
+% ================================================================ new boards
+% life.lp's own (own/2: its hash), random, a pattern, none
+add booted :- \+ booted.
+new(seed) :- \+ booted.
+new(B) :- chose(boards, B), B \== none.
+new(seed) :- clicked(sizes, _).
+new(empty) :- clicked(boards, clear).
+new(empty) :- pressed(c).
+new(random) :- pressed(r).
+add side(S) :- clicked(sizes, S).
+del side(_) :- clicked(sizes, _).
+add seeding :- new(seed).
+ready :- side(S), life:coord(S), S1 is S + 1, \+ life:coord(S1).   % (its engine on the board's side)
+add board(X, Y) :- seeding, ready, life:own(X, Y).
+add drawn :- seeding, ready.
+del seeding :- seeding, ready.
+del board(X, Y) :- new(_), board(X, Y).
+add board(X, Y) :- new(B), B \== seed, cell(B, X, Y).
+add drawn :- new(B), B \== seed.
+add gen(0) :- new(_).
+del gen(_) :- new(_).
+del pops(G, N) :- new(_), pops(G, N).
+
+coord(X) :- side(S), between(1, S, X).
+cell(random, X, Y) :- seed(R), coord(X), coord(Y), Q is ((X * 1000 + Y) * 40503 + R) mod 1000003, Q * Q mod 1000003 mod 10 < 3.
+cell(B, X, Y) :- placed(B, P, X0, Y0), shape(P, DY, Row), sub_atom(Row, DX, 1, _, o),
+    X is X0 + DX + 1, Y is Y0 + DY + 1, side(S), X =< S, Y =< S, X >= 1, Y >= 1.
+% where each board's shapes go (their top left corners, from 0)
+placed(gun, gun, X, Y) :- side(S), X is round(S * 0.08), Y is round(S * 0.12).
+placed(gun, gun, X, Y) :- side(S), S >= 128, X is round(S * 0.72) - 18, Y is round(S * 0.22) - 5.
+placed(P, P, X, Y) :- member(P, [acorn, rpent]), side(S), shape_size(P, W, H), X is S // 2 - W // 2, Y is S // 2 - H // 2.
+placed(pulsars, pulsar, X, Y) :- side(S), K is max(1, S // 24), between(1, K, I), between(1, K, J),
+    X is round((I - 0.5) * S / K) - 7, Y is round((J - 0.5) * S / K) - 7.
+placed(spaceships, P, X, Y) :- side(S), T is (S - 13) // 12, between(0, T, I), C is I mod 3, ship(C, P),
+    X is 8 + (I mod 2) * 6 - 3, Y is 6 + 12 * I - 2.
+ship(0, lwss). ship(1, mwss). ship(2, hwss).
+shape_size(acorn, 7, 3). shape_size(rpent, 3, 3).
+% the shapes, a row a fact (o: alive)
+shape(acorn, 0, '.o').  shape(acorn, 1, '...o').  shape(acorn, 2, 'oo..ooo').
+shape(rpent, 0, '.oo').  shape(rpent, 1, 'oo').  shape(rpent, 2, '.o').
+shape(lwss, 0, '.o..o').  shape(lwss, 1, 'o').  shape(lwss, 2, 'o...o').  shape(lwss, 3, 'oooo').
+shape(mwss, 0, '...o').  shape(mwss, 1, '.o...o').  shape(mwss, 2, 'o').  shape(mwss, 3, 'o....o').  shape(mwss, 4, 'ooooo').
+shape(hwss, 0, '...oo').  shape(hwss, 1, '.o....o').  shape(hwss, 2, 'o').  shape(hwss, 3, 'o.....o').  shape(hwss, 4, 'oooooo').
+shape(pulsar, 0, '..ooo...ooo').  shape(pulsar, 2, 'o....o.o....o').  shape(pulsar, 3, 'o....o.o....o').
+shape(pulsar, 4, 'o....o.o....o').  shape(pulsar, 5, '..ooo...ooo').  shape(pulsar, 7, '..ooo...ooo').
+shape(pulsar, 8, 'o....o.o....o').  shape(pulsar, 9, 'o....o.o....o').  shape(pulsar, 10, 'o....o.o....o').
+shape(pulsar, 12, '..ooo...ooo').
+shape(gun, 0, '........................o').
+shape(gun, 1, '......................o.o').
+shape(gun, 2, '............oo......oo............oo').
+shape(gun, 3, '...........o...o....oo............oo').
+shape(gun, 4, 'oo........o.....o...oo').
+shape(gun, 5, 'oo........o...o.oo....o.o').
+shape(gun, 6, '..........o.....o.......o').
+shape(gun, 7, '...........o...o').
+shape(gun, 8, '............oo').
+
+% ================================================================ drawing
+pointer(board).
+at(X, Y) :- down(board, A, B), X is floor(A) + 1, Y is floor(B) + 1, coord(X), coord(Y).
+at(X, Y) :- drag(board, A, B), X is floor(A) + 1, Y is floor(B) + 1, coord(X), coord(Y).
+add stroke(0) :- down(board, A, B), X is floor(A) + 1, Y is floor(B) + 1, shown(X, Y).
+add stroke(1) :- down(board, A, B), X is floor(A) + 1, Y is floor(B) + 1, \+ shown(X, Y).
+del stroke(_) :- up(board, _, _).
+draws :- stroke(1).
+draws :- \+ stroke(_), down(board, A, B), X is floor(A) + 1, Y is floor(B) + 1, \+ shown(X, Y).
+painting :- at(_, _).
+erased(X, Y) :- at(X, Y), \+ draws.
+add board(X, Y) :- painting, \+ drawn, life:last(X, Y), \+ erased(X, Y).
+add board(X, Y) :- draws, at(X, Y).
+del board(X, Y) :- erased(X, Y), board(X, Y).
+add drawn :- painting.
+
+% ================================================================ what you do
+key(space). key(arrowright). key(c). key(r).
+flip(paused) :- pressed(space).
+flip(paused) :- clicked(controls, play).
+add on(paused) :- flip(paused), \+ on(paused).
+del on(paused) :- flip(paused), on(paused).
+add on(paused) :- clicked(controls, step), \+ on(paused).
+add on(paused) :- pressed(arrowright), \+ on(paused).
+add speed(I) :- slid(controls, speed, I).
+del speed(_) :- slid(controls, speed, _).
+
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, play, "Pause") :- \+ on(paused).
+button(controls, 1, 1, play, "Play") :- on(paused).
+button_note(controls, play, "space").
+button(controls, 1, 2, step, "Step").  button_note(controls, step, "→").
+span(controls, 1, 3, key, "speed").
+range(controls, 1, 4, speed, 0, 8, I) :- speed(I).
+span(controls, 1, 5, plain, T) :- speed(I), sp(I, N, _, _), atomics_to_string([N, " /s"], T).
+panel(sizes, "", 2).  bar(sizes).
+span(sizes, 1, 0, key, "board").
+button(sizes, 1, S, S, S) :- member(S, [64, 128, 256]).
+on(sizes, S) :- side(S).
+panel(boards, "", 3).  bar(boards).
+option(boards, 1, none, "New board…").
+option(boards, 1, seed, "life.lp's own (the hash)").  option(boards, 1, random, "random").
+option(boards, 1, gun, "Gosper glider gun").  option(boards, 1, acorn, "acorn").
+option(boards, 1, rpent, "R-pentomino").  option(boards, 1, pulsars, "pulsars").
+option(boards, 1, spaceships, "spaceships").
+button(boards, 2, 1, clear, "Clear").  button_note(boards, clear, "c").
+
+% ================================================================ the picture
+title("Life").
+subtitle("Conway's Game of Life, stage-indexed: each generation an ordinary Datalog program over the one before (life.lp).").
+status(T) :- gen(G), population(N), batch(K), side(S),
+    atomics_to_string(["generation ", G, " · ", N, " alive · ", S, "×", S, " · ", K, " generations a tick · click and drag: draw"], T).
+region(board, 0, 0, S, S) :- side(S).
+region_order(board, 0).
+% the board in one bit (ordered dither, a value the share of a cell's dots lit), a layer a kind:
+%   born   the newborn: every dot lit, and blooming (light: blend add)
+%   live   the others alive (and a board drawn): every dot lit where a cell is about a dot (256);
+%          on the larger cells of 64 and 128, three dots of four - so the newborn stand out
+%   dead   the just dead, fading (the old page's fade, in one bit): half the dots at 256, three in ten on
+%          the larger cells
+cells(board, born, X0, Y0, 1.0) :- born(X, Y), X0 is X - 1, Y0 is Y - 1.
+cells(board, live, X0, Y0, V) :- shown(X, Y), \+ born(X, Y), X0 is X - 1, Y0 is Y - 1, alive_tone(V).
+cells(board, dead, X0, Y0, V) :- died(X, Y), X0 is X - 1, Y0 is Y - 1, dead_tone(V).
+alive_tone(1.0) :- side(S), S > 128.
+alive_tone(0.75) :- side(S), S =< 128.
+dead_tone(0.5) :- side(S), S > 128.
+dead_tone(0.3) :- side(S), S =< 128.
+ramp(born, heat).  ramp(live, heat).  ramp(dead, heat).
+style(born, blend, add).
+box(board, frame, 0, 0, S, S) :- side(S).
+style(frame, tone, dim).  style(frame, width, 0.4).
+% the population: the last 120 batches
+region(chart, 0, 1.25, 4, 0).      % (the curve up to 0.9, its words above it: at 1 the curve's peak met them)
+region_order(chart, 1).  region_scale(chart, 0.7).   % (the board the room: a cell wants a dot or more)
+:- table chart_from(min), chart_top(max).
+chart_from(G) :- pops(G, _).
+chart_top(N) :- pops(_, N).
+polyline(chart, pop, G, X, Y) :- pops(G, N), chart_from(G0), gen(G1), G1 > G0, chart_top(M), M > 0,
+    X is 4 * (G - G0) / (G1 - G0), Y is 0.9 * N / M.
+style(pop, tone, line).  style(pop, width, 1).
+line(chart, axis, 0, 0, 4, 0).
+style(axis, tone, dim).  style(axis, width, 0.4).
+text(chart, toplabel, 0, 1.13, T) :- chart_top(M), atomics_to_string(["population · at most ", M], T).
+style(toplabel, tone, mid).  style(toplabel, size, 18).

@@ -1,0 +1,327 @@
+% things/map.view - the things on the map as figures (pdl/views/figure.view), in the Game & Watch
+% manner: solid segments, details cut out, a gap between separate parts; the map renders them as
+% molten metal. Grid 64, y down. Outlines are point lists (round ones sampled).
+% The living ones loop rest -> NAME_f1 -> NAME_f2: flame, t_torch, vortex, t_fish.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- potion
+
+% a round flask, corked, half full: the glass above the liquid hollow, its surface a wavy cut
+fig_grid(potion, 64).
+fig_part(potion, flask, 10, fill). fig_oval(potion, flask, 32, 44, 16, 15.5).
+fig_part(potion, neck, 20, join). fig_limb(potion, neck, 32, 31, 32, 19.5, 5, 4.6, 0).
+fig_part(potion, lip, 30, join). fig_oval(potion, lip, 32, 19, 6.8, 2.4).
+fig_part(potion, air, 40, cut). fig_round(potion, air, 1).
+    fig_pt(potion, air, 0, 19.8, 39.5). fig_pt(potion, air, 1, 20.25, 39.83). fig_pt(potion, air, 2, 21.17, 37.9). fig_pt(potion, air, 3, 22.42, 36.16). fig_pt(potion, air, 4, 23.97, 34.65). fig_pt(potion, air, 5, 25.75, 33.43). fig_pt(potion, air, 6, 27.72, 32.54). fig_pt(potion, air, 7, 29.83, 31.99). fig_pt(potion, air, 8, 32, 31.8). fig_pt(potion, air, 9, 34.17, 31.99). fig_pt(potion, air, 10, 36.28, 32.54). fig_pt(potion, air, 11, 38.25, 33.43). fig_pt(potion, air, 12, 40.03, 34.65). fig_pt(potion, air, 13, 41.58, 36.16). fig_pt(potion, air, 14, 42.83, 37.9). fig_pt(potion, air, 15, 43.75, 39.83). fig_pt(potion, air, 16, 44.2, 39.5). fig_pt(potion, air, 17, 38, 38.6). fig_pt(potion, air, 18, 32, 39.8). fig_pt(potion, air, 19, 26, 38.6).
+fig_part(potion, neck_bore, 50, cut). fig_line(potion, neck_bore, 2.6). fig_pt(potion, neck_bore, 0, 32, 31.5). fig_pt(potion, neck_bore, 1, 32, 21).
+fig_part(potion, surface, 60, cut). fig_line(potion, surface, 0.7). fig_pt(potion, surface, 0, 19.5, 41.2). fig_pt(potion, surface, 1, 25, 40.2). fig_pt(potion, surface, 2, 31, 41.6). fig_pt(potion, surface, 3, 37, 40.2). fig_pt(potion, surface, 4, 44.5, 41.2).
+fig_part(potion, shine, 70, cut). fig_line(potion, shine, 1). fig_pt(potion, shine, 0, 25.25, 55.26). fig_pt(potion, shine, 1, 23.5, 54.1). fig_pt(potion, shine, 2, 21.97, 52.7). fig_pt(potion, shine, 3, 20.68, 51.08). fig_pt(potion, shine, 4, 19.67, 49.29). fig_pt(potion, shine, 5, 18.96, 47.36).
+fig_part(potion, bubble_1, 80, cut). fig_oval(potion, bubble_1, 27, 49, 1.4, 1.4).
+fig_part(potion, bubble_2, 90, cut). fig_oval(potion, bubble_2, 36, 53, 1.1, 1.1).
+fig_part(potion, bubble_3, 100, cut). fig_oval(potion, bubble_3, 33, 46, 0.9, 0.9).
+fig_part(potion, cork, 110, fill). fig_round(potion, cork, 1).
+    fig_pt(potion, cork, 0, 27.5, 8). fig_pt(potion, cork, 1, 36.5, 8). fig_pt(potion, cork, 2, 35.6, 17.5). fig_pt(potion, cork, 3, 28.4, 17.5).
+fig_part(potion, cork_grain, 120, cut). fig_line(potion, cork_grain, 0.6). fig_pt(potion, cork_grain, 0, 30.5, 10.5). fig_pt(potion, cork_grain, 1, 30.8, 15).
+fig_part(potion, cork_grain_2, 130, cut). fig_line(potion, cork_grain_2, 0.6). fig_pt(potion, cork_grain_2, 0, 33.6, 10.2). fig_pt(potion, cork_grain_2, 1, 33.3, 14).
+fig_part(potion, string, 140, cut). fig_line(potion, string, 0.6). fig_pt(potion, string, 0, 26.5, 20.2). fig_pt(potion, string, 1, 37.5, 20.2).
+
+% ---------------------------------------------------------------- gold
+
+% a heap of coins, a short stack beside it, one coin on its edge rolling off, a glint
+fig_grid(gold, 64).
+fig_part(gold, heap, 10, fill). fig_round(gold, heap, 2).
+    fig_pt(gold, heap, 0, 5, 61). fig_pt(gold, heap, 1, 59, 61). fig_pt(gold, heap, 2, 55, 52). fig_pt(gold, heap, 3, 47, 43). fig_pt(gold, heap, 4, 38, 37). fig_pt(gold, heap, 5, 30, 36). fig_pt(gold, heap, 6, 21, 40). fig_pt(gold, heap, 7, 13, 48). fig_pt(gold, heap, 8, 8, 55).
+fig_part(gold, coin_rim_1, 20, cut). fig_line(gold, coin_rim_1, 0.7). fig_pt(gold, coin_rim_1, 0, 35.42, 39.88). fig_pt(gold, coin_rim_1, 1, 34.76, 40.6). fig_pt(gold, coin_rim_1, 2, 33.54, 41.19). fig_pt(gold, coin_rim_1, 3, 31.88, 41.57). fig_pt(gold, coin_rim_1, 4, 30, 41.7). fig_pt(gold, coin_rim_1, 5, 28.12, 41.57). fig_pt(gold, coin_rim_1, 6, 26.46, 41.19). fig_pt(gold, coin_rim_1, 7, 25.24, 40.6). fig_pt(gold, coin_rim_1, 8, 24.58, 39.88).
+fig_part(gold, coin_rim_2, 30, cut). fig_line(gold, coin_rim_2, 0.7). fig_pt(gold, coin_rim_2, 0, 26.5, 45.5). fig_pt(gold, coin_rim_2, 1, 26.08, 46.34). fig_pt(gold, coin_rim_2, 2, 24.89, 47.06). fig_pt(gold, coin_rim_2, 3, 23.1, 47.53). fig_pt(gold, coin_rim_2, 4, 21, 47.7). fig_pt(gold, coin_rim_2, 5, 18.9, 47.53). fig_pt(gold, coin_rim_2, 6, 17.11, 47.06). fig_pt(gold, coin_rim_2, 7, 15.92, 46.34). fig_pt(gold, coin_rim_2, 8, 15.5, 45.5).
+fig_part(gold, coin_rim_3, 40, cut). fig_line(gold, coin_rim_3, 0.7). fig_pt(gold, coin_rim_3, 0, 44.5, 44). fig_pt(gold, coin_rim_3, 1, 44.08, 44.84). fig_pt(gold, coin_rim_3, 2, 42.89, 45.56). fig_pt(gold, coin_rim_3, 3, 41.1, 46.03). fig_pt(gold, coin_rim_3, 4, 39, 46.2). fig_pt(gold, coin_rim_3, 5, 36.9, 46.03). fig_pt(gold, coin_rim_3, 6, 35.11, 45.56). fig_pt(gold, coin_rim_3, 7, 33.92, 44.84). fig_pt(gold, coin_rim_3, 8, 33.5, 44).
+fig_part(gold, coin_rim_4, 50, cut). fig_line(gold, coin_rim_4, 0.7). fig_pt(gold, coin_rim_4, 0, 19, 53). fig_pt(gold, coin_rim_4, 1, 18.66, 53.8). fig_pt(gold, coin_rim_4, 2, 17.69, 54.49). fig_pt(gold, coin_rim_4, 3, 16.21, 54.97). fig_pt(gold, coin_rim_4, 4, 14.44, 55.19). fig_pt(gold, coin_rim_4, 5, 12.6, 55.11). fig_pt(gold, coin_rim_4, 6, 10.96, 54.75). fig_pt(gold, coin_rim_4, 7, 9.73, 54.14). fig_pt(gold, coin_rim_4, 8, 9.08, 53.38).
+fig_part(gold, coin_rim_5, 60, cut). fig_line(gold, coin_rim_5, 0.7). fig_pt(gold, coin_rim_5, 0, 36, 50). fig_pt(gold, coin_rim_5, 1, 35.54, 50.84). fig_pt(gold, coin_rim_5, 2, 34.24, 51.56). fig_pt(gold, coin_rim_5, 3, 32.3, 52.03). fig_pt(gold, coin_rim_5, 4, 30, 52.2). fig_pt(gold, coin_rim_5, 5, 27.7, 52.03). fig_pt(gold, coin_rim_5, 6, 25.76, 51.56). fig_pt(gold, coin_rim_5, 7, 24.46, 50.84). fig_pt(gold, coin_rim_5, 8, 24, 50).
+fig_part(gold, coin_rim_6, 70, cut). fig_line(gold, coin_rim_6, 0.7). fig_pt(gold, coin_rim_6, 0, 52.42, 51.88). fig_pt(gold, coin_rim_6, 1, 51.7, 52.64). fig_pt(gold, coin_rim_6, 2, 50.35, 53.25). fig_pt(gold, coin_rim_6, 3, 48.54, 53.61). fig_pt(gold, coin_rim_6, 4, 46.52, 53.69). fig_pt(gold, coin_rim_6, 5, 44.57, 53.47). fig_pt(gold, coin_rim_6, 6, 42.94, 52.99). fig_pt(gold, coin_rim_6, 7, 41.87, 52.3). fig_pt(gold, coin_rim_6, 8, 41.5, 51.5).
+fig_part(gold, coin_rim_7, 80, cut). fig_line(gold, coin_rim_7, 0.7). fig_pt(gold, coin_rim_7, 0, 27.5, 57.5). fig_pt(gold, coin_rim_7, 1, 27.08, 58.34). fig_pt(gold, coin_rim_7, 2, 25.89, 59.06). fig_pt(gold, coin_rim_7, 3, 24.1, 59.53). fig_pt(gold, coin_rim_7, 4, 22, 59.7). fig_pt(gold, coin_rim_7, 5, 19.9, 59.53). fig_pt(gold, coin_rim_7, 6, 18.11, 59.06). fig_pt(gold, coin_rim_7, 7, 16.92, 58.34). fig_pt(gold, coin_rim_7, 8, 16.5, 57.5).
+fig_part(gold, coin_rim_8, 90, cut). fig_line(gold, coin_rim_8, 0.7). fig_pt(gold, coin_rim_8, 0, 43.5, 57.5). fig_pt(gold, coin_rim_8, 1, 43.08, 58.34). fig_pt(gold, coin_rim_8, 2, 41.89, 59.06). fig_pt(gold, coin_rim_8, 3, 40.1, 59.53). fig_pt(gold, coin_rim_8, 4, 38, 59.7). fig_pt(gold, coin_rim_8, 5, 35.9, 59.53). fig_pt(gold, coin_rim_8, 6, 34.11, 59.06). fig_pt(gold, coin_rim_8, 7, 32.92, 58.34). fig_pt(gold, coin_rim_8, 8, 32.5, 57.5).
+fig_part(gold, coin_rim_9, 100, cut). fig_line(gold, coin_rim_9, 0.7). fig_pt(gold, coin_rim_9, 0, 56, 58.5). fig_pt(gold, coin_rim_9, 1, 55.79, 59.21). fig_pt(gold, coin_rim_9, 2, 55.17, 59.84). fig_pt(gold, coin_rim_9, 3, 54.22, 60.33). fig_pt(gold, coin_rim_9, 4, 53.04, 60.63). fig_pt(gold, coin_rim_9, 5, 51.74, 60.7). fig_pt(gold, coin_rim_9, 6, 50.47, 60.53). fig_pt(gold, coin_rim_9, 7, 49.36, 60.15). fig_pt(gold, coin_rim_9, 8, 48.54, 59.6).
+fig_part(gold, stack_1, 110, fill). fig_oval(gold, stack_1, 51, 56, 8, 3.4).
+fig_part(gold, stack_edge_1, 120, cut). fig_line(gold, stack_edge_1, 0.6). fig_pt(gold, stack_edge_1, 0, 58.73, 56.28). fig_pt(gold, stack_edge_1, 1, 57.65, 57.29). fig_pt(gold, stack_edge_1, 2, 55.87, 58.1). fig_pt(gold, stack_edge_1, 3, 53.57, 58.62). fig_pt(gold, stack_edge_1, 4, 51, 58.8). fig_pt(gold, stack_edge_1, 5, 48.43, 58.62). fig_pt(gold, stack_edge_1, 6, 46.13, 58.1). fig_pt(gold, stack_edge_1, 7, 44.35, 57.29). fig_pt(gold, stack_edge_1, 8, 43.27, 56.28).
+fig_part(gold, stack_2, 130, join). fig_oval(gold, stack_2, 51, 51.5, 8, 3.4).
+fig_part(gold, stack_edge_2, 140, cut). fig_line(gold, stack_edge_2, 0.6). fig_pt(gold, stack_edge_2, 0, 58.73, 51.78). fig_pt(gold, stack_edge_2, 1, 57.65, 52.79). fig_pt(gold, stack_edge_2, 2, 55.87, 53.6). fig_pt(gold, stack_edge_2, 3, 53.57, 54.12). fig_pt(gold, stack_edge_2, 4, 51, 54.3). fig_pt(gold, stack_edge_2, 5, 48.43, 54.12). fig_pt(gold, stack_edge_2, 6, 46.13, 53.6). fig_pt(gold, stack_edge_2, 7, 44.35, 52.79). fig_pt(gold, stack_edge_2, 8, 43.27, 51.78).
+fig_part(gold, stack_3, 150, join). fig_oval(gold, stack_3, 51, 47, 8, 3.4).
+fig_part(gold, stack_edge_3, 160, cut). fig_line(gold, stack_edge_3, 0.6). fig_pt(gold, stack_edge_3, 0, 58.73, 47.28). fig_pt(gold, stack_edge_3, 1, 57.65, 48.29). fig_pt(gold, stack_edge_3, 2, 55.87, 49.1). fig_pt(gold, stack_edge_3, 3, 53.57, 49.62). fig_pt(gold, stack_edge_3, 4, 51, 49.8). fig_pt(gold, stack_edge_3, 5, 48.43, 49.62). fig_pt(gold, stack_edge_3, 6, 46.13, 49.1). fig_pt(gold, stack_edge_3, 7, 44.35, 48.29). fig_pt(gold, stack_edge_3, 8, 43.27, 47.28).
+fig_part(gold, stack_face, 170, cut). fig_line(gold, stack_face, 0.6). fig_pt(gold, stack_face, 0, 55.5, 46.6). fig_pt(gold, stack_face, 1, 54.9, 47.4). fig_pt(gold, stack_face, 2, 53.25, 47.99). fig_pt(gold, stack_face, 3, 51, 48.2). fig_pt(gold, stack_face, 4, 48.75, 47.99). fig_pt(gold, stack_face, 5, 47.1, 47.4). fig_pt(gold, stack_face, 6, 46.5, 46.6). fig_pt(gold, stack_face, 7, 47.1, 45.8). fig_pt(gold, stack_face, 8, 48.75, 45.21). fig_pt(gold, stack_face, 9, 51, 45). fig_pt(gold, stack_face, 10, 53.25, 45.21). fig_pt(gold, stack_face, 11, 54.9, 45.8). fig_pt(gold, stack_face, 12, 55.5, 46.6).
+fig_part(gold, rolling, 180, fill). fig_oval(gold, rolling, 11, 39, 4.4, 6.4).
+fig_part(gold, rolling_face, 190, cut). fig_oval(gold, rolling_face, 11, 39, 2.2, 3.8).
+fig_part(gold, rolling_boss, 200, join). fig_oval(gold, rolling_boss, 11, 39, 1, 1.8).
+fig_part(gold, glint, 210, fill).
+    fig_pt(gold, glint, 0, 33, 18). fig_pt(gold, glint, 1, 34.13, 23.87). fig_pt(gold, glint, 2, 40, 25). fig_pt(gold, glint, 3, 34.13, 26.13). fig_pt(gold, glint, 4, 33, 32). fig_pt(gold, glint, 5, 31.87, 26.13). fig_pt(gold, glint, 6, 26, 25). fig_pt(gold, glint, 7, 31.87, 23.87).
+fig_part(gold, glint_dot, 220, fill). fig_oval(gold, glint_dot, 43, 31, 1.4, 1.4).
+
+% ---------------------------------------------------------------- sword
+
+% a fine blade lying on the floor, hilt down-left, point up-right: a fuller, a cross-guard, a wrapped grip
+fig_grid(sword, 64).
+fig_part(sword, blade, 10, fill). fig_round(sword, blade, 1).
+    fig_pt(sword, blade, 0, 25.11, 49.11). fig_pt(sword, blade, 1, 49.15, 23.66). fig_pt(sword, blade, 2, 53.11, 14.89). fig_pt(sword, blade, 3, 44.34, 18.85). fig_pt(sword, blade, 4, 18.89, 42.89).
+fig_part(sword, fuller, 20, cut). fig_line(sword, fuller, 0.9). fig_pt(sword, fuller, 0, 24.12, 43.88). fig_pt(sword, fuller, 1, 43.92, 24.08).
+fig_part(sword, ricasso, 30, cut). fig_line(sword, ricasso, 0.6). fig_pt(sword, ricasso, 0, 27.73, 45.36). fig_pt(sword, ricasso, 1, 26.03, 43.67).
+fig_part(sword, guard, 40, fill). fig_limb(sword, guard, 28.22, 53.92, 14.08, 39.78, 2.2, 2.2, 0.6).
+fig_part(sword, guard_gem, 50, cut). fig_oval(sword, guard_gem, 21.15, 46.85, 1.3, 1.3).
+fig_part(sword, guard_end_1, 60, join). fig_oval(sword, guard_end_1, 28.58, 54.27, 2.8, 2.8).
+fig_part(sword, guard_end_2, 70, join). fig_oval(sword, guard_end_2, 13.73, 39.42, 2.8, 2.8).
+fig_part(sword, grip, 80, fill). fig_limb(sword, grip, 19.17, 48.83, 12.1, 55.9, 2.4, 2.1, 0).
+fig_part(sword, wrap_1, 90, cut). fig_line(sword, wrap_1, 0.6). fig_pt(sword, wrap_1, 0, 19.81, 51.87). fig_pt(sword, wrap_1, 1, 15, 49.32).
+fig_part(sword, wrap_2, 100, cut). fig_line(sword, wrap_2, 0.6). fig_pt(sword, wrap_2, 0, 18.04, 53.64). fig_pt(sword, wrap_2, 1, 13.23, 51.09).
+fig_part(sword, wrap_3, 110, cut). fig_line(sword, wrap_3, 0.6). fig_pt(sword, wrap_3, 0, 16.27, 55.4). fig_pt(sword, wrap_3, 1, 11.46, 52.86).
+fig_part(sword, pommel, 120, fill). fig_oval(sword, pommel, 9.63, 58.37, 3.4, 3.4).
+fig_part(sword, pommel_dot, 130, cut). fig_oval(sword, pommel_dot, 9.63, 58.37, 1.1, 1.1).
+
+% ---------------------------------------------------------------- flame (the ember)
+
+% the ember: a glowing coal, cracked with fire, a tall flame rising from it (hollow at its heart), sparks; a halo of short rays
+fig_grid(flame, 64).
+fig_part(flame, fire, 100, fill). fig_round(flame, fire, 2).
+    fig_pt(flame, fire, 0, 21, 47). fig_pt(flame, fire, 1, 16.5, 37). fig_pt(flame, fire, 2, 18, 26). fig_pt(flame, fire, 3, 22, 31). fig_pt(flame, fire, 4, 23.5, 19). fig_pt(flame, fire, 5, 27.5, 25). fig_pt(flame, fire, 6, 31.5, 4). fig_pt(flame, fire, 7, 36, 20). fig_pt(flame, fire, 8, 39.5, 13). fig_pt(flame, fire, 9, 42, 27). fig_pt(flame, fire, 10, 47, 21). fig_pt(flame, fire, 11, 48, 36). fig_pt(flame, fire, 12, 43, 47).
+fig_part(flame, heart, 110, cut). fig_oval(flame, heart, 32, 35, 3.6, 6.5).
+fig_part(flame, tongue, 120, cut). fig_line(flame, tongue, 0.7). fig_pt(flame, tongue, 0, 28, 41). fig_pt(flame, tongue, 1, 27, 33). fig_pt(flame, tongue, 2, 29.5, 26).
+fig_part(flame, spark_1, 130, fill). fig_oval(flame, spark_1, 13, 22, 1.6, 1.6).
+fig_part(flame, spark_2, 131, fill). fig_oval(flame, spark_2, 51, 13, 1.4, 1.4).
+fig_part(flame, spark_3, 132, fill). fig_oval(flame, spark_3, 24, 8, 1.2, 1.2).
+fig_part(flame, coal, 200, fill). fig_round(flame, coal, 1).
+    fig_pt(flame, coal, 0, 12, 53). fig_pt(flame, coal, 1, 17, 45). fig_pt(flame, coal, 2, 27, 41.5). fig_pt(flame, coal, 3, 38, 42). fig_pt(flame, coal, 4, 48, 45.5). fig_pt(flame, coal, 5, 52.5, 53). fig_pt(flame, coal, 6, 46, 60.5). fig_pt(flame, coal, 7, 19, 60.5).
+fig_part(flame, crack_1, 210, cut). fig_line(flame, crack_1, 0.8). fig_pt(flame, crack_1, 0, 23, 45). fig_pt(flame, crack_1, 1, 27, 50.5). fig_pt(flame, crack_1, 2, 24, 56.5).
+fig_part(flame, crack_2, 220, cut). fig_line(flame, crack_2, 0.7). fig_pt(flame, crack_2, 0, 27, 50.5). fig_pt(flame, crack_2, 1, 34, 52).
+fig_part(flame, crack_3, 230, cut). fig_line(flame, crack_3, 0.8). fig_pt(flame, crack_3, 0, 37, 45). fig_pt(flame, crack_3, 1, 34, 52). fig_pt(flame, crack_3, 2, 39, 57.5).
+fig_part(flame, crack_4, 240, cut). fig_line(flame, crack_4, 0.7). fig_pt(flame, crack_4, 0, 43, 48.5). fig_pt(flame, crack_4, 1, 48, 52.5).
+fig_part(flame, crack_5, 250, cut). fig_line(flame, crack_5, 0.7). fig_pt(flame, crack_5, 0, 17, 51). fig_pt(flame, crack_5, 1, 21, 53).
+fig_part(flame, ray_1, 300, fill). fig_limb(flame, ray_1, 7, 47, 3, 44, 1.1, 0.5, 0).
+fig_part(flame, ray_2, 310, fill). fig_limb(flame, ray_2, 8, 58, 3.5, 59.5, 1.1, 0.5, 0).
+fig_part(flame, ray_3, 320, fill). fig_limb(flame, ray_3, 57, 47, 61, 44, 1.1, 0.5, 0).
+fig_part(flame, ray_4, 330, fill). fig_limb(flame, ray_4, 56.5, 58, 61, 59.5, 1.1, 0.5, 0).
+
+% the ember, flickering (f1): the tongues shifted, the sparks risen
+fig_like(flame_f1, flame).
+fig_drop(flame_f1, fire). fig_drop(flame_f1, heart). fig_drop(flame_f1, tongue). fig_drop(flame_f1, spark_1). fig_drop(flame_f1, spark_2). fig_drop(flame_f1, spark_3).
+fig_part(flame_f1, p_fire, 100, fill). fig_round(flame_f1, p_fire, 2).
+    fig_pt(flame_f1, p_fire, 0, 21, 47). fig_pt(flame_f1, p_fire, 1, 15.5, 36). fig_pt(flame_f1, p_fire, 2, 19, 24). fig_pt(flame_f1, p_fire, 3, 22.5, 29). fig_pt(flame_f1, p_fire, 4, 25.5, 17). fig_pt(flame_f1, p_fire, 5, 28.5, 23.5). fig_pt(flame_f1, p_fire, 6, 33.5, 5). fig_pt(flame_f1, p_fire, 7, 37.5, 21). fig_pt(flame_f1, p_fire, 8, 41.5, 12). fig_pt(flame_f1, p_fire, 9, 43.5, 27.5). fig_pt(flame_f1, p_fire, 10, 48.5, 24). fig_pt(flame_f1, p_fire, 11, 48, 37). fig_pt(flame_f1, p_fire, 12, 43, 47).
+fig_part(flame_f1, p_heart, 110, cut). fig_oval(flame_f1, p_heart, 33, 34, 3.4, 7).
+fig_part(flame_f1, p_tongue, 120, cut). fig_line(flame_f1, p_tongue, 0.7). fig_pt(flame_f1, p_tongue, 0, 28.5, 41). fig_pt(flame_f1, p_tongue, 1, 28.5, 32). fig_pt(flame_f1, p_tongue, 2, 31, 25).
+fig_part(flame_f1, p_spark_1, 130, fill). fig_oval(flame_f1, p_spark_1, 12, 17, 1.4, 1.4).
+fig_part(flame_f1, p_spark_2, 131, fill). fig_oval(flame_f1, p_spark_2, 52, 9, 1.2, 1.2).
+fig_part(flame_f1, p_spark_3, 132, fill). fig_oval(flame_f1, p_spark_3, 21, 5, 1, 1).
+
+% the ember, flickering (f2): the tongues shifted, the sparks risen
+fig_like(flame_f2, flame).
+fig_drop(flame_f2, fire). fig_drop(flame_f2, heart). fig_drop(flame_f2, tongue). fig_drop(flame_f2, spark_1). fig_drop(flame_f2, spark_2). fig_drop(flame_f2, spark_3).
+fig_part(flame_f2, p_fire, 100, fill). fig_round(flame_f2, p_fire, 2).
+    fig_pt(flame_f2, p_fire, 0, 21, 47). fig_pt(flame_f2, p_fire, 1, 16.5, 38). fig_pt(flame_f2, p_fire, 2, 16.5, 27.5). fig_pt(flame_f2, p_fire, 3, 21, 30). fig_pt(flame_f2, p_fire, 4, 22, 20.5). fig_pt(flame_f2, p_fire, 5, 26.5, 26). fig_pt(flame_f2, p_fire, 6, 30, 6). fig_pt(flame_f2, p_fire, 7, 35, 19). fig_pt(flame_f2, p_fire, 8, 37.5, 15). fig_pt(flame_f2, p_fire, 9, 41, 25). fig_pt(flame_f2, p_fire, 10, 45.5, 19). fig_pt(flame_f2, p_fire, 11, 47, 35). fig_pt(flame_f2, p_fire, 12, 43, 47).
+fig_part(flame_f2, p_heart, 110, cut). fig_oval(flame_f2, p_heart, 31, 35.5, 3.8, 6).
+fig_part(flame_f2, p_tongue, 120, cut). fig_line(flame_f2, p_tongue, 0.7). fig_pt(flame_f2, p_tongue, 0, 27.5, 41). fig_pt(flame_f2, p_tongue, 1, 26, 33). fig_pt(flame_f2, p_tongue, 2, 28, 27).
+fig_part(flame_f2, p_spark_1, 130, fill). fig_oval(flame_f2, p_spark_1, 14, 27, 1.7, 1.7).
+fig_part(flame_f2, p_spark_2, 131, fill). fig_oval(flame_f2, p_spark_2, 50, 17, 1.5, 1.5).
+fig_part(flame_f2, p_spark_3, 132, fill). fig_oval(flame_f2, p_spark_3, 26, 11, 1.3, 1.3).
+
+% ---------------------------------------------------------------- stairs
+
+% the way down: a stone archway, its steps going down into the dark, each narrower and thinner
+fig_grid(stairs, 64).
+fig_part(stairs, arch, 10, fill). fig_line(stairs, arch, 6). fig_pt(stairs, arch, 0, 10, 62.5). fig_pt(stairs, arch, 1, 10, 28). fig_pt(stairs, arch, 2, 10.75, 22.31). fig_pt(stairs, arch, 3, 12.95, 17). fig_pt(stairs, arch, 4, 16.44, 12.44). fig_pt(stairs, arch, 5, 21, 8.95). fig_pt(stairs, arch, 6, 26.31, 6.75). fig_pt(stairs, arch, 7, 32, 6). fig_pt(stairs, arch, 8, 37.69, 6.75). fig_pt(stairs, arch, 9, 43, 8.95). fig_pt(stairs, arch, 10, 47.56, 12.44). fig_pt(stairs, arch, 11, 51.05, 17). fig_pt(stairs, arch, 12, 53.25, 22.31). fig_pt(stairs, arch, 13, 54, 28). fig_pt(stairs, arch, 14, 54, 62.5).
+fig_part(stairs, joint_1, 20, cut). fig_line(stairs, joint_1, 0.7). fig_pt(stairs, joint_1, 0, 6.8, 50). fig_pt(stairs, joint_1, 1, 13.2, 50).
+fig_part(stairs, joint_2, 30, cut). fig_line(stairs, joint_2, 0.7). fig_pt(stairs, joint_2, 0, 6.8, 38). fig_pt(stairs, joint_2, 1, 13.2, 38).
+fig_part(stairs, joint_3, 40, cut). fig_line(stairs, joint_3, 0.7). fig_pt(stairs, joint_3, 0, 50.8, 50). fig_pt(stairs, joint_3, 1, 57.2, 50).
+fig_part(stairs, joint_4, 50, cut). fig_line(stairs, joint_4, 0.7). fig_pt(stairs, joint_4, 0, 50.8, 38). fig_pt(stairs, joint_4, 1, 57.2, 38).
+fig_part(stairs, joint_5, 60, cut). fig_line(stairs, joint_5, 0.7). fig_pt(stairs, joint_5, 0, 13.6, 19.5). fig_pt(stairs, joint_5, 1, 18.5, 22.5).
+fig_part(stairs, joint_6, 70, cut). fig_line(stairs, joint_6, 0.7). fig_pt(stairs, joint_6, 0, 50.4, 19.5). fig_pt(stairs, joint_6, 1, 45.5, 22.5).
+fig_part(stairs, joint_7, 80, cut). fig_line(stairs, joint_7, 0.7). fig_pt(stairs, joint_7, 0, 25.5, 6.5). fig_pt(stairs, joint_7, 1, 26.6, 12.3).
+fig_part(stairs, joint_8, 90, cut). fig_line(stairs, joint_8, 0.7). fig_pt(stairs, joint_8, 0, 38.5, 6.5). fig_pt(stairs, joint_8, 1, 37.4, 12.3).
+fig_part(stairs, step_1, 100, fill). fig_round(stairs, step_1, 1).
+    fig_pt(stairs, step_1, 0, 17, 58). fig_pt(stairs, step_1, 1, 47, 58). fig_pt(stairs, step_1, 2, 48.2, 63). fig_pt(stairs, step_1, 3, 15.8, 63).
+fig_part(stairs, step_2, 110, fill). fig_round(stairs, step_2, 1).
+    fig_pt(stairs, step_2, 0, 19.5, 50.5). fig_pt(stairs, step_2, 1, 44.5, 50.5). fig_pt(stairs, step_2, 2, 45.7, 54.5). fig_pt(stairs, step_2, 3, 18.3, 54.5).
+fig_part(stairs, step_3, 120, fill). fig_round(stairs, step_3, 1).
+    fig_pt(stairs, step_3, 0, 22, 44.3). fig_pt(stairs, step_3, 1, 42, 44.3). fig_pt(stairs, step_3, 2, 43.2, 47.3). fig_pt(stairs, step_3, 3, 20.8, 47.3).
+fig_part(stairs, step_4, 130, fill).
+    fig_pt(stairs, step_4, 0, 24, 39.4). fig_pt(stairs, step_4, 1, 40, 39.4). fig_pt(stairs, step_4, 2, 40, 41.6). fig_pt(stairs, step_4, 3, 24, 41.6).
+fig_part(stairs, step_5, 140, fill).
+    fig_pt(stairs, step_5, 0, 25.8, 35.6). fig_pt(stairs, step_5, 1, 38.2, 35.6). fig_pt(stairs, step_5, 2, 38.2, 37.1). fig_pt(stairs, step_5, 3, 25.8, 37.1).
+fig_part(stairs, rise_1, 150, cut). fig_line(stairs, rise_1, 0.6). fig_pt(stairs, rise_1, 0, 18, 60.4). fig_pt(stairs, rise_1, 1, 46, 60.4).
+fig_part(stairs, rise_2, 160, cut). fig_line(stairs, rise_2, 0.5). fig_pt(stairs, rise_2, 0, 20.5, 52.6). fig_pt(stairs, rise_2, 1, 43.5, 52.6).
+
+% ---------------------------------------------------------------- portal
+
+% a rift gate: an old stone ring on a plinth, its blocks jointed, a keystone; a swirl of three arms inside
+fig_grid(portal, 64).
+fig_part(portal, ring, 10, fill). fig_oval(portal, ring, 32, 29, 27, 26.5).
+fig_part(portal, ring_hole, 20, cut). fig_oval(portal, ring_hole, 32, 29, 20, 19.5).
+fig_part(portal, block_1, 30, cut). fig_line(portal, block_1, 0.8). fig_pt(portal, block_1, 0, 38.33, 9.98). fig_pt(portal, block_1, 1, 40.28, 3.99).
+fig_part(portal, block_2, 31, cut). fig_line(portal, block_2, 0.8). fig_pt(portal, block_2, 0, 48.58, 17.24). fig_pt(portal, block_2, 1, 53.68, 13.54).
+fig_part(portal, block_5, 34, cut). fig_line(portal, block_5, 0.8). fig_pt(portal, block_5, 0, 38.33, 48.02). fig_pt(portal, block_5, 1, 40.28, 54.01).
+fig_part(portal, block_6, 35, cut). fig_line(portal, block_6, 0.8). fig_pt(portal, block_6, 0, 25.67, 48.02). fig_pt(portal, block_6, 1, 23.72, 54.01).
+fig_part(portal, block_7, 36, cut). fig_line(portal, block_7, 0.8). fig_pt(portal, block_7, 0, 15.42, 40.76). fig_pt(portal, block_7, 1, 10.32, 44.46).
+fig_part(portal, block_8, 37, cut). fig_line(portal, block_8, 0.8). fig_pt(portal, block_8, 0, 11.5, 29). fig_pt(portal, block_8, 1, 5.2, 29).
+fig_part(portal, block_9, 38, cut). fig_line(portal, block_9, 0.8). fig_pt(portal, block_9, 0, 15.42, 17.24). fig_pt(portal, block_9, 1, 10.32, 13.54).
+fig_part(portal, block_10, 39, cut). fig_line(portal, block_10, 0.8). fig_pt(portal, block_10, 0, 25.67, 9.98). fig_pt(portal, block_10, 1, 23.72, 3.99).
+fig_part(portal, keystone, 50, fill). fig_round(portal, keystone, 1).
+    fig_pt(portal, keystone, 0, 28, 1.5). fig_pt(portal, keystone, 1, 36, 1.5). fig_pt(portal, keystone, 2, 35, 10). fig_pt(portal, keystone, 3, 29, 10).
+fig_part(portal, rune, 55, cut). fig_oval(portal, rune, 32, 5.5, 1.3, 1.3).
+fig_part(portal, plinth, 60, fill). fig_round(portal, plinth, 1).
+    fig_pt(portal, plinth, 0, 13, 53). fig_pt(portal, plinth, 1, 51, 53). fig_pt(portal, plinth, 2, 56, 63). fig_pt(portal, plinth, 3, 8, 63).
+fig_part(portal, plinth_joint, 65, cut). fig_line(portal, plinth_joint, 0.7). fig_pt(portal, plinth_joint, 0, 20, 56.5). fig_pt(portal, plinth_joint, 1, 44, 56.5).
+fig_part(portal, arm_1, 100, fill). fig_round(portal, arm_1, 1).
+    fig_pt(portal, arm_1, 0, 32.79, 30.42). fig_pt(portal, arm_1, 1, 33.43, 31.07). fig_pt(portal, arm_1, 2, 33.67, 31.73). fig_pt(portal, arm_1, 3, 33.53, 32.79). fig_pt(portal, arm_1, 4, 32.79, 34.01). fig_pt(portal, arm_1, 5, 31.38, 35.07). fig_pt(portal, arm_1, 6, 29.34, 35.65). fig_pt(portal, arm_1, 7, 26.89, 35.45). fig_pt(portal, arm_1, 8, 24.33, 34.3). fig_pt(portal, arm_1, 9, 22.07, 32.12). fig_pt(portal, arm_1, 10, 20.49, 29.01). fig_pt(portal, arm_1, 11, 19.98, 25.22). fig_pt(portal, arm_1, 12, 20.78, 21.13). fig_pt(portal, arm_1, 13, 23.02, 17.22). fig_pt(portal, arm_1, 14, 26.74, 13.96). fig_pt(portal, arm_1, 15, 26.36, 13.5). fig_pt(portal, arm_1, 16, 25.97, 13.03). fig_pt(portal, arm_1, 17, 21.89, 16.22). fig_pt(portal, arm_1, 18, 19.09, 20.42). fig_pt(portal, arm_1, 19, 17.84, 25.06). fig_pt(portal, arm_1, 20, 18.11, 29.62). fig_pt(portal, arm_1, 21, 19.75, 33.64). fig_pt(portal, arm_1, 22, 22.45, 36.74). fig_pt(portal, arm_1, 23, 25.82, 38.68). fig_pt(portal, arm_1, 24, 29.42, 39.36). fig_pt(portal, arm_1, 25, 32.82, 38.83). fig_pt(portal, arm_1, 26, 35.67, 37.26). fig_pt(portal, arm_1, 27, 37.66, 34.95). fig_pt(portal, arm_1, 28, 38.61, 32.22). fig_pt(portal, arm_1, 29, 38.47, 29.48). fig_pt(portal, arm_1, 30, 37.61, 27.58).
+fig_part(portal, arm_2, 110, fill). fig_round(portal, arm_2, 1).
+    fig_pt(portal, arm_2, 0, 30.37, 28.97). fig_pt(portal, arm_2, 1, 29.49, 29.2). fig_pt(portal, arm_2, 2, 28.8, 29.08). fig_pt(portal, arm_2, 3, 27.95, 28.43). fig_pt(portal, arm_2, 4, 27.27, 27.18). fig_pt(portal, arm_2, 5, 27.06, 25.42). fig_pt(portal, arm_2, 6, 27.57, 23.37). fig_pt(portal, arm_2, 7, 28.97, 21.34). fig_pt(portal, arm_2, 8, 31.25, 19.71). fig_pt(portal, arm_2, 9, 34.27, 18.84). fig_pt(portal, arm_2, 10, 37.75, 19.03). fig_pt(portal, arm_2, 11, 41.29, 20.48). fig_pt(portal, arm_2, 12, 44.43, 23.22). fig_pt(portal, arm_2, 13, 46.69, 27.12). fig_pt(portal, arm_2, 14, 47.66, 31.97). fig_pt(portal, arm_2, 15, 48.25, 31.87). fig_pt(portal, arm_2, 16, 48.84, 31.77). fig_pt(portal, arm_2, 17, 48.12, 26.63). fig_pt(portal, arm_2, 18, 45.88, 22.11). fig_pt(portal, arm_2, 19, 42.49, 18.71). fig_pt(portal, arm_2, 20, 38.4, 16.66). fig_pt(portal, arm_2, 21, 34.1, 16.07). fig_pt(portal, arm_2, 22, 30.07, 16.86). fig_pt(portal, arm_2, 23, 26.71, 18.8). fig_pt(portal, arm_2, 24, 24.32, 21.58). fig_pt(portal, arm_2, 25, 23.08, 24.8). fig_pt(portal, arm_2, 26, 23.01, 28.04). fig_pt(portal, arm_2, 27, 24.02, 30.93). fig_pt(portal, arm_2, 28, 25.9, 33.12). fig_pt(portal, arm_2, 29, 28.35, 34.37). fig_pt(portal, arm_2, 30, 30.43, 34.57).
+fig_part(portal, arm_3, 120, fill). fig_round(portal, arm_3, 1).
+    fig_pt(portal, arm_3, 0, 32.84, 27.61). fig_pt(portal, arm_3, 1, 33.08, 26.73). fig_pt(portal, arm_3, 2, 33.53, 26.19). fig_pt(portal, arm_3, 3, 34.52, 25.78). fig_pt(portal, arm_3, 4, 35.94, 25.81). fig_pt(portal, arm_3, 5, 37.57, 26.51). fig_pt(portal, arm_3, 6, 39.09, 27.98). fig_pt(portal, arm_3, 7, 40.15, 30.2). fig_pt(portal, arm_3, 8, 40.42, 32.99). fig_pt(portal, arm_3, 9, 39.67, 36.04). fig_pt(portal, arm_3, 10, 37.76, 38.96). fig_pt(portal, arm_3, 11, 34.74, 41.3). fig_pt(portal, arm_3, 12, 30.8, 42.65). fig_pt(portal, arm_3, 13, 26.29, 42.66). fig_pt(portal, arm_3, 14, 21.6, 41.08). fig_pt(portal, arm_3, 15, 21.39, 41.64). fig_pt(portal, arm_3, 16, 21.18, 42.2). fig_pt(portal, arm_3, 17, 25.99, 44.15). fig_pt(portal, arm_3, 18, 31.02, 44.47). fig_pt(portal, arm_3, 19, 35.67, 43.23). fig_pt(portal, arm_3, 20, 39.48, 40.71). fig_pt(portal, arm_3, 21, 42.14, 37.29). fig_pt(portal, arm_3, 22, 43.48, 33.4). fig_pt(portal, arm_3, 23, 43.48, 29.51). fig_pt(portal, arm_3, 24, 42.27, 26.06). fig_pt(portal, arm_3, 25, 40.1, 23.37). fig_pt(portal, arm_3, 26, 37.32, 21.69). fig_pt(portal, arm_3, 27, 34.32, 21.13). fig_pt(portal, arm_3, 28, 31.48, 21.66). fig_pt(portal, arm_3, 29, 29.18, 23.16). fig_pt(portal, arm_3, 30, 27.96, 24.85).
+fig_part(portal, eye, 150, fill). fig_oval(portal, eye, 32, 29, 2.2, 2.2).
+
+% ---------------------------------------------------------------- vortex
+
+% the swirl alone: four tapering arms round an eye; f1, f2 turn it 30 degrees a step (the arms' fourfold turn closes the loop)
+fig_grid(vortex, 64).
+fig_part(vortex, arm_1, 100, fill). fig_round(vortex, arm_1, 1).
+    fig_pt(vortex, arm_1, 0, 33.69, 34.56). fig_pt(vortex, arm_1, 1, 34.94, 35.47). fig_pt(vortex, arm_1, 2, 35.55, 36.6). fig_pt(vortex, arm_1, 3, 35.67, 38.45). fig_pt(vortex, arm_1, 4, 34.9, 40.72). fig_pt(vortex, arm_1, 5, 33.05, 43). fig_pt(vortex, arm_1, 6, 30.08, 44.83). fig_pt(vortex, arm_1, 7, 26.17, 45.72). fig_pt(vortex, arm_1, 8, 21.63, 45.31). fig_pt(vortex, arm_1, 9, 16.93, 43.33). fig_pt(vortex, arm_1, 10, 12.64, 39.69). fig_pt(vortex, arm_1, 11, 9.31, 34.49). fig_pt(vortex, arm_1, 12, 7.5, 28.03). fig_pt(vortex, arm_1, 13, 7.64, 20.78). fig_pt(vortex, arm_1, 14, 10.06, 13.27). fig_pt(vortex, arm_1, 15, 9.4, 13.04). fig_pt(vortex, arm_1, 16, 8.74, 12.81). fig_pt(vortex, arm_1, 17, 5.83, 20.42). fig_pt(vortex, arm_1, 18, 5.22, 28.24). fig_pt(vortex, arm_1, 19, 6.78, 35.51). fig_pt(vortex, arm_1, 20, 10.16, 41.68). fig_pt(vortex, arm_1, 21, 14.9, 46.32). fig_pt(vortex, arm_1, 22, 20.44, 49.19). fig_pt(vortex, arm_1, 23, 26.2, 50.22). fig_pt(vortex, arm_1, 24, 31.64, 49.52). fig_pt(vortex, arm_1, 25, 36.27, 47.32). fig_pt(vortex, arm_1, 26, 39.72, 44). fig_pt(vortex, arm_1, 27, 41.74, 40). fig_pt(vortex, arm_1, 28, 42.22, 35.81). fig_pt(vortex, arm_1, 29, 41.16, 31.94). fig_pt(vortex, arm_1, 30, 39.31, 29.44).
+fig_part(vortex, arm_2, 110, fill). fig_round(vortex, arm_2, 1).
+    fig_pt(vortex, arm_2, 0, 29.44, 33.69). fig_pt(vortex, arm_2, 1, 28.53, 34.94). fig_pt(vortex, arm_2, 2, 27.4, 35.55). fig_pt(vortex, arm_2, 3, 25.55, 35.67). fig_pt(vortex, arm_2, 4, 23.28, 34.9). fig_pt(vortex, arm_2, 5, 21, 33.05). fig_pt(vortex, arm_2, 6, 19.17, 30.08). fig_pt(vortex, arm_2, 7, 18.28, 26.17). fig_pt(vortex, arm_2, 8, 18.69, 21.63). fig_pt(vortex, arm_2, 9, 20.67, 16.93). fig_pt(vortex, arm_2, 10, 24.31, 12.64). fig_pt(vortex, arm_2, 11, 29.51, 9.31). fig_pt(vortex, arm_2, 12, 35.97, 7.5). fig_pt(vortex, arm_2, 13, 43.22, 7.64). fig_pt(vortex, arm_2, 14, 50.73, 10.06). fig_pt(vortex, arm_2, 15, 50.96, 9.4). fig_pt(vortex, arm_2, 16, 51.19, 8.74). fig_pt(vortex, arm_2, 17, 43.58, 5.83). fig_pt(vortex, arm_2, 18, 35.76, 5.22). fig_pt(vortex, arm_2, 19, 28.49, 6.78). fig_pt(vortex, arm_2, 20, 22.32, 10.16). fig_pt(vortex, arm_2, 21, 17.68, 14.9). fig_pt(vortex, arm_2, 22, 14.81, 20.44). fig_pt(vortex, arm_2, 23, 13.78, 26.2). fig_pt(vortex, arm_2, 24, 14.48, 31.64). fig_pt(vortex, arm_2, 25, 16.68, 36.27). fig_pt(vortex, arm_2, 26, 20, 39.72). fig_pt(vortex, arm_2, 27, 24, 41.74). fig_pt(vortex, arm_2, 28, 28.19, 42.22). fig_pt(vortex, arm_2, 29, 32.06, 41.16). fig_pt(vortex, arm_2, 30, 34.56, 39.31).
+fig_part(vortex, arm_3, 120, fill). fig_round(vortex, arm_3, 1).
+    fig_pt(vortex, arm_3, 0, 30.31, 29.44). fig_pt(vortex, arm_3, 1, 29.06, 28.53). fig_pt(vortex, arm_3, 2, 28.45, 27.4). fig_pt(vortex, arm_3, 3, 28.33, 25.55). fig_pt(vortex, arm_3, 4, 29.1, 23.28). fig_pt(vortex, arm_3, 5, 30.95, 21). fig_pt(vortex, arm_3, 6, 33.92, 19.17). fig_pt(vortex, arm_3, 7, 37.83, 18.28). fig_pt(vortex, arm_3, 8, 42.37, 18.69). fig_pt(vortex, arm_3, 9, 47.07, 20.67). fig_pt(vortex, arm_3, 10, 51.36, 24.31). fig_pt(vortex, arm_3, 11, 54.69, 29.51). fig_pt(vortex, arm_3, 12, 56.5, 35.97). fig_pt(vortex, arm_3, 13, 56.36, 43.22). fig_pt(vortex, arm_3, 14, 53.94, 50.73). fig_pt(vortex, arm_3, 15, 54.6, 50.96). fig_pt(vortex, arm_3, 16, 55.26, 51.19). fig_pt(vortex, arm_3, 17, 58.17, 43.58). fig_pt(vortex, arm_3, 18, 58.78, 35.76). fig_pt(vortex, arm_3, 19, 57.22, 28.49). fig_pt(vortex, arm_3, 20, 53.84, 22.32). fig_pt(vortex, arm_3, 21, 49.1, 17.68). fig_pt(vortex, arm_3, 22, 43.56, 14.81). fig_pt(vortex, arm_3, 23, 37.8, 13.78). fig_pt(vortex, arm_3, 24, 32.36, 14.48). fig_pt(vortex, arm_3, 25, 27.73, 16.68). fig_pt(vortex, arm_3, 26, 24.28, 20). fig_pt(vortex, arm_3, 27, 22.26, 24). fig_pt(vortex, arm_3, 28, 21.78, 28.19). fig_pt(vortex, arm_3, 29, 22.84, 32.06). fig_pt(vortex, arm_3, 30, 24.69, 34.56).
+fig_part(vortex, arm_4, 130, fill). fig_round(vortex, arm_4, 1).
+    fig_pt(vortex, arm_4, 0, 34.56, 30.31). fig_pt(vortex, arm_4, 1, 35.47, 29.06). fig_pt(vortex, arm_4, 2, 36.6, 28.45). fig_pt(vortex, arm_4, 3, 38.45, 28.33). fig_pt(vortex, arm_4, 4, 40.72, 29.1). fig_pt(vortex, arm_4, 5, 43, 30.95). fig_pt(vortex, arm_4, 6, 44.83, 33.92). fig_pt(vortex, arm_4, 7, 45.72, 37.83). fig_pt(vortex, arm_4, 8, 45.31, 42.37). fig_pt(vortex, arm_4, 9, 43.33, 47.07). fig_pt(vortex, arm_4, 10, 39.69, 51.36). fig_pt(vortex, arm_4, 11, 34.49, 54.69). fig_pt(vortex, arm_4, 12, 28.03, 56.5). fig_pt(vortex, arm_4, 13, 20.78, 56.36). fig_pt(vortex, arm_4, 14, 13.27, 53.94). fig_pt(vortex, arm_4, 15, 13.04, 54.6). fig_pt(vortex, arm_4, 16, 12.81, 55.26). fig_pt(vortex, arm_4, 17, 20.42, 58.17). fig_pt(vortex, arm_4, 18, 28.24, 58.78). fig_pt(vortex, arm_4, 19, 35.51, 57.22). fig_pt(vortex, arm_4, 20, 41.68, 53.84). fig_pt(vortex, arm_4, 21, 46.32, 49.1). fig_pt(vortex, arm_4, 22, 49.19, 43.56). fig_pt(vortex, arm_4, 23, 50.22, 37.8). fig_pt(vortex, arm_4, 24, 49.52, 32.36). fig_pt(vortex, arm_4, 25, 47.32, 27.73). fig_pt(vortex, arm_4, 26, 44, 24.28). fig_pt(vortex, arm_4, 27, 40, 22.26). fig_pt(vortex, arm_4, 28, 35.81, 21.78). fig_pt(vortex, arm_4, 29, 31.94, 22.84). fig_pt(vortex, arm_4, 30, 29.44, 24.69).
+fig_part(vortex, eye, 200, fill). fig_oval(vortex, eye, 32, 32, 3.2, 3.2).
+fig_part(vortex, eye_hole, 210, cut). fig_oval(vortex, eye_hole, 32, 32, 1.2, 1.2).
+
+% the vortex turned 30 degrees
+fig_like(vortex_f1, vortex).
+fig_drop(vortex_f1, arm_1). fig_drop(vortex_f1, arm_2). fig_drop(vortex_f1, arm_3). fig_drop(vortex_f1, arm_4).
+fig_part(vortex_f1, p_arm_1, 100, fill). fig_round(vortex_f1, p_arm_1, 1).
+    fig_pt(vortex_f1, p_arm_1, 0, 32.18, 35.06). fig_pt(vortex_f1, p_arm_1, 1, 32.81, 36.47). fig_pt(vortex_f1, p_arm_1, 2, 32.78, 37.76). fig_pt(vortex_f1, p_arm_1, 3, 31.95, 39.42). fig_pt(vortex_f1, p_arm_1, 4, 30.15, 41). fig_pt(vortex_f1, p_arm_1, 5, 27.41, 42.05). fig_pt(vortex_f1, p_arm_1, 6, 23.93, 42.15). fig_pt(vortex_f1, p_arm_1, 7, 20.09, 40.97). fig_pt(vortex_f1, p_arm_1, 8, 16.36, 38.34). fig_pt(vortex_f1, p_arm_1, 9, 13.29, 34.28). fig_pt(vortex_f1, p_arm_1, 10, 11.38, 28.98). fig_pt(vortex_f1, p_arm_1, 11, 11.1, 22.81). fig_pt(vortex_f1, p_arm_1, 12, 12.77, 16.31). fig_pt(vortex_f1, p_arm_1, 13, 16.51, 10.11). fig_pt(vortex_f1, p_arm_1, 14, 22.37, 4.81). fig_pt(vortex_f1, p_arm_1, 15, 21.91, 4.28). fig_pt(vortex_f1, p_arm_1, 16, 21.45, 3.75). fig_pt(vortex_f1, p_arm_1, 17, 15.13, 8.89). fig_pt(vortex_f1, p_arm_1, 18, 10.69, 15.35). fig_pt(vortex_f1, p_arm_1, 19, 8.4, 22.43). fig_pt(vortex_f1, p_arm_1, 20, 8.25, 29.46). fig_pt(vortex_f1, p_arm_1, 21, 10.03, 35.85). fig_pt(vortex_f1, p_arm_1, 22, 13.39, 41.11). fig_pt(vortex_f1, p_arm_1, 23, 17.87, 44.89). fig_pt(vortex_f1, p_arm_1, 24, 22.93, 46.99). fig_pt(vortex_f1, p_arm_1, 25, 28.04, 47.4). fig_pt(vortex_f1, p_arm_1, 26, 32.69, 46.25). fig_pt(vortex_f1, p_arm_1, 27, 36.44, 43.8). fig_pt(vortex_f1, p_arm_1, 28, 38.94, 40.41). fig_pt(vortex_f1, p_arm_1, 29, 39.97, 36.53). fig_pt(vortex_f1, p_arm_1, 30, 39.61, 33.44).
+fig_part(vortex_f1, p_arm_2, 110, fill). fig_round(vortex_f1, p_arm_2, 1).
+    fig_pt(vortex_f1, p_arm_2, 0, 28.94, 32.18). fig_pt(vortex_f1, p_arm_2, 1, 27.53, 32.81). fig_pt(vortex_f1, p_arm_2, 2, 26.24, 32.78). fig_pt(vortex_f1, p_arm_2, 3, 24.58, 31.95). fig_pt(vortex_f1, p_arm_2, 4, 23, 30.15). fig_pt(vortex_f1, p_arm_2, 5, 21.95, 27.41). fig_pt(vortex_f1, p_arm_2, 6, 21.85, 23.93). fig_pt(vortex_f1, p_arm_2, 7, 23.03, 20.09). fig_pt(vortex_f1, p_arm_2, 8, 25.66, 16.36). fig_pt(vortex_f1, p_arm_2, 9, 29.72, 13.29). fig_pt(vortex_f1, p_arm_2, 10, 35.02, 11.38). fig_pt(vortex_f1, p_arm_2, 11, 41.19, 11.1). fig_pt(vortex_f1, p_arm_2, 12, 47.69, 12.77). fig_pt(vortex_f1, p_arm_2, 13, 53.89, 16.51). fig_pt(vortex_f1, p_arm_2, 14, 59.19, 22.37). fig_pt(vortex_f1, p_arm_2, 15, 59.72, 21.91). fig_pt(vortex_f1, p_arm_2, 16, 60.25, 21.45). fig_pt(vortex_f1, p_arm_2, 17, 55.11, 15.13). fig_pt(vortex_f1, p_arm_2, 18, 48.65, 10.69). fig_pt(vortex_f1, p_arm_2, 19, 41.57, 8.4). fig_pt(vortex_f1, p_arm_2, 20, 34.54, 8.25). fig_pt(vortex_f1, p_arm_2, 21, 28.15, 10.03). fig_pt(vortex_f1, p_arm_2, 22, 22.89, 13.39). fig_pt(vortex_f1, p_arm_2, 23, 19.11, 17.87). fig_pt(vortex_f1, p_arm_2, 24, 17.01, 22.93). fig_pt(vortex_f1, p_arm_2, 25, 16.6, 28.04). fig_pt(vortex_f1, p_arm_2, 26, 17.75, 32.69). fig_pt(vortex_f1, p_arm_2, 27, 20.2, 36.44). fig_pt(vortex_f1, p_arm_2, 28, 23.59, 38.94). fig_pt(vortex_f1, p_arm_2, 29, 27.47, 39.97). fig_pt(vortex_f1, p_arm_2, 30, 30.56, 39.61).
+fig_part(vortex_f1, p_arm_3, 120, fill). fig_round(vortex_f1, p_arm_3, 1).
+    fig_pt(vortex_f1, p_arm_3, 0, 31.82, 28.94). fig_pt(vortex_f1, p_arm_3, 1, 31.19, 27.53). fig_pt(vortex_f1, p_arm_3, 2, 31.22, 26.24). fig_pt(vortex_f1, p_arm_3, 3, 32.05, 24.58). fig_pt(vortex_f1, p_arm_3, 4, 33.85, 23). fig_pt(vortex_f1, p_arm_3, 5, 36.59, 21.95). fig_pt(vortex_f1, p_arm_3, 6, 40.07, 21.85). fig_pt(vortex_f1, p_arm_3, 7, 43.91, 23.03). fig_pt(vortex_f1, p_arm_3, 8, 47.64, 25.66). fig_pt(vortex_f1, p_arm_3, 9, 50.71, 29.72). fig_pt(vortex_f1, p_arm_3, 10, 52.62, 35.02). fig_pt(vortex_f1, p_arm_3, 11, 52.9, 41.19). fig_pt(vortex_f1, p_arm_3, 12, 51.23, 47.69). fig_pt(vortex_f1, p_arm_3, 13, 47.49, 53.89). fig_pt(vortex_f1, p_arm_3, 14, 41.63, 59.19). fig_pt(vortex_f1, p_arm_3, 15, 42.09, 59.72). fig_pt(vortex_f1, p_arm_3, 16, 42.55, 60.25). fig_pt(vortex_f1, p_arm_3, 17, 48.87, 55.11). fig_pt(vortex_f1, p_arm_3, 18, 53.31, 48.65). fig_pt(vortex_f1, p_arm_3, 19, 55.6, 41.57). fig_pt(vortex_f1, p_arm_3, 20, 55.75, 34.54). fig_pt(vortex_f1, p_arm_3, 21, 53.97, 28.15). fig_pt(vortex_f1, p_arm_3, 22, 50.61, 22.89). fig_pt(vortex_f1, p_arm_3, 23, 46.13, 19.11). fig_pt(vortex_f1, p_arm_3, 24, 41.07, 17.01). fig_pt(vortex_f1, p_arm_3, 25, 35.96, 16.6). fig_pt(vortex_f1, p_arm_3, 26, 31.31, 17.75). fig_pt(vortex_f1, p_arm_3, 27, 27.56, 20.2). fig_pt(vortex_f1, p_arm_3, 28, 25.06, 23.59). fig_pt(vortex_f1, p_arm_3, 29, 24.03, 27.47). fig_pt(vortex_f1, p_arm_3, 30, 24.39, 30.56).
+fig_part(vortex_f1, p_arm_4, 130, fill). fig_round(vortex_f1, p_arm_4, 1).
+    fig_pt(vortex_f1, p_arm_4, 0, 35.06, 31.82). fig_pt(vortex_f1, p_arm_4, 1, 36.47, 31.19). fig_pt(vortex_f1, p_arm_4, 2, 37.76, 31.22). fig_pt(vortex_f1, p_arm_4, 3, 39.42, 32.05). fig_pt(vortex_f1, p_arm_4, 4, 41, 33.85). fig_pt(vortex_f1, p_arm_4, 5, 42.05, 36.59). fig_pt(vortex_f1, p_arm_4, 6, 42.15, 40.07). fig_pt(vortex_f1, p_arm_4, 7, 40.97, 43.91). fig_pt(vortex_f1, p_arm_4, 8, 38.34, 47.64). fig_pt(vortex_f1, p_arm_4, 9, 34.28, 50.71). fig_pt(vortex_f1, p_arm_4, 10, 28.98, 52.62). fig_pt(vortex_f1, p_arm_4, 11, 22.81, 52.9). fig_pt(vortex_f1, p_arm_4, 12, 16.31, 51.23). fig_pt(vortex_f1, p_arm_4, 13, 10.11, 47.49). fig_pt(vortex_f1, p_arm_4, 14, 4.81, 41.63). fig_pt(vortex_f1, p_arm_4, 15, 4.28, 42.09). fig_pt(vortex_f1, p_arm_4, 16, 3.75, 42.55). fig_pt(vortex_f1, p_arm_4, 17, 8.89, 48.87). fig_pt(vortex_f1, p_arm_4, 18, 15.35, 53.31). fig_pt(vortex_f1, p_arm_4, 19, 22.43, 55.6). fig_pt(vortex_f1, p_arm_4, 20, 29.46, 55.75). fig_pt(vortex_f1, p_arm_4, 21, 35.85, 53.97). fig_pt(vortex_f1, p_arm_4, 22, 41.11, 50.61). fig_pt(vortex_f1, p_arm_4, 23, 44.89, 46.13). fig_pt(vortex_f1, p_arm_4, 24, 46.99, 41.07). fig_pt(vortex_f1, p_arm_4, 25, 47.4, 35.96). fig_pt(vortex_f1, p_arm_4, 26, 46.25, 31.31). fig_pt(vortex_f1, p_arm_4, 27, 43.8, 27.56). fig_pt(vortex_f1, p_arm_4, 28, 40.41, 25.06). fig_pt(vortex_f1, p_arm_4, 29, 36.53, 24.03). fig_pt(vortex_f1, p_arm_4, 30, 33.44, 24.39).
+
+% the vortex turned 60 degrees
+fig_like(vortex_f2, vortex).
+fig_drop(vortex_f2, arm_1). fig_drop(vortex_f2, arm_2). fig_drop(vortex_f2, arm_3). fig_drop(vortex_f2, arm_4).
+fig_part(vortex_f2, p_arm_1, 100, fill). fig_round(vortex_f2, p_arm_1, 1).
+    fig_pt(vortex_f2, p_arm_1, 0, 30.63, 34.74). fig_pt(vortex_f2, p_arm_1, 1, 30.47, 36.28). fig_pt(vortex_f2, p_arm_1, 2, 29.79, 37.38). fig_pt(vortex_f2, p_arm_1, 3, 28.25, 38.4). fig_pt(vortex_f2, p_arm_1, 4, 25.9, 38.87). fig_pt(vortex_f2, p_arm_1, 5, 23, 38.41). fig_pt(vortex_f2, p_arm_1, 6, 19.93, 36.75). fig_pt(vortex_f2, p_arm_1, 7, 17.2, 33.81). fig_pt(vortex_f2, p_arm_1, 8, 15.28, 29.67). fig_pt(vortex_f2, p_arm_1, 9, 14.65, 24.62). fig_pt(vortex_f2, p_arm_1, 10, 15.66, 19.08). fig_pt(vortex_f2, p_arm_1, 11, 18.5, 13.6). fig_pt(vortex_f2, p_arm_1, 12, 23.19, 8.8). fig_pt(vortex_f2, p_arm_1, 13, 29.53, 5.3). fig_pt(vortex_f2, p_arm_1, 14, 37.25, 3.64). fig_pt(vortex_f2, p_arm_1, 15, 37.12, 2.95). fig_pt(vortex_f2, p_arm_1, 16, 36.99, 2.26). fig_pt(vortex_f2, p_arm_1, 17, 28.95, 3.55). fig_pt(vortex_f2, p_arm_1, 18, 21.87, 6.93). fig_pt(vortex_f2, p_arm_1, 19, 16.35, 11.91). fig_pt(vortex_f2, p_arm_1, 20, 12.7, 17.92). fig_pt(vortex_f2, p_arm_1, 21, 11.05, 24.35). fig_pt(vortex_f2, p_arm_1, 22, 11.33, 30.58). fig_pt(vortex_f2, p_arm_1, 23, 13.32, 36.09). fig_pt(vortex_f2, p_arm_1, 24, 16.65, 40.45). fig_pt(vortex_f2, p_arm_1, 25, 20.87, 43.36). fig_pt(vortex_f2, p_arm_1, 26, 25.47, 44.69). fig_pt(vortex_f2, p_arm_1, 27, 29.94, 44.44). fig_pt(vortex_f2, p_arm_1, 28, 33.81, 42.76). fig_pt(vortex_f2, p_arm_1, 29, 36.64, 39.9). fig_pt(vortex_f2, p_arm_1, 30, 37.87, 37.05).
+fig_part(vortex_f2, p_arm_2, 110, fill). fig_round(vortex_f2, p_arm_2, 1).
+    fig_pt(vortex_f2, p_arm_2, 0, 29.26, 30.63). fig_pt(vortex_f2, p_arm_2, 1, 27.72, 30.47). fig_pt(vortex_f2, p_arm_2, 2, 26.62, 29.79). fig_pt(vortex_f2, p_arm_2, 3, 25.6, 28.25). fig_pt(vortex_f2, p_arm_2, 4, 25.13, 25.9). fig_pt(vortex_f2, p_arm_2, 5, 25.59, 23). fig_pt(vortex_f2, p_arm_2, 6, 27.25, 19.93). fig_pt(vortex_f2, p_arm_2, 7, 30.19, 17.2). fig_pt(vortex_f2, p_arm_2, 8, 34.33, 15.28). fig_pt(vortex_f2, p_arm_2, 9, 39.38, 14.65). fig_pt(vortex_f2, p_arm_2, 10, 44.92, 15.66). fig_pt(vortex_f2, p_arm_2, 11, 50.4, 18.5). fig_pt(vortex_f2, p_arm_2, 12, 55.2, 23.19). fig_pt(vortex_f2, p_arm_2, 13, 58.7, 29.53). fig_pt(vortex_f2, p_arm_2, 14, 60.36, 37.25). fig_pt(vortex_f2, p_arm_2, 15, 61.05, 37.12). fig_pt(vortex_f2, p_arm_2, 16, 61.74, 36.99). fig_pt(vortex_f2, p_arm_2, 17, 60.45, 28.95). fig_pt(vortex_f2, p_arm_2, 18, 57.07, 21.87). fig_pt(vortex_f2, p_arm_2, 19, 52.09, 16.35). fig_pt(vortex_f2, p_arm_2, 20, 46.08, 12.7). fig_pt(vortex_f2, p_arm_2, 21, 39.65, 11.05). fig_pt(vortex_f2, p_arm_2, 22, 33.42, 11.33). fig_pt(vortex_f2, p_arm_2, 23, 27.91, 13.32). fig_pt(vortex_f2, p_arm_2, 24, 23.55, 16.65). fig_pt(vortex_f2, p_arm_2, 25, 20.64, 20.87). fig_pt(vortex_f2, p_arm_2, 26, 19.31, 25.47). fig_pt(vortex_f2, p_arm_2, 27, 19.56, 29.94). fig_pt(vortex_f2, p_arm_2, 28, 21.24, 33.81). fig_pt(vortex_f2, p_arm_2, 29, 24.1, 36.64). fig_pt(vortex_f2, p_arm_2, 30, 26.95, 37.87).
+fig_part(vortex_f2, p_arm_3, 120, fill). fig_round(vortex_f2, p_arm_3, 1).
+    fig_pt(vortex_f2, p_arm_3, 0, 33.37, 29.26). fig_pt(vortex_f2, p_arm_3, 1, 33.53, 27.72). fig_pt(vortex_f2, p_arm_3, 2, 34.21, 26.62). fig_pt(vortex_f2, p_arm_3, 3, 35.75, 25.6). fig_pt(vortex_f2, p_arm_3, 4, 38.1, 25.13). fig_pt(vortex_f2, p_arm_3, 5, 41, 25.59). fig_pt(vortex_f2, p_arm_3, 6, 44.07, 27.25). fig_pt(vortex_f2, p_arm_3, 7, 46.8, 30.19). fig_pt(vortex_f2, p_arm_3, 8, 48.72, 34.33). fig_pt(vortex_f2, p_arm_3, 9, 49.35, 39.38). fig_pt(vortex_f2, p_arm_3, 10, 48.34, 44.92). fig_pt(vortex_f2, p_arm_3, 11, 45.5, 50.4). fig_pt(vortex_f2, p_arm_3, 12, 40.81, 55.2). fig_pt(vortex_f2, p_arm_3, 13, 34.47, 58.7). fig_pt(vortex_f2, p_arm_3, 14, 26.75, 60.36). fig_pt(vortex_f2, p_arm_3, 15, 26.88, 61.05). fig_pt(vortex_f2, p_arm_3, 16, 27.01, 61.74). fig_pt(vortex_f2, p_arm_3, 17, 35.05, 60.45). fig_pt(vortex_f2, p_arm_3, 18, 42.13, 57.07). fig_pt(vortex_f2, p_arm_3, 19, 47.65, 52.09). fig_pt(vortex_f2, p_arm_3, 20, 51.3, 46.08). fig_pt(vortex_f2, p_arm_3, 21, 52.95, 39.65). fig_pt(vortex_f2, p_arm_3, 22, 52.67, 33.42). fig_pt(vortex_f2, p_arm_3, 23, 50.68, 27.91). fig_pt(vortex_f2, p_arm_3, 24, 47.35, 23.55). fig_pt(vortex_f2, p_arm_3, 25, 43.13, 20.64). fig_pt(vortex_f2, p_arm_3, 26, 38.53, 19.31). fig_pt(vortex_f2, p_arm_3, 27, 34.06, 19.56). fig_pt(vortex_f2, p_arm_3, 28, 30.19, 21.24). fig_pt(vortex_f2, p_arm_3, 29, 27.36, 24.1). fig_pt(vortex_f2, p_arm_3, 30, 26.13, 26.95).
+fig_part(vortex_f2, p_arm_4, 130, fill). fig_round(vortex_f2, p_arm_4, 1).
+    fig_pt(vortex_f2, p_arm_4, 0, 34.74, 33.37). fig_pt(vortex_f2, p_arm_4, 1, 36.28, 33.53). fig_pt(vortex_f2, p_arm_4, 2, 37.38, 34.21). fig_pt(vortex_f2, p_arm_4, 3, 38.4, 35.75). fig_pt(vortex_f2, p_arm_4, 4, 38.87, 38.1). fig_pt(vortex_f2, p_arm_4, 5, 38.41, 41). fig_pt(vortex_f2, p_arm_4, 6, 36.75, 44.07). fig_pt(vortex_f2, p_arm_4, 7, 33.81, 46.8). fig_pt(vortex_f2, p_arm_4, 8, 29.67, 48.72). fig_pt(vortex_f2, p_arm_4, 9, 24.62, 49.35). fig_pt(vortex_f2, p_arm_4, 10, 19.08, 48.34). fig_pt(vortex_f2, p_arm_4, 11, 13.6, 45.5). fig_pt(vortex_f2, p_arm_4, 12, 8.8, 40.81). fig_pt(vortex_f2, p_arm_4, 13, 5.3, 34.47). fig_pt(vortex_f2, p_arm_4, 14, 3.64, 26.75). fig_pt(vortex_f2, p_arm_4, 15, 2.95, 26.88). fig_pt(vortex_f2, p_arm_4, 16, 2.26, 27.01). fig_pt(vortex_f2, p_arm_4, 17, 3.55, 35.05). fig_pt(vortex_f2, p_arm_4, 18, 6.93, 42.13). fig_pt(vortex_f2, p_arm_4, 19, 11.91, 47.65). fig_pt(vortex_f2, p_arm_4, 20, 17.92, 51.3). fig_pt(vortex_f2, p_arm_4, 21, 24.35, 52.95). fig_pt(vortex_f2, p_arm_4, 22, 30.58, 52.67). fig_pt(vortex_f2, p_arm_4, 23, 36.09, 50.68). fig_pt(vortex_f2, p_arm_4, 24, 40.45, 47.35). fig_pt(vortex_f2, p_arm_4, 25, 43.36, 43.13). fig_pt(vortex_f2, p_arm_4, 26, 44.69, 38.53). fig_pt(vortex_f2, p_arm_4, 27, 44.44, 34.06). fig_pt(vortex_f2, p_arm_4, 28, 42.76, 30.19). fig_pt(vortex_f2, p_arm_4, 29, 39.9, 27.36). fig_pt(vortex_f2, p_arm_4, 30, 37.05, 26.13).
+
+% ---------------------------------------------------------------- cinder
+
+% a cinder the slain leave: a cracked, glowing lump, low on the floor, sparks rising off it
+fig_grid(cinder, 64).
+fig_part(cinder, lump, 10, fill). fig_round(cinder, lump, 2).
+    fig_pt(cinder, lump, 0, 11, 55). fig_pt(cinder, lump, 1, 15, 44). fig_pt(cinder, lump, 2, 24, 37). fig_pt(cinder, lump, 3, 36, 36). fig_pt(cinder, lump, 4, 46, 40.5). fig_pt(cinder, lump, 5, 53, 49). fig_pt(cinder, lump, 6, 51, 58). fig_pt(cinder, lump, 7, 39, 62). fig_pt(cinder, lump, 8, 21, 62).
+fig_part(cinder, crack_1, 20, cut). fig_line(cinder, crack_1, 0.8). fig_pt(cinder, crack_1, 0, 22, 46). fig_pt(cinder, crack_1, 1, 28, 51). fig_pt(cinder, crack_1, 2, 26, 58).
+fig_part(cinder, crack_2, 30, cut). fig_line(cinder, crack_2, 0.8). fig_pt(cinder, crack_2, 0, 28, 51). fig_pt(cinder, crack_2, 1, 36, 49). fig_pt(cinder, crack_2, 2, 40, 43).
+fig_part(cinder, crack_3, 40, cut). fig_line(cinder, crack_3, 0.7). fig_pt(cinder, crack_3, 0, 36, 49). fig_pt(cinder, crack_3, 1, 43, 55).
+fig_part(cinder, pit, 50, cut). fig_oval(cinder, pit, 33, 55, 1.4, 1.4).
+fig_part(cinder, spark_1, 60, fill).
+    fig_pt(cinder, spark_1, 0, 24, 23). fig_pt(cinder, spark_1, 1, 24.85, 26.15). fig_pt(cinder, spark_1, 2, 28, 27). fig_pt(cinder, spark_1, 3, 24.85, 27.85). fig_pt(cinder, spark_1, 4, 24, 31). fig_pt(cinder, spark_1, 5, 23.15, 27.85). fig_pt(cinder, spark_1, 6, 20, 27). fig_pt(cinder, spark_1, 7, 23.15, 26.15).
+fig_part(cinder, spark_2, 70, fill).
+    fig_pt(cinder, spark_2, 0, 43, 19.6). fig_pt(cinder, spark_2, 1, 43.71, 22.29). fig_pt(cinder, spark_2, 2, 46.4, 23). fig_pt(cinder, spark_2, 3, 43.71, 23.71). fig_pt(cinder, spark_2, 4, 43, 26.4). fig_pt(cinder, spark_2, 5, 42.29, 23.71). fig_pt(cinder, spark_2, 6, 39.6, 23). fig_pt(cinder, spark_2, 7, 42.29, 22.29).
+fig_part(cinder, spark_3, 80, fill). fig_oval(cinder, spark_3, 33, 15, 1.6, 1.6).
+fig_part(cinder, spark_4, 90, fill). fig_oval(cinder, spark_4, 16, 35, 1.5, 1.5).
+fig_part(cinder, spark_5, 100, fill). fig_oval(cinder, spark_5, 52, 34, 1.4, 1.4).
+fig_part(cinder, ember_streak, 110, fill). fig_limb(cinder, ember_streak, 34, 31, 36, 25, 1.4, 0.5, 0).
+
+% ---------------------------------------------------------------- shuriken
+
+% Lydia's throwing star: four hooked points, a bevel down each, a hole in the middle
+fig_grid(shuriken, 64).
+fig_part(shuriken, star, 10, fill). fig_round(shuriken, star, 1).
+    fig_pt(shuriken, star, 0, 32, 3). fig_pt(shuriken, star, 1, 40.11, 19.98). fig_pt(shuriken, star, 2, 40.9, 26.44). fig_pt(shuriken, star, 3, 61, 32). fig_pt(shuriken, star, 4, 44.02, 40.11). fig_pt(shuriken, star, 5, 37.56, 40.9). fig_pt(shuriken, star, 6, 32, 61). fig_pt(shuriken, star, 7, 23.89, 44.02). fig_pt(shuriken, star, 8, 23.1, 37.56). fig_pt(shuriken, star, 9, 3, 32). fig_pt(shuriken, star, 10, 19.98, 23.89). fig_pt(shuriken, star, 11, 26.44, 23.1).
+fig_part(shuriken, bevel_1, 20, cut). fig_line(shuriken, bevel_1, 0.7). fig_pt(shuriken, bevel_1, 0, 32, 23.5). fig_pt(shuriken, bevel_1, 1, 32, 11).
+fig_part(shuriken, bevel_2, 30, cut). fig_line(shuriken, bevel_2, 0.7). fig_pt(shuriken, bevel_2, 0, 40.5, 32). fig_pt(shuriken, bevel_2, 1, 53, 32).
+fig_part(shuriken, bevel_3, 40, cut). fig_line(shuriken, bevel_3, 0.7). fig_pt(shuriken, bevel_3, 0, 32, 40.5). fig_pt(shuriken, bevel_3, 1, 32, 53).
+fig_part(shuriken, bevel_4, 50, cut). fig_line(shuriken, bevel_4, 0.7). fig_pt(shuriken, bevel_4, 0, 23.5, 32). fig_pt(shuriken, bevel_4, 1, 11, 32).
+fig_part(shuriken, rim, 60, cut). fig_oval(shuriken, rim, 32, 32, 6.2, 6.2).
+fig_part(shuriken, hub, 70, join). fig_oval(shuriken, hub, 32, 32, 5, 5).
+fig_part(shuriken, hole, 80, cut). fig_oval(shuriken, hole, 32, 32, 2.8, 2.8).
+
+% ---------------------------------------------------------------- t_torch
+
+% a wall torch: an iron plate on the wall, a ring holding the haft, the rag-wrapped head, a flame over it
+fig_grid(t_torch, 64).
+fig_part(t_torch, haft, 100, fill). fig_limb(t_torch, haft, 32, 58, 32, 28, 2, 2.8, 0).
+fig_part(t_torch, head, 110, fill). fig_oval(t_torch, head, 32, 25, 5.2, 5).
+fig_part(t_torch, rag_1, 120, cut). fig_line(t_torch, rag_1, 0.7). fig_pt(t_torch, rag_1, 0, 27, 23.5). fig_pt(t_torch, rag_1, 1, 37, 21.5).
+fig_part(t_torch, rag_2, 121, cut). fig_line(t_torch, rag_2, 0.7). fig_pt(t_torch, rag_2, 0, 27, 27.5). fig_pt(t_torch, rag_2, 1, 37, 25.5).
+fig_part(t_torch, ring, 130, fill). fig_limb(t_torch, ring, 25.5, 40, 38.5, 40, 2.2, 2.2, 0).
+fig_part(t_torch, ring_2, 135, fill). fig_limb(t_torch, ring_2, 27, 49, 37, 49, 1.8, 1.8, 0).
+fig_part(t_torch, plate, 300, behind). fig_round(t_torch, plate, 1).
+    fig_pt(t_torch, plate, 0, 24, 35). fig_pt(t_torch, plate, 1, 40, 35). fig_pt(t_torch, plate, 2, 41, 56). fig_pt(t_torch, plate, 3, 32, 62.5). fig_pt(t_torch, plate, 4, 23, 56).
+fig_part(t_torch, rivet_1, 310, cut). fig_oval(t_torch, rivet_1, 27, 54, 1, 1).
+fig_part(t_torch, rivet_2, 311, cut). fig_oval(t_torch, rivet_2, 37, 54, 1, 1).
+fig_part(t_torch, flame, 200, fill). fig_round(t_torch, flame, 1).
+    fig_pt(t_torch, flame, 0, 24.2, 21). fig_pt(t_torch, flame, 1, 19.65, 13). fig_pt(t_torch, flame, 2, 22.25, 6.5). fig_pt(t_torch, flame, 3, 25.5, 10). fig_pt(t_torch, flame, 4, 31.35, 1). fig_pt(t_torch, flame, 5, 36.55, 9). fig_pt(t_torch, flame, 6, 40.45, 5). fig_pt(t_torch, flame, 7, 43.7, 13). fig_pt(t_torch, flame, 8, 39.8, 21).
+fig_part(t_torch, heart, 210, cut). fig_oval(t_torch, heart, 32, 14.5, 2.6, 4.2).
+fig_part(t_torch, spark_1, 220, fill). fig_oval(t_torch, spark_1, 18, 9, 1.2, 1.2).
+fig_part(t_torch, spark_2, 221, fill). fig_oval(t_torch, spark_2, 45, 4, 1, 1).
+
+% the wall torch flickering (f1)
+fig_like(t_torch_f1, t_torch).
+fig_drop(t_torch_f1, flame). fig_drop(t_torch_f1, heart). fig_drop(t_torch_f1, spark_1). fig_drop(t_torch_f1, spark_2).
+fig_part(t_torch_f1, p_flame, 200, fill). fig_round(t_torch_f1, p_flame, 1).
+    fig_pt(t_torch_f1, p_flame, 0, 24.2, 21). fig_pt(t_torch_f1, p_flame, 1, 18.35, 12). fig_pt(t_torch_f1, p_flame, 2, 23.55, 5). fig_pt(t_torch_f1, p_flame, 3, 26.15, 9). fig_pt(t_torch_f1, p_flame, 4, 33.3, 1.5). fig_pt(t_torch_f1, p_flame, 5, 37.2, 9.5). fig_pt(t_torch_f1, p_flame, 6, 42.4, 6). fig_pt(t_torch_f1, p_flame, 7, 44.35, 14). fig_pt(t_torch_f1, p_flame, 8, 39.8, 21).
+fig_part(t_torch_f1, p_heart, 210, cut). fig_oval(t_torch_f1, p_heart, 33, 14, 2.5, 4.5).
+fig_part(t_torch_f1, p_spark_1, 220, fill). fig_oval(t_torch_f1, p_spark_1, 17, 5, 1, 1).
+fig_part(t_torch_f1, p_spark_2, 221, fill). fig_oval(t_torch_f1, p_spark_2, 46.5, 8, 1.2, 1.2).
+
+% the wall torch flickering (f2)
+fig_like(t_torch_f2, t_torch).
+fig_drop(t_torch_f2, flame). fig_drop(t_torch_f2, heart). fig_drop(t_torch_f2, spark_1). fig_drop(t_torch_f2, spark_2).
+fig_part(t_torch_f2, p_flame, 200, fill). fig_round(t_torch_f2, p_flame, 1).
+    fig_pt(t_torch_f2, p_flame, 0, 24.2, 21). fig_pt(t_torch_f2, p_flame, 1, 20.3, 14). fig_pt(t_torch_f2, p_flame, 2, 20.3, 7.5). fig_pt(t_torch_f2, p_flame, 3, 24.85, 10.5). fig_pt(t_torch_f2, p_flame, 4, 29.4, 2). fig_pt(t_torch_f2, p_flame, 5, 35.25, 8.5). fig_pt(t_torch_f2, p_flame, 6, 38.5, 6.5). fig_pt(t_torch_f2, p_flame, 7, 43.05, 12). fig_pt(t_torch_f2, p_flame, 8, 39.8, 21).
+fig_part(t_torch_f2, p_heart, 210, cut). fig_oval(t_torch_f2, p_heart, 31.2, 15, 2.7, 4).
+fig_part(t_torch_f2, p_spark_1, 220, fill). fig_oval(t_torch_f2, p_spark_1, 19, 12, 1.3, 1.3).
+fig_part(t_torch_f2, p_spark_2, 221, fill). fig_oval(t_torch_f2, p_spark_2, 44, 1.5, 0.9, 0.9).
+
+% ---------------------------------------------------------------- t_fish
+
+% a small glowing fish, side on, facing right: a forked tail, a fin on its back, gill, eye, scales; its tail and fins sway in f1, f2
+fig_grid(t_fish, 64).
+fig_part(t_fish, tail, 10, fill). fig_round(t_fish, tail, 1).
+    fig_pt(t_fish, tail, 0, 19, 35). fig_pt(t_fish, tail, 1, 5, 23). fig_pt(t_fish, tail, 2, 9, 35). fig_pt(t_fish, tail, 3, 5, 47).
+fig_part(t_fish, dorsal, 20, fill). fig_round(t_fish, dorsal, 1).
+    fig_pt(t_fish, dorsal, 0, 26, 25). fig_pt(t_fish, dorsal, 1, 31, 15). fig_pt(t_fish, dorsal, 2, 41, 16). fig_pt(t_fish, dorsal, 3, 44, 24.5).
+fig_part(t_fish, fin, 200, fill). fig_round(t_fish, fin, 1).
+    fig_pt(t_fish, fin, 0, 39, 38). fig_pt(t_fish, fin, 1, 33, 41). fig_pt(t_fish, fin, 2, 32, 46.5). fig_pt(t_fish, fin, 3, 36.5, 44).
+fig_part(t_fish, body, 100, fill).
+    fig_pt(t_fish, body, 0, 54, 35). fig_pt(t_fish, body, 1, 53.35, 37.98). fig_pt(t_fish, body, 2, 51.45, 40.75). fig_pt(t_fish, body, 3, 48.44, 43.13). fig_pt(t_fish, body, 4, 44.5, 44.96). fig_pt(t_fish, body, 5, 39.92, 46.11). fig_pt(t_fish, body, 6, 35, 46.5). fig_pt(t_fish, body, 7, 30.08, 46.11). fig_pt(t_fish, body, 8, 25.5, 44.96). fig_pt(t_fish, body, 9, 21.56, 43.13). fig_pt(t_fish, body, 10, 18.55, 40.75). fig_pt(t_fish, body, 11, 16.65, 37.98). fig_pt(t_fish, body, 12, 16, 35). fig_pt(t_fish, body, 13, 16.65, 32.02). fig_pt(t_fish, body, 14, 18.55, 29.25). fig_pt(t_fish, body, 15, 21.56, 26.87). fig_pt(t_fish, body, 16, 25.5, 25.04). fig_pt(t_fish, body, 17, 30.08, 23.89). fig_pt(t_fish, body, 18, 35, 23.5). fig_pt(t_fish, body, 19, 39.92, 23.89). fig_pt(t_fish, body, 20, 44.5, 25.04). fig_pt(t_fish, body, 21, 48.44, 26.87). fig_pt(t_fish, body, 22, 51.45, 29.25). fig_pt(t_fish, body, 23, 53.35, 32.02).
+fig_part(t_fish, gill, 110, cut). fig_line(t_fish, gill, 0.8). fig_pt(t_fish, gill, 0, 46.63, 40.45). fig_pt(t_fish, gill, 1, 45.74, 38.76). fig_pt(t_fish, gill, 2, 45.19, 36.92). fig_pt(t_fish, gill, 3, 45, 35). fig_pt(t_fish, gill, 4, 45.19, 33.08). fig_pt(t_fish, gill, 5, 45.74, 31.24). fig_pt(t_fish, gill, 6, 46.63, 29.55).
+fig_part(t_fish, eye, 120, cut). fig_oval(t_fish, eye, 47.5, 31.5, 2, 2).
+fig_part(t_fish, pupil, 121, join). fig_oval(t_fish, pupil, 47.8, 31.5, 0.8, 0.8).
+fig_part(t_fish, mouth, 130, cut). fig_line(t_fish, mouth, 0.7). fig_pt(t_fish, mouth, 0, 54.2, 36.5). fig_pt(t_fish, mouth, 1, 51, 37.2).
+fig_part(t_fish, scale_1, 140, cut). fig_line(t_fish, scale_1, 0.65). fig_pt(t_fish, scale_1, 0, 40.28, 31.46). fig_pt(t_fish, scale_1, 1, 39.34, 30.39). fig_pt(t_fish, scale_1, 2, 39, 29). fig_pt(t_fish, scale_1, 3, 39.34, 27.61). fig_pt(t_fish, scale_1, 4, 40.28, 26.54).
+fig_part(t_fish, scale_2, 141, cut). fig_line(t_fish, scale_2, 0.65). fig_pt(t_fish, scale_2, 0, 34.28, 31.46). fig_pt(t_fish, scale_2, 1, 33.34, 30.39). fig_pt(t_fish, scale_2, 2, 33, 29). fig_pt(t_fish, scale_2, 3, 33.34, 27.61). fig_pt(t_fish, scale_2, 4, 34.28, 26.54).
+fig_part(t_fish, scale_3, 142, cut). fig_line(t_fish, scale_3, 0.65). fig_pt(t_fish, scale_3, 0, 28.28, 33.46). fig_pt(t_fish, scale_3, 1, 27.34, 32.39). fig_pt(t_fish, scale_3, 2, 27, 31). fig_pt(t_fish, scale_3, 3, 27.34, 29.61). fig_pt(t_fish, scale_3, 4, 28.28, 28.54).
+fig_part(t_fish, scale_4, 143, cut). fig_line(t_fish, scale_4, 0.65). fig_pt(t_fish, scale_4, 0, 37.28, 37.46). fig_pt(t_fish, scale_4, 1, 36.34, 36.39). fig_pt(t_fish, scale_4, 2, 36, 35). fig_pt(t_fish, scale_4, 3, 36.34, 33.61). fig_pt(t_fish, scale_4, 4, 37.28, 32.54).
+fig_part(t_fish, scale_5, 144, cut). fig_line(t_fish, scale_5, 0.65). fig_pt(t_fish, scale_5, 0, 31.28, 38.96). fig_pt(t_fish, scale_5, 1, 30.34, 37.89). fig_pt(t_fish, scale_5, 2, 30, 36.5). fig_pt(t_fish, scale_5, 3, 30.34, 35.11). fig_pt(t_fish, scale_5, 4, 31.28, 34.04).
+fig_part(t_fish, belly_fin, 90, fill). fig_round(t_fish, belly_fin, 1).
+    fig_pt(t_fish, belly_fin, 0, 26, 45). fig_pt(t_fish, belly_fin, 1, 32, 45.5). fig_pt(t_fish, belly_fin, 2, 25, 52).
+
+% the fish swimming (f1): tail and fins in another phase
+fig_like(t_fish_f1, t_fish).
+fig_drop(t_fish_f1, tail). fig_drop(t_fish_f1, dorsal). fig_drop(t_fish_f1, fin).
+fig_part(t_fish_f1, p_tail, 10, fill). fig_round(t_fish_f1, p_tail, 1).
+    fig_pt(t_fish_f1, p_tail, 0, 19, 34). fig_pt(t_fish_f1, p_tail, 1, 7, 18.5). fig_pt(t_fish_f1, p_tail, 2, 9.5, 32). fig_pt(t_fish_f1, p_tail, 3, 3, 42).
+fig_part(t_fish_f1, p_dorsal, 20, fill). fig_round(t_fish_f1, p_dorsal, 1).
+    fig_pt(t_fish_f1, p_dorsal, 0, 26, 25). fig_pt(t_fish_f1, p_dorsal, 1, 29, 14.5). fig_pt(t_fish_f1, p_dorsal, 2, 39, 14). fig_pt(t_fish_f1, p_dorsal, 3, 44, 24.5).
+fig_part(t_fish_f1, p_fin, 200, fill). fig_round(t_fish_f1, p_fin, 1).
+    fig_pt(t_fish_f1, p_fin, 0, 39, 38). fig_pt(t_fish_f1, p_fin, 1, 32, 39). fig_pt(t_fish_f1, p_fin, 2, 30, 43). fig_pt(t_fish_f1, p_fin, 3, 35.5, 42.5).
+
+% the fish swimming (f2): tail and fins in another phase
+fig_like(t_fish_f2, t_fish).
+fig_drop(t_fish_f2, tail). fig_drop(t_fish_f2, dorsal). fig_drop(t_fish_f2, fin).
+fig_part(t_fish_f2, p_tail, 10, fill). fig_round(t_fish_f2, p_tail, 1).
+    fig_pt(t_fish_f2, p_tail, 0, 19, 36). fig_pt(t_fish_f2, p_tail, 1, 3, 28). fig_pt(t_fish_f2, p_tail, 2, 9.5, 38). fig_pt(t_fish_f2, p_tail, 3, 7, 51.5).
+fig_part(t_fish_f2, p_dorsal, 20, fill). fig_round(t_fish_f2, p_dorsal, 1).
+    fig_pt(t_fish_f2, p_dorsal, 0, 26, 25). fig_pt(t_fish_f2, p_dorsal, 1, 33, 16). fig_pt(t_fish_f2, p_dorsal, 2, 43, 18). fig_pt(t_fish_f2, p_dorsal, 3, 44, 24.5).
+fig_part(t_fish_f2, p_fin, 200, fill). fig_round(t_fish_f2, p_fin, 1).
+    fig_pt(t_fish_f2, p_fin, 0, 39, 38). fig_pt(t_fish_f2, p_fin, 1, 34, 43). fig_pt(t_fish_f2, p_fin, 2, 35, 49). fig_pt(t_fish_f2, p_fin, 3, 38, 44).

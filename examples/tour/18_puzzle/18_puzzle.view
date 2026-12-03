@@ -1,0 +1,148 @@
+% 18_puzzle.view - the page of 18_puzzle.lp, as rules: the 8-puzzle, played on the distances the
+% program computes for all 181,440 boards at once (d/3: a breadth-first search as a (min, +)
+% fixpoint). The board is one integer, as in the program; the view decodes its tiles, and a
+% click on a tile next to the blank slides it. Each movable tile shows the distance its move
+% leads to, so the way to the solution is the one that counts down; Solve does that a move a
+% tick. The histogram: how many boards lie at each distance (the 2 hardest at 31).
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: each tile is
+% a PLATO character, a 16 x 16 dot picture of its digit in a frame (18_puzzle_dots.py writes them
+% below), in inverse video when it is in its place; while solving, the tile moved next is framed;
+% the histogram's bars dithered, the board's distance solid.
+:- use_view(plato).
+:- include('18_puzzle.lp').
+
+% ================================================================ the state
+:- state board/2.      % board(S, Blank): the board shown (start: one of the two hardest)
+:- state solving/0.
+:- state moves/1.      % the moves made
+:- state booted/0.
+
+add booted :- \+ booted.
+add board(S, B) :- \+ booted, aggregate_all(min(X), hardest(X), S), d(S, B, _).
+add moves(0) :- \+ booted.
+% a move: the tile at P slides into the blank at B
+slide(S2, P) :- clicked(node, t(T)), board(S, B), adj(B, P), pw(P, WP), T =:= (S // WP) mod 9, next(S, B, P, S2).
+slide(S2, P) :- ticked(solve), board(S, B), d(S, B, D), D > 0, D1 is D - 1, best_move(S, B, P), next(S, B, P, S2), d(S2, P, D1).
+best_move(S, B, P) :- board(S, B), d(S, B, D), D1 is D - 1, aggregate_all(min(Q), (adj(B, Q), next(S, B, Q, S3), d(S3, Q, D1)), P).
+next(S, B, P, S2) :- board(S, B), adj(B, P), pw(P, WP), pw(B, WB), T is (S // WP) mod 9, S2 is S + T * WB - T * WP.
+add board(S2, P) :- slide(S2, P).
+del board(S, B) :- slide(_, _), board(S, B).
+add moves(N1) :- slide(_, _), moves(N), N1 is N + 1.
+del moves(N) :- slide(_, _), moves(N).
+% new boards: solved, the hardest, one K moves away (slider)
+renew(S, B) :- clicked(controls, solved), solved(S), B = 8.
+renew(S, B) :- clicked(controls, hardest), aggregate_all(max(X), hardest(X), S), d(S, B, _).
+renew(S, B) :- slid(controls, far, K), aggregate_all(min(X), d(X, _, K), S), d(S, B, K).
+add board(S, B) :- renew(S, B).
+del board(S0, B0) :- renew(_, _), board(S0, B0).
+del moves(N) :- renew(_, _), moves(N).
+add moves(0) :- renew(_, _).
+add solving :- clicked(controls, solve), \+ solving.
+del solving :- clicked(controls, solve), solving.
+del solving :- solving, board(S, B), d(S, B, 0).
+del solving :- renew(_, _).
+timer(solve, 350) :- solving.
+key(space).
+add solving :- pressed(space), \+ solving.
+del solving :- pressed(space), solving.
+
+% ================================================================ the board: tile T at position P (row by row)
+tile(P, T) :- board(S, _), pos(P), pw(P, W), T is (S // W) mod 9, T > 0.
+dist_now(D) :- board(S, B), d(S, B, D).
+region(board, -0.1, -0.1, 3.1, 3.1).
+region_order(board, 0).
+point_size(board, 0.25).                                   % (a point of size 1: a quarter of a square wide)
+tween(250).
+box(board, frame, 0, 0, 3, 3).
+style(frame, tone, line).
+% a tile: a PLATO character, its digit in a frame (t1..t8); in its place, in inverse video (t1_home..)
+node(board, t(T), X, Y) :- tile(P, T), X is P mod 3 + 0.5, Y is P // 3 + 0.5.
+home(T) :- tile(P, T), T =:= P + 1.                         % (in its place)
+glyph(t(T), G) :- tile(_, T), \+ home(T), atom_concat(t, T, G).
+glyph(t(T), G) :- home(T), atomic_list_concat([t, T, '_home'], G).
+size(t(T), 3.12) :- tile(_, T).                            % (a tile 0.78 of its square)
+% a movable tile: the distance its move leads to (the one that counts down: lit)
+movable(T, P, D2) :- board(S, B), adj(B, P), tile(P, T), next(S, B, P, S2), d(S2, P, D2).
+style(t(T), tone, hot) :- movable(T, _, D2), dist_now(D), D2 < D.
+% (its distance written in the blank, by the side the tile would come in from: a node's label,
+% placed by the page wherever it found room, floated loose between the tiles; not while solving,
+% when a tile glides into the blank every tick, over them)
+text(board, after(T), X, Y, D2) :- \+ solving, movable(T, P, D2), board(_, B), BX is B mod 3, BY is B // 3,
+    X is BX + 0.5 + 0.37 * (P mod 3 - BX), Y is BY + 0.5 + 0.37 * (P // 3 - BY).
+style(after(T), anchor, middle) :- movable(T, _, _).
+style(after(T), size, 30) :- movable(T, _, _).
+style(after(T), tone, hot) :- movable(T, _, D2), dist_now(D), D2 < D.
+style(after(T), tone, mid) :- movable(T, _, D2), dist_now(D), D2 >= D.
+dim(t(T)) :- tile(_, T), \+ movable(T, _, _), \+ home(T).
+% (solving: the tile it moves next, framed)
+box(board, next_move, X0, Y0, X1, Y1) :- solving, board(S, B), best_move(S, B, P), X0 is P mod 3 + 0.05, Y0 is P // 3 + 0.05,
+    X1 is X0 + 0.9, Y1 is Y0 + 0.9.
+style(next_move, tone, hot).
+
+% ================================================================ the histogram: boards by distance
+:- table at_dist(_, sum).
+at_dist(D, 1) :- d(_, _, D).
+:- table widest(max).
+widest(N) :- at_dist(_, N).
+% (bars 12 high: a region's longer side is the page's, so a flat 34 x 5 one drew its words a few
+% pixels high; the title in two lines over the bars, in one it ran into the tallest)
+region(hist, -1, 16.2, 33, -2.4).
+region_order(hist, 1).
+box(hist, bar(D), X0, 0, X1, H) :- at_dist(D, N), widest(M), X0 is D + 0.1, X1 is D + 0.9, H is 12 * N / M.
+% (a bar dithered, a third of its dots lit; the board's distance solid)
+style(bar(D), tone, line) :- at_dist(D, _), \+ dist_now(D).
+style(bar(D), fill, line) :- at_dist(D, _).
+style(bar(D), fill_alpha, 0.33) :- at_dist(D, _), \+ dist_now(D).
+style(bar(D), tone, hot) :- dist_now(D).
+style(bar(D), fill_alpha, 1) :- dist_now(D).
+text(hist, hl(D), X, -1.2, D) :- at_dist(D, _), D mod 5 =:= 0, X is D + 0.5.
+style(hl(D), anchor, middle) :- at_dist(D, _).
+style(hl(D), size, 18) :- at_dist(D, _).
+style(hl(D), tone, mid) :- at_dist(D, _).
+text(hist, htitle, 0, 15.3, "boards at each distance from solved").
+text(hist, htitle2, 0, 13.8, T) :- boards(N), atomics_to_string(["(", N, " in all)"], T).
+style(htitle, tone, mid).  style(htitle, size, 18).
+style(htitle2, tone, mid).  style(htitle2, size, 18).
+
+% ================================================================ the panels
+plato_theme(plato1).          % (one bit a dot: the tiles are characters, the histogram dither)
+title("The 8-puzzle").
+subtitle("breadth-first search over all 181,440 boards at once, each board one integer: d(S, Blank, D) by (min, +).").
+status(T) :- dist_now(0), moves(N), atomics_to_string(["solved, in ", N, " moves · choose a new board"], T).
+status(T) :- dist_now(D), D > 0, moves(N), atomics_to_string([D, " moves from solved · ", N, " made · click a tile beside the blank"], T).
+
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, solve, "Solve") :- \+ solving.
+button(controls, 1, 1, solve, "Stop") :- solving.
+button_note(controls, solve, "space").
+button(controls, 1, 2, solved, "Solved").
+button(controls, 1, 3, hardest, "Hardest").
+span(controls, 1, 4, key, "a board at distance").
+range(controls, 1, 5, far, 1, R, D) :- radius(R), dist_now(D).
+span(controls, 1, 6, plain, D) :- dist_now(D).
+
+panel(about, "The board", 2).
+span(about, 1, 1, plain, T) :- board(S, B), atomics_to_string(["S = ", S, ", the blank at ", B], T).
+span(about, 2, 1, strong, T) :- board(S, B), d(S, B, D), atomics_to_string(["d(", S, ", ", B, ", ", D, ")"], T).
+span(about, 3, 1, note, "a number in the blank: the distance after the tile beside it slides in (lit: one closer)").
+span(about, 4, 1, note, "tile T at position P: (S div 9^P) mod 9; a move adds T * 9^Blank, takes T * 9^P").
+
+% ================================================================ the tiles, as dot pictures
+% @dots begin the tiles, 18_puzzle_dots.py: python -m pdl.dots write 18_puzzle_dots.py 18_puzzle.view
+dots(t1, 0, "################"). dots(t1, 1, "#..............#"). dots(t1, 2, "#..............#"). dots(t1, 3, "#......##......#"). dots(t1, 4, "#.....###......#"). dots(t1, 5, "#....####......#"). dots(t1, 6, "#......##......#"). dots(t1, 7, "#......##......#"). dots(t1, 8, "#......##......#"). dots(t1, 9, "#......##......#"). dots(t1, 10, "#......##......#"). dots(t1, 11, "#......##......#"). dots(t1, 12, "#....######....#"). dots(t1, 13, "#..............#"). dots(t1, 14, "#..............#"). dots(t1, 15, "################").
+dots(t2, 0, "################"). dots(t2, 1, "#..............#"). dots(t2, 2, "#..............#"). dots(t2, 3, "#....######....#"). dots(t2, 4, "#...##....##...#"). dots(t2, 5, "#.........##...#"). dots(t2, 6, "#.........##...#"). dots(t2, 7, "#........##....#"). dots(t2, 8, "#......###.....#"). dots(t2, 9, "#.....##.......#"). dots(t2, 10, "#....##........#"). dots(t2, 11, "#...##.........#"). dots(t2, 12, "#...########...#"). dots(t2, 13, "#..............#"). dots(t2, 14, "#..............#"). dots(t2, 15, "################").
+dots(t3, 0, "################"). dots(t3, 1, "#..............#"). dots(t3, 2, "#..............#"). dots(t3, 3, "#....######....#"). dots(t3, 4, "#...##....##...#"). dots(t3, 5, "#.........##...#"). dots(t3, 6, "#.........##...#"). dots(t3, 7, "#.....#####....#"). dots(t3, 8, "#.........##...#"). dots(t3, 9, "#.........##...#"). dots(t3, 10, "#.........##...#"). dots(t3, 11, "#...##....##...#"). dots(t3, 12, "#....######....#"). dots(t3, 13, "#..............#"). dots(t3, 14, "#..............#"). dots(t3, 15, "################").
+dots(t4, 0, "################"). dots(t4, 1, "#..............#"). dots(t4, 2, "#..............#"). dots(t4, 3, "#........##....#"). dots(t4, 4, "#.......###....#"). dots(t4, 5, "#......####....#"). dots(t4, 6, "#.....##.##....#"). dots(t4, 7, "#....##..##....#"). dots(t4, 8, "#...##...##....#"). dots(t4, 9, "#...########...#"). dots(t4, 10, "#........##....#"). dots(t4, 11, "#........##....#"). dots(t4, 12, "#........##....#"). dots(t4, 13, "#..............#"). dots(t4, 14, "#..............#"). dots(t4, 15, "################").
+dots(t5, 0, "################"). dots(t5, 1, "#..............#"). dots(t5, 2, "#..............#"). dots(t5, 3, "#...########...#"). dots(t5, 4, "#...##.........#"). dots(t5, 5, "#...##.........#"). dots(t5, 6, "#...#######....#"). dots(t5, 7, "#.........##...#"). dots(t5, 8, "#.........##...#"). dots(t5, 9, "#.........##...#"). dots(t5, 10, "#.........##...#"). dots(t5, 11, "#...##....##...#"). dots(t5, 12, "#....######....#"). dots(t5, 13, "#..............#"). dots(t5, 14, "#..............#"). dots(t5, 15, "################").
+dots(t6, 0, "################"). dots(t6, 1, "#..............#"). dots(t6, 2, "#..............#"). dots(t6, 3, "#.....#####....#"). dots(t6, 4, "#....##........#"). dots(t6, 5, "#...##.........#"). dots(t6, 6, "#...##.........#"). dots(t6, 7, "#...#######....#"). dots(t6, 8, "#...##....##...#"). dots(t6, 9, "#...##....##...#"). dots(t6, 10, "#...##....##...#"). dots(t6, 11, "#...##....##...#"). dots(t6, 12, "#....######....#"). dots(t6, 13, "#..............#"). dots(t6, 14, "#..............#"). dots(t6, 15, "################").
+dots(t7, 0, "################"). dots(t7, 1, "#..............#"). dots(t7, 2, "#..............#"). dots(t7, 3, "#...########...#"). dots(t7, 4, "#.........##...#"). dots(t7, 5, "#........##....#"). dots(t7, 6, "#........##....#"). dots(t7, 7, "#.......##.....#"). dots(t7, 8, "#.......##.....#"). dots(t7, 9, "#......##......#"). dots(t7, 10, "#......##......#"). dots(t7, 11, "#.....##.......#"). dots(t7, 12, "#.....##.......#"). dots(t7, 13, "#..............#"). dots(t7, 14, "#..............#"). dots(t7, 15, "################").
+dots(t8, 0, "################"). dots(t8, 1, "#..............#"). dots(t8, 2, "#..............#"). dots(t8, 3, "#....######....#"). dots(t8, 4, "#...##....##...#"). dots(t8, 5, "#...##....##...#"). dots(t8, 6, "#...##....##...#"). dots(t8, 7, "#....######....#"). dots(t8, 8, "#...##....##...#"). dots(t8, 9, "#...##....##...#"). dots(t8, 10, "#...##....##...#"). dots(t8, 11, "#...##....##...#"). dots(t8, 12, "#....######....#"). dots(t8, 13, "#..............#"). dots(t8, 14, "#..............#"). dots(t8, 15, "################").
+dots(t1_home, 0, "................"). dots(t1_home, 1, ".##############."). dots(t1_home, 2, ".##############."). dots(t1_home, 3, ".######..######."). dots(t1_home, 4, ".#####...######."). dots(t1_home, 5, ".####....######."). dots(t1_home, 6, ".######..######."). dots(t1_home, 7, ".######..######."). dots(t1_home, 8, ".######..######."). dots(t1_home, 9, ".######..######."). dots(t1_home, 10, ".######..######."). dots(t1_home, 11, ".######..######."). dots(t1_home, 12, ".####......####."). dots(t1_home, 13, ".##############."). dots(t1_home, 14, ".##############."). dots(t1_home, 15, "................").
+dots(t2_home, 0, "................"). dots(t2_home, 1, ".##############."). dots(t2_home, 2, ".##############."). dots(t2_home, 3, ".####......####."). dots(t2_home, 4, ".###..####..###."). dots(t2_home, 5, ".#########..###."). dots(t2_home, 6, ".#########..###."). dots(t2_home, 7, ".########..####."). dots(t2_home, 8, ".######...#####."). dots(t2_home, 9, ".#####..#######."). dots(t2_home, 10, ".####..########."). dots(t2_home, 11, ".###..#########."). dots(t2_home, 12, ".###........###."). dots(t2_home, 13, ".##############."). dots(t2_home, 14, ".##############."). dots(t2_home, 15, "................").
+dots(t3_home, 0, "................"). dots(t3_home, 1, ".##############."). dots(t3_home, 2, ".##############."). dots(t3_home, 3, ".####......####."). dots(t3_home, 4, ".###..####..###."). dots(t3_home, 5, ".#########..###."). dots(t3_home, 6, ".#########..###."). dots(t3_home, 7, ".#####.....####."). dots(t3_home, 8, ".#########..###."). dots(t3_home, 9, ".#########..###."). dots(t3_home, 10, ".#########..###."). dots(t3_home, 11, ".###..####..###."). dots(t3_home, 12, ".####......####."). dots(t3_home, 13, ".##############."). dots(t3_home, 14, ".##############."). dots(t3_home, 15, "................").
+dots(t4_home, 0, "................"). dots(t4_home, 1, ".##############."). dots(t4_home, 2, ".##############."). dots(t4_home, 3, ".########..####."). dots(t4_home, 4, ".#######...####."). dots(t4_home, 5, ".######....####."). dots(t4_home, 6, ".#####..#..####."). dots(t4_home, 7, ".####..##..####."). dots(t4_home, 8, ".###..###..####."). dots(t4_home, 9, ".###........###."). dots(t4_home, 10, ".########..####."). dots(t4_home, 11, ".########..####."). dots(t4_home, 12, ".########..####."). dots(t4_home, 13, ".##############."). dots(t4_home, 14, ".##############."). dots(t4_home, 15, "................").
+dots(t5_home, 0, "................"). dots(t5_home, 1, ".##############."). dots(t5_home, 2, ".##############."). dots(t5_home, 3, ".###........###."). dots(t5_home, 4, ".###..#########."). dots(t5_home, 5, ".###..#########."). dots(t5_home, 6, ".###.......####."). dots(t5_home, 7, ".#########..###."). dots(t5_home, 8, ".#########..###."). dots(t5_home, 9, ".#########..###."). dots(t5_home, 10, ".#########..###."). dots(t5_home, 11, ".###..####..###."). dots(t5_home, 12, ".####......####."). dots(t5_home, 13, ".##############."). dots(t5_home, 14, ".##############."). dots(t5_home, 15, "................").
+dots(t6_home, 0, "................"). dots(t6_home, 1, ".##############."). dots(t6_home, 2, ".##############."). dots(t6_home, 3, ".#####.....####."). dots(t6_home, 4, ".####..########."). dots(t6_home, 5, ".###..#########."). dots(t6_home, 6, ".###..#########."). dots(t6_home, 7, ".###.......####."). dots(t6_home, 8, ".###..####..###."). dots(t6_home, 9, ".###..####..###."). dots(t6_home, 10, ".###..####..###."). dots(t6_home, 11, ".###..####..###."). dots(t6_home, 12, ".####......####."). dots(t6_home, 13, ".##############."). dots(t6_home, 14, ".##############."). dots(t6_home, 15, "................").
+dots(t7_home, 0, "................"). dots(t7_home, 1, ".##############."). dots(t7_home, 2, ".##############."). dots(t7_home, 3, ".###........###."). dots(t7_home, 4, ".#########..###."). dots(t7_home, 5, ".########..####."). dots(t7_home, 6, ".########..####."). dots(t7_home, 7, ".#######..#####."). dots(t7_home, 8, ".#######..#####."). dots(t7_home, 9, ".######..######."). dots(t7_home, 10, ".######..######."). dots(t7_home, 11, ".#####..#######."). dots(t7_home, 12, ".#####..#######."). dots(t7_home, 13, ".##############."). dots(t7_home, 14, ".##############."). dots(t7_home, 15, "................").
+dots(t8_home, 0, "................"). dots(t8_home, 1, ".##############."). dots(t8_home, 2, ".##############."). dots(t8_home, 3, ".####......####."). dots(t8_home, 4, ".###..####..###."). dots(t8_home, 5, ".###..####..###."). dots(t8_home, 6, ".###..####..###."). dots(t8_home, 7, ".####......####."). dots(t8_home, 8, ".###..####..###."). dots(t8_home, 9, ".###..####..###."). dots(t8_home, 10, ".###..####..###."). dots(t8_home, 11, ".###..####..###."). dots(t8_home, 12, ".####......####."). dots(t8_home, 13, ".##############."). dots(t8_home, 14, ".##############."). dots(t8_home, 15, "................").
+% @dots end

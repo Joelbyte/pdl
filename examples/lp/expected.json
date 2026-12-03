@@ -1,0 +1,50 @@
+{
+ "critical.lp": [
+  "finish(build,8)",
+  "finish(design,3)",
+  "finish(docs,7)",
+  "finish(ship,11)",
+  "finish(test,10)",
+  "makespan(11)"
+ ],
+ "delivery.lp": [
+  "arrive(a;X1|2<=X1<=3)",
+  "arrive(b;X1|4<=X1<=5)",
+  "arrive(b;X1|X1>=5)",
+  "arrive(c;X1|X1>=6)",
+  "arrive(depot;X1|X1=0)",
+  "fastest(a,2)",
+  "fastest(b,4)",
+  "fastest(c,6)",
+  "in_time(a)",
+  "in_time(b)",
+  "in_time(depot)",
+  "late(c)",
+  "routes(a,1)",
+  "routes(b,2)",
+  "routes(c,3)"
+ ],
+ "knapsack.lp": [
+  "best(90)"
+ ],
+ "tsp.lp": [
+  "hamiltonian(6)",
+  "tour(10)",
+  "tour2(10)"
+ ],
+ "walk.lp": [
+  "mean(1,0.5)",
+  "mean(2,0.75)",
+  "mean(3,1.5)",
+  "pos(0,0,1.0)",
+  "pos(1,0,0.5)",
+  "pos(1,1,0.5)",
+  "pos(2,0,0.375)",
+  "pos(2,1,0.5)",
+  "pos(2,2,0.125)",
+  "pos(3,0,0.09375)",
+  "pos(3,1,0.40625)",
+  "pos(3,2,0.40625)",
+  "pos(3,3,0.09375)"
+ ]
+}

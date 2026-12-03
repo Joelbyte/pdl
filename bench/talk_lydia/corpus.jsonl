@@ -1,0 +1,803 @@
+{"text": "what fight?", "intent": "ask_about"}
+{"text": "fight?", "intent": "ask_about"}
+{"text": "the bell?", "intent": "ask_about"}
+{"text": "bell?", "intent": "ask_about"}
+{"text": "what bell", "intent": "ask_about"}
+{"text": "which bell are you talking about", "intent": "ask_about"}
+{"text": "tell me about oshiren", "intent": "ask_about"}
+{"text": "oshiren?", "intent": "ask_about"}
+{"text": "where is oshiren", "intent": "ask_about"}
+{"text": "wat is oshiren like", "intent": "ask_about"}
+{"text": "what is that star", "intent": "ask_about"}
+{"text": "star?", "intent": "ask_about"}
+{"text": "what is the rain bell", "intent": "ask_about"}
+{"text": "rain bell?", "intent": "ask_about"}
+{"text": "the rain bell, what is it", "intent": "ask_about"}
+{"text": "wat dose the bell do", "intent": "ask_about"}
+{"text": "why do you want the bell", "intent": "ask_about"}
+{"text": "what is so special about this bell", "intent": "ask_about"}
+{"text": "where is the bell now", "intent": "ask_about"}
+{"text": "is the bell down here", "intent": "ask_about"}
+{"text": "who stoled the bell", "intent": "ask_about"}
+{"text": "how did teh bell get down here", "intent": "ask_about"}
+{"text": "wat does the bell look liek", "intent": "ask_about"}
+{"text": "does the bell realy make it rain", "intent": "ask_about"}
+{"text": "I heard you ask brannoc about a bell. what happens if somebody rings it, does something wake up?", "intent": "ask_about"}
+{"text": "whos bell is it", "intent": "ask_about"}
+{"text": "wat is the bel", "intent": "ask_about"}
+{"text": "wher is the bell", "intent": "ask_about"}
+{"text": "tell me abowt the bell plz", "intent": "ask_about"}
+{"text": "a bell? in a dungeon?", "intent": "ask_about"}
+{"text": "you came all this way for a bell?", "intent": "ask_about"}
+{"text": "wat r u hunting", "intent": "ask_about"}
+{"text": "what are you after down here", "intent": "ask_about"}
+{"text": "So you were up at the shop before me, right? What brings a samurai all the way to the vaults?", "intent": "ask_about"}
+{"text": "what are you doing down here", "intent": "ask_about"}
+{"text": "what is your quest", "intent": "ask_about"}
+{"text": "quest?", "intent": "ask_about"}
+{"text": "tell me about ur quest", "intent": "ask_about"}
+{"text": "what oath", "intent": "ask_about"}
+{"text": "an oath?", "intent": "ask_about"}
+{"text": "wat oath did u swear", "intent": "ask_about"}
+{"text": "what deadline", "intent": "ask_about"}
+{"text": "whats in the box on your belt", "intent": "ask_about"}
+{"text": "incense?", "intent": "ask_about"}
+{"text": "how much time do you have left before the incense is gone, and what then?", "intent": "ask_about"}
+{"text": "ur home, wat is it like", "intent": "ask_about"}
+{"text": "are there islands where you come from", "intent": "ask_about"}
+{"text": "did u come on a ship", "intent": "ask_about"}
+{"text": "the sea?", "intent": "ask_about"}
+{"text": "tel me about the see", "intent": "ask_about"}
+{"text": "lord ensai?", "intent": "ask_about"}
+{"text": "Your lord, Ensai, is he a good man? Tell me about him, if you want to.", "intent": "ask_about"}
+{"text": "who did you serve", "intent": "ask_about"}
+{"text": "who was ur techer", "intent": "ask_about"}
+{"text": "hoyu?", "intent": "ask_about"}
+{"text": "tell me about your sensei", "intent": "ask_about"}
+{"text": "how did you lern the sword", "intent": "ask_about"}
+{"text": "whats ur sword calld", "intent": "ask_about"}
+{"text": "your sword, does it have a name", "intent": "ask_about"}
+{"text": "why 2 swords", "intent": "ask_about"}
+{"text": "which sword is heron", "intent": "ask_about"}
+{"text": "katana?", "intent": "ask_about"}
+{"text": "is that a katanna", "intent": "ask_about"}
+{"text": "wat is that thing u throw", "intent": "ask_about"}
+{"text": "the throwing star?", "intent": "ask_about"}
+{"text": "You threw that star and then walked over to pick it up. Why only one star, why not carry ten?", "intent": "ask_about"}
+{"text": "shuriken?", "intent": "ask_about"}
+{"text": "what is still water", "intent": "ask_about"}
+{"text": "brannoc?", "intent": "ask_about"}
+{"text": "did u meet brannok", "intent": "ask_about"}
+{"text": "is your name on the slate", "intent": "ask_about"}
+{"text": "corwin?", "intent": "ask_about"}
+{"text": "who is corwen", "intent": "ask_about"}
+{"text": "is brannocs bruther alive", "intent": "ask_about"}
+{"text": "the warden?", "intent": "ask_about"}
+{"text": "have u seen the warden", "intent": "ask_about"}
+{"text": "is the warden strong, like stronger than a dragon or not?", "intent": "ask_about"}
+{"text": "wat is the ember for", "intent": "ask_about"}
+{"text": "do you want the ember", "intent": "ask_about"}
+{"text": "the vaults, what are they", "intent": "ask_about"}
+{"text": "how many flors r there", "intent": "ask_about"}
+{"text": "who was lord hathe", "intent": "ask_about"}
+{"text": "hathe?", "intent": "ask_about"}
+{"text": "The old miners went down and never came back up. What happened to them, do you know?", "intent": "ask_about"}
+{"text": "wat were u fighting", "intent": "ask_about"}
+{"text": "who attacked you", "intent": "ask_about"}
+{"text": "When I got here you were surrounded on all sides. How did that happen to someone so careful?", "intent": "ask_about"}
+{"text": "what were thos monsters", "intent": "ask_about"}
+{"text": "kobolds?", "intent": "ask_about"}
+{"text": "wat do kobolds want", "intent": "ask_about"}
+{"text": "are kobolds dangerous", "intent": "ask_about"}
+{"text": "spiders?", "intent": "ask_about"}
+{"text": "how do the spidders move", "intent": "ask_about"}
+{"text": "r the spiders poisen", "intent": "ask_about"}
+{"text": "rats?", "intent": "ask_about"}
+{"text": "the beetles, what are they", "intent": "ask_about"}
+{"text": "stairs?", "intent": "ask_about"}
+{"text": "are you scared", "intent": "ask_about"}
+{"text": "afraid?", "intent": "ask_about"}
+{"text": "does anything scare you", "intent": "ask_about"}
+{"text": "do you have family", "intent": "ask_about"}
+{"text": "your family?", "intent": "ask_about"}
+{"text": "do you have a wife", "intent": "ask_about"}
+{"text": "r u married", "intent": "ask_about"}
+{"text": "what about ur dad", "intent": "ask_about"}
+{"text": "are you a girl", "intent": "ask_about"}
+{"text": "are u a boy", "intent": "ask_about"}
+{"text": "why do u ware a mask", "intent": "ask_about"}
+{"text": "mask?", "intent": "ask_about"}
+{"text": "can i see ur face pls", "intent": "ask_about"}
+{"text": "what are you hiding under the mask", "intent": "ask_about"}
+{"text": "why is ur voice so quiet", "intent": "ask_about"}
+{"text": "is lydia ur real name", "intent": "ask_about"}
+{"text": "wats a samurai", "intent": "ask_about"}
+{"text": "is a samurai like a knight", "intent": "ask_about"}
+{"text": "what did the thief do with the bell", "intent": "ask_about"}
+{"text": "I just got down here and everything wants to eat me. Do you know anything about this place?", "intent": "ask_about"}
+{"text": "how did u get to levl 2", "intent": "ask_about"}
+{"text": "heard any rumours about the deep", "intent": "ask_about"}
+{"text": "the fite, what hapend", "intent": "ask_about"}
+{"text": "Wait, what started the fight? Were they guarding something or did they just jump you?", "intent": "ask_about"}
+{"text": "Pray tell, what is this bell thou seekest?", "intent": "ask_about"}
+{"text": "Tell me of thy far isles, samurai.", "intent": "ask_about"}
+{"text": "Whence comest thou, stranger?", "intent": "ask_about"}
+{"text": "What manner of blade dost thou carry?", "intent": "ask_about"}
+{"text": "bell? like a church bell?", "intent": "ask_about"}
+{"text": "so whats the deal with the bell, is it magic or something?", "intent": "ask_about"}
+{"text": "ok but what is the bell", "intent": "ask_about"}
+{"text": "so whats this oath thing", "intent": "ask_about"}
+{"text": "what does the ember have to do with the bell", "intent": "ask_about"}
+{"text": "The warden keeps everything that falls down there. Does it have your bell too?", "intent": "ask_about"}
+{"text": "why did hathe want a bell, he was a lord, he had money for anything", "intent": "ask_about"}
+{"text": "how did u earn ur swords", "intent": "ask_about"}
+{"text": "which monster is the worst", "intent": "ask_about"}
+{"text": "whats the most dangrous thing down hear", "intent": "ask_about"}
+{"text": "tell me somthing about this dungen", "intent": "ask_about"}
+{"text": "mother?", "intent": "ask_about"}
+{"text": "tell me about the star", "intent": "ask_about"}
+{"text": "the stance?", "intent": "ask_about"}
+{"text": "your sword?", "intent": "ask_about"}
+{"text": "the swords?", "intent": "ask_about"}
+{"text": "lord?", "intent": "ask_about"}
+{"text": "ship lydia?", "intent": "ask_about"}
+{"text": "whats at the bottom", "intent": "ask_about"}
+{"text": "wat is the insense for", "intent": "ask_about"}
+{"text": "will u die?", "intent": "ask_about"}
+{"text": "what happens when the incense burns out", "intent": "ask_about"}
+{"text": "tell me about your homeland", "intent": "ask_about"}
+{"text": "who is your lord", "intent": "ask_about"}
+{"text": "who is mastr hoyu", "intent": "ask_about"}
+{"text": "do u know the shop man", "intent": "ask_about"}
+{"text": "what do you think of brannoc", "intent": "ask_about"}
+{"text": "do you know corwin", "intent": "ask_about"}
+{"text": "what do you think of the ember", "intent": "ask_about"}
+{"text": "how deep do the vaults go, like is there a bottom at all?", "intent": "ask_about"}
+{"text": "whats on the next levl", "intent": "ask_about"}
+{"text": "where do the stairs go", "intent": "ask_about"}
+{"text": "man or woman?", "intent": "ask_about"}
+{"text": "r u a guy or a girl", "intent": "ask_about"}
+{"text": "whats under ur mask", "intent": "ask_about"}
+{"text": "where did the name lydia come from", "intent": "ask_about"}
+{"text": "what is a samurai", "intent": "ask_about"}
+{"text": "what is this level like", "intent": "ask_about"}
+{"text": "who lives down here", "intent": "ask_about"}
+{"text": "what was that stance", "intent": "ask_about"}
+{"text": "how do you parry so well", "intent": "ask_about"}
+{"text": "what about the spiders", "intent": "ask_about"}
+{"text": "why do beetles explode", "intent": "ask_about"}
+{"text": "is your mother alive", "intent": "ask_about"}
+{"text": "what is house ensai", "intent": "ask_about"}
+{"text": "what do u know about the warden", "intent": "ask_about"}
+{"text": "why are you in the vaults", "intent": "ask_about"}
+{"text": "are you hurt?", "intent": "ask_self"}
+{"text": "are you ok after that fight, any wounds", "intent": "ask_self"}
+{"text": "r u injured", "intent": "ask_self"}
+{"text": "are you bleeding", "intent": "ask_self"}
+{"text": "did they hurt u", "intent": "ask_self"}
+{"text": "r u hurt", "intent": "ask_self"}
+{"text": "whats ur story", "intent": "ask_self"}
+{"text": "what r u like", "intent": "ask_self"}
+{"text": "what do you do for a living", "intent": "ask_self"}
+{"text": "are you a samurai", "intent": "ask_self"}
+{"text": "are you really a samurai", "intent": "ask_self"}
+{"text": "are you a warrior", "intent": "ask_self"}
+{"text": "are you a knight", "intent": "ask_self"}
+{"text": "r u human", "intent": "ask_self"}
+{"text": "are you from around here", "intent": "ask_self"}
+{"text": "are you a local", "intent": "ask_self"}
+{"text": "u alone?", "intent": "ask_self"}
+{"text": "are you alone down here", "intent": "ask_self"}
+{"text": "are you on your own", "intent": "ask_self"}
+{"text": "do u have frends", "intent": "ask_self"}
+{"text": "do you have a home", "intent": "ask_self"}
+{"text": "do u like fighting", "intent": "ask_self"}
+{"text": "do you enjoy this", "intent": "ask_self"}
+{"text": "do you ever rest", "intent": "ask_self"}
+{"text": "do u ever sleep", "intent": "ask_self"}
+{"text": "do you ever smile", "intent": "ask_self"}
+{"text": "do you laugh", "intent": "ask_self"}
+{"text": "are you hungry", "intent": "ask_self"}
+{"text": "are you tired", "intent": "ask_self"}
+{"text": "are you strong? you look kind of small for a warrior", "intent": "ask_self"}
+{"text": "are you good with that sword", "intent": "ask_self"}
+{"text": "are you any good in a fight", "intent": "ask_self"}
+{"text": "are u a good fiter", "intent": "ask_self"}
+{"text": "r u rich", "intent": "ask_self"}
+{"text": "are you an adventurer like me, or something else? you dont look like the others", "intent": "ask_self"}
+{"text": "are you a hero", "intent": "ask_self"}
+{"text": "are you a thief", "intent": "ask_self"}
+{"text": "are you a mercenary", "intent": "ask_self"}
+{"text": "are you friendly", "intent": "ask_self"}
+{"text": "are you nice", "intent": "ask_self"}
+{"text": "are you shy", "intent": "ask_self"}
+{"text": "why are you so quiet", "intent": "ask_self"}
+{"text": "why do u talk so litle", "intent": "ask_self"}
+{"text": "do u like me", "intent": "ask_self"}
+{"text": "do you trust me", "intent": "ask_self"}
+{"text": "are you mad at me", "intent": "ask_self"}
+{"text": "r u happy", "intent": "ask_self"}
+{"text": "are you sad", "intent": "ask_self"}
+{"text": "what makes you happy", "intent": "ask_self"}
+{"text": "what do you like", "intent": "ask_self"}
+{"text": "what is your favorite food", "intent": "ask_self"}
+{"text": "whats ur favrit colour", "intent": "ask_self"}
+{"text": "do you like tea", "intent": "ask_self"}
+{"text": "do you have a pet", "intent": "ask_self"}
+{"text": "do you believe in gods", "intent": "ask_self"}
+{"text": "If you could have anything in the world, besides the bell, what would you want most?", "intent": "ask_self"}
+{"text": "what do you dream about", "intent": "ask_self"}
+{"text": "have you ever lost a fight", "intent": "ask_self"}
+{"text": "have u killed lots of monsters", "intent": "ask_self"}
+{"text": "how long have you been a warrior", "intent": "ask_self"}
+{"text": "what were you like as a kid, were you always this serious?", "intent": "ask_self"}
+{"text": "did you grow up rich", "intent": "ask_self"}
+{"text": "whats it like bein you", "intent": "ask_self"}
+{"text": "what are you thinking about", "intent": "ask_self"}
+{"text": "what are you thinking", "intent": "ask_self"}
+{"text": "are you a wizard", "intent": "ask_self"}
+{"text": "can you do magic", "intent": "ask_self"}
+{"text": "r u strong", "intent": "ask_self"}
+{"text": "r u nice or mean", "intent": "ask_self"}
+{"text": "do u like it here", "intent": "ask_self"}
+{"text": "are you a ghost", "intent": "ask_self"}
+{"text": "what are you", "intent": "ask_self"}
+{"text": "are you even real or a spirit", "intent": "ask_self"}
+{"text": "Art thou wounded, friend?", "intent": "ask_self"}
+{"text": "Art thou a warrior of renown?", "intent": "ask_self"}
+{"text": "Tell me of thyself, swordsman.", "intent": "ask_self"}
+{"text": "What sort of person are you, samurai?", "intent": "ask_self"}
+{"text": "whats your deal", "intent": "ask_self"}
+{"text": "what drives you", "intent": "ask_self"}
+{"text": "what keeps you going", "intent": "ask_self"}
+{"text": "how old r u", "intent": "ask_self"}
+{"text": "are you lost", "intent": "ask_self"}
+{"text": "can i trust you", "intent": "ask_self"}
+{"text": "how did you get so good", "intent": "ask_self"}
+{"text": "are you a ninja", "intent": "ask_self"}
+{"text": "how do i fight spiders", "intent": "ask_help"}
+{"text": "how do i beet kobolds", "intent": "ask_help"}
+{"text": "any tips? i'm new and the kobolds keep poking me from two squares away", "intent": "ask_help"}
+{"text": "how do i survive this flor", "intent": "ask_help"}
+{"text": "how do i not die", "intent": "ask_help"}
+{"text": "give me some advice", "intent": "ask_help"}
+{"text": "any advice for me", "intent": "ask_help"}
+{"text": "how do i get beter at fighting", "intent": "ask_help"}
+{"text": "teach me to fite", "intent": "ask_help"}
+{"text": "can you teach me the sword", "intent": "ask_help"}
+{"text": "can you teach me that stance", "intent": "ask_help"}
+{"text": "teach me still water", "intent": "ask_help"}
+{"text": "how do i parry like u do", "intent": "ask_help"}
+{"text": "how do i block", "intent": "ask_help"}
+{"text": "how do i dodge a spider when it jumps sideways like that?", "intent": "ask_help"}
+{"text": "how do i deal with rats", "intent": "ask_help"}
+{"text": "what about the beatles how do i kill them", "intent": "ask_help"}
+{"text": "how do i kill a beetle without getting hurt", "intent": "ask_help"}
+{"text": "where shud i stand", "intent": "ask_help"}
+{"text": "should i go first", "intent": "ask_help"}
+{"text": "There are three kobolds in the next room. Should I attack them or wait for them to come?", "intent": "ask_help"}
+{"text": "do i drink a potion now", "intent": "ask_help"}
+{"text": "when shud i drink a potion", "intent": "ask_help"}
+{"text": "should i heal", "intent": "ask_help"}
+{"text": "im low on hp what do i do", "intent": "ask_help"}
+{"text": "how do i find the stares", "intent": "ask_help"}
+{"text": "which way should we go", "intent": "ask_help"}
+{"text": "where do i go", "intent": "ask_help"}
+{"text": "how do i get down to the next level? i cant find the way", "intent": "ask_help"}
+{"text": "how do i kill the warden", "intent": "ask_help"}
+{"text": "is there a trick to the warden", "intent": "ask_help"}
+{"text": "how do i get past the kobold spears", "intent": "ask_help"}
+{"text": "wats the best wepon", "intent": "ask_help"}
+{"text": "should i use my bow", "intent": "ask_help"}
+{"text": "what should i buy at the shop", "intent": "ask_help"}
+{"text": "is armor worth it", "intent": "ask_help"}
+{"text": "help me", "intent": "ask_help"}
+{"text": "help me please", "intent": "ask_help"}
+{"text": "help pls", "intent": "ask_help"}
+{"text": "plz help me fite", "intent": "ask_help"}
+{"text": "i need help", "intent": "ask_help"}
+{"text": "i need advise", "intent": "ask_help"}
+{"text": "wat do i do", "intent": "ask_help"}
+{"text": "how i win", "intent": "ask_help"}
+{"text": "how can i fight like you", "intent": "ask_help"}
+{"text": "how do i throw a star like you", "intent": "ask_help"}
+{"text": "how do i stay calm in a fight", "intent": "ask_help"}
+{"text": "how do i get stronger", "intent": "ask_help"}
+{"text": "whats the best way to fight here", "intent": "ask_help"}
+{"text": "how do i keep from getting surrounded", "intent": "ask_help"}
+{"text": "how do i fight many at once", "intent": "ask_help"}
+{"text": "what do i do if they surround me", "intent": "ask_help"}
+{"text": "tell me how to survive", "intent": "ask_help"}
+{"text": "any idea how to beat this level", "intent": "ask_help"}
+{"text": "should i go down now", "intent": "ask_help"}
+{"text": "should i rest a bit first or just keep going?", "intent": "ask_help"}
+{"text": "is it safe to go on", "intent": "ask_help"}
+{"text": "Counsel me, samurai. How shall I fare below?", "intent": "ask_help"}
+{"text": "What wouldst thou advise, friend?", "intent": "ask_help"}
+{"text": "pls tell me how to not die", "intent": "ask_help"}
+{"text": "i keep getting stabbed, how do i stop that", "intent": "ask_help"}
+{"text": "how do i read the spider jumps", "intent": "ask_help"}
+{"text": "how far can kobolds reach", "intent": "ask_help"}
+{"text": "hi", "intent": "greet"}
+{"text": "hello there", "intent": "greet"}
+{"text": "hey there samurai", "intent": "greet"}
+{"text": "hi lydia", "intent": "greet"}
+{"text": "hello lydia", "intent": "greet"}
+{"text": "hey lydia", "intent": "greet"}
+{"text": "greetings, samurai", "intent": "greet"}
+{"text": "sup", "intent": "greet"}
+{"text": "whats up", "intent": "greet"}
+{"text": "heya", "intent": "greet"}
+{"text": "good evening, samurai", "intent": "greet"}
+{"text": "good day to you, swordsman", "intent": "greet"}
+{"text": "hail, samurai", "intent": "greet"}
+{"text": "hail, stranger", "intent": "greet"}
+{"text": "hellooo", "intent": "greet"}
+{"text": "hey you there", "intent": "greet"}
+{"text": "hi, i come to help", "intent": "greet"}
+{"text": "hi! need a hand?", "intent": "greet"}
+{"text": "oh hi", "intent": "greet"}
+{"text": "um hi", "intent": "greet"}
+{"text": "hey, im here", "intent": "greet"}
+{"text": "hi there stranger", "intent": "greet"}
+{"text": "greetings, warrior of the east", "intent": "greet"}
+{"text": "well met", "intent": "greet"}
+{"text": "well met, samurai", "intent": "greet"}
+{"text": "hello, friend", "intent": "greet"}
+{"text": "konnichiwa", "intent": "greet"}
+{"text": "yo samurai", "intent": "greet"}
+{"text": "hai", "intent": "greet"}
+{"text": "hellu", "intent": "greet"}
+{"text": "hi samuri", "intent": "greet"}
+{"text": "Hail and well met, swordsman of the east!", "intent": "greet"}
+{"text": "heyyy", "intent": "greet"}
+{"text": "goodbye, lydia", "intent": "bye"}
+{"text": "bye lydia", "intent": "bye"}
+{"text": "farewell, samurai", "intent": "bye"}
+{"text": "see you, lydia", "intent": "bye"}
+{"text": "see ya", "intent": "bye"}
+{"text": "see you around, samurai", "intent": "bye"}
+{"text": "take care", "intent": "bye"}
+{"text": "good luck with the bell", "intent": "bye"}
+{"text": "i have to go now", "intent": "bye"}
+{"text": "i must go", "intent": "bye"}
+{"text": "i must go down now", "intent": "bye"}
+{"text": "time to go", "intent": "bye"}
+{"text": "i go now", "intent": "bye"}
+{"text": "gotta go", "intent": "bye"}
+{"text": "im going down the stairs, bye", "intent": "bye"}
+{"text": "goodbye, friend", "intent": "bye"}
+{"text": "farewell, friend", "intent": "bye"}
+{"text": "until next time", "intent": "bye"}
+{"text": "until we meet again", "intent": "bye"}
+{"text": "safe travels", "intent": "bye"}
+{"text": "may we meet again", "intent": "bye"}
+{"text": "sayonara", "intent": "bye"}
+{"text": "cya", "intent": "bye"}
+{"text": "bai", "intent": "bye"}
+{"text": "bye bye lydia", "intent": "bye"}
+{"text": "ok bye", "intent": "bye"}
+{"text": "goodbye and good luck", "intent": "bye"}
+{"text": "good luck down there", "intent": "bye"}
+{"text": "i will go on now. farewell", "intent": "bye"}
+{"text": "Fare thee well, samurai.", "intent": "bye"}
+{"text": "Farewell, and may thy bell ring true.", "intent": "bye"}
+{"text": "later, samurai", "intent": "bye"}
+{"text": "peace", "intent": "bye"}
+{"text": "im off, see you", "intent": "bye"}
+{"text": "thank you, lydia", "intent": "thanks"}
+{"text": "thanks lydia", "intent": "thanks"}
+{"text": "thanks for the help", "intent": "thanks"}
+{"text": "thank you for the advise", "intent": "thanks"}
+{"text": "thanks for the tip", "intent": "thanks"}
+{"text": "thanks for fightin with me", "intent": "thanks"}
+{"text": "Thanks for saving me back there, I really thought that spider had me.", "intent": "thanks"}
+{"text": "thank you for watching my back", "intent": "thanks"}
+{"text": "thanks, samurai", "intent": "thanks"}
+{"text": "thank you, friend", "intent": "thanks"}
+{"text": "my thanks", "intent": "thanks"}
+{"text": "arigato", "intent": "thanks"}
+{"text": "thanks a ton", "intent": "thanks"}
+{"text": "thank u so much", "intent": "thanks"}
+{"text": "tanks lydia", "intent": "thanks"}
+{"text": "thank you, that helps", "intent": "thanks"}
+{"text": "i owe you one", "intent": "thanks"}
+{"text": "i owe you", "intent": "thanks"}
+{"text": "much obliged", "intent": "thanks"}
+{"text": "thanks for telling me", "intent": "thanks"}
+{"text": "thanks for the story", "intent": "thanks"}
+{"text": "thank you for trusting me", "intent": "thanks"}
+{"text": "good to know, thanks", "intent": "thanks"}
+{"text": "thanks for the warning", "intent": "thanks"}
+{"text": "thanks for the save", "intent": "thanks"}
+{"text": "thank you for your help, samurai", "intent": "thanks"}
+{"text": "I thank thee, swordsman.", "intent": "thanks"}
+{"text": "Thou hast my thanks, friend.", "intent": "thanks"}
+{"text": "cheers mate", "intent": "thanks"}
+{"text": "nice throw!! how did you even hit it from there", "intent": "praise"}
+{"text": "good throw", "intent": "praise"}
+{"text": "nice cut", "intent": "praise"}
+{"text": "nice parry", "intent": "praise"}
+{"text": "you fight realy good", "intent": "praise"}
+{"text": "you are a great fighter", "intent": "praise"}
+{"text": "you are very skilled", "intent": "praise"}
+{"text": "wow ur fast", "intent": "praise"}
+{"text": "amazing", "intent": "praise"}
+{"text": "that was amazing", "intent": "praise"}
+{"text": "that was awesome", "intent": "praise"}
+{"text": "you are cool", "intent": "praise"}
+{"text": "ur awesome", "intent": "praise"}
+{"text": "ur sword is so pretty", "intent": "praise"}
+{"text": "cool sword", "intent": "praise"}
+{"text": "your armor looks great", "intent": "praise"}
+{"text": "you are brave, braver than me anyway", "intent": "praise"}
+{"text": "you are very brave", "intent": "praise"}
+{"text": "you are wise", "intent": "praise"}
+{"text": "i like your style", "intent": "praise"}
+{"text": "great job", "intent": "praise"}
+{"text": "well fought", "intent": "praise"}
+{"text": "well done", "intent": "praise"}
+{"text": "good fight", "intent": "praise"}
+{"text": "you are strong", "intent": "praise"}
+{"text": "you sure can fight", "intent": "praise"}
+{"text": "that stance is amazing", "intent": "praise"}
+{"text": "sick moves", "intent": "praise"}
+{"text": "best samurai ever", "intent": "praise"}
+{"text": "ur so cool lydia", "intent": "praise"}
+{"text": "u r the best figter", "intent": "praise"}
+{"text": "Thou art a peerless blade.", "intent": "praise"}
+{"text": "Thy swordplay is a wonder to behold.", "intent": "praise"}
+{"text": "you are weak", "intent": "insult"}
+{"text": "you are useless", "intent": "insult"}
+{"text": "you suck", "intent": "insult"}
+{"text": "you're no help", "intent": "insult"}
+{"text": "ur a coward", "intent": "insult"}
+{"text": "coward", "intent": "insult"}
+{"text": "you talk too little", "intent": "insult"}
+{"text": "you are rude", "intent": "insult"}
+{"text": "you are stupid", "intent": "insult"}
+{"text": "idiot", "intent": "insult"}
+{"text": "you smell", "intent": "insult"}
+{"text": "your sword is ugly", "intent": "insult"}
+{"text": "you fight like a kobold", "intent": "insult"}
+{"text": "You nearly died to a few kobolds. Some samurai you are.", "intent": "insult"}
+{"text": "you needed me to save you", "intent": "insult"}
+{"text": "ur a fake samurai", "intent": "insult"}
+{"text": "loser", "intent": "insult"}
+{"text": "you are annoying", "intent": "insult"}
+{"text": "you're a bad fighter", "intent": "insult"}
+{"text": "ur dumb", "intent": "insult"}
+{"text": "u stink", "intent": "insult"}
+{"text": "your mask looks silly", "intent": "insult"}
+{"text": "Thou art a craven and a fool.", "intent": "insult"}
+{"text": "its so dark in hear", "intent": "small_talk"}
+{"text": "dark in here huh", "intent": "small_talk"}
+{"text": "it stinks down here, like old socks and smoke", "intent": "small_talk"}
+{"text": "this place smells awful", "intent": "small_talk"}
+{"text": "quiet now", "intent": "small_talk"}
+{"text": "its quiet", "intent": "small_talk"}
+{"text": "so many monsters today", "intent": "small_talk"}
+{"text": "long day huh", "intent": "small_talk"}
+{"text": "what a mess", "intent": "small_talk"}
+{"text": "lots of blood", "intent": "small_talk"}
+{"text": "nice dungeon", "intent": "small_talk"}
+{"text": "lovely place, huh", "intent": "small_talk"}
+{"text": "damp in here", "intent": "small_talk"}
+{"text": "i hate this place", "intent": "small_talk"}
+{"text": "the walls are wet", "intent": "small_talk"}
+{"text": "there are bones everywhere", "intent": "small_talk"}
+{"text": "did you hear that", "intent": "small_talk"}
+{"text": "creepy", "intent": "small_talk"}
+{"text": "so... nice day", "intent": "small_talk"}
+{"text": "nice day for a fight", "intent": "small_talk"}
+{"text": "its raining up top", "intent": "small_talk"}
+{"text": "it was raining when i came", "intent": "small_talk"}
+{"text": "the sun was out this morning", "intent": "small_talk"}
+{"text": "i miss the sun. how long since you saw it?", "intent": "small_talk"}
+{"text": "i could use a drink", "intent": "small_talk"}
+{"text": "this torch is dying", "intent": "small_talk"}
+{"text": "its hot down here", "intent": "small_talk"}
+{"text": "the floor is slippery", "intent": "small_talk"}
+{"text": "weird place for a picnic", "intent": "small_talk"}
+{"text": "cozy", "intent": "small_talk"}
+{"text": "what a day", "intent": "small_talk"}
+{"text": "i bet it rains up there", "intent": "small_talk"}
+{"text": "rough day", "intent": "small_talk"}
+{"text": "i am a knite", "intent": "tell_self"}
+{"text": "i'm a wizard", "intent": "tell_self"}
+{"text": "im a rogue", "intent": "tell_self"}
+{"text": "i am a warrior", "intent": "tell_self"}
+{"text": "my name is anna", "intent": "tell_self"}
+{"text": "my name is bjorn", "intent": "tell_self"}
+{"text": "call me rook", "intent": "tell_self"}
+{"text": "im erik", "intent": "tell_self"}
+{"text": "im from hollin, the village by the road", "intent": "tell_self"}
+{"text": "i come from the north", "intent": "tell_self"}
+{"text": "I'm new here, I only came down the stairs a little while ago.", "intent": "tell_self"}
+{"text": "this is my first time in the vaults", "intent": "tell_self"}
+{"text": "i am an adventurer", "intent": "tell_self"}
+{"text": "i'm a mage from the city", "intent": "tell_self"}
+{"text": "i am a farmer's son", "intent": "tell_self"}
+{"text": "im a girl", "intent": "tell_self"}
+{"text": "im a boy", "intent": "tell_self"}
+{"text": "i am a priest", "intent": "tell_self"}
+{"text": "i have a sister", "intent": "tell_self"}
+{"text": "i'm just a traveler", "intent": "tell_self"}
+{"text": "i came for the ember", "intent": "tell_self"}
+{"text": "i came to get rich", "intent": "tell_self"}
+{"text": "im here for treasure", "intent": "tell_self"}
+{"text": "i'm looking for gold", "intent": "tell_self"}
+{"text": "im 12", "intent": "tell_self"}
+{"text": "i like swords too", "intent": "tell_self"}
+{"text": "i used to be a soldier", "intent": "tell_self"}
+{"text": "i am a samurai too", "intent": "tell_self"}
+{"text": "im a ranger from the woods", "intent": "tell_self"}
+{"text": "i am a woman of the coast", "intent": "tell_self"}
+{"text": "im tierd", "intent": "feeling"}
+{"text": "i'm almost dead", "intent": "feeling"}
+{"text": "i'm afraid of spiders", "intent": "feeling"}
+{"text": "i am so afraid", "intent": "feeling"}
+{"text": "i feel sick", "intent": "feeling"}
+{"text": "im happy", "intent": "feeling"}
+{"text": "i'm glad you're alive", "intent": "feeling"}
+{"text": "i feel safe with you", "intent": "feeling"}
+{"text": "i'm lost", "intent": "feeling"}
+{"text": "i'm nervous", "intent": "feeling"}
+{"text": "my hands are shaking", "intent": "feeling"}
+{"text": "i'm bored", "intent": "feeling"}
+{"text": "i hate spiders", "intent": "feeling"}
+{"text": "i'm so tired of kobolds", "intent": "feeling"}
+{"text": "phew", "intent": "feeling"}
+{"text": "im so scard", "intent": "feeling"}
+{"text": "i am worried about you", "intent": "feeling"}
+{"text": "i'm sorry", "intent": "sympathy"}
+{"text": "im sorry to hear that", "intent": "sympathy"}
+{"text": "that sounds hard", "intent": "sympathy"}
+{"text": "that must be hard", "intent": "sympathy"}
+{"text": "poor you", "intent": "sympathy"}
+{"text": "i hope you find the bell, really, and get home in time", "intent": "sympathy"}
+{"text": "i hope u make it home", "intent": "sympathy"}
+{"text": "i hope you live", "intent": "sympathy"}
+{"text": "i'm sorry about your oath", "intent": "sympathy"}
+{"text": "i'm sorry about the incense", "intent": "sympathy"}
+{"text": "that's not fair", "intent": "sympathy"}
+{"text": "that law is cruel", "intent": "sympathy"}
+{"text": "i hope your teacher is alive", "intent": "sympathy"}
+{"text": "i hope your mother is well", "intent": "sympathy"}
+{"text": "u must miss home", "intent": "sympathy"}
+{"text": "that sounds lonely", "intent": "sympathy"}
+{"text": "sorry you got surrounded", "intent": "sympathy"}
+{"text": "it will be ok", "intent": "sympathy"}
+{"text": "dont give up", "intent": "sympathy"}
+{"text": "im sorry lydia", "intent": "sympathy"}
+{"text": "why so?", "intent": "ask_why"}
+{"text": "what do you mean", "intent": "ask_why"}
+{"text": "what do you mean by that", "intent": "ask_why"}
+{"text": "why do you say that", "intent": "ask_why"}
+{"text": "why would you say that", "intent": "ask_why"}
+{"text": "why alone", "intent": "ask_why"}
+{"text": "why go alone, isnt it safer with two?", "intent": "ask_why"}
+{"text": "why wont u come with me", "intent": "ask_why"}
+{"text": "why can't i come with you", "intent": "ask_why"}
+{"text": "why the hurry", "intent": "ask_why"}
+{"text": "why the rush", "intent": "ask_why"}
+{"text": "why so serious", "intent": "ask_why"}
+{"text": "why so quiet", "intent": "ask_why"}
+{"text": "why only one", "intent": "ask_why"}
+{"text": "why not two", "intent": "ask_why"}
+{"text": "why that", "intent": "ask_why"}
+{"text": "huh, why", "intent": "ask_why"}
+{"text": "wai", "intent": "ask_why"}
+{"text": "wy", "intent": "ask_why"}
+{"text": "explain", "intent": "ask_why"}
+{"text": "Wherefore?", "intent": "ask_why"}
+{"text": "Why sayest thou so?", "intent": "ask_why"}
+{"text": "how are you, lydia", "intent": "ask_how"}
+{"text": "you ok?", "intent": "ask_how"}
+{"text": "you okay?", "intent": "ask_how"}
+{"text": "are you alright", "intent": "ask_how"}
+{"text": "you good?", "intent": "ask_how"}
+{"text": "how are you holding up after all that?", "intent": "ask_how"}
+{"text": "how do you feel now", "intent": "ask_how"}
+{"text": "how r u lydia", "intent": "ask_how"}
+{"text": "how goes it", "intent": "ask_how"}
+{"text": "how are things", "intent": "ask_how"}
+{"text": "all good?", "intent": "ask_how"}
+{"text": "feeling ok?", "intent": "ask_how"}
+{"text": "still standing?", "intent": "ask_how"}
+{"text": "are you fine now", "intent": "ask_how"}
+{"text": "How fares the samurai?", "intent": "ask_how"}
+{"text": "How dost thou fare?", "intent": "ask_how"}
+{"text": "hows u", "intent": "ask_how"}
+{"text": "who are you, stranger", "intent": "ask_name"}
+{"text": "may i know your name", "intent": "ask_name"}
+{"text": "what do they call you", "intent": "ask_name"}
+{"text": "your name, samurai?", "intent": "ask_name"}
+{"text": "and your name is?", "intent": "ask_name"}
+{"text": "who is this", "intent": "ask_name"}
+{"text": "whats yer name", "intent": "ask_name"}
+{"text": "wat is ur naem", "intent": "ask_name"}
+{"text": "tell me your name", "intent": "ask_name"}
+{"text": "i'm erik, and you are?", "intent": "ask_name"}
+{"text": "What be thy name, samurai?", "intent": "ask_name"}
+{"text": "yeah", "intent": "accept"}
+{"text": "okay", "intent": "accept"}
+{"text": "fine", "intent": "accept"}
+{"text": "sure thing", "intent": "accept"}
+{"text": "gladly", "intent": "accept"}
+{"text": "i will", "intent": "accept"}
+{"text": "yes i will", "intent": "accept"}
+{"text": "yes, i'm sure", "intent": "accept"}
+{"text": "yea", "intent": "accept"}
+{"text": "ya", "intent": "accept"}
+{"text": "okie dokie", "intent": "accept"}
+{"text": "yes, lets", "intent": "accept"}
+{"text": "as you wish", "intent": "accept"}
+{"text": "I accept, samurai.", "intent": "accept"}
+{"text": "not yet", "intent": "decline"}
+{"text": "never", "intent": "decline"}
+{"text": "i'd rather not", "intent": "decline"}
+{"text": "no, i'm good", "intent": "decline"}
+{"text": "not really", "intent": "decline"}
+{"text": "i won't", "intent": "decline"}
+{"text": "no i dont want to", "intent": "decline"}
+{"text": "no, never mind", "intent": "decline"}
+{"text": "nuh uh", "intent": "decline"}
+{"text": "na", "intent": "decline"}
+{"text": "iie", "intent": "decline"}
+{"text": "i can't", "intent": "decline"}
+{"text": "Nay, I think not.", "intent": "decline"}
+{"text": "i killed the spider", "intent": "boast"}
+{"text": "i killed three kobolds alone", "intent": "boast"}
+{"text": "i saved you", "intent": "boast"}
+{"text": "i am the best fighter here", "intent": "boast"}
+{"text": "i'm stronger than you", "intent": "boast"}
+{"text": "i could beat the warden", "intent": "boast"}
+{"text": "i got here without a scratch", "intent": "boast"}
+{"text": "i never miss", "intent": "boast"}
+{"text": "i beat level one easy", "intent": "boast"}
+{"text": "i'm going to find the ember", "intent": "boast"}
+{"text": "i killed like 20 rats", "intent": "boast"}
+{"text": "i am a legend", "intent": "boast"}
+{"text": "i'm a better fighter than you", "intent": "boast"}
+{"text": "i will be a hero", "intent": "boast"}
+{"text": "ive never died once", "intent": "boast"}
+{"text": "im the stronges in my vilage", "intent": "boast"}
+{"text": "i will help u find ur bell", "intent": "promise"}
+{"text": "i promise to find the bell", "intent": "promise"}
+{"text": "i'll find corwin for you", "intent": "promise"}
+{"text": "i promise i'll be careful", "intent": "promise"}
+{"text": "i'll watch your back", "intent": "promise"}
+{"text": "i won't let you die", "intent": "promise"}
+{"text": "i'll tell brannoc you are alive", "intent": "promise"}
+{"text": "i promise i will come back", "intent": "promise"}
+{"text": "i'll bring the bell to you if i find it", "intent": "promise"}
+{"text": "i swear to help you", "intent": "promise"}
+{"text": "i will not take the bell", "intent": "promise"}
+{"text": "i'll keep your secret", "intent": "promise"}
+{"text": "i promise not to tell anyone", "intent": "promise"}
+{"text": "i will ring the bell for you", "intent": "promise"}
+{"text": "ill protect u", "intent": "promise"}
+{"text": "are you a bot", "intent": "offworld"}
+{"text": "is this a chatbot", "intent": "offworld"}
+{"text": "this game is cool, i like the art", "intent": "offworld"}
+{"text": "this game is hard", "intent": "offworld"}
+{"text": "how do i save the game", "intent": "offworld"}
+{"text": "what is chatgpt", "intent": "offworld"}
+{"text": "what is 5 plus 5", "intent": "offworld"}
+{"text": "how many hp do i have", "intent": "offworld"}
+{"text": "can you talk about other games", "intent": "offworld"}
+{"text": "i need to pee brb", "intent": "offworld"}
+{"text": "lol this npc is funny", "intent": "offworld"}
+{"text": "what are the controls", "intent": "offworld"}
+{"text": "is this game free", "intent": "offworld"}
+{"text": "do you have anything to sell", "intent": "ask_wares"}
+{"text": "got any potions?", "intent": "ask_wares"}
+{"text": "do you have potions", "intent": "ask_wares"}
+{"text": "anything to trade", "intent": "ask_wares"}
+{"text": "can i buy something from you", "intent": "ask_wares"}
+{"text": "do you sell stuff", "intent": "ask_wares"}
+{"text": "got anything for me", "intent": "ask_wares"}
+{"text": "do you have spare arrows", "intent": "ask_wares"}
+{"text": "do you have food", "intent": "ask_wares"}
+{"text": "can i buy your sword", "intent": "buy"}
+{"text": "i want to buy your star", "intent": "buy"}
+{"text": "sell me your sword", "intent": "buy"}
+{"text": "i'll buy the shuriken", "intent": "buy"}
+{"text": "can i buy your armor", "intent": "buy"}
+{"text": "i want your mask, i'll pay", "intent": "buy"}
+{"text": "i'd like to buy a potion from you", "intent": "buy"}
+{"text": "let me buy your short sword", "intent": "buy"}
+{"text": "sell me that throwing star", "intent": "buy"}
+{"text": "how much for your sword", "intent": "ask_price"}
+{"text": "what would the star cost", "intent": "ask_price"}
+{"text": "how much is your armor", "intent": "ask_price"}
+{"text": "whats the price of your katana", "intent": "ask_price"}
+{"text": "how much do you want for the shuriken", "intent": "ask_price"}
+{"text": "what does a samurai sword cost", "intent": "ask_price"}
+{"text": "how much gold for the incense case", "intent": "ask_price"}
+{"text": "i'll give you 5 gold for the star", "intent": "haggle"}
+{"text": "10 gold for the short sword, final offer", "intent": "haggle"}
+{"text": "come on, sell it cheaper", "intent": "haggle"}
+{"text": "what if i give you 20 gold for wren", "intent": "haggle"}
+{"text": "hello, samurai", "intent": "greet"}
+{"text": "hey, you alive over there?", "intent": "greet"}
+{"text": "greetings, lydia of the east", "intent": "greet"}
+{"text": "hi, im here to help!", "intent": "greet"}
+{"text": "bye for now, lydia", "intent": "bye"}
+{"text": "i'll leave you to it. farewell", "intent": "bye"}
+{"text": "thank you, samurai", "intent": "thanks"}
+{"text": "thanks for the lesson", "intent": "thanks"}
+{"text": "thanks, that was a good fight", "intent": "thanks"}
+{"text": "thanks for not stabbing me", "intent": "thanks"}
+{"text": "thank you for the star throw, it saved me", "intent": "thanks"}
+{"text": "arigato lydia", "intent": "thanks"}
+{"text": "thanks for keeping me alive", "intent": "thanks"}
+{"text": "thankyou lydia", "intent": "thanks"}
+{"text": "tank u samurai", "intent": "thanks"}
+{"text": "you are a slowpoke", "intent": "insult"}
+{"text": "your star is a toy", "intent": "insult"}
+{"text": "you fight like an old woman", "intent": "insult"}
+{"text": "so many bones in here", "intent": "small_talk"}
+{"text": "it smells like wet dog", "intent": "small_talk"}
+{"text": "these torches never last", "intent": "small_talk"}
+{"text": "i'm terrified", "intent": "feeling"}
+{"text": "im so tired", "intent": "feeling"}
+{"text": "i am wounded", "intent": "feeling"}
+{"text": "i'm exhausted, lydia", "intent": "feeling"}
+{"text": "i'm glad that's over", "intent": "feeling"}
+{"text": "im happy we won", "intent": "feeling"}
+{"text": "i'm worried", "intent": "feeling"}
+{"text": "i feel brave now", "intent": "feeling"}
+{"text": "im scard of the dark", "intent": "feeling"}
+{"text": "why do you ask", "intent": "ask_why"}
+{"text": "why say that", "intent": "ask_why"}
+{"text": "why so sure", "intent": "ask_why"}
+{"text": "and why is that", "intent": "ask_why"}
+{"text": "why would i do that", "intent": "ask_why"}
+{"text": "why must you", "intent": "ask_why"}
+{"text": "how so", "intent": "ask_why"}
+{"text": "why is it so", "intent": "ask_why"}
+{"text": "why, samurai?", "intent": "ask_why"}
+{"text": "how are you now, after the fight", "intent": "ask_how"}
+{"text": "you alright, lydia?", "intent": "ask_how"}
+{"text": "are you ok lydia", "intent": "ask_how"}
+{"text": "how are you feeling, samurai", "intent": "ask_how"}
+{"text": "r u ok samurai", "intent": "ask_how"}
+{"text": "what was your name again", "intent": "ask_name"}
+{"text": "whats your name samurai", "intent": "ask_name"}
+{"text": "who are you, swordsman", "intent": "ask_name"}
+{"text": "may i ask your name, samurai", "intent": "ask_name"}
+{"text": "and who might you be", "intent": "ask_name"}
+{"text": "i'm mia. whats your name", "intent": "ask_name"}
+{"text": "your name please", "intent": "ask_name"}
+{"text": "how should i call you, samurai", "intent": "ask_name"}
+{"text": "what name do you go by", "intent": "ask_name"}
+{"text": "who might you be, stranger", "intent": "ask_name"}
+{"text": "Thy name, swordsman?", "intent": "ask_name"}
+{"text": "yes, lydia", "intent": "accept"}
+{"text": "okay, samurai", "intent": "accept"}
+{"text": "sure, why not", "intent": "accept"}
+{"text": "yes of course", "intent": "accept"}
+{"text": "ok ok", "intent": "accept"}
+{"text": "yes, let us do that", "intent": "accept"}
+{"text": "yeah ok samurai", "intent": "accept"}
+{"text": "sounds good to me", "intent": "accept"}
+{"text": "fine by me", "intent": "accept"}
+{"text": "no, lydia", "intent": "decline"}
+{"text": "no, samurai", "intent": "decline"}
+{"text": "no no", "intent": "decline"}
+{"text": "nah, not me", "intent": "decline"}
+{"text": "not today", "intent": "decline"}
+{"text": "no, i'm fine", "intent": "decline"}
+{"text": "i'd better not, thanks", "intent": "decline"}
+{"text": "nope, not doing that", "intent": "decline"}
+{"text": "i dont want to", "intent": "decline"}
+{"text": "no, thank you, samurai", "intent": "decline"}
+{"text": "not a chance, samurai", "intent": "decline"}
+{"text": "not for me, thanks", "intent": "decline"}
+{"text": "is lydia a real person", "intent": "offworld"}
+{"text": "are you controlled by a computer", "intent": "offworld"}
+{"text": "what language is this game written in", "intent": "offworld"}
+{"text": "how do i open the menu", "intent": "offworld"}
+{"text": "do you trade, samurai", "intent": "ask_wares"}

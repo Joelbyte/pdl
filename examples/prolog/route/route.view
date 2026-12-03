@@ -1,0 +1,185 @@
+% route.view - the page of route.lp (and of route.pl, which runs it from SWI-Prolog): a grid of
+% roads, the (min, +) distances route.lp derives over them, and the cheapest round trip through
+% a few sites. route.pl loads the roads with gpu_load/3 and tries every visiting order in
+% Prolog; here the view gives route.lp the same roads (road/3, its input) and tries every
+% order with rules (permutation/2), reading route.lp's dist/3 for each leg. Click the map: a
+% site (or, with the Start tool, the start); the tour follows. route.lp runs beside the page:
+% a new grid runs it again (about 0.1 s for 20×20), and the page shows the last answer meanwhile.
+% Drawn as a PLATO map (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: the roads
+% lines in three tones by length (short bright, long dim), the distances from the start a sparse
+% dither under them, the tour in bright lines, the start and the sites 16 x 16 dot pictures
+% (route_dots.py: a depot; a flag with the site's place in the tour) on cleared ground.
+:- use_view(plato).
+:- program(rt, 'route.lp', [], []).
+
+% ================================================================ the state
+side(12).              % the grid: side x side crossroads, numbered A = Y * side + X
+tool(site).            % site, start
+on(field).             % on(field): the distances from the start, as a tint
+:- state road/3.       % road(A, B, W): route.lp's input, as route.pl's grid/1 builds it (given it below)
+:- state site/1.
+:- state start/1.
+:- state booted/0.
+
+% a new grid (the first step, the slider): its roads, and a start and four sites spread over it
+add booted :- \+ booted.
+regrid(S) :- \+ booted, side(S).
+regrid(S) :- slid(tools, side, S).
+add side(S) :- slid(tools, side, S).
+del side(_) :- slid(tools, side, _).
+del road(A, B, W) :- regrid(_), road(A, B, W).
+% route.pl's grid(N): a road to the right and one down, both ways, of length 1 + (7A + 13B) mod 9
+fwd(S, A, B, W) :- regrid(S), Last is S * S - 1, between(0, Last, A), A mod S + 1 < S, B is A + 1,
+    W is 1 + (A * 7 + B * 13) mod 9.
+fwd(S, A, B, W) :- regrid(S), Last is S * S - 1, between(0, Last, A), A // S + 1 < S, B is A + S,
+    W is 1 + (A * 7 + B * 13) mod 9.
+add road(A, B, W) :- fwd(_, A, B, W).
+add road(B, A, W) :- fwd(_, A, B, W).
+del site(N) :- regrid(_), site(N).
+del start(N) :- regrid(_), start(N).
+spot(S, 1, 1, start) :- regrid(S).
+spot(S, X, 1, site) :- regrid(S), X is S - 2.
+spot(S, X, Y, site) :- regrid(S), X is S // 2, Y is S - 2.
+spot(S, 1, Y, site) :- regrid(S), Y is S * 2 // 3.
+spot(S, X, Y, site) :- regrid(S), X is S * 3 // 4, Y is S // 2.
+add start(N) :- spot(S, X, Y, start), N is Y * S + X.
+add site(N) :- spot(S, X, Y, site), N is Y * S + X.
+
+% ================================================================ what you do
+pointer(map).
+hit(N) :- down(map, A, B), side(S), X is floor(A), Y is floor(B), X >= 0, X < S, Y >= 0, Y < S, N is Y * S + X.
+add site(N) :- tool(site), hit(N), \+ site(N), \+ start(N), count_sites(K), K < 6.
+del site(N) :- tool(site), hit(N), site(N).
+add start(N) :- tool(start), hit(N), \+ site(N).
+del start(M) :- tool(start), hit(N), \+ site(N), start(M).
+tool_def(1, site, "Sites", s). tool_def(2, start, "Start", h).
+key(K) :- tool_def(_, _, _, K).
+key(d). key(c).
+add tool(T) :- tool_def(_, T, _, K), pressed(K).
+add tool(T) :- clicked(tools, T), tool_def(_, T, _, _).
+del tool(_) :- tool_def(_, _, _, K), pressed(K).
+del tool(_) :- clicked(tools, T), tool_def(_, T, _, _).
+flip(field) :- pressed(d).
+flip(field) :- clicked(tools, field).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T).
+del site(N) :- site(N), clicked(tools, clear).
+del site(N) :- site(N), pressed(c).
+
+panel(tools, "", 1).  bar(tools).
+button(tools, 1, I, T, L) :- tool_def(I, T, L, _).
+button_note(tools, T, K) :- tool_def(_, T, _, K).
+on(tools, T) :- tool(T).
+tip(tools, site, "a click on the map: a site there, or none").  tip(tools, start, "a click on the map: the start there").
+button(tools, 1, 3, field, "Distances").  button_note(tools, field, "d").
+on(tools, field) :- on(field).
+button(tools, 1, 4, clear, "Clear sites").  button_note(tools, clear, "c").
+span(tools, 1, 5, key, "grid").
+range(tools, 1, 6, side, 4, 20, S) :- side(S).
+span(tools, 1, 7, plain, T) :- side(S), atomics_to_string([S, "×", S], T).
+
+% ================================================================ route.lp, beside: its roads, its distances
+'rt:road'(A, B, W) :- road(A, B, W).
+reset(rt) :- slid(tools, side, _).   % (a new grid: route.lp starts over - quicker than mending the old grid's distances)
+% its dist/3, once it has the grid shown (all pairs: side^4 of them; a new grid's come a moment later)
+:- table count_dist(sum).
+count_dist(1) :- rt:dist(_, _, _).
+current :- side(S), count_dist(P), P =:= S * S * S * S.
+dist(A, B, D) :- current, rt:dist(A, B, D).
+
+% ================================================================ the tour: every order, as route.pl tries them
+count_sites(K) :- aggregate_all(count, site(_), K).
+sites(L) :- aggregate_all(set(N), site(N), L), L \== [].
+% a tour: the start, the sites in some order, the start again; its legs, from route.lp's dist/3
+order(R) :- sites(L), permutation(L, R).
+tour(R, T) :- order(R), start(S), append([S|R], [S], T).
+leg(R, I, A, B) :- tour(R, T), nth0(I, T, A), I1 is I + 1, nth0(I1, T, B).
+:- table cost(_, sum), best_cost(min), orders(sum).
+cost(R, D) :- leg(R, _, A, B), dist(A, B, D).
+best_cost(C) :- cost(_, C).
+orders(1) :- order(_).
+% (a tour and its reverse cost the same: the first of the best in the standard order)
+best(R) :- best_cost(C), aggregate_all(set(Q), cost(Q, C), [R|_]).
+best_leg(I, A, B) :- best(R), leg(R, I, A, B).
+visit(N, K) :- best_leg(I, _, N), site(N), K is I + 1.
+% each leg drawn along one shortest path: from A, always to the lowest-numbered neighbour that
+% is one road closer to B (stage-indexed: a step a round)
+to(N, B, D) :- best_leg(_, _, B), dist(N, B, D), N \== B.
+to(B, B, 0) :- best_leg(_, _, B).
+walk(0, I, A) :- best_leg(I, A, _).
+:- table next(_, _, min).
+next(T, I, V) :- walk(T, I, U), best_leg(I, _, B), U \== B, to(U, B, DU), road(U, V, W), to(V, B, DV), DU =:= W + DV.
+walk(T1, I, V) :- next(T, I, V), T1 is T + 1.
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: roads and the tour lines, the distances a sparse dither)
+title("Route").
+subtitle("The cheapest round trip through a few sites: route.lp's (min, +) distances, every visiting order tried, as route.pl does in Prolog.").
+status(T) :- side(S), count_sites(K), K > 0, best_cost(C), orders(O), count_dist(P),
+    atomics_to_string([S, "×", S, " crossroads · ", P, " distances · ", K, " sites: the best of ", O,
+                       " orders costs ", C], T).   % (what a click does: the buttons' tips)
+status(T) :- side(S), count_sites(0), atomics_to_string([S, "×", S, " crossroads · click the map: a site to visit"], T).
+status(T) :- side(S), count_sites(K), K > 0, \+ current, atomics_to_string([S, "×", S, " crossroads · route.lp is finding the distances…"], T).
+region(map, 0, 0, S, S) :- side(S).
+xy(N, X, Y) :- side(S), Last is S * S - 1, between(0, Last, N), X is N mod S + 0.5, Y is N // S + 0.5.
+% roads: the short ones bright, the long ones dim (a line id a length: one style each; a tone a
+% third of the lengths, as PLATO stepped a line back by its intensity)
+line(map, r(W), X1, Y1, X2, Y2) :- road(A, B, W), A < B, xy(A, X1, Y1), xy(B, X2, Y2).
+style(r(W), tone, line) :- between(1, 3, W).
+style(r(W), tone, mid) :- between(4, 6, W).
+style(r(W), tone, dim) :- between(7, 9, W).
+style(r(W), width, V) :- between(1, 9, W), V is 1.5 - 0.1 * W.
+style(r(W), glow, false) :- between(1, 9, W).
+% the distances from the start: near more dots lit (a third of them at most: the roads stay legible)
+:- table far(max).
+far(D) :- start(S), dist(S, _, D).
+cells(map, field, X, Y, V) :- on(field), start(S), dist(S, N, D), far(F), side(K), X is N mod K, Y is N // K,
+    V is 0.2 * (1 - D / F) ** 2.   % (at most a fifth of the dots: the tour and the roads over it must read)
+cells(map, field, X, Y, 0.2) :- on(field), start(N), side(K), X is N mod K, Y is N // K.
+ramp(field, glow).
+% the tour, leg by leg, an arrow at each leg's end
+polyline(map, leg(I), T, X, Y) :- walk(T, I, N), xy(N, X, Y).
+arrow(leg(I)) :- best_leg(I, _, _).
+style(leg(I), tone, hot) :- best_leg(I, _, _).
+style(leg(I), width, 1.6) :- best_leg(I, _, _).
+% the start and the sites: their order in the tour
+node(map, start, X, Y) :- start(N), xy(N, X, Y).
+% (no words on the map - they would lie over the roads: the start is the depot, and each site's
+% flag carries its place in the tour, a digit in the cloth)
+glyph(start, depot).  size(start, 1.5).
+node(map, s(N), X, Y) :- site(N), xy(N, X, Y).
+glyph(s(N), G) :- visit(N, I), atom_concat(site, I, G).
+glyph(s(N), site0) :- site(N), \+ visit(N, _).
+size(s(N), 1.5) :- site(N).
+% (a dark plate under each picture, as a PLATO character's cell is cleared: roads and dots stop at its edge)
+pic(start, N) :- start(N).
+pic(s(N), N) :- site(N).
+node(map, plate(P), X, Y) :- pic(P, N), xy(N, X, Y).
+shape(plate(P), square) :- pic(P, _).
+color(plate(P), bg) :- pic(P, _).
+size(plate(P), 3.4) :- pic(P, _).
+style(plate(P), z, -1) :- pic(P, _).
+point_size(map, P) :- side(S), P is 0.07 * S.
+
+% ================================================================ the legs
+panel(trip, "The best tour", 2).
+span(trip, 0, 1, note, "click the map to add sites (up to 6): every order of them is tried") :- count_sites(0).
+leg_text(I, T) :- best_leg(I, A, B), name_of(A, NA), name_of(B, NB), atomics_to_string([NA, " → ", NB], T).
+name_of(N, "start") :- start(N).
+name_of(N, T) :- visit(N, I), atomics_to_string(["site ", I], T).
+span(trip, I, 1, plain, T) :- leg_text(I, T).
+span(trip, I, 2, key, D) :- best_leg(I, A, B), dist(A, B, D).
+span(trip, 90, 1, strong, T) :- best_cost(C), atomics_to_string(["total ", C], T).
+span(trip, 91, 1, note, T) :- orders(O), atomics_to_string([O, " orders tried; a tour and its reverse cost the same"], T).
+
+% the start's and the sites' pictures (16 x 16 dots: two of PLATO's 8 x 16 characters each)
+% @dots begin (made by route_dots.py: python -m pdl.dots write route_dots.py route.view)
+dots(depot, 0, "................"). dots(depot, 1, ".......##......."). dots(depot, 2, "......####......"). dots(depot, 3, ".....######....."). dots(depot, 4, "....########...."). dots(depot, 5, "...##########..."). dots(depot, 6, "..############.."). dots(depot, 7, ".##############."). dots(depot, 8, "..#..........#.."). dots(depot, 9, "..#.###..###.#.."). dots(depot, 10, "..#.#.#..#.#.#.."). dots(depot, 11, "..#.###..###.#.."). dots(depot, 12, "..#....##....#.."). dots(depot, 13, "..#...#..#...#.."). dots(depot, 14, "..#...#..#...#.."). dots(depot, 15, "..############..").
+dots(site0, 0, "................"). dots(site0, 1, "..#############."). dots(site0, 2, "..#...........#."). dots(site0, 3, "..#...........#."). dots(site0, 4, "..#...........#."). dots(site0, 5, "..#...........#."). dots(site0, 6, "..#...........#."). dots(site0, 7, "..#...........#."). dots(site0, 8, "..#...........#."). dots(site0, 9, "..#############."). dots(site0, 10, "..#............."). dots(site0, 11, "..#............."). dots(site0, 12, "..#............."). dots(site0, 13, "..#............."). dots(site0, 14, ".###............"). dots(site0, 15, "#####...........").
+dots(site1, 0, "................"). dots(site1, 1, "..#############."). dots(site1, 2, "..#...........#."). dots(site1, 3, "..#.....#.....#."). dots(site1, 4, "..#....##.....#."). dots(site1, 5, "..#.....#.....#."). dots(site1, 6, "..#.....#.....#."). dots(site1, 7, "..#....###....#."). dots(site1, 8, "..#...........#."). dots(site1, 9, "..#############."). dots(site1, 10, "..#............."). dots(site1, 11, "..#............."). dots(site1, 12, "..#............."). dots(site1, 13, "..#............."). dots(site1, 14, ".###............"). dots(site1, 15, "#####...........").
+dots(site2, 0, "................"). dots(site2, 1, "..#############."). dots(site2, 2, "..#...........#."). dots(site2, 3, "..#....##.....#."). dots(site2, 4, "..#......#....#."). dots(site2, 5, "..#.....#.....#."). dots(site2, 6, "..#....#......#."). dots(site2, 7, "..#....###....#."). dots(site2, 8, "..#...........#."). dots(site2, 9, "..#############."). dots(site2, 10, "..#............."). dots(site2, 11, "..#............."). dots(site2, 12, "..#............."). dots(site2, 13, "..#............."). dots(site2, 14, ".###............"). dots(site2, 15, "#####...........").
+dots(site3, 0, "................"). dots(site3, 1, "..#############."). dots(site3, 2, "..#...........#."). dots(site3, 3, "..#....##.....#."). dots(site3, 4, "..#......#....#."). dots(site3, 5, "..#.....#.....#."). dots(site3, 6, "..#......#....#."). dots(site3, 7, "..#....##.....#."). dots(site3, 8, "..#...........#."). dots(site3, 9, "..#############."). dots(site3, 10, "..#............."). dots(site3, 11, "..#............."). dots(site3, 12, "..#............."). dots(site3, 13, "..#............."). dots(site3, 14, ".###............"). dots(site3, 15, "#####...........").
+dots(site4, 0, "................"). dots(site4, 1, "..#############."). dots(site4, 2, "..#...........#."). dots(site4, 3, "..#....#.#....#."). dots(site4, 4, "..#....#.#....#."). dots(site4, 5, "..#....###....#."). dots(site4, 6, "..#......#....#."). dots(site4, 7, "..#......#....#."). dots(site4, 8, "..#...........#."). dots(site4, 9, "..#############."). dots(site4, 10, "..#............."). dots(site4, 11, "..#............."). dots(site4, 12, "..#............."). dots(site4, 13, "..#............."). dots(site4, 14, ".###............"). dots(site4, 15, "#####...........").
+dots(site5, 0, "................"). dots(site5, 1, "..#############."). dots(site5, 2, "..#...........#."). dots(site5, 3, "..#....###....#."). dots(site5, 4, "..#....#......#."). dots(site5, 5, "..#....##.....#."). dots(site5, 6, "..#......#....#."). dots(site5, 7, "..#....##.....#."). dots(site5, 8, "..#...........#."). dots(site5, 9, "..#############."). dots(site5, 10, "..#............."). dots(site5, 11, "..#............."). dots(site5, 12, "..#............."). dots(site5, 13, "..#............."). dots(site5, 14, ".###............"). dots(site5, 15, "#####...........").
+dots(site6, 0, "................"). dots(site6, 1, "..#############."). dots(site6, 2, "..#...........#."). dots(site6, 3, "..#.....##....#."). dots(site6, 4, "..#....#......#."). dots(site6, 5, "..#....###....#."). dots(site6, 6, "..#....#.#....#."). dots(site6, 7, "..#....###....#."). dots(site6, 8, "..#...........#."). dots(site6, 9, "..#############."). dots(site6, 10, "..#............."). dots(site6, 11, "..#............."). dots(site6, 12, "..#............."). dots(site6, 13, "..#............."). dots(site6, 14, ".###............"). dots(site6, 15, "#####...........").
+% @dots end

@@ -1,0 +1,178 @@
+% monsters/warden.view - the Ember's Warden as a figure (pdl/views/figure.view; figures.view uses it).
+% Grid 64, y down, facing you a little turned; l and r as you look at it. Set to guard the ember, and
+% it has not slept: an ancient armoured guardian, a horned great helm, heavy pauldrons, a halberd.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the halberd (in every pose)
+% The halberd is drawn by rule from where it is held: warden_axe(Fig, Pre, BX, BY, UX, UY, L, S) - its
+% butt at BX, BY, the shaft L units along the unit direction UX, UY, the blade to its side S (1: to
+% the left of the shaft's way, -1: to the right); its parts' ids begin with Pre. Each piece is given in
+% the halberd's own frame: A along the shaft from its head end, B out to the blade's side.
+axe_piece(axe_shaft, 10, fill). axe_piece(axe_collar, 20, fill). axe_piece(axe_spear, 30, fill).
+axe_piece(axe_blade, 40, fill). axe_piece(axe_spike, 50, fill). axe_piece(axe_edge, 60, cut).
+axe_piece(axe_eye, 70, cut).
+% the spear point; the crescent blade, its edge cut along it and an eye cut through it; the back spike
+axe_pt(axe_spear, 0, -1, 1). axe_pt(axe_spear, 1, 7, 0). axe_pt(axe_spear, 2, -1, -1).
+axe_pt(axe_blade, 0, -3, 0.8). axe_pt(axe_blade, 1, -0.5, 4.5). axe_pt(axe_blade, 2, -2.5, 8.5). axe_pt(axe_blade, 3, -7.5, 10).
+axe_pt(axe_blade, 4, -12.5, 9). axe_pt(axe_blade, 5, -16, 6). axe_pt(axe_blade, 6, -13, 0.8).
+axe_pt(axe_edge, 0, -1.6, 4.6). axe_pt(axe_edge, 1, -3.4, 7.6). axe_pt(axe_edge, 2, -7.5, 8.6). axe_pt(axe_edge, 3, -12, 7.8). axe_pt(axe_edge, 4, -14.2, 5.8).
+axe_pt(axe_spike, 0, -5.5, -0.8). axe_pt(axe_spike, 1, -8, -5.5). axe_pt(axe_spike, 2, -9.5, -0.8).
+axe_round(axe_blade, 1).
+axe_id(F, P, I0, Id) :- warden_axe(F, P, _, _, _, _, _, _), axe_piece(I0, _, _), atom_concat(P, I0, Id).
+fig_part(F, Id, O, Op) :- axe_piece(I0, O0, Op), axe_id(F, _, I0, Id), O is O0 + 600.
+fig_limb(F, Id, BX, BY, HX, HY, 1, 1, 0) :- warden_axe(F, _, BX, BY, UX, UY, L, _), axe_id(F, _, axe_shaft, Id),
+    HX is BX + L * UX, HY is BY + L * UY.
+fig_oval(F, Id, X, Y, 1.7, 1.7) :- warden_axe(F, _, BX, BY, UX, UY, L, _), axe_id(F, _, axe_collar, Id),
+    X is BX + (L - 16.5) * UX, Y is BY + (L - 16.5) * UY.
+fig_oval(F, Id, X, Y, 1.1, 1.1) :- warden_axe(F, _, BX, BY, UX, UY, L, S), axe_id(F, _, axe_eye, Id),
+    X is BX + (L - 7.5) * UX + S * 5 * UY, Y is BY + (L - 7.5) * UY - S * 5 * UX.
+fig_pt(F, Id, J, X, Y) :- warden_axe(F, _, BX, BY, UX, UY, L, S), axe_pt(I0, J, A, B), axe_id(F, _, I0, Id),
+    X is BX + (L + A) * UX + S * B * UY, Y is BY + (L + A) * UY - S * B * UX.
+fig_round(F, Id, K) :- axe_round(I0, K), axe_id(F, _, I0, Id).
+fig_line(F, Id, 0.5) :- axe_id(F, _, axe_edge, Id).
+
+% ---------------------------------------------------------------- the warden
+% at rest: planted wide, the halberd upright at its side, its butt on the floor
+fig_grid(warden, 64).
+warden_axe(warden, '', 13.5, 61.5, -0.0647, -0.9979, 53, 1).
+% the legs, wide: thigh plates, greaves, a knee cop riveted at each knee, the heavy sabatons
+fig_part(warden, thigh_l, 10, fill). fig_limb(warden, thigh_l, 26.5, 42, 23, 50.5, 5.4, 4.5, 0.4).
+fig_part(warden, greave_l, 20, join). fig_limb(warden, greave_l, 23, 50.5, 21.5, 58, 4.5, 3.6, 0.5).
+fig_part(warden, knee_l, 30, cut). fig_line(warden, knee_l, 0.55).
+    fig_pt(warden, knee_l, 0, 19, 49.6). fig_pt(warden, knee_l, 1, 22.6, 52.4). fig_pt(warden, knee_l, 2, 26.6, 50).
+fig_part(warden, knee_l_rivet, 40, cut). fig_oval(warden, knee_l_rivet, 22.8, 49.4, 0.8, 0.8).
+fig_part(warden, greave_l_line, 50, cut). fig_line(warden, greave_l_line, 0.5). fig_pt(warden, greave_l_line, 0, 22.4, 54.5). fig_pt(warden, greave_l_line, 1, 21.8, 57.5).
+fig_part(warden, thigh_r, 60, fill). fig_limb(warden, thigh_r, 37.5, 42, 41, 50.5, 5.4, 4.5, 0.4).
+fig_part(warden, greave_r, 70, join). fig_limb(warden, greave_r, 41, 50.5, 42.5, 58, 4.5, 3.6, 0.5).
+fig_part(warden, knee_r, 80, cut). fig_line(warden, knee_r, 0.55).
+    fig_pt(warden, knee_r, 0, 37.4, 50). fig_pt(warden, knee_r, 1, 41.4, 52.4). fig_pt(warden, knee_r, 2, 45, 49.6).
+fig_part(warden, knee_r_rivet, 90, cut). fig_oval(warden, knee_r_rivet, 41.2, 49.4, 0.8, 0.8).
+fig_part(warden, greave_r_line, 100, cut). fig_line(warden, greave_r_line, 0.5). fig_pt(warden, greave_r_line, 0, 41.6, 54.5). fig_pt(warden, greave_r_line, 1, 42.2, 57.5).
+fig_part(warden, sabaton_l, 110, fill). fig_round(warden, sabaton_l, 1).
+    fig_pt(warden, sabaton_l, 0, 17.5, 58.5). fig_pt(warden, sabaton_l, 1, 25.5, 58.5). fig_pt(warden, sabaton_l, 2, 26.5, 63).
+    fig_pt(warden, sabaton_l, 3, 14, 63). fig_pt(warden, sabaton_l, 4, 15, 60.5).
+fig_part(warden, sabaton_r, 120, fill). fig_round(warden, sabaton_r, 1).
+    fig_pt(warden, sabaton_r, 0, 38.5, 58.5). fig_pt(warden, sabaton_r, 1, 46.5, 58.5). fig_pt(warden, sabaton_r, 2, 49, 60.5).
+    fig_pt(warden, sabaton_r, 3, 50, 63). fig_pt(warden, sabaton_r, 4, 37.5, 63).
+fig_part(warden, sabaton_l_plate, 130, cut). fig_line(warden, sabaton_l_plate, 0.5). fig_pt(warden, sabaton_l_plate, 0, 16, 60.8). fig_pt(warden, sabaton_l_plate, 1, 25.8, 60.8).
+fig_part(warden, sabaton_r_plate, 140, cut). fig_line(warden, sabaton_r_plate, 0.5). fig_pt(warden, sabaton_r_plate, 0, 38.2, 60.8). fig_pt(warden, sabaton_r_plate, 1, 48, 60.8).
+% the skirt: a panel of mail down the middle, a plate tasset either side of it
+fig_part(warden, mail, 150, fill). fig_round(warden, mail, 1).
+    fig_pt(warden, mail, 0, 28.5, 39). fig_pt(warden, mail, 1, 35.5, 39). fig_pt(warden, mail, 2, 35.5, 49.5). fig_pt(warden, mail, 3, 32, 52.5).
+    fig_pt(warden, mail, 4, 28.5, 49.5).
+warden_ring(Id, X, Y) :- warden_mail_row(R, Y), warden_mail_col(C), X is 29.6 + C * 1.75 + 0.875 * (R mod 2),
+    X < 34.8, Id is 200 + R * 10 + C.
+warden_mail_row(0, 41). warden_mail_row(1, 43.2). warden_mail_row(2, 45.4). 
+warden_mail_col(0). warden_mail_col(1). warden_mail_col(2). warden_mail_col(3).
+fig_part(warden, Id, 155, cut) :- warden_ring(Id, _, _).
+fig_oval(warden, Id, X, Y, 0.42, 0.42) :- warden_ring(Id, _, _), warden_ring(Id, X, Y).
+fig_part(warden, tasset_l, 160, fill). fig_round(warden, tasset_l, 1).
+    fig_pt(warden, tasset_l, 0, 21.5, 39). fig_pt(warden, tasset_l, 1, 27.5, 39). fig_pt(warden, tasset_l, 2, 27, 47.5). fig_pt(warden, tasset_l, 3, 20, 45.5).
+fig_part(warden, tasset_r, 170, fill). fig_round(warden, tasset_r, 1).
+    fig_pt(warden, tasset_r, 0, 36.5, 39). fig_pt(warden, tasset_r, 1, 42.5, 39). fig_pt(warden, tasset_r, 2, 44, 45.5). fig_pt(warden, tasset_r, 3, 37, 47.5).
+fig_part(warden, tasset_l_lame, 180, cut). fig_line(warden, tasset_l_lame, 0.5). fig_pt(warden, tasset_l_lame, 0, 21, 42.6). fig_pt(warden, tasset_l_lame, 1, 27.5, 43.4).
+fig_part(warden, tasset_r_lame, 190, cut). fig_line(warden, tasset_r_lame, 0.5). fig_pt(warden, tasset_r_lame, 0, 36.5, 43.4). fig_pt(warden, tasset_r_lame, 1, 43, 42.6).
+% the breastplate: broad, a ridge at its neck, the plates of the chest and belly; the belt and its buckle
+fig_part(warden, breastplate, 300, fill). fig_round(warden, breastplate, 3).
+    fig_pt(warden, breastplate, 0, 21.5, 16). fig_pt(warden, breastplate, 1, 42.5, 16). fig_pt(warden, breastplate, 2, 44.5, 22.5).
+    fig_pt(warden, breastplate, 3, 41.5, 30). fig_pt(warden, breastplate, 4, 40.5, 35). fig_pt(warden, breastplate, 5, 23.5, 35).
+    fig_pt(warden, breastplate, 6, 22.5, 30). fig_pt(warden, breastplate, 7, 19.5, 22.5).
+fig_part(warden, ridge, 310, cut). fig_line(warden, ridge, 0.45). fig_pt(warden, ridge, 0, 32, 17.5). fig_pt(warden, ridge, 1, 32, 20).
+fig_part(warden, chest_plate, 320, cut). fig_line(warden, chest_plate, 0.55).
+    fig_pt(warden, chest_plate, 0, 23.5, 21.5). fig_pt(warden, chest_plate, 1, 32, 27.5). fig_pt(warden, chest_plate, 2, 40.5, 21.5).
+fig_part(warden, belly_plate_1, 330, cut). fig_line(warden, belly_plate_1, 0.5).
+    fig_pt(warden, belly_plate_1, 0, 23.5, 29.5). fig_pt(warden, belly_plate_1, 1, 32, 30.8). fig_pt(warden, belly_plate_1, 2, 40.5, 29.5).
+fig_part(warden, belt, 350, fill). fig_round(warden, belt, 1).
+    fig_pt(warden, belt, 0, 23, 35.8). fig_pt(warden, belt, 1, 41, 35.8). fig_pt(warden, belt, 2, 41, 38.4). fig_pt(warden, belt, 3, 23, 38.4).
+fig_part(warden, buckle_rim, 360, cut). fig_round(warden, buckle_rim, 1).
+    fig_pt(warden, buckle_rim, 0, 30, 35.6). fig_pt(warden, buckle_rim, 1, 34, 35.6). fig_pt(warden, buckle_rim, 2, 34, 38.6). fig_pt(warden, buckle_rim, 3, 30, 38.6).
+fig_part(warden, buckle, 370, join). fig_oval(warden, buckle, 32, 37.1, 1, 0.6).
+fig_part(warden, belt_stud_l, 380, cut). fig_oval(warden, belt_stud_l, 26, 37.1, 0.5, 0.5).
+fig_part(warden, belt_stud_r, 390, cut). fig_oval(warden, belt_stud_r, 38, 37.1, 0.5, 0.5).
+% the arms: the l one holding the halberd, the r one down, its fist clenched; elbow cops, gauntlets
+fig_part(warden, arm_l, 400, fill). fig_limb(warden, arm_l, 19, 23, 16.5, 29.5, 4.2, 3.6, 0.5).
+fig_part(warden, fore_l, 410, join). fig_limb(warden, fore_l, 16.5, 29.5, 12.8, 32.5, 3.5, 3.1, 0).
+fig_part(warden, elbow_l, 420, cut). fig_line(warden, elbow_l, 0.5). fig_pt(warden, elbow_l, 0, 13.6, 28). fig_pt(warden, elbow_l, 1, 17, 31.4).
+fig_part(warden, fist_l, 430, fill). fig_oval(warden, fist_l, 11.8, 33.2, 3, 2.8).
+fig_part(warden, fingers_l, 440, cut). fig_line(warden, fingers_l, 0.5). fig_pt(warden, fingers_l, 0, 10.2, 31.8). fig_pt(warden, fingers_l, 1, 10.6, 34.8).
+fig_part(warden, arm_r, 450, fill). fig_limb(warden, arm_r, 45, 23, 48, 31, 4.4, 3.8, 0.5).
+fig_part(warden, fore_r, 460, join). fig_limb(warden, fore_r, 48, 31, 48, 39.5, 3.8, 3.3, 0.4).
+fig_part(warden, elbow_r, 470, cut). fig_line(warden, elbow_r, 0.5). fig_pt(warden, elbow_r, 0, 44.6, 31.2). fig_pt(warden, elbow_r, 1, 51.4, 30.6).
+fig_part(warden, fist_r, 480, fill). fig_oval(warden, fist_r, 48, 42.8, 3.3, 3.1).
+fig_part(warden, fingers_r, 490, cut). fig_line(warden, fingers_r, 0.5). fig_pt(warden, fingers_r, 0, 46, 42.4). fig_pt(warden, fingers_r, 1, 50, 42.4).
+fig_part(warden, vambrace_r, 500, cut). fig_line(warden, vambrace_r, 0.5). fig_pt(warden, vambrace_r, 0, 45, 35.5). fig_pt(warden, vambrace_r, 1, 51, 35.5).
+% the pauldrons: great layered plates, raised at the neck, riveted
+fig_part(warden, pauldron_l, 510, fill). fig_round(warden, pauldron_l, 2).
+    fig_pt(warden, pauldron_l, 0, 12.5, 23). fig_pt(warden, pauldron_l, 1, 13, 17.5). fig_pt(warden, pauldron_l, 2, 17, 14). fig_pt(warden, pauldron_l, 3, 24.5, 12).
+    fig_pt(warden, pauldron_l, 4, 26.5, 17.5). fig_pt(warden, pauldron_l, 5, 24, 23). fig_pt(warden, pauldron_l, 6, 17.5, 25.5).
+fig_part(warden, pauldron_r, 520, fill). fig_round(warden, pauldron_r, 2).
+    fig_pt(warden, pauldron_r, 0, 51.5, 23). fig_pt(warden, pauldron_r, 1, 51, 17.5). fig_pt(warden, pauldron_r, 2, 47, 14). fig_pt(warden, pauldron_r, 3, 39.5, 12).
+    fig_pt(warden, pauldron_r, 4, 37.5, 17.5). fig_pt(warden, pauldron_r, 5, 40, 23). fig_pt(warden, pauldron_r, 6, 46.5, 25.5).
+fig_part(warden, pauldron_l_lame, 530, cut). fig_line(warden, pauldron_l_lame, 0.55).
+    fig_pt(warden, pauldron_l_lame, 0, 13.6, 22). fig_pt(warden, pauldron_l_lame, 1, 18.5, 23.2). fig_pt(warden, pauldron_l_lame, 2, 23.8, 21.2).
+fig_part(warden, pauldron_r_lame, 540, cut). fig_line(warden, pauldron_r_lame, 0.55).
+    fig_pt(warden, pauldron_r_lame, 0, 50.4, 22). fig_pt(warden, pauldron_r_lame, 1, 45.5, 23.2). fig_pt(warden, pauldron_r_lame, 2, 40.2, 21.2).
+fig_part(warden, pauldron_l_rivet, 550, cut). fig_oval(warden, pauldron_l_rivet, 19.5, 17, 0.65, 0.65).
+fig_part(warden, pauldron_r_rivet, 560, cut). fig_oval(warden, pauldron_r_rivet, 44.5, 17, 0.65, 0.65).
+% the helm: a great helm, its crest ridge, the visor's slit and the breathing slit down from it
+fig_part(warden, helm, 570, fill). fig_round(warden, helm, 3).
+    fig_pt(warden, helm, 0, 27, 7). fig_pt(warden, helm, 1, 28.5, 3.5). fig_pt(warden, helm, 2, 32, 2.2). fig_pt(warden, helm, 3, 35.5, 3.5).
+    fig_pt(warden, helm, 4, 37, 7). fig_pt(warden, helm, 5, 37.5, 12.5). fig_pt(warden, helm, 6, 36, 16). fig_pt(warden, helm, 7, 28, 16).
+    fig_pt(warden, helm, 8, 26.5, 12.5).
+fig_part(warden, helm_crest, 580, cut). fig_line(warden, helm_crest, 0.5). fig_pt(warden, helm_crest, 0, 32, 2.8). fig_pt(warden, helm_crest, 1, 32, 7.4).
+fig_part(warden, visor, 590, cut). fig_line(warden, visor, 1). fig_pt(warden, visor, 0, 27.6, 9). fig_pt(warden, visor, 1, 31.2, 9.8). fig_pt(warden, visor, 2, 32.8, 9.8). fig_pt(warden, visor, 3, 36.4, 9).
+fig_part(warden, visor_slit, 595, cut). fig_line(warden, visor_slit, 0.55). fig_pt(warden, visor_slit, 0, 32, 11). fig_pt(warden, visor_slit, 1, 32, 15).
+% the horns: swept up from the helm's sides, behind it
+fig_part(warden, horn_l, 700, behind). fig_bend(warden, horn_l, 27.5, 7.5, 22, 7, 23.5, 0.6, 1.7, 0.3).
+fig_part(warden, horn_r, 710, behind). fig_bend(warden, horn_r, 36.5, 7.5, 42, 7, 40.5, 0.6, 1.7, 0.3).
+
+% ---------------------------------------------------------------- its poses
+% the arms, which every pose puts elsewhere (and the halberd, drawn anew by warden_axe)
+warden_arm(arm_l). warden_arm(fore_l). warden_arm(elbow_l). warden_arm(fist_l). warden_arm(fingers_l).
+warden_arm(arm_r). warden_arm(fore_r). warden_arm(elbow_r). warden_arm(fist_r). warden_arm(fingers_r). warden_arm(vambrace_r).
+warden_pose_drop(I) :- warden_arm(I).
+warden_pose_drop(I) :- axe_piece(I, _, _).
+
+% the wind-up: sunk on its knees, the halberd swung up across it in both fists, the blade high over
+% its r shoulder
+fig_moved(warden_coil, warden, 0, 4, 1, 0.935).
+fig_drop(warden_coil, I) :- warden_pose_drop(I).
+warden_axe(warden_coil, p_, 16, 47, 0.7071, -0.7071, 52, 1).
+fig_part(warden_coil, p_arm_l, 400, fill). fig_limb(warden_coil, p_arm_l, 19.5, 25.5, 18.5, 32, 3.6, 3.1, 0.3).
+fig_part(warden_coil, p_fore_l, 410, fill). fig_limb(warden_coil, p_fore_l, 18.5, 32, 23.5, 37, 3.1, 2.8, 0).
+fig_part(warden_coil, p_elbow_l, 420, fill). fig_oval(warden_coil, p_elbow_l, 18.6, 32, 2.7, 2.6).
+fig_part(warden_coil, p_arm_r, 450, fill). fig_limb(warden_coil, p_arm_r, 44.5, 25, 50, 24, 3.8, 3.2, 0.3).
+fig_part(warden_coil, p_fore_r, 460, fill). fig_limb(warden_coil, p_fore_r, 50, 24, 45, 18.5, 3.2, 2.9, 0.3).
+fig_part(warden_coil, p_elbow_r, 470, fill). fig_oval(warden_coil, p_elbow_r, 50.2, 24.2, 2.8, 2.6).
+fig_part(warden_coil, p_fist_l, 800, fill). fig_oval(warden_coil, p_fist_l, 25.2, 37.8, 3, 2.8).
+fig_part(warden_coil, p_fist_r, 810, fill). fig_oval(warden_coil, p_fist_r, 43, 21, 3.1, 3).
+
+% the blow: lunging low, the halberd swept down to the floor on its l, both fists on the shaft; the
+% swoosh of the blade's path down its l side
+fig_moved(warden_strike, warden, 0, 3, 1, 0.95).
+fig_drop(warden_strike, I) :- warden_pose_drop(I).
+warden_axe(warden_strike, p_, 50, 29, -0.8607, 0.5091, 48, -1).
+fig_part(warden_strike, p_arm_l, 400, fill). fig_limb(warden_strike, p_arm_l, 19.5, 25, 23.5, 33, 3.6, 3.1, 0.3).
+fig_part(warden_strike, p_fore_l, 410, fill). fig_limb(warden_strike, p_fore_l, 23.5, 33, 33.5, 36.5, 3.1, 2.8, 0).
+fig_part(warden_strike, p_elbow_l, 420, fill). fig_oval(warden_strike, p_elbow_l, 23.5, 33, 2.7, 2.6).
+fig_part(warden_strike, p_arm_r, 450, fill). fig_limb(warden_strike, p_arm_r, 45, 25, 48.5, 31.5, 3.8, 3.2, 0.3).
+fig_part(warden_strike, p_fore_r, 460, fill). fig_limb(warden_strike, p_fore_r, 48.5, 31.5, 44, 32, 3.2, 2.9, 0.3).
+fig_part(warden_strike, p_fist_l, 800, fill). fig_oval(warden_strike, p_fist_l, 36, 37.3, 3, 2.8).
+fig_part(warden_strike, p_fist_r, 810, fill). fig_oval(warden_strike, p_fist_r, 43, 33.2, 3.1, 3).
+fig_part(warden_strike, p_swoosh, 900, fill). fig_bend(warden_strike, p_swoosh, 15, 3, 1, 12, 1.5, 34, 0.4, 1.5).
+fig_part(warden_strike, p_speed_1, 910, fill). fig_line(warden_strike, p_speed_1, 0.7). fig_pt(warden_strike, p_speed_1, 0, 6.5, 16). fig_pt(warden_strike, p_speed_1, 1, 5, 27).
+fig_part(warden_strike, p_speed_2, 920, fill). fig_line(warden_strike, p_speed_2, 0.7). fig_pt(warden_strike, p_speed_2, 0, 10, 21). fig_pt(warden_strike, p_speed_2, 1, 9, 29).
+
+% the step: the body sunk, the r foot lifted and brought forward, the l one planted
+fig_moved(warden_step, warden, 0, 1.8, 1, 0.97).
+fig_drop(warden_step, thigh_r). fig_drop(warden_step, greave_r). fig_drop(warden_step, knee_r). fig_drop(warden_step, knee_r_rivet).
+fig_drop(warden_step, greave_r_line). fig_drop(warden_step, sabaton_r). fig_drop(warden_step, sabaton_r_plate).
+fig_part(warden_step, p_thigh_r, 60, fill). fig_limb(warden_step, p_thigh_r, 37.5, 42.5, 44, 46.5, 5.4, 4.5, 0.4).
+fig_part(warden_step, p_greave_r, 70, join). fig_limb(warden_step, p_greave_r, 44, 46.5, 45.5, 53, 4.5, 3.6, 0.5).
+fig_part(warden_step, p_knee_r, 80, cut). fig_line(warden_step, p_knee_r, 0.55).
+    fig_pt(warden_step, p_knee_r, 0, 41, 47). fig_pt(warden_step, p_knee_r, 1, 44.2, 49.2). fig_pt(warden_step, p_knee_r, 2, 48.2, 46.4).
+fig_part(warden_step, p_knee_r_rivet, 90, cut). fig_oval(warden_step, p_knee_r_rivet, 44.6, 46.2, 0.8, 0.8).
+fig_part(warden_step, p_sabaton_r, 120, fill). fig_round(warden_step, p_sabaton_r, 1).
+    fig_pt(warden_step, p_sabaton_r, 0, 41.5, 53.5). fig_pt(warden_step, p_sabaton_r, 1, 49.5, 53.5). fig_pt(warden_step, p_sabaton_r, 2, 52, 55.5).
+    fig_pt(warden_step, p_sabaton_r, 3, 53, 58). fig_pt(warden_step, p_sabaton_r, 4, 40.5, 58).
+fig_part(warden_step, p_sabaton_r_plate, 140, cut). fig_line(warden_step, p_sabaton_r_plate, 0.5). fig_pt(warden_step, p_sabaton_r_plate, 0, 41.2, 55.8). fig_pt(warden_step, p_sabaton_r_plate, 1, 51, 55.8).

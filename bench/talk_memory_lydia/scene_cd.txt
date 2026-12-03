@@ -1,0 +1,63 @@
+lf_met_need_help fight wait
+lf_met_win_without ally part
+lf_thx_help ally part
+lf_thx_saved_me ally part
+lf_thx_you_welcome ally part
+lf_thx_owe_me ally
+lf_thx_i_saved_you ally part
+lf_thx_sorry_late ally part
+lf_thx_why_help ally
+lf_praise_how_did_i_do ally part
+lf_team_good ally
+lf_cover_me ally
+lf_now_watch_out fight ally
+lf_now_behind_you fight ally
+lf_now_bleeding fight ally
+lf_now_how_many_left fight ally
+lf_now_is_it_dead fight ally
+lf_now_where_to ally
+lf_now_help ally
+lf_now_theyre_coming ally
+lf_now_kill_it fight ally
+lf_now_cant_hold fight ally
+lf_fu_hurt_help fight ally
+lf_why_they_chase_you ally
+lf_why_no_stairs ally
+lf_hold_them ally
+lf_ready_descend ally
+lf_ally_team ally
+lf_ally_come_with ally
+lf_ally_trust ally
+lf_ally_lead ally
+lf_ally_how_close ally
+lf_ally_stairs_what ally
+lf_ally_why_not_deeper ally part
+lf_after_we_did_it ally
+lf_after_good_fight ally
+lf_after_lesson ally
+lf_need_anything ally
+lf_lvl_which_now wait fight alone ally
+lf_lvl_next wait fight alone ally
+lf_mon_what_here wait fight alone ally
+lt_chaos_where_are_we wait fight alone ally
+lt_rep_say_again ally
+lt_rep_non_native ally
+lt_rep_fight_said ally part
+lt_soc_who_talking ally part
+lt_soc_how_day ally part
+lt_soc_comfort_lonely ally
+lt_soc_comfort_hurt fight ally
+lt_soc_thanks_help ally part
+lt_soc_sorry_late ally part
+lt_soc_hate_you ally
+lt_soc_what_like_about ally part
+lt_soc_proud ally part
+lt_pl_q_like_me ally part
+lt_pl_q_think_of_me ally part
+lt_pl_q_trust_me ally
+lt_pl_q_need_me ally
+lt_pl_q_good_fighter ally part
+lt_pl_friends ally part
+lt_pl_friends_high ally part
+lt_pl_together ally
+lt_meta_chosen_words ally part

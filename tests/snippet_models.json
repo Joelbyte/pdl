@@ -1,0 +1,129 @@
+{
+ "aggregates": [
+  "ecc(a,6)",
+  "ecc(b,4)",
+  "ecc(c,1)",
+  "hub(a)",
+  "hub(b)",
+  "max_load(12)",
+  "outdeg(a,2)",
+  "outdeg(b,2)",
+  "outdeg(c,1)",
+  "radius(1)",
+  "sp(a,b,2)",
+  "sp(a,c,5)",
+  "sp(a,d,6)",
+  "sp(b,c,3)",
+  "sp(b,d,4)",
+  "sp(c,d,1)"
+ ],
+ "colouring": [
+  "colourable",
+  "colourings(18)"
+ ],
+ "count": [
+  "paths(1,2,1)",
+  "paths(1,3,2)",
+  "paths(1,4,3)",
+  "paths(1,5,5)",
+  "paths(2,3,1)",
+  "paths(2,4,2)",
+  "paths(2,5,3)",
+  "paths(3,4,1)",
+  "paths(3,5,2)",
+  "paths(4,5,1)"
+ ],
+ "markov": [
+  "prob(a,0.5)",
+  "prob(b,0.85)",
+  "prob(lose,0.51)",
+  "prob(start,1.0)",
+  "prob(win,0.49)"
+ ],
+ "octagon": [
+  "moved(;X1,X2|3<=X2<=9,1<=X1<=7,X1+X2=10)",
+  "small(;X1|1<=X1<=3)",
+  "split(;X1,X2|0<=X2<=10,0<=X1<=10,X1+X2=10)"
+ ],
+ "reach": [
+  "reach(a)",
+  "reach(b)",
+  "reach(c)",
+  "reach(d)",
+  "sink(d)",
+  "sink(f)",
+  "source(e)",
+  "unreachable(e)",
+  "unreachable(f)"
+ ],
+ "reliable": [
+  "best(a,b,0.8)",
+  "best(a,t,0.76)",
+  "best(b,t,0.95)",
+  "best(s,a,0.9)",
+  "best(s,b,0.72)",
+  "best(s,t,0.684)"
+ ],
+ "sets": [
+  "largest(3)",
+  "member(0,7)",
+  "member(1,14)",
+  "member(1,7)",
+  "member(2,14)",
+  "member(2,7)",
+  "member(3,14)"
+ ],
+ "shortest": [
+  "dist(a,a,7)",
+  "dist(a,b,3)",
+  "dist(a,c,1)",
+  "dist(a,d,4)",
+  "dist(b,a,4)",
+  "dist(b,b,7)",
+  "dist(b,c,5)",
+  "dist(b,d,1)",
+  "dist(c,a,6)",
+  "dist(c,b,2)",
+  "dist(c,c,7)",
+  "dist(c,d,3)",
+  "dist(d,a,3)",
+  "dist(d,b,6)",
+  "dist(d,c,4)",
+  "dist(d,d,7)"
+ ],
+ "tables": [
+  "fewest(0,0)",
+  "fewest(10,3)",
+  "fewest(3,1)",
+  "fewest(4,1)",
+  "fewest(6,2)",
+  "fewest(7,2)",
+  "fewest(8,2)",
+  "fewest(9,3)",
+  "opt(15)",
+  "subsets(0,1)",
+  "subsets(10,1)",
+  "subsets(2,1)",
+  "subsets(3,1)",
+  "subsets(4,1)",
+  "subsets(5,2)",
+  "subsets(6,1)",
+  "subsets(7,2)",
+  "subsets(8,1)",
+  "subsets(9,2)"
+ ],
+ "timed": [
+  "at(busy;X1,X2|1<=X2<=5,0<=X1-X2<=4)",
+  "at(done;X1,X2|X1-X2=0,X1>=3)",
+  "at(idle;X1,X2|0<=X1<=5,X2=0)",
+  "finished(;X1|X1>=3)"
+ ],
+ "widest": [
+  "wide(a,b,15)",
+  "wide(a,t,9)",
+  "wide(b,t,9)",
+  "wide(s,a,10)",
+  "wide(s,b,10)",
+  "wide(s,t,9)"
+ ]
+}

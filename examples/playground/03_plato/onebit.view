@@ -1,0 +1,43 @@
+% onebit.view - PLATO in one bit: theme(plato1). PLATO IV's plasma panel had no greys - a dot was
+% lit or it was not - and so here: a raster's value is ordered dither of the orange on black (as
+% many dots lit as the value says, the pattern fixed to the page, so neighbouring cells join), a
+% signed value dots above 0 and dashes below; the series s0..s6 are fill patterns in a bar and
+% dashes in a line; text and outlines stay the plain orange (view.js: oneBitPen). Without the
+% theme the same rules draw in colour.
+theme(plato1).
+title("One bit").
+subtitle("every dot lit or dark: a ramp as dither, a series as a pattern").
+region(board, 0, 0, 100, 74).
+
+col(X) :- between(2, 97, X).
+% a heat ramp, 0 to 1, left to right
+cells(board, heat, X, Y, V) :- col(X), between(5, 10, Y), V is (X - 2) / 95.0.
+ramp(heat, heat).
+text(board, t_heat, 2, 3, "heat  0 .. 1: dots lit in proportion (Bayer 8 x 8)").
+% a signed ramp, -1 to 1: dashes below 0, dots above
+cells(board, signed, X, Y, V) :- col(X), between(16, 21, Y), V is (X - 2) / 47.5 - 1.
+ramp(signed, signed).
+text(board, t_signed, 2, 14, "signed  -1 .. 1: dashes below 0, dots above").
+
+% the seven series: as filled bars, and as lines
+series(0, s0). series(1, s1). series(2, s2). series(3, s3). series(4, s4). series(5, s5). series(6, s6).
+height(0, 22). height(1, 17). height(2, 25). height(3, 12). height(4, 19). height(5, 9). height(6, 14).
+box(board, bar(I), X0, Y0, X1, 56) :- height(I, H), X0 is 2 + 6.5 * I, X1 is X0 + 5, Y0 is 56 - H.
+style(bar(I), fill, S) :- series(I, S).
+style(bar(I), tone, S) :- series(I, S).
+text(board, bar_label(I), X, 59, S) :- series(I, S), X is 4.5 + 6.5 * I.
+style(bar_label(I), anchor, middle) :- series(I, _).
+text(board, t_bars, 2, 28, "s0 .. s6 as fills").
+
+polyline(board, trace(I), J, X, Y) :- series(I, _), between(0, 8, J), X is 52 + 5.75 * J,
+    Y is 33 + 3.8 * I + 1.4 * sin(0.9 * J + 0.8 * I).
+style(trace(I), tone, S) :- series(I, S).
+style(trace(I), width, 1.4) :- series(I, _).
+text(board, t_lines, 52, 28, "s0 .. s6 as lines").
+
+% a tint (a fill a quarter strong) and the words
+box(board, tint, 2, 63, 30, 71).
+style(tint, fill, line).  style(tint, fill_alpha, 0.25).
+text(board, t_tint, 34, 65, "a tint: fill_alpha 0.25 of the line, a quarter of its dots").
+text(board, t_text, 34, 69.5, "text and outlines: the plain orange").
+style(t_text, tone, hi).

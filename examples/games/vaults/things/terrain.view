@@ -1,0 +1,453 @@
+% things/terrain.view - the ground's kinds as figures (pdl/views/figure.view): ice, snow, rubble, a cave
+% tree, undergrowth, water, a bridge, lava. Each fills one map square under what stands on it - a
+% texture, quieter than a creature: mostly thin and mid strokes, few big masses (rubble and the tree,
+% which block, are bolder). Grid 64, y down. Marks keep off the square's edges, or run across them
+% (ice's and lava's cracks, water's ripples, the bridge's rails) meeting the same mark on the far side,
+% so squares of a kind side by side tile without seams. The living ones loop: t_water_f1, t_water_f2
+% (the ripples moved on) and t_lava_f1, t_lava_f2 (a bubble rising, bursting; cracks shifting) - the
+% page cycles rest -> f1 -> f2.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- ice: a cracked sheet, glints
+% hairline cracks, straight and angular, a network meeting itself across the edges (left and right
+% at y 22, top and bottom at x 38); four-point glints and paired sheen strokes on the plates between
+fig_grid(t_ice, 64).
+fig_part(t_ice, crack_1, 10, fill). fig_line(t_ice, crack_1, 1.1).
+    fig_pt(t_ice, crack_1, 0, -1, 22). fig_pt(t_ice, crack_1, 1, 9, 19.5). fig_pt(t_ice, crack_1, 2, 18, 25.5). fig_pt(t_ice, crack_1, 3, 27, 23).
+fig_part(t_ice, crack_2, 20, join). fig_line(t_ice, crack_2, 1.1).
+    fig_pt(t_ice, crack_2, 0, 27, 23). fig_pt(t_ice, crack_2, 1, 32.5, 13). fig_pt(t_ice, crack_2, 2, 35.5, 6). fig_pt(t_ice, crack_2, 3, 38, -1).
+fig_part(t_ice, crack_3, 30, join). fig_line(t_ice, crack_3, 1.1).
+    fig_pt(t_ice, crack_3, 0, 27, 23). fig_pt(t_ice, crack_3, 1, 35, 30). fig_pt(t_ice, crack_3, 2, 46, 32.5). fig_pt(t_ice, crack_3, 3, 55, 27.5). fig_pt(t_ice, crack_3, 4, 65, 22).
+fig_part(t_ice, crack_4, 40, join). fig_line(t_ice, crack_4, 0.8).
+    fig_pt(t_ice, crack_4, 0, 35, 30). fig_pt(t_ice, crack_4, 1, 31.5, 40). fig_pt(t_ice, crack_4, 2, 23.5, 46.5).
+fig_part(t_ice, crack_5, 50, join). fig_line(t_ice, crack_5, 1.1).
+    fig_pt(t_ice, crack_5, 0, 46, 32.5). fig_pt(t_ice, crack_5, 1, 47, 42). fig_pt(t_ice, crack_5, 2, 41, 55). fig_pt(t_ice, crack_5, 3, 38, 65).
+fig_part(t_ice, crack_6, 60, join). fig_line(t_ice, crack_6, 0.7).
+    fig_pt(t_ice, crack_6, 0, 55, 27.5). fig_pt(t_ice, crack_6, 1, 58.5, 37). fig_pt(t_ice, crack_6, 2, 56.5, 45).
+fig_part(t_ice, crack_7, 70, join). fig_line(t_ice, crack_7, 0.7).
+    fig_pt(t_ice, crack_7, 0, 9, 19.5). fig_pt(t_ice, crack_7, 1, 7.5, 11). fig_pt(t_ice, crack_7, 2, 12.5, 5).
+fig_part(t_ice, crack_8, 80, fill). fig_line(t_ice, crack_8, 0.7).
+    fig_pt(t_ice, crack_8, 0, 7, 38). fig_pt(t_ice, crack_8, 1, 12.5, 45). fig_pt(t_ice, crack_8, 2, 11, 52.5). fig_pt(t_ice, crack_8, 3, 16.5, 59).
+fig_part(t_ice, crack_9, 90, join). fig_line(t_ice, crack_9, 0.7).
+    fig_pt(t_ice, crack_9, 0, 47, 42). fig_pt(t_ice, crack_9, 1, 54, 50). fig_pt(t_ice, crack_9, 2, 61, 51.5).
+fig_part(t_ice, glint_1, 100, fill).
+    fig_pt(t_ice, glint_1, 0, 19.5, 7.9). fig_pt(t_ice, glint_1, 1, 20.29, 10.71). fig_pt(t_ice, glint_1, 2, 23.1, 11.5). fig_pt(t_ice, glint_1, 3, 20.29, 12.29). fig_pt(t_ice, glint_1, 4, 19.5, 15.1). fig_pt(t_ice, glint_1, 5, 18.71, 12.29). fig_pt(t_ice, glint_1, 6, 15.9, 11.5). fig_pt(t_ice, glint_1, 7, 18.71, 10.71).
+fig_part(t_ice, glint_2, 110, fill).
+    fig_pt(t_ice, glint_2, 0, 50, 8.6). fig_pt(t_ice, glint_2, 1, 50.53, 10.47). fig_pt(t_ice, glint_2, 2, 52.4, 11). fig_pt(t_ice, glint_2, 3, 50.53, 11.53). fig_pt(t_ice, glint_2, 4, 50, 13.4). fig_pt(t_ice, glint_2, 5, 49.47, 11.53). fig_pt(t_ice, glint_2, 6, 47.6, 11). fig_pt(t_ice, glint_2, 7, 49.47, 10.47).
+fig_part(t_ice, glint_3, 120, fill).
+    fig_pt(t_ice, glint_3, 0, 25, 51.7). fig_pt(t_ice, glint_3, 1, 25.62, 53.88). fig_pt(t_ice, glint_3, 2, 27.8, 54.5). fig_pt(t_ice, glint_3, 3, 25.62, 55.12). fig_pt(t_ice, glint_3, 4, 25, 57.3). fig_pt(t_ice, glint_3, 5, 24.38, 55.12). fig_pt(t_ice, glint_3, 6, 22.2, 54.5). fig_pt(t_ice, glint_3, 7, 24.38, 53.88).
+fig_part(t_ice, glint_4, 130, fill).
+    fig_pt(t_ice, glint_4, 0, 55, 56). fig_pt(t_ice, glint_4, 1, 55.44, 57.56). fig_pt(t_ice, glint_4, 2, 57, 58). fig_pt(t_ice, glint_4, 3, 55.44, 58.44). fig_pt(t_ice, glint_4, 4, 55, 60). fig_pt(t_ice, glint_4, 5, 54.56, 58.44). fig_pt(t_ice, glint_4, 6, 53, 58). fig_pt(t_ice, glint_4, 7, 54.56, 57.56).
+fig_part(t_ice, sheen_1, 140, fill). fig_line(t_ice, sheen_1, 0.9). fig_pt(t_ice, sheen_1, 0, 4, 31). fig_pt(t_ice, sheen_1, 1, 9.5, 26.5).
+fig_part(t_ice, sheen_2, 150, fill). fig_line(t_ice, sheen_2, 0.7). fig_pt(t_ice, sheen_2, 0, 7, 33). fig_pt(t_ice, sheen_2, 1, 11, 29.5).
+fig_part(t_ice, sheen_3, 160, fill). fig_line(t_ice, sheen_3, 0.9). fig_pt(t_ice, sheen_3, 0, 37, 49). fig_pt(t_ice, sheen_3, 1, 41.5, 44.5).
+fig_part(t_ice, sheen_4, 170, fill). fig_line(t_ice, sheen_4, 0.7). fig_pt(t_ice, sheen_4, 0, 39.5, 50.5). fig_pt(t_ice, sheen_4, 1, 43, 47).
+fig_part(t_ice, sheen_5, 180, fill). fig_line(t_ice, sheen_5, 0.9). fig_pt(t_ice, sheen_5, 0, 42, 22.5). fig_pt(t_ice, sheen_5, 1, 47, 18).
+fig_part(t_ice, sheen_6, 190, fill). fig_line(t_ice, sheen_6, 0.7). fig_pt(t_ice, sheen_6, 0, 44.5, 24.5). fig_pt(t_ice, sheen_6, 1, 48.5, 21).
+
+% ---------------------------------------------------------------- snow: drifts, soft mounds
+% low drifts, each steep on its lee side, a wind line cut along it; long wind-ripple strokes between,
+% tapering; a few flakes. Staggered, off the edges, so it lies evenly square to square
+fig_grid(t_snow, 64).
+fig_part(t_snow, drift_1, 10, fill). fig_round(t_snow, drift_1, 2).
+    fig_pt(t_snow, drift_1, 0, 5, 50). fig_pt(t_snow, drift_1, 1, 11, 45.5). fig_pt(t_snow, drift_1, 2, 19, 43). fig_pt(t_snow, drift_1, 3, 26, 43.5). fig_pt(t_snow, drift_1, 4, 29.5, 47). fig_pt(t_snow, drift_1, 5, 30.5, 50).
+fig_part(t_snow, drift_1_line, 20, cut). fig_line(t_snow, drift_1_line, 0.6).
+    fig_pt(t_snow, drift_1_line, 0, 10, 48.5). fig_pt(t_snow, drift_1_line, 1, 16, 46). fig_pt(t_snow, drift_1_line, 2, 24, 46).
+fig_part(t_snow, drift_2, 30, fill). fig_round(t_snow, drift_2, 2).
+    fig_pt(t_snow, drift_2, 0, 36, 24). fig_pt(t_snow, drift_2, 1, 41, 20). fig_pt(t_snow, drift_2, 2, 48, 18). fig_pt(t_snow, drift_2, 3, 54, 18.5). fig_pt(t_snow, drift_2, 4, 57, 21.5). fig_pt(t_snow, drift_2, 5, 58, 24).
+fig_part(t_snow, drift_2_line, 40, cut). fig_line(t_snow, drift_2_line, 0.6).
+    fig_pt(t_snow, drift_2_line, 0, 40, 22.6). fig_pt(t_snow, drift_2_line, 1, 46, 20.6). fig_pt(t_snow, drift_2_line, 2, 52.5, 20.8).
+fig_part(t_snow, drift_3, 50, fill). fig_round(t_snow, drift_3, 2).
+    fig_pt(t_snow, drift_3, 0, 40, 59). fig_pt(t_snow, drift_3, 1, 44.5, 55.5). fig_pt(t_snow, drift_3, 2, 51, 54). fig_pt(t_snow, drift_3, 3, 56, 55). fig_pt(t_snow, drift_3, 4, 58.5, 59).
+fig_part(t_snow, drift_4, 60, fill). fig_round(t_snow, drift_4, 2).
+    fig_pt(t_snow, drift_4, 0, 5, 16). fig_pt(t_snow, drift_4, 1, 8.5, 13). fig_pt(t_snow, drift_4, 2, 13.5, 12). fig_pt(t_snow, drift_4, 3, 17.5, 13.5). fig_pt(t_snow, drift_4, 4, 19, 16).
+fig_part(t_snow, ripple_1, 70, fill). fig_bend(t_snow, ripple_1, 6, 31, 14, 26.5, 23, 29.5, 1, 0.4).
+fig_part(t_snow, ripple_2, 80, fill). fig_bend(t_snow, ripple_2, 12, 35.5, 19, 32, 27, 34.5, 0.8, 0.35).
+fig_part(t_snow, ripple_3, 90, fill). fig_bend(t_snow, ripple_3, 36, 41, 45, 36, 55, 39.5, 1, 0.4).
+fig_part(t_snow, ripple_4, 100, fill). fig_bend(t_snow, ripple_4, 42, 45.5, 49, 42, 57, 44.5, 0.8, 0.35).
+fig_part(t_snow, ripple_5, 110, fill). fig_bend(t_snow, ripple_5, 24, 8, 31, 4.5, 39, 7, 0.9, 0.35).
+fig_part(t_snow, ripple_6, 120, fill). fig_bend(t_snow, ripple_6, 14, 58.5, 21, 55.5, 30, 58, 0.8, 0.35).
+fig_part(t_snow, flake_1, 130, fill). fig_oval(t_snow, flake_1, 30, 17, 0.9, 0.9).
+fig_part(t_snow, flake_2, 140, fill). fig_oval(t_snow, flake_2, 60, 8, 0.8, 0.8).
+fig_part(t_snow, flake_3, 150, fill). fig_oval(t_snow, flake_3, 33, 28, 0.7, 0.7).
+fig_part(t_snow, flake_4, 160, fill). fig_oval(t_snow, flake_4, 6, 39, 0.8, 0.8).
+fig_part(t_snow, flake_5, 170, fill). fig_oval(t_snow, flake_5, 61, 32, 0.7, 0.7).
+fig_part(t_snow, flake_6, 180, fill). fig_oval(t_snow, flake_6, 34, 56, 0.8, 0.8).
+fig_part(t_snow, flake_7, 190, fill). fig_oval(t_snow, flake_7, 47, 6, 0.7, 0.7).
+fig_part(t_snow, flake_8, 200, fill). fig_oval(t_snow, flake_8, 22, 22, 0.7, 0.7).
+
+% ---------------------------------------------------------------- rubble: a heap of broken stones
+% (it blocks: bolder) - big blocks at the foot, smaller on top, each its own segment, a facet line cut
+% across most (the top face), a crack in one; loose stones and grit round the heap
+fig_grid(t_rubble, 64).
+fig_part(t_rubble, stone_1, 10, fill). fig_round(t_rubble, stone_1, 1).
+    fig_pt(t_rubble, stone_1, 0, 5, 52). fig_pt(t_rubble, stone_1, 1, 9.5, 45.5). fig_pt(t_rubble, stone_1, 2, 18, 44.5). fig_pt(t_rubble, stone_1, 3, 22.5, 50). fig_pt(t_rubble, stone_1, 4, 20.5, 58.5). fig_pt(t_rubble, stone_1, 5, 8, 59).
+fig_part(t_rubble, stone_2, 20, fill). fig_round(t_rubble, stone_2, 1).
+    fig_pt(t_rubble, stone_2, 0, 24.5, 50.5). fig_pt(t_rubble, stone_2, 1, 29, 45). fig_pt(t_rubble, stone_2, 2, 38, 45.5). fig_pt(t_rubble, stone_2, 3, 41.5, 52). fig_pt(t_rubble, stone_2, 4, 37.5, 59). fig_pt(t_rubble, stone_2, 5, 26, 59).
+fig_part(t_rubble, stone_3, 30, fill). fig_round(t_rubble, stone_3, 1).
+    fig_pt(t_rubble, stone_3, 0, 43.5, 51). fig_pt(t_rubble, stone_3, 1, 47.5, 45). fig_pt(t_rubble, stone_3, 2, 56, 44.5). fig_pt(t_rubble, stone_3, 3, 59.5, 50). fig_pt(t_rubble, stone_3, 4, 57.5, 58.5). fig_pt(t_rubble, stone_3, 5, 45, 58.5).
+fig_part(t_rubble, stone_4, 40, fill). fig_round(t_rubble, stone_4, 1).
+    fig_pt(t_rubble, stone_4, 0, 11.5, 39.5). fig_pt(t_rubble, stone_4, 1, 16.5, 33). fig_pt(t_rubble, stone_4, 2, 25, 32.5). fig_pt(t_rubble, stone_4, 3, 28, 38.5). fig_pt(t_rubble, stone_4, 4, 25.5, 43). fig_pt(t_rubble, stone_4, 5, 14.5, 43.5).
+fig_part(t_rubble, stone_5, 50, fill). fig_round(t_rubble, stone_5, 1).
+    fig_pt(t_rubble, stone_5, 0, 30, 38.5). fig_pt(t_rubble, stone_5, 1, 33.5, 31.5). fig_pt(t_rubble, stone_5, 2, 42.5, 30.5). fig_pt(t_rubble, stone_5, 3, 46.5, 36). fig_pt(t_rubble, stone_5, 4, 44, 43). fig_pt(t_rubble, stone_5, 5, 31.5, 43.5).
+fig_part(t_rubble, stone_6, 60, fill). fig_round(t_rubble, stone_6, 1).
+    fig_pt(t_rubble, stone_6, 0, 48, 39.5). fig_pt(t_rubble, stone_6, 1, 50.5, 34). fig_pt(t_rubble, stone_6, 2, 56, 34). fig_pt(t_rubble, stone_6, 3, 58.5, 40.5). fig_pt(t_rubble, stone_6, 4, 54.5, 43). fig_pt(t_rubble, stone_6, 5, 49, 43).
+fig_part(t_rubble, stone_7, 70, fill). fig_round(t_rubble, stone_7, 1).
+    fig_pt(t_rubble, stone_7, 0, 20.5, 27.5). fig_pt(t_rubble, stone_7, 1, 25, 21.5). fig_pt(t_rubble, stone_7, 2, 33, 20). fig_pt(t_rubble, stone_7, 3, 38.5, 24.5). fig_pt(t_rubble, stone_7, 4, 36.5, 30). fig_pt(t_rubble, stone_7, 5, 24.5, 30.5).
+fig_part(t_rubble, stone_8, 80, fill). fig_round(t_rubble, stone_8, 1).
+    fig_pt(t_rubble, stone_8, 0, 40, 26.5). fig_pt(t_rubble, stone_8, 1, 43, 22.5). fig_pt(t_rubble, stone_8, 2, 48.5, 23.5). fig_pt(t_rubble, stone_8, 3, 49.5, 29). fig_pt(t_rubble, stone_8, 4, 44.5, 30.5).
+fig_part(t_rubble, facet_1, 90, cut). fig_line(t_rubble, facet_1, 0.7).
+    fig_pt(t_rubble, facet_1, 0, 9.5, 45.5). fig_pt(t_rubble, facet_1, 1, 12, 50.5). fig_pt(t_rubble, facet_1, 2, 22.5, 50).
+fig_part(t_rubble, facet_2, 100, cut). fig_line(t_rubble, facet_2, 0.7).
+    fig_pt(t_rubble, facet_2, 0, 29, 45). fig_pt(t_rubble, facet_2, 1, 31, 50.5). fig_pt(t_rubble, facet_2, 2, 41.5, 52).
+fig_part(t_rubble, facet_3, 110, cut). fig_line(t_rubble, facet_3, 0.7).
+    fig_pt(t_rubble, facet_3, 0, 47.5, 45). fig_pt(t_rubble, facet_3, 1, 49.5, 50.5). fig_pt(t_rubble, facet_3, 2, 59.5, 50).
+fig_part(t_rubble, facet_5, 120, cut). fig_line(t_rubble, facet_5, 0.7).
+    fig_pt(t_rubble, facet_5, 0, 33.5, 31.5). fig_pt(t_rubble, facet_5, 1, 35.5, 36.5). fig_pt(t_rubble, facet_5, 2, 46.5, 36).
+fig_part(t_rubble, facet_7, 130, cut). fig_line(t_rubble, facet_7, 0.7).
+    fig_pt(t_rubble, facet_7, 0, 25, 21.5). fig_pt(t_rubble, facet_7, 1, 27.5, 26.5). fig_pt(t_rubble, facet_7, 2, 38.5, 24.5).
+fig_part(t_rubble, crack_4, 140, cut). fig_line(t_rubble, crack_4, 0.6).
+    fig_pt(t_rubble, crack_4, 0, 19.5, 33). fig_pt(t_rubble, crack_4, 1, 21.5, 37.5). fig_pt(t_rubble, crack_4, 2, 20, 43.5).
+fig_part(t_rubble, chip_6, 150, cut). fig_line(t_rubble, chip_6, 0.6).
+    fig_pt(t_rubble, chip_6, 0, 50.5, 34). fig_pt(t_rubble, chip_6, 1, 52.5, 38.5). fig_pt(t_rubble, chip_6, 2, 58.5, 40.5).
+fig_part(t_rubble, loose_1, 160, fill). fig_round(t_rubble, loose_1, 1).
+    fig_pt(t_rubble, loose_1, 0, 7, 13). fig_pt(t_rubble, loose_1, 1, 10, 10.5). fig_pt(t_rubble, loose_1, 2, 13.5, 11.5). fig_pt(t_rubble, loose_1, 3, 13, 15). fig_pt(t_rubble, loose_1, 4, 8.5, 15.5).
+fig_part(t_rubble, loose_2, 170, fill). fig_round(t_rubble, loose_2, 1).
+    fig_pt(t_rubble, loose_2, 0, 52, 10). fig_pt(t_rubble, loose_2, 1, 55, 8). fig_pt(t_rubble, loose_2, 2, 58, 9.5). fig_pt(t_rubble, loose_2, 3, 56.5, 12.5). fig_pt(t_rubble, loose_2, 4, 53, 12.5).
+fig_part(t_rubble, grit_1, 180, fill). fig_oval(t_rubble, grit_1, 30, 10, 1.2, 0.9).
+fig_part(t_rubble, grit_2, 190, fill). fig_oval(t_rubble, grit_2, 6, 37, 1.4, 1.1).
+fig_part(t_rubble, grit_3, 200, fill). fig_oval(t_rubble, grit_3, 60, 28, 1.2, 1).
+fig_part(t_rubble, grit_4, 210, fill). fig_oval(t_rubble, grit_4, 31.5, 62, 1.5, 1).
+fig_part(t_rubble, grit_5, 220, fill). fig_oval(t_rubble, grit_5, 15, 24, 1, 0.8).
+fig_part(t_rubble, grit_6, 230, fill). fig_oval(t_rubble, grit_6, 60, 62, 1.1, 0.8).
+
+% ---------------------------------------------------------------- tree: a cave tree
+% (it blocks sight: bolder) - a stout trunk, bark lines cut, roots spreading over the floor; three
+% boughs, each ending in a drooping clump of leaves (its own segment, leaf strokes cut in it), strands
+% hanging from the clumps behind
+fig_grid(t_tree, 64).
+fig_part(t_tree, trunk, 10, fill). fig_bend(t_tree, trunk, 31, 61, 33.5, 49, 32, 36, 3.2, 2.2).
+fig_part(t_tree, root_left, 20, join). fig_bend(t_tree, root_left, 30, 59.5, 23, 59, 16, 62.5, 1.7, 0.5).
+fig_part(t_tree, root_right, 30, join). fig_bend(t_tree, root_right, 33.5, 59.5, 40, 58.5, 47, 62, 1.7, 0.5).
+fig_part(t_tree, root_mid, 40, join). fig_bend(t_tree, root_mid, 31, 60, 28.5, 62, 27, 63.5, 1.3, 0.5).
+fig_part(t_tree, bough_left, 50, join). fig_bend(t_tree, bough_left, 32, 37, 23, 33, 14, 22, 2, 1).
+fig_part(t_tree, bough_right, 60, join). fig_bend(t_tree, bough_right, 32, 37, 41, 32, 50, 22, 2, 1).
+fig_part(t_tree, bough_mid, 70, join). fig_bend(t_tree, bough_mid, 32, 37, 29.5, 24, 33, 11, 1.8, 0.9).
+fig_part(t_tree, bark_1, 80, cut). fig_line(t_tree, bark_1, 0.6). fig_pt(t_tree, bark_1, 0, 31.2, 56). fig_pt(t_tree, bark_1, 1, 32.2, 50.5).
+fig_part(t_tree, bark_2, 90, cut). fig_line(t_tree, bark_2, 0.6). fig_pt(t_tree, bark_2, 0, 33.4, 46.5). fig_pt(t_tree, bark_2, 1, 32.9, 41).
+fig_part(t_tree, clump_left, 100, fill). fig_round(t_tree, clump_left, 1).
+    fig_pt(t_tree, clump_left, 0, 2.5, 23). fig_pt(t_tree, clump_left, 1, 4, 15.5). fig_pt(t_tree, clump_left, 2, 9, 10.5). fig_pt(t_tree, clump_left, 3, 16, 8.5). fig_pt(t_tree, clump_left, 4, 23, 10). fig_pt(t_tree, clump_left, 5, 27, 15). fig_pt(t_tree, clump_left, 6, 26.5, 21). fig_pt(t_tree, clump_left, 7, 24, 26). fig_pt(t_tree, clump_left, 8, 21.5, 23.5). fig_pt(t_tree, clump_left, 9, 18.5, 28.5). fig_pt(t_tree, clump_left, 10, 15.5, 24.5). fig_pt(t_tree, clump_left, 11, 12, 29.5). fig_pt(t_tree, clump_left, 12, 9, 25). fig_pt(t_tree, clump_left, 13, 5.5, 28.5).
+fig_part(t_tree, clump_top, 110, fill). fig_round(t_tree, clump_top, 1).
+    fig_pt(t_tree, clump_top, 0, 22.5, 12.5). fig_pt(t_tree, clump_top, 1, 24.5, 5.5). fig_pt(t_tree, clump_top, 2, 32, 2). fig_pt(t_tree, clump_top, 3, 39.5, 5.5). fig_pt(t_tree, clump_top, 4, 41.5, 12.5). fig_pt(t_tree, clump_top, 5, 39, 17). fig_pt(t_tree, clump_top, 6, 36.5, 14.5). fig_pt(t_tree, clump_top, 7, 32, 17.5). fig_pt(t_tree, clump_top, 8, 27.5, 14.5). fig_pt(t_tree, clump_top, 9, 25, 17).
+fig_part(t_tree, clump_right, 120, fill). fig_round(t_tree, clump_right, 1).
+    fig_pt(t_tree, clump_right, 0, 58.5, 28.5). fig_pt(t_tree, clump_right, 1, 55, 25). fig_pt(t_tree, clump_right, 2, 52, 29.5). fig_pt(t_tree, clump_right, 3, 48.5, 24.5). fig_pt(t_tree, clump_right, 4, 45.5, 28.5). fig_pt(t_tree, clump_right, 5, 42.5, 23.5). fig_pt(t_tree, clump_right, 6, 40, 26). fig_pt(t_tree, clump_right, 7, 37.5, 21). fig_pt(t_tree, clump_right, 8, 37, 15). fig_pt(t_tree, clump_right, 9, 41, 10). fig_pt(t_tree, clump_right, 10, 48, 8.5). fig_pt(t_tree, clump_right, 11, 55, 10.5). fig_pt(t_tree, clump_right, 12, 60, 15.5). fig_pt(t_tree, clump_right, 13, 61.5, 23).
+fig_part(t_tree, leaves_left_1, 130, cut). fig_bend(t_tree, leaves_left_1, 9, 15, 8.5, 17.4, 6.8, 18.8, 0.4, 0.3).
+fig_part(t_tree, leaves_left_2, 140, cut). fig_bend(t_tree, leaves_left_2, 16, 13, 15.5, 15.4, 13.8, 16.8, 0.4, 0.3).
+fig_part(t_tree, leaves_left_3, 150, cut). fig_bend(t_tree, leaves_left_3, 22, 16.5, 21.5, 18.9, 19.8, 20.3, 0.4, 0.3).
+fig_part(t_tree, leaves_left_4, 160, cut). fig_bend(t_tree, leaves_left_4, 12.5, 20.5, 12, 22.9, 10.3, 24.3, 0.4, 0.3).
+fig_part(t_tree, leaves_left_5, 170, cut). fig_bend(t_tree, leaves_left_5, 19, 21, 18.5, 23.4, 16.8, 24.8, 0.4, 0.3).
+fig_part(t_tree, leaves_top_1, 180, cut). fig_bend(t_tree, leaves_top_1, 29, 7, 28.5, 9.4, 26.8, 10.8, 0.4, 0.3).
+fig_part(t_tree, leaves_top_2, 190, cut). fig_bend(t_tree, leaves_top_2, 35, 7, 35.5, 9.4, 37.2, 10.8, 0.4, 0.3).
+fig_part(t_tree, leaves_right_1, 200, cut). fig_bend(t_tree, leaves_right_1, 55, 15, 55.5, 17.4, 57.2, 18.8, 0.4, 0.3).
+fig_part(t_tree, leaves_right_2, 210, cut). fig_bend(t_tree, leaves_right_2, 48, 13, 48.5, 15.4, 50.2, 16.8, 0.4, 0.3).
+fig_part(t_tree, leaves_right_3, 220, cut). fig_bend(t_tree, leaves_right_3, 42, 16.5, 42.5, 18.9, 44.2, 20.3, 0.4, 0.3).
+fig_part(t_tree, leaves_right_4, 230, cut). fig_bend(t_tree, leaves_right_4, 51.5, 20.5, 52, 22.9, 53.7, 24.3, 0.4, 0.3).
+fig_part(t_tree, leaves_right_5, 240, cut). fig_bend(t_tree, leaves_right_5, 45, 21, 45.5, 23.4, 47.2, 24.8, 0.4, 0.3).
+fig_part(t_tree, strand_1, 250, behind). fig_limb(t_tree, strand_1, 5.5, 28.5, 5, 41, 0.85, 0.4, 0).
+fig_part(t_tree, strand_2, 260, behind). fig_limb(t_tree, strand_2, 12, 29.5, 11.5, 47, 0.85, 0.4, 0).
+fig_part(t_tree, strand_3, 270, behind). fig_limb(t_tree, strand_3, 18.5, 28.5, 19, 38, 0.85, 0.4, 0).
+fig_part(t_tree, strand_4, 280, behind). fig_limb(t_tree, strand_4, 58.5, 28.5, 59, 41, 0.85, 0.4, 0).
+fig_part(t_tree, strand_5, 290, behind). fig_limb(t_tree, strand_5, 52, 29.5, 52.5, 47, 0.85, 0.4, 0).
+fig_part(t_tree, strand_6, 300, behind). fig_limb(t_tree, strand_6, 45.5, 28.5, 45, 38, 0.85, 0.4, 0).
+fig_part(t_tree, strand_7, 310, behind). fig_limb(t_tree, strand_7, 25, 17, 24, 25, 0.85, 0.4, 0).
+fig_part(t_tree, strand_8, 320, behind). fig_limb(t_tree, strand_8, 39, 17, 40, 24.5, 0.85, 0.4, 0).
+fig_part(t_tree, drip_1, 330, fill). fig_oval(t_tree, drip_1, 11.5, 51, 0.8, 1).
+fig_part(t_tree, drip_2, 340, fill). fig_oval(t_tree, drip_2, 52.5, 51, 0.8, 1).
+
+% ---------------------------------------------------------------- undergrowth: fern and fungus tufts
+% two fern fronds curling over, their leaflets in pairs (each pair one stroke through the stem); two
+% clusters of fungus, capped, a gill line cut under each cap; tufts of grass between
+fig_grid(t_undergrowth, 64).
+fig_part(t_undergrowth, fern_a_stem, 10, fill). fig_bend(t_undergrowth, fern_a_stem, 12, 32, 7, 18, 20, 9, 1.1, 0.4).
+fig_part(t_undergrowth, fern_a_leaf_1, 20, join). fig_line(t_undergrowth, fern_a_leaf_1, 1).
+    fig_pt(t_undergrowth, fern_a_leaf_1, 0, 15.86, 23). fig_pt(t_undergrowth, fern_a_leaf_1, 1, 10.72, 26.6). fig_pt(t_undergrowth, fern_a_leaf_1, 2, 4.93, 24.18).
+fig_part(t_undergrowth, fern_a_leaf_2, 30, join). fig_line(t_undergrowth, fern_a_leaf_2, 0.93).
+    fig_pt(t_undergrowth, fern_a_leaf_2, 0, 15.82, 20.38). fig_pt(t_undergrowth, fern_a_leaf_2, 1, 10.76, 22.32). fig_pt(t_undergrowth, fern_a_leaf_2, 2, 6.42, 19.1).
+fig_part(t_undergrowth, fern_a_leaf_3, 40, join). fig_line(t_undergrowth, fern_a_leaf_3, 0.85).
+    fig_pt(t_undergrowth, fern_a_leaf_3, 0, 16.37, 17.85). fig_pt(t_undergrowth, fern_a_leaf_3, 1, 11.85, 18.34). fig_pt(t_undergrowth, fern_a_leaf_3, 2, 9.01, 14.78).
+fig_part(t_undergrowth, fern_a_leaf_4, 50, join). fig_line(t_undergrowth, fern_a_leaf_4, 0.78).
+    fig_pt(t_undergrowth, fern_a_leaf_4, 0, 17.63, 15.14). fig_pt(t_undergrowth, fern_a_leaf_4, 1, 13.97, 14.64). fig_pt(t_undergrowth, fern_a_leaf_4, 2, 12.44, 11.29).
+fig_part(t_undergrowth, fern_a_leaf_5, 60, join). fig_line(t_undergrowth, fern_a_leaf_5, 0.7).
+    fig_pt(t_undergrowth, fern_a_leaf_5, 0, 19.8, 12.18). fig_pt(t_undergrowth, fern_a_leaf_5, 1, 17.14, 11.23). fig_pt(t_undergrowth, fern_a_leaf_5, 2, 16.52, 8.48).
+fig_part(t_undergrowth, fern_b_stem, 70, fill). fig_bend(t_undergrowth, fern_b_stem, 42, 60, 39, 46, 54, 40, 1.1, 0.4).
+fig_part(t_undergrowth, fern_b_leaf_1, 80, join). fig_line(t_undergrowth, fern_b_leaf_1, 1).
+    fig_pt(t_undergrowth, fern_b_leaf_1, 0, 47.16, 51.96). fig_pt(t_undergrowth, fern_b_leaf_1, 1, 41.52, 54.72). fig_pt(t_undergrowth, fern_b_leaf_1, 2, 36.17, 51.43).
+fig_part(t_undergrowth, fern_b_leaf_2, 90, join). fig_line(t_undergrowth, fern_b_leaf_2, 0.93).
+    fig_pt(t_undergrowth, fern_b_leaf_2, 0, 47.57, 49.75). fig_pt(t_undergrowth, fern_b_leaf_2, 1, 42.24, 50.74). fig_pt(t_undergrowth, fern_b_leaf_2, 2, 38.56, 46.77).
+fig_part(t_undergrowth, fern_b_leaf_3, 100, join). fig_line(t_undergrowth, fern_b_leaf_3, 0.85).
+    fig_pt(t_undergrowth, fern_b_leaf_3, 0, 48.54, 47.69). fig_pt(t_undergrowth, fern_b_leaf_3, 1, 44.01, 47.21). fig_pt(t_undergrowth, fern_b_leaf_3, 2, 41.98, 43.14).
+fig_part(t_undergrowth, fern_b_leaf_4, 110, join). fig_line(t_undergrowth, fern_b_leaf_4, 0.78).
+    fig_pt(t_undergrowth, fern_b_leaf_4, 0, 50.26, 45.46). fig_pt(t_undergrowth, fern_b_leaf_4, 1, 46.81, 44.15). fig_pt(t_undergrowth, fern_b_leaf_4, 2, 46.07, 40.54).
+fig_part(t_undergrowth, fern_b_leaf_5, 120, join). fig_line(t_undergrowth, fern_b_leaf_5, 0.7).
+    fig_pt(t_undergrowth, fern_b_leaf_5, 0, 53.04, 43.08). fig_pt(t_undergrowth, fern_b_leaf_5, 1, 50.66, 41.56). fig_pt(t_undergrowth, fern_b_leaf_5, 2, 50.68, 38.73).
+fig_part(t_undergrowth, cap_stem_1, 130, fill). fig_limb(t_undergrowth, cap_stem_1, 45.5, 27, 46, 19, 1.3, 0.9, 0).
+fig_part(t_undergrowth, cap_1, 140, fill). fig_round(t_undergrowth, cap_1, 2).
+    fig_pt(t_undergrowth, cap_1, 0, 40, 19). fig_pt(t_undergrowth, cap_1, 1, 42, 15.5). fig_pt(t_undergrowth, cap_1, 2, 46, 14). fig_pt(t_undergrowth, cap_1, 3, 50, 15.5). fig_pt(t_undergrowth, cap_1, 4, 52, 19).
+fig_part(t_undergrowth, gill_1, 150, cut). fig_line(t_undergrowth, gill_1, 0.6).
+    fig_pt(t_undergrowth, gill_1, 0, 42, 18). fig_pt(t_undergrowth, gill_1, 1, 50, 18).
+fig_part(t_undergrowth, cap_stem_2, 160, fill). fig_limb(t_undergrowth, cap_stem_2, 52.5, 27, 53, 23, 1, 0.8, 0).
+fig_part(t_undergrowth, cap_2, 170, fill). fig_round(t_undergrowth, cap_2, 2).
+    fig_pt(t_undergrowth, cap_2, 0, 49.5, 23.5). fig_pt(t_undergrowth, cap_2, 1, 51, 21). fig_pt(t_undergrowth, cap_2, 2, 53, 20.3). fig_pt(t_undergrowth, cap_2, 3, 55, 21). fig_pt(t_undergrowth, cap_2, 4, 56.5, 23.5).
+fig_part(t_undergrowth, cap_stem_3, 180, fill). fig_limb(t_undergrowth, cap_stem_3, 17, 58, 16.5, 51, 1.2, 0.9, 0).
+fig_part(t_undergrowth, cap_3, 190, fill). fig_round(t_undergrowth, cap_3, 2).
+    fig_pt(t_undergrowth, cap_3, 0, 12, 51.5). fig_pt(t_undergrowth, cap_3, 1, 13.5, 48). fig_pt(t_undergrowth, cap_3, 2, 16.5, 46.8). fig_pt(t_undergrowth, cap_3, 3, 19.5, 48). fig_pt(t_undergrowth, cap_3, 4, 21, 51.5).
+fig_part(t_undergrowth, gill_3, 200, cut). fig_line(t_undergrowth, gill_3, 0.6).
+    fig_pt(t_undergrowth, gill_3, 0, 14, 50.5). fig_pt(t_undergrowth, gill_3, 1, 19.5, 50.5).
+fig_part(t_undergrowth, cap_stem_4, 210, fill). fig_limb(t_undergrowth, cap_stem_4, 23, 58, 23.5, 55, 0.9, 0.7, 0).
+fig_part(t_undergrowth, cap_4, 220, fill). fig_oval(t_undergrowth, cap_4, 23.5, 54.2, 2.6, 1.4).
+fig_part(t_undergrowth, tuft_1, 230, fill). fig_bend(t_undergrowth, tuft_1, 29, 44, 28.5, 41, 25.6, 39.4, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_1_mid, 240, join). fig_bend(t_undergrowth, tuft_1_mid, 29, 44, 29.4, 41, 29.2, 38, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_1_right, 250, join). fig_bend(t_undergrowth, tuft_1_right, 29, 44, 29.6, 41.4, 32.4, 40, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_2, 260, fill). fig_bend(t_undergrowth, tuft_2, 58, 12.5, 57.5, 9.5, 54.6, 7.9, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_2_mid, 270, join). fig_bend(t_undergrowth, tuft_2_mid, 58, 12.5, 58.4, 9.5, 58.2, 6.5, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_2_right, 280, join). fig_bend(t_undergrowth, tuft_2_right, 58, 12.5, 58.6, 9.9, 61.4, 8.5, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_3, 290, fill). fig_bend(t_undergrowth, tuft_3, 31.5, 21.5, 31, 18.5, 28.1, 16.9, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_3_mid, 300, join). fig_bend(t_undergrowth, tuft_3_mid, 31.5, 21.5, 31.9, 18.5, 31.7, 15.5, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_3_right, 310, join). fig_bend(t_undergrowth, tuft_3_right, 31.5, 21.5, 32.1, 18.9, 34.9, 17.5, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_4, 320, fill). fig_bend(t_undergrowth, tuft_4, 5.5, 61, 5, 58, 2.1, 56.4, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_4_mid, 330, join). fig_bend(t_undergrowth, tuft_4_mid, 5.5, 61, 5.9, 58, 5.7, 55, 0.6, 0.3).
+fig_part(t_undergrowth, tuft_4_right, 340, join). fig_bend(t_undergrowth, tuft_4_right, 5.5, 61, 6.1, 58.4, 8.9, 57, 0.6, 0.3).
+fig_part(t_undergrowth, spore_1, 350, fill). fig_oval(t_undergrowth, spore_1, 36, 6, 0.7, 0.7).
+fig_part(t_undergrowth, spore_2, 360, fill). fig_oval(t_undergrowth, spore_2, 58, 33, 0.7, 0.7).
+
+% ---------------------------------------------------------------- water: ripples
+% wave crests in staggered rows, each a tapering rise and fall; flat dashes in the troughs between.
+% A row repeats every 32 across, so a crest that runs over an edge goes on from the far side (its
+% piece there, the same id with _w). Its loop: the crests move on a third of a wave each frame
+% (t_water_f1, t_water_f2: the rest's crests left out, their own drawn on), the dashes drift back
+fig_grid(t_water, 64).
+fig_part(t_water, crest_1a, 10, fill). fig_bend(t_water, crest_1a, 2, 10, 6, 6.8, 8.5, 6.8, 0.35, 1.05).
+fig_part(t_water, crest_1a_fall, 20, join). fig_bend(t_water, crest_1a_fall, 8.5, 6.8, 11, 6.8, 15, 10, 1.05, 0.35).
+fig_part(t_water, crest_1b, 30, fill). fig_bend(t_water, crest_1b, 34, 10, 38, 6.8, 40.5, 6.8, 0.35, 1.05).
+fig_part(t_water, crest_1b_fall, 40, join). fig_bend(t_water, crest_1b_fall, 40.5, 6.8, 43, 6.8, 47, 10, 1.05, 0.35).
+fig_part(t_water, crest_2a, 50, fill). fig_bend(t_water, crest_2a, 18, 26, 22, 22.8, 24.5, 22.8, 0.35, 1.05).
+fig_part(t_water, crest_2a_fall, 60, join). fig_bend(t_water, crest_2a_fall, 24.5, 22.8, 27, 22.8, 31, 26, 1.05, 0.35).
+fig_part(t_water, crest_2b, 70, fill). fig_bend(t_water, crest_2b, 50, 26, 54, 22.8, 56.5, 22.8, 0.35, 1.05).
+fig_part(t_water, crest_2b_fall, 80, join). fig_bend(t_water, crest_2b_fall, 56.5, 22.8, 59, 22.8, 63, 26, 1.05, 0.35).
+fig_part(t_water, crest_3a, 90, fill). fig_bend(t_water, crest_3a, 6, 42, 10, 38.8, 12.5, 38.8, 0.35, 1.05).
+fig_part(t_water, crest_3a_fall, 100, join). fig_bend(t_water, crest_3a_fall, 12.5, 38.8, 15, 38.8, 19, 42, 1.05, 0.35).
+fig_part(t_water, crest_3b, 110, fill). fig_bend(t_water, crest_3b, 38, 42, 42, 38.8, 44.5, 38.8, 0.35, 1.05).
+fig_part(t_water, crest_3b_fall, 120, join). fig_bend(t_water, crest_3b_fall, 44.5, 38.8, 47, 38.8, 51, 42, 1.05, 0.35).
+fig_part(t_water, crest_4a, 130, fill). fig_bend(t_water, crest_4a, 22, 58, 26, 54.8, 28.5, 54.8, 0.35, 1.05).
+fig_part(t_water, crest_4a_fall, 140, join). fig_bend(t_water, crest_4a_fall, 28.5, 54.8, 31, 54.8, 35, 58, 1.05, 0.35).
+fig_part(t_water, crest_4b, 150, fill). fig_bend(t_water, crest_4b, 54, 58, 58, 54.8, 60.5, 54.8, 0.35, 1.05).
+fig_part(t_water, crest_4b_fall, 160, join). fig_bend(t_water, crest_4b_fall, 60.5, 54.8, 63, 54.8, 67, 58, 1.05, 0.35).
+fig_part(t_water, crest_4b_w, 170, fill). fig_bend(t_water, crest_4b_w, -10, 58, -6, 54.8, -3.5, 54.8, 0.35, 1.05).
+fig_part(t_water, crest_4b_w_fall, 180, join). fig_bend(t_water, crest_4b_w_fall, -3.5, 54.8, -1, 54.8, 3, 58, 1.05, 0.35).
+fig_part(t_water, dash_1a, 190, fill). fig_limb(t_water, dash_1a, 22, 17, 28, 17, 0.6, 0.6, 0).
+fig_part(t_water, dash_1b, 200, fill). fig_limb(t_water, dash_1b, 54, 17, 60, 17, 0.6, 0.6, 0).
+fig_part(t_water, dash_2a, 210, fill). fig_limb(t_water, dash_2a, 10, 33, 16, 33, 0.6, 0.6, 0).
+fig_part(t_water, dash_2b, 220, fill). fig_limb(t_water, dash_2b, 42, 33, 48, 33, 0.6, 0.6, 0).
+fig_part(t_water, dash_3a, 230, fill). fig_limb(t_water, dash_3a, 28, 49, 34, 49, 0.6, 0.6, 0).
+fig_part(t_water, dash_3b, 240, fill). fig_limb(t_water, dash_3b, 60, 49, 66, 49, 0.6, 0.6, 0).
+fig_part(t_water, dash_3b_w, 250, fill). fig_limb(t_water, dash_3b_w, -4, 49, 2, 49, 0.6, 0.6, 0).
+fig_part(t_water, dash_4a, 260, fill). fig_limb(t_water, dash_4a, 14, 1.5, 20, 1.5, 0.6, 0.6, 0).
+fig_part(t_water, dash_4b, 270, fill). fig_limb(t_water, dash_4b, 46, 1.5, 52, 1.5, 0.6, 0.6, 0).
+fig_part(t_water, glint, 900, fill).
+    fig_pt(t_water, glint, 0, 46, 28.8). fig_pt(t_water, glint, 1, 46.48, 30.52). fig_pt(t_water, glint, 2, 48.2, 31). fig_pt(t_water, glint, 3, 46.48, 31.48). fig_pt(t_water, glint, 4, 46, 33.2). fig_pt(t_water, glint, 5, 45.52, 31.48). fig_pt(t_water, glint, 6, 43.8, 31). fig_pt(t_water, glint, 7, 45.52, 30.52).
+% the frames: the rest's crests and dashes left out, theirs drawn on, a third of a wave on (the glint stays)
+fig_like(t_water_f1, t_water). fig_drop(t_water_f1, I) :- t_water_moves(I).
+fig_like(t_water_f2, t_water). fig_drop(t_water_f2, I) :- t_water_moves(I).
+t_water_moves(crest_1a). t_water_moves(crest_1a_fall). t_water_moves(crest_1b). t_water_moves(crest_1b_fall). t_water_moves(crest_2a). t_water_moves(crest_2a_fall).
+t_water_moves(crest_2b). t_water_moves(crest_2b_fall). t_water_moves(crest_3a). t_water_moves(crest_3a_fall). t_water_moves(crest_3b). t_water_moves(crest_3b_fall).
+t_water_moves(crest_4a). t_water_moves(crest_4a_fall). t_water_moves(crest_4b). t_water_moves(crest_4b_fall). t_water_moves(crest_4b_w). t_water_moves(crest_4b_w_fall).
+t_water_moves(dash_1a). t_water_moves(dash_1b). t_water_moves(dash_2a). t_water_moves(dash_2b). t_water_moves(dash_3a). t_water_moves(dash_3b).
+t_water_moves(dash_3b_w). t_water_moves(dash_4a). t_water_moves(dash_4b).
+fig_part(t_water_f1, p_crest_1a, 10, fill). fig_bend(t_water_f1, p_crest_1a, 12.67, 10, 16.67, 6.8, 19.17, 6.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_1a_fall, 20, join). fig_bend(t_water_f1, p_crest_1a_fall, 19.17, 6.8, 21.67, 6.8, 25.67, 10, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_1b, 30, fill). fig_bend(t_water_f1, p_crest_1b, 44.67, 10, 48.67, 6.8, 51.17, 6.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_1b_fall, 40, join). fig_bend(t_water_f1, p_crest_1b_fall, 51.17, 6.8, 53.67, 6.8, 57.67, 10, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_2a, 50, fill). fig_bend(t_water_f1, p_crest_2a, 28.67, 26, 32.67, 22.8, 35.17, 22.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_2a_fall, 60, join). fig_bend(t_water_f1, p_crest_2a_fall, 35.17, 22.8, 37.67, 22.8, 41.67, 26, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_2b, 70, fill). fig_bend(t_water_f1, p_crest_2b, 60.67, 26, 64.67, 22.8, 67.17, 22.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_2b_fall, 80, join). fig_bend(t_water_f1, p_crest_2b_fall, 67.17, 22.8, 69.67, 22.8, 73.67, 26, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_2b_w, 90, fill). fig_bend(t_water_f1, p_crest_2b_w, -3.33, 26, 0.67, 22.8, 3.17, 22.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_2b_w_fall, 100, join). fig_bend(t_water_f1, p_crest_2b_w_fall, 3.17, 22.8, 5.67, 22.8, 9.67, 26, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_3a, 110, fill). fig_bend(t_water_f1, p_crest_3a, 16.67, 42, 20.67, 38.8, 23.17, 38.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_3a_fall, 120, join). fig_bend(t_water_f1, p_crest_3a_fall, 23.17, 38.8, 25.67, 38.8, 29.67, 42, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_3b, 130, fill). fig_bend(t_water_f1, p_crest_3b, 48.67, 42, 52.67, 38.8, 55.17, 38.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_3b_fall, 140, join). fig_bend(t_water_f1, p_crest_3b_fall, 55.17, 38.8, 57.67, 38.8, 61.67, 42, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_4a, 150, fill). fig_bend(t_water_f1, p_crest_4a, 32.67, 58, 36.67, 54.8, 39.17, 54.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_4a_fall, 160, join). fig_bend(t_water_f1, p_crest_4a_fall, 39.17, 54.8, 41.67, 54.8, 45.67, 58, 1.05, 0.35).
+fig_part(t_water_f1, p_crest_4b, 170, fill). fig_bend(t_water_f1, p_crest_4b, 0.67, 58, 4.67, 54.8, 7.17, 54.8, 0.35, 1.05).
+fig_part(t_water_f1, p_crest_4b_fall, 180, join). fig_bend(t_water_f1, p_crest_4b_fall, 7.17, 54.8, 9.67, 54.8, 13.67, 58, 1.05, 0.35).
+fig_part(t_water_f1, p_dash_1a, 190, fill). fig_limb(t_water_f1, p_dash_1a, 19, 17, 25, 17, 0.6, 0.6, 0).
+fig_part(t_water_f1, p_dash_1b, 200, fill). fig_limb(t_water_f1, p_dash_1b, 51, 17, 57, 17, 0.6, 0.6, 0).
+fig_part(t_water_f1, p_dash_2a, 210, fill). fig_limb(t_water_f1, p_dash_2a, 7, 33, 13, 33, 0.6, 0.6, 0).
+fig_part(t_water_f1, p_dash_2b, 220, fill). fig_limb(t_water_f1, p_dash_2b, 39, 33, 45, 33, 0.6, 0.6, 0).
+fig_part(t_water_f1, p_dash_3a, 230, fill). fig_limb(t_water_f1, p_dash_3a, 25, 49, 31, 49, 0.6, 0.6, 0).
+fig_part(t_water_f1, p_dash_3b, 240, fill). fig_limb(t_water_f1, p_dash_3b, 57, 49, 63, 49, 0.6, 0.6, 0).
+fig_part(t_water_f1, p_dash_4a, 250, fill). fig_limb(t_water_f1, p_dash_4a, 11, 1.5, 17, 1.5, 0.6, 0.6, 0).
+fig_part(t_water_f1, p_dash_4b, 260, fill). fig_limb(t_water_f1, p_dash_4b, 43, 1.5, 49, 1.5, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_crest_1a, 10, fill). fig_bend(t_water_f2, p_crest_1a, 23.33, 10, 27.33, 6.8, 29.83, 6.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_1a_fall, 20, join). fig_bend(t_water_f2, p_crest_1a_fall, 29.83, 6.8, 32.33, 6.8, 36.33, 10, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_1b, 30, fill). fig_bend(t_water_f2, p_crest_1b, 55.33, 10, 59.33, 6.8, 61.83, 6.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_1b_fall, 40, join). fig_bend(t_water_f2, p_crest_1b_fall, 61.83, 6.8, 64.33, 6.8, 68.33, 10, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_1b_w, 50, fill). fig_bend(t_water_f2, p_crest_1b_w, -8.67, 10, -4.67, 6.8, -2.17, 6.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_1b_w_fall, 60, join). fig_bend(t_water_f2, p_crest_1b_w_fall, -2.17, 6.8, 0.33, 6.8, 4.33, 10, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_2a, 70, fill). fig_bend(t_water_f2, p_crest_2a, 39.33, 26, 43.33, 22.8, 45.83, 22.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_2a_fall, 80, join). fig_bend(t_water_f2, p_crest_2a_fall, 45.83, 22.8, 48.33, 22.8, 52.33, 26, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_2b, 90, fill). fig_bend(t_water_f2, p_crest_2b, 7.33, 26, 11.33, 22.8, 13.83, 22.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_2b_fall, 100, join). fig_bend(t_water_f2, p_crest_2b_fall, 13.83, 22.8, 16.33, 22.8, 20.33, 26, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_3a, 110, fill). fig_bend(t_water_f2, p_crest_3a, 27.33, 42, 31.33, 38.8, 33.83, 38.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_3a_fall, 120, join). fig_bend(t_water_f2, p_crest_3a_fall, 33.83, 38.8, 36.33, 38.8, 40.33, 42, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_3b, 130, fill). fig_bend(t_water_f2, p_crest_3b, 59.33, 42, 63.33, 38.8, 65.83, 38.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_3b_fall, 140, join). fig_bend(t_water_f2, p_crest_3b_fall, 65.83, 38.8, 68.33, 38.8, 72.33, 42, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_3b_w, 150, fill). fig_bend(t_water_f2, p_crest_3b_w, -4.67, 42, -0.67, 38.8, 1.83, 38.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_3b_w_fall, 160, join). fig_bend(t_water_f2, p_crest_3b_w_fall, 1.83, 38.8, 4.33, 38.8, 8.33, 42, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_4a, 170, fill). fig_bend(t_water_f2, p_crest_4a, 43.33, 58, 47.33, 54.8, 49.83, 54.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_4a_fall, 180, join). fig_bend(t_water_f2, p_crest_4a_fall, 49.83, 54.8, 52.33, 54.8, 56.33, 58, 1.05, 0.35).
+fig_part(t_water_f2, p_crest_4b, 190, fill). fig_bend(t_water_f2, p_crest_4b, 11.33, 58, 15.33, 54.8, 17.83, 54.8, 0.35, 1.05).
+fig_part(t_water_f2, p_crest_4b_fall, 200, join). fig_bend(t_water_f2, p_crest_4b_fall, 17.83, 54.8, 20.33, 54.8, 24.33, 58, 1.05, 0.35).
+fig_part(t_water_f2, p_dash_1a, 210, fill). fig_limb(t_water_f2, p_dash_1a, 16, 17, 22, 17, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_dash_1b, 220, fill). fig_limb(t_water_f2, p_dash_1b, 48, 17, 54, 17, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_dash_2a, 230, fill). fig_limb(t_water_f2, p_dash_2a, 4, 33, 10, 33, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_dash_2b, 240, fill). fig_limb(t_water_f2, p_dash_2b, 36, 33, 42, 33, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_dash_3a, 250, fill). fig_limb(t_water_f2, p_dash_3a, 22, 49, 28, 49, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_dash_3b, 260, fill). fig_limb(t_water_f2, p_dash_3b, 54, 49, 60, 49, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_dash_4a, 270, fill). fig_limb(t_water_f2, p_dash_4a, 8, 1.5, 14, 1.5, 0.6, 0.6, 0).
+fig_part(t_water_f2, p_dash_4b, 280, fill). fig_limb(t_water_f2, p_dash_4b, 40, 1.5, 46, 1.5, 0.6, 0.6, 0).
+
+% ---------------------------------------------------------------- bridge: planks across, rope rails
+% eight planks, evenly spaced (so the gap from square to square is the gap between them), their ends
+% a little uneven, grain cut along some; the two rope rails run the length at the sides, twisted (cuts
+% across), on through the next square
+fig_grid(t_bridge, 64).
+fig_part(t_bridge, plank_1, 10, fill). fig_round(t_bridge, plank_1, 1).
+    fig_pt(t_bridge, plank_1, 0, 7, 2.3). fig_pt(t_bridge, plank_1, 1, 57.5, 2.6). fig_pt(t_bridge, plank_1, 2, 57.9, 5.7). fig_pt(t_bridge, plank_1, 3, 6.7, 5.5).
+fig_part(t_bridge, plank_2, 20, fill). fig_round(t_bridge, plank_2, 1).
+    fig_pt(t_bridge, plank_2, 0, 6, 10.3). fig_pt(t_bridge, plank_2, 1, 58, 10.6). fig_pt(t_bridge, plank_2, 2, 58.4, 13.7). fig_pt(t_bridge, plank_2, 3, 5.7, 13.5).
+fig_part(t_bridge, plank_3, 30, fill). fig_round(t_bridge, plank_3, 1).
+    fig_pt(t_bridge, plank_3, 0, 7.5, 18.3). fig_pt(t_bridge, plank_3, 1, 56.5, 18.6). fig_pt(t_bridge, plank_3, 2, 56.9, 21.7). fig_pt(t_bridge, plank_3, 3, 7.2, 21.5).
+fig_part(t_bridge, plank_4, 40, fill). fig_round(t_bridge, plank_4, 1).
+    fig_pt(t_bridge, plank_4, 0, 6.5, 26.3). fig_pt(t_bridge, plank_4, 1, 57.5, 26.6). fig_pt(t_bridge, plank_4, 2, 57.9, 29.7). fig_pt(t_bridge, plank_4, 3, 6.2, 29.5).
+fig_part(t_bridge, plank_5, 50, fill). fig_round(t_bridge, plank_5, 1).
+    fig_pt(t_bridge, plank_5, 0, 6, 34.3). fig_pt(t_bridge, plank_5, 1, 58.5, 34.6). fig_pt(t_bridge, plank_5, 2, 58.9, 37.7). fig_pt(t_bridge, plank_5, 3, 5.7, 37.5).
+fig_part(t_bridge, plank_6, 60, fill). fig_round(t_bridge, plank_6, 1).
+    fig_pt(t_bridge, plank_6, 0, 7, 42.3). fig_pt(t_bridge, plank_6, 1, 57, 42.6). fig_pt(t_bridge, plank_6, 2, 57.4, 45.7). fig_pt(t_bridge, plank_6, 3, 6.7, 45.5).
+fig_part(t_bridge, plank_7, 70, fill). fig_round(t_bridge, plank_7, 1).
+    fig_pt(t_bridge, plank_7, 0, 6.5, 50.3). fig_pt(t_bridge, plank_7, 1, 58, 50.6). fig_pt(t_bridge, plank_7, 2, 58.4, 53.7). fig_pt(t_bridge, plank_7, 3, 6.2, 53.5).
+fig_part(t_bridge, plank_8, 80, fill). fig_round(t_bridge, plank_8, 1).
+    fig_pt(t_bridge, plank_8, 0, 7.5, 58.3). fig_pt(t_bridge, plank_8, 1, 57.5, 58.6). fig_pt(t_bridge, plank_8, 2, 57.9, 61.7). fig_pt(t_bridge, plank_8, 3, 7.2, 61.5).
+fig_part(t_bridge, grain_1, 90, cut). fig_line(t_bridge, grain_1, 0.55).
+    fig_pt(t_bridge, grain_1, 0, 14, 3.5). fig_pt(t_bridge, grain_1, 1, 27, 4.3). fig_pt(t_bridge, grain_1, 2, 40, 3.85).
+fig_part(t_bridge, grain_2, 100, cut). fig_line(t_bridge, grain_2, 0.55).
+    fig_pt(t_bridge, grain_2, 0, 30, 12.4). fig_pt(t_bridge, grain_2, 1, 41, 11.76). fig_pt(t_bridge, grain_2, 2, 52, 12.12).
+fig_part(t_bridge, grain_3, 110, cut). fig_line(t_bridge, grain_3, 0.55).
+    fig_pt(t_bridge, grain_3, 0, 24, 20.4). fig_pt(t_bridge, grain_3, 1, 37, 19.76). fig_pt(t_bridge, grain_3, 2, 50, 20.12).
+fig_part(t_bridge, grain_4, 120, cut). fig_line(t_bridge, grain_4, 0.55).
+    fig_pt(t_bridge, grain_4, 0, 10, 27.6). fig_pt(t_bridge, grain_4, 1, 20, 28.24). fig_pt(t_bridge, grain_4, 2, 30, 27.88).
+fig_part(t_bridge, grain_5, 130, cut). fig_line(t_bridge, grain_5, 0.55).
+    fig_pt(t_bridge, grain_5, 0, 11, 36.4). fig_pt(t_bridge, grain_5, 1, 22, 35.76). fig_pt(t_bridge, grain_5, 2, 33, 36.12).
+fig_part(t_bridge, grain_6, 140, cut). fig_line(t_bridge, grain_6, 0.55).
+    fig_pt(t_bridge, grain_6, 0, 30, 43.6). fig_pt(t_bridge, grain_6, 1, 41, 44.24). fig_pt(t_bridge, grain_6, 2, 52, 43.88).
+fig_part(t_bridge, grain_7, 150, cut). fig_line(t_bridge, grain_7, 0.55).
+    fig_pt(t_bridge, grain_7, 0, 20, 52.4). fig_pt(t_bridge, grain_7, 1, 33, 51.76). fig_pt(t_bridge, grain_7, 2, 46, 52.12).
+fig_part(t_bridge, grain_8, 160, cut). fig_line(t_bridge, grain_8, 0.55).
+    fig_pt(t_bridge, grain_8, 0, 16, 60.4). fig_pt(t_bridge, grain_8, 1, 30, 59.76). fig_pt(t_bridge, grain_8, 2, 44, 60.12).
+fig_part(t_bridge, rope_left, 170, fill). fig_limb(t_bridge, rope_left, 2.8, -1, 2.8, 65, 1.1, 1.1, 0).
+fig_part(t_bridge, rope_right, 180, fill). fig_limb(t_bridge, rope_right, 61.2, -1, 61.2, 65, 1.1, 1.1, 0).
+fig_part(t_bridge, twist_left_1, 190, cut). fig_line(t_bridge, twist_left_1, 0.5).
+    fig_pt(t_bridge, twist_left_1, 0, 1.4, 5.4). fig_pt(t_bridge, twist_left_1, 1, 4.2, 2.6).
+fig_part(t_bridge, twist_left_2, 200, cut). fig_line(t_bridge, twist_left_2, 0.5).
+    fig_pt(t_bridge, twist_left_2, 0, 1.4, 13.4). fig_pt(t_bridge, twist_left_2, 1, 4.2, 10.6).
+fig_part(t_bridge, twist_left_3, 210, cut). fig_line(t_bridge, twist_left_3, 0.5).
+    fig_pt(t_bridge, twist_left_3, 0, 1.4, 21.4). fig_pt(t_bridge, twist_left_3, 1, 4.2, 18.6).
+fig_part(t_bridge, twist_left_4, 220, cut). fig_line(t_bridge, twist_left_4, 0.5).
+    fig_pt(t_bridge, twist_left_4, 0, 1.4, 29.4). fig_pt(t_bridge, twist_left_4, 1, 4.2, 26.6).
+fig_part(t_bridge, twist_left_5, 230, cut). fig_line(t_bridge, twist_left_5, 0.5).
+    fig_pt(t_bridge, twist_left_5, 0, 1.4, 37.4). fig_pt(t_bridge, twist_left_5, 1, 4.2, 34.6).
+fig_part(t_bridge, twist_left_6, 240, cut). fig_line(t_bridge, twist_left_6, 0.5).
+    fig_pt(t_bridge, twist_left_6, 0, 1.4, 45.4). fig_pt(t_bridge, twist_left_6, 1, 4.2, 42.6).
+fig_part(t_bridge, twist_left_7, 250, cut). fig_line(t_bridge, twist_left_7, 0.5).
+    fig_pt(t_bridge, twist_left_7, 0, 1.4, 53.4). fig_pt(t_bridge, twist_left_7, 1, 4.2, 50.6).
+fig_part(t_bridge, twist_left_8, 260, cut). fig_line(t_bridge, twist_left_8, 0.5).
+    fig_pt(t_bridge, twist_left_8, 0, 1.4, 61.4). fig_pt(t_bridge, twist_left_8, 1, 4.2, 58.6).
+fig_part(t_bridge, twist_right_1, 270, cut). fig_line(t_bridge, twist_right_1, 0.5).
+    fig_pt(t_bridge, twist_right_1, 0, 59.8, 5.4). fig_pt(t_bridge, twist_right_1, 1, 62.6, 2.6).
+fig_part(t_bridge, twist_right_2, 280, cut). fig_line(t_bridge, twist_right_2, 0.5).
+    fig_pt(t_bridge, twist_right_2, 0, 59.8, 13.4). fig_pt(t_bridge, twist_right_2, 1, 62.6, 10.6).
+fig_part(t_bridge, twist_right_3, 290, cut). fig_line(t_bridge, twist_right_3, 0.5).
+    fig_pt(t_bridge, twist_right_3, 0, 59.8, 21.4). fig_pt(t_bridge, twist_right_3, 1, 62.6, 18.6).
+fig_part(t_bridge, twist_right_4, 300, cut). fig_line(t_bridge, twist_right_4, 0.5).
+    fig_pt(t_bridge, twist_right_4, 0, 59.8, 29.4). fig_pt(t_bridge, twist_right_4, 1, 62.6, 26.6).
+fig_part(t_bridge, twist_right_5, 310, cut). fig_line(t_bridge, twist_right_5, 0.5).
+    fig_pt(t_bridge, twist_right_5, 0, 59.8, 37.4). fig_pt(t_bridge, twist_right_5, 1, 62.6, 34.6).
+fig_part(t_bridge, twist_right_6, 320, cut). fig_line(t_bridge, twist_right_6, 0.5).
+    fig_pt(t_bridge, twist_right_6, 0, 59.8, 45.4). fig_pt(t_bridge, twist_right_6, 1, 62.6, 42.6).
+fig_part(t_bridge, twist_right_7, 330, cut). fig_line(t_bridge, twist_right_7, 0.5).
+    fig_pt(t_bridge, twist_right_7, 0, 59.8, 53.4). fig_pt(t_bridge, twist_right_7, 1, 62.6, 50.6).
+fig_part(t_bridge, twist_right_8, 340, cut). fig_line(t_bridge, twist_right_8, 0.5).
+    fig_pt(t_bridge, twist_right_8, 0, 59.8, 61.4). fig_pt(t_bridge, twist_right_8, 1, 62.6, 58.6).
+
+% ---------------------------------------------------------------- lava: crusted plates, glowing cracks
+% the crust's plates are the dark between; the cracks glow - wandering, tapering, pooling where they
+% meet (a pool white-hot), a network meeting itself across the edges (left and right at y 40, top and
+% bottom at x 20); embers on the crust. Its loop: a bubble swells in the pool (t_lava_f1) and bursts
+% (t_lava_f2), and a crack or two shifts
+fig_grid(t_lava, 64).
+fig_part(t_lava, crack_1_1, 10, fill). fig_limb(t_lava, crack_1_1, -1, 40, 6, 36.5, 1.3, 1.37, 0).
+fig_part(t_lava, crack_1_2, 20, join). fig_limb(t_lava, crack_1_2, 6, 36.5, 11, 41, 1.37, 1.43, 0).
+fig_part(t_lava, crack_1_3, 30, join). fig_limb(t_lava, crack_1_3, 11, 41, 16, 42, 1.43, 1.5, 0).
+fig_part(t_lava, crack_2_1, 40, join). fig_limb(t_lava, crack_2_1, 16, 42, 18.5, 49, 1.5, 1.43, 0).
+fig_part(t_lava, crack_2_2, 50, join). fig_limb(t_lava, crack_2_2, 18.5, 49, 16.5, 56, 1.43, 1.37, 0).
+fig_part(t_lava, crack_2_3, 60, join). fig_limb(t_lava, crack_2_3, 16.5, 56, 20, 65, 1.37, 1.3, 0).
+fig_part(t_lava, crack_3_1, 70, join). fig_limb(t_lava, crack_3_1, 20, -1, 22.5, 5, 1.3, 1.37, 0).
+fig_part(t_lava, crack_3_2, 80, join). fig_limb(t_lava, crack_3_2, 22.5, 5, 19, 10.5, 1.37, 1.43, 0).
+fig_part(t_lava, crack_3_3, 90, join). fig_limb(t_lava, crack_3_3, 19, 10.5, 24, 16.5, 1.43, 1.5, 0).
+fig_part(t_lava, crack_4_1, 100, join). fig_limb(t_lava, crack_4_1, 16, 42, 27, 38.5, 1.5, 1.6, 0).
+fig_part(t_lava, crack_4_2, 110, join). fig_limb(t_lava, crack_4_2, 27, 38.5, 34, 34, 1.6, 1.7, 0).
+fig_part(t_lava, crack_5_1, 120, join). fig_limb(t_lava, crack_5_1, 34, 34, 29.5, 23, 1.7, 1.6, 0).
+fig_part(t_lava, crack_5_2, 130, join). fig_limb(t_lava, crack_5_2, 29.5, 23, 24, 16.5, 1.6, 1.5, 0).
+fig_part(t_lava, crack_6_1, 140, join). fig_limb(t_lava, crack_6_1, 34, 34, 43, 37, 1.7, 1.55, 0).
+fig_part(t_lava, crack_6_2, 150, join). fig_limb(t_lava, crack_6_2, 43, 37, 50, 46, 1.55, 1.4, 0).
+fig_part(t_lava, crack_7_1, 160, join). fig_limb(t_lava, crack_7_1, 50, 46, 57, 39.5, 1.4, 1.35, 0).
+fig_part(t_lava, crack_7_2, 170, join). fig_limb(t_lava, crack_7_2, 57, 39.5, 65, 40, 1.35, 1.3, 0).
+fig_part(t_lava, crack_8_1, 180, join). fig_limb(t_lava, crack_8_1, 50, 46, 47.5, 53, 1.2, 0.8, 0).
+fig_part(t_lava, crack_8_2, 190, join). fig_limb(t_lava, crack_8_2, 47.5, 53, 40, 59.5, 0.8, 0.4, 0).
+fig_part(t_lava, crack_9_1, 200, join). fig_limb(t_lava, crack_9_1, 24, 16.5, 33, 9.5, 1.5, 1.3, 0).
+fig_part(t_lava, crack_9_2, 210, join). fig_limb(t_lava, crack_9_2, 33, 9.5, 46, 13, 1.3, 1.1, 0).
+fig_part(t_lava, crack_10_1, 220, join). fig_limb(t_lava, crack_10_1, 46, 13, 52.5, 17, 1.1, 0.75, 0).
+fig_part(t_lava, crack_10_2, 230, join). fig_limb(t_lava, crack_10_2, 52.5, 17, 56, 26.5, 0.75, 0.4, 0).
+fig_part(t_lava, crack_11_1, 240, join). fig_limb(t_lava, crack_11_1, 16, 42, 9.5, 49, 1.2, 0.8, 0).
+fig_part(t_lava, crack_11_2, 250, join). fig_limb(t_lava, crack_11_2, 9.5, 49, 5.5, 57, 0.8, 0.4, 0).
+fig_part(t_lava, crack_12, 260, join). fig_limb(t_lava, crack_12, 33, 9.5, 36, 3, 0.8, 0.35, 0).
+fig_part(t_lava, pool_1, 270, join). fig_oval(t_lava, pool_1, 34, 34, 4.4, 3.3).
+fig_part(t_lava, pool_2, 280, join). fig_oval(t_lava, pool_2, 24, 16.5, 2.6, 2.2).
+fig_part(t_lava, pool_3, 290, join). fig_oval(t_lava, pool_3, 50, 46, 2.2, 1.9).
+fig_part(t_lava, skin_1, 300, cut). fig_line(t_lava, skin_1, 0.55).
+    fig_pt(t_lava, skin_1, 0, 31.5, 33.6). fig_pt(t_lava, skin_1, 1, 34.3, 32.4). fig_pt(t_lava, skin_1, 2, 36.8, 33.8).
+fig_part(t_lava, ember_1, 310, fill). fig_oval(t_lava, ember_1, 8, 10, 0.8, 0.8).
+fig_part(t_lava, ember_2, 320, fill). fig_oval(t_lava, ember_2, 56, 6, 0.7, 0.7).
+fig_part(t_lava, ember_3, 330, fill). fig_oval(t_lava, ember_3, 31, 54, 0.8, 0.8).
+fig_part(t_lava, ember_4, 340, fill). fig_oval(t_lava, ember_4, 59, 57, 0.7, 0.7).
+fig_part(t_lava, ember_5, 350, fill). fig_oval(t_lava, ember_5, 42, 25, 0.7, 0.7).
+fig_part(t_lava, ember_6, 360, fill). fig_oval(t_lava, ember_6, 7, 27, 0.6, 0.6).
+% the bubble swells up out of the pool, a shine on it; the far crack's tail creeps on
+fig_like(t_lava_f1, t_lava). fig_drop(t_lava_f1, skin_1). fig_drop(t_lava_f1, crack_8_1). fig_drop(t_lava_f1, crack_8_2).
+fig_part(t_lava_f1, p_bubble, 400, fill). fig_oval(t_lava_f1, p_bubble, 34, 29.6, 3.6, 3.2).
+fig_part(t_lava_f1, p_shine, 410, cut). fig_line(t_lava_f1, p_shine, 0.7).
+    fig_pt(t_lava_f1, p_shine, 0, 31.8, 29.4). fig_pt(t_lava_f1, p_shine, 1, 32.6, 27.8). fig_pt(t_lava_f1, p_shine, 2, 34.4, 27.2).
+fig_part(t_lava_f1, p_crack_8_1, 265, join). fig_limb(t_lava_f1, p_crack_8_1, 50, 46, 49, 53.5, 1.2, 0.8, 0).
+fig_part(t_lava_f1, p_crack_8_2, 266, join). fig_limb(t_lava_f1, p_crack_8_2, 49, 53.5, 41.5, 61, 0.8, 0.4, 0).
+% it bursts: the pool flung wide, a ring of skin cut in it, drops thrown up round it; the crack nearest
+% shifts over
+fig_like(t_lava_f2, t_lava). fig_drop(t_lava_f2, skin_1). fig_drop(t_lava_f2, pool_1). fig_drop(t_lava_f2, crack_10_1). fig_drop(t_lava_f2, crack_10_2).
+fig_part(t_lava_f2, p_pool, 275, join). fig_oval(t_lava_f2, p_pool, 34, 34, 5, 3.6).
+fig_part(t_lava_f2, p_ring, 305, cut). fig_oval(t_lava_f2, p_ring, 34, 33.8, 2.6, 1.5).
+fig_part(t_lava_f2, p_drop_1, 400, fill). fig_oval(t_lava_f2, p_drop_1, 28.5, 26.5, 0.9, 0.9).
+fig_part(t_lava_f2, p_drop_2, 410, fill). fig_oval(t_lava_f2, p_drop_2, 34.5, 24, 1.1, 1.1).
+fig_part(t_lava_f2, p_drop_3, 420, fill). fig_oval(t_lava_f2, p_drop_3, 40, 27, 0.8, 0.8).
+fig_part(t_lava_f2, p_drop_4, 430, fill). fig_oval(t_lava_f2, p_drop_4, 26.5, 30.5, 0.6, 0.6).
+fig_part(t_lava_f2, p_crack_10_1, 265, join). fig_limb(t_lava_f2, p_crack_10_1, 46, 13, 53.5, 16, 1.1, 0.75, 0).
+fig_part(t_lava_f2, p_crack_10_2, 266, join). fig_limb(t_lava_f2, p_crack_10_2, 53.5, 16, 57.5, 26, 0.75, 0.4, 0).

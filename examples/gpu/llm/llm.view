@@ -1,0 +1,242 @@
+% (kept in pdl's look, not PLATO's: its unit and layer maps are signed, sign and size both read at a glance as teal and amber, every cell one unit)
+% llm.view - the language model's page, as rules. llm.lp tokenizes the prompt, runs the
+% transformer's 5 layers over every piece and predicts the next; this view keeps the sequence
+% (seq/2: a step adds the likeliest next piece), and draws the story, which
+% feed-forward units fire at the piece chosen (neuron/4), every piece against every unit of a
+% layer, that layer's attention heads (att/5) and the likeliest next pieces (guess/4).
+:- include('llm.lp').
+
+% ================================================================ the state
+query("Once upon a time").   % the prompt (a parameter: llm.lp's query/1)
+:- state seq/2.              % the sequence so far (none: the prompt's pieces)
+:- state off/2.              % silenced units
+:- state chosen/1.           % the piece chosen (none: the last)
+:- state pinned/2.           % a unit pinned (its layer, its number)
+:- state looked/1.           % the layer of the maps
+:- state writing/0.
+:- state pointed/2.          % the unit under the pointer
+looked(1).
+
+% ================================================================ the key-value cache
+% llm.lp computes only the positions after those in its cache (kcache/5, vcache/5: each layer's
+% keys and values): when the story grows, what the last run computed goes into it (and what the
+% page shows of those positions: their units, attention, guesses, and each layer's input,
+% xcache/4), so the next run computes the new piece's position alone.
+% A new prompt: the cache starts over. A unit silenced or back in layer L: the layers before
+% L are as they were - their cache stays, and llm.lp resumes at layer L from its input
+% (resume/4, kept until the cache takes in what it computed), every position computed again
+% from there. (No run of its own to fill the cache again: the next step that needs it does.)
+:- state kcache/5.
+:- state vcache/5.
+:- state xcache/4.
+:- state neuron_c/4.
+:- state att_c/5.
+:- state guess_c/4.
+:- state resume/4.           % (llm.lp's: where the last change of units resumed - layer L's input)
+% stash(P): what the last run computed at P goes into the cache - when the story grows, or the
+% units change again (but not the layers that change starts over: dropped/1)
+stash(P) :- grow, token(P, _).
+stash(P) :- retuned, token(P, _).
+dropped(L) :- from(F), layer(L), L >= F.
+add kcache(L, P, H, D, R) :- stash(P), kr(L, P, H, D, R), \+ dropped(L).
+add vcache(L, P, H, D, V) :- stash(P), v(L, P, H, D, V), \+ dropped(L).
+add xcache(K, P, D, V) :- stash(P), x(K, P, D, V), layers(M), K < M, \+ dropped(K).   % (x(K): layer K + 1's input)
+add neuron_c(L, P, J, V) :- stash(P), neuron(L, P, J, V), \+ dropped(L).
+add att_c(L, H, P, Q, A) :- stash(P), att(L, H, P, Q, A), window_from(B), Q >= B, \+ dropped(L).
+del att_c(L, H, P, Q, A) :- grow, att_c(L, H, P, Q, A), window_from(B), Q < B.   % (the heads show the last 64)
+window_from(B) :- size(N), B is max(0, N - 64).
+add guess_c(P, K, T, Pr) :- grow, guess(P, K, T, Pr).
+% from(L): the cache from layer L on starts over (a new prompt: all of it)
+from(1) :- tell.
+from(L) :- retuned, first_changed(L).
+changed(L) :- muted(L, J), \+ off(L, J).
+changed(L) :- off(L, J), \+ muted(L, J).
+:- table first_changed(min).
+first_changed(L) :- changed(L).
+del kcache(L, P, H, D, R) :- from(F), kcache(L, P, H, D, R), L >= F.
+del vcache(L, P, H, D, V) :- from(F), vcache(L, P, H, D, V), L >= F.
+del xcache(K, P, D, V) :- from(F), xcache(K, P, D, V), K >= F.
+del xcache(K, P, D, V) :- tell, xcache(K, P, D, V).
+del neuron_c(L, P, J, V) :- from(F), neuron_c(L, P, J, V), L >= F.
+del att_c(L, H, P, Q, A) :- from(F), att_c(L, H, P, Q, A), L >= F.
+del guess_c(P, K, T, Pr) :- from(_), guess_c(P, K, T, Pr).
+% (layer L's input: in the cache, or computed by the last run - a change of units before resumed
+% below L)
+add resume(K, P, D, V) :- retuned, first_changed(L), K is L - 1, xcache(K, P, D, V).
+add resume(K, P, D, V) :- retuned, first_changed(L), K is L - 1, x(K, P, D, V).
+del resume(K, P, D, V) :- grow, resume(K, P, D, V).
+del resume(K, P, D, V) :- tell, resume(K, P, D, V).
+del resume(K, P, D, V) :- retuned, resume(K, P, D, V).
+% what is shown: this run's positions and the cache's
+% (the pictures read the cache and this run's positions apart - no union of them made each step -
+% and show the last 64 pieces: window_from/1)
+guess_all(P, K, T, Pr) :- guess(P, K, T, Pr).
+guess_all(P, K, T, Pr) :- guess_c(P, K, T, Pr).
+coming(T) :- last(P), guess_all(P, 1, T, _).   % (the next piece: llm.lp's next/1, or the cache's)
+
+% ================================================================ writing
+add query(S) :- typed(controls, text, S).
+del query(Q) :- typed(controls, text, _), query(Q).
+tell :- typed(controls, text, _).
+tell :- clicked(controls, tell).
+del seq(P, T) :- tell, seq(P, T).
+del chosen(P) :- tell, chosen(P).
+del writing :- tell, writing.
+ended :- coming(T), member(T, [1, 2]).
+ended :- size(N), N >= 256.
+more :- clicked(controls, next).
+more :- pressed(n).
+more :- ticked(write), writing.
+grow :- more, \+ ended.
+add seq(P, T) :- grow, token(P, T).
+add seq(N, T) :- grow, size(N), coming(T).
+del seq(P, T) :- grow, seq(P, T).
+del chosen(P) :- grow, chosen(P).
+add writing :- toggle_write, \+ writing, \+ ended.
+del writing :- toggle_write, writing.
+del writing :- writing, ended.
+toggle_write :- clicked(controls, write).
+toggle_write :- pressed(w).
+timer(write, 20) :- writing.
+
+% ================================================================ choosing
+here(P) :- chosen(P).
+here(P) :- \+ chosen(_), last(P).
+add chosen(P) :- clicked(story, piece(P)), \+ last(P).
+del chosen(Q) :- clicked(story, piece(_)), chosen(Q).
+add chosen(P) :- pressed(arrowleft), here(Q), P is max(0, Q - 1).
+add chosen(P) :- pressed(arrowright), here(Q), last(M), P is Q + 1, P < M.
+del chosen(Q) :- pressed(arrowleft), chosen(Q).
+del chosen(Q) :- pressed(arrowright), chosen(Q).
+add looked(L) :- pressed(arrowup), looked(L0), L is max(1, L0 - 1).
+add looked(L) :- pressed(arrowdown), looked(L0), layers(M), L is min(M, L0 + 1).
+del looked(L) :- pressed(arrowup), looked(L).
+del looked(L) :- pressed(arrowdown), looked(L).
+% the units: a press picks a unit (and its layer); again: unpinned. s silences the pinned one
+pointer(units).  hover(units).
+picked(L, J) :- down(units, A, B), hidden(H), layers(M), J is floor(A), L is floor(B) // 8 + 1, J >= 0, J < H, L >= 1, L =< M.
+pointing(L, J) :- point(units, A, B), hidden(H), layers(M), J is floor(A), L is floor(B) // 8 + 1, J >= 0, J < H, L >= 1, L =< M.
+add pinned(L, J) :- picked(L, J), \+ pinned(L, J).
+del pinned(L0, J0) :- down(units, _, _), pinned(L0, J0).
+add looked(L) :- picked(L, _).
+del looked(L0) :- picked(_, _), looked(L0).
+add pointed(L, J) :- pointing(L, J).
+del pointed(L, J) :- point(units, _, _), pointed(L, J).
+silence(L, J) :- pressed(s), pinned(L, J).
+silence(L, J) :- clicked(controls, silence), pinned(L, J).
+% the units silenced: shown at once (muted/2); llm.lp gets them (its off/2) at an alarm right
+% after - the next step, which computes every position again from the first layer changed
+:- state muted/2.
+:- state retune/1.
+add muted(L, J) :- silence(L, J), \+ muted(L, J).
+del muted(L, J) :- silence(L, J), muted(L, J).
+del muted(L, J) :- restore, muted(L, J).
+add retune(T) :- silence(_, _), \+ retune(_), now(T).
+add retune(T) :- restore, muted(_, _), \+ retune(_), now(T).
+alarm(retune, T) :- retune(T).
+retuned :- rang(retune).
+add off(L, J) :- retuned, muted(L, J), \+ off(L, J).
+del off(L, J) :- retuned, off(L, J), \+ muted(L, J).
+del retune(T) :- retuned, retune(T).
+restore :- clicked(controls, restore).
+restore :- pressed(r).
+del pinned(L, J) :- pressed(escape), pinned(L, J).
+key(n). key(w). key(s). key(r). key(escape). key(arrowleft). key(arrowright). key(arrowup). key(arrowdown).
+
+% ================================================================ panels
+panel(controls, "", 1).  bar(controls).
+span(controls, 1, 0, key, "prompt").
+field(controls, 1, 1, text, "Once upon a time (enter: tell it)").
+button(controls, 1, 2, tell, "Tell").
+button(controls, 1, 3, next, "Next piece").  button_note(controls, next, "n").
+button(controls, 1, 4, write, "Pause") :- writing.
+button(controls, 1, 4, write, "Write") :- \+ writing.
+button_note(controls, write, "w").
+on(controls, write) :- writing.
+button(controls, 1, 5, silence, "Silence unit").  button_note(controls, silence, "s").
+button(controls, 1, 6, restore, "Restore units").  button_note(controls, restore, "r").
+% the story: its pieces in reading order (a new line where one has one); the next one dashed
+panel(story, "The story", 1).
+piece_label(P, "<s>") :- token(P, _), P =:= 0.
+piece_label(P, L) :- token(P, T), P > 0, text(T, X), atomic_list_concat(Ws, " ", X), atomic_list_concat(Ws, "·", Y),
+    atomic_list_concat(Ls, "\n", Y), atomic_list_concat(Ls, "↵", L).
+breaks(P) :- token(P, T), text(T, X), sub_string(X, _, _, _, "\n").
+line_of(0, 1).
+line_of(P, O) :- line_of(K, O0), P is K + 1, token(P, _), line_step(K, D), O is O0 + D.
+line_step(K, 1) :- breaks(K).
+line_step(K, 0) :- token(K, _), \+ breaks(K).
+link(story, O, P, piece(P), L) :- line_of(P, O), piece_label(P, L).
+on(story, piece(P)) :- here(P).
+span(story, O, N, note, L) :- size(N), last(P), line_of(P, O), coming(T), \+ ended, text(T, X), atomics_to_string(["→", X], L).
+span(story, O, N, note, "· the end") :- size(N), last(P), line_of(P, O), ended.
+% the likeliest next pieces after the piece chosen
+panel(guesses, T, 2) :- here(P), piece_label(P, L), atomics_to_string(["Next piece after ‘", L, "’"], T).
+span(guesses, K, 1, plain, L) :- here(P), guess_all(P, K, T, _), piece_label_t(T, L).
+meter(guesses, K, 2, Pr, Tone) :- here(P), guess_all(P, K, _, Pr), guess_tone(K, Tone).
+span(guesses, K, 3, note, Pc) :- here(P), guess_all(P, K, _, Pr), R is round(Pr * 1000) / 10, atomics_to_string([R, "%"], Pc).
+guess_tone(1, hi). guess_tone(K, dim) :- between(2, 5, K).
+piece_label_t(T, L) :- text(T, X), atomic_list_concat(Ws, " ", X), atomic_list_concat(Ws, "·", Y), atomics_to_string(["‘", Y, "’"], L).
+% the unit pointed at (else the pinned one): where it fires, what it pushes the prediction towards
+panel(unit, "Unit", 3).
+unit_shown(L, J) :- pointed(L, J).
+unit_shown(L, J) :- \+ pointed(_, _), pinned(L, J).
+span(unit, 1, 1, strong, T) :- unit_shown(L, J), atomics_to_string(["layer ", L, ", unit ", J], T).
+span(unit, 1, 2, bad, "silenced") :- unit_shown(L, J), muted(L, J).
+span(unit, 2, 1, plain, T) :- unit_shown(L, J), here(P), unit_value(L, P, J, V), piece_label(P, X), R is float_integer_part(V * 1000.0) / 1000.0,   % (floats: a large negative integer would widen the ids)
+    atomics_to_string([R, " at ‘", X, "’"], T).
+span(unit, 3, 1, key, "pushes") :- unit_shown(_, _).
+span(unit, 3, K1, plain, X) :- unit_shown(L, J), promotes(L, J, K, T), piece_label_t(T, X), K1 is K + 1.
+span(unit, 1, 1, note, "point at a unit; click it to pin it, s silences it") :- \+ unit_shown(_, _).
+
+% ================================================================ the picture
+title("Language model").
+subtitle("A 260K-parameter transformer (stories260K) whose weights are facts: llm.lp tokenizes, embeds, runs its 5 layers and picks each next piece.").
+status(T) :- size(N), aggregate_all(count, muted(_, _), K), atomics_to_string([N, " pieces · ", K, " units silenced · ←→ the piece, ↑↓ the layer"], T).
+unit_value(L, P, J, V) :- here(P), neuron(L, P, J, V).
+unit_value(L, P, J, V) :- here(P), neuron_c(L, P, J, V).
+% each layer's scale: four times its units' mean size (a few fire far harder than the rest)
+:- table abs_sum(_, sum), abs_n(_, sum).
+abs_sum(L, A) :- window_from(B), neuron(L, P, _, V), P >= B, A is abs(V).
+abs_sum(L, A) :- window_from(B), neuron_c(L, P, _, V), P >= B, A is abs(V).
+abs_n(L, 1) :- window_from(B), neuron(L, P, _, _), P >= B.
+abs_n(L, 1) :- window_from(B), neuron_c(L, P, _, _), P >= B.
+scale(L, S) :- abs_sum(L, A), abs_n(L, N), S is max(0.000001, 4 * A / N).
+% the units at the piece chosen: a band of 7 rows a layer
+region(units, 0, 0, H, Y) :- hidden(H), layers(M), Y is 8 * M - 1.
+region_order(units, 0).
+cells(units, fire, J, Y, V) :- here(P), neuron(L, P, J, V0), scale(L, S), V is max(-1, min(1, V0 / S)),
+    between(0, 6, I), Y is (L - 1) * 8 + I.
+cells(units, fire, J, Y, V) :- here(P), neuron_c(L, P, J, V0), scale(L, S), V is max(-1, min(1, V0 / S)),
+    between(0, 6, I), Y is (L - 1) * 8 + I.
+ramp(fire, signed).
+box(units, band(L), 0, Y0, H, Y1) :- looked(L), hidden(H), Y0 is (L - 1) * 8 - 0.4, Y1 is Y0 + 7.8.
+style(band(L), tone, dim) :- looked(L).
+box(units, mark(L, J), X0, Y0, X1, Y1) :- pinned(L, J), X0 is J - 0.6, X1 is J + 1.6, Y0 is (L - 1) * 8 - 0.8, Y1 is Y0 + 8.6.
+style(mark(L, J), tone, hot) :- pinned(L, J).
+line(units, silenced(L, J), X0, Y0, X1, Y1) :- muted(L, J), X0 is J - 0.5, X1 is J + 1.5, Y0 is (L - 1) * 8, Y1 is Y0 + 7.
+style(silenced(L, J), tone, bad) :- muted(L, J).
+% the chosen layer: every piece (a row; the last 64) against every unit
+rows_a_piece(K) :- size(N), M is min(N, 64), K is max(1, 60 // M).
+region(map, 0, 0, H, Y) :- hidden(H), size(N), M is min(N, 64), rows_a_piece(K), Y is M * K.
+region_order(map, 1).
+cells(map, layer_map, J, Y, V) :- looked(L), rows_a_piece(K), window_from(B), neuron(L, P, J, V0), P >= B, scale(L, S),
+    V is max(-1, min(1, V0 / S)), K1 is K - 1, between(0, K1, I), Y is (P - B) * K + I.
+cells(map, layer_map, J, Y, V) :- looked(L), rows_a_piece(K), window_from(B), neuron_c(L, P, J, V0), P >= B, scale(L, S),
+    V is max(-1, min(1, V0 / S)), K1 is K - 1, between(0, K1, I), Y is (P - B) * K + I.
+ramp(layer_map, signed).
+box(map, row, -0.5, Y0, X1, Y1) :- here(P), window_from(B), P >= B, rows_a_piece(K), hidden(H), X1 is H + 0.5,
+    Y0 is (P - B) * K - 0.3, Y1 is Y0 + K + 0.6.
+style(row, tone, hot).
+% the chosen layer's heads: who each piece attends to (a row: a piece; along it, the ones before)
+region(heads, 0, 0, W, Hh) :- size(N), M is min(N, 64), W is 4 * (M + 2), Hh is 2 * (M + 2).   % (the last 64 pieces)
+region_order(heads, 2).
+cells(heads, attention, X, Y, A) :- looked(L), size(N), M is min(N, 64), window_from(B), att(L, H, P, Q, A0), Q >= B,
+    A is sqrt(A0), X is (H mod 4) * (M + 2) + Q - B, Y is (H // 4) * (M + 2) + P - B.
+cells(heads, attention, X, Y, A) :- looked(L), size(N), M is min(N, 64), window_from(B), att_c(L, H, P, Q, A0), Q >= B,
+    A is sqrt(A0), X is (H mod 4) * (M + 2) + Q - B, Y is (H // 4) * (M + 2) + P - B.
+ramp(attention, tint(hi)).
+% (what the three pictures are: llm.lp has text/2 of its own, so they are told in a panel)
+panel(legend, "The pictures", 4).
+span(legend, 1, 1, note, T) :- here(P), piece_label(P, L), atomics_to_string(["top: the feed-forward units at ‘", L, "’, a band a layer (amber +, teal −); click one to pin it"], T).
+span(legend, 2, 1, note, T) :- looked(L), atomics_to_string(["middle: layer ", L, ", every piece (a row; the last 64) against every unit"], T).
+span(legend, 3, 1, note, T) :- looked(L), atomics_to_string(["bottom: layer ", L, "'s 8 attention heads (the last 64 pieces) - a row: a piece; along it, the pieces before it it attends to"], T).

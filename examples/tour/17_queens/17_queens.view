@@ -1,0 +1,136 @@
+% 17_queens.view - the page of 17_queens.lp, as rules: the eight queens. The board shows one of
+% the placements p(8, L) the program builds as lists (row 8 first in the list, drawn at the top);
+% step through all 92 with the buttons or the arrow keys. Click a square to pin a queen there
+% (again: unpin): only the placements with the pinned queens are stepped through - the query
+% p(8, [0, 4|L]) of the file, by clicks. Beside it, the counting encoding q/5: how many states
+% (used columns and diagonals) each row has, merged - it counts the 92 without listing them.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot, as PLATO's
+% chess lessons drew a board: the dark squares dithered, the light ones dark; each queen a figure
+% (below, molten), clearing its square's dots as a character plotted in rewrite mode did.
+:- use_view(plato).
+:- include('17_queens.lp').
+
+% ================================================================ the state
+idx(0).                % the placement shown, among those that fit the pins
+:- state pin/2.        % pin(Row, Column): a queen pinned (rows 1..8, columns 0..7)
+
+pointer(board).
+square(R, X) :- down(board, A, B), X is floor(A), R is 8 - floor(B), col(X), dist(R).
+add pin(R, X) :- square(R, X), \+ pin(R, X).
+del pin(R, X) :- square(R, X), pin(R, X).
+del pin(R, Y) :- square(R, X), pin(R, Y), Y \== X.            % (one pin a row)
+add idx(0) :- square(_, _).
+del idx(_) :- square(_, _).
+add idx(0) :- clicked(board, unpin).
+del idx(_) :- clicked(board, unpin).
+del pin(R, X) :- clicked(board, unpin), pin(R, X).
+move(1) :- clicked(board, next).
+move(1) :- pressed(arrowright).
+move(-1) :- clicked(board, prev).
+move(-1) :- pressed(arrowleft).
+add idx(J) :- move(D), idx(I), fitting(N), N > 0, J is (I + D + N) mod N.
+del idx(_) :- move(_).
+key(arrowright). key(arrowleft).
+
+% ================================================================ the placements
+sol(L) :- p(8, L).
+suf(L, L) :- sol(L).
+suf(T, L) :- suf([_|T], L).
+at(L, R, X) :- suf([X|T], L), p(R, [X|T]).                  % (row R of L: column X)
+clash(L) :- sol(L), pin(R, X), at(L, R, Y), Y \== X.
+fits(L) :- sol(L), \+ clash(L).
+:- table fitting(sum).
+fitting(N) :- fits(_), N = 1.
+rank(L, I) :- fits(L), aggregate_all(count, (fits(M), M @< L), I).
+shown(L) :- idx(I), rank(L, I).
+
+% ================================================================ the board (column X right, row 8 at the top)
+region(board, -0.2, -0.2, 8.2, 8.2).
+region_order(board, 0).
+point_size(board, 1).                                      % (a point of size 1: a square wide)
+% the dark squares: dither, a quarter of the dots lit (the light squares dark)
+cells(board, dark, X, Y, 0.25) :- col(X), dist(R), Y is 8 - R, (X + Y) mod 2 =:= 1.
+ramp(dark, tint(line)).
+box(board, frame, 0, 0, 8, 8).
+style(frame, tone, line).
+node(board, q(R), PX, PY) :- shown(L), at(L, R, X), PX is X + 0.5, PY is 8 - R + 0.5.
+glyph(q(R), queen) :- dist(R).
+size(q(R), 0.8) :- dist(R).
+style(q(R), tone, line) :- dist(R), \+ pinned_q(R).
+style(q(R), tone, hot) :- pinned_q(R).
+pinned_q(R) :- shown(L), at(L, R, X), pin(R, X).
+% (under a queen its square cleared, all but a rim: the figure on dark ground, as a character
+% plotted in rewrite mode)
+box(board, clear(R), X0, Y0, X1, Y1) :- shown(L), at(L, R, X), X0 is X + 0.15, Y0 is 8 - R + 0.15, X1 is X + 0.85, Y1 is 8 - R + 0.85.
+style(clear(R), tone, bg) :- dist(R).
+style(clear(R), fill, bg) :- dist(R).
+style(clear(R), fill_alpha, 1) :- dist(R).
+box(board, pinned, X0, Y0, X1, Y1) :- pin(R, X), X0 is X + 0.05, Y0 is 8 - R + 0.05, X1 is X + 0.95, Y1 is 8 - R + 0.95.
+style(pinned, tone, hot).  style(pinned, dash, [0.1, 0.08]).  style(pinned, width, 2).
+text(board, rank(R), -0.12, Y, R) :- dist(R), Y is 8 - R + 0.5.
+style(rank(R), anchor, end) :- dist(R).
+style(rank(R), tone, mid) :- dist(R).
+style(rank(R), size, 11) :- dist(R).
+
+% ================================================================ the queen, a figure (32 units a side, y down)
+% a chess queen's silhouette: a base, a foot, a flaring body (thick: it glows hottest), a collar, a
+% crown of five points, a pearl on each
+fig_grid(queen, 32).
+fig_part(queen, base, 1, fill).   fig_limb(queen, base, 8, 28, 24, 28, 2.2, 2.2, 0).
+fig_part(queen, foot, 2, fill).   fig_limb(queen, foot, 10.5, 24.2, 21.5, 24.2, 1.3, 1.3, 0).
+fig_part(queen, body, 3, fill).
+fig_pt(queen, body, 1, 10, 22.6).  fig_pt(queen, body, 2, 22, 22.6).  fig_pt(queen, body, 3, 18.6, 13.2).
+fig_pt(queen, body, 4, 13.4, 13.2).  fig_round(queen, body, 2).
+fig_part(queen, collar, 4, fill). fig_limb(queen, collar, 12, 11.4, 20, 11.4, 1.2, 1.2, 0).
+fig_part(queen, crown, 5, fill).
+fig_pt(queen, crown, 1, 11.6, 9.8).  fig_pt(queen, crown, 2, 6.4, 5.4).  fig_pt(queen, crown, 3, 9.8, 7.0).
+fig_pt(queen, crown, 4, 11, 3.8).  fig_pt(queen, crown, 5, 13.6, 6.6).  fig_pt(queen, crown, 6, 16, 3.0).
+fig_pt(queen, crown, 7, 18.4, 6.6).  fig_pt(queen, crown, 8, 21, 3.8).  fig_pt(queen, crown, 9, 22.2, 7.0).
+fig_pt(queen, crown, 10, 25.6, 5.4).  fig_pt(queen, crown, 11, 20.4, 9.8).
+pearl(1, 5.8, 4.2). pearl(2, 10.8, 2.4). pearl(3, 16, 1.6). pearl(4, 21.2, 2.4). pearl(5, 26.2, 4.2).
+fig_part(queen, pearl(I), 6, fill) :- pearl(I, _, _).
+fig_oval(queen, pearl(I), X, Y, 1.5, 1.5) :- pearl(I, X, Y).
+
+% ================================================================ the counting encoding: states a row
+:- table states(_, sum).
+states(R, 1) :- q(R, _, _, _, _).
+:- table most_states(max).
+most_states(N) :- states(_, N).
+region(count, -0.5, 4.55, 9.5, -0.25).                     % (bars 3 high, two lines of title over them)
+region_order(count, 1).
+region_scale(count, 0.6).
+% (a bar dithered, a third of its dots lit)
+box(count, bar(R), X0, 0, X1, H) :- states(R, N), most_states(M), X0 is R + 0.15, X1 is R + 0.85, H is 3 * N / M.
+style(bar(R), tone, line) :- states(R, _).
+style(bar(R), fill, line) :- states(R, _).
+style(bar(R), fill_alpha, 0.33) :- states(R, _).
+text(count, n(R), X, Y, N) :- states(R, N), most_states(M), X is R + 0.5, Y is 3 * N / M + 0.2.
+style(n(R), anchor, middle) :- states(R, _).
+style(n(R), size, 15) :- states(R, _).
+style(n(R), tone, line) :- states(R, _).
+% (the title in two lines: in one it ran past the region's right edge, cut off by the panel)
+text(count, ctitle, 0, 4.3, "q/5: the states after each row").
+text(count, ctitle2, 0, 3.85, "(columns and diagonals used, as sets)").
+style(ctitle, tone, mid).  style(ctitle, size, 16).
+style(ctitle2, tone, mid).  style(ctitle2, size, 16).
+
+% ================================================================ the panels
+plato_theme(plato1).          % (one bit a dot: the board dithered, the bars too)
+title("Eight queens").
+subtitle("92 placements: built as lists by p/2, counted without listing by q/5 (sets and sum).").
+status(T) :- fitting(N), N > 0, idx(I), I1 is I + 1, atomics_to_string(["placement ", I1, " of ", N, " · ← → step · click a square: pin a queen there"], T).
+status("no placement has these queens: click a pin to take it away") :- \+ fits(_).
+
+panel(board, "Placements", 1).
+button(board, 1, 1, prev, "←").
+button(board, 1, 2, next, "→").
+button(board, 1, 3, unpin, "Unpin all").
+off(board, unpin) :- \+ pin(_, _).
+span(board, 1, 4, plain, T) :- fitting(N), N > 0, idx(I), I1 is I + 1, atomics_to_string([I1, " / ", N], T).
+span(board, 2, 1, strong, T) :- shown(L), term_to_atom(L, A), atomics_to_string(["p(8, ", A, ")"], T).
+span(board, 3, 1, key, T) :- pin(_, _), findall(K-X, (pin_or_free(R, X), K is 9 - R), Ps), msort(Ps, S), pairs_values(S, Xs),
+    atomic_list_concat(Xs, ", ", J), atomics_to_string(["[", J, "]"], A),
+    atomics_to_string(["pinned: p(8, ", A, ")"], T).
+pin_or_free(R, X) :- pin(_, _), dist(R), pin(R, X).
+pin_or_free(R, '_') :- pin(_, _), dist(R), \+ pin(R, _).
+span(board, 4, 1, note, T) :- solutions(N), atomics_to_string(["solutions(", N, "): the same count by q/5, a dynamic program over sets"], T).

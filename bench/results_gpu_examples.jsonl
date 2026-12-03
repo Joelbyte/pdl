@@ -1,0 +1,65 @@
+{"answer": "[(0, 1), (1, 9), (2, 54), (3, 321), (4, 1847), (5, 9992), (6, 50136), (7, 227536", "ok": true, "seconds": 3.527095500001451, "name": "cube", "size": null, "system": "pdl", "device": "cpu"}
+{"answer": "[(0, 1), (1, 9), (2, 54), (3, 321), (4, 1847), (5, 9992), (6, 50136), (7, 227536", "ok": true, "seconds": 0.2799870829912834, "name": "cube", "size": null, "system": "pdl", "device": "mps"}
+{"answer": "[(0, 1), (1, 9), (2, 54), (3, 321), (4, 1847), (5, 9992), (6, 50136), (7, 227536", "ok": true, "seconds": 2.127019332983764, "name": "cube", "size": null, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "[(0, 1), (1, 9), (2, 54), (3, 321), (4, 1847), (5, 9992), (6, 50136), (7, 227536", "ok": true, "seconds": 0.31102083300356753, "name": "cube", "size": null, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "[(0, 1), (1, 9), (2, 54), (3, 321), (4, 1847), (5, 9992), (6, 50136), (7, 227536", "ok": true, "seconds": 0.0, "name": "cube", "size": null, "system": "reference", "device": "cpu"}
+{"answer": "(851051, 1580, 659342700)", "ok": true, "seconds": 4.946531708003022, "name": "flow", "size": 1024, "system": "pdl", "device": "cpu"}
+{"answer": "(851051, 1580, 659342700)", "ok": true, "seconds": 0.4795435410051141, "name": "flow", "size": 1024, "system": "pdl", "device": "mps"}
+{"answer": "(851051, 1580, 659342700)", "ok": true, "seconds": 2.021990667009959, "name": "flow", "size": 1024, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "(851051, 1580, 659342700)", "ok": true, "seconds": 1.0568322080071084, "name": "flow", "size": 1024, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "(851051, 1580, 659342700)", "ok": true, "seconds": 1.078027874988038, "name": "flow", "size": 1024, "system": "reference", "device": "cpu"}
+{"answer": "(212851, 806, 82914808)", "ok": true, "seconds": 1.4673543749959208, "name": "flow", "size": 512, "system": "pdl", "device": "cpu"}
+{"answer": "(212851, 806, 82914808)", "ok": true, "seconds": 0.18649349999031983, "name": "flow", "size": 512, "system": "pdl", "device": "mps"}
+{"answer": "(212851, 806, 82914808)", "ok": true, "seconds": 0.36692733300151303, "name": "flow", "size": 512, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "(212851, 806, 82914808)", "ok": true, "seconds": 0.14415820798603818, "name": "flow", "size": 512, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "(212851, 806, 82914808)", "ok": true, "seconds": 0.23822108400054276, "name": "flow", "size": 512, "system": "reference", "device": "cpu"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 2.7723106250050478, "name": "align", "size": 100, "system": "pdl", "device": "cpu"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.16168758299318142, "name": "align", "size": 100, "system": "pdl", "device": "mps"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.02877600002102554, "name": "align", "size": 100, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.02396962497732602, "name": "align", "size": 100, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.09478862502146512, "name": "align", "size": 100, "system": "reference", "device": "cpu"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 7.193473124993034, "name": "align", "size": 300, "system": "pdl", "device": "cpu"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.37677537501440383, "name": "align", "size": 300, "system": "pdl", "device": "mps"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.04630495799938217, "name": "align", "size": 300, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.024611542001366615, "name": "align", "size": 300, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "[(0, 174), (1, 49), (2, 176), (3, 58), (4, 170), (5, 48), (6, 176), (7, 52), (8,", "ok": true, "seconds": 0.28295366602833383, "name": "align", "size": 300, "system": "reference", "device": "cpu"}
+{"answer": "(12561, 4, 3, 23, 2814905)", "ok": true, "seconds": 0.2577685420110356, "name": "graph", "size": 14, "system": "pdl", "device": "cpu"}
+{"answer": "(12561, 4, 3, 23, 2814905)", "ok": true, "seconds": 0.11864904197864234, "name": "graph", "size": 14, "system": "pdl", "device": "mps"}
+{"answer": "(12561, 4, 3, 23, 2814905)", "ok": true, "seconds": 0.12397529202280566, "name": "graph", "size": 14, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "(12561, 4, 3, 23, 2814905)", "ok": true, "seconds": 0.03322325000772253, "name": "graph", "size": 14, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "(12561, 4, 3, 23, 2814905)", "ok": true, "seconds": 0.6272608329891227, "name": "graph", "size": 14, "system": "reference", "device": "cpu"}
+{"answer": "(46707, 4, 7, 24, 15513994)", "ok": true, "seconds": 1.4958839169994462, "name": "graph", "size": 16, "system": "pdl", "device": "cpu"}
+{"answer": "(46707, 4, 7, 24, 15513994)", "ok": true, "seconds": 0.27161362499464303, "name": "graph", "size": 16, "system": "pdl", "device": "mps"}
+{"answer": "(46707, 4, 7, 24, 15513994)", "ok": true, "seconds": 0.6647217499848921, "name": "graph", "size": 16, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "(46707, 4, 7, 24, 15513994)", "ok": true, "seconds": 0.15704449999611825, "name": "graph", "size": 16, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "(46707, 4, 7, 24, 15513994)", "ok": true, "seconds": 4.185947124991799, "name": "graph", "size": 16, "system": "reference", "device": "cpu"}
+{"answer": "[349309, 333886, 358843, 310125, 297215, 282463, 272569, 260842, 252930, 243588,", "ok": true, "seconds": 4.034076750016538, "name": "life", "size": 1024, "system": "pdl", "device": "cpu"}
+{"answer": "[349309, 333886, 358843, 310125, 297215, 282463, 272569, 260842, 252930, 243588,", "ok": true, "seconds": 2.1879948749847244, "name": "life", "size": 1024, "system": "pdl", "device": "mps"}
+{"answer": "[349309, 333886, 358843, 310125, 297215, 282463, 272569, 260842, 252930, 243588,", "ok": true, "seconds": 0.1278417090070434, "name": "life", "size": 1024, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "[349309, 333886, 358843, 310125, 297215, 282463, 272569, 260842, 252930, 243588,", "ok": true, "seconds": 0.07890220801346004, "name": "life", "size": 1024, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "[349309, 333886, 358843, 310125, 297215, 282463, 272569, 260842, 252930, 243588,", "ok": true, "seconds": 0.2521352920157369, "name": "life", "size": 1024, "system": "reference", "device": "cpu"}
+{"answer": "[21854, 20916, 22546, 19347, 18588, 17398, 17016, 15895, 15329, 14850, 14481, 13", "ok": true, "seconds": 0.6930630829883739, "name": "life", "size": 256, "system": "pdl", "device": "cpu"}
+{"answer": "[21854, 20916, 22546, 19347, 18588, 17398, 17016, 15895, 15329, 14850, 14481, 13", "ok": true, "seconds": 0.4572468749829568, "name": "life", "size": 256, "system": "pdl", "device": "mps"}
+{"answer": "[21854, 20916, 22546, 19347, 18588, 17398, 17016, 15895, 15329, 14850, 14481, 13", "ok": true, "seconds": 0.07589941599871963, "name": "life", "size": 256, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "[21854, 20916, 22546, 19347, 18588, 17398, 17016, 15895, 15329, 14850, 14481, 13", "ok": true, "seconds": 0.017087125015677884, "name": "life", "size": 256, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "[21854, 20916, 22546, 19347, 18588, 17398, 17016, 15895, 15329, 14850, 14481, 13", "ok": true, "seconds": 0.034173416992416605, "name": "life", "size": 256, "system": "reference", "device": "cpu"}
+{"answer": "(182143, 2612, 19)", "ok": true, "seconds": 5.642805250012316, "name": "chomp", "size": 10, "system": "pdl", "device": "cpu"}
+{"answer": "(182143, 2612, 19)", "ok": true, "seconds": 2.0231925419939216, "name": "chomp", "size": 10, "system": "pdl", "device": "mps"}
+{"error": "-", "name": "chomp", "size": 10, "system": "PyTorch by hand", "device": "cpu"}
+{"error": "-", "name": "chomp", "size": 10, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "(182143, 2612, 19)", "ok": true, "seconds": 8.139077667001402, "name": "chomp", "size": 10, "system": "reference", "device": "cpu"}
+{"answer": "(12547, 322, 15)", "ok": true, "seconds": 0.41504570801043883, "name": "chomp", "size": 8, "system": "pdl", "device": "cpu"}
+{"answer": "(12547, 322, 15)", "ok": true, "seconds": 0.3298855419852771, "name": "chomp", "size": 8, "system": "pdl", "device": "mps"}
+{"error": "-", "name": "chomp", "size": 8, "system": "PyTorch by hand", "device": "cpu"}
+{"error": "-", "name": "chomp", "size": 8, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "(12547, 322, 15)", "ok": true, "seconds": 0.3173964169982355, "name": "chomp", "size": 8, "system": "reference", "device": "cpu"}
+{"answer": "([(0, 59, 60), (1, 199, 190), (2, 189, 50), (3, 49, 185), (4, 124, 120), (5, 214", "ok": true, "seconds": 4.507189083000412, "name": "kmeans", "size": 125000, "system": "pdl", "device": "cpu"}
+{"answer": "([(0, 59, 60), (1, 199, 190), (2, 189, 50), (3, 49, 185), (4, 124, 120), (5, 214", "ok": true, "seconds": 1.971889167005429, "name": "kmeans", "size": 125000, "system": "pdl", "device": "mps"}
+{"answer": "([(0, 59, 60), (1, 199, 190), (2, 189, 50), (3, 49, 185), (4, 124, 120), (5, 214", "ok": true, "seconds": 0.05955050000920892, "name": "kmeans", "size": 125000, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "([(0, 59, 60), (1, 199, 190), (2, 189, 50), (3, 49, 185), (4, 124, 120), (5, 214", "ok": true, "seconds": 0.03264558399678208, "name": "kmeans", "size": 125000, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "([(0, 59, 60), (1, 199, 190), (2, 189, 50), (3, 49, 185), (4, 124, 120), (5, 214", "ok": true, "seconds": 0.13036008400376886, "name": "kmeans", "size": 125000, "system": "reference", "device": "cpu"}
+{"answer": "([(0, 60, 60), (1, 200, 190), (2, 190, 50), (3, 50, 185), (4, 125, 120), (5, 215", "ok": true, "seconds": 0.8334887079836335, "name": "kmeans", "size": 20000, "system": "pdl", "device": "cpu"}
+{"answer": "([(0, 60, 60), (1, 200, 190), (2, 190, 50), (3, 50, 185), (4, 125, 120), (5, 215", "ok": true, "seconds": 0.44971112499479204, "name": "kmeans", "size": 20000, "system": "pdl", "device": "mps"}
+{"answer": "([(0, 60, 60), (1, 200, 190), (2, 190, 50), (3, 50, 185), (4, 125, 120), (5, 215", "ok": true, "seconds": 0.017802499991375953, "name": "kmeans", "size": 20000, "system": "PyTorch by hand", "device": "cpu"}
+{"answer": "([(0, 60, 60), (1, 200, 190), (2, 190, 50), (3, 50, 185), (4, 125, 120), (5, 215", "ok": true, "seconds": 0.01251329097431153, "name": "kmeans", "size": 20000, "system": "PyTorch by hand", "device": "mps"}
+{"answer": "([(0, 60, 60), (1, 200, 190), (2, 190, 50), (3, 50, 185), (4, 125, 120), (5, 215", "ok": true, "seconds": 0.0261756670079194, "name": "kmeans", "size": 20000, "system": "reference", "device": "cpu"}

@@ -1,0 +1,54 @@
+% lamplight.view - 03_plato.lp drawn with the PLATO kit (pdl/views/plato.view; docs/plato.md).
+:- use_view(plato).            % the kit: the theme, the figure language, the tiles, the board
+:- include('03_plato.lp').     % the program: room/2, lamp/2, light/3, round/3, laps/1
+
+plato_theme(plato1).           % one bit a dot (leave it out: PLATO's orange with shades)
+title("Lamplight").
+subtitle("a lamp, its light as dither, and a walker going round").
+region(room, 0, 0, 10, 7).     % the room's squares, y down
+point_size(room, 1).           % a figure of size 1 is a square wide
+
+% ---------------------------------------------------------------- the room, as tiles
+board(room, room, 0, 0, 1).    % board `room` in region `room`, its corner at 0, 0, a square a unit
+board_floor(room, X, Y) :- room(X, Y).   % (the kit puts walls round the open squares)
+
+% ---------------------------------------------------------------- the light, as dither
+cells(room, light, X, Y, V) :- light(X, Y, V).
+ramp(light, heat).
+
+% ---------------------------------------------------------------- two figures of our own
+% A figure is parts laid down in order (pdl/views/figure.view); 16 units a side, y down.
+fig_grid(walker, 16).
+fig_part(walker, head, 1, fill).  fig_oval(walker, head, 8, 3.5, 2.2, 2.2).
+fig_part(walker, body, 2, fill).  fig_limb(walker, body, 8, 6.5, 8, 10.5, 2.2, 1.8, 0.3).
+fig_part(walker, arm_l, 3, join). fig_limb(walker, arm_l, 6.5, 7, 4.5, 10.5, 0.8, 0.6, 0).
+fig_part(walker, arm_r, 4, join). fig_limb(walker, arm_r, 9.5, 7, 11.5, 10.5, 0.8, 0.6, 0).
+fig_part(walker, leg_l, 5, fill). fig_limb(walker, leg_l, 7.2, 11, 6, 15, 0.9, 0.7, 0).
+fig_part(walker, leg_r, 6, fill). fig_limb(walker, leg_r, 8.8, 11, 10, 15, 0.9, 0.7, 0).
+
+fig_grid(lamp, 16).
+fig_part(lamp, stand, 1, fill).   fig_limb(lamp, stand, 8, 15, 8, 10.5, 1.6, 0.7, 0).
+fig_part(lamp, flame, 2, fill).   fig_oval(lamp, flame, 8, 6.5, 2.2, 3.6).
+fig_part(lamp, core, 3, cut).     fig_oval(lamp, core, 8, 7.5, 0.8, 1.4).
+% its flicker: two more frames, lamp_f1 and lamp_f2 (figure.view's loop `flicker` plays
+% lamp, lamp_f1, lamp_f2), each the lamp with its flame drawn again a little otherwise
+fig_like(lamp_f1, lamp).  fig_drop(lamp_f1, flame).
+fig_part(lamp_f1, flame1, 2, fill).  fig_oval(lamp_f1, flame1, 7.6, 6.1, 2.0, 4.0).
+fig_like(lamp_f2, lamp).  fig_drop(lamp_f2, flame).
+fig_part(lamp_f2, flame2, 2, fill).  fig_oval(lamp_f2, flame2, 8.4, 6.8, 2.3, 3.3).
+
+% ---------------------------------------------------------------- on the board
+board_piece(room, lamp, X, Y, lamp) :- lamp(X, Y).
+style(lamp, fig_loop, flicker).
+style(lamp, tone, line).
+board_piece(room, walker, X, Y, walker) :- step(K), round(K, X, Y).
+style(walker, tone, line).
+
+% ---------------------------------------------------------------- the clock: a step a tick
+:- state step/1.
+step(0).
+timer(walk, 450).
+tween(450).                    % (each step glides into the next)
+add step(K1) :- ticked(walk), step(K), laps(N), K1 is (K + 1) mod N.
+del step(K) :- ticked(walk), step(K).
+status(S) :- step(K), atomics_to_string(["step ", K, " of the round"], S).

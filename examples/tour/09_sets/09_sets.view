@@ -1,0 +1,133 @@
+% 09_sets.view - the page of 09_sets.lp, as rules: finite sets as values. On the left, the graph
+% of nb/2 (each vertex's neighbours, a set): its cliques, grown one vertex at a time by
+% intersecting neighbour sets - choose a size, then a clique, and it lights up; click a vertex:
+% its set of neighbours. On the right, Held-Karp over four cities: hk(S, V, C), the cheapest
+% path from city 0 through the set S ending at V; slide the size of S and click an entry to
+% see its path; with no entry chosen, the optimal tour (tour/1) is drawn.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: the names
+% outside the ring and the map, the roads' costs off the crossing of the diagonals.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('09_sets.lp').
+:- op(450, xfx, ..).
+:- op(700, xfx, in).
+:- op(700, xfx, notin).
+
+% ================================================================ the state
+size_k(3).             % the clique size listed
+:- state pick/1.       % the clique chosen (a set)
+:- state who/1.        % the vertex clicked
+hsize(4).              % the size of S listed for Held-Karp
+:- state hsel/2.       % the hk entry chosen: hk(S, V, _)
+
+add size_k(K) :- clicked(cliques, k(K)).
+del size_k(_) :- clicked(cliques, k(_)).
+del pick(_) :- clicked(cliques, k(_)).
+add pick(S) :- clicked(cliques, c(S)).
+del pick(_) :- clicked(cliques, c(_)).
+add who(X) :- clicked(node, v(X)).
+del who(_) :- clicked(node, _).
+add hsize(K) :- slid(hk, size, K).
+del hsize(_) :- slid(hk, size, _).
+del hsel(_, _) :- slid(hk, size, _).
+add hsel(S, V) :- clicked(hk, h(S, V)).
+del hsel(_, _) :- clicked(hk, _).
+
+% ================================================================ sets as text
+vertex(X) :- nb(X, _).
+city(X) :- d(X, _, _).
+elem(S, X) :- clique(S, _), vertex(X), X in S.
+elem(S, X) :- hk(S, _, _), city(X), X in S.
+set_text(S, T) :- clique(S, _), findall(X, elem(S, X), L), atomic_list_concat(L, ", ", J), atomics_to_string(["{", J, "}"], T).
+set_text(S, T) :- hk(S, _, _), findall(X, elem(S, X), L), atomic_list_concat(L, ", ", J), atomics_to_string(["{", J, "}"], T).
+nb_text(X, T) :- nb(X, S), findall(Y, (vertex(Y), Y in S), L), atomic_list_concat(L, ", ", J), atomics_to_string(["{", J, "}"], T).
+
+% ================================================================ the cliques
+shown_clique(S) :- pick(S).
+shown_clique(S) :- \+ pick(_), size_k(K), largest(K), clique(S, _), K =:= card(S).
+lit_v(X) :- shown_clique(S), elem(S, X).
+region(graph, -1.6, -1.45, 1.6, 1.45).
+region_order(graph, 0).
+:- table vertices(sum).
+vertices(N) :- vertex(_), N = 1.
+node(graph, v(X), PX, PY) :- vertex(X), vertices(N), A is 2 * pi * X / N - pi / 2, PX is cos(A), PY is sin(A).
+% the names outside the ring, clear of every chord: to the side a vertex is on
+ring(X, A) :- vertex(X), vertices(N), A is 2 * pi * X / N - pi / 2.
+side(X, start) :- ring(X, A), cos(A) > 0.3.
+side(X, end) :- ring(X, A), cos(A) < -0.3.
+side(X, middle) :- ring(X, A), abs(cos(A)) =< 0.3.
+text(graph, name(X), TX, TY, X) :- ring(X, A), side(X, S), S \== middle, TX is 1.17 * cos(A), TY is 1.17 * sin(A).
+text(graph, name(X), TX, TY, X) :- ring(X, A), side(X, middle), TX is cos(A), TY is 1.24 * sin(A).
+style(name(X), anchor, S) :- side(X, S).
+style(name(X), size, 17) :- vertex(X).
+style(name(X), tone, hot) :- who(X).
+style(name(X), tone, hi) :- vertex(X), \+ who(X).
+size(v(X), 1.4) :- vertex(X).
+fill(v(X)) :- lit_v(X).
+cursor(v(X)) :- who(X).
+halo(v(Y)) :- who(X), nb(X, S), vertex(Y), Y in S.
+edge(v(X), v(Y)) :- nb(X, S), vertex(Y), Y in S, X < Y.
+edge_style(v(X), v(Y), lit) :- lit_v(X), lit_v(Y), nb(X, S), Y in S, X < Y.
+
+% ================================================================ Held-Karp
+spot(0, 0, 0). spot(1, 2, 0). spot(2, 2, 1.4). spot(3, 0, 1.4).
+region(cities, -0.9, -0.5, 2.9, 1.9).
+region_order(cities, 1).
+node(cities, c(X), PX, PY) :- city(X), spot(X, PX, PY).
+% the cities' names outside the map, away from its middle (where the roads cross)
+text(cities, cname(X), TX, TY, T) :- city(X), spot(X, PX, PY), TX is PX + 0.14 * (PX - 1), TY is PY + 0.15 * (PY - 0.7) / 0.7 + 0.02, city_name(X, T).
+city_name(0, "0 start").
+city_name(X, X) :- city(X), X > 0.
+style(cname(X), anchor, end) :- spot(X, 0, _).
+style(cname(X), anchor, start) :- spot(X, 2, _).
+style(cname(X), size, 17) :- city(X).
+style(cname(X), tone, hi) :- city(X).
+size(c(X), 1.4) :- city(X).
+line(cities, road, X1, Y1, X2, Y2) :- d(A, B, _), A < B, spot(A, X1, Y1), spot(B, X2, Y2).
+% (each road's cost a third of the way along it, beside it - the two diagonals cross in the middle)
+text(cities, cost(A, B), X, Y, C) :- d(A, B, C), A < B, spot(A, X1, Y1), spot(B, X2, Y2), DX is X2 - X1, DY is Y2 - Y1,
+    L is sqrt(DX * DX + DY * DY), X is X1 + 0.3 * DX + 0.15 * DY / L, Y is Y1 + 0.3 * DY - 0.15 * DX / L.
+style(cost(A, B), anchor, middle) :- d(A, B, _), A < B.
+style(cost(A, B), size, 18) :- d(A, B, _), A < B.
+style(road, tone, faint).  style(road, width, 1).
+style(cost(A, B), tone, mid) :- d(A, B, _), A < B.
+% a path, back from its end: hk(S, V, C) came from hk(S \ {V}, U, C - d(U, V))
+start(S, V, C) :- hsel(S, V), hk(S, V, C).
+start(S, V, C0) :- \+ hsel(_, _), closing(S, V0), V = V0, hk(S, V, C0).   % (one way round: the lower last city)
+ends(S, V) :- n(N), S is {0..N - 1}, hk(S, V, C0), d(V, 0, D), tour(T), C0 + D =:= T.
+closing(S, V) :- ends(S, _), aggregate_all(min(W), ends(S, W), V).
+back(S, V, C) :- start(S, V, C).
+back(S2, U, C1) :- back(S, V, C), V \== 0, S2 is S \ {V}, hk(S2, U, C1), d(U, V, D), C1 + D =:= C.
+leg(U, V) :- back(S, V, C), V \== 0, S2 is S \ {V}, hk(S2, U, C1), d(U, V, D), C1 + D =:= C.
+leg(V, 0) :- \+ hsel(_, _), start(_, V, _).
+% (a leg from rim to rim, its head on B's rim: drawn to the centre, the head lay under the point)
+line(cities, leg, X1, Y1, X2, Y2) :- leg(A, B), spot(A, AX, AY), spot(B, BX, BY), DX is BX - AX, DY is BY - AY,
+    L is sqrt(DX * DX + DY * DY), X1 is AX + 0.08 * DX / L, Y1 is AY + 0.08 * DY / L, X2 is BX - 0.08 * DX / L, Y2 is BY - 0.08 * DY / L.
+arrow(leg).
+style(leg, tone, hot).  style(leg, width, 1.6).
+cursor(c(V)) :- hsel(_, V).
+fill(c(X)) :- hsel(S, _), city(X), X in S.
+
+% ================================================================ the panels
+title("Sets").
+subtitle("a set of small integers is one value: a key, a join column, a group - cliques, and Held-Karp's subsets.").
+status(T) :- largest(K), tour(C), atomics_to_string(["the largest clique: ", K, " vertices · the cheapest tour: ", C, " · choose a clique, an hk entry, or click a vertex"], T).
+
+panel(cliques, "Cliques", 1).
+span(cliques, 1, 1, key, "size").
+button(cliques, 1, K, k(K), K) :- between(1, 3, K).
+on(cliques, k(K)) :- size_k(K).
+link(cliques, c(T), 1, c(S), T) :- size_k(K), clique(S, _), K =:= card(S), set_text(S, T).
+on(cliques, c(S)) :- shown_clique(S).
+span(cliques, 9, 1, note, "clique(S2, C2) :- clique(S, C), nb(Y, N), Y in C, Y > max(S), S2 is S \\/ {Y}, C2 is C /\\ N.").
+span(cliques, 10, 1, plain, T) :- who(X), nb_text(X, N), atomics_to_string(["nb(", X, ", ", N, ")"], T).
+
+panel(hk, "Held-Karp", 2).
+span(hk, 1, 1, key, "|S|").
+range(hk, 1, 2, size, 1, 4, K) :- hsize(K).
+span(hk, 1, 3, plain, K) :- hsize(K).
+link(hk, h(T, V), 1, h(S, V), L) :- hsize(K), hk(S, V, C), K =:= card(S), set_text(S, T),
+    atomics_to_string(["hk(", T, ", ", V, ", ", C, ")"], L).
+on(hk, h(S, V)) :- hsel(S, V).
+span(hk, 9, 1, note, "click an entry: the cheapest path from 0 through S, ending at V") :- \+ hsel(_, _).
+span(hk, 10, 1, strong, T) :- \+ hsel(_, _), tour(C), atomics_to_string(["tour(", C, "): the lit tour, back to 0"], T).

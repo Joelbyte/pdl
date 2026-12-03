@@ -1,0 +1,1287 @@
+[
+ [
+  {
+   "player": "do you have a brother?",
+   "reply": "Come in. Mind the lintel; it has a temper. My brother Corwin, elder by two years. We delved together twenty years. He went down to the fifth and didn't come up.",
+   "move": "mem(life_brother_who)"
+  },
+  {
+   "player": "what happened to him?",
+   "reply": "We went down together, to the fifth level. I turned back on the stairs; he went on toward the ember, and the warden kept him.",
+   "move": "mem(stress6_brother_what_happened_then)"
+  },
+  {
+   "player": "how do you know the warden got him? did you see it?",
+   "reply": "I didn't see it. I found his lantern on the stairs of the fifth level. No bones, no Corwin. That's all the knowing I have.",
+   "move": "mem(followup_brother_how_know)"
+  },
+  {
+   "player": "so you weren't there",
+   "reply": "Lost an eye, not my ears. That'll be noted on your bill.",
+   "move": "hurt_by"
+  },
+  {
+   "player": "when was this?",
+   "reply": "Twelve years ago, near enough.",
+   "move": "kb(when(brannoc_went_back))"
+  },
+  {
+   "player": "and you never went back for him?",
+   "reply": "Twice. I went back down twice. Found his lantern on the fifth-level stairs, and nothing else.",
+   "move": "mem(brk_brother_search)"
+  }
+ ],
+ [
+  {
+   "player": "who's the warden?",
+   "reply": "Come in. Mind the lintel; it has a temper. The warden guards the ember. Big, patient, and it does not sleep. That is all I will say to a stranger.",
+   "move": "answer(describe(warden))"
+  },
+  {
+   "player": "who put it there?",
+   "reply": "Who made it is a better question than I can answer. Maybe the same thing that made the ember. Maybe not.",
+   "move": "mem(followup_warden_origin)"
+  },
+  {
+   "player": "who told you that?",
+   "reply": "Village talk. Some of it's even true. Who set the warden to guard the ember, nobody knows. Plenty say they do.",
+   "move": "kb(source(warden_maker_unknown))"
+  },
+  {
+   "player": "you said Hathe put it there",
+   "reply": "I never said that.",
+   "move": "kb(never_said)"
+  },
+  {
+   "player": "ok. does it ever sleep?",
+   "reply": "Sneak past it? Plenty have thought of that. The warden thought of it first, and stayed awake.",
+   "move": "mem(brk_warden_sleep)"
+  },
+  {
+   "player": "how would you know if it did",
+   "reply": "Big, patient, and it does not sleep. Never tires, never leaves the fifth level.",
+   "move": "kb(tell(warden_never_sleeps))"
+  }
+ ],
+ [
+  {
+   "player": "what's the ember?",
+   "reply": "Come in. Mind the lintel; it has a temper. The thing at the bottom: five levels down, in the deepest hall, with the warden beside it. Everyone wants it. Nobody should.",
+   "move": "mem(lore_ember_what)"
+  },
+  {
+   "player": "tell me more",
+   "reply": "On winter nights, so the children say, the ember breathes, and you can hear it from the top stair.",
+   "move": "kb(more(ember_breathing))"
+  },
+  {
+   "player": "why do you want it in the sea?",
+   "reply": "Never seen it. Father sailed on it and it kept him, the way the vaults kept Corwin. One day I mean to stand on a beach and throw something very warm into it.",
+   "move": "tell(sea)"
+  },
+  {
+   "player": "have you ever seen it yourself?",
+   "reply": "I did. I'd hoped to see Corwin. I saw the ember instead. Bad trade.",
+   "move": "mem(followup_ember_seen)"
+  },
+  {
+   "player": "how close did you get",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "personal"
+  },
+  {
+   "player": "what does it look like then",
+   "reply": "Tea by day. One small ale at night, raised to Corwin. A delver who drinks before the stairs never finds the bottom of them, or the top again.",
+   "move": "answer(describe(ale))"
+  }
+ ],
+ [
+  {
+   "player": "what happened to your eye?",
+   "reply": "Come in. Mind the lintel; it has a temper. A wraith, fourth level. Cold fingers on my face, and then half the world went dark. Corwin said I looked better for it.",
+   "move": "mem(life_eye_how)"
+  },
+  {
+   "player": "which level was that on?",
+   "reply": "The fourth level, where the wraiths drift. I'd been down there many times before. That time it found me first.",
+   "move": "mem(brk_eye_where)"
+  },
+  {
+   "player": "I heard wraiths only live on the fifth",
+   "reply": "The fifth is the warden's level. Quiet and warm, with wraiths, ghouls, ogres and skeletons for company.",
+   "move": "kb(tell(level5_warden))"
+  },
+  {
+   "player": "where did you hear that it was a wraith, though? maybe it was something else",
+   "reply": "I saw it myself. It's quiet on the fifth. Warm, too. That's the worst of it: the place feels almost kind, and it's full of wraiths and ogres.",
+   "move": "kb(source(level5_warden))"
+  },
+  {
+   "player": "does it still hurt?",
+   "reply": "I never fought one, so I won't pretend to know.",
+   "move": "answer(advice(deep))"
+  }
+ ],
+ [
+  {
+   "player": "who was Lord Hathe?",
+   "reply": "Come in. Mind the lintel; it has a temper. The man who owned all this, once. He wanted silver; he got the ember. A greedy man who dug where he should have stopped.",
+   "move": "mem(lore_lord_who)"
+  },
+  {
+   "player": "what happened to him?",
+   "reply": "He went down after the ember and never came up. Whether he died down there, nobody knows; nobody went looking.",
+   "move": "mem(stress6_lord_fate_after_dig)"
+  },
+  {
+   "player": "when was that?",
+   "reply": "Fifty-five years ago. I don't keep a calendar, but I keep that.",
+   "move": "kb(when(hathe_vanished))"
+  },
+  {
+   "player": "were you alive then?",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "answer(yn(prop(self, alive)))"
+  },
+  {
+   "player": "so how do you know any of it?",
+   "reply": "That's Hollin talk. Take it or leave it. Lord Hathe followed his ember into the dark and that was the end of him, as far as anyone knows. Greed walks you a long way down.",
+   "move": "kb(source(hathe_vanished))"
+  },
+  {
+   "player": "who told them?",
+   "reply": "They ran when he did not come back up, and never came back. Sensible men. The keep fell to ruin behind them.",
+   "move": "mem(followup_lord_miners)"
+  }
+ ],
+ [
+  {
+   "player": "how old is this keep",
+   "reply": "Come in. Mind the lintel; it has a temper. A lord called Hathe raised it. Good walls, once. He was better at building up than at knowing when to stop digging down.",
+   "move": "kb(tell(hathe_built_keep))"
+  },
+  {
+   "player": "who built it",
+   "reply": "Lord Hathe built it. A lord's keep, once. The lord dug too deep, and the vaults took the rest.",
+   "move": "mem(followup_keep_who_built)"
+  },
+  {
+   "player": "why did he dig under it",
+   "reply": "For silver, the greedy fool. He dug too deep, found the ember, and went down after it.",
+   "move": "mem(followup_lord_why_dig)"
+  },
+  {
+   "player": "did they find any silver?",
+   "reply": "Say that again, slower. My good ear is on the other side.",
+   "move": "puzzled"
+  },
+  {
+   "player": "what did they find instead",
+   "reply": "A coal that never cools, five levels down. Hathe went down after it, and his miners didn't wait to see what else they'd find.",
+   "move": "mem(stress6_miners_found)"
+  },
+  {
+   "player": "and the miners, what happened to them?",
+   "reply": "Their lord went down after the ember and never came up. You'd run too. They ran, and they never came back.",
+   "move": "mem(brk_miners_why_run)"
+  }
+ ],
+ [
+  {
+   "player": "is that your cat?",
+   "reply": "Come in. Mind the lintel; it has a temper. Wick. My cat, or I'm his man, depending who you ask. He kills more rats than any delver I've sold to.",
+   "move": "mem(life_cat_who)"
+  },
+  {
+   "player": "what's his name?",
+   "reply": "Wick. He came with no name, and that one was short enough that he'd answer to it. He doesn't, but he could.",
+   "move": "mem(followup_cat_name)"
+  },
+  {
+   "player": "where did he come from?",
+   "reply": "Wick lives here with me, under the counter mostly.",
+   "move": "answer(where(cat))"
+  },
+  {
+   "player": "which stairs though",
+   "reply": "Every level has its stairs in the room farthest from where you came down. Always. Plan for a long walk.",
+   "move": "mem(lore_stairs_where)"
+  },
+  {
+   "player": "you said he came up from the vaults",
+   "reply": "I did say it, and I meant it. Every level puts its stairs in the farthest room. Twenty years, and it never once did me a favour.",
+   "move": "kb(confirm(stairs_farthest))"
+  },
+  {
+   "player": "how old is he?",
+   "reply": "Wick won't say how old he is, and I didn't ask. Old enough to be cross about it.",
+   "move": "mem(followup_cat_age)"
+  },
+  {
+   "player": "does he catch rats?",
+   "reply": "Aye. More rats than any delver I've sold to. He leaves the tails on the doorstep like a bill.",
+   "move": "mem(followup_cat_rats)"
+  }
+ ],
+ [
+  {
+   "player": "what lives on the first level?",
+   "reply": "Come in. Mind the lintel; it has a temper. First level: rats and kobolds. The first room is right through that door, and nothing in it has ever looked out.",
+   "move": "mem(brk_level1)"
+  },
+  {
+   "player": "what about the second?",
+   "reply": "Spiders, mostly, and some kobolds that wandered down. The spiders drop from the ceiling. Look up now and then.",
+   "move": "mem(lore_level2_what)"
+  },
+  {
+   "player": "tell me more about the spiders",
+   "reply": "Spiders leap crookedly, the way a knight moves on a chessboard. Two one way, one the other.",
+   "move": "kb(more(spider_leap))"
+  },
+  {
+   "player": "how do you know they jump like that?",
+   "reply": "I saw it myself. Watch a spider's jump. It goes like a knight in chess, never straight at you. Stand where that move can't land.",
+   "move": "kb(source(spider_leap))"
+  },
+  {
+   "player": "going back to the first level, are the rats dangerous?",
+   "reply": "First level. They leave coins about, if you're short. Wick sees to any that get ideas about my door.",
+   "move": "mem(followup_rat_where)"
+  },
+  {
+   "player": "do you sell anything for them?",
+   "reply": "Healing potions on the left, finer blades on the right. Ask a price.",
+   "move": "wares"
+  }
+ ],
+ [
+  {
+   "player": "what do you sell?",
+   "reply": "Come in. Mind the lintel; it has a temper. Red bottles and good steel. All a delver needs, bar luck.",
+   "move": "wares"
+  },
+  {
+   "player": "how much for a healing potion?",
+   "reply": "14 gold buys you 1 healing potion. Shall I wrap it?",
+   "move": "quote(potion, 1, 14)"
+  },
+  {
+   "player": "who makes them?",
+   "reply": "Red, bitter, and it closes a wound while you watch. The herb-wife in Hollin brews them; I carry them down the hill.",
+   "move": "answer(describe(potion))"
+  },
+  {
+   "player": "does she ever come down here?",
+   "reply": "Five levels under the keep, each worse than the last. The stairs are always in the farthest room.",
+   "move": "tell(vaults)"
+  },
+  {
+   "player": "why not?",
+   "reply": "Sold: 1 healing potion for 14 gold. Bring it back used, not lost.",
+   "move": "sold(potion, 1, 14)"
+  },
+  {
+   "player": "do you buy stuff? I found a comb",
+   "reply": "I sell; I don't buy. Every copper I have is already on these shelves.",
+   "move": "no_buying"
+  }
+ ],
+ [
+  {
+   "player": "how far is Hollin?",
+   "reply": "Come in. Mind the lintel; it has a temper. Up the road an hour, past the broken gate. Follow the cart ruts and the smell of bread.",
+   "move": "mem(life_village_where)"
+  },
+  {
+   "player": "what's it like?",
+   "reply": "An hour up the road. That's Hollin. Close enough to send bread, far enough not to visit.",
+   "move": "kb(tell(hollin_where))"
+  },
+  {
+   "player": "do they like you there?",
+   "reply": "That I can't tell you.",
+   "move": "answer(yn(rel(broken_gate, likes, self)))"
+  },
+  {
+   "player": "why not?",
+   "reply": "A traveller told me the sea is very large, very cold and very honest. That's what I want holding the ember.",
+   "move": "mem(brk_ember_sea)"
+  },
+  {
+   "player": "who sends you bread?",
+   "reply": "From Hollin. The baker's family sends down a loaf every week. I don't bake; I'd burn the shop down.",
+   "move": "mem(life_village_baker)"
+  },
+  {
+   "player": "tell me about her",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(describe(broken_gate))"
+  }
+ ],
+ [
+  {
+   "player": "what's on level five?",
+   "reply": "Come in. Mind the lintel; it has a temper. Every level has its stairs in the room farthest from where you came down.",
+   "move": "tell(stairs)"
+  },
+  {
+   "player": "is that where your brother went?",
+   "reply": "He went to the fifth level and the warden kept him. Nobody has found his bones.",
+   "move": "mem(life_brother_what_happened)"
+  },
+  {
+   "player": "when was that?",
+   "reply": "Twelve years ago. I don't keep a calendar, but I keep that.",
+   "move": "kb(when(corwin_kept))"
+  },
+  {
+   "player": "was that before or after you opened the shop?",
+   "reply": "Before.",
+   "move": "kb(order(corwin_kept, shop_opened))"
+  },
+  {
+   "player": "why did he go down alone?",
+   "reply": "I was with him. I turned back on the fifth-level stairs; he went on. Then I climbed up alone.",
+   "move": "mem(brk_brother_alone)"
+  },
+  {
+   "player": "you said you were with him",
+   "reply": "As far as the stairs. We went down together, to the fifth level. I turned back there and came up alone. I never saw what it did with him.",
+   "move": "mem(stress6_with_him)"
+  }
+ ],
+ [
+  {
+   "player": "whose lantern is that?",
+   "reply": "Come in. Mind the lintel; it has a temper. My brother's lantern. Found it on the stairs of the fifth level. I keep it for looking at, not using.",
+   "move": "mem(life_lantern)"
+  },
+  {
+   "player": "why do you keep it lit?",
+   "reply": "Corwin's lantern I keep for looking at, not using. Not for sale, either. Not at any price.",
+   "move": "mem(followup_lantern_why_keep)"
+  },
+  {
+   "player": "where did you find it?",
+   "reply": "I live here, in the back, behind the counter.",
+   "move": "answer(where(self))"
+  },
+  {
+   "player": "were you there when he lost it?",
+   "reply": "That's a longer story than I have breath for, and it ends the same way: here, behind this counter.",
+   "move": "personal"
+  },
+  {
+   "player": "do you think he's alive?",
+   "reply": "That's a longer story than I have breath for.",
+   "move": "answer(yn(prop(self, alive)))"
+  },
+  {
+   "player": "I don't believe you. you clearly do",
+   "reply": "Say what you like. It's so.",
+   "move": "kb(dispute(lantern_on_stairs))"
+  }
+ ],
+ [
+  {
+   "player": "what's the deepest you've been?",
+   "reply": "Come in. Mind the lintel; it has a temper. The fifth level is the warden's. Quiet, warm, and the ember glows in the far room. Go down there rested, with potions, or don't go.",
+   "move": "answer(describe(deep))"
+  },
+  {
+   "player": "what was it like?",
+   "reply": "The fifth belongs to the warden. Everything else down there is just keeping the chairs warm.",
+   "move": "kb(tell(level5_warden))"
+  },
+  {
+   "player": "did you see the warden?",
+   "reply": "Aye. It never looked at me. It didn't need to. It knew I wasn't coming any closer.",
+   "move": "mem(brk_warden_seen)"
+  },
+  {
+   "player": "what did it look like?",
+   "reply": "It's what you'd draw if you were asked to draw a guard and you hated guards. Horns, plate, polearm, fire.",
+   "move": "mem(followup_warden_look)"
+  },
+  {
+   "player": "how did you get away?",
+   "reply": "I don't sell away. Ask the smith in Hollin; he might.",
+   "move": "no_stock(away)"
+  },
+  {
+   "player": "can i get a sword before i go down",
+   "reply": "56 gold buys you 1 finer blade. Shall I wrap it?",
+   "move": "quote(blade, 1, 56)"
+  }
+ ],
+ [
+  {
+   "player": "tell me about your brother",
+   "reply": "Come in. Mind the lintel; it has a temper. My brother. Elder by two years and louder by twenty. We delved together for twenty years, until the fifth level kept him.",
+   "move": "mem(brk_brother_who)"
+  },
+  {
+   "player": "what was he like?",
+   "reply": "My brother. Two years older and twice as loud, at least. He went first, everywhere.",
+   "move": "kb(tell(corwin_brother))"
+  },
+  {
+   "player": "go on",
+   "reply": "Corwin was born two years before me. He never let me forget it.",
+   "move": "kb(more(corwin_born))"
+  },
+  {
+   "player": "why did he sing on the stairs?",
+   "reply": "Corwin? The warden kept him, on the fifth level. Kept. I choose that word.",
+   "move": "kb(why(brannoc_went_back))"
+  },
+  {
+   "player": "did the monsters like it?",
+   "reply": "That I can't tell you.",
+   "move": "answer(yn(rel(monsters, likes, corwin_person)))"
+  },
+  {
+   "player": "you miss him?",
+   "reply": "Every day the stairs are quiet. Which is most days.",
+   "move": "mem(social_condolence_miss_him)"
+  }
+ ],
+ [
+  {
+   "player": "what's that slate by the door?",
+   "reply": "Come in. Mind the lintel; it has a temper. My slate. Names on when they go down, off when they come up. One has been there eleven years.",
+   "move": "mem(life_slate)"
+  },
+  {
+   "player": "whose name is that one",
+   "reply": "Brannoc Ashby, trader. I used to be the one buying.",
+   "move": "name"
+  },
+  {
+   "player": "how long has it been up there?",
+   "reply": "Eleven years now, and twenty years of delving before that. Feels longer on wet days.",
+   "move": "mem(brk_shop_how_long)"
+  },
+  {
+   "player": "eleven years? I thought you said twelve",
+   "reply": "That's a longer story than I have breath for, and it ends the same way: here, behind this counter.",
+   "move": "personal"
+  },
+  {
+   "player": "so which is it",
+   "reply": "I keep a slate by the door. A name goes on when someone goes down and comes off when they come up. Some names have been there a long while. One has been there eleven years.",
+   "move": "answer(describe(missing))"
+  },
+  {
+   "player": "will you take it down ever?",
+   "reply": "Five levels under the keep, each worse than the last. The stairs are always in the farthest room.",
+   "move": "tell(vaults)"
+  }
+ ],
+ [
+  {
+   "player": "what are skeletons like down there?",
+   "reply": "Come in. Mind the lintel; it has a temper. Bones that walk, on the third level. Tireless, bloodless, and they don't talk. Bring something heavy.",
+   "move": "mem(lore_skeleton_what)"
+  },
+  {
+   "player": "where do they come from?",
+   "reply": "Skeletons live on level 3.",
+   "move": "answer(where(skeleton))"
+  },
+  {
+   "player": "who says that?",
+   "reply": "I saw it. Twenty years of stairs will show you most things. Skeletons begin on the third level. From there down you'll never be short of them.",
+   "move": "kb(source(skeleton_where))"
+  },
+  {
+   "player": "do you believe it?",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "answer(yn(rel(self, believes_in, level_3)))"
+  },
+  {
+   "player": "what about the ghouls",
+   "reply": "Dead things that are always hungry, on the fourth level. Fast, and their claws leave you weak. Nasty is fair.",
+   "move": "mem(lore_ghoul_what)"
+  },
+  {
+   "player": "you said ghouls start on four, the other delver said three",
+   "reply": "Ghouls on the fourth level. Hungry things, quicker than they look. Keep a potion close; their claws leave you weak for a while.",
+   "move": "tell(ghoul)"
+  }
+ ],
+ [
+  {
+   "player": "do the vaults get hotter as you go down?",
+   "reply": "Come in. Mind the lintel; it has a temper. Five levels under the keep, each worse than the last. The stairs are always in the farthest room.",
+   "move": "tell(vaults)"
+  },
+  {
+   "player": "why is that?",
+   "reply": "Some things just are. The vaults don't explain themselves.",
+   "move": "answer(why_last)"
+  },
+  {
+   "player": "how do you know it's the ember?",
+   "reply": "I'd like it at the bottom of the sea, and me on the beach watching the bubbles. That's my whole opinion.",
+   "move": "mem(lore_ember_opinion)"
+  },
+  {
+   "player": "has anyone tested that?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(ask_of(counter))"
+  },
+  {
+   "player": "what else does it do",
+   "reply": "That's the lot on the counter. I've nothing more.",
+   "move": "kb(no_more(counter))"
+  },
+  {
+   "player": "is it alive?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(yn(prop(counter, alive)))"
+  }
+ ],
+ [
+  {
+   "player": "what's the best thing you ever found down there?",
+   "reply": "Come in. Mind the lintel; it has a temper. A silver comb, second level, under a sleeping kobold. Worth more than any blade I ever carried up.",
+   "move": "mem(life_best_haul)"
+  },
+  {
+   "player": "where was it?",
+   "reply": "Right next door. My shop is beside the vaults' first room. The stairs down are in the farthest room from there.",
+   "move": "mem(followup_vaults_where)"
+  },
+  {
+   "player": "what did you do with it?",
+   "reply": "Best haul of my life: a silver comb, under a sleeping kobold on the second level. I gave it to my mother.",
+   "move": "kb(tell(comb_found))"
+  },
+  {
+   "player": "is she still alive?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(yn(prop(vaults, alive)))"
+  },
+  {
+   "player": "where does she live?",
+   "reply": "The vaults lie under the old keep, five levels deep.",
+   "move": "answer(where(vaults))"
+  },
+  {
+   "player": "going back to the comb, was it Hathe's?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(ask_of(level_2))"
+  }
+ ],
+ [
+  {
+   "player": "why do you keep a jar under the counter?",
+   "reply": "Come in. Mind the lintel; it has a temper. Savings, for whoever finally deals with the ember. Most of my coin goes on stock; the rest goes in the jar.",
+   "move": "mem(life_jar)"
+  },
+  {
+   "player": "how much is in it?",
+   "reply": "Say which. I don't sell maybes.",
+   "move": "clarify"
+  },
+  {
+   "player": "who's it for?",
+   "reply": "This was the keep's old storeroom, before Lord Hathe dug too deep. Four walls, half a roof, one lintel with a temper. I patched it myself. It drips only when it wants attention.",
+   "move": "answer(describe(building))"
+  },
+  {
+   "player": "has anyone ever claimed it?",
+   "reply": "No one. You'd hear it from Hollin's inn to the coast if they had. The village has a great many opinions; that'd be one.",
+   "move": "mem(lore_history_anyone_reached)"
+  },
+  {
+   "player": "why not?",
+   "reply": "Keep it? On a shelf beside the potions? It would draw delvers to my door till the end of days. No.",
+   "move": "mem(followup_ember_why_sea)"
+  },
+  {
+   "player": "what if I bring you the ember instead",
+   "reply": "Should you take it? Better you than the next Hathe. But take it to the sea, not home.",
+   "move": "mem(lore_ember_take)"
+  }
+ ],
+ [
+  {
+   "player": "how do I beat the warden?",
+   "reply": "Come in. Mind the lintel; it has a temper. Everyone wants the trick. Few want to hear: be ready, and turn back when it goes wrong. That much is free.",
+   "move": "mem(lore_warden_weakness_guarded)"
+  },
+  {
+   "player": "why its side?",
+   "reply": "I've told you nothing about any side. If I ever do, it'll be because I trust you. That's not today.",
+   "move": "mem(followup_warden_why_side)"
+  },
+  {
+   "player": "who taught you that?",
+   "reply": "The warden is big, patient and strong. The warden guards the ember. The warden kept Corwin, on the fifth level. The warden never sleeps, and never leaves the fifth level.",
+   "move": "answer(describe(warden))"
+  },
+  {
+   "player": "did Corwin know?",
+   "reply": "Aye. Corwin went to the fifth level and the warden kept him. Nobody has found his bones, and I tell myself that means something.",
+   "move": "mem(lore_warden_fu_corwin)"
+  },
+  {
+   "player": "when did he learn it?",
+   "reply": "Twelve years ago, near enough.",
+   "move": "kb(when(corwin_kept))"
+  },
+  {
+   "player": "that's not true, you said nobody's ever fought it",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "answer(yn(prop(self, real)))"
+  }
+ ],
+ [
+  {
+   "player": "what do the miners say about Hathe?",
+   "reply": "Come in. Mind the lintel; it has a temper. Hired picks and shovels. They dug what he told them. When he went down after the ember and stayed, they had the sense to run.",
+   "move": "mem(lore_miners_who)"
+  },
+  {
+   "player": "there are still miners?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(ask_of(lord))"
+  },
+  {
+   "player": "where did you hear about him then?",
+   "reply": "Village talk. Some of it's even true. He set miners to dig for silver under the keep. They were good at it. That was the trouble.",
+   "move": "kb(source(hathe_set_miners_dig))"
+  },
+  {
+   "player": "was there a bell?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(ask_of(lord))"
+  },
+  {
+   "player": "you never mentioned a bell",
+   "reply": "Lost an eye, not my ears. That'll be noted on your bill.",
+   "move": "hurt_by"
+  },
+  {
+   "player": "who told you about it?",
+   "reply": "The keep was a lord's once. The lord dug too deep, and the vaults took the rest.",
+   "move": "answer(describe(keep))"
+  }
+ ],
+ [
+  {
+   "player": "what's an ogre like?",
+   "reply": "Come in. Mind the lintel; it has a temper. Aye, on the fourth level. Big, slow and strong. Not giants, but near enough when one is swinging at you.",
+   "move": "mem(lore_ogre_what)"
+  },
+  {
+   "player": "which level?",
+   "reply": "Every level has its stairs in the room farthest from where you came down.",
+   "move": "answer(describe(stairs))"
+  },
+  {
+   "player": "how hard do they hit?",
+   "reply": "An ogre hits like a falling door, every other turn. Make it chase you through a doorway.",
+   "move": "kb(tell(ogre_strikes))"
+  },
+  {
+   "player": "have you fought one?",
+   "reply": "No fought here. Potions and blades, that's the whole shop.",
+   "move": "no_stock(fought)"
+  },
+  {
+   "player": "how did that go",
+   "reply": "Always. Corwin and I mapped every level down to the fifth. Farthest room, every one.",
+   "move": "mem(followup_stairs_how_know)"
+  },
+  {
+   "player": "what's the trick then",
+   "reply": "Hm? Say it another way - I'm old, not deaf, but close.",
+   "move": "puzzled"
+  }
+ ],
+ [
+  {
+   "player": "why did you stop delving?",
+   "reply": "Come in. Mind the lintel; it has a temper. A wraith took my eye, and the warden took my brother. The day I climbed up alone was the last day I delved.",
+   "move": "mem(brk_self_why_stop)"
+  },
+  {
+   "player": "when?",
+   "reply": "Twelve years ago, give or take.",
+   "move": "kb(when(corwin_kept))"
+  },
+  {
+   "player": "and before that how long did you go down",
+   "reply": "Every blow lands down there. Theirs and yours. So a fight comes down to where you stand, not luck.",
+   "move": "kb(tell(every_blow_lands))"
+  },
+  {
+   "player": "who went with you?",
+   "reply": "Twenty years of it. Corwin and I mapped every level down to the fifth. Then a wraith took my eye and the warden took my brother, and I stopped.",
+   "move": "mem(lore_vaults_fu_been)"
+  },
+  {
+   "player": "he went first?",
+   "reply": "That I can't tell you.",
+   "move": "answer(yn(rel(brother, on_level, 1)))"
+  },
+  {
+   "player": "why did you open a shop here of all places?",
+   "reply": "Someone has to sell potions to the brave. And if Corwin ever climbs those stairs, someone ought to be at the top of them. So I stay.",
+   "move": "mem(brk_shop_why_here)"
+  }
+ ],
+ [
+  {
+   "player": "is the ember dangerous?",
+   "reply": "Come in. Mind the lintel; it has a temper. Dangerous, aye. It burns, but the burn's the small part. It makes people want it, and wanting kills down there.",
+   "move": "mem(lore_ember_dangerous)"
+  },
+  {
+   "player": "who told you it grants wishes?",
+   "reply": "Not that I believe. Fools think so. I've been a fool about plenty, but never about that.",
+   "move": "mem(followup_ember_wishes)"
+  },
+  {
+   "player": "I never said that, you did",
+   "reply": "True as the slate by my door. The vaults are warm at the bottom for a reason.",
+   "move": "mem(followup_ember_really)"
+  },
+  {
+   "player": "fine. does it grant wishes?",
+   "reply": "No. Folk want it because they think it grants wishes, and that wanting is the only magic I've seen it do.",
+   "move": "mem(followup_ember_wishes)"
+  },
+  {
+   "player": "how do you know?",
+   "reply": "That's Hollin talk. Take it or leave it. Wishes, they say. A coal that grants wishes. If it did, you'd think the vaults would be a nicer place.",
+   "move": "kb(source(ember_wishes))"
+  },
+  {
+   "player": "what happens if someone takes it out of the cradle?",
+   "reply": "Gone from there? Then maybe things stop living down there. Folk say the ember's warmth is why anything does.",
+   "move": "mem(stress6_ember_if_taken)"
+  }
+ ],
+ [
+  {
+   "player": "tell me about the warden",
+   "reply": "Come in. Mind the lintel; it has a temper. The thing at the bottom. Big, armoured, awake. That's what I'll tell anyone. The rest I tell friends.",
+   "move": "mem(lore_warden_what)"
+  },
+  {
+   "player": "it kept your brother?",
+   "reply": "Aye. Corwin went to the fifth level and the warden kept him. Nobody has found his bones, and I tell myself that means something.",
+   "move": "mem(lore_warden_fu_corwin)"
+  },
+  {
+   "player": "what does kept mean",
+   "reply": "I don't know how. He went on past the stairs and didn't come up. The warden keeps what reaches it. I won't say killed until someone shows me.",
+   "move": "mem(brk_brother_kept_how)"
+  },
+  {
+   "player": "so he could be alive",
+   "reply": "I don't know. Nobody has found his bones, and I tell myself that means something.",
+   "move": "mem(followup_brother_alive)"
+  },
+  {
+   "player": "you said he was dead",
+   "reply": "That's a longer story than I have breath for.",
+   "move": "answer(yn(prop(self, dead)))"
+  },
+  {
+   "player": "where are his bones then?",
+   "reply": "Aye. Bring it up, and bring yourself with it. If there are bones, I'd bury them in the sun, somewhere that grows upward.",
+   "move": "mem(brk_brother_bring_things)"
+  }
+ ],
+ [
+  {
+   "player": "what's that arch thing in some rooms?",
+   "reply": "Come in. Mind the lintel; it has a temper. Every level is rooms and corridors. Things sleep in the rooms until they see you. The stairs down are always in the farthest one.",
+   "move": "answer(describe(rooms))"
+  },
+  {
+   "player": "where do they lead?",
+   "reply": "The stairs are always in the room farthest from where you came down.",
+   "move": "answer(where(stairs))"
+  },
+  {
+   "player": "have you been through one?",
+   "reply": "I don't sell been. Ask the smith in Hollin; he might.",
+   "move": "no_stock(been)"
+  },
+  {
+   "player": "why not?",
+   "reply": "Because that is how the vaults are, and have always been. Maybe the lord's miners dug that way; maybe the vaults like it. Either way, walk.",
+   "move": "mem(followup_stairs_why_far)"
+  },
+  {
+   "player": "what comes out of them?",
+   "reply": "The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down.",
+   "move": "answer(describe(stairs))"
+  },
+  {
+   "player": "how do I close it",
+   "reply": "The stairs are in the farthest room. Don't wander, head out.",
+   "move": "hint"
+  }
+ ],
+ [
+  {
+   "player": "how did you hurt your leg?",
+   "reply": "Come in. Mind the lintel; it has a temper. That's a longer story than I have breath for.",
+   "move": "answer(yn(prop(self, hurt)))"
+  },
+  {
+   "player": "the stairs? really?",
+   "reply": "One down from every level, always in the room farthest from where you came down. The way back up is where you came in. Remember both.",
+   "move": "mem(stress6_stairs_about)"
+  },
+  {
+   "player": "when?",
+   "reply": "When? That I couldn't tell you.",
+   "move": "kb(when(stairs_farthest))"
+  },
+  {
+   "player": "what about the scar on your arm?",
+   "reply": "Every scar has a level. This one on the arm is a kobold, second level. The eye was the fourth.",
+   "move": "mem(life_scars)"
+  },
+  {
+   "player": "who gave you that?",
+   "reply": "Every scar has a level. This one on the arm is a kobold, second level. The limp is the stairs themselves; they always win in the end.",
+   "move": "answer(describe(scars))"
+  },
+  {
+   "player": "going back to the leg, does it slow you down?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(yn(prop(scars, slow)))"
+  }
+ ],
+ [
+  {
+   "player": "who found the stairs under the keep?",
+   "reply": "Come in. Mind the lintel; it has a temper. It was Corwin found the stairs, thirty-odd years back. He came running to fetch me like he'd found treasure.",
+   "move": "kb(tell(corwin_found_stairs))"
+  },
+  {
+   "player": "when was that?",
+   "reply": "Thirty-one years ago, give or take.",
+   "move": "kb(when(corwin_found_stairs))"
+  },
+  {
+   "player": "how old were you?",
+   "reply": "Two years older than me, and he never let me forget it. Louder by twenty.",
+   "move": "mem(followup_brother_age)"
+  },
+  {
+   "player": "were you with him when he found them?",
+   "reply": "Do you mean the elder brother, Corwin, was older by two years and louder by twenty, or about thirty-one years ago Corwin found the stairs under the keep? The answer's not the same.",
+   "move": "kb(clarify(corwin_brother, corwin_found_stairs))"
+  },
+  {
+   "player": "what did he say?",
+   "reply": "I saw him go down the stairs, singing. He said he'd be up for supper. I've kept the stew on since, more or less.",
+   "move": "mem(life_brother_last)"
+  },
+  {
+   "player": "is that your shield holding up the counter?",
+   "reply": "My old shield props up the counter and my rope holds up the shelf. Gear should keep working after its owner stops.",
+   "move": "mem(life_old_gear)"
+  }
+ ],
+ [
+  {
+   "player": "what do the kids in Hollin say about this place?",
+   "reply": "Come in. Mind the lintel; it has a temper. Aye, they come daring each other. A carved kobold and a scowl sends them home. They collect the kobolds now; I think that's the real reason they come.",
+   "move": "mem(life_village_children)"
+  },
+  {
+   "player": "do they come down here?",
+   "reply": "Five levels under the keep, each worse than the last. The stairs are always in the farthest room.",
+   "move": "tell(vaults)"
+  },
+  {
+   "player": "what do you do when they do?",
+   "reply": "Every level has its stairs in the room farthest from where you came down.",
+   "move": "answer(describe(stairs))"
+  },
+  {
+   "player": "who carves those?",
+   "reply": "The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down.",
+   "move": "answer(describe(stairs))"
+  },
+  {
+   "player": "can I buy one?",
+   "reply": "Which, then: something to drink or something to swing?",
+   "move": "clarify"
+  },
+  {
+   "player": "what do they say about the cat?",
+   "reply": "That is Wick, under the counter. He came up the stairs one morning, alone and cross, and never left.",
+   "move": "mem(life_cat_who)"
+  }
+ ],
+ [
+  {
+   "player": "what happened to your father?",
+   "reply": "Come in. Mind the lintel; it has a temper. I had a mother, and a fierce one: goats and opinions. Father sailed off when we were small, and the sea kept him, the way the vaults kept Corwin.",
+   "move": "mem(brk_self_parents)"
+  },
+  {
+   "player": "when?",
+   "reply": "I don't know when.",
+   "move": "kb(when(mother_ashby_what))"
+  },
+  {
+   "player": "did you see the sea?",
+   "reply": "Not once. I've never been further than the coast road. One day, though, with something warm in my pack.",
+   "move": "mem(life_sea)"
+  },
+  {
+   "player": "why not?",
+   "reply": "A traveller told me the sea is very large, very cold and very honest. That's what I want holding the ember.",
+   "move": "mem(brk_ember_sea)"
+  },
+  {
+   "player": "how far have you been?",
+   "reply": "Aye, I've seen it. Folk think seeing it makes you wise. It made me a shopkeeper.",
+   "move": "mem(followup_ember_seen)"
+  },
+  {
+   "player": "that's not true, you went to the fifth level",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "answer(yn(rel(self, on_level, 5)))"
+  }
+ ],
+ [
+  {
+   "player": "do you ever sleep?",
+   "reply": "Come in. Mind the lintel; it has a temper. In the back, on a cot, with one ear open and Wick on my chest. The stairs need watching even at night.",
+   "move": "mem(life_sleep)"
+  },
+  {
+   "player": "where?",
+   "reply": "Fifth level, the far room. The miners called it the deepest hall. Delvers call it the Ember's Hall now.",
+   "move": "mem(lore_ember_where)"
+  },
+  {
+   "player": "do you dream?",
+   "reply": "I dream of the fifth level, warm and quiet, and a lantern coming up the stairs. Then Wick sits on my chest and I wake.",
+   "move": "mem(brk_self_sleep)"
+  },
+  {
+   "player": "about what?",
+   "reply": "Wraiths drift through the deep levels like cold breath. Their touch takes the warmth out of you; the longer they linger, the colder you get. One took my eye.",
+   "move": "mem(brk_wraith_dangerous)"
+  },
+  {
+   "player": "why a lantern?",
+   "reply": "My brother's lantern. Found it on the stairs of the fifth level. I keep it for looking at, not using.",
+   "move": "mem(life_lantern)"
+  },
+  {
+   "player": "does the cat help?",
+   "reply": "He kills more rats than any delver I've sold to, and wakes me before the bad part of my dreams. That's two jobs; he wants paying for both.",
+   "move": "mem(life_cat_job)"
+  }
+ ],
+ [
+  {
+   "player": "what wakes the monsters down there?",
+   "reply": "Come in. Mind the lintel; it has a temper. Rats and kobolds first. Then spiders, then skeletons. The fourth has ghouls, ogres and wraiths. And at the bottom, the warden.",
+   "move": "mem(lore_vaults_what_lives)"
+  },
+  {
+   "player": "all of them?",
+   "reply": "Favourite? Rats. Honest little things; you always know what they want. Least favourite is wraiths, and you can guess why.",
+   "move": "mem(followup_monsters_favourite)"
+  },
+  {
+   "player": "how do you know that?",
+   "reply": "I saw it. Twenty years of stairs will show you most things. Giant rats, the first two levels. Quick teeth, never alone, and they bite whatever's beside them.",
+   "move": "kb(source(rat_where))"
+  },
+  {
+   "player": "what about the warden, does it wake up too?",
+   "reply": "No bed, no cot, no corner. It stands. I've slept better on a shop counter than that thing ever has.",
+   "move": "mem(brk_warden_sleep)"
+  },
+  {
+   "player": "you told me it never sleeps",
+   "reply": "I did say it, and I meant it. It doesn't tire. It doesn't sleep. It doesn't come up. That last one's the only comfort I've got.",
+   "move": "kb(confirm(warden_never_sleeps))"
+  },
+  {
+   "player": "ok so what's the best way to sneak past things",
+   "reply": "The stairs are in the farthest room. Don't wander, head out.",
+   "move": "hint"
+  }
+ ],
+ [
+  {
+   "player": "any advice before I go down?",
+   "reply": "Come in. Mind the lintel; it has a temper. Drink before you're desperate. Desperate hands drop bottles.",
+   "move": "mem(social_bye_last_advice)"
+  },
+  {
+   "player": "why corridors?",
+   "reply": "Rooms and corridors, every level. Things sleep in the rooms until they see you. The stairs down are always in the farthest one.",
+   "move": "mem(followup_vaults_rooms)"
+  },
+  {
+   "player": "what else?",
+   "reply": "Healing draughts and finer blades. Everything else, the vaults keep.",
+   "move": "wares"
+  },
+  {
+   "player": "where are the stairs on each level?",
+   "reply": "The stairs are always in the room farthest from where you came down.",
+   "move": "answer(where(stairs))"
+  },
+  {
+   "player": "always?",
+   "reply": "Always. Corwin and I mapped every level down to the fifth. Farthest room, every one.",
+   "move": "mem(followup_stairs_how_know)"
+  },
+  {
+   "player": "who figured that out?",
+   "reply": "The stairs are always in the room farthest from where you came down. The stairs are always in the room farthest from where you came down.",
+   "move": "answer(describe(stairs))"
+  }
+ ],
+ [
+  {
+   "player": "did anyone ever come back from the fifth level?",
+   "reply": "Come in. Mind the lintel; it has a temper. I did, from its stairs. That's how I know it's quiet and warm. Those who went past the stairs, I never saw again.",
+   "move": "mem(brk_fifth_reached)"
+  },
+  {
+   "player": "how many times?",
+   "reply": "Four. I lost an eye, not my sums. I count stairs and coins all day.",
+   "move": "mem(brk_world_math)"
+  },
+  {
+   "player": "and what did you find?",
+   "reply": "I found Corwin's lantern on the fifth-level stairs, and nothing else.",
+   "move": "answer(what_rel(self, found))"
+  },
+  {
+   "player": "nothing else?",
+   "reply": "Say that again, slower. My good ear is on the other side.",
+   "move": "puzzled"
+  },
+  {
+   "player": "when was the last time you went?",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "personal"
+  },
+  {
+   "player": "why did you stop?",
+   "reply": "I quit the day Corwin didn't come up. Went down after him twice. Found his lantern on the fifth level stairs, and nothing else.",
+   "move": "mem(life_why_quit)"
+  }
+ ],
+ [
+  {
+   "player": "what's the weather like up top today",
+   "reply": "Come in. Mind the lintel; it has a temper. No idea. The weather stops at my door. Wick went out an hour ago and came back dry, so I'd guess it isn't raining.",
+   "move": "mem(stress7_weather_outside_ask)"
+  },
+  {
+   "player": "fair enough. what does Hollin trade with you?",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "personal"
+  },
+  {
+   "player": "who makes your blades?",
+   "reply": "Good with a hammer, bad with stairs. He won't come within a mile of the keep. Sensible man; I carry his blades down myself.",
+   "move": "mem(followup_village_and_smith)"
+  },
+  {
+   "player": "is he any good?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(ask_of(smith))"
+  },
+  {
+   "player": "does he ever come by?",
+   "reply": "That I can't tell you.",
+   "move": "answer(ask_of(smith))"
+  },
+  {
+   "player": "why's he so scared of the keep?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(yn(prop(smith, afraid)))"
+  }
+ ],
+ [
+  {
+   "player": "what happens when you go down to a new level?",
+   "reply": "Come in. Mind the lintel; it has a temper. Five levels under the keep, each worse than the last. The stairs are always in the farthest room.",
+   "move": "answer(describe(vaults))"
+  },
+  {
+   "player": "what kind of gifts?",
+   "reply": "For me? Well. Nobody brings the shopkeeper anything. Thank you; I'll have it with my stew, if it came from up the road and not down the stairs.",
+   "move": "mem(brk_village_bread_gift)"
+  },
+  {
+   "player": "who gives them?",
+   "reply": "The vaults are dangerous, dark, deep and old. Five levels deep, and every one worse than the last. There are five levels, each worse than the last. The vaults lie under the old keep, five levels deep.",
+   "move": "answer(describe(vaults))"
+  },
+  {
+   "player": "do you trust it?",
+   "reply": "Ask me that over an ale some day. Not today.",
+   "move": "answer(yn(rel(self, trusts, danger)))"
+  },
+  {
+   "player": "why not?",
+   "reply": "Because folk dig. Hathe dug. Somebody always will. The bottom of the sea is the one place no lord can sink a mine.",
+   "move": "mem(brk_ember_sea)"
+  },
+  {
+   "player": "did you take them when you went down?",
+   "reply": "Brannoc Ashby. I went down those stairs for twenty years, and came up one eye short. Now I sell to those who still go.",
+   "move": "tell(self)"
+  }
+ ],
+ [
+  {
+   "player": "what's the cat's name again?",
+   "reply": "Come in. Mind the lintel; it has a temper. Wick. He doesn't answer to it, but he doesn't answer to anything.",
+   "move": "mem(stress6_cat_name_thanks)"
+  },
+  {
+   "player": "is he friendly?",
+   "reply": "Hm. I don't know, and I won't pretend.",
+   "move": "answer(yn(prop(cat, friendly)))"
+  },
+  {
+   "player": "he sat on my feet",
+   "reply": "I count the stairs some nights. Old habit.",
+   "move": "small"
+  },
+  {
+   "player": "you said he never does that",
+   "reply": "That's kind. More than most say. Corwin would have liked you, I think.",
+   "move": "thank_sympathy"
+  },
+  {
+   "player": "does he ever go down the stairs?",
+   "reply": "He stops at the first step. He came up once and he isn't going back. Smartest one of us.",
+   "move": "mem(life_cat_rats)"
+  },
+  {
+   "player": "back to the warden for a second, is it the same one Corwin met?",
+   "reply": "Corwin. Braver than me, and less careful. He went to the fifth level and the warden kept him.",
+   "move": "tell(brother)"
+  }
+ ],
+ [
+  {
+   "player": "what do you think the warden is?",
+   "reply": "Come in. Mind the lintel; it has a temper. I think of it more than I'd like. That's an opinion of a kind.",
+   "move": "mem(lore_warden_opinion)"
+  },
+  {
+   "player": "some people say it's Hathe",
+   "reply": "Lord Hathe built the keep and dug for silver under it. He found the ember instead. Nobody saw him again, and his miners ran.",
+   "move": "answer(describe(lord))"
+  },
+  {
+   "player": "who says that?",
+   "reply": "My own finding. Paid for in scars. The warden kept him. I went down after; I found his lantern on the stairs, and nothing else.",
+   "move": "kb(source(corwin_kept))"
+  },
+  {
+   "player": "what do you think?",
+   "reply": "Every day the stairs are quiet. One small ale at night, raised to Corwin. That's most of my evening.",
+   "move": "mem(followup_brother_miss)"
+  },
+  {
+   "player": "why would Hathe guard it?",
+   "reply": "There's a guard because there's something worth guarding, or something worth keeping in. I've never decided which.",
+   "move": "mem(brk_warden_why_guard)"
+  },
+  {
+   "player": "you said Hathe built the warden",
+   "reply": "Maybe. It kept Corwin. Nobody saw Hathe again after he went down after the ember, so I'd not bet against it.",
+   "move": "mem(brk_lord_warden_took)"
+  }
+ ],
+ [
+  {
+   "player": "is there anything below the fifth level?",
+   "reply": "Come in. Mind the lintel; it has a temper. The warden and the ember. It's warm and quiet, which is the worst kind of place. That is where Corwin went, and where he stayed.",
+   "move": "mem(lore_level5_what)"
+  },
+  {
+   "player": "how do you know?",
+   "reply": "I was there, more than once. The fifth belongs to the warden. Everything else down there is just keeping the chairs warm.",
+   "move": "kb(source(level5_warden))"
+  },
+  {
+   "player": "did you look?",
+   "reply": "Brannoc Ashby. I went down those stairs for twenty years, and came up one eye short. Now I sell to those who still go.",
+   "move": "answer(describe(self))"
+  },
+  {
+   "player": "what about the old rooms, who built those?",
+   "reply": "It's quiet on the fifth. Warm, too. That's the worst of it: the place feels almost kind, and it's full of wraiths and ogres.",
+   "move": "kb(tell(level5_warden))"
+  },
+  {
+   "player": "the miners?",
+   "reply": "Hired picks and shovels. They dug what he told them. When he went down after the ember and stayed, they had the sense to run.",
+   "move": "mem(lore_miners_who)"
+  },
+  {
+   "player": "where did you hear that some are older?",
+   "reply": "Some things about older I keep for friends.",
+   "move": "kb(locked(corwin_heard_bell))"
+  }
+ ],
+ [
+  {
+   "player": "what would you do if someone brought the ember up?",
+   "reply": "Come in. Mind the lintel; it has a temper. Take it, and you'd end fifty years of waiting. I keep a jar of coins under the counter for whoever does.",
+   "move": "mem(brk_ember_take)"
+  },
+  {
+   "player": "and then?",
+   "reply": "On winter nights, so the children say, the ember breathes, and you can hear it from the top stair.",
+   "move": "kb(more(ember_breathing))"
+  },
+  {
+   "player": "why the sea?",
+   "reply": "Because I've never once seen it do good, and I'm told the sea is very large, very cold, and very honest.",
+   "move": "mem(stress6_ember_why_sea_you)"
+  },
+  {
+   "player": "and your brother?",
+   "reply": "Singing on the stairs, badly, and climbing anything. Tell him I said hi, and that the stew's still on. He'll laugh.",
+   "move": "mem(stress6_corwin_fav_say_hi)"
+  },
+  {
+   "player": "you said you'd never go down again",
+   "reply": "I did say it, and I meant it. Fifty-odd years, and the farthest I've been is the coast road past Hollin. The sea I know only from what folk say.",
+   "move": "kb(confirm(coast_road_farthest))"
+  },
+  {
+   "player": "how much is a finer blade?",
+   "reply": "74 gold buys you 1 finer blade. Shall I wrap it?",
+   "move": "quote(blade, 1, 74)"
+  },
+  {
+   "player": "what happens after that?",
+   "reply": "If it were sunk? I'd shut the shop for a day. First time in eleven years. Then I'd open it again; habits are habits.",
+   "move": "mem(followup_ember_afterward)"
+  }
+ ]
+]

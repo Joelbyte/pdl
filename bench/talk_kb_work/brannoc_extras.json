@@ -1,0 +1,568 @@
+{
+ "self": "brannoc",
+ "topics": {
+  "self": "brannoc",
+  "brother": "corwin",
+  "corwin_person": "corwin",
+  "cat": "wick",
+  "lord": "hathe",
+  "village": "hollin",
+  "neighbours": "hollin_folk",
+  "children": "hollin_children",
+  "sweetheart": "baker_daughter",
+  "heroes": "delvers",
+  "customers": "delvers",
+  "ember": "ember",
+  "warden": "warden",
+  "vaults": "vaults",
+  "deep": "level_5",
+  "keep": "keep",
+  "stairs": "stairs",
+  "monsters": "monsters",
+  "rat": "rat",
+  "kobold": "kobold",
+  "spider": "spider",
+  "skeleton": "skeleton",
+  "ghoul": "ghoul",
+  "ogre": "ogre",
+  "wraith": "wraith",
+  "sea": "sea",
+  "eye": "brannoc_eye",
+  "sign": "sign",
+  "light": "lantern",
+  "prize": "comb",
+  "music": "old_songs",
+  "opened": "shop",
+  "building": "shop"
+ },
+ "phrases": {
+  "attribute": [
+   "{who} told me.",
+   "That's {who}'s word, not mine.",
+   "I had it from {who}.",
+   "From {who}. I wasn't there.",
+   "{who} said so, and I've no cause to doubt it."
+  ],
+  "seen": [
+   "I saw it myself.",
+   "Aye, with my own eye.",
+   "Saw it with my own eye. The one I've still got.",
+   "I was there, more than once.",
+   "I saw it. Twenty years of stairs will show you most things."
+  ],
+  "not_seen": [
+   "No, I didn't see it myself.",
+   "Not with my own eye, no.",
+   "I wasn't there for that.",
+   "Never saw it. But I know it all the same."
+  ],
+  "found": [
+   "I found the signs of it myself.",
+   "Nobody told me. I found it, down there.",
+   "I worked it out the hard way, on the stairs.",
+   "I found what was left. That told me enough.",
+   "My own finding. Paid for in scars."
+  ],
+  "heard": [
+   "It's what folk say.",
+   "That's old Hollin talk. Take it or leave it.",
+   "Rumour. Folk up the hill had plenty of it, and delvers bring the rest.",
+   "I heard it, same as everyone. Proves nothing.",
+   "Village talk. Some of it's even true."
+  ],
+  "own": [
+   "That's my own life you're asking about.",
+   "That's mine to know. I lived it.",
+   "Nobody told me that. I was there for all of it.",
+   "My own business, but I'll tell you."
+  ],
+  "unknown": [
+   "I don't know {what}.",
+   "{what}? That I couldn't tell you.",
+   "Nobody ever told me {what}, and I never found out.",
+   "I never learned {what}. The vaults don't explain themselves."
+  ],
+  "ask_back": [
+   "I couldn't tell you. What do you make of it?",
+   "You tell me. You've younger eyes, and two of them.",
+   "No idea. What's your guess?",
+   "Beats me. What do you think?",
+   "I've wondered that myself. What would you say?"
+  ],
+  "correct": [
+   "I never said that.",
+   "Not me. I'd remember saying that, and I don't.",
+   "I said no such thing. You'll be thinking of someone else.",
+   "That's not what I said. Listen closer.",
+   "Did I? I don't think I did."
+  ],
+  "confirm": [
+   "Aye, I did.",
+   "I did say it, and I meant it.",
+   "Aye. I said it, and I'd say it again.",
+   "That I did. My eye's bad, not my memory.",
+   "Aye. I'll say it again if you like."
+  ],
+  "before": [
+   "Before.",
+   "Before. Years before.",
+   "That came first.",
+   "Before, as I reckon it.",
+   "Before. Well before."
+  ],
+  "after": [
+   "After.",
+   "After. Some while after.",
+   "That came later.",
+   "After, as I reckon it.",
+   "Later. Not by much, as these things go."
+  ],
+  "when": [
+   "{when}.",
+   "{when}, near enough.",
+   "{when}, as I reckon it.",
+   "{when}, give or take.",
+   "{when}. I don't keep a calendar, but I keep that."
+  ],
+  "no_more": [
+   "That's all I know of {what}.",
+   "That's the lot on {what}. I've nothing more.",
+   "I've told you all I have about {what}.",
+   "There's no more to {what}, not from me.",
+   "That's {what}, as far as I know it. The rest is dark."
+  ],
+  "locked": [
+   "Ask me about {what} when I know you better.",
+   "{what}? Not today. Come back with a few more trips behind you.",
+   "Some things about {what} I keep for friends.",
+   "Not about {what}. Not yet.",
+   "I'll tell you more of {what} when you've been decent a while."
+  ],
+  "player_claim": [
+   "Is that so. I'll remember you said it.",
+   "Hm. Your word for it, then.",
+   "Could be. I've heard stranger, and believed less.",
+   "If you say so. I'll not stake my roof on it.",
+   "That's news to me. I'll think on it."
+  ],
+  "agree": [
+   "Aye. That's so.",
+   "Right enough.",
+   "Aye, you've got that right.",
+   "True. I'd not have said it better.",
+   "That's the size of it."
+  ],
+  "disagree": [
+   "No. That's not how it is.",
+   "You've got that wrong, friend.",
+   "No. Whoever told you that was guessing.",
+   "Not so. I'd know.",
+   "That's not right. Ask me, and I'll tell you how it is."
+  ],
+  "already_heard": [
+   "{who} told you that already, I'd wager.",
+   "You'll have had this from {who}. Here it is again.",
+   "{who} beat me to it, I expect.",
+   "I think {who} told you this. Still true.",
+   "Heard it from {who}, did you? Then hear it twice."
+  ],
+  "insist": [
+   "It's true all the same.",
+   "I'll stand by it.",
+   "Say what you like. It's so.",
+   "I know what I know, and that's one of them.",
+   "I didn't learn that from a song. It's so."
+  ],
+  "concede": [
+   "Could be. It's only what {who} said.",
+   "Maybe you're right. I only have it from {who}.",
+   "I won't swear to it. It came from {who}.",
+   "Could be wrong. I wasn't there, and {who} might have been guessing."
+  ]
+ },
+ "agenda": [
+  {
+   "rec": "corridor_advice",
+   "salience": 7,
+   "when": []
+  },
+  {
+   "rec": "stairs_farthest",
+   "salience": 6,
+   "when": []
+  },
+  {
+   "rec": "monsters_wake_at_sight",
+   "salience": 6,
+   "when": [
+    "depth<=1"
+   ]
+  },
+  {
+   "rec": "rest_advice",
+   "salience": 5,
+   "when": []
+  },
+  {
+   "rec": "cinders_gather",
+   "salience": 6,
+   "when": []
+  },
+  {
+   "rec": "every_blow_lands",
+   "salience": 5,
+   "when": []
+  },
+  {
+   "rec": "kobold_reach",
+   "salience": 7,
+   "when": [
+    "depth<=2"
+   ]
+  },
+  {
+   "rec": "kobold_reinforce",
+   "salience": 6,
+   "when": [
+    "depth<=2"
+   ]
+  },
+  {
+   "rec": "beetle_burst",
+   "salience": 6,
+   "when": [
+    "depth<=4"
+   ]
+  },
+  {
+   "rec": "spider_look_up",
+   "salience": 7,
+   "when": [
+    "depth<=3"
+   ]
+  },
+  {
+   "rec": "spider_leap",
+   "salience": 6,
+   "when": [
+    "depth>=2",
+    "depth<=4"
+   ]
+  },
+  {
+   "rec": "gate_mouth",
+   "salience": 7,
+   "when": [
+    "depth>=2"
+   ]
+  },
+  {
+   "rec": "skeleton_tireless",
+   "salience": 8,
+   "when": [
+    "depth>=2"
+   ]
+  },
+  {
+   "rec": "skeleton_what",
+   "salience": 7,
+   "when": [
+    "depth>=2"
+   ]
+  },
+  {
+   "rec": "ogre_strikes",
+   "salience": 9,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "wraith_where",
+   "salience": 9,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "warden_strongest",
+   "salience": 9,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "level5_warden",
+   "salience": 8,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "warden_never_sleeps",
+   "salience": 7,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "embers_hall_where",
+   "salience": 7,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "potion_from_herbwife",
+   "salience": 8,
+   "when": [
+    "hp_low:yes"
+   ]
+  },
+  {
+   "rec": "ember_to_sea",
+   "salience": 9,
+   "when": [
+    "has:ember"
+   ]
+  },
+  {
+   "rec": "ember_never_cools",
+   "salience": 3,
+   "when": []
+  },
+  {
+   "rec": "jar_reward",
+   "salience": 3,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "corwin_kept",
+   "salience": 3,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "warden_keeps",
+   "salience": 3,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "brannoc_went_back",
+   "salience": 3,
+   "when": [
+    "depth>=4"
+   ]
+  },
+  {
+   "rec": "hathe_vanished",
+   "salience": 2,
+   "when": []
+  },
+  {
+   "rec": "miners_heard_bell",
+   "salience": 2,
+   "when": [
+    "depth>=3"
+   ]
+  },
+  {
+   "rec": "slate_what",
+   "salience": 2,
+   "when": []
+  }
+ ],
+ "reactions": [
+  {
+   "id": "plain",
+   "when": [],
+   "lines": [
+    "Ah, a customer. Mind the doorframe.",
+    "Come in. Mind the lintel; it has a temper.",
+    "Last shop before the dark. What'll it be?"
+   ]
+  },
+  {
+   "id": "new_knight",
+   "when": [
+    "class:knight",
+    "depth<=1"
+   ],
+   "lines": [
+    "Plate and a straight back. The kobolds will be impressed. Briefly.",
+    "A knight. Keep your shield up and your speeches short; nothing down there is listening.",
+    "Armour that clean has never been down my stairs. It will be soon."
+   ]
+  },
+  {
+   "id": "new_wizard",
+   "when": [
+    "class:wizard",
+    "depth<=1"
+   ],
+   "lines": [
+    "A wizard. Mind the robes on the stairs; they've tripped better folk than you.",
+    "Books and a staff. Down there it's where you stand that counts, not what you've read.",
+    "Wizards always ask about the ember first. Ask me about the rats instead."
+   ]
+  },
+  {
+   "id": "new_barbarian",
+   "when": [
+    "class:barbarian",
+    "depth<=1"
+   ],
+   "lines": [
+    "Big axe. Good. Fight in the corridors anyway; big isn't the same as many.",
+    "You'll want to charge. Don't. Let them come to you, one at a time.",
+    "A barbarian. Mind my doorframe, and my shelves, and my cat."
+   ]
+  },
+  {
+   "id": "kobold_tally",
+   "when": [
+    "slain_kobold>=3",
+    "depth<=1"
+   ],
+   "lines": [
+    "Kobold on your boots, and more than one by the look. They'll send more; they always do.",
+    "By the look of you, the kobolds have started learning your name.",
+    "You've been at the kobolds. Step off the spear's line and they're half as clever."
+   ]
+  },
+  {
+   "id": "bleeding",
+   "when": [
+    "hp_low:yes",
+    "depth<=3"
+   ],
+   "lines": [
+    "You're bleeding on my floor. Sit, before you fall.",
+    "That's a lot of red for so early on. A potion, and thank me after.",
+    "Easy. Sit on the bench; the cat will move. Probably."
+   ]
+  },
+  {
+   "id": "bleeding_deep",
+   "when": [
+    "hp_low:yes",
+    "depth>=4"
+   ],
+   "lines": [
+    "Up from the deep with that much blood out of you. Sit. Drink. Then talk.",
+    "You look like the ogres took a vote on you. Sit, before the stairs finish the job.",
+    "Deep down and nearly done in. I've worn that face myself. Drink something red."
+   ]
+  },
+  {
+   "id": "back_from_two",
+   "when": [
+    "depth>=2"
+   ],
+   "lines": [
+    "Back from the second. Did you look up?",
+    "You've met the spiders, then. Or they've met you.",
+    "Second level and still breathing. That's a start, not a finish."
+   ]
+  },
+  {
+   "id": "back_from_three",
+   "when": [
+    "depth>=3"
+   ],
+   "lines": [
+    "The third, is it. You've met the bones that shoot. Break them; don't poke them.",
+    "Third level. Warmer down there, isn't it. It only gets warmer.",
+    "You've the look of someone who's been shot at along a diagonal."
+   ]
+  },
+  {
+   "id": "back_from_four",
+   "when": [
+    "depth>=4"
+   ],
+   "lines": [
+    "Up from the fourth. Not many stand at my counter and say that.",
+    "The fourth. Ogres, and warm stone. Make them chase you through a doorway.",
+    "Fourth level. That's where I left an eye, as I reckon it. You kept both. Good."
+   ]
+  },
+  {
+   "id": "back_from_five",
+   "when": [
+    "depth>=5"
+   ],
+   "lines": [
+    "You've been on the fifth. I can see it on you. Did you see the warden?",
+    "The fifth. Quiet down there, isn't it. Too quiet. Sit a moment.",
+    "Back from the fifth. My brother never managed that. Sit, and tell me what you saw."
+   ]
+  },
+  {
+   "id": "lydia_met",
+   "when": [
+    "met:lydia",
+    "depth>=2"
+   ],
+   "lines": [
+    "So you found the samurai. That one bowed to my cat, and the cat allowed it.",
+    "You met Lydia. That name's on my slate. I'd like to see it come off.",
+    "You've met the samurai. Good. Nobody should be down there alone, whatever they tell you."
+   ]
+  },
+  {
+   "id": "lydia_ally",
+   "when": [
+    "ally:lydia",
+    "met:lydia"
+   ],
+   "lines": [
+    "Two of you going down together. Good. Two come back more often than one.",
+    "You and the samurai, then. Watch each other's sides; the kobolds come from the side.",
+    "Glad you're not alone down there. Bring that name back up for my slate."
+   ]
+  },
+  {
+   "id": "felled_warden",
+   "when": [
+    "slain_warden>=1",
+    "depth>=5"
+   ],
+   "lines": [
+    "You put the warden down. Eleven years I've waited to hear that. Say it again.",
+    "The warden. Down. Give me a moment; my knees have opinions about this.",
+    "Anything of my brother down there? Bones, a boot, anything. No - sit first."
+   ]
+  },
+  {
+   "id": "carrying_ember",
+   "when": [
+    "has:ember",
+    "depth>=5"
+   ],
+   "lines": [
+    "That's the ember in your pack. I can feel it from here. Don't set it on my counter.",
+    "You lifted it. The vaults went quiet, didn't they? Now, about the sea.",
+    "Keep that thing away from the cat, and away from wishing. If the way out's real, the sea's down the coast road."
+   ]
+  },
+  {
+   "id": "ember_bleeding",
+   "when": [
+    "has:ember",
+    "hp_low:yes",
+    "depth>=5"
+   ],
+   "lines": [
+    "You carried the ember up bleeding. Sit down. It can wait; you can't.",
+    "Drink first, then we'll talk about the sea. And don't drip on the jar.",
+    "Half dead and holding the fire under the keep. Corwin would have laughed. Sit."
+   ]
+  }
+ ]
+}

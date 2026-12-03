@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pdl web</title>
+<link rel="stylesheet" href="static/theme.css">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">pdl</span><span class="sub">programs as pictures</span></div>
+  <select id="pick" aria-label="program"></select>
+  <div class="ptitle"><span id="title">…</span></div>
+  <div class="status">
+    <span id="stats"></span>
+    <select id="device" title="where the program runs (a %! device comment in the source sets its default)"></select>
+    <span id="live" class="live" title="the page follows the file: a change on disk redraws it">● live</span>
+  </div>
+</header>
+<main>
+  <nav id="programs" aria-label="programs"></nav>
+  <section id="stage">
+    <div id="tabs" role="tablist"></div>
+    <div id="viewwrap">
+      <div id="view"></div>
+      <div id="controls"></div>
+      <div id="banner" hidden></div>
+    </div>
+  </section>
+  <div id="vsplit" class="split" role="separator" aria-orientation="vertical" title="drag: the source's width (double-click: back to the default)"></div>
+  <section id="side">
+    <div class="panel code">
+      <div class="bar">
+        <span id="fname"></span>
+        <span id="dirty" hidden>edited</span>
+        <span class="grow"></span>
+        <span class="seg" title="text size">
+          <button id="smaller" aria-label="smaller text">A−</button><button id="larger" aria-label="larger text">A+</button>
+        </span>
+        <button id="wrap" title="wrap long lines">⤶ wrap</button>
+        <button id="run" class="primary" title="evaluate the edited source (Ctrl/⌘-Enter); the file is not changed">▶ Run</button>
+        <button id="save" title="write the edited source to the file (Ctrl/⌘-S)">Save</button>
+        <button id="revert" title="back to the file">Revert</button>
+      </div>
+      <div id="editor">
+        <pre id="hl" aria-hidden="true"></pre>
+        <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="source"></textarea>
+      </div>
+      <div id="error" hidden></div>
+    </div>
+    <div id="hsplit" class="split hsplit" role="separator" aria-orientation="horizontal" title="drag: the queries' height"></div>
+    <div class="panel queries">
+      <div class="bar"><span class="ttl">queries</span><span class="grow"></span>
+        <input id="goal" placeholder="?- goal   (Enter)" autocomplete="off"></div>
+      <ul id="qlist"></ul>
+      <pre id="answer"></pre>
+    </div>
+  </section>
+</main>
+<script src="static/site.js"></script>
+<script src="static/pdl.js"></script>
+<script src="static/vec.js"></script>
+<script src="static/app.js"></script>
+<script src="static/debug.js"></script>
+</body>
+</html>

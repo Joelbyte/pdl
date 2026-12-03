@@ -1,0 +1,112 @@
+% monsters/moss_troll.view - the moss troll, a summons: big, slow, strong and rare; it wades into the strongest
+% foe. Grid 64, y down, facing the viewer, a little turned; shown big (as the ogre is). Poses: coil (both
+% fists raised high), strike (brought down together, the ground shaking), step (a slow wading stride).
+% (Laid out with imagegen_trials/brannoc_quests/summons.py, which writes this file.)
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the moss troll
+% a hulking hunched giant: the small head sunk low before its shoulders, a heavy brow, small eyes, two
+% tusks; long arms hanging to its knees, great fists; short thick legs; bark for skin; on its back and
+% shoulders a hump of moss, with mushrooms and a fern growing from it
+fig_grid(moss_troll, 64).
+fig_part(moss_troll, moss, 10, behind). fig_round(moss_troll, moss, 1).
+    fig_pt(moss_troll, moss, 0, 9, 24). fig_pt(moss_troll, moss, 1, 10, 17). fig_pt(moss_troll, moss, 2, 14, 14.5). fig_pt(moss_troll, moss, 3, 16, 10). fig_pt(moss_troll, moss, 4, 21, 9.5). fig_pt(moss_troll, moss, 5, 24, 5.5). fig_pt(moss_troll, moss, 6, 30, 6). fig_pt(moss_troll, moss, 7, 33, 3.5). fig_pt(moss_troll, moss, 8, 38, 5.5). fig_pt(moss_troll, moss, 9, 43, 5). fig_pt(moss_troll, moss, 10, 46, 9.5). fig_pt(moss_troll, moss, 11, 51, 10.5). fig_pt(moss_troll, moss, 12, 53.5, 15). fig_pt(moss_troll, moss, 13, 56, 18). fig_pt(moss_troll, moss, 14, 55.5, 24).
+fig_part(moss_troll, shroom_stem_1, 20, fill). fig_limb(moss_troll, shroom_stem_1, 19, 9, 19, 5.5, 1, 0.9, 0).
+fig_part(moss_troll, shroom_cap_1, 22, join). fig_round(moss_troll, shroom_cap_1, 1).
+    fig_pt(moss_troll, shroom_cap_1, 0, 14.5, 5.5). fig_pt(moss_troll, shroom_cap_1, 1, 17, 2.4). fig_pt(moss_troll, shroom_cap_1, 2, 21, 2.4). fig_pt(moss_troll, shroom_cap_1, 3, 23.5, 5.5).
+fig_part(moss_troll, shroom_stem_2, 24, fill). fig_limb(moss_troll, shroom_stem_2, 47.5, 8.5, 48.5, 5, 0.9, 0.8, 0).
+fig_part(moss_troll, shroom_cap_2, 26, join). fig_round(moss_troll, shroom_cap_2, 1).
+    fig_pt(moss_troll, shroom_cap_2, 0, 44.5, 5). fig_pt(moss_troll, shroom_cap_2, 1, 46.5, 2.6). fig_pt(moss_troll, shroom_cap_2, 2, 50, 2.4). fig_pt(moss_troll, shroom_cap_2, 3, 52, 4.8).
+fig_part(moss_troll, fern, 28, fill). fig_bend(moss_troll, fern, 28, 6, 25, 1, 21, 0.8, 1.1, 0.3).
+fig_part(moss_troll, fern_leaf_1, 29, fill). fig_line(moss_troll, fern_leaf_1, 0.5). fig_pt(moss_troll, fern_leaf_1, 0, 26, 3). fig_pt(moss_troll, fern_leaf_1, 1, 25.5, 0.5).
+fig_part(moss_troll, leg_l, 100, fill). fig_limb(moss_troll, leg_l, 25, 44, 22.5, 57, 5.4, 4.6, 0.4).
+fig_part(moss_troll, foot_l, 110, fill). fig_round(moss_troll, foot_l, 1).
+    fig_pt(moss_troll, foot_l, 0, 17.5, 56). fig_pt(moss_troll, foot_l, 1, 26.5, 56). fig_pt(moss_troll, foot_l, 2, 28, 61.5). fig_pt(moss_troll, foot_l, 3, 16, 61.5).
+fig_part(moss_troll, toes_l, 120, cut). fig_line(moss_troll, toes_l, 0.55). fig_pt(moss_troll, toes_l, 0, 21.5, 59). fig_pt(moss_troll, toes_l, 1, 21.5, 61.5).
+fig_part(moss_troll, leg_r, 130, fill). fig_limb(moss_troll, leg_r, 39, 44, 41.5, 57, 5.4, 4.6, 0.4).
+fig_part(moss_troll, foot_r, 140, fill). fig_round(moss_troll, foot_r, 1).
+    fig_pt(moss_troll, foot_r, 0, 37.5, 56). fig_pt(moss_troll, foot_r, 1, 46.5, 56). fig_pt(moss_troll, foot_r, 2, 48, 61.5). fig_pt(moss_troll, foot_r, 3, 36, 61.5).
+fig_part(moss_troll, toes_r, 150, cut). fig_line(moss_troll, toes_r, 0.55). fig_pt(moss_troll, toes_r, 0, 42.5, 59). fig_pt(moss_troll, toes_r, 1, 42.5, 61.5).
+fig_part(moss_troll, body, 200, fill). fig_round(moss_troll, body, 2).
+    fig_pt(moss_troll, body, 0, 13, 23). fig_pt(moss_troll, body, 1, 20, 14.5). fig_pt(moss_troll, body, 2, 32, 12.5). fig_pt(moss_troll, body, 3, 44, 14.5). fig_pt(moss_troll, body, 4, 51, 23). fig_pt(moss_troll, body, 5, 52.5, 34). fig_pt(moss_troll, body, 6, 47, 45). fig_pt(moss_troll, body, 7, 32, 47). fig_pt(moss_troll, body, 8, 17, 45). fig_pt(moss_troll, body, 9, 11.5, 34).
+fig_part(moss_troll, bark_1, 210, cut). fig_line(moss_troll, bark_1, 0.6). fig_pt(moss_troll, bark_1, 0, 19, 30). fig_pt(moss_troll, bark_1, 1, 21, 36). fig_pt(moss_troll, bark_1, 2, 19.5, 41).
+fig_part(moss_troll, bark_2, 212, cut). fig_line(moss_troll, bark_2, 0.6). fig_pt(moss_troll, bark_2, 0, 45, 30). fig_pt(moss_troll, bark_2, 1, 43, 36). fig_pt(moss_troll, bark_2, 2, 44.5, 41).
+fig_part(moss_troll, belly, 214, cut). fig_line(moss_troll, belly, 0.6). fig_pt(moss_troll, belly, 0, 25, 40). fig_pt(moss_troll, belly, 1, 32, 42.5). fig_pt(moss_troll, belly, 2, 39, 40).
+fig_part(moss_troll, moss_edge_l, 216, cut). fig_line(moss_troll, moss_edge_l, 0.6).
+    fig_pt(moss_troll, moss_edge_l, 0, 14.5, 20). fig_pt(moss_troll, moss_edge_l, 1, 17, 21.5). fig_pt(moss_troll, moss_edge_l, 2, 19.5, 19.5). fig_pt(moss_troll, moss_edge_l, 3, 22, 21).
+fig_part(moss_troll, moss_edge_r, 218, cut). fig_line(moss_troll, moss_edge_r, 0.6).
+    fig_pt(moss_troll, moss_edge_r, 0, 42, 21). fig_pt(moss_troll, moss_edge_r, 1, 44.5, 19.5). fig_pt(moss_troll, moss_edge_r, 2, 47, 21.5). fig_pt(moss_troll, moss_edge_r, 3, 49.5, 20).
+fig_part(moss_troll, arm_l, 300, fill). fig_limb(moss_troll, arm_l, 15, 24, 10, 38, 4.8, 4, 0.6).
+fig_part(moss_troll, forearm_l, 310, join). fig_limb(moss_troll, forearm_l, 10, 38, 10.5, 50.5, 4, 3.5, 0.5).
+fig_part(moss_troll, fist_l, 320, fill). fig_oval(moss_troll, fist_l, 10.5, 53.5, 4.8, 4.3).
+fig_part(moss_troll, knuckles_l, 330, cut). fig_line(moss_troll, knuckles_l, 0.6). fig_pt(moss_troll, knuckles_l, 0, 7.5, 54.9). fig_pt(moss_troll, knuckles_l, 1, 13.5, 54.9).
+fig_part(moss_troll, bark_arm_l, 340, cut). fig_line(moss_troll, bark_arm_l, 0.55). fig_pt(moss_troll, bark_arm_l, 0, 15, 28). fig_pt(moss_troll, bark_arm_l, 1, 10.6, 36).
+fig_part(moss_troll, arm_r, 350, fill). fig_limb(moss_troll, arm_r, 49, 24, 54, 38, 4.8, 4, 0.6).
+fig_part(moss_troll, forearm_r, 360, join). fig_limb(moss_troll, forearm_r, 54, 38, 53.5, 50.5, 4, 3.5, 0.5).
+fig_part(moss_troll, fist_r, 370, fill). fig_oval(moss_troll, fist_r, 53.5, 53.5, 4.8, 4.3).
+fig_part(moss_troll, knuckles_r, 380, cut). fig_line(moss_troll, knuckles_r, 0.6). fig_pt(moss_troll, knuckles_r, 0, 50.5, 54.9). fig_pt(moss_troll, knuckles_r, 1, 56.5, 54.9).
+fig_part(moss_troll, bark_arm_r, 390, cut). fig_line(moss_troll, bark_arm_r, 0.55). fig_pt(moss_troll, bark_arm_r, 0, 49, 28). fig_pt(moss_troll, bark_arm_r, 1, 53.4, 36).
+fig_part(moss_troll, head, 500, fill). fig_oval(moss_troll, head, 32.5, 22.5, 7.5, 6.6).
+fig_part(moss_troll, brow, 510, cut). fig_line(moss_troll, brow, 1.1). fig_pt(moss_troll, brow, 0, 26.5, 19.4). fig_pt(moss_troll, brow, 1, 32.5, 21.2). fig_pt(moss_troll, brow, 2, 38.5, 19.4).
+fig_part(moss_troll, eye_l, 520, cut). fig_oval(moss_troll, eye_l, 29.5, 22.2, 0.9, 0.7).
+fig_part(moss_troll, eye_r, 522, cut). fig_oval(moss_troll, eye_r, 35.5, 22.2, 0.9, 0.7).
+fig_part(moss_troll, mouth, 524, cut). fig_line(moss_troll, mouth, 0.6). fig_pt(moss_troll, mouth, 0, 28.5, 26.6). fig_pt(moss_troll, mouth, 1, 32.5, 27.4). fig_pt(moss_troll, mouth, 2, 36.5, 26.6).
+fig_part(moss_troll, tusk_l, 530, fill). fig_bend(moss_troll, tusk_l, 29.5, 27.8, 26.8, 26, 27.4, 22.6, 1.3, 0.35).
+fig_part(moss_troll, tusk_r, 532, fill). fig_bend(moss_troll, tusk_r, 35.5, 27.8, 38.2, 26, 37.6, 22.6, 1.3, 0.35).
+
+% ---------------------------------------------------------------- the moss troll's poses
+% the coil: both fists raised high over its head, together
+fig_like(moss_troll_coil, moss_troll).
+fig_drop(moss_troll_coil, Id) :- moss_troll_coil_part(Id).
+moss_troll_coil_part(arm_l). moss_troll_coil_part(forearm_l). moss_troll_coil_part(fist_l). moss_troll_coil_part(knuckles_l). moss_troll_coil_part(bark_arm_l). moss_troll_coil_part(arm_r). moss_troll_coil_part(forearm_r). moss_troll_coil_part(fist_r). moss_troll_coil_part(knuckles_r). moss_troll_coil_part(bark_arm_r).
+fig_part(moss_troll_coil, p_arm_l, 600, fill). fig_limb(moss_troll_coil, p_arm_l, 15, 24, 8, 13, 4.8, 4, 0.6).
+fig_part(moss_troll_coil, p_forearm_l, 610, join). fig_limb(moss_troll_coil, p_forearm_l, 8, 13, 21, 1.5, 4, 3.5, 0.5).
+fig_part(moss_troll_coil, p_fist_l, 620, fill). fig_oval(moss_troll_coil, p_fist_l, 21, 4.5, 4.8, 4.3).
+fig_part(moss_troll_coil, p_knuckles_l, 630, cut). fig_line(moss_troll_coil, p_knuckles_l, 0.6). fig_pt(moss_troll_coil, p_knuckles_l, 0, 18, 5.9). fig_pt(moss_troll_coil, p_knuckles_l, 1, 24, 5.9).
+fig_part(moss_troll_coil, p_bark_arm_l, 640, cut). fig_line(moss_troll_coil, p_bark_arm_l, 0.55). fig_pt(moss_troll_coil, p_bark_arm_l, 0, 15, 28). fig_pt(moss_troll_coil, p_bark_arm_l, 1, 8.6, 11).
+fig_part(moss_troll_coil, p_arm_r, 650, fill). fig_limb(moss_troll_coil, p_arm_r, 49, 24, 56, 13, 4.8, 4, 0.6).
+fig_part(moss_troll_coil, p_forearm_r, 660, join). fig_limb(moss_troll_coil, p_forearm_r, 56, 13, 43, 1.5, 4, 3.5, 0.5).
+fig_part(moss_troll_coil, p_fist_r, 670, fill). fig_oval(moss_troll_coil, p_fist_r, 43, 4.5, 4.8, 4.3).
+fig_part(moss_troll_coil, p_knuckles_r, 680, cut). fig_line(moss_troll_coil, p_knuckles_r, 0.6). fig_pt(moss_troll_coil, p_knuckles_r, 0, 40, 5.9). fig_pt(moss_troll_coil, p_knuckles_r, 1, 46, 5.9).
+fig_part(moss_troll_coil, p_bark_arm_r, 690, cut). fig_line(moss_troll_coil, p_bark_arm_r, 0.55). fig_pt(moss_troll_coil, p_bark_arm_r, 0, 49, 28). fig_pt(moss_troll_coil, p_bark_arm_r, 1, 55.4, 11).
+% the strike: brought down together before it, to the right; the ground shakes under them
+fig_moved(moss_troll_strike, moss_troll, 1.5, 1.5, 1, 0.98).
+fig_drop(moss_troll_strike, Id) :- moss_troll_strike_part(Id).
+moss_troll_strike_part(arm_l). moss_troll_strike_part(forearm_l). moss_troll_strike_part(fist_l). moss_troll_strike_part(knuckles_l). moss_troll_strike_part(bark_arm_l). moss_troll_strike_part(arm_r). moss_troll_strike_part(forearm_r). moss_troll_strike_part(fist_r). moss_troll_strike_part(knuckles_r). moss_troll_strike_part(bark_arm_r).
+fig_part(moss_troll_strike, p_arm_l, 600, fill). fig_limb(moss_troll_strike, p_arm_l, 15, 24, 12, 37, 4.8, 4, 0.6).
+fig_part(moss_troll_strike, p_forearm_l, 610, join). fig_limb(moss_troll_strike, p_forearm_l, 12, 37, 44.5, 52, 4, 3.5, 0.5).
+fig_part(moss_troll_strike, p_fist_l, 620, fill). fig_oval(moss_troll_strike, p_fist_l, 44.5, 55, 4.8, 4.3).
+fig_part(moss_troll_strike, p_knuckles_l, 630, cut). fig_line(moss_troll_strike, p_knuckles_l, 0.6). fig_pt(moss_troll_strike, p_knuckles_l, 0, 41.5, 56.4). fig_pt(moss_troll_strike, p_knuckles_l, 1, 47.5, 56.4).
+fig_part(moss_troll_strike, p_bark_arm_l, 640, cut). fig_line(moss_troll_strike, p_bark_arm_l, 0.55). fig_pt(moss_troll_strike, p_bark_arm_l, 0, 15, 28). fig_pt(moss_troll_strike, p_bark_arm_l, 1, 12.6, 35).
+fig_part(moss_troll_strike, p_arm_r, 650, fill). fig_limb(moss_troll_strike, p_arm_r, 49, 24, 57, 37, 4.8, 4, 0.6).
+fig_part(moss_troll_strike, p_forearm_r, 660, join). fig_limb(moss_troll_strike, p_forearm_r, 57, 37, 55, 53, 4, 3.5, 0.5).
+fig_part(moss_troll_strike, p_fist_r, 670, fill). fig_oval(moss_troll_strike, p_fist_r, 55, 56, 4.8, 4.3).
+fig_part(moss_troll_strike, p_knuckles_r, 680, cut). fig_line(moss_troll_strike, p_knuckles_r, 0.6). fig_pt(moss_troll_strike, p_knuckles_r, 0, 52, 57.4). fig_pt(moss_troll_strike, p_knuckles_r, 1, 58, 57.4).
+fig_part(moss_troll_strike, p_bark_arm_r, 690, cut). fig_line(moss_troll_strike, p_bark_arm_r, 0.55). fig_pt(moss_troll_strike, p_bark_arm_r, 0, 49, 28). fig_pt(moss_troll_strike, p_bark_arm_r, 1, 56.4, 35).
+fig_part(moss_troll_strike, p_shake_1, 800, fill). fig_line(moss_troll_strike, p_shake_1, 0.8). fig_pt(moss_troll_strike, p_shake_1, 0, 46, 61.5). fig_pt(moss_troll_strike, p_shake_1, 1, 41, 63.5).
+fig_part(moss_troll_strike, p_shake_2, 810, fill). fig_line(moss_troll_strike, p_shake_2, 0.8). fig_pt(moss_troll_strike, p_shake_2, 0, 51, 61.8). fig_pt(moss_troll_strike, p_shake_2, 1, 51, 63.8).
+fig_part(moss_troll_strike, p_shake_3, 820, fill). fig_line(moss_troll_strike, p_shake_3, 0.8). fig_pt(moss_troll_strike, p_shake_3, 0, 58.5, 60). fig_pt(moss_troll_strike, p_shake_3, 1, 63, 61.5).
+fig_part(moss_troll_strike, p_shake_4, 830, fill). fig_line(moss_troll_strike, p_shake_4, 0.8). fig_pt(moss_troll_strike, p_shake_4, 0, 60.5, 50). fig_pt(moss_troll_strike, p_shake_4, 1, 63.5, 47.5).
+% the step: a slow wading stride, the left leg forward, the right dragged back, the arms swinging the
+% other way
+fig_like(moss_troll_step, moss_troll).
+fig_drop(moss_troll_step, Id) :- moss_troll_step_part(Id).
+moss_troll_step_part(arm_l). moss_troll_step_part(forearm_l). moss_troll_step_part(fist_l). moss_troll_step_part(knuckles_l). moss_troll_step_part(bark_arm_l). moss_troll_step_part(arm_r). moss_troll_step_part(forearm_r). moss_troll_step_part(fist_r). moss_troll_step_part(knuckles_r). moss_troll_step_part(bark_arm_r). moss_troll_step_part(leg_l). moss_troll_step_part(foot_l). moss_troll_step_part(leg_r). moss_troll_step_part(foot_r). moss_troll_step_part(toes_l). moss_troll_step_part(toes_r).
+fig_part(moss_troll_step, p_leg_l, 100, fill). fig_limb(moss_troll_step, p_leg_l, 25, 44, 19, 56, 5.4, 4.6, 0.4).
+fig_part(moss_troll_step, p_foot_l, 110, fill). fig_round(moss_troll_step, p_foot_l, 1).
+    fig_pt(moss_troll_step, p_foot_l, 0, 14, 55). fig_pt(moss_troll_step, p_foot_l, 1, 23, 55). fig_pt(moss_troll_step, p_foot_l, 2, 24.5, 60.5). fig_pt(moss_troll_step, p_foot_l, 3, 12.5, 60.5).
+fig_part(moss_troll_step, p_toes_l, 120, cut). fig_line(moss_troll_step, p_toes_l, 0.55). fig_pt(moss_troll_step, p_toes_l, 0, 18, 58). fig_pt(moss_troll_step, p_toes_l, 1, 18, 60.5).
+fig_part(moss_troll_step, p_leg_r, 130, fill). fig_limb(moss_troll_step, p_leg_r, 39, 44, 45, 58.5, 5.4, 4.6, 0.4).
+fig_part(moss_troll_step, p_foot_r, 140, fill). fig_round(moss_troll_step, p_foot_r, 1).
+    fig_pt(moss_troll_step, p_foot_r, 0, 41, 57.5). fig_pt(moss_troll_step, p_foot_r, 1, 50, 57.5). fig_pt(moss_troll_step, p_foot_r, 2, 51.5, 63). fig_pt(moss_troll_step, p_foot_r, 3, 39.5, 63).
+fig_part(moss_troll_step, p_toes_r, 150, cut). fig_line(moss_troll_step, p_toes_r, 0.55). fig_pt(moss_troll_step, p_toes_r, 0, 46, 60.5). fig_pt(moss_troll_step, p_toes_r, 1, 46, 63).
+fig_part(moss_troll_step, p_arm_l, 600, fill). fig_limb(moss_troll_step, p_arm_l, 15, 24, 11.5, 38.5, 4.8, 4, 0.6).
+fig_part(moss_troll_step, p_forearm_l, 610, join). fig_limb(moss_troll_step, p_forearm_l, 11.5, 38.5, 15, 50, 4, 3.5, 0.5).
+fig_part(moss_troll_step, p_fist_l, 620, fill). fig_oval(moss_troll_step, p_fist_l, 15, 53, 4.8, 4.3).
+fig_part(moss_troll_step, p_knuckles_l, 630, cut). fig_line(moss_troll_step, p_knuckles_l, 0.6). fig_pt(moss_troll_step, p_knuckles_l, 0, 12, 54.4). fig_pt(moss_troll_step, p_knuckles_l, 1, 18, 54.4).
+fig_part(moss_troll_step, p_bark_arm_l, 640, cut). fig_line(moss_troll_step, p_bark_arm_l, 0.55). fig_pt(moss_troll_step, p_bark_arm_l, 0, 15, 28). fig_pt(moss_troll_step, p_bark_arm_l, 1, 12.1, 36.5).
+fig_part(moss_troll_step, p_arm_r, 650, fill). fig_limb(moss_troll_step, p_arm_r, 49, 24, 53, 37, 4.8, 4, 0.6).
+fig_part(moss_troll_step, p_forearm_r, 660, join). fig_limb(moss_troll_step, p_forearm_r, 53, 37, 49.5, 49, 4, 3.5, 0.5).
+fig_part(moss_troll_step, p_fist_r, 670, fill). fig_oval(moss_troll_step, p_fist_r, 49.5, 52, 4.8, 4.3).
+fig_part(moss_troll_step, p_knuckles_r, 680, cut). fig_line(moss_troll_step, p_knuckles_r, 0.6). fig_pt(moss_troll_step, p_knuckles_r, 0, 46.5, 53.4). fig_pt(moss_troll_step, p_knuckles_r, 1, 52.5, 53.4).
+fig_part(moss_troll_step, p_bark_arm_r, 690, cut). fig_line(moss_troll_step, p_bark_arm_r, 0.55). fig_pt(moss_troll_step, p_bark_arm_r, 0, 49, 28). fig_pt(moss_troll_step, p_bark_arm_r, 1, 52.4, 35).

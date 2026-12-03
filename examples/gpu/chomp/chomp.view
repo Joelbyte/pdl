@@ -1,0 +1,203 @@
+% chomp.view - Chomp's page, as rules: play against the tablebase, in PLATO IV's look (the PLATO kit,
+% docs/plato.md), one bit a dot, as a touch-panel lesson: the bar's squares are PLATO characters
+% (16 x 16 dot pictures, chomp_dots.py), the poison a skull, white-hot. chomp.lp decides, stage by
+% stage backwards from the poison, every one of the 184,755 positions a 10 x 10 bar can come
+% to (won/2, lost/2: the player to move wins, loses, in so many moves with perfect play); it
+% runs beside the page, once (about 2.5 s on the GPU). The view keeps the bar (pos/1: its
+% column heights, 4 bits each, as chomp.lp writes positions), works out what each square
+% would leave, and looks that up: with hints, the squares that leave the other player lost
+% are shown in inverse video. You touch a square to take it (and all above and right of it: those
+% the pointer would take shrink to their dotted edges); the program answers with a
+% winning move when it has one - the quickest win - and else with the move that holds out
+% longest. Whoever eats the poison (bottom left) loses. Any smaller bar is a position of the
+% 10 x 10 one, so new games of other sizes need no new run.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot: the squares are characters, the chart's two kinds two patterns)
+:- program(chomp, 'chomp.lp', [], []).
+% (no `%! device` here: chomp.lp runs on its own, the GPU - 2.5 s, against 5 s on the CPU - and the view
+% on the server's device, the CPU by default: a move takes some 10-20 ms there, 50-100 ms on the GPU)
+
+% ================================================================ the state
+pos(733007751850).     % the bar: column C's height is pos div 16^C mod 16 (10 x 10)
+dims(10, 10).          % the bar the game began with (its columns, rows)
+turn(you).             % who moves: you, program
+first(you).            % who begins the next game
+:- state over/1.       % over(Loser): the poison eaten
+:- state trail/4.      % trail(N, Who, Column, Row): the moves made
+:- state hovered/2.    % the square under the pointer
+:- state hints/0.
+made_count(0).
+hints.
+
+% ================================================================ the bar
+h(C, H) :- pos(S), between(0, 9, C), H is (S >> (4 * C)) /\ 15.
+sq(C, R) :- h(C, H), H > 0, H1 is H - 1, between(0, H1, R).
+% after(C, R, S2): the position taking square (C, R) leaves (every column from C on cut to R rows)
+:- table after(_, _, sum).
+after(C, R, V) :- sq(C, R), C + R > 0, h(J, H), J < C, V is H << (4 * J).
+after(C, R, V) :- sq(C, R), C + R > 0, h(J, H), J >= C, V is min(H, R) << (4 * J).
+good(C, R, T) :- after(C, R, V), chomp:lost(T, V).      % (the other player is lost: a winning move)
+bad(C, R, T) :- after(C, R, V), chomp:won(T, V).
+% the position for the player to move
+here(won, T) :- pos(S), chomp:won(T, S).
+here(lost, T) :- pos(S), chomp:lost(T, S).
+
+% ================================================================ the moves
+pointer(board).  hover(board).
+mine(C, R) :- down(board, X, Y), turn(you), \+ over(_), C is floor(X), R is floor(Y), sq(C, R).
+% the program: its quickest win, else the move that holds out longest, else the poison
+:- table win_key(min), hold_key(max).
+win_key(K) :- good(C, R, T), K is T * 256 + C * 16 + R.
+hold_key(K) :- bad(C, R, T), K is T * 256 + C * 16 + R.
+pick(C, R) :- win_key(K), C is K // 16 mod 16, R is K mod 16.
+pick(C, R) :- \+ win_key(_), hold_key(K), C is K // 16 mod 16, R is K mod 16.
+pick(0, 0) :- \+ win_key(_), \+ hold_key(_), sq(0, 0).
+timer(reply, 650) :- turn(program), \+ over(_), here(_, _).
+made(you, C, R) :- mine(C, R).
+made(program, C, R) :- ticked(reply), turn(program), \+ over(_), pick(C, R).
+other(you, program). other(program, you).
+add pos(V) :- made(_, C, R), after(C, R, V).
+del pos(S) :- made(_, C, R), after(C, R, _), pos(S).
+add over(W) :- made(W, 0, 0).
+add turn(W2) :- made(W, _, _), other(W, W2).
+del turn(W) :- made(W, _, _), turn(W).
+add trail(N, W, C, R) :- made(W, C, R), made_count(N0), N is N0 + 1.
+add made_count(N) :- made(_, _, _), made_count(N0), N is N0 + 1.
+del made_count(N) :- made(_, _, _), made_count(N).
+add hovered(C, R) :- point(board, X, Y), C is floor(X), R is floor(Y), sq(C, R).
+del hovered(C, R) :- point(board, _, _), hovered(C, R).
+del hovered(C, R) :- made(_, _, _), hovered(C, R).
+
+% ================================================================ new games
+% board(Id, Columns, Rows, Label): bars of the 10 x 10 one (all decided already)
+board(b10x10, 10, 10, "10 × 10").  board(b8x8, 8, 8, "8 × 8").  board(b6x6, 6, 6, "6 × 6").
+board(b10x6, 10, 6, "10 × 6").  board(b7x4, 7, 4, "7 × 4").  board(b4x10, 4, 10, "4 × 10").
+board(b10x2, 10, 2, "10 × 2").  board(b5x3, 5, 3, "5 × 3").
+:- table rect(_, sum).
+rect(B, V) :- board(B, W, H, _), W1 is W - 1, between(0, W1, J), V is H << (4 * J).
+new(B) :- chose(boards, B), board(B, _, _, _).
+new(B) :- clicked(controls, again), dims(W, H), board(B, W, H, _).
+new(b10x10) :- pressed(n).
+add first(W) :- clicked(controls, W), other(W, _).
+del first(W0) :- clicked(controls, W), other(W, _), first(W0).
+new(B) :- clicked(controls, W), other(W, _), dims(C, R), board(B, C, R, _).
+add pos(V) :- new(B), rect(B, V).
+del pos(S) :- new(_), pos(S).
+add dims(W, H) :- new(B), board(B, W, H, _).
+del dims(W, H) :- new(_), dims(W, H).
+starts(W) :- clicked(controls, W), other(W, _).
+starts(W) :- new(_), \+ clicked(controls, _), first(W).
+starts(W) :- new(_), clicked(controls, again), first(W).
+add turn(W) :- starts(W).
+del turn(W) :- new(_), turn(W).
+del over(W) :- new(_), over(W).
+del trail(N, W, C, R) :- new(_), trail(N, W, C, R).
+add made_count(0) :- new(_).
+del made_count(N) :- new(_), made_count(N).
+flip_hints :- clicked(controls, hints).
+flip_hints :- pressed(h).
+add hints :- flip_hints, \+ hints.
+del hints :- flip_hints, hints.
+key(h). key(n).
+
+panel(controls, "", 1).  bar(controls).
+span(controls, 1, 0, key, "new game").
+button(controls, 1, 1, you, "You first").
+button(controls, 1, 2, program, "Program first").
+on(controls, W) :- first(W).
+button(controls, 1, 3, again, "Again").
+button(controls, 1, 4, hints, "Hints").  button_note(controls, hints, "h").
+on(controls, hints) :- hints.
+tip(controls, hints, "light the squares that win: they leave the other player a lost position").
+panel(boards, "", 2).  bar(boards).
+option(boards, 1, B, L) :- board(B, _, _, L).
+on(boards, B) :- dims(W, H), board(B, W, H, _).
+
+% ================================================================ the panels
+panel(game, "", 1).
+span(game, 1, 1, big, "You win") :- over(program).
+span(game, 1, 1, big, "The program wins") :- over(you).
+span(game, 1, 1, big, "Your move") :- \+ over(_), turn(you).
+span(game, 1, 1, big, "The program…") :- \+ over(_), turn(program).
+span(game, 2, 1, note, Tx) :- \+ over(_), here(won, T), atomics_to_string(["the player to move wins, in ", T, " moves with perfect play"], Tx).
+span(game, 2, 1, note, Tx) :- \+ over(_), here(lost, T), T > 0, atomics_to_string(["the player to move loses, in ", T, " moves with perfect play"], Tx).
+span(game, 2, 1, note, "only the poison is left") :- \+ over(_), here(lost, 0).
+span(game, 2, 1, note, "it ate the poison") :- over(program).
+span(game, 2, 1, note, "you ate the poison") :- over(you).
+span(game, 2, 1, note, "chomp.lp is deciding 184,755 positions…") :- \+ chomp:positions(_).
+span(game, 3, N, Tone, Tx) :- trail(N, W, C, R), who_tone(W, Tone), atomics_to_string([C, ",", R], Tx).
+who_tone(you, hi). who_tone(program, dim).
+tip(game, 3, "the moves (column, row): yours bright, the program's dim").
+panel(table, "The tablebase", 2).
+span(table, 1, 1, key, "positions").  span(table, 1, 2, strong, N) :- chomp:positions(N).
+span(table, 2, 1, key, "won").  span(table, 2, 2, strong, N) :- chomp:won_positions(N).
+span(table, 3, 1, key, "lost").  span(table, 3, 2, strong, N) :- chomp:lost_positions(N).
+span(table, 4, 1, key, "10 × 10 lasts").  span(table, 4, 2, strong, Tx) :- chomp:length(T), atomics_to_string([T, " moves"], Tx).
+span(table, 5, 1, key, "its winning move").  span(table, 5, 2, strong, Tx) :- chomp:winning(C, R), atomics_to_string(["column ", C, ", row ", R], Tx).
+span(table, 6, 1, note, "decided per stage: won solid, lost chequered (log scale); framed: the position on the board").
+
+% ================================================================ the picture
+title("Chomp").
+subtitle("Every position of a 10 × 10 bar decided by retrograde analysis, a stage per move (chomp.lp) - play against it.").
+status(Tx) :- pos(S), atomics_to_string(["position ", S, " (4 bits a column) · click a square: take it and all above and right of it · the poison: bottom left"], Tx).
+region(board, -0.25, 10.25, 10.25, -0.25).  region_order(board, 0).
+point_size(board, 1).   % (a picture of size 1 is a square wide)
+% every place of the bar the game began with is a point, its picture what is there: a square of
+% chocolate, the poison, a square the move under the pointer takes, a winning one (hints), crumbs
+place(C, R) :- dims(W, H), W1 is W - 1, H1 is H - 1, between(0, W1, C), between(0, H1, R).
+node(board, sq(C, R), X, Y) :- place(C, R), X is C + 0.5, Y is R + 0.5.
+look(C, R, poison) :- sq(C, R), C =:= 0, R =:= 0.
+look(C, R, taken) :- sq(C, R), C + R > 0, takes(C, R).
+look(C, R, win) :- sq(C, R), C + R > 0, \+ takes(C, R), hints, good(C, R, _).
+look(C, R, plain) :- sq(C, R), C + R > 0, \+ takes(C, R), \+ lit(C, R).
+look(C, R, gone) :- place(C, R), \+ sq(C, R).
+lit(C, R) :- hints, good(C, R, _).
+takes(C, R) :- hovered(HC, HR), turn(you), \+ over(_), sq(C, R), C >= HC, R >= HR.
+% looks(Look, Picture, Tone): the poison white-hot, the bar lit, what a move takes and what is eaten quieter
+looks(poison, poison, hot).  looks(plain, choc, line).  looks(win, choc_win, hi).
+looks(taken, choc_take, mid).  looks(gone, crumbs, faint).
+glyph(sq(C, R), P) :- look(C, R, L), looks(L, P, _).
+style(sq(C, R), tone, T) :- look(C, R, L), looks(L, _, T).
+style(sq(C, R), glow, false) :- look(C, R, gone).
+% the last move: where it cut
+box(board, last, X0, Y0, X1, Y1) :- made_count(N), trail(N, _, C, R), X0 is C + 0.02, Y0 is R + 0.02, X1 is C + 0.98, Y1 is R + 0.98.
+style(last, tone, hot).  style(last, dash, [4, 3]).  style(last, width, 1.4).
+effect(over(N), float("you win"), board, 5, 5) :- over(program), made_count(N).
+effect(over(N), float("the program wins"), board, 5, 5) :- over(you), made_count(N).
+% decided per stage: how many positions are won and lost with T moves to go (log scale) - in one
+% bit the two kinds two patterns (won s0 solid, lost s1 chequered), the position's own stage framed
+% (as wide as the stages go: a fixed 0..20 cut the later stages off at the page's edge)
+% (and three units a power of ten, so a chart some sixty stages wide is not a sliver)
+region(chart, -0.8, 19, W, -2.7) :- last_stage(M), W is M + 0.8.
+region_order(chart, 1).
+:- table nwon(_, sum), nlost(_, sum), last_stage(max).
+last_stage(T) :- nwon(T, _).
+last_stage(T) :- nlost(T, _).
+nwon(T, N) :- chomp:won(T, _), N = 1.
+nlost(T, N) :- chomp:lost(T, _), N = 1.
+box(chart, bw(T), X0, 0, X1, Y) :- nwon(T, N), X0 is T - 0.42, X1 is T, Y is 3 * log(N + 1) / log(10).
+box(chart, bl(T), X0, 0, X1, Y) :- nlost(T, N), X0 is T, X1 is T + 0.42, Y is 3 * log(N + 1) / log(10).
+style(bw(T), tone, s0) :- nwon(T, _).
+style(bw(T), fill, s0) :- nwon(T, _).
+style(bl(T), tone, s1) :- nlost(T, _).
+style(bl(T), fill, s1) :- nlost(T, _).
+:- table stage_top(_, max).
+stage_top(T, Y) :- nwon(T, N), Y is 3 * log(N + 1) / log(10).
+stage_top(T, Y) :- nlost(T, N), Y is 3 * log(N + 1) / log(10).
+box(chart, here_stage, X0, -0.4, X1, Y1) :- here(_, T), stage_top(T, Y), X0 is T - 0.52, X1 is T + 0.52, Y1 is Y + 0.6.   % (clear of the next stages' bars, at T +- 0.58)
+style(here_stage, tone, hot).  style(here_stage, width, 1.2).
+text(chart, stage(T), T, -1.4, T) :- last_stage(M), between(0, M, T), T mod 10 =:= 0.
+style(stage(T), anchor, middle) :- between(0, 60, T).
+style(stage(T), tone, Tone) :- between(0, 60, T), stage_tone(T, Tone).
+stage_tone(T, hot) :- here(_, T).
+stage_tone(T, dim) :- between(0, 60, T), \+ here(_, T).
+style(stage(T), size, 18) :- between(0, 60, T).
+text(chart, chart_label, -0.6, 17.6, "positions decided per stage (moves to go), log scale").
+style(chart_label, tone, mid).  style(chart_label, size, 15).
+% @dots begin Chomp's squares (chomp_dots.py): python -m pdl.dots write chomp_dots.py chomp.view
+dots(choc, 0, "................"). dots(choc, 1, ".##############."). dots(choc, 2, ".#............#."). dots(choc, 3, ".#.##########.#."). dots(choc, 4, ".#.#........#.#."). dots(choc, 5, ".#.#........#.#."). dots(choc, 6, ".#.#........#.#."). dots(choc, 7, ".#.#........#.#."). dots(choc, 8, ".#.#........#.#."). dots(choc, 9, ".#.#........#.#."). dots(choc, 10, ".#.#........#.#."). dots(choc, 11, ".#.#........#.#."). dots(choc, 12, ".#.##########.#."). dots(choc, 13, ".#............#."). dots(choc, 14, ".##############."). dots(choc, 15, "................").
+dots(choc_win, 0, "................"). dots(choc_win, 1, ".##############."). dots(choc_win, 2, ".##############."). dots(choc_win, 3, ".##..........##."). dots(choc_win, 4, ".##.########.##."). dots(choc_win, 5, ".##.########.##."). dots(choc_win, 6, ".##.########.##."). dots(choc_win, 7, ".##.########.##."). dots(choc_win, 8, ".##.########.##."). dots(choc_win, 9, ".##.########.##."). dots(choc_win, 10, ".##.########.##."). dots(choc_win, 11, ".##.########.##."). dots(choc_win, 12, ".##..........##."). dots(choc_win, 13, ".##############."). dots(choc_win, 14, ".##############."). dots(choc_win, 15, "................").
+dots(choc_take, 0, "................"). dots(choc_take, 1, ".#.#.#.#.#.#.#.."). dots(choc_take, 2, "..............#."). dots(choc_take, 3, ".#.............."). dots(choc_take, 4, "..............#."). dots(choc_take, 5, ".#.............."). dots(choc_take, 6, "..............#."). dots(choc_take, 7, ".#.............."). dots(choc_take, 8, "..............#."). dots(choc_take, 9, ".#.............."). dots(choc_take, 10, "..............#."). dots(choc_take, 11, ".#.............."). dots(choc_take, 12, "..............#."). dots(choc_take, 13, ".#.............."). dots(choc_take, 14, "..#.#.#.#.#.#.#."). dots(choc_take, 15, "................").
+dots(poison, 0, "................"). dots(poison, 1, ".##############."). dots(poison, 2, ".#............#."). dots(poison, 3, ".#..########..#."). dots(poison, 4, ".#.##########.#."). dots(poison, 5, ".#.##..##..##.#."). dots(poison, 6, ".#.##..##..##.#."). dots(poison, 7, ".#.##########.#."). dots(poison, 8, ".#..###..###..#."). dots(poison, 9, ".#...######...#."). dots(poison, 10, ".#...#.##.#...#."). dots(poison, 11, ".#...######...#."). dots(poison, 12, ".#............#."). dots(poison, 13, ".#.#.#.#.#.#..#."). dots(poison, 14, ".##############."). dots(poison, 15, "................").
+dots(crumbs, 0, "................"). dots(crumbs, 1, ".##..........##."). dots(crumbs, 2, ".#............#."). dots(crumbs, 3, "................"). dots(crumbs, 4, "................"). dots(crumbs, 5, "................"). dots(crumbs, 6, "................"). dots(crumbs, 7, "................"). dots(crumbs, 8, "................"). dots(crumbs, 9, "................"). dots(crumbs, 10, "................"). dots(crumbs, 11, "................"). dots(crumbs, 12, "................"). dots(crumbs, 13, ".#............#."). dots(crumbs, 14, ".##..........##."). dots(crumbs, 15, "................").
+% @dots end

@@ -1,0 +1,167 @@
+% 02_rules.view - the page of 02_rules.lp, as rules: the family's facts (parent/2 the tree's
+% brackets, male/1 and female/1 the people's shapes: a square, a disc) and what the rules derive
+% from them. Choose a rule: its facts are drawn beside the tree as a grid (a row for the first
+% argument, a column for the second, a lit square where the fact holds; person/1 a single row), and
+% the parent facts its body joins are lit in the tree. Click a square: that one fact, its two people
+% framed and only its join lit. Its clause is shown, and its body's join is spelled out for each
+% fact. Click a person: every fact the rules derive about them.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: the tree in
+% plain lines as PLATO's lessons drew one (down from a parent, across, down to each child), every
+% name written beside its mark where no line runs.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('02_rules.lp').
+
+% ================================================================ the state
+rule(sibling).        % the rule shown
+:- state who/1.       % the person clicked
+:- state fact/2.      % the fact chosen in the grid (its two arguments; person/1: X, X)
+
+add rule(R) :- clicked(rules, R).
+del rule(_) :- clicked(rules, _).
+del fact(_, _) :- clicked(rules, _).
+pointer(facts).
+cell_at(A, B) :- down(facts, X, Y), J is floor(X), I is floor(Y), col_of(B, J), row_of(A, I).
+add fact(A, B) :- cell_at(A, B), holds(A, B), \+ fact(A, B).
+del fact(A, B) :- cell_at(_, _), fact(A, B).
+add who(X) :- clicked(node, X), person(X).
+del who(_) :- clicked(node, _).
+
+% ================================================================ the rules, as the program writes them
+rule_of(mother, 1, "mother(M, C) :- parent(M, C), female(M).").
+rule_of(father, 2, "father(F, C) :- parent(F, C), male(F).").
+rule_of(grandparent, 3, "grandparent(G, C) :- parent(G, P), parent(P, C).").
+rule_of(sibling, 4, "sibling(X, Y) :- parent(P, X), parent(P, Y), X \\= Y.").
+rule_of(sister, 5, "sister(S, X) :- sibling(S, X), female(S).").
+rule_of(person, 6, "person(X) :- male(X).   person(X) :- female(X).").
+% pair(Rule, A, B, Why): a derived fact and the facts that joined to give it
+pair(mother, M, C, T) :- mother(M, C), atomics_to_string(["parent(", M, ", ", C, "), female(", M, ")"], T).
+pair(father, F, C, T) :- father(F, C), atomics_to_string(["parent(", F, ", ", C, "), male(", F, ")"], T).
+pair(grandparent, G, C, T) :- grandparent(G, C), parent(G, P), parent(P, C),
+    atomics_to_string(["parent(", G, ", ", P, "), parent(", P, ", ", C, ")"], T).
+pair(sibling, X, Y, T) :- sibling(X, Y), parent(P, X), parent(P, Y),
+    atomics_to_string(["parent(", P, ", ", X, "), parent(", P, ", ", Y, "), ", X, " \\= ", Y], T).
+pair(sister, S, X, T) :- sister(S, X), atomics_to_string(["sibling(", S, ", ", X, "), female(", S, ")"], T).
+:- table facts_of(_, sum).
+facts_of(R, 1) :- pair(R, _, _, _).
+facts_of(person, 1) :- person(_).
+
+% ================================================================ the tree
+% Generations in rows (two units apart), each leaf a column of its own in the order of a depth-first
+% walk (by the path of names from the root), a parent over the middle of its leaves. A parent fact
+% is a bracket: down from the parent to a bar, along it, down to the child.
+depth(X, 0) :- person(X), \+ parent(_, X).
+depth(X, D) :- parent(P, X), depth(P, D0), D is D0 + 1.
+path_of(X, T) :- depth(X, 0), atom_string(X, T).
+path_of(X, T) :- parent(P, X), path_of(P, T0), atomics_to_string([T0, "/", X], T).
+leaf(X) :- person(X), \+ parent(X, _).
+leaf_slot(X, I) :- leaf(X), path_of(X, T), aggregate_all(count, (leaf(Y), path_of(Y, U), U @< T), I).
+below(X, Y) :- parent(X, Y).
+below(X, Z) :- below(X, Y), parent(Y, Z).
+:- table lo_leaf(_, min), hi_leaf(_, max).
+lo_leaf(X, I) :- leaf_slot(X, I).
+lo_leaf(X, I) :- below(X, Y), leaf_slot(Y, I).
+hi_leaf(X, I) :- leaf_slot(X, I).
+hi_leaf(X, I) :- below(X, Y), leaf_slot(Y, I).
+at(X, PX, PY) :- depth(X, D), lo_leaf(X, A), hi_leaf(X, B), PX is A + B, PY is 2 * D.
+:- table widest(max), deepest(max).
+widest(X) :- at(_, X, _).
+deepest(Y) :- at(_, _, Y).
+region(tree, -0.8, -0.9, X1, Y1) :- widest(W), deepest(D), X1 is W + 1.6, Y1 is D + 0.9.
+region_order(tree, 0).
+node(tree, X, PX, PY) :- at(X, PX, PY).
+shape(X, square) :- male(X).
+shape(X, circle) :- female(X).
+size(X, 1.6) :- person(X).
+halo(X) :- rule(person), person(X).
+cursor(X) :- who(X).
+frame(A) :- fact(A, _).
+frame(B) :- fact(_, B).
+% the names, beside the marks (to the right: the brackets run below and above, never beside)
+text(tree, name(X), PX, PY, X) :- at(X, X0, PY), PX is X0 + 0.3.
+style(name(X), tone, hi) :- person(X).
+style(name(X), size, 24) :- person(X).
+% the parent facts: a bracket each (the bar half way between the rows)
+bracket(P, C, X0, Y0, X0, Y1) :- parent(P, C), at(P, X0, Y0), Y1 is Y0 + 1.
+bracket(P, C, X0, Y1, X1, Y1) :- parent(P, C), at(P, X0, Y0), at(C, X1, _), Y1 is Y0 + 1, X0 =\= X1.
+bracket(P, C, X1, Y1, X1, Y2) :- parent(P, C), at(P, _, Y0), at(C, X1, Y2), Y1 is Y0 + 1.
+line(tree, pe(P, C), X0, Y0, X1, Y1) :- bracket(P, C, X0, Y0, X1, Y1).
+style(pe(P, C), tone, dim) :- parent(P, C).
+% the parent facts the chosen rule's body joins (the chosen fact's, if one is chosen), lit
+line(tree, used, X0, Y0, X1, Y1) :- used(P, C), bracket(P, C, X0, Y0, X1, Y1).
+style(used, tone, hot).  style(used, width, 2).
+joins(mother, M, C, M, C) :- mother(M, C).
+joins(father, F, C, F, C) :- father(F, C).
+joins(grandparent, G, C, G, P) :- grandparent(G, C), parent(G, P), parent(P, C).
+joins(grandparent, G, C, P, C) :- grandparent(G, C), parent(G, P), parent(P, C).
+joins(sibling, X, Y, P, X) :- sibling(X, Y), parent(P, X), parent(P, Y).
+joins(sibling, X, Y, P, Y) :- sibling(X, Y), parent(P, X), parent(P, Y).
+joins(sister, S, X, P, C) :- sister(S, X), joins(sibling, S, X, P, C).
+used(P, C) :- rule(R), \+ fact(_, _), joins(R, _, _, P, C).
+used(P, C) :- rule(R), fact(A, B), joins(R, A, B, P, C).
+
+% ================================================================ the chosen rule's facts, as a grid
+% a row for each first argument, a column for each second, people in the tree's order (left to
+% right: the depth-first walk); person/1, a single row
+order(X, I) :- path_of(X, T), aggregate_all(count, (path_of(Y, U), U @< T), I).
+:- table people(sum).
+people(N) :- person(_), N = 1.
+col_of(X, J) :- order(X, J).
+row_of(X, I) :- rule(R), R \== person, order(X, I).
+row_of(X, 0) :- rule(person), person(X).
+holds(A, B) :- rule(R), pair(R, A, B, _).
+holds(X, X) :- rule(person), person(X).
+rows_shown(N) :- rule(R), R \== person, people(N).
+rows_shown(1) :- rule(person).
+region(facts, X0, -2.4, N1, Y1) :- people(N), rows_shown(M), X0 is -3.2, N1 is N + 0.3, Y1 is M + 0.4.
+region_order(facts, 1).
+box(facts, cell(I, J), J, I, J1, I1) :- rows_shown(M), people(N), M1 is M - 1, N0 is N - 1,
+    between(0, M1, I), between(0, N0, J), J1 is J + 1, I1 is I + 1.
+style(cell(I, J), tone, faint) :- rows_shown(M), people(N), M1 is M - 1, N0 is N - 1, between(0, M1, I), between(0, N0, J).
+box(facts, lit(A, B), X0, Y0, X1, Y1) :- holds(A, B), col_of(B, J), row_of(A, I),
+    X0 is J + 0.18, Y0 is I + 0.18, X1 is J + 0.82, Y1 is I + 0.82.
+style(lit(A, B), tone, line) :- holds(A, B).
+style(lit(A, B), fill, line) :- holds(A, B).
+style(lit(A, B), fill_alpha, 1) :- holds(A, B).
+box(facts, chosen, X0, Y0, X1, Y1) :- fact(A, B), col_of(B, J), row_of(A, I),
+    X0 is J + 0.04, Y0 is I + 0.04, X1 is J + 0.96, Y1 is I + 0.96.
+style(chosen, tone, hot).  style(chosen, width, 2).
+text(facts, colname(X), CX, CY, X) :- col_of(X, J), CX is J + 0.5, CY is -0.35 - 0.6 * (J mod 2).   % (staggered: long names clear)
+style(colname(X), anchor, middle) :- person(X).
+style(colname(X), tone, mid) :- person(X).
+style(colname(X), size, 22) :- person(X).
+text(facts, rowname(X), -0.2, CY, X) :- rule(R), R \== person, row_of(X, I), CY is I + 0.5.
+text(facts, rowname(person), -0.2, 0.5, "person") :- rule(person).
+style(rowname(X), anchor, end) :- rowname_id(X).
+style(rowname(X), tone, mid) :- rowname_id(X).
+style(rowname(X), size, 22) :- rowname_id(X).
+rowname_id(X) :- person(X).
+rowname_id(person).
+text(facts, gtitle, -3.1, -1.9, T) :- rule(R), R \== person, atomics_to_string([R, "(X, Y): X a row, Y a column"], T).
+text(facts, gtitle, -3.1, -1.9, "person(X): X a column") :- rule(person).
+style(gtitle, tone, mid).  style(gtitle, size, 20).
+
+% ================================================================ the panels
+title("Rules").
+subtitle("rules join whole relations: mother, father, grandparent, sibling and sister, from parent/2, male/1 and female/1.").
+status(T) :- rule(R), facts_of(R, N), atomics_to_string([N, " ", R, " facts derived · choose a rule · click a square: one fact's join · click a person: what the rules say of them"], T).
+
+panel(rules, "Rules", 1).
+button(rules, O, 1, R, R) :- rule_of(R, O, _).
+on(rules, R) :- rule(R).
+span(rules, 10, 1, key, "the clause") :- rule(_).
+span(rules, 11, 1, strong, T) :- rule(R), rule_of(R, _, T).
+span(rules, 12, 1, key, "its facts, from the joins") :- rule(_).
+span(rules, f(A, B, T), 1, plain, S) :- rule(R), pair(R, A, B, T), \+ fact(A, B), atomics_to_string([R, "(", A, ", ", B, ")  ⟸  ", T], S).
+span(rules, f(A, B, T), 1, hot, S) :- rule(R), pair(R, A, B, T), fact(A, B), atomics_to_string([R, "(", A, ", ", B, ")  ⟸  ", T], S).
+span(rules, f(X, x, x), 1, plain, S) :- rule(person), person(X), male(X), atomics_to_string(["person(", X, ")  ⟸  male(", X, ")"], S).
+span(rules, f(X, x, x), 1, plain, S) :- rule(person), person(X), female(X), atomics_to_string(["person(", X, ")  ⟸  female(", X, ")"], S).
+
+panel(person, "Person", 2).
+span(person, 1, 1, note, "click a person") :- \+ who(_).
+span(person, 1, 1, big, X) :- who(X).
+span(person, 2, 1, key, T) :- who(X), male(X), atomics_to_string(["male(", X, ")"], T).
+span(person, 2, 1, key, T) :- who(X), female(X), atomics_to_string(["female(", X, ")"], T).
+says(X, R, T) :- who(X), pair(R, X, Y, _), atomics_to_string([R, "(", X, ", ", Y, ")"], T).
+says(X, R, T) :- who(X), pair(R, Y, X, _), atomics_to_string([R, "(", Y, ", ", X, ")"], T).
+span(person, l(R, T), 1, plain, T) :- who(X), says(X, R, T).

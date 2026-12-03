@@ -1,0 +1,148 @@
+% walk.view - the page of walk.lp, as rules: a random walk on 0..5 that steps +1 with the
+% probability p(I) at time I and stays otherwise. The program keeps the whole distribution of
+% the position at each time as one weighted table (pos(I ; X, Q), sum-product over a finite
+% domain) and its mean (mean/2); the view reads the table at each position and draws it: a
+% row of bars a time, the probability flowing down to the next row (staying, or a step to the
+% right), and the time shown below at full size, played through by a timer. p/2, the
+% program's facts, is the view's state (a parameter): sliders change each step's chance,
+% and steps can be added (up to 5: the domain is 0..5) or taken away.
+% Drawn in PLATO's look (docs/plato.md), one bit a dot: the bars dithered (the time shown
+% brighter), the flow as lines whose width and tone follow the share that goes that way, the mean
+% a dashed tick. (The theme alone, not the kit: the kit's facts hold negative integers, which a
+% program with weighted sum(...) tables over finite domains, as walk.lp's pos/3, cannot take.)
+:- include('walk.lp').
+
+% ================================================================ the state
+:- state p/2.          % p(I, P): the chance of a step at time I (walk.lp's own, as they start)
+:- state orig/2.
+:- state booted/0.
+shown(0).              % the time drawn at full size
+:- state playing/0.
+
+add booted :- \+ booted.
+add orig(I, P) :- \+ booted, p(I, P).
+add p(I, P) :- slid(steps, I, V), p(I, _), P is round(V) / 100.
+del p(I, P0) :- slid(steps, I, _), p(I, P0).
+last_time(N) :- aggregate_all(max(I), p(I, _), N).
+add p(I, 0.5) :- clicked(steps, more), last_time(N), N < 5, I is N + 1.
+del p(N, P) :- clicked(steps, fewer), last_time(N), N > 1, p(N, P).
+add p(I, P) :- clicked(steps, reset), orig(I, P).
+del p(I, P) :- clicked(steps, reset), p(I, P).
+% the time shown: chosen, stepped by the timer (round again from 0), kept in range
+add shown(T) :- slid(time, shown, V), T is round(V).
+del shown(T) :- slid(time, shown, _), shown(T).
+add playing :- clicked(time, play), \+ playing.
+del playing :- clicked(time, play), playing.
+add playing :- pressed(space), \+ playing.
+del playing :- pressed(space), playing.
+key(space).
+timer(play, 900) :- playing.
+add shown(T1) :- ticked(play), shown(T), last_time(N), T1 is (T + 1) mod (N + 1).
+del shown(T) :- ticked(play), shown(T).
+add shown(N) :- shown(T), last_time(N), T > N.
+del shown(T) :- shown(T), last_time(N), T > N.
+
+% ================================================================ the distribution, read
+spot(C) :- between(0, 5, C).
+time(0).
+time(I) :- p(I, _).
+% pos(I ; X, Q): X is constrained (a table per I); its value Q at X = C
+:- table dist(_, _, sum).
+dist(I, C, Q) :- spot(C), pos(I ; X, Q0), X #= C, Q = Q0.
+txt(Q, T) :- dist(_, _, Q), R is round(Q * 1000) / 1000, atomics_to_string([R], T).
+pct(P, T) :- p(_, P), R is round(P * 100), atomics_to_string([R, "%"], T).
+% the mean: mean/2's (time 0, before any step, has none: the view's own sum there)
+mean_of(I, M) :- mean(I, M).
+mean_of(0, M) :- time(0), aggregate_all(sum(V), (dist(0, C, Q), V is C * Q), M).
+pitch(1.6).            % a row's height in the stack, with the gap for the flow
+
+% ================================================================ the picture
+theme(plato1).   % (one bit a dot: bars dithered, the rest lines and characters)
+title("Random walk").
+subtitle("Weighted finite domains (sum-product): walk.lp's pos(I ; X, Q), the distribution of a walk's position after each step.").
+status(T) :- shown(I), mean_of(I, M), Mr is round(M * 100) / 100,
+    atomics_to_string(["time ", I, " · mean position ", Mr, " · space: play · slide a chance · add or take a step"], T).
+% ---------------------------------------------------------------- every time, a row of bars, the flow between them
+region(rows, -1.6, -0.8, 6.4, H) :- last_time(N), pitch(K), H is (N + 1) * K - 0.2.
+region_order(rows, 0).
+base(I, B) :- time(I), pitch(K), B is I * K + 1.
+box(rows, bar(I, C), X0, Y0, X1, B) :- dist(I, C, Q), base(I, B), X0 is C + 0.12, X1 is C + 0.88, Y0 is B - Q.
+style(bar(I, C), tone, Tn) :- dist(I, C, _), row_tone(I, Tn).
+style(bar(I, C), fill, Tn) :- dist(I, C, _), row_tone(I, Tn).
+style(bar(I, C), fill_alpha, A) :- dist(I, C, _), row_fill(I, A).
+row_fill(I, 0.3) :- shown(I).
+row_fill(I, 0.12) :- time(I), \+ shown(I).
+row_tone(I, hot) :- shown(I).
+row_tone(I, line) :- time(I), \+ shown(I).
+line(rows, floor(I), 0, B, 6, B) :- base(I, B).
+style(floor(I), tone, dim) :- time(I).
+style(floor(I), glow, false) :- time(I).
+text(rows, tname(I), -0.2, Y, T) :- base(I, B), Y is B - 0.5, atomics_to_string(["t ", I], T).
+style(tname(I), anchor, end) :- time(I).
+style(tname(I), tone, line) :- time(I), \+ shown(I).
+style(tname(I), tone, hot) :- shown(I).
+style(tname(I), size, 17) :- time(I).
+% the mean: a tick across its row
+line(rows, mean(I), X, Y0, X, B) :- mean_of(I, M), base(I, B), X is M + 0.5, Y0 is B - 1.05.
+style(mean(I), tone, hi) :- time(I).
+style(mean(I), dash, [3, 2]) :- time(I).
+style(mean(I), width, 1.4) :- time(I).
+% the flow: from each bar down to the next row - straight (stays) and to the right (a step),
+% as bright as the probability that goes that way
+flow(I, C, C, F) :- dist(I, C, Q), I1 is I + 1, p(I1, P), F is Q * (1 - P), F > 0.
+flow(I, C, C1, F) :- dist(I, C, Q), I1 is I + 1, p(I1, P), C1 is C + 1, C1 =< 5, F is Q * P, F > 0.
+line(rows, fl(I, C, D), X0, Y0, X1, Y1) :- flow(I, C, D, _), base(I, B), X0 is C + 0.5, X1 is D + 0.5, Y0 is B + 0.03, Y1 is B + 0.57.
+% (a tone a share: PLATO stepped a line back by its intensity, not by blending)
+style(fl(I, C, D), tone, hi) :- flow(I, C, D, F), F >= 0.5.
+style(fl(I, C, D), tone, line) :- flow(I, C, D, F), F >= 0.2, F < 0.5.
+style(fl(I, C, D), tone, mid) :- flow(I, C, D, F), F >= 0.05, F < 0.2.
+style(fl(I, C, D), tone, dim) :- flow(I, C, D, F), F < 0.05.
+style(fl(I, C, D), width, W) :- flow(I, C, D, F), W is 0.6 + 2.4 * F.
+text(rows, pchance(I), 6.1, Y, T) :- p(I, P), base(I, B), Y is B - 1.3, pct(P, T).
+style(pchance(I), tone, line) :- p(I, _).
+style(pchance(I), size, 16) :- p(I, _).
+% ---------------------------------------------------------------- the time shown, at full size
+region(now, -0.6, 1.62, 6.3, -0.25).
+region_order(now, 1).
+box(now, big(C), X0, 0, X1, Q) :- shown(I), dist(I, C, Q), X0 is C + 0.1, X1 is C + 0.9.
+style(big(C), tone, hot) :- spot(C).
+style(big(C), fill, hot) :- spot(C).
+style(big(C), fill_alpha, 0.25) :- spot(C).
+text(now, qv(C), X, Y, T) :- shown(I), dist(I, C, Q), txt(Q, T), X is C + 0.5, Y is Q + 0.16.
+style(qv(C), anchor, middle) :- spot(C).
+style(qv(C), tone, hot) :- spot(C).
+style(qv(C), size, 16) :- spot(C).
+text(now, xv(C), X, -0.15, C) :- spot(C), X is C + 0.5.
+style(xv(C), anchor, middle) :- spot(C).
+style(xv(C), tone, mid) :- spot(C).
+style(xv(C), size, 16) :- spot(C).
+line(now, ground, 0, 0, 6, 0).
+style(ground, tone, dim).
+% (the mean: a dashed line up its column's bar, stopping under the bar's value)
+line(now, nowmean, X, 0, X, H) :- shown(I), mean_of(I, M), X is M + 0.5, C is floor(X), col_q(I, C, Q), H is max(0.15, Q).
+col_q(I, C, Q) :- shown(I), spot(C), dist(I, C, Q).
+col_q(I, C, 0) :- shown(I), spot(C), \+ dist(I, C, _).
+style(nowmean, tone, hi).  style(nowmean, dash, [3, 3]).
+text(now, nowtitle, 0, 1.5, T) :- shown(I), atomics_to_string(["after ", I, " steps: P(position = x)"], T).
+style(nowtitle, tone, line).  style(nowtitle, size, 17).
+
+% ================================================================ the panels
+panel(time, "", 1).  bar(time).
+button(time, 1, 1, play, "Play") :- \+ playing.
+button(time, 1, 1, play, "Pause") :- playing.
+button_note(time, play, "space").
+span(time, 1, 2, key, "time").
+range(time, 1, 3, shown, 0, N, I) :- last_time(N), shown(I).
+span(time, 1, 4, hot, I) :- shown(I).
+
+panel(steps, "Steps", 2).
+span(steps, 0, 1, note, "p(I, P): the chance of a step +1 at time I").
+span(steps, I, 1, strong, T) :- p(I, _), atomics_to_string(["p(", I, ")"], T).
+range(steps, I, 2, I, 0, 100, V) :- p(I, P), V is round(P * 100).
+span(steps, I, 3, hot, T) :- p(I, P), pct(P, T).
+span(steps, I, 4, key, T) :- p(I, _), mean(I, M), Mr is round(M * 100) / 100, atomics_to_string(["mean ", Mr], T).
+button(steps, z, 1, more, "Add a step").
+off(steps, more) :- last_time(N), N >= 5.
+button(steps, z, 2, fewer, "Take one away").
+off(steps, fewer) :- last_time(N), N =< 1.
+button(steps, z, 3, reset, "Reset").

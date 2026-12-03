@@ -1,0 +1,114 @@
+% 07_body_aggregates.view - the page of 07_body_aggregates.lp, as rules: the weighted graph,
+% and what each body aggregate makes of it. Choose one: outdeg (sum(1 : ...): a count), hub
+% (a count compared), heaviest (max(C : ...)), sp (min(D1 + D2 : ...): one step of the (min, +)
+% product, to a fixpoint) or ecc (max over sp). Each node shows its value, and the edges the
+% aggregate ranges over are lit; for sp, click a node: its distances and the edges of its
+% shortest paths. The weights are the view's state: - and + change them. Below, aggregates of
+% aggregates: radius/1 (a min of ecc's maxima; its centre framed) and max_load/1 (a max of sums).
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: names and
+% values outside the square, each weight beside its edge a third of the way along.
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('07_body_aggregates.lp').
+
+% ================================================================ the state
+agg(outdeg).           % outdeg, hub, heaviest, sp, ecc
+src(a).                % sp's source
+:- state edge/3.
+
+add agg(A) :- clicked(aggs, A).
+del agg(_) :- clicked(aggs, _).
+add src(X) :- clicked(node, X), node(X).
+del src(_) :- clicked(node, X), node(X).
+add agg(sp) :- clicked(node, X), node(X).
+del agg(_) :- clicked(node, X), node(X).
+add edge(X, Y, W1) :- clicked(weights, up(X, Y)), edge(X, Y, W), W1 is W + 1.
+add edge(X, Y, W1) :- clicked(weights, down(X, Y)), edge(X, Y, W), W > 1, W1 is W - 1.
+del edge(X, Y, W) :- clicked(weights, up(X, Y)), edge(X, Y, W).
+del edge(X, Y, W) :- clicked(weights, down(X, Y)), edge(X, Y, W), W > 1.
+
+% ================================================================ what each aggregate shows
+value(outdeg, X, N) :- outdeg(X, N).
+value(hub, X, "hub") :- hub(X).
+value(heaviest, X, W) :- heaviest(X, W).
+value(sp, Y, D) :- src(X), sp(X, Y, D).
+value(ecc, X, E) :- ecc(X, E).
+ranges(outdeg, X, Y) :- edge(X, Y, _).
+ranges(hub, X, Y) :- hub(X), edge(X, Y, _).
+ranges(heaviest, X, Y) :- heaviest(X, W), edge(X, Y, W).
+ranges(sp, X, Y) :- tree(X, Y).
+ranges(ecc, X, Y) :- tree(X, Y), back(Y).
+tree(X, Y) :- src(X), sp(X, Y, W), edge(X, Y, W).
+tree(X, Y) :- src(S), sp(S, X, D1), edge(X, Y, W), sp(S, Y, D2), D2 =:= D1 + W.
+back(Y) :- src(S), ecc(S, E), sp(S, Y, E).                % (the farthest, and the tree's way to it)
+back(X) :- back(Y), tree(X, Y), \+ src(X).
+centre(X) :- radius(R), ecc(X, R).
+
+% ================================================================ the picture (a square: a b / c d)
+spot(a, 0, 0). spot(b, 1, 0). spot(c, 1, 1). spot(d, 0, 1).
+region(graph, -0.6, -0.45, 1.6, 1.45).
+node(graph, X, PX, PY) :- node(X), spot(X, PX, PY).
+% the names outside the square, away from its middle (where the diagonals cross): each beside its
+% corner, its value under it
+name_at(X, TX, TY) :- spot(X, PX, PY), TX is PX + 0.16 * (2 * PX - 1), TY is PY + 0.13 * (2 * PY - 1) - 0.04.
+side(X, end) :- spot(X, 0, _).
+side(X, start) :- spot(X, 1, _).
+text(graph, name(X), TX, TY, X) :- node(X), name_at(X, TX, TY).
+text(graph, val(X), TX, SY, V) :- agg(A), node(X), value(A, X, V), name_at(X, TX, TY), SY is TY + 0.1.
+style(name(X), anchor, S) :- side(X, S).
+style(val(X), anchor, S) :- side(X, S).
+style(name(X), size, 17) :- node(X).
+style(val(X), size, 15) :- node(X).
+style(name(X), tone, dim) :- dim(X).
+style(name(X), tone, hi) :- node(X), \+ dim(X).
+style(val(X), tone, line) :- node(X).
+size(X, 1.5) :- node(X).
+fill(X) :- agg(A), value(A, X, _).
+dim(X) :- agg(A), A \== sp, node(X), \+ value(A, X, _).
+cursor(X) :- agg(A), member(A, [sp, ecc]), src(X).
+frame(X) :- agg(ecc), centre(X).
+edge(X, Y) :- edge(X, Y, _).
+edge_style(X, Y, arrow) :- edge(X, Y, _).
+edge_style(X, Y, lit) :- agg(A), ranges(A, X, Y).
+% each weight beside its edge, a third of the way from its tail (clear of the middle), to its left
+text(graph, w(X, Y), TX, TY, W) :- edge(X, Y, W), spot(X, X1, Y1), spot(Y, X2, Y2),
+    DX is X2 - X1, DY is Y2 - Y1, L is sqrt(DX * DX + DY * DY), TX is X1 + 0.33 * DX + 0.06 * DY / L, TY is Y1 + 0.33 * DY - 0.06 * DX / L.
+style(w(X, Y), anchor, middle) :- edge(X, Y, _).
+style(w(X, Y), size, 15) :- edge(X, Y, _).
+style(w(X, Y), tone, hot) :- agg(A), ranges(A, X, Y).
+style(w(X, Y), tone, mid) :- edge(X, Y, _), \+ lit_now(X, Y).
+lit_now(X, Y) :- agg(A), ranges(A, X, Y).
+
+% ================================================================ the panels
+title("Body aggregates").
+subtitle("sum, min and max over the solutions of literals in a rule body, per binding of the rest of the body.").
+status("choose an aggregate · click a node: its shortest distances (sp) · - and + change a weight").
+
+panel(aggs, "Aggregates", 1).
+rule_of(outdeg, 1, "outdeg(X, N) :- node(X), N is sum(1 : edge(X, _, _)).").
+rule_of(hub, 2, "hub(X) :- node(X), sum(1 : edge(X, _, _)) >= 2.").
+rule_of(heaviest, 3, "heaviest(X, W) :- node(X), W is max(C : edge(X, _, C)).").
+rule_of(sp, 4, "sp(X, Y, D) :- node(X), node(Y), D is min(D1 + D2 : sp(X, Z, D1), edge(Z, Y, D2)).").
+rule_of(ecc, 5, "ecc(X, E) :- node(X), E is max(D : sp(X, _, D)).").
+button(aggs, O, 1, A, A) :- rule_of(A, O, _).
+on(aggs, A) :- agg(A).
+span(aggs, 10, 1, strong, R) :- agg(A), rule_of(A, _, R).
+span(aggs, 11, 1, note, "c and d have no edges out: sum finds none (no row), max has nothing to take") :- agg(A), member(A, [outdeg, heaviest]).
+span(aggs, 11, 1, note, T) :- agg(sp), src(X), atomics_to_string(["from ", X, " (click a node): the lit edges lie on shortest paths"], T).
+span(aggs, 11, 1, note, T) :- agg(ecc), src(X), atomics_to_string(["the lit path: the farthest a node is from ", X], T).
+span(aggs, v(X), 1, plain, T) :- agg(A), A \== sp, value(A, X, V), atomics_to_string([A, "(", X, ", ", V, ")"], T).
+span(aggs, v(Y), 1, plain, T) :- agg(sp), src(X), sp(X, Y, D), atomics_to_string(["sp(", X, ", ", Y, ", ", D, ")"], T).
+
+panel(more, "Aggregates of aggregates", 2).
+span(more, 1, 1, strong, "radius(E) :- ecc(_, E).").
+span(more, 1, 2, note, ":- table radius(min)").
+span(more, 2, 1, plain, T) :- radius(E), findall(X, centre(X), Xs), atomic_list_concat(Xs, ", ", C),
+    atomics_to_string(["radius(", E, "): the least eccentricity, at ", C, " (framed under ecc)"], T).
+span(more, 3, 1, strong, "max_load(S) :- node(X), S is sum(W : edge(X, _, W)).").
+span(more, 3, 2, note, ":- table max_load(max)").
+span(more, 4, 1, plain, T) :- max_load(S), atomics_to_string(["max_load(", S, "): the most weight leaving one node, a max of sums"], T).
+
+panel(weights, "Weights", 3).
+button(weights, w(X, Y), 1, down(X, Y), "−") :- edge(X, Y, _).
+span(weights, w(X, Y), 2, plain, T) :- edge(X, Y, W), atomics_to_string([X, " → ", Y, "  ", W], T).
+button(weights, w(X, Y), 3, up(X, Y), "+") :- edge(X, Y, _).

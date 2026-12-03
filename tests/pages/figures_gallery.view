@@ -1,0 +1,90 @@
+% figures_gallery.view - a test page of the PLATO kit (pdl/views/plato.view; tests/test_figure.py): a page in the look of a PLATO IV
+% terminal whose pictures are Game & Watch figures (pdl/views/figure.view) - parts in order, laid
+% down as a Game & Watch's segments are. The figures are Ember Vaults' heroes and things, facts in
+% ../vaults/figures.view: edit one and the picture here changes. Above, each look is the same figure
+% rendered another way (the shader in view.js: light, shadow on the glass, the ghost of the unlit
+% pose, the panel) - large, and below it the three heroes at the size of a map tile. Below, the kit:
+% a board of its tiles (walls, a door, the floor) with figures on it, and the loops that make a
+% thing live.
+:- use_view(plato).
+:- use_view('../../examples/games/vaults/figures').
+
+title("Figures").
+subtitle("one figure, six looks: the glow of PLATO's plasma, and the glass of a Game & Watch").
+region(board, 0, 0, 190, 46).
+region(kit, 0, 0, 37, 8.6).
+point_size(kit, 1).   % (a point of size 1: a square of the board wide)
+
+fig_like(barbarian_dots, barbarian).
+fig_dots(barbarian_dots, 64).
+% (a Game & Watch shows every pose's segments, the unlit ones faint: here, the hero with the torch)
+fig_ghost(barbarian, barbarian_torch). fig_ghost(knight, knight_torch). fig_ghost(wizard, wizard_torch).
+fig_ghost(barbarian_torch, barbarian).
+
+% ---------------------------------------------------------------- one figure, six looks
+look(1, bloom, "before").
+look(2, glow, "glow").
+look(3, night, "night glass").
+look(4, lcd, "LCD").
+look(5, amber, "amber LCD").
+look(6, molten, "molten").
+show(big(K), F, X, 17, 5, T) :- look(K, _, T), shown_fig(F), X is K * 31 - 16.
+show(tile(K, F), F, X, 39, 1.3, "") :- look(K, _, _), tile_fig(J, F), X is K * 31 - 23 + J * 7.
+tile_fig(0, barbarian). tile_fig(1, knight). tile_fig(2, wizard).
+node(board, Id, X, Y) :- show(Id, _, X, Y, _, _).
+glyph(Id, F) :- show(Id, F, _, _, _, _).
+size(Id, S) :- show(Id, _, _, _, S, _).
+label(Id, T) :- show(Id, _, _, _, _, T), T \== "".
+style(Id, tone, line) :- show(Id, _, _, _, _, _).   % (PLATO's orange: the plato theme's line)
+fig_look(big(K), L) :- look(K, L, _).
+fig_look(tile(K, F), L) :- show(tile(K, F), _, _, _, _, _), look(K, L, _).
+% (every second and a half the large figures change pose - the torch up, the torch away - to show
+% the LCD's slow answer: the old segments fade as the new ones darken)
+:- state raised/0.
+timer(pose, 1500).
+add raised :- ticked(pose), \+ raised.
+del raised :- ticked(pose), raised.
+shown_fig(barbarian) :- \+ raised.
+shown_fig(barbarian_torch) :- raised.
+% (a lit floor behind the tiles' row, as the map's light layers make it: the looks must sit on it)
+box(board, lit_floor, 2, 33, 188, 45).
+style(lit_floor, fill, dim).  style(lit_floor, fill_alpha, 0.55).  style(lit_floor, tone, dim).
+
+% ---------------------------------------------------------------- the kit: a board of tiles
+% Two rooms and a passage, a door between: walls where open floor meets none (board/5, plato.view).
+% What stands on the board is in the page's look - molten, the kit's - and the ember and the vortex
+% live (style fig_loop).
+board(kit, rooms, 1, 1, 1).
+board_floor(rooms, X, Y) :- between(0, 6, X), between(0, 4, Y).
+board_floor(rooms, X, 2) :- between(8, 10, X).
+board_floor(rooms, X, Y) :- between(11, 15, X), between(1, 3, Y).
+board_door(rooms, 7, 2).
+board_piece(rooms, hero, 2, 2, barbarian).
+board_piece(rooms, foe, 9, 2, rat).
+board_piece(rooms, ember, 5, 1, flame).
+board_piece(rooms, gate, 14, 2, vortex).
+board_piece(rooms, gold, 12, 3, gold).
+style(Id, tone, line) :- board_piece(rooms, Id, _, _, _).
+style(foe, fig_foe, 1).
+style(ember, fig_loop, flicker).
+style(gate, fig_loop, spin).
+
+% ---------------------------------------------------------------- the kit: the loops
+% Each of figure.view's loops, played round and round by the figures that have its frames (F, F_f1,
+% F_f2), each point at a phase of its own.
+loop_shown(1, flicker, t_torch). loop_shown(2, flicker, flame).
+loop_shown(3, spin, vortex). loop_shown(4, spin_fast, vortex).
+loop_shown(5, life, t_fish). loop_shown(6, life, t_water). loop_shown(7, life, t_lava).
+node(kit, loop(K), X, 3.5) :- loop_shown(K, _, _), X is 18.6 + K * 2.4.
+glyph(loop(K), F) :- loop_shown(K, _, F).
+size(loop(K), 2) :- loop_shown(K, _, _).
+label(loop(K), S) :- loop_shown(K, S, _), \+ loop_named_before(K).
+loop_named_before(K) :- loop_shown(K, S, _), loop_shown(J, S, _), J < K.
+style(loop(K), tone, line) :- loop_shown(K, _, _).
+style(loop(K), fig_loop, S) :- loop_shown(K, S, _).
+
+% ---------------------------------------------------------------- how to use it
+% (a directive in a string is still read as one - so the line is shown without its full stop)
+text(kit, use, 1, 7.1, ":- use_view(plato)").
+text(kit, use_what, 1, 8.1, "in a view: PLATO's theme, figures (molten), their loops, the tiles, board/5").
+style(use, tone, hi).  style(use_what, tone, soft).

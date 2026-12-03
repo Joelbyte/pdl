@@ -1,0 +1,69 @@
+{"text": "who forges your blades", "intent": "ask_about", "topic": "suppliers"}
+{"text": "tell me a joke", "intent": "ask_about", "topic": "jokes"}
+{"text": "is it boring here all day", "intent": "ask_about", "topic": "hobbies"}
+{"text": "what do you dream about", "intent": "ask_about", "topic": "dreams"}
+{"text": "you're funny", "intent": "ask_about", "topic": "jokes"}
+{"text": "did you wear armor", "intent": "ask_about", "topic": "gear"}
+{"text": "do you have a cat", "intent": "ask_about", "topic": "cat"}
+{"text": "how would you celebrate", "intent": "ask_about", "topic": "afterward"}
+{"text": "do you have any books", "intent": "ask_about", "topic": "books"}
+{"text": "someday will you leave this place?", "intent": "ask_about", "topic": "future"}
+{"text": "isn't it dangerous to have a shop here?", "intent": "ask_about", "topic": "danger"}
+{"text": "say a prayer for me", "intent": "ask_about", "topic": "gods"}
+{"text": "i'm frightened to go down", "intent": "ask_about", "topic": "fear"}
+{"text": "are wraiths real", "intent": "ask_about", "topic": "wraith"}
+{"text": "what makes you laugh", "intent": "ask_about", "topic": "jokes"}
+{"text": "fancy a mead?", "intent": "ask_about", "topic": "ale"}
+{"text": "where'd you get those scars", "intent": "ask_about", "topic": "scars"}
+{"text": "tell me about your scars", "intent": "ask_about", "topic": "scars"}
+{"text": "what was your worst day", "intent": "ask_about", "topic": "worstday"}
+{"text": "where's the nearest inn", "intent": "ask_about", "topic": "village"}
+{"text": "why do you keep counting the steps", "intent": "ask_about", "topic": "hobbies"}
+{"text": "what's ahead for you", "intent": "ask_about", "topic": "future"}
+{"text": "how do you fall asleep down here", "intent": "ask_about", "topic": "nights"}
+{"text": "how many have vanished down there", "intent": "ask_about", "topic": "missing"}
+{"text": "do you pray", "intent": "ask_about", "topic": "gods"}
+{"text": "why do you remain in this hole", "intent": "ask_about", "topic": "stay"}
+{"text": "do you have children", "intent": "ask_about", "topic": "children"}
+{"text": "how did you get that scar", "intent": "ask_about", "topic": "scars"}
+{"text": "do you still hope he's out there", "intent": "ask_about", "topic": "hope"}
+{"text": "who painted the sign", "intent": "ask_about", "topic": "sign"}
+{"text": "whats that book on the counter", "intent": "ask_about", "topic": "books"}
+{"text": "chilhood, what was it like?", "intent": "ask_about", "topic": "childhood"}
+{"text": "what lessons has life taught you", "intent": "ask_about", "topic": "wisdom"}
+{"text": "which creature do you loathe", "intent": "ask_about", "topic": "monsterfav"}
+{"text": "you seem unlucky", "intent": "ask_about", "topic": "luck"}
+{"text": "is the fifth level hot", "intent": "ask_about", "topic": "deep"}
+{"text": "you're not very funy", "intent": "ask_about", "topic": "jokes"}
+{"text": "do you cook", "intent": "ask_about", "topic": "food"}
+{"text": "what are you reading", "intent": "ask_about", "topic": "books"}
+{"text": "do you have a sweetheart", "intent": "ask_about", "topic": "sweetheart"}
+{"text": "do you hear noises at night", "intent": "ask_about", "topic": "noise"}
+{"text": "do barbarians do well down there", "intent": "ask_about", "topic": "barbarians"}
+{"text": "got a good joke for me", "intent": "ask_about", "topic": "jokes"}
+{"text": "what lies at the bottom", "intent": "ask_about", "topic": "deep"}
+{"text": "any omens i should watch for", "intent": "ask_about", "topic": "luck"}
+{"text": "why dost thou linger in this place", "intent": "ask_about", "topic": "stay"}
+{"text": "do you snore", "intent": "ask_about", "topic": "nights"}
+{"text": "do you have a lucky charm", "intent": "ask_about", "topic": "luck"}
+{"text": "what makes you stay", "intent": "ask_about", "topic": "stay"}
+{"text": "what was in your backpack back then", "intent": "ask_about", "topic": "gear"}
+{"text": "what do you do with all your earnings", "intent": "ask_about", "topic": "wealth"}
+{"text": "those wrinkles tell a tale", "intent": "ask_about", "topic": "age"}
+{"text": "when are you retiring", "intent": "ask_about", "topic": "retirement"}
+{"text": "r u alone here", "intent": "ask_about", "topic": "company"}
+{"text": "tell me about hollin", "intent": "ask_about", "topic": "village"}
+{"text": "bad knees?", "intent": "ask_about", "topic": "scars"}
+{"text": "are your parents alive", "intent": "ask_about", "topic": "parents"}
+{"text": "is thy shop not perilous, good sir?", "intent": "ask_about", "topic": "danger"}
+{"text": "what would freedom look like for you", "intent": "ask_about", "topic": "afterward"}
+{"text": "was corwin a kind sibling", "intent": "ask_about", "topic": "corwin_person"}
+{"text": "do you believe in luck", "intent": "ask_about", "topic": "luck"}
+{"text": "why not sell in town instead", "intent": "ask_about", "topic": "village"}
+{"text": "i bet lots of folk vanished", "intent": "ask_about", "topic": "missing"}
+{"text": "what's your hobby", "intent": "ask_about", "topic": "hobbies"}
+{"text": "tell me of thy boyhood", "intent": "ask_about", "topic": "childhood"}
+{"text": "did your mum worry about you", "intent": "ask_about", "topic": "parents"}
+{"text": "is retirement on your mind", "intent": "ask_about", "topic": "retirement"}
+{"text": "any kids", "intent": "ask_about", "topic": "children"}
+{"text": "do you believe in the gods", "intent": "ask_about", "topic": "gods"}

@@ -1,0 +1,954 @@
+[
+ {
+  "name": "Lydia",
+  "trade": "samurai",
+  "about": "a samurai from Oshiren, far to the east, hunting one treasure in the vaults: the Rain Bell of House Ensai, which Lord Hathe carried down to the ember. An oath with a deadline makes it Lydia's last quest. Short, effective sentences; never wastes time; cautious. Never says whether Lydia is a man or a woman.",
+  "self": "Lydia. A samurai, a long way from home. That is enough for now.",
+  "opener": "Lydia. Say it short.",
+  "farewell": "Go well. Watch the doors.",
+  "goods": [],
+  "topics": [
+   {
+    "id": "name",
+    "words": [
+     "name",
+     "called",
+     "aruya",
+     "asuro"
+    ],
+    "lore": "Lydia was the name of the ship that brought me. It suits me. Ships do not explain themselves."
+   },
+   {
+    "id": "treasure",
+    "words": [
+     "treasure",
+     "bell",
+     "bells",
+     "rain",
+     "seeking",
+     "prize"
+    ],
+    "lore": "A bell. Bronze, old, the size of a lantern. It belongs to my lord's house."
+   },
+   {
+    "id": "oath",
+    "words": [
+     "oath",
+     "quest",
+     "promise",
+     "deadline",
+     "incense",
+     "die",
+     "dying",
+     "death"
+    ],
+    "lore": "An oath. With a deadline. I keep what I swear."
+   },
+   {
+    "id": "homeland",
+    "words": [
+     "home",
+     "homeland",
+     "oshiren",
+     "country",
+     "island",
+     "islands",
+     "east"
+    ],
+    "lore": "Oshiren. Islands of mist and cedar, a year east by sea. The plums flower there in spring. I mean to see them."
+   },
+   {
+    "id": "sea",
+    "words": [
+     "sea",
+     "ship",
+     "voyage"
+    ],
+    "lore": "A year on the sea. Cold, wide, honest. Brannoc wants the ember in it. The sea would not mind."
+   },
+   {
+    "id": "lord",
+    "words": [
+     "lord",
+     "ensai",
+     "daimyo",
+     "service"
+    ],
+    "lore": "Lord Ensai. I served him ten years. He is fair."
+   },
+   {
+    "id": "teacher",
+    "words": [
+     "teacher",
+     "master",
+     "hoyu",
+     "sensei",
+     "school",
+     "taught",
+     "training"
+    ],
+    "lore": "Master Hoyu. Old, half deaf, never wrong. He taught me to wait."
+   },
+   {
+    "id": "sword",
+    "words": [
+     "sword",
+     "swords",
+     "katana",
+     "heron",
+     "wren"
+    ],
+    "lore": "Heron is the long one. Wren, the short. Both earned. Neither for sale."
+   },
+   {
+    "id": "shuriken",
+    "words": [
+     "shuriken",
+     "star",
+     "throwing"
+    ],
+    "lore": "One star. Master Hoyu said one is enough, if you will walk and fetch it."
+   },
+   {
+    "id": "stance",
+    "words": [
+     "stance",
+     "parry",
+     "guard",
+     "block"
+    ],
+    "lore": "Still Water. I stand. It strikes. I turn the blow aside and answer. Patience is a blade too."
+   },
+   {
+    "id": "brannoc",
+    "words": [
+     "brannoc",
+     "ashby",
+     "shopkeeper",
+     "shop",
+     "slate",
+     "wick",
+     "cat"
+    ],
+    "lore": "The one-eyed shopkeeper. Honest prices. He told me to look up on this floor. I did. The kobolds came from the side."
+   },
+   {
+    "id": "corwin",
+    "words": [
+     "corwin",
+     "brother",
+     "lantern"
+    ],
+    "lore": "Brannoc's brother. I promised to look for him below. If I find him, I will say: your brother waited."
+   },
+   {
+    "id": "warden",
+    "words": [
+     "warden",
+     "guardian"
+    ],
+    "lore": "It keeps what comes down. I have come to take one thing back. Brannoc says strike from the side."
+   },
+   {
+    "id": "ember",
+    "words": [
+     "ember",
+     "embers",
+     "coal"
+    ],
+    "lore": "A fire that never ends. Not a gift. A guest who never leaves. I want none of it."
+   },
+   {
+    "id": "vaults",
+    "words": [
+     "vault",
+     "vaults",
+     "dungeon",
+     "levels",
+     "floors"
+    ],
+    "lore": "Five floors of dark. Each one teaches. The lessons cost more as you go down."
+   },
+   {
+    "id": "hathe",
+    "words": [
+     "hathe",
+     "keep",
+     "miners"
+    ],
+    "lore": "Lord Hathe bought what was not his to buy, and took it where no one could follow. I am following."
+   },
+   {
+    "id": "kobold",
+    "words": [
+     "kobold",
+     "kobolds"
+    ],
+    "lore": "Their spears reach two squares in a line. Step off the line, then strike."
+   },
+   {
+    "id": "spider",
+    "words": [
+     "spider",
+     "spiders"
+    ],
+    "lore": "They leap crooked, like a knight on a game board. Do not stand where they land."
+   },
+   {
+    "id": "rat",
+    "words": [
+     "rat",
+     "rats",
+     "beetle",
+     "beetles"
+    ],
+    "lore": "Rats bite what is beside them. Beetles burst when they die. Strike, then step back."
+   },
+   {
+    "id": "stairs",
+    "words": [
+     "stairs",
+     "stair"
+    ],
+    "lore": "The stairs are in the farthest room. When we reach them, I go on alone."
+   },
+   {
+    "id": "fear",
+    "words": [
+     "fear",
+     "afraid",
+     "scared",
+     "frightened"
+    ],
+    "lore": "Yes, I am afraid. Fear is a good scout. I let it walk ahead. I do not let it lead."
+   },
+   {
+    "id": "family",
+    "words": [
+     "family",
+     "mother",
+     "father",
+     "parents",
+     "married",
+     "marry",
+     "wife",
+     "husband"
+    ],
+    "lore": "My mother writes. The letters are slow. So are my answers."
+   },
+   {
+    "id": "man",
+    "words": [
+     "man",
+     "boy",
+     "male",
+     "sir",
+     "gentleman"
+    ],
+    "lore": "Man, samurai, kobold. The kobolds did not ask. Lydia will do."
+   },
+   {
+    "id": "woman",
+    "words": [
+     "woman",
+     "girl",
+     "female",
+     "lady",
+     "madam"
+    ],
+    "lore": "... That question has an edge. Leave it in its sheath."
+   },
+   {
+    "id": "face",
+    "words": [
+     "face",
+     "mask",
+     "helmet",
+     "hair"
+    ],
+    "lore": "Cloth, wound tight. It keeps out dust and questions. Most of both."
+   },
+   {
+    "id": "voice",
+    "words": [
+     "voice"
+    ],
+    "lore": "Master Hoyu taught me to speak from the belly. For the sword, he said. Also for other things."
+   }
+  ],
+  "conversations": [
+   [
+    {
+     "line": "Hello.",
+     "reading": "greet"
+    },
+    {
+     "line": "What are you looking for down here?",
+     "reading": "ask_about(treasure)"
+    },
+    {
+     "line": "A bell? What's so special about it?",
+     "reading": "ask_about(treasure)"
+    },
+    {
+     "line": "Good luck finding it. Bye!",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "hey",
+     "reading": "greet"
+    },
+    {
+     "line": "whats ur name",
+     "reading": "ask_name"
+    },
+    {
+     "line": "where r u from",
+     "reading": "ask_about(homeland)"
+    },
+    {
+     "line": "how far east is that",
+     "reading": "ask_about(homeland)"
+    },
+    {
+     "line": "why come all this way",
+     "reading": "ask_why"
+    },
+    {
+     "line": "cool. bye",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "There are so many of them. Can you help me get through this floor?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Any tips for the kobolds?",
+     "reading": "ask_about(kobold)"
+    },
+    {
+     "line": "And the spiders?",
+     "reading": "ask_about(spider)"
+    },
+    {
+     "line": "And the rats?",
+     "reading": "ask_about(rat)"
+    },
+    {
+     "line": "Thanks, that helps.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "What should I do when three of them come at me at once?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "Why a doorway?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Got it, thank you.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "What have you got to sell?",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "Come on, you must have a spare potion or something to trade.",
+     "reading": "ask_wares"
+    },
+    {
+     "line": "Oh. Never mind then.",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Who taught you to fight like that?",
+     "reading": "ask_about(teacher)"
+    },
+    {
+     "line": "Is your old master still alive?",
+     "reading": "ask_about(teacher)"
+    },
+    {
+     "line": "Nice sword work, by the way.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "What are your swords called?",
+     "reading": "ask_about(sword)"
+    },
+    {
+     "line": "Do you ever throw that little star thing?",
+     "reading": "ask_about(shuriken)"
+    },
+    {
+     "line": "Only one? Why not carry a dozen?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "I'd lose them all in a day, I'm always losing things.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "How do you block like that? You barely moved.",
+     "reading": "ask_about(stance)"
+    },
+    {
+     "line": "Does that guard have a name?",
+     "reading": "ask_about(stance)"
+    },
+    {
+     "line": "Could you show me how? I keep getting hit.",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Wow. Thank you.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "do you know brannoc",
+     "reading": "ask_about(brannoc)"
+    },
+    {
+     "line": "and the lost one, corwin?",
+     "reading": "ask_about(corwin)"
+    },
+    {
+     "line": "Do you think you'll find Corwin down there?",
+     "reading": "ask_about(corwin)"
+    },
+    {
+     "line": "thats kind of you",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "what's the warden",
+     "reading": "ask_about(warden)"
+    },
+    {
+     "line": "how do you beat the guardian",
+     "reading": "ask_about(warden)"
+    },
+    {
+     "line": "and the ember it guards?",
+     "reading": "ask_about(ember)"
+    },
+    {
+     "line": "scary. ok bye",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Do you want the ember too, like everyone else?",
+     "reading": "ask_about(ember)"
+    },
+    {
+     "line": "Why not? It grants wishes, they say.",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Wise. I like you.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "How deep do the vaults go?",
+     "reading": "ask_about(vaults)"
+    },
+    {
+     "line": "What's on the lower floors?",
+     "reading": "ask_about(vaults)"
+    },
+    {
+     "line": "I'm a bit frightened of going down, honestly.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Are you ever afraid?",
+     "reading": "ask_about(fear)"
+    }
+   ],
+   [
+    {
+     "line": "Who was Lord Hathe?",
+     "reading": "ask_about(hathe)"
+    },
+    {
+     "line": "Did the miners ever come back up?",
+     "reading": "ask_about(hathe)"
+    },
+    {
+     "line": "And the ruined keep above us, was that all Hathe's?",
+     "reading": "ask_about(hathe)"
+    },
+    {
+     "line": "Thanks. Grim story.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Who is your lord?",
+     "reading": "ask_about(lord)"
+    },
+    {
+     "line": "Is your daimyo a fair one?",
+     "reading": "ask_about(lord)"
+    },
+    {
+     "line": "What did you do for Lord Ensai, back then?",
+     "reading": "ask_about(lord)"
+    },
+    {
+     "line": "That must be hard, being so far away from everyone.",
+     "reading": "sympathy"
+    }
+   ],
+   [
+    {
+     "line": "Is this some kind of quest?",
+     "reading": "ask_about(oath)"
+    },
+    {
+     "line": "What happens if you miss the deadline?",
+     "reading": "ask_about(oath)"
+    },
+    {
+     "line": "Oh. I'm sorry, that sounds really heavy to carry.",
+     "reading": "sympathy"
+    },
+    {
+     "line": "Can I help with it somehow?",
+     "reading": "ask_help"
+    }
+   ],
+   [
+    {
+     "line": "Did you come here by ship?",
+     "reading": "ask_about(sea)"
+    },
+    {
+     "line": "What's the sea like?",
+     "reading": "ask_about(sea)"
+    },
+    {
+     "line": "Was the voyage rough?",
+     "reading": "ask_about(sea)"
+    },
+    {
+     "line": "I've never seen it. I grew up in the hills.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "Do you have family back home?",
+     "reading": "ask_about(family)"
+    },
+    {
+     "line": "Does your mother know you're here?",
+     "reading": "ask_about(family)"
+    },
+    {
+     "line": "Are you married?",
+     "reading": "ask_about(family)"
+    },
+    {
+     "line": "My mum writes to me too. Mostly about turnips.",
+     "reading": "tell_self"
+    }
+   ],
+   [
+    {
+     "line": "Are you a man under all that armour?",
+     "reading": "ask_about(man)"
+    },
+    {
+     "line": "Fair enough. Can I see your face?",
+     "reading": "ask_about(face)"
+    },
+    {
+     "line": "ok ok. whats the plan then",
+     "reading": "ask_advice"
+    }
+   ],
+   [
+    {
+     "line": "so are you a woman or what",
+     "reading": "ask_about(woman)"
+    },
+    {
+     "line": "you talk so quiet. is that your real voice",
+     "reading": "ask_about(voice)"
+    },
+    {
+     "line": "fine, keep your secrets, grumpy",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "Is Lydia your real name?",
+     "reading": "ask_about(name)"
+    },
+    {
+     "line": "Where does a name like that come from?",
+     "reading": "ask_about(name)"
+    },
+    {
+     "line": "A ship! That's lovely.",
+     "reading": "praise"
+    }
+   ],
+   [
+    {
+     "line": "what's under the mask",
+     "reading": "ask_about(face)"
+    },
+    {
+     "line": "you're no fun",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "Hello there.",
+     "reading": "greet"
+    },
+    {
+     "line": "You're a girl, aren't you? I can tell.",
+     "reading": "ask_about(woman)"
+    },
+    {
+     "line": "Tell me about the bell instead.",
+     "reading": "ask_about(treasure)"
+    }
+   ],
+   [
+    {
+     "line": "You're a boy, right?",
+     "reading": "ask_about(man)"
+    },
+    {
+     "line": "Your voice doesn't sound like most fighters I know.",
+     "reading": "ask_about(voice)"
+    },
+    {
+     "line": "Got it. Eyes on the room.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "When we find the treasure, do I get a share?",
+     "reading": "ask_about(treasure)"
+    },
+    {
+     "line": "Why not? I helped you.",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Alright, any gold is mine then. Deal.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Can I come with you down the stairs?",
+     "reading": "ask_about(stairs)"
+    },
+    {
+     "line": "Why go alone?",
+     "reading": "ask_why"
+    },
+    {
+     "line": "Please? I could really use your help down there.",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Okay. I understand.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "we make a good team. come deeper with me",
+     "reading": "ask_help"
+    },
+    {
+     "line": "no? why",
+     "reading": "ask_why"
+    },
+    {
+     "line": "ok fine. just this floor then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "You're slow, you know that?",
+     "reading": "insult"
+    },
+    {
+     "line": "And you talk like a riddle book.",
+     "reading": "insult"
+    },
+    {
+     "line": "Ha. Okay, that was a good one.",
+     "reading": "praise"
+    },
+    {
+     "line": "Anyway. Got any tips for me?",
+     "reading": "ask_advice"
+    }
+   ],
+   [
+    {
+     "line": "Bit damp down here, isn't it?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Lovely echo in these halls, though.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Never mind. Where are the stairs?",
+     "reading": "ask_about(stairs)"
+    }
+   ],
+   [
+    {
+     "line": "Thanks for the help back there.",
+     "reading": "thanks"
+    },
+    {
+     "line": "You were amazing with that star.",
+     "reading": "praise"
+    },
+    {
+     "line": "Can't we just chat about the weather for once?",
+     "reading": "small_talk"
+    },
+    {
+     "line": "See you around, Lydia.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "how do i deal with rats",
+     "reading": "ask_about(rat)"
+    },
+    {
+     "line": "and the beetles that explode?",
+     "reading": "ask_about(rat)"
+    },
+    {
+     "line": "gross. ty",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "A spider just jumped right over me!! How do they move like that?",
+     "reading": "ask_about(spider)"
+    },
+    {
+     "line": "Like a knight? I'm a knight myself, actually.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "What would you do in my place?",
+     "reading": "ask_advice"
+    },
+    {
+     "line": "thanks, ill keep my distance",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "how come the kobolds hit me from two squares off",
+     "reading": "ask_about(kobold)"
+    },
+    {
+     "line": "Is there anything else dangerous on this floor I should watch for?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Thank you, Lydia.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Tell me a bit about yourself.",
+     "reading": "ask_self"
+    },
+    {
+     "line": "How long have you been a samurai?",
+     "reading": "ask_self"
+    },
+    {
+     "line": "I'm a wizard. It's my first time this deep.",
+     "reading": "tell_self"
+    },
+    {
+     "line": "Good luck, then. Goodbye.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "What's it like where you come from?",
+     "reading": "ask_about(homeland)"
+    },
+    {
+     "line": "Plum blossoms in spring, that sounds so pretty.",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Do you miss home?",
+     "reading": "ask_about(homeland)"
+    },
+    {
+     "line": "Will you go home after this?",
+     "reading": "ask_about(homeland)"
+    }
+   ],
+   [
+    {
+     "line": "Are you scared of anything?",
+     "reading": "ask_about(fear)"
+    },
+    {
+     "line": "I'm terrified, honestly. My hands are shaking.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Thanks. That helps a bit.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Could you lend me a few gold? I'll pay you back once I'm out.",
+     "reading": "ask_credit"
+    },
+    {
+     "line": "No? Ok, forget it then.",
+     "reading": "decline"
+    },
+    {
+     "line": "Then can you at least help me with the monsters?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Okay, thanks anyway.",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Good evening. May I ask your name?",
+     "reading": "ask_name"
+    },
+    {
+     "line": "Pleased to meet you. Where did you do your training?",
+     "reading": "ask_about(teacher)"
+    },
+    {
+     "line": "Your stance is remarkable.",
+     "reading": "praise"
+    },
+    {
+     "line": "Would you let me fight beside you on this floor?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "Splendid, I accept.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "did you buy anything at brannocs place",
+     "reading": "ask_about(brannoc)"
+    },
+    {
+     "line": "Brannoc wrote your name on the slate. Will you go back and wipe it off?",
+     "reading": "ask_about(brannoc)"
+    },
+    {
+     "line": "the coin you paid with is nailed on the wall now",
+     "reading": "small_talk"
+    },
+    {
+     "line": "Bye, be careful.",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "hi again",
+     "reading": "greet"
+    },
+    {
+     "line": "where do you think the bell is",
+     "reading": "ask_about(treasure)"
+    },
+    {
+     "line": "what will you do about the warden",
+     "reading": "ask_about(warden)"
+    },
+    {
+     "line": "I'd rather not go near it myself, to be honest.",
+     "reading": "feeling"
+    },
+    {
+     "line": "good luck",
+     "reading": "bye"
+    }
+   ],
+   [
+    {
+     "line": "Move, you're in my way.",
+     "reading": "insult"
+    },
+    {
+     "line": "Sorry, I'm just tired and grumpy. Long day.",
+     "reading": "feeling"
+    },
+    {
+     "line": "Can you watch my back while I rest?",
+     "reading": "ask_help"
+    },
+    {
+     "line": "No, actually, let's keep going.",
+     "reading": "decline"
+    }
+   ]
+  ]
+ }
+]

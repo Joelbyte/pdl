@@ -1,0 +1,5 @@
+bot careful, rules vaults_old.lp (old), 60 games, 1124s
+hero       games  won dead timeout  depth  rooms rooms@death  kills  turns
+knight        20   19    0       1   5.00  29.35         nan   52.6    547
+wizard        20    0   18       2   3.75  20.00       19.33   36.4    466
+barbarian     20   19    0       1   5.00  29.30         nan   53.6    554

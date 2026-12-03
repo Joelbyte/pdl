@@ -1,0 +1,137 @@
+% 22_stages.view - the page of 22_stages.lp, as rules: recursion a stage at a time. Left, the
+% Game of Life: the glider's generations alive(T, X, Y), each computed from a count (cnt/4) of
+% the one before - every cell shows its count of live neighbours; a cell with 3 is born, one
+% with 2 or 3 survives (the last generation's cells a faint trail). Right, value iteration on
+% the corridor: value(T, S, V) after T sweeps (a sum under a max), its bars and the policy's
+% arrows, and below, each cell's value over the sweeps. Slide the stages, or Play.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: a live cell
+% lit solid, its count in inverse video (dark on the lit cell), the last generation's cells a sparse
+% dither; born-at-3 counts hot; the values' bars dithered, the four cells' curves four dash
+% patterns, each named at its end.
+:- use_view(plato).
+:- include('22_stages.lp').
+plato_theme(plato1).   % (one bit a dot: Life is lit / dark, the curves are dashes)
+
+% ================================================================ the state
+gen(0).                % the generation shown (0..4)
+sweep_at(20).          % the sweep shown (0..20)
+:- state playing/0.
+
+add gen(G) :- slid(stages, gen, G).
+del gen(_) :- slid(stages, gen, _).
+add sweep_at(T) :- slid(stages, sweep, T).
+del sweep_at(_) :- slid(stages, sweep, _).
+add playing :- clicked(stages, play), \+ playing.
+del playing :- clicked(stages, play), playing.
+key(space).
+add playing :- pressed(space), \+ playing.
+del playing :- pressed(space), playing.
+timer(play, 600) :- playing.
+:- table last_gen(max), last_sweep(max).
+last_gen(T) :- alive(T, _, _).
+last_sweep(T) :- value(T, _, _).
+add gen(G) :- ticked(play), gen(G0), last_gen(M), G is (G0 + 1) mod (M + 1).
+del gen(_) :- ticked(play).
+add sweep_at(T) :- ticked(play), sweep_at(T0), last_sweep(M), T is (T0 + 1) mod (M + 1).
+del sweep_at(_) :- ticked(play).
+
+% ================================================================ Life (rows y down, as the program's coordinates)
+coord(X) :- between(3, 11, X).
+region(life, 2.8, 2.8, 12.2, 12.2).
+region_order(life, 0).
+cells(life, alive, X, Y, 1) :- gen(T), alive(T, X, Y).
+% (the trail a dashed square in each cell that just died, not dither: its count is written in it,
+% and a number on dither is unreadable)
+box(life, trail(X, Y), X0, Y0, X1, Y1) :- gen(T), T > 0, T0 is T - 1, alive(T0, X, Y), \+ alive(T, X, Y),
+    X0 is X + 0.1, Y0 is Y + 0.1, X1 is X + 0.9, Y1 is Y + 0.9.
+style(trail(X, Y), tone, mid) :- coord(X), coord(Y).
+style(trail(X, Y), dash, [2, 3]) :- coord(X), coord(Y).
+ramp(alive, tint(line)).
+line(life, grid, X, 3, X, 12) :- between(3, 12, X).
+line(life, grid, 3, Y, 12, Y) :- between(3, 12, Y).
+style(grid, tone, faint).  style(grid, width, 0.5).  style(grid, glow, false).
+% the counts the next generation is decided by: born at 3 (lit), survives at 2 or 3
+count_at(X, Y, N) :- gen(T), cnt(T, X, Y, N), coord(X), coord(Y).
+text(life, c(X, Y), PX, PY, N) :- count_at(X, Y, N), PX is X + 0.5, PY is Y + 0.5.
+style(c(X, Y), anchor, middle) :- count_at(X, Y, _).
+style(c(X, Y), size, 16) :- count_at(X, Y, _).
+style(c(X, Y), tone, T) :- count_at(X, Y, N), count_tone(X, Y, N, T).
+% (on a live cell, inverse video: dark on the lit cell; elsewhere a birth at 3 hot, the rest dim)
+count_tone(X, Y, N, bg) :- count_at(X, Y, N), gen(T), alive(T, X, Y).
+count_tone(X, Y, 3, hot) :- count_at(X, Y, 3), gen(T), \+ alive(T, X, Y).
+count_tone(X, Y, N, dim) :- count_at(X, Y, N), gen(T), \+ alive(T, X, Y), N \== 3.
+
+% ================================================================ value iteration: the corridor
+region(corr, -0.3, 1.45, 5.3, -0.45).
+region_order(corr, 1).
+v_at(S, V) :- sweep_at(T), value(T, S, V).
+v_at(4, 1.0) :- sweep_at(_).
+box(corr, room(S), S, 0, S1, -0.3) :- cell(S), S1 is S + 0.9.
+style(room(S), tone, mid) :- cell(S).
+box(corr, bar(S), X0, 0.02, X1, V) :- v_at(S, V), V > 0, S < 4, X0 is S + 0.15, X1 is S + 0.75.
+style(bar(S), tone, line) :- cell(S).
+style(bar(S), fill, line) :- cell(S).
+style(bar(S), fill_alpha, 0.3) :- cell(S).        % (in one bit: a third of the dots)
+text(corr, val(S), X, Y, R) :- v_at(S, V), S < 4, X is S + 0.45, Y is V + 0.17, R is round(V * 1000) / 1000.
+style(val(S), anchor, middle) :- cell(S).
+style(val(S), size, 15) :- cell(S).
+text(corr, goal, 4.45, -0.15, "goal +1").
+style(goal, anchor, middle).  style(goal, tone, hot).  style(goal, size, 13).
+% the policy at this sweep: the action with the best q (arrows under the rooms)
+:- table best_q(_, _, max).
+best_q(T, S, Q) :- q(T, S, _, Q).
+choice(S, A) :- sweep_at(T), T > 0, T0 is T - 1, best_q(T0, S, Q), q(T0, S, A, Q).
+line(corr, pol, X0, -0.15, X1, -0.15) :- choice(S, right), X0 is S + 0.25, X1 is S + 0.65.
+line(corr, pol, X0, -0.15, X1, -0.15) :- choice(S, left), X0 is S + 0.65, X1 is S + 0.25.
+arrow(pol).
+style(pol, tone, hot).  style(pol, width, 1.4).
+% each cell's value over the sweeps (a sweep half a unit across, a value of 1 five units up: room
+% for the four curves to part, and for their names at the end)
+region(curve, -0.8, 6.8, 12.9, -1.0).
+region_order(curve, 2).
+region_scale(curve, 0.8).
+polyline(curve, v(S), T, X, Y) :- value(T, S, V), X is T / 2, Y is 5 * V.
+style(v(S), tone, Tn) :- cell(S), S < 4, tone_of(S, Tn).
+style(v(S), width, 1.4) :- cell(S), S < 4.
+tone_of(0, s0). tone_of(1, s2). tone_of(2, s4). tone_of(3, s5).   % (in one bit: solid, dotted, long dashes, dash-dot)
+% (each curve named at its end, as a series in one bit is told by its dashes alone)
+% (spread apart where curves end close together: each name at least 0.6 above the one below)
+name_y(0, Y) :- last_sweep(M), value(M, 0, V), Y is 5 * V - 0.15.
+name_y(S, Y) :- name_y(S0, Y0), S is S0 + 1, S < 4, last_sweep(M), value(M, S, V), Y is max(5 * V - 0.15, Y0 + 0.6).
+text(curve, cn(S), 10.3, Y, T) :- name_y(S, Y), atomics_to_string(["cell ", S], T).
+style(cn(S), size, 15) :- cell(S).
+style(cn(S), tone, hi) :- cell(S).
+line(curve, now, X, 0, X, 5) :- sweep_at(T), X is T / 2.
+style(now, tone, hot).  style(now, dash, [0.2, 0.2]).
+line(curve, xaxis, 0, 0, 10, 0).
+style(xaxis, tone, dim).
+text(curve, tl(T), X, -0.6, T) :- between(0, 4, K), T is 5 * K, X is T / 2.
+style(tl(T), anchor, middle) :- between(0, 4, K), T is 5 * K.
+style(tl(T), tone, mid) :- between(0, 4, K), T is 5 * K.
+style(tl(T), size, 15) :- between(0, 4, K), T is 5 * K.
+text(curve, ctitle, 0, 6.3, "value(T, S, V): cells 0..3 over the sweeps T").
+style(ctitle, tone, mid).  style(ctitle, size, 15).
+
+pol_text(S, X) :- choice(S, A), atomics_to_string([S, " ", A], X).
+
+% ================================================================ the panels
+title("Stages").
+subtitle("rounds through negation and aggregates, each round an ordinary program over the last: Life, and value iteration.").
+status(T) :- gen(G), sweep_at(W), atomics_to_string(["generation ", G, " · sweep ", W, " · slide them, or Play (space) · the numbers: live neighbours (3: born, 2 or 3 alive: stays)"], T).
+
+panel(stages, "Stages", 1).
+button(stages, 1, 1, play, "Play") :- \+ playing.
+button(stages, 1, 1, play, "Pause") :- playing.
+button_note(stages, play, "space").
+span(stages, 2, 1, key, "generation").
+range(stages, 2, 2, gen, 0, M, G) :- last_gen(M), gen(G).
+span(stages, 2, 3, plain, G) :- gen(G).
+span(stages, 3, 1, key, "sweep").
+range(stages, 3, 2, sweep, 0, M, T) :- last_sweep(M), sweep_at(T).
+span(stages, 3, 3, plain, T) :- sweep_at(T).
+span(stages, 4, 1, note, "alive(T1, X, Y) :- cnt(T, X, Y, 3), T < 4, T1 is T + 1.").
+span(stages, 5, 1, note, "value(T1, S, V) :- q(T, S, _, V), T1 is T + 1, T < 20.   (:- table value(_, _, max))").
+span(stages, 6, 1, plain, T) :- gen(G), aggregate_all(count, alive(G, _, _), N), atomics_to_string(["alive(", G, ", X, Y): ", N, " cells"], T).
+span(stages, 7, 1, plain, T) :- sweep_at(W), W > 0, findall(S-X, pol_text(S, X), L0), msort(L0, L1), pairs_values(L1, L),
+    atomic_list_concat(L, ", ", J),
+    atomics_to_string(["the policy after sweep ", W, ": ", J], T).

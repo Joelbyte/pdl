@@ -1,0 +1,3002 @@
+[
+ {
+  "name": "Marla",
+  "conversations": [
+   [
+    {
+     "line": "How much is a scarf?",
+     "reading": "ask_price(scarf, 1)"
+    },
+    {
+     "line": "would you do 5?",
+     "reading": "haggle(5)"
+    }
+   ],
+   [
+    {
+     "line": "what'd two blankets cost me",
+     "reading": "ask_price(blanket, 2)"
+    },
+    {
+     "line": "28?? I'll give you 20",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "Price on three caps, love?",
+     "reading": "ask_price(cap, 3)"
+    },
+    {
+     "line": "go on then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for a shawl",
+     "reading": "ask_price(shawl, 1)"
+    },
+    {
+     "line": "that's a lot for a bit of wrap. can you do better?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "And four scarves, what would that come to?",
+     "reading": "ask_price(scarf, 4)"
+    },
+    {
+     "line": "make it twenty and it's a deal",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "how much a blanket",
+     "reading": "ask_price(blanket, 1)"
+    },
+    {
+     "line": "hmm, maybe another day",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Two shawls, how much?",
+     "reading": "ask_price(shawl, 2)"
+    },
+    {
+     "line": "Fine, deal. Wrap them up.",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "whats a cap go for",
+     "reading": "ask_price(cap, 1)"
+    },
+    {
+     "line": "any discount for a regular?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "What would you want for three shawls together?",
+     "reading": "ask_price(shawl, 3)"
+    },
+    {
+     "line": "how about twenty-two for the lot",
+     "reading": "haggle(22)"
+    }
+   ],
+   [
+    {
+     "line": "Cost of a pair of caps?",
+     "reading": "ask_price(cap, 2)"
+    },
+    {
+     "line": "make it three then",
+     "reading": "buy(cap, 3)"
+    }
+   ],
+   [
+    {
+     "line": "what are you asking for three blankets",
+     "reading": "ask_price(blanket, 3)"
+    },
+    {
+     "line": "forty-two! that's daylight robbery, you old goose",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "how much is one muffler",
+     "reading": "ask_price(scarf, 1)"
+    },
+    {
+     "line": "I've only got 4 gold on me",
+     "reading": "purse(4)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Bertram",
+  "conversations": [
+   [
+    {
+     "line": "How much for a wheel of the hill cheese?",
+     "reading": "ask_price(wheel, 1)"
+    },
+    {
+     "line": "would you take 18 for it?",
+     "reading": "haggle(18)"
+    }
+   ],
+   [
+    {
+     "line": "wedge price?",
+     "reading": "ask_price(wedge, 1)"
+    },
+    {
+     "line": "yes please",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "What's two crocks of the goat cheese?",
+     "reading": "ask_price(crock, 2)"
+    },
+    {
+     "line": "eh, bit steep that",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much would four wedges run me",
+     "reading": "ask_price(wedge, 4)"
+    },
+    {
+     "line": "ten and I'll take em",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "Two wheels - what's the damage?",
+     "reading": "ask_price(wheel, 2)"
+    },
+    {
+     "line": "44?! I'll give ya 35, not a copper more",
+     "reading": "haggle(35)"
+    }
+   ],
+   [
+    {
+     "line": "price of three crocks pls",
+     "reading": "ask_price(crock, 3)"
+    },
+    {
+     "line": "why so dear?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "how much is a crock",
+     "reading": "ask_price(crock, 1)"
+    },
+    {
+     "line": "sold!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "three wedges, how much?",
+     "reading": "ask_price(wedge, 3)"
+    },
+    {
+     "line": "no thanks, just looking",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "What do you want for a whole wheel?",
+     "reading": "ask_price(wheel, 1)"
+    },
+    {
+     "line": "cant you knock a bit off for an old customer?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 4 crocks",
+     "reading": "ask_price(crock, 4)"
+    },
+    {
+     "line": "how bout fifteen",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "couple of wedges?",
+     "reading": "ask_price(wedge, 2)"
+    },
+    {
+     "line": "just the one then actually",
+     "reading": "buy(wedge, 1)"
+    }
+   ],
+   [
+    {
+     "line": "what's a wheel cost these days",
+     "reading": "ask_price(wheel, 1)"
+    },
+    {
+     "line": "could I pay you at the end of the month?",
+     "reading": "ask_credit"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Tibbet",
+  "conversations": [
+   [
+    {
+     "line": "How much is the cuckoo clock?",
+     "reading": "ask_price(cuckoo, 1)"
+    },
+    {
+     "line": "would you do 30?",
+     "reading": "haggle(30)"
+    }
+   ],
+   [
+    {
+     "line": "what's a pocket watch",
+     "reading": "ask_price(watch, 1)"
+    },
+    {
+     "line": "28?? I'll give you 20",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "couple of winding keys, how much",
+     "reading": "ask_price(key, 2)"
+    },
+    {
+     "line": "ok, go on",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Two pocket watches, what would that be?",
+     "reading": "ask_price(watch, 2)"
+    },
+    {
+     "line": "fifty for the pair and we shake on it",
+     "reading": "haggle(50)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 keys",
+     "reading": "ask_price(key, 3)"
+    },
+    {
+     "line": "thanks, good to know",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "Price on a cuckoo clock, please?",
+     "reading": "ask_price(cuckoo, 1)"
+    },
+    {
+     "line": "that's a fortune for a bird in a box. any wiggle room?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "what'd four keys come to",
+     "reading": "ask_price(key, 4)"
+    },
+    {
+     "line": "six?",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "how much is one watch",
+     "reading": "ask_price(watch, 1)"
+    },
+    {
+     "line": "hmm, I'll leave it",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Two cuckoo clocks for the twins, how much?",
+     "reading": "ask_price(cuckoo, 2)"
+    },
+    {
+     "line": "ok ok you win, I'll take them",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much a key",
+     "reading": "ask_price(key, 1)"
+    },
+    {
+     "line": "actually make it four",
+     "reading": "buy(key, 4)"
+    }
+   ],
+   [
+    {
+     "line": "and the watch, how much is that",
+     "reading": "ask_price(watch, 1)"
+    },
+    {
+     "line": "bit steep for my blood",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "What's a cuckoo clock cost?",
+     "reading": "ask_price(cuckoo, 1)"
+    },
+    {
+     "line": "I've got thirty-two gold, that's all",
+     "reading": "purse(32)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Isadora",
+  "conversations": [
+   [
+    {
+     "line": "How much is a glass vase?",
+     "reading": "ask_price(vase, 1)"
+    },
+    {
+     "line": "would u do 12",
+     "reading": "haggle(12)"
+    }
+   ],
+   [
+    {
+     "line": "what for two strings of beads",
+     "reading": "ask_price(bead, 2)"
+    },
+    {
+     "line": "lovely, yes please",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much is the sea-glass lantern?",
+     "reading": "ask_price(lantern, 1)"
+    },
+    {
+     "line": "twenty, final offer",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "price for three fishing floats?",
+     "reading": "ask_price(float, 3)"
+    },
+    {
+     "line": "mmm can you do better",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "two vases how much",
+     "reading": "ask_price(vase, 2)"
+    },
+    {
+     "line": "32?? Ill give u 25",
+     "reading": "haggle(25)"
+    }
+   ],
+   [
+    {
+     "line": "What would four strings of beads come to?",
+     "reading": "ask_price(bead, 4)"
+    },
+    {
+     "line": "nah, not today",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much for a float",
+     "reading": "ask_price(float, 1)"
+    },
+    {
+     "line": "wrap it up!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "Two lanterns, how much would that be?",
+     "reading": "ask_price(lantern, 2)"
+    },
+    {
+     "line": "you're having a laugh, you old crook",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "whats a lantern",
+     "reading": "ask_price(lantern, 1)"
+    },
+    {
+     "line": "that's a lot for a jar with a candle in",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "How much for 4 floats?",
+     "reading": "ask_price(float, 4)"
+    },
+    {
+     "line": "how about fifteen",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a string of beads",
+     "reading": "ask_price(bead, 1)"
+    },
+    {
+     "line": "make it three then",
+     "reading": "buy(bead, 3)"
+    }
+   ],
+   [
+    {
+     "line": "three vases, what's that",
+     "reading": "ask_price(vase, 3)"
+    },
+    {
+     "line": "why's glass so dear?",
+     "reading": "ask_why"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hob",
+  "conversations": [
+   [
+    {
+     "line": "how much for a bundle of fleece",
+     "reading": "ask_price(fleece, 1)"
+    },
+    {
+     "line": "would you do six?",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "What's a shepherd's crook cost?",
+     "reading": "ask_price(crook, 1)"
+    },
+    {
+     "line": "ten and it's a deal",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "two whistles?",
+     "reading": "ask_price(whistle, 2)"
+    },
+    {
+     "line": "aye go on then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much for three bundles of fleece?",
+     "reading": "ask_price(fleece, 3)"
+    },
+    {
+     "line": "24?? I'll give you 18",
+     "reading": "haggle(18)"
+    }
+   ],
+   [
+    {
+     "line": "price of two crooks",
+     "reading": "ask_price(crook, 2)"
+    },
+    {
+     "line": "steep for a stick, that",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 4 whistles",
+     "reading": "ask_price(whistle, 4)"
+    },
+    {
+     "line": "cheers for that",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "what's a crook go for",
+     "reading": "ask_price(crook, 1)"
+    },
+    {
+     "line": "fine, deal",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 2 fleeces",
+     "reading": "ask_price(fleece, 2)"
+    },
+    {
+     "line": "nah, I'll pass",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "How much would four fleece bundles be?",
+     "reading": "ask_price(fleece, 4)"
+    },
+    {
+     "line": "how about twenty-five",
+     "reading": "haggle(25)"
+    }
+   ],
+   [
+    {
+     "line": "one whistle how much",
+     "reading": "ask_price(whistle, 1)"
+    },
+    {
+     "line": "any discount if I'm buying for the whole farm?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "three crooks how much",
+     "reading": "ask_price(crook, 3)"
+    },
+    {
+     "line": "I've only got 20 gold",
+     "reading": "purse(20)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a fleece",
+     "reading": "ask_price(fleece, 1)"
+    },
+    {
+     "line": "make it two then",
+     "reading": "buy(fleece, 2)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Pippa",
+  "conversations": [
+   [
+    {
+     "line": "How much for a bottle of elderflower?",
+     "reading": "ask_price(elderflower, 1)"
+    },
+    {
+     "line": "would you do 3?",
+     "reading": "haggle(3)"
+    }
+   ],
+   [
+    {
+     "line": "what's the sampler box",
+     "reading": "ask_price(sampler, 1)"
+    },
+    {
+     "line": "ten and its a deal",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "two blackberry cordials how much",
+     "reading": "ask_price(blackberry, 2)"
+    },
+    {
+     "line": "yes please!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much for three rosehip?",
+     "reading": "ask_price(rosehip, 3)"
+    },
+    {
+     "line": "eighteen?? I'll give you fifteen",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "price of 4 elderflower bottles",
+     "reading": "ask_price(elderflower, 4)"
+    },
+    {
+     "line": "bit pricey for squash",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a rosehip cordial",
+     "reading": "ask_price(rosehip, 1)"
+    },
+    {
+     "line": "maybe another day",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "Two sampler boxes, how much?",
+     "reading": "ask_price(sampler, 2)"
+    },
+    {
+     "line": "how about 22 for both",
+     "reading": "haggle(22)"
+    }
+   ],
+   [
+    {
+     "line": "what's a blackberry bottle",
+     "reading": "ask_price(blackberry, 1)"
+    },
+    {
+     "line": "sold!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "three elderflower, price?",
+     "reading": "ask_price(elderflower, 3)"
+    },
+    {
+     "line": "can you do better for a regular?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much would four blackberry be",
+     "reading": "ask_price(blackberry, 4)"
+    },
+    {
+     "line": "can I put it on my tab till Friday?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "how much is a rosehip",
+     "reading": "ask_price(rosehip, 1)"
+    },
+    {
+     "line": "ooh thank you, that's handy to know",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "how much a sampler",
+     "reading": "ask_price(sampler, 1)"
+    },
+    {
+     "line": "why so dear for a box?",
+     "reading": "ask_why"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Garrick",
+  "conversations": [
+   [
+    {
+     "line": "How much for a coil of rope?",
+     "reading": "ask_price(rope, 1)"
+    },
+    {
+     "line": "would you take 5?",
+     "reading": "haggle(5)"
+    }
+   ],
+   [
+    {
+     "line": "what's a fishing net",
+     "reading": "ask_price(net, 1)"
+    },
+    {
+     "line": "26?? I'll give you 20",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "two balls of twine",
+     "reading": "ask_price(twine, 2)"
+    },
+    {
+     "line": "go on then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "price of a rope ladder?",
+     "reading": "ask_price(ladder, 1)"
+    },
+    {
+     "line": "how about twelve, mate",
+     "reading": "haggle(12)"
+    }
+   ],
+   [
+    {
+     "line": "three coils how much",
+     "reading": "ask_price(rope, 3)"
+    },
+    {
+     "line": "that's a lot for some string",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "How much for two nets?",
+     "reading": "ask_price(net, 2)"
+    },
+    {
+     "line": "nope, I'll leave it",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "4 balls of twine?",
+     "reading": "ask_price(twine, 4)"
+    },
+    {
+     "line": "fine, deal",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for two ladders",
+     "reading": "ask_price(ladder, 2)"
+    },
+    {
+     "line": "make it 25 and they're mine",
+     "reading": "haggle(25)"
+    }
+   ],
+   [
+    {
+     "line": "what's a coil of rope run",
+     "reading": "ask_price(rope, 1)"
+    },
+    {
+     "line": "any discount for a fisherman?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "three balls of twine how much",
+     "reading": "ask_price(twine, 3)"
+    },
+    {
+     "line": "make it four then",
+     "reading": "buy(twine, 4)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a net",
+     "reading": "ask_price(net, 1)"
+    },
+    {
+     "line": "daylight robbery, you salty old knot",
+     "reading": "insult"
+    }
+   ],
+   [
+    {
+     "line": "two coils of rope, price?",
+     "reading": "ask_price(rope, 2)"
+    },
+    {
+     "line": "I've just 10 gold to my name",
+     "reading": "purse(10)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Elowen",
+  "conversations": [
+   [
+    {
+     "line": "How much is a map of the valley?",
+     "reading": "ask_price(map, 1)"
+    },
+    {
+     "line": "would you do 10?",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "whats a sea chart cost",
+     "reading": "ask_price(chart, 1)"
+    },
+    {
+     "line": "eighteen?",
+     "reading": "haggle(18)"
+    }
+   ],
+   [
+    {
+     "line": "How much for the brass compass?",
+     "reading": "ask_price(compass, 1)"
+    },
+    {
+     "line": "lovely, I'll take it",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "two journals how much",
+     "reading": "ask_price(journal, 2)"
+    },
+    {
+     "line": "hmm bit steep",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "Price of two maps?",
+     "reading": "ask_price(map, 2)"
+    },
+    {
+     "line": "28?? I'll give you twenty",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 journals",
+     "reading": "ask_price(journal, 3)"
+    },
+    {
+     "line": "how about fifteen for the three",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "what are you asking for a compass",
+     "reading": "ask_price(compass, 1)"
+    },
+    {
+     "line": "nah, maybe another day",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much would two charts be",
+     "reading": "ask_price(chart, 2)"
+    },
+    {
+     "line": "ok ok you win",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "one journal how much",
+     "reading": "ask_price(journal, 1)"
+    },
+    {
+     "line": "why so dear for a blank book?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "How much is a map?",
+     "reading": "ask_price(map, 1)"
+    },
+    {
+     "line": "can you do better? I'm only a poor pilgrim",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for four journals",
+     "reading": "ask_price(journal, 4)"
+    },
+    {
+     "line": "just two then",
+     "reading": "buy(journal, 2)"
+    }
+   ],
+   [
+    {
+     "line": "price of a sea chart",
+     "reading": "ask_price(chart, 1)"
+    },
+    {
+     "line": "thanks, I'll remember that",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Mirabel",
+  "conversations": [
+   [
+    {
+     "line": "How much is a bottle of tonic?",
+     "reading": "ask_price(tonic, 1)"
+    },
+    {
+     "line": "would you do 6?",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "what's the sleep elixir",
+     "reading": "ask_price(elixir, 1)"
+    },
+    {
+     "line": "20?? I'll give you 15",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "two pots of salve",
+     "reading": "ask_price(salve, 2)"
+    },
+    {
+     "line": "yes please, my knees thank you",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 tins of honey drops",
+     "reading": "ask_price(drops, 3)"
+    },
+    {
+     "line": "that's a lot for sweets",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "How much would two tonics be?",
+     "reading": "ask_price(tonic, 2)"
+    },
+    {
+     "line": "make it twelve and it's a deal",
+     "reading": "haggle(12)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a vial of elixir",
+     "reading": "ask_price(elixir, 1)"
+    },
+    {
+     "line": "no thanks, just looking",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "4 salves?",
+     "reading": "ask_price(salve, 4)"
+    },
+    {
+     "line": "how about eighteen",
+     "reading": "haggle(18)"
+    }
+   ],
+   [
+    {
+     "line": "price for a tin of drops",
+     "reading": "ask_price(drops, 1)"
+    },
+    {
+     "line": "wrap it up",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for two elixirs",
+     "reading": "ask_price(elixir, 2)"
+    },
+    {
+     "line": "can u do better",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "what's a pot of salve",
+     "reading": "ask_price(salve, 1)"
+    },
+    {
+     "line": "I've only got 3 gold",
+     "reading": "purse(3)"
+    }
+   ],
+   [
+    {
+     "line": "how much for three tonics",
+     "reading": "ask_price(tonic, 3)"
+    },
+    {
+     "line": "could I owe you till market day?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "how much is an elixir",
+     "reading": "ask_price(elixir, 1)"
+    },
+    {
+     "line": "you old swindler, that's robbery",
+     "reading": "insult"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Bram",
+  "conversations": [
+   [
+    {
+     "line": "How much for a travel cloak?",
+     "reading": "ask_price(cloak, 1)"
+    },
+    {
+     "line": "would you do 10?",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "what's a padded vest",
+     "reading": "ask_price(vest, 1)"
+    },
+    {
+     "line": "fifteen and we're square",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "two padded caps how much",
+     "reading": "ask_price(cap, 2)"
+    },
+    {
+     "line": "fine, deal",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much for a leather satchel?",
+     "reading": "ask_price(satchel, 1)"
+    },
+    {
+     "line": "bit steep for a bag",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "price of two cloaks",
+     "reading": "ask_price(cloak, 2)"
+    },
+    {
+     "line": "24?? I'll give you 18",
+     "reading": "haggle(18)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 satchels",
+     "reading": "ask_price(satchel, 3)"
+    },
+    {
+     "line": "how about twenty",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "what for a vest",
+     "reading": "ask_price(vest, 1)"
+    },
+    {
+     "line": "hmm, I'll leave it for now",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much is a cap",
+     "reading": "ask_price(cap, 1)"
+    },
+    {
+     "line": "sold",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much would 4 caps be",
+     "reading": "ask_price(cap, 4)"
+    },
+    {
+     "line": "any discount for the town watch?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "two vests?",
+     "reading": "ask_price(vest, 2)"
+    },
+    {
+     "line": "why so dear?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "how much a satchel",
+     "reading": "ask_price(satchel, 1)"
+    },
+    {
+     "line": "make it two then",
+     "reading": "buy(satchel, 2)"
+    }
+   ],
+   [
+    {
+     "line": "three cloaks, what's that come to",
+     "reading": "ask_price(cloak, 3)"
+    },
+    {
+     "line": "thank you kindly",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Linnet",
+  "conversations": [
+   [
+    {
+     "line": "How much for a quiver?",
+     "reading": "ask_price(quiver, 1)"
+    },
+    {
+     "line": "would you do 11?",
+     "reading": "haggle(11)"
+    }
+   ],
+   [
+    {
+     "line": "what's four arrows",
+     "reading": "ask_price(arrow, 4)"
+    },
+    {
+     "line": "three?",
+     "reading": "haggle(3)"
+    }
+   ],
+   [
+    {
+     "line": "two bowstrings how much",
+     "reading": "ask_price(bowstring, 2)"
+    },
+    {
+     "line": "yep go on",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for a straw target",
+     "reading": "ask_price(target, 1)"
+    },
+    {
+     "line": "bit much for a bale of straw",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "How much would two quivers be?",
+     "reading": "ask_price(quiver, 2)"
+    },
+    {
+     "line": "28?? I'll give you twenty-two",
+     "reading": "haggle(22)"
+    }
+   ],
+   [
+    {
+     "line": "price of three targets",
+     "reading": "ask_price(target, 3)"
+    },
+    {
+     "line": "how about 18",
+     "reading": "haggle(18)"
+    }
+   ],
+   [
+    {
+     "line": "how much is an arrow",
+     "reading": "ask_price(arrow, 1)"
+    },
+    {
+     "line": "make it four then",
+     "reading": "buy(arrow, 4)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 4 bowstrings",
+     "reading": "ask_price(bowstring, 4)"
+    },
+    {
+     "line": "nah, not today",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much for two targets",
+     "reading": "ask_price(target, 2)"
+    },
+    {
+     "line": "deal!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "what's three arrows cost",
+     "reading": "ask_price(arrow, 3)"
+    },
+    {
+     "line": "any discount for the archery club?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a bowstring",
+     "reading": "ask_price(bowstring, 1)"
+    },
+    {
+     "line": "I've 2 gold, that's it",
+     "reading": "purse(2)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a quiver",
+     "reading": "ask_price(quiver, 1)"
+    },
+    {
+     "line": "can I pay you next week?",
+     "reading": "ask_credit"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hobb",
+  "conversations": [
+   [
+    {
+     "line": "How much to hire a pony for the day?",
+     "reading": "ask_price(pony, 1)"
+    },
+    {
+     "line": "would you do 8?",
+     "reading": "haggle(8)"
+    }
+   ],
+   [
+    {
+     "line": "what's the pony cart for a day",
+     "reading": "ask_price(cart, 1)"
+    },
+    {
+     "line": "twelve and it's a deal",
+     "reading": "haggle(12)"
+    }
+   ],
+   [
+    {
+     "line": "two sacks of oats",
+     "reading": "ask_price(oats, 2)"
+    },
+    {
+     "line": "go on then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "How much for 3 bunches of carrots?",
+     "reading": "ask_price(carrots, 3)"
+    },
+    {
+     "line": "thanks!",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "how much for two ponies",
+     "reading": "ask_price(pony, 2)"
+    },
+    {
+     "line": "20?? I'll give you 15",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "price on four sacks of oats",
+     "reading": "ask_price(oats, 4)"
+    },
+    {
+     "line": "how about six",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a cart",
+     "reading": "ask_price(cart, 1)"
+    },
+    {
+     "line": "steep for a day out",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a pony",
+     "reading": "ask_price(pony, 1)"
+    },
+    {
+     "line": "no thanks, I'll walk",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "two carrot bunches?",
+     "reading": "ask_price(carrots, 2)"
+    },
+    {
+     "line": "sure, yes please",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 oats sacks",
+     "reading": "ask_price(oats, 3)"
+    },
+    {
+     "line": "can you do better?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much a bunch of carrots",
+     "reading": "ask_price(carrots, 1)"
+    },
+    {
+     "line": "make it four then, for the donkey",
+     "reading": "buy(carrots, 4)"
+    }
+   ],
+   [
+    {
+     "line": "two carts for the day, how much",
+     "reading": "ask_price(cart, 2)"
+    },
+    {
+     "line": "thirty gold for a cart?! you old horse thief",
+     "reading": "insult"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Sela",
+  "conversations": [
+   [
+    {
+     "line": "How much for one of the brass lamps?",
+     "reading": "ask_price(lamp, 1)"
+    },
+    {
+     "line": "I'd go to 20, no higher",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "what's 4 flasks of oil come to",
+     "reading": "ask_price(oil, 4)"
+    },
+    {
+     "line": "ten and it's a deal",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "couple of candles, how much",
+     "reading": "ask_price(candle, 2)"
+    },
+    {
+     "line": "yes please",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "three wicks?",
+     "reading": "ask_price(wick, 3)"
+    },
+    {
+     "line": "two?",
+     "reading": "haggle(2)"
+    }
+   ],
+   [
+    {
+     "line": "and if I wanted two lamps?",
+     "reading": "ask_price(lamp, 2)"
+    },
+    {
+     "line": "50?? I'll give you forty",
+     "reading": "haggle(40)"
+    }
+   ],
+   [
+    {
+     "line": "price of a flask of oil",
+     "reading": "ask_price(oil, 1)"
+    },
+    {
+     "line": "bit steep for oil innit",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "4 candles how much",
+     "reading": "ask_price(candle, 4)"
+    },
+    {
+     "line": "righto, I'll have them",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much is a lamp",
+     "reading": "ask_price(lamp, 1)"
+    },
+    {
+     "line": "I'll leave it, ta",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "what do three flasks cost",
+     "reading": "ask_price(oil, 3)"
+    },
+    {
+     "line": "any discount for a regular?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a wick",
+     "reading": "ask_price(wick, 1)"
+    },
+    {
+     "line": "make it three then",
+     "reading": "buy(wick, 3)"
+    }
+   ],
+   [
+    {
+     "line": "what's three candles",
+     "reading": "ask_price(candle, 3)"
+    },
+    {
+     "line": "why so dear for a bit of wax?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "how much would a lamp be",
+     "reading": "ask_price(lamp, 1)"
+    },
+    {
+     "line": "I've only got 18 gold",
+     "reading": "purse(18)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Pell",
+  "conversations": [
+   [
+    {
+     "line": "How much for a packet of giant pumpkin seeds?",
+     "reading": "ask_price(pumpkin, 1)"
+    },
+    {
+     "line": "five, and not a copper more",
+     "reading": "haggle(5)"
+    }
+   ],
+   [
+    {
+     "line": "what's four packets of bean seeds",
+     "reading": "ask_price(beans, 4)"
+    },
+    {
+     "line": "six and it's a deal",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "two sunflower packets how much",
+     "reading": "ask_price(sunflower, 2)"
+    },
+    {
+     "line": "go on then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "three of the pumpkin packets, what's that",
+     "reading": "ask_price(pumpkin, 3)"
+    },
+    {
+     "line": "18?? I'll give you 14",
+     "reading": "haggle(14)"
+    }
+   ],
+   [
+    {
+     "line": "turnip seeds, 4 packets, how much",
+     "reading": "ask_price(turnip, 4)"
+    },
+    {
+     "line": "three?",
+     "reading": "haggle(3)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a packet of sunflower seeds",
+     "reading": "ask_price(sunflower, 1)"
+    },
+    {
+     "line": "bit steep for seeds",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "2 packets of beans, price?",
+     "reading": "ask_price(beans, 2)"
+    },
+    {
+     "line": "sold!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "two pumpkin packets?",
+     "reading": "ask_price(pumpkin, 2)"
+    },
+    {
+     "line": "maybe another day",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much would four sunflower packets be",
+     "reading": "ask_price(sunflower, 4)"
+    },
+    {
+     "line": "can you do better than that?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a turnip packet",
+     "reading": "ask_price(turnip, 1)"
+    },
+    {
+     "line": "ta very much",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "what for 3 bean packets",
+     "reading": "ask_price(beans, 3)"
+    },
+    {
+     "line": "can I pay after the harvest?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "what's a pumpkin packet",
+     "reading": "ask_price(pumpkin, 1)"
+    },
+    {
+     "line": "daylight robbery, you old weed",
+     "reading": "insult"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Dorla",
+  "conversations": [
+   [
+    {
+     "line": "What's a bundle of rations go for?",
+     "reading": "ask_price(rations, 1)"
+    },
+    {
+     "line": "would you do 3?",
+     "reading": "haggle(3)"
+    }
+   ],
+   [
+    {
+     "line": "four torches, how much",
+     "reading": "ask_price(torch, 4)"
+    },
+    {
+     "line": "six and we're done",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "coil of rope, how much",
+     "reading": "ask_price(rope, 1)"
+    },
+    {
+     "line": "aye, go on",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 rations",
+     "reading": "ask_price(rations, 3)"
+    },
+    {
+     "line": "twelve?? I'll give you ten",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "two coils, what's the damage",
+     "reading": "ask_price(rope, 2)"
+    },
+    {
+     "line": "nine. take it or leave it",
+     "reading": "haggle(9)"
+    }
+   ],
+   [
+    {
+     "line": "what's 4 sticks of chalk",
+     "reading": "ask_price(chalk, 4)"
+    },
+    {
+     "line": "four?? for chalk?? come on, knock a bit off",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "two torches?",
+     "reading": "ask_price(torch, 2)"
+    },
+    {
+     "line": "fine, deal",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for four ration bundles",
+     "reading": "ask_price(rations, 4)"
+    },
+    {
+     "line": "no thanks, we'll forage",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "three coils of rope?",
+     "reading": "ask_price(rope, 3)"
+    },
+    {
+     "line": "any discount for the expedition?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a torch",
+     "reading": "ask_price(torch, 1)"
+    },
+    {
+     "line": "make it three then",
+     "reading": "buy(torch, 3)"
+    }
+   ],
+   [
+    {
+     "line": "how much a stick of chalk",
+     "reading": "ask_price(chalk, 1)"
+    },
+    {
+     "line": "thanks, quartermaster",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "how much for two bundles of rations",
+     "reading": "ask_price(rations, 2)"
+    },
+    {
+     "line": "I've only got five gold",
+     "reading": "purse(5)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Jory",
+  "conversations": [
+   [
+    {
+     "line": "How much for that copper pot?",
+     "reading": "ask_price(pot, 1)"
+    },
+    {
+     "line": "gimme it for 5",
+     "reading": "haggle(5)"
+    }
+   ],
+   [
+    {
+     "line": "what's a tin kettle",
+     "reading": "ask_price(kettle, 1)"
+    },
+    {
+     "line": "8 and it's a deal",
+     "reading": "haggle(8)"
+    }
+   ],
+   [
+    {
+     "line": "two boxes of buttons",
+     "reading": "ask_price(buttons, 2)"
+    },
+    {
+     "line": "go on then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for two pots",
+     "reading": "ask_price(pot, 2)"
+    },
+    {
+     "line": "14?? I'll give you 10",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 tin whistles",
+     "reading": "ask_price(whistle, 3)"
+    },
+    {
+     "line": "how about two",
+     "reading": "haggle(2)"
+    }
+   ],
+   [
+    {
+     "line": "price on two kettles",
+     "reading": "ask_price(kettle, 2)"
+    },
+    {
+     "line": "that's a lot for tin",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a whistle",
+     "reading": "ask_price(whistle, 1)"
+    },
+    {
+     "line": "yes please, my nephew will love it",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much would 3 pots be",
+     "reading": "ask_price(pot, 3)"
+    },
+    {
+     "line": "I'll leave it, thanks",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "what for four boxes of buttons",
+     "reading": "ask_price(buttons, 4)"
+    },
+    {
+     "line": "hmm, you couldnt shave a bit off?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a kettle",
+     "reading": "ask_price(kettle, 1)"
+    },
+    {
+     "line": "why so dear?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "how much for a box of buttons",
+     "reading": "ask_price(buttons, 1)"
+    },
+    {
+     "line": "make it two then",
+     "reading": "buy(buttons, 2)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a pot",
+     "reading": "ask_price(pot, 1)"
+    },
+    {
+     "line": "you old rattletrap, that's robbery",
+     "reading": "insult"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Pell Marrowby",
+  "conversations": [
+   [
+    {
+     "line": "How much is an apple pie?",
+     "reading": "ask_price(pie, 1)"
+    },
+    {
+     "line": "would you do 5?",
+     "reading": "haggle(5)"
+    }
+   ],
+   [
+    {
+     "line": "what's 4 loaves",
+     "reading": "ask_price(loaf, 4)"
+    },
+    {
+     "line": "six and they're mine",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "two honey buns how much",
+     "reading": "ask_price(bun, 2)"
+    },
+    {
+     "line": "yes please!",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 plum tarts",
+     "reading": "ask_price(tart, 3)"
+    },
+    {
+     "line": "nine?? I'll give you seven",
+     "reading": "haggle(7)"
+    }
+   ],
+   [
+    {
+     "line": "how much for two pies",
+     "reading": "ask_price(pie, 2)"
+    },
+    {
+     "line": "tenner for both?",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "price of a loaf",
+     "reading": "ask_price(loaf, 1)"
+    },
+    {
+     "line": "bit steep for bread",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much would 4 buns be",
+     "reading": "ask_price(bun, 4)"
+    },
+    {
+     "line": "mm go on, I deserve it",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for a tart",
+     "reading": "ask_price(tart, 1)"
+    },
+    {
+     "line": "not today, ta",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 loaves",
+     "reading": "ask_price(loaf, 3)"
+    },
+    {
+     "line": "any discount if they're yesterday's?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "what's a honey bun",
+     "reading": "ask_price(bun, 1)"
+    },
+    {
+     "line": "make it three then",
+     "reading": "buy(bun, 3)"
+    }
+   ],
+   [
+    {
+     "line": "how much for two tarts",
+     "reading": "ask_price(tart, 2)"
+    },
+    {
+     "line": "thanks, smells lovely in here",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "how much for three pies",
+     "reading": "ask_price(pie, 3)"
+    },
+    {
+     "line": "I've only got 12 gold",
+     "reading": "purse(12)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Brannoc Tull",
+  "conversations": [
+   [
+    {
+     "line": "How much for a hammer?",
+     "reading": "ask_price(hammer, 1)"
+    },
+    {
+     "line": "seven and I'm out the door",
+     "reading": "haggle(7)"
+    }
+   ],
+   [
+    {
+     "line": "what's four horseshoes",
+     "reading": "ask_price(horseshoe, 4)"
+    },
+    {
+     "line": "ten and it's a deal",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "two bags of nails",
+     "reading": "ask_price(nails, 2)"
+    },
+    {
+     "line": "aye go on",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 2 chisels",
+     "reading": "ask_price(chisel, 2)"
+    },
+    {
+     "line": "12?? I'll give you 9",
+     "reading": "haggle(9)"
+    }
+   ],
+   [
+    {
+     "line": "price of 3 hammers",
+     "reading": "ask_price(hammer, 3)"
+    },
+    {
+     "line": "how about twenty",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a chisel",
+     "reading": "ask_price(chisel, 1)"
+    },
+    {
+     "line": "bit steep for a chisel",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 horseshoes",
+     "reading": "ask_price(horseshoe, 3)"
+    },
+    {
+     "line": "done",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "two hammers?",
+     "reading": "ask_price(hammer, 2)"
+    },
+    {
+     "line": "nah, I'll leave it",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much for 4 bags of nails",
+     "reading": "ask_price(nails, 4)"
+    },
+    {
+     "line": "any discount for the carpenter's guild?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a horseshoe",
+     "reading": "ask_price(horseshoe, 1)"
+    },
+    {
+     "line": "make it four then, it's a horse",
+     "reading": "buy(horseshoe, 4)"
+    }
+   ],
+   [
+    {
+     "line": "how much for three chisels",
+     "reading": "ask_price(chisel, 3)"
+    },
+    {
+     "line": "can I settle up next week?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "what's a bag of nails",
+     "reading": "ask_price(nails, 1)"
+    },
+    {
+     "line": "why so dear for nails?",
+     "reading": "ask_why"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Ottilie Brack",
+  "conversations": [
+   [
+    {
+     "line": "What does a bottle of your tonic cost?",
+     "reading": "ask_price(tonic, 1)"
+    },
+    {
+     "line": "five, if you're feeling generous?",
+     "reading": "haggle(5)"
+    }
+   ],
+   [
+    {
+     "line": "3 pouches of chamomile tea, how much is that",
+     "reading": "ask_price(tea, 3)"
+    },
+    {
+     "line": "seven and we've got ourselves a deal",
+     "reading": "haggle(7)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a couple of lavender bundles",
+     "reading": "ask_price(lavender, 2)"
+    },
+    {
+     "line": "lovely, yes please",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "and two pots of salve?",
+     "reading": "ask_price(salve, 2)"
+    },
+    {
+     "line": "10?? id give you 8",
+     "reading": "haggle(8)"
+    }
+   ],
+   [
+    {
+     "line": "two tonics, what do I owe?",
+     "reading": "ask_price(tonic, 2)"
+    },
+    {
+     "line": "would twelve do it?",
+     "reading": "haggle(12)"
+    }
+   ],
+   [
+    {
+     "line": "price of a pouch of tea?",
+     "reading": "ask_price(tea, 1)"
+    },
+    {
+     "line": "bit steep for a few dried flowers",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a pot of that salve",
+     "reading": "ask_price(salve, 1)"
+    },
+    {
+     "line": "ok, pop it in a bag for me",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "four bundles of lavender, what's that come to",
+     "reading": "ask_price(lavender, 4)"
+    },
+    {
+     "line": "hmm, maybe another day",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "what would three tonics be",
+     "reading": "ask_price(tonic, 3)"
+    },
+    {
+     "line": "surely you can do better for an old neighbour",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is lavender",
+     "reading": "ask_price(lavender, 1)"
+    },
+    {
+     "line": "thank you dear",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "how much for 2 teas",
+     "reading": "ask_price(tea, 2)"
+    },
+    {
+     "line": "ooh, make it four then",
+     "reading": "buy(tea, 4)"
+    }
+   ],
+   [
+    {
+     "line": "4 pots of salve, how much?",
+     "reading": "ask_price(salve, 4)"
+    },
+    {
+     "line": "I've only got fifteen gold, mind",
+     "reading": "purse(15)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hask Pennywhistle",
+  "conversations": [
+   [
+    {
+     "line": "How much for one of them crabs?",
+     "reading": "ask_price(crab, 1)"
+    },
+    {
+     "line": "3",
+     "reading": "haggle(3)"
+    }
+   ],
+   [
+    {
+     "line": "what's 4 herring",
+     "reading": "ask_price(herring, 4)"
+    },
+    {
+     "line": "three for the lot?",
+     "reading": "haggle(3)"
+    }
+   ],
+   [
+    {
+     "line": "couple of smoked eels, how much",
+     "reading": "ask_price(eel, 2)"
+    },
+    {
+     "line": "go on then, wrap em in paper",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for three crabs",
+     "reading": "ask_price(crab, 3)"
+    },
+    {
+     "line": "12?? I'll give you 9",
+     "reading": "haggle(9)"
+    }
+   ],
+   [
+    {
+     "line": "four mackerel, what's the price",
+     "reading": "ask_price(mackerel, 4)"
+    },
+    {
+     "line": "I was thinking more like six",
+     "reading": "haggle(6)"
+    }
+   ],
+   [
+    {
+     "line": "smoked eel, how much?",
+     "reading": "ask_price(eel, 1)"
+    },
+    {
+     "line": "bit steep for an eel, that",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much a mackerel",
+     "reading": "ask_price(mackerel, 1)"
+    },
+    {
+     "line": "sold",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for two crabs",
+     "reading": "ask_price(crab, 2)"
+    },
+    {
+     "line": "no ta, maybe tomorrow",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "what would 3 eels cost me",
+     "reading": "ask_price(eel, 3)"
+    },
+    {
+     "line": "can you do better, it's nearly closing?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a herring",
+     "reading": "ask_price(herring, 1)"
+    },
+    {
+     "line": "make it four then",
+     "reading": "buy(herring, 4)"
+    }
+   ],
+   [
+    {
+     "line": "two mackerel, price?",
+     "reading": "ask_price(mackerel, 2)"
+    },
+    {
+     "line": "why so dear? the sea's full of em",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "what's four crabs",
+     "reading": "ask_price(crab, 4)"
+    },
+    {
+     "line": "you fishy old robber!",
+     "reading": "insult"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Isolde Thimm",
+  "conversations": [
+   [
+    {
+     "line": "How much are you asking for a wool cloak?",
+     "reading": "ask_price(cloak, 1)"
+    },
+    {
+     "line": "would you do 20?",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "what's a waistcoat go for",
+     "reading": "ask_price(waistcoat, 1)"
+    },
+    {
+     "line": "twelve and you've got a deal",
+     "reading": "haggle(12)"
+    }
+   ],
+   [
+    {
+     "line": "two scarves, how much?",
+     "reading": "ask_price(scarf, 2)"
+    },
+    {
+     "line": "yes please, the blue ones",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 2 felt hats",
+     "reading": "ask_price(hat, 2)"
+    },
+    {
+     "line": "14?? I'll give you ten",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "and two of the cloaks?",
+     "reading": "ask_price(cloak, 2)"
+    },
+    {
+     "line": "forty for the pair, final offer",
+     "reading": "haggle(40)"
+    }
+   ],
+   [
+    {
+     "line": "price of a hat",
+     "reading": "ask_price(hat, 1)"
+    },
+    {
+     "line": "that's a lot for a hat",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "three scarves, what'll that be",
+     "reading": "ask_price(scarf, 3)"
+    },
+    {
+     "line": "fine, deal",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for two waistcoats",
+     "reading": "ask_price(waistcoat, 2)"
+    },
+    {
+     "line": "I'll leave it, thank you",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much is a cloak",
+     "reading": "ask_price(cloak, 1)"
+    },
+    {
+     "line": "any discount for a regular?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "what's a scarf cost",
+     "reading": "ask_price(scarf, 1)"
+    },
+    {
+     "line": "make it two then",
+     "reading": "buy(scarf, 2)"
+    }
+   ],
+   [
+    {
+     "line": "how much for three hats",
+     "reading": "ask_price(hat, 3)"
+    },
+    {
+     "line": "can I pay at the end of the month?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "4 scarves how much",
+     "reading": "ask_price(scarf, 4)"
+    },
+    {
+     "line": "oh, thank you",
+     "reading": "thanks"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Dobbin Clayworth",
+  "conversations": [
+   [
+    {
+     "line": "How much for that vase?",
+     "reading": "ask_price(vase, 1)"
+    },
+    {
+     "line": "would you take 7?",
+     "reading": "haggle(7)"
+    }
+   ],
+   [
+    {
+     "line": "what's 4 bowls",
+     "reading": "ask_price(bowl, 4)"
+    },
+    {
+     "line": "ten n its a deal",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "two mugs how much",
+     "reading": "ask_price(mug, 2)"
+    },
+    {
+     "line": "go on then",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much would a couple of jugs be",
+     "reading": "ask_price(jug, 2)"
+    },
+    {
+     "line": "10?? I'll give you 8",
+     "reading": "haggle(8)"
+    }
+   ],
+   [
+    {
+     "line": "two vases, how much for the pair",
+     "reading": "ask_price(vase, 2)"
+    },
+    {
+     "line": "fifteen?",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "what's a jug",
+     "reading": "ask_price(jug, 1)"
+    },
+    {
+     "line": "bit steep for a jug",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "three bowls, how much",
+     "reading": "ask_price(bowl, 3)"
+    },
+    {
+     "line": "yes please",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 4 mugs",
+     "reading": "ask_price(mug, 4)"
+    },
+    {
+     "line": "no thanks, just looking",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "how much for 3 vases",
+     "reading": "ask_price(vase, 3)"
+    },
+    {
+     "line": "cmon, you can do better than that",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is a mug",
+     "reading": "ask_price(mug, 1)"
+    },
+    {
+     "line": "make it four then",
+     "reading": "buy(mug, 4)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a bowl",
+     "reading": "ask_price(bowl, 1)"
+    },
+    {
+     "line": "ta",
+     "reading": "thanks"
+    }
+   ],
+   [
+    {
+     "line": "three jugs, price?",
+     "reading": "ask_price(jug, 3)"
+    },
+    {
+     "line": "I've only got 12 gold",
+     "reading": "purse(12)"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Mags Verity",
+  "conversations": [
+   [
+    {
+     "line": "How much for a map of the Old Road?",
+     "reading": "ask_price(map, 1)"
+    },
+    {
+     "line": "would you do 10?",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "what's an almanac",
+     "reading": "ask_price(almanac, 1)"
+    },
+    {
+     "line": "five?",
+     "reading": "haggle(5)"
+    }
+   ],
+   [
+    {
+     "line": "two bottles of ink please, how much",
+     "reading": "ask_price(ink, 2)"
+    },
+    {
+     "line": "yes please",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for a pair of storybooks",
+     "reading": "ask_price(storybook, 2)"
+    },
+    {
+     "line": "16?? I'll give you 12",
+     "reading": "haggle(12)"
+    }
+   ],
+   [
+    {
+     "line": "two maps, what would that be",
+     "reading": "ask_price(map, 2)"
+    },
+    {
+     "line": "twenty and I'll stop pestering you",
+     "reading": "haggle(20)"
+    }
+   ],
+   [
+    {
+     "line": "price of a storybook?",
+     "reading": "ask_price(storybook, 1)"
+    },
+    {
+     "line": "bit steep for a children's book",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "three almanacs, how much",
+     "reading": "ask_price(almanac, 3)"
+    },
+    {
+     "line": "done",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for 4 bottles of ink",
+     "reading": "ask_price(ink, 4)"
+    },
+    {
+     "line": "maybe another day",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "what's a map cost",
+     "reading": "ask_price(map, 1)"
+    },
+    {
+     "line": "any discount for a poor scholar?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much for an ink bottle",
+     "reading": "ask_price(ink, 1)"
+    },
+    {
+     "line": "make it three then",
+     "reading": "buy(ink, 3)"
+    }
+   ],
+   [
+    {
+     "line": "how much for three storybooks",
+     "reading": "ask_price(storybook, 3)"
+    },
+    {
+     "line": "why so dear?",
+     "reading": "ask_why"
+    }
+   ],
+   [
+    {
+     "line": "two almanacs, how much?",
+     "reading": "ask_price(almanac, 2)"
+    },
+    {
+     "line": "you dusty old bookworm, that's robbery",
+     "reading": "insult"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "Hollis Gage",
+  "conversations": [
+   [
+    {
+     "line": "How much for a night's lodging?",
+     "reading": "ask_price(room, 1)"
+    },
+    {
+     "line": "would you do 8?",
+     "reading": "haggle(8)"
+    }
+   ],
+   [
+    {
+     "line": "what's 4 bowls of stew",
+     "reading": "ask_price(stew, 4)"
+    },
+    {
+     "line": "ten and it's a deal",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "two mugs of spiced milk, how much",
+     "reading": "ask_price(milk, 2)"
+    },
+    {
+     "line": "yes please, ta",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for two nights",
+     "reading": "ask_price(room, 2)"
+    },
+    {
+     "line": "20?? I'll give you 15",
+     "reading": "haggle(15)"
+    }
+   ],
+   [
+    {
+     "line": "what do three breakfasts cost",
+     "reading": "ask_price(breakfast, 3)"
+    },
+    {
+     "line": "how about ten",
+     "reading": "haggle(10)"
+    }
+   ],
+   [
+    {
+     "line": "price of a bowl of stew",
+     "reading": "ask_price(stew, 1)"
+    },
+    {
+     "line": "bit steep for stew",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "two breakfasts?",
+     "reading": "ask_price(breakfast, 2)"
+    },
+    {
+     "line": "fine, deal",
+     "reading": "accept"
+    }
+   ],
+   [
+    {
+     "line": "how much for three nights",
+     "reading": "ask_price(room, 3)"
+    },
+    {
+     "line": "I'll sleep in the barn, thanks",
+     "reading": "decline"
+    }
+   ],
+   [
+    {
+     "line": "four mugs of milk, how much",
+     "reading": "ask_price(milk, 4)"
+    },
+    {
+     "line": "can you do better?",
+     "reading": "haggle(none)"
+    }
+   ],
+   [
+    {
+     "line": "how much is breakfast",
+     "reading": "ask_price(breakfast, 1)"
+    },
+    {
+     "line": "make it two then",
+     "reading": "buy(breakfast, 2)"
+    }
+   ],
+   [
+    {
+     "line": "how much for a mug of milk",
+     "reading": "ask_price(milk, 1)"
+    },
+    {
+     "line": "can I pay in the morning?",
+     "reading": "ask_credit"
+    }
+   ],
+   [
+    {
+     "line": "how much is a bowl of stew",
+     "reading": "ask_price(stew, 1)"
+    },
+    {
+     "line": "I've only got two gold",
+     "reading": "purse(2)"
+    }
+   ]
+  ]
+ }
+]

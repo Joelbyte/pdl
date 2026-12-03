@@ -1,0 +1,97 @@
+% sketch.view - drawings as data, placed on the page and dressed: a view library
+% (:- use_view(sketch).). pdl/sketch.py draws them in Python and writes the facts.
+%
+% A sketch is strokes on its own grid (y down, as the region's): sketch_stroke(Name, S, Kind)
+% with its points sketch_pt(Name, S, I, X, Y) (a polyline; sketch_closed(Name, S): a polygon),
+% and a stipple of dots sketch_dot(Name, I, X, Y). A stroke's kind gives its look:
+% sketch_kind(Kind, ToneLit, ToneDim, Width) - out (an outline), det (a detail), acc (a hot
+% accent), fill and glow (closed and filled) - and a view may add its own kinds.
+%
+%   draw(R, Id, Name, X, Y, Scale, Look)   sketch Name in region R, its grid's origin at X, Y,
+%                                          Scale region units a grid unit; Look: lit or dim
+%   doll(R, Id, Body, X, Y, Scale, Look)   a body (a sketch) to dress, drawn like draw/7, and
+%   wear(Id, Slot, Item)                   an item (a sketch) worn at the body's anchor for the
+%                                          slot, sketch_anchor(Body, Slot, X, Y): its own grip,
+%                                          sketch_grip(Item, X, Y) (else its origin), put there;
+%   wear_look(Id, Slot, Look)              (optional) that item lit or dim, not as the doll is
+%
+% sketch_bounds(Name, X0, Y0, X1, Y1): a sketch's extent (pdl/sketch.py writes it), for an icon
+% scaled to fit: inventory.view's grid.
+%
+% So a paper doll: a body with anchors (a hand, the belt, the back), items with grips, and
+% wear/3 rules from the state - what is held, worn, carried - draw the character as equipped.
+:- dynamic draw_min_width/2, slide_doll/7, slide_file/2, slide_geom/6, slide_anchor/4, slide_painted/2, slide_part/4, slide_bare/2, draw/7, doll/7, wear/3, wear_look/3, sketch_stroke/3, sketch_pt/5, sketch_closed/2, sketch_dot/4,
+           sketch_anchor/4, sketch_grip/3, sketch_bounds/5.
+
+sketch_kind(out, hi, mid, 0.9).
+sketch_kind(det, mid, dim, 0.6).
+sketch_kind(acc, hot, mid, 0.7).
+sketch_kind(fill, hi, dim, 0.5).
+sketch_kind(glow, hot, mid, 0.5).
+sketch_filled(fill). sketch_filled(glow).
+
+% a doll: its body, and each item where the body holds it
+draw(R, Id, Body, X, Y, Sc, L) :- doll(R, Id, Body, X, Y, Sc, L).
+draw(R, worn(Id, Slot), Item, X, Y, Sc, L2) :- doll(R, Id, Body, OX, OY, Sc, L), wear(Id, Slot, Item),
+    sketch_anchor(Body, Slot, AX, AY), sketch_grip_of(Item, GX, GY), X is OX + (AX - GX) * Sc, Y is OY + (AY - GY) * Sc,
+    worn_look(Id, Slot, L, L2).
+worn_look(Id, Slot, L, L2) :- doll(_, Id, _, _, _, _, L), wear(Id, Slot, _), wear_look(Id, Slot, L2).
+worn_look(Id, Slot, L, L) :- doll(_, Id, _, _, _, _, L), wear(Id, Slot, _), \+ wear_look(Id, Slot, _).
+sketch_grip_of(I, X, Y) :- sketch_grip(I, X, Y).
+sketch_grip_of(I, 0, 0) :- sketch_stroke(I, 0, _), \+ sketch_grip(I, _, _).
+
+% the strokes: polylines, their tone lit or dim, widths with the scale
+polyline(R, sk(Id, S), I, X, Y) :- draw(R, Id, N, OX, OY, Sc, _), sketch_pt(N, S, I, X0, Y0),
+    X is OX + X0 * Sc, Y is OY + Y0 * Sc.
+closed(sk(Id, S)) :- draw(_, Id, N, _, _, _, _), sketch_closed(N, S).
+sk_tone(Id, S, T) :- draw(_, Id, N, _, _, _, lit), sketch_stroke(N, S, K), sketch_kind(K, T, _, _).
+sk_tone(Id, S, T) :- draw(_, Id, N, _, _, _, dim), sketch_stroke(N, S, K), sketch_kind(K, _, T, _).
+style(sk(Id, S), tone, T) :- sk_tone(Id, S, T).
+style(sk(Id, S), width, W) :- draw(_, Id, N, _, _, Sc, _), sketch_stroke(N, S, K), sketch_kind(K, _, _, W0), sk_min_width(Id, M),
+    W is max(W0 * Sc, M).
+sk_min_width(Id, M) :- draw_min_width(Id, M).   % (draw_min_width(Id, W): no stroke thinner - a small icon)
+sk_min_width(Id, 0) :- draw(_, Id, _, _, _, _, _), \+ draw_min_width(Id, _).
+style(sk(Id, S), fill, T) :- draw(_, Id, N, _, _, _, _), sketch_stroke(N, S, K), sketch_filled(K), sk_tone(Id, S, T).
+style(sk(Id, S), fill_alpha, 1) :- draw(_, Id, N, _, _, _, _), sketch_stroke(N, S, K), sketch_filled(K).
+style(sk(Id, S), glow, false) :- draw(_, Id, N, _, _, _, dim), sketch_stroke(N, S, _).
+
+% the stipple: a dot a point (as a plasma panel's), softer than the lines
+box(R, skd(Id, I), A, B, C, D) :- draw(R, Id, N, OX, OY, Sc, _), sketch_dot(N, I, X0, Y0),
+    A is OX + (X0 - 0.45) * Sc, B is OY + (Y0 - 0.45) * Sc, C is A + 0.9 * Sc, D is B + 0.9 * Sc.
+skd_tone(Id, I, mid) :- draw(_, Id, N, _, _, _, lit), sketch_dot(N, I, _, _).
+skd_tone(Id, I, faint) :- draw(_, Id, N, _, _, _, dim), sketch_dot(N, I, _, _).
+style(skd(Id, I), tone, T) :- skd_tone(Id, I, T).
+style(skd(Id, I), fill, T) :- skd_tone(Id, I, T).
+style(skd(Id, I), fill_alpha, 1) :- skd_tone(Id, I, _).
+style(skd(Id, I), glow, false) :- skd_tone(Id, I, _).
+
+% ---------------------------------------------------------------- bodies shown as slides
+% slide_doll(R, Id, Body, X0, Y0, X1, Look): Body as a projected plate (a slide: PLATO's microfiche,
+% behind the panel) from X0, Y0, X1 wide, its height from the plate's shape; the things it wears
+% drawn over it in plasma lines, at the plate's own anchors - except what the plate paints
+%   slide_file(Body, File)                   the plate's picture (beside the view)
+%   slide_geom(Body, W, H, Left, Top, K)     its size in pixels; where its figure's grid starts, K
+%                                            pixels to a unit of the grid
+%   slide_anchor(Body, Slot, X, Y)           an anchor on the figure's grid
+%   slide_painted(Body, Slot)                a slot the plate already shows (a weapon in hand)
+%   slide_part(Body, Slot, Item, File)       a slot's thing as a picture of its own: the plate's size,
+%                                            clear but for the thing, laid over the plate (dim as its
+%                                            look) - the thing cut from the drawing
+%   slide_bare(Body, File)                   the plate without its parts (under them; slide_file:
+%                                            the whole, shown when the doll is dim)
+slide_layered(Id) :- slide_doll(_, Id, Body, _, _, _, lit), wear(Id, Slot, Item), slide_part(Body, Slot, Item, _).
+slide_plate(Id, F) :- slide_layered(Id), slide_doll(_, Id, Body, _, _, _, _), slide_bare(Body, F).
+slide_plate(Id, F) :- slide_doll(_, Id, Body, _, _, _, _), \+ slide_layered(Id), slide_file(Body, F).
+slide(R, Id, X0, Y0, X1, Y1, F) :- slide_doll(R, Id, Body, X0, Y0, X1, _), slide_plate(Id, F),
+    slide_geom(Body, PW, PH, _, _, _), Y1 is Y0 + (X1 - X0) * PH / PW.
+slide(R, part(Id, Slot), X0, Y0, X1, Y1, F) :- slide_doll(R, Id, Body, X0, Y0, X1, lit), wear(Id, Slot, Item),
+    slide_part(Body, Slot, Item, F), slide_geom(Body, PW, PH, _, _, _), Y1 is Y0 + (X1 - X0) * PH / PW.
+style(part(Id, Slot), layer, 1) :- slide(_, part(Id, Slot), _, _, _, _, _).
+style(part(Id, Slot), alpha, 0.38) :- slide(_, part(Id, Slot), _, _, _, _, _), slide_worn_look(Id, Slot, lit, dim).
+style(Id, alpha, 0.38) :- slide_doll(_, Id, _, _, _, _, dim).
+draw(R, worn(Id, Slot), Item, X, Y, Sc, L2) :- slide_doll(R, Id, Body, X0, Y0, X1, L), wear(Id, Slot, Item),
+    \+ slide_painted(Body, Slot), \+ slide_part(Body, Slot, Item, _), slide_anchor(Body, Slot, AX, AY), slide_geom(Body, PW, _, Lf, Tp, K),
+    sketch_grip_of(Item, GX, GY), U is (X1 - X0) / PW, Sc is K * U * 1.8, X is X0 + (Lf + AX * K) * U - GX * Sc,   % (worn things a little larger than life: they must read over the plate)
+    Y is Y0 + (Tp + AY * K) * U - GY * Sc, slide_worn_look(Id, Slot, L, L2).
+slide_worn_look(Id, Slot, L, L2) :- slide_doll(_, Id, _, _, _, _, L), wear(Id, Slot, _), wear_look(Id, Slot, L2).
+slide_worn_look(Id, Slot, L, L) :- slide_doll(_, Id, _, _, _, _, L), wear(Id, Slot, _), \+ wear_look(Id, Slot, _).

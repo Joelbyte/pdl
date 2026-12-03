@@ -1,0 +1,127 @@
+% flow.view - the flow field's page, as rules. flow_field.lp computes every cell's distance to
+% the goal and the arrow to walk; this view draws the map (forest, lakes, walls, the field's
+% tint), lets a few thousand units walk the arrows, and makes your clicks the goal and walls.
+% Drawn with the PLATO kit (pdl/views/plato.view; docs/plato.md), one bit a dot: the field as
+% dither on the open ground (more dots lit the nearer the goal), forest short dashes, lakes rows,
+% walls lit nearly through, the units a stream of sparks, the goal a target of dots (flow_dots.py).
+%! device cpu
+% (the CPU: an edit updates the field in about 0.2 s there - only what it changes is computed again)
+:- use_view(plato).
+:- include('flow_field.lp').
+
+% ================================================================ the state
+% goal/2 (a parameter: the program's fact the start) and wall/2 (the program's input)
+% A click picks the new goal at once (target/3, drawn there); the field follows in the next
+% step (an alarm at once: the step that computes every distance again takes a moment).
+:- state target/3.    % target(X, Y, T): the goal clicked at time T, not yet the program's
+add target(X, Y, T) :- tool(goal), point(X, Y), cost(X, Y, _), now(T).
+del target(A, B, T0) :- tool(goal), point(X, Y), cost(X, Y, _), target(A, B, T0).
+alarm(move_goal, T) :- target(_, _, T).
+add goal(X, Y) :- rang(move_goal), target(X, Y, _).
+del goal(A, B) :- rang(move_goal), target(_, _, _), goal(A, B).
+del target(X, Y, T) :- rang(move_goal), target(X, Y, T).
+tool(goal).
+units(3000).
+:- state on/1.        % on(arrows)
+
+% ================================================================ what you do
+pointer(map).
+point(X, Y) :- down(map, A, B), X is floor(A), Y is floor(B).
+dragged(X, Y) :- drag(map, A, B), X is floor(A), Y is floor(B).
+dragged(X, Y) :- point(X, Y).
+brush(DX, DY) :- between(-2, 2, DX), between(-2, 2, DY), DX * DX + DY * DY =< 5.
+% A stroke is drawn at once (sketch/2, rubbed/2: the view's own); the program gets it when the
+% stroke ends, or every 0.3 s of a long one - then the field follows, once, not at every move.
+:- state sketch/2.     % walls drawn, not yet the program's
+:- state rubbed/2.     % walls erased, not yet the program's
+:- state stroke_at/1.  % when the stroke's first change came (its alarm: 0.3 s on)
+add sketch(X, Y) :- tool(wall), dragged(X0, Y0), brush(DX, DY), X is X0 + DX, Y is Y0 + DY,
+    coord(X), coord(Y), \+ water(X, Y), \+ goal(X, Y), \+ wall(X, Y).
+del rubbed(X, Y) :- tool(wall), dragged(X0, Y0), brush(DX, DY), X is X0 + DX, Y is Y0 + DY, rubbed(X, Y).
+add rubbed(X, Y) :- tool(erase), dragged(X0, Y0), brush(DX, DY), X is X0 + DX, Y is Y0 + DY, wall(X, Y).
+del sketch(X, Y) :- tool(erase), dragged(X0, Y0), brush(DX, DY), X is X0 + DX, Y is Y0 + DY, sketch(X, Y).
+stroking :- sketch(_, _).
+stroking :- rubbed(_, _).
+add stroke_at(T) :- dragged(_, _), drawing_tool, \+ stroke_at(_), now(T).
+drawing_tool :- tool(wall).
+drawing_tool :- tool(erase).
+alarm(commit, T) :- stroke_at(T0), T is T0 + 300.
+commit :- up(map, _, _).
+commit :- rang(commit).
+add wall(X, Y) :- commit, sketch(X, Y).
+del wall(X, Y) :- commit, rubbed(X, Y).
+del sketch(X, Y) :- commit, sketch(X, Y).
+del rubbed(X, Y) :- commit, rubbed(X, Y).
+del stroke_at(T) :- commit, stroke_at(T).
+del wall(X, Y) :- wall(X, Y), clicked(tools, clear).
+del wall(X, Y) :- wall(X, Y), pressed(c).
+del sketch(X, Y) :- sketch(X, Y), clicked(tools, clear).
+del sketch(X, Y) :- sketch(X, Y), pressed(c).
+tool_def(1, goal, "Goal", '1'). tool_def(2, wall, "Wall", '2'). tool_def(3, erase, "Erase", '3').
+key(K) :- tool_def(_, _, _, K).
+key(a). key(c).
+add tool(T) :- tool_def(_, T, _, K), pressed(K).
+add tool(T) :- clicked(tools, T), tool_def(_, T, _, _).
+del tool(_) :- tool_def(_, _, _, K), pressed(K).
+del tool(_) :- clicked(tools, T), tool_def(_, T, _, _).
+flip(arrows) :- pressed(a).
+flip(arrows) :- clicked(tools, arrows).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T).
+add units(N) :- slid(tools, units, N).
+del units(_) :- slid(tools, units, _).
+panel(tools, "", 1).  bar(tools).
+button(tools, 1, I, T, L) :- tool_def(I, T, L, _).
+button_note(tools, T, K) :- tool_def(_, T, _, K).
+on(tools, T) :- tool(T).
+button(tools, 1, 5, arrows, "Arrows").  button_note(tools, arrows, "a").
+on(tools, arrows) :- on(arrows).
+button(tools, 1, 6, clear, "Clear walls").  button_note(tools, clear, "c").
+span(tools, 1, 7, key, "units").  range(tools, 1, 8, units, 250, 8000, N) :- units(N).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: the field's strength is dither, the kinds of ground are textures)
+title("Flow field").
+subtitle("Every cell's distance to the goal and the arrow to walk: four rules in the (min, +) semiring (flow_field.lp).").
+status(T) :- \+ target(_, _, _), reachable(N), farthest(F), units(U), atomics_to_string([N, " cells reachable · the farthest ", F, " steps · ", U, " units · click: the tool"], T).
+status("the new goal: every cell's distance to it, again…") :- target(_, _, _).
+region(map, 0, 0, S, S) :- side(S).
+% one texture a square: on open ground the field (dots, more of them lit the nearer the goal),
+% forest short dashes, lakes rows (a signed value below 0 is dashes, growing into rows), walls
+% lit nearly through. (Every value a number: a raster that mixes numbers and names can keep stale
+% cells when the page patches it.)
+open_ground(X, Y) :- cost(X, Y, 1), \+ walled(X, Y).
+walled(X, Y) :- wall(X, Y), \+ rubbed(X, Y).
+walled(X, Y) :- sketch(X, Y).
+cells(map, field, X, Y, V) :- open_ground(X, Y), dist(X, Y, D), farthest(F), V is 0.18 * (1 - D / F) ** 3.   % (at most 18 % of the dots: the units over it must read)
+cells(map, terrain, X, Y, -0.1) :- forest(X, Y), \+ water(X, Y), \+ walled(X, Y).
+cells(map, lakes, X, Y, -0.25) :- water(X, Y).
+cells(map, walls, X, Y, 0.85) :- walled(X, Y).
+ramp(field, glow).  ramp(terrain, signed).  ramp(lakes, signed).  ramp(walls, glow).
+% the goal, pulsing
+node(map, goal, PX, PY) :- goal(X, Y), \+ target(_, _, _), PX is X + 0.5, PY is Y + 0.5.
+node(map, goal, PX, PY) :- target(X, Y, _), PX is X + 0.5, PY is Y + 0.5.   % (the new goal, the field to follow)
+glyph(goal, target).  size(goal, 3).  style(goal, tone, hot).
+pulse(goal).  point_size(map, 4).
+% (clear ground under the goal, as PLATO cleared a character's cell: it sat in the field's brightest
+% dither; a plain square of size 10 is a little wider than a glyph of size 3)
+node(map, goal_plate, PX, PY) :- node(map, goal, PX, PY).
+shape(goal_plate, square).  color(goal_plate, bg).  size(goal_plate, 10).  style(goal_plate, z, -1.0).
+% the arrows (every eighth cell)
+step(0, 1, 0). step(1, -1, 0). step(2, 0, 1). step(3, 0, -1).
+line(map, arrows, A, B, C, D) :- on(arrows), arrow(X, Y, Dir), X mod 8 =:= 4, Y mod 8 =:= 4, step(Dir, DX, DY),
+    A is X + 0.5 - DX * 2, B is Y + 0.5 - DY * 2, C is X + 0.5 + DX * 2, D is Y + 0.5 + DY * 2.
+arrow(arrows).  style(arrows, tone, mid).  style(arrows, width, 0.5).
+% the units: they walk the arrows (slower in forest), appear far from the goal, end at it
+swarm(map, units, N) :- units(N).
+swarm_field(units, X, Y, VX, VY) :- arrow(X, Y, Dir), step(Dir, DX, DY), cost(X, Y, C), pace(C, P), VX is DX * P, VY is DY * P.
+swarm_field(units, X, Y, 0, 0) :- goal(X, Y).
+pace(1, 14). pace(3, 5.3).
+swarm_source(units, X, Y, W) :- dist(X, Y, D), X mod 2 =:= 0, Y mod 2 =:= 0, W is D * D.
+swarm_sink(units, X, Y) :- goal(X, Y).
+style(units, tone, hi).  style(units, width, 1.2).
+
+% the goal's picture (16 x 16 dots: two of PLATO's 8 x 16 characters)
+% @dots begin (made by flow_dots.py: python -m pdl.dots write flow_dots.py flow.view)
+dots(target, 0, "................"). dots(target, 1, ".....######....."). dots(target, 2, "...##......##..."). dots(target, 3, "..#..........#.."). dots(target, 4, ".#....####....#."). dots(target, 5, ".#...#....#...#."). dots(target, 6, "#...#......#...#"). dots(target, 7, "#...#..##..#...#"). dots(target, 8, "#...#..##..#...#"). dots(target, 9, "#...#......#...#"). dots(target, 10, ".#...#....#...#."). dots(target, 11, ".#....####....#."). dots(target, 12, "..#..........#.."). dots(target, 13, "...##......##..."). dots(target, 14, ".....######....."). dots(target, 15, "................").
+% @dots end

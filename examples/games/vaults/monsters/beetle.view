@@ -1,0 +1,100 @@
+% monsters/beetle.view - the fire beetle as a figure (pdl/views/figure.view; figures.view uses it). Grid 64,
+% y down, side on, facing right.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the fire beetle
+% glows as it creeps; strike it and stand back. A great domed shell (its mass the glow), ridged; the
+% belly plates under it, apart; the hooded shield over the neck, the low head before it with its
+% eye, an antenna and the two pincers of its mandibles; six legs, the far three behind the body
+fig_grid(beetle, 64).
+% the far legs, behind all else
+fig_part(beetle, far_hind_thigh, 10, fill). fig_limb(beetle, far_hind_thigh, 19, 44, 10, 48, 1.6, 1.2, 0.2).
+fig_part(beetle, far_hind_shin, 12, join). fig_bend(beetle, far_hind_shin, 10, 48, 8.1, 52.25, 5, 56.5, 1.15, 0.9).
+fig_part(beetle, far_hind_foot, 14, join). fig_limb(beetle, far_hind_foot, 5, 56.5, 1.6, 57.5, 0.95, 0.45, 0).
+fig_part(beetle, far_mid_thigh, 20, fill). fig_limb(beetle, far_mid_thigh, 31, 45, 26, 50, 1.6, 1.2, 0.2).
+fig_part(beetle, far_mid_shin, 22, join). fig_bend(beetle, far_mid_shin, 26, 50, 25.85, 53.5, 24.5, 57, 1.15, 0.9).
+fig_part(beetle, far_mid_foot, 24, join). fig_limb(beetle, far_mid_foot, 24.5, 57, 21, 58, 0.95, 0.45, 0).
+fig_part(beetle, far_front_thigh, 30, fill). fig_limb(beetle, far_front_thigh, 42, 44, 46.5, 50, 1.6, 1.2, 0.2).
+fig_part(beetle, far_front_shin, 32, join). fig_bend(beetle, far_front_shin, 46.5, 50, 46.15, 53.5, 47, 57, 1.15, 0.9).
+fig_part(beetle, far_front_foot, 34, join). fig_limb(beetle, far_front_foot, 47, 57, 50.5, 58, 0.95, 0.45, 0).
+% the shell (the wing cases): a high dome, a gap round it; the seam along its top, two ridges
+fig_part(beetle, shell, 100, fill). fig_round(beetle, shell, 3).
+    fig_pt(beetle, shell, 0, 2.5, 44). fig_pt(beetle, shell, 1, 3.5, 35). fig_pt(beetle, shell, 2, 7.5, 27). fig_pt(beetle, shell, 3, 13.5, 20.5). fig_pt(beetle, shell, 4, 22, 16.5). fig_pt(beetle, shell, 5, 30, 15.5). fig_pt(beetle, shell, 6, 37.5, 17.5). fig_pt(beetle, shell, 7, 42, 22.5). fig_pt(beetle, shell, 8, 43.5, 30). fig_pt(beetle, shell, 9, 43, 44.5). fig_pt(beetle, shell, 10, 23, 46.5).
+fig_part(beetle, seam, 105, cut). fig_line(beetle, seam, 0.6). fig_pt(beetle, seam, 0, 39.5, 21.5). fig_pt(beetle, seam, 1, 33.5, 18.6). fig_pt(beetle, seam, 2, 25, 18.6). fig_pt(beetle, seam, 3, 17, 21.8). fig_pt(beetle, seam, 4, 10.5, 27.4). fig_pt(beetle, seam, 5, 6.5, 34.5). fig_pt(beetle, seam, 6, 5, 42.5).
+fig_part(beetle, ridge_1, 107, cut). fig_line(beetle, ridge_1, 0.5). fig_pt(beetle, ridge_1, 0, 37, 26). fig_pt(beetle, ridge_1, 1, 29, 24.4). fig_pt(beetle, ridge_1, 2, 20, 27). fig_pt(beetle, ridge_1, 3, 13, 33). fig_pt(beetle, ridge_1, 4, 10.5, 41).
+fig_part(beetle, ridge_2, 109, cut). fig_line(beetle, ridge_2, 0.5). fig_pt(beetle, ridge_2, 0, 39, 34.5). fig_pt(beetle, ridge_2, 1, 29, 33). fig_pt(beetle, ridge_2, 2, 21, 35.6). fig_pt(beetle, ridge_2, 3, 16.5, 42.5).
+% the belly: plates under the shell, apart (their gaps), the joins between them cut
+fig_part(beetle, belly, 110, fill). fig_round(beetle, belly, 2).
+    fig_pt(beetle, belly, 0, 7.5, 46). fig_pt(beetle, belly, 1, 43, 46). fig_pt(beetle, belly, 2, 42, 50). fig_pt(beetle, belly, 3, 36, 52.5). fig_pt(beetle, belly, 4, 21, 52.5). fig_pt(beetle, belly, 5, 12, 50.5).
+fig_part(beetle, plate_1, 112, cut). fig_line(beetle, plate_1, 0.55). fig_pt(beetle, plate_1, 0, 18.5, 46.5). fig_pt(beetle, plate_1, 1, 19.5, 52.4).
+fig_part(beetle, plate_2, 114, cut). fig_line(beetle, plate_2, 0.55). fig_pt(beetle, plate_2, 0, 26.5, 46.5). fig_pt(beetle, plate_2, 1, 27, 52.8).
+fig_part(beetle, plate_3, 116, cut). fig_line(beetle, plate_3, 0.55). fig_pt(beetle, plate_3, 0, 34.5, 46.5). fig_pt(beetle, plate_3, 1, 34.5, 52.6).
+% the shield over the neck (the pronotum): a hood before the shell, its gap; its ridge
+fig_part(beetle, pronotum, 120, fill). fig_round(beetle, pronotum, 2).
+    fig_pt(beetle, pronotum, 0, 38, 19.5). fig_pt(beetle, pronotum, 1, 44, 20). fig_pt(beetle, pronotum, 2, 49, 24.5). fig_pt(beetle, pronotum, 3, 51, 31). fig_pt(beetle, pronotum, 4, 50.5, 39.5). fig_pt(beetle, pronotum, 5, 46, 45). fig_pt(beetle, pronotum, 6, 40, 44.5). fig_pt(beetle, pronotum, 7, 41.5, 33).
+fig_part(beetle, pronotum_ridge, 125, cut). fig_line(beetle, pronotum_ridge, 0.5). fig_pt(beetle, pronotum_ridge, 0, 41.8, 22.8). fig_pt(beetle, pronotum_ridge, 1, 45.5, 25.5). fig_pt(beetle, pronotum_ridge, 2, 47.8, 31.5).
+% the head, low and forward, its own segment; the eye, the antenna (elbowed) up from it
+fig_part(beetle, head, 130, fill). fig_round(beetle, head, 2).
+    fig_pt(beetle, head, 0, 49.5, 29). fig_pt(beetle, head, 1, 54, 28.5). fig_pt(beetle, head, 2, 57.5, 32.5). fig_pt(beetle, head, 3, 58, 39). fig_pt(beetle, head, 4, 55, 43.5). fig_pt(beetle, head, 5, 50.5, 42.5).
+fig_part(beetle, eye, 135, cut). fig_oval(beetle, eye, 53.8, 33.4, 1.5, 1.6).
+fig_part(beetle, antenna, 140, fill). fig_line(beetle, antenna, 0.8). fig_pt(beetle, antenna, 0, 55.5, 29.5). fig_pt(beetle, antenna, 1, 57.5, 23.5). fig_pt(beetle, antenna, 2, 62, 21.5).
+% the mandibles: two curved pincers, the upper and the lower, a little apart
+fig_part(beetle, mandible_up, 150, fill). fig_bend(beetle, mandible_up, 56.5, 35.8, 62.8, 33.4, 62.6, 38.6, 1.8, 0.4).
+fig_part(beetle, mandible_low, 155, fill). fig_bend(beetle, mandible_low, 56.5, 41, 62, 44.5, 62.2, 40.8, 1.6, 0.4).
+% the near legs, bent under it: thigh, shin, a clawed foot
+fig_part(beetle, hind_thigh, 200, fill). fig_limb(beetle, hind_thigh, 20, 47, 13.5, 51.5, 1.9, 1.4, 0.2).
+fig_part(beetle, hind_shin, 202, join). fig_bend(beetle, hind_shin, 13.5, 51.5, 12.1, 55.5, 9.5, 59.5, 1.3, 1).
+fig_part(beetle, hind_foot, 204, join). fig_limb(beetle, hind_foot, 9.5, 59.5, 5.5, 60.5, 0.95, 0.45, 0).
+fig_part(beetle, mid_thigh, 210, fill). fig_limb(beetle, mid_thigh, 32, 48.5, 37, 52.5, 1.9, 1.4, 0.2).
+fig_part(beetle, mid_shin, 212, join). fig_bend(beetle, mid_shin, 37, 52.5, 36.35, 56, 34.5, 59.5, 1.3, 1).
+fig_part(beetle, mid_foot, 214, join). fig_limb(beetle, mid_foot, 34.5, 59.5, 38.5, 60.5, 0.95, 0.45, 0).
+fig_part(beetle, front_thigh, 220, fill). fig_limb(beetle, front_thigh, 46, 45.5, 52, 50, 1.9, 1.4, 0.2).
+fig_part(beetle, front_shin, 222, join). fig_bend(beetle, front_shin, 52, 50, 51.9, 54.75, 53, 59.5, 1.3, 1).
+fig_part(beetle, front_foot, 224, join). fig_limb(beetle, front_foot, 53, 59.5, 57, 60.5, 0.95, 0.45, 0).
+
+% ---------------------------------------------------------------- the poses
+% the coil: reared - the head and its shield turned up about the shoulder, the front legs lifted off
+% the ground, the mandibles flung wide
+fig_like(beetle_coil, beetle).
+fig_drop(beetle_coil, pronotum). fig_drop(beetle_coil, pronotum_ridge). fig_drop(beetle_coil, head). fig_drop(beetle_coil, eye). fig_drop(beetle_coil, antenna). fig_drop(beetle_coil, mandible_up). fig_drop(beetle_coil, mandible_low). fig_drop(beetle_coil, front_thigh). fig_drop(beetle_coil, front_shin). fig_drop(beetle_coil, front_foot). fig_drop(beetle_coil, far_front_thigh). fig_drop(beetle_coil, far_front_shin). fig_drop(beetle_coil, far_front_foot).
+% the shield over the neck (the pronotum): a hood before the shell, its gap; its ridge
+fig_part(beetle_coil, p_pronotum, 120, fill). fig_round(beetle_coil, p_pronotum, 2).
+    fig_pt(beetle_coil, p_pronotum, 0, 29.19, 23.16). fig_pt(beetle_coil, p_pronotum, 1, 34.94, 21.37). fig_pt(beetle_coil, p_pronotum, 2, 41.26, 23.67). fig_pt(beetle_coil, p_pronotum, 3, 45.55, 28.95). fig_pt(beetle_coil, p_pronotum, 4, 48.27, 37.02). fig_pt(beetle_coil, p_pronotum, 5, 46.16, 43.8). fig_pt(beetle_coil, p_pronotum, 6, 40.41, 45.59). fig_pt(beetle_coil, p_pronotum, 7, 37.49, 34.36).
+fig_part(beetle_coil, p_pronotum_ridge, 125, cut). fig_line(beetle_coil, p_pronotum_ridge, 0.5). fig_pt(beetle_coil, p_pronotum_ridge, 0, 33.95, 24.79). fig_pt(beetle_coil, p_pronotum_ridge, 1, 38.39, 25.91). fig_pt(beetle_coil, p_pronotum_ridge, 2, 42.77, 30.61).
+% the head, low and forward, its own segment; the eye, the antenna (elbowed) up from it
+fig_part(beetle_coil, p_head, 130, fill). fig_round(beetle_coil, p_head, 2).
+    fig_pt(beetle_coil, p_head, 0, 43.41, 27.66). fig_pt(beetle_coil, p_head, 1, 47.39, 25.51). fig_pt(beetle_coil, p_head, 2, 52.14, 27.91). fig_pt(beetle_coil, p_head, 3, 55.03, 33.74). fig_pt(beetle_coil, p_head, 4, 53.94, 39.04). fig_pt(beetle_coil, p_head, 5, 49.39, 39.8).
+fig_part(beetle_coil, p_eye, 135, cut). fig_oval(beetle_coil, p_eye, 49.04, 30.13, 1.5, 1.6).
+fig_part(beetle_coil, p_antenna, 140, fill). fig_line(beetle_coil, p_antenna, 0.8). fig_pt(beetle_coil, p_antenna, 0, 49.16, 25.87). fig_pt(beetle_coil, p_antenna, 1, 48.76, 19.56). fig_pt(beetle_coil, p_antenna, 2, 52.19, 16.02).
+% the mandibles: two curved pincers, the upper and the lower, flung wide
+fig_part(beetle_coil, p_mandible_up, 150, fill). fig_bend(beetle_coil, p_mandible_up, 52.39, 30.93, 53.79, 24, 57.57, 25.6, 1.8, 0.4).
+fig_part(beetle_coil, p_mandible_low, 155, fill). fig_bend(beetle_coil, p_mandible_low, 54.45, 36.57, 60.07, 40.88, 62.48, 38.29, 1.6, 0.4).
+% the front legs raised, pawing
+fig_part(beetle_coil, p_far_front_thigh, 30, fill). fig_limb(beetle_coil, p_far_front_thigh, 42, 43, 47, 44.5, 1.6, 1.2, 0.2).
+fig_part(beetle_coil, p_far_front_shin, 32, join). fig_bend(beetle_coil, p_far_front_shin, 47, 44.5, 48.15, 47, 50.5, 49.5, 1.15, 0.9).
+fig_part(beetle_coil, p_far_front_foot, 34, join). fig_limb(beetle_coil, p_far_front_foot, 50.5, 49.5, 54, 48.5, 0.95, 0.45, 0).
+fig_part(beetle_coil, p_front_thigh, 220, fill). fig_limb(beetle_coil, p_front_thigh, 45.5, 44, 52, 45, 1.9, 1.4, 0.2).
+fig_part(beetle_coil, p_front_shin, 222, join). fig_bend(beetle_coil, p_front_shin, 52, 45, 53.65, 47.75, 56.5, 50.5, 1.3, 1).
+fig_part(beetle_coil, p_front_foot, 224, join). fig_limb(beetle_coil, p_front_foot, 56.5, 50.5, 60, 49.5, 0.95, 0.45, 0).
+% the strike: the whole beetle lunged forward (fig_moved, drawn in a little), the mandibles snapped
+% shut, their points crossed before it; behind it the marks of its rush
+fig_moved(beetle_strike, beetle, 3, 0, 0.95, 1).
+fig_drop(beetle_strike, mandible_up). fig_drop(beetle_strike, mandible_low).
+fig_part(beetle_strike, p_mandible_up, 150, fill). fig_bend(beetle_strike, p_mandible_up, 56.67, 36, 61.9, 34.5, 63.8, 40.4, 1.8, 0.4).
+fig_part(beetle_strike, p_mandible_low, 155, fill). fig_bend(beetle_strike, p_mandible_low, 56.67, 41, 61.9, 42.5, 63.8, 36.6, 1.6, 0.4).
+fig_part(beetle_strike, p_speed_1, 300, fill). fig_line(beetle_strike, p_speed_1, 0.8). fig_pt(beetle_strike, p_speed_1, 0, 0.4, 25). fig_pt(beetle_strike, p_speed_1, 1, 4.2, 25).
+fig_part(beetle_strike, p_speed_2, 302, fill). fig_line(beetle_strike, p_speed_2, 0.8). fig_pt(beetle_strike, p_speed_2, 0, 0.4, 32). fig_pt(beetle_strike, p_speed_2, 1, 3.4, 32).
+fig_part(beetle_strike, p_speed_3, 304, fill). fig_line(beetle_strike, p_speed_3, 0.8). fig_pt(beetle_strike, p_speed_3, 0, 0.4, 39). fig_pt(beetle_strike, p_speed_3, 1, 3.4, 39).
+% the step: the other phase of its creep - the near front and hind legs and the far middle one
+% lifted and carried forward, the rest planted
+fig_like(beetle_step, beetle).
+fig_drop(beetle_step, front_thigh). fig_drop(beetle_step, front_shin). fig_drop(beetle_step, front_foot). fig_drop(beetle_step, hind_thigh). fig_drop(beetle_step, hind_shin). fig_drop(beetle_step, hind_foot). fig_drop(beetle_step, far_mid_thigh). fig_drop(beetle_step, far_mid_shin). fig_drop(beetle_step, far_mid_foot).
+fig_part(beetle_step, p_far_mid_thigh, 20, fill). fig_limb(beetle_step, p_far_mid_thigh, 31, 45, 29, 49.5, 1.6, 1.2, 0.2).
+fig_part(beetle_step, p_far_mid_shin, 22, join). fig_bend(beetle_step, p_far_mid_shin, 29, 49.5, 29.4, 52.25, 31, 55, 1.15, 0.9).
+fig_part(beetle_step, p_far_mid_foot, 24, join). fig_limb(beetle_step, p_far_mid_foot, 31, 55, 34.5, 55.5, 0.95, 0.45, 0).
+fig_part(beetle_step, p_hind_thigh, 200, fill). fig_limb(beetle_step, p_hind_thigh, 20, 47, 17, 52, 1.9, 1.4, 0.2).
+fig_part(beetle_step, p_hind_shin, 202, join). fig_bend(beetle_step, p_hind_shin, 17, 52, 16.85, 54.75, 15.5, 57.5, 1.3, 1).
+fig_part(beetle_step, p_hind_foot, 204, join). fig_limb(beetle_step, p_hind_foot, 15.5, 57.5, 11.5, 58.5, 0.95, 0.45, 0).
+fig_part(beetle_step, p_front_thigh, 220, fill). fig_limb(beetle_step, p_front_thigh, 46, 45.5, 53.5, 47.5, 1.9, 1.4, 0.2).
+fig_part(beetle_step, p_front_shin, 222, join). fig_bend(beetle_step, p_front_shin, 53.5, 47.5, 54.9, 51.25, 57.5, 55, 1.3, 1).
+fig_part(beetle_step, p_front_foot, 224, join). fig_limb(beetle_step, p_front_foot, 57.5, 55, 61, 55.5, 0.95, 0.45, 0).

@@ -1,0 +1,122 @@
+% 15_finite_domains.view - the page of 15_finite_domains.lp, as rules: 3-colouring a graph by a
+% dynamic program over its path decomposition. Above, the graph: vertices 1..6 in a row, an
+% edge to the vertex before (arcs below) or the one two before (arcs above) where adj/3 says so.
+% adj/3, facts in the program, is the view's state (a parameter): toggle an edge, and the
+% program solves again. Below, the program's tables, one a stage: stage I's 3 x 3 grid holds the
+% colours (A, B) of vertices I-1 and I that a proper colouring of 1..I allows - w(I, A, B),
+% one stored constraint, probed cell by cell - each with its count from cnt/4. One colouring is
+% read back from the tables, and drawn; click a cell of the last table: a colouring through it.
+% Drawn in PLATO's look (docs/plato.md), one bit a dot: the three colours are three fill patterns
+% on the vertices (0 hatched /, 1 rows, 2 checker), a table's allowed pairs a sparse dither under
+% their counts, the colouring's path through the tables hot. (The theme alone, theme(plato1), not
+% the kit: the page needs no figures, and the kit's board brings negative numbers, which a program
+% with weighted sums takes none of.)
+:- include('15_finite_domains.lp').
+theme(plato1).   % (one bit a dot: three colours, three patterns)
+
+% ================================================================ the state
+:- state adj/3.
+:- state end/2.        % the last stage's pair chosen (A, B): the colours of vertices 5 and 6
+
+add adj(I, E1n, E2) :- clicked(edges, e1(I)), adj(I, E1, E2), E1n is 1 - E1.
+del adj(I, E1, E2) :- clicked(edges, e1(I)), adj(I, E1, E2).
+add adj(I, E1, E2n) :- clicked(edges, e2(I)), adj(I, E1, E2), E2n is 1 - E2.
+del adj(I, E1, E2) :- clicked(edges, e2(I)), adj(I, E1, E2).
+add adj(I, E1, E2) :- clicked(edges, restore), first(I, E1, E2).
+del adj(I, E1, E2) :- clicked(edges, restore), adj(I, E1, E2), \+ first(I, E1, E2).
+del end(_, _) :- clicked(edges, _).
+pointer(tables).
+add end(A, B) :- down(tables, X, Y), last_stage(S), X0 is 4 * (S - 1), X >= X0, X < X0 + 3, Y >= 0, Y < 3,
+    B is max(0, floor(X) - X0), A is max(0, 2 - floor(Y)), allows(S, A, B).   % (inside the last table only:
+    % and never a negative number on the way - a program with weighted sums takes none)
+del end(_, _) :- down(tables, _, _).
+first(1, 0, 0). first(2, 1, 0). first(3, 1, 1). first(4, 1, 1). first(5, 0, 1). first(6, 1, 1).
+
+% ================================================================ the tables, probed
+colour(C) :- between(0, 2, C).
+stage(I) :- adj(I, _, _).
+:- table last_stage(max).
+last_stage(I) :- stage(I).
+allows(I, A, B) :- stage(I), colour(A), colour(B), w(I; A, B).
+ways(I, A0, B0, sum(N)) :- colour(A0), colour(B0), cnt(I; A, B, N), A = A0, B = B0.
+% one colouring, back from the end: at each stage the least colour that fits the tables
+chosen_end(A, B) :- end(A, B).
+chosen_end(A, B) :- \+ end(_, _), last_stage(S), aggregate_all(min(K), (allows(S, X, Y), K is 3 * X + Y), K0),
+    A is K0 // 3, B is K0 mod 3.
+back(S, A, B) :- last_stage(S), chosen_end(A, B).
+fits(I, A, C) :- adj(I, _, 0), colour(A), colour(C).
+fits(I, A, C) :- adj(I, _, 1), colour(A), colour(C), A =\= C.
+back(I0, A, B) :- back(I, B, C), I > 1, I0 is I - 1, aggregate_all(min(X), (allows(I0, X, B), fits(I, X, C)), A).
+paint(I, C) :- back(I, _, C).
+paint(I0, B) :- back(I, B, _), I0 is I - 1, I0 >= 1.
+
+% ================================================================ the graph
+region(graph, 0.3, -1.6, 6.7, 1.6).
+region_order(graph, 0).
+region_scale(graph, 0.75).   % (the tables the larger: their numbers must read)
+node(graph, v(I), I, 0) :- stage(I).
+% (its number above it, clear of the arcs that leave it on both sides)
+text(graph, vn(I), I, -0.6, I) :- stage(I).
+style(vn(I), anchor, middle) :- stage(I).
+style(vn(I), tone, hi) :- stage(I).
+style(vn(I), size, 20) :- stage(I).
+size(v(I), 3) :- stage(I).   % (large: its pattern reads)
+color(v(I), T) :- paint(I, C), hue(C, T).
+hue(0, s2). hue(1, s4). hue(2, s1).   % (in one bit: hatched /, rows, checker)
+hue_name(0, "hatched /"). hue_name(1, "rows"). hue_name(2, "checker").
+curve(graph, near, X0, 0, X1, 0, -0.25) :- adj(I, 1, _), X1 = I, X0 is I - 1.
+curve(graph, far, X0, 0, X1, 0, 0.6) :- adj(I, _, 1), X1 = I, X0 is I - 2.
+style(near, tone, line).  style(far, tone, line).
+clash(I, J) :- adj(I, 1, _), J is I - 1, paint(I, C), paint(J, C).
+clash(I, J) :- adj(I, _, 1), J is I - 2, paint(I, C), paint(J, C).
+
+% ================================================================ the tables: stage I at x 4(I-1), A down, B across
+region(tables, -0.6, -2.1, 23.4, 4).
+region_order(tables, 1).
+cells(tables, ok, X, Y, 0.3) :- allows(I, A, B), X is 4 * (I - 1) + B, Y is 2 - A.   % (sparse: the counts read over it)
+ramp(ok, tint(line)).
+box(tables, grid(I), X0, 0, X1, 3) :- stage(I), X0 is 4 * (I - 1), X1 is X0 + 3.
+style(grid(I), tone, dim) :- stage(I).
+text(tables, n(I, A, B), X, Y, N) :- ways(I, A, B, N), X is 4 * (I - 1) + B + 0.5, Y is 2 - A + 0.5.
+style(n(I, A, B), anchor, middle) :- ways(I, A, B, _).
+style(n(I, A, B), size, 13) :- ways(I, A, B, _).
+% (each count on a plate of the ground: a number on dither is unreadable)
+box(tables, plate(I, A, B), X0, Y0, X1, Y1) :- ways(I, A, B, _), X0 is 4 * (I - 1) + B + 0.2, Y0 is 2 - A + 0.22,
+    X1 is X0 + 0.6, Y1 is Y0 + 0.56.
+style(plate(I, A, B), tone, bg) :- ways(I, A, B, _).
+style(plate(I, A, B), fill, bg) :- ways(I, A, B, _).
+style(plate(I, A, B), fill_alpha, 1) :- ways(I, A, B, _).
+% (each table's name centred under it, short enough to keep clear of its neighbours')
+text(tables, st(I), X, 3.55, T) :- stage(I), X is 4 * (I - 1) + 1.5, atomics_to_string(["w(", I, ",A,B)"], T).
+style(st(I), anchor, middle) :- stage(I).
+style(st(I), tone, hi) :- stage(I).
+style(st(I), size, 13) :- stage(I).
+text(tables, axes, 0, -1.4, "A: vertex I-1, down · B: vertex I, across").
+text(tables, axes2, 0, -0.6, "the number: cnt, the colourings of 1..I").
+style(axes, tone, mid).  style(axes, size, 13).
+style(axes2, tone, mid).  style(axes2, size, 13).
+box(tables, path, X0, Y0, X1, Y1) :- back(I, A, B), X0 is 4 * (I - 1) + B + 0.08, Y0 is 2 - A + 0.08, X1 is X0 + 0.84, Y1 is Y0 + 0.84.
+style(path, tone, hot).  style(path, width, 1.3).
+
+% ================================================================ the panels
+title("Finite domains").
+subtitle("a 3-colouring by a dynamic program over a path decomposition: one table per stage, each one stored constraint.").
+status(T) :- colourings(N), atomics_to_string(["colourings(", N, ") · toggle edges · click a cell of the last table: a colouring through it"], T).
+status("not 3-colourable") :- \+ colourable.
+
+panel(edges, "Edges", 1).
+button(edges, l(I), 1, e1(I), T) :- stage(I), I >= 2, J is I - 1, atomics_to_string([J, " – ", I], T).
+on(edges, e1(I)) :- adj(I, 1, _).
+button(edges, l(I), 2, e2(I), T) :- stage(I), I >= 3, J is I - 2, atomics_to_string([J, " – ", I], T).
+on(edges, e2(I)) :- adj(I, _, 1).
+button(edges, z, 1, restore, "The program's edges").
+span(edges, y, 1, note, "w(I, B, C) :- w(I0, A, B), adj(I, E1, E2), I0 is I - 1, C + 3 * (1 - E1) #\\= B, C + 3 * (1 - E2) #\\= A.").
+
+panel(colouring, "Colouring", 2).
+span(colouring, 1, 1, strong, T) :- findall(I-C, paint(I, C), L0), msort(L0, L1), pairs_values(L1, L),
+    atomic_list_concat(L, ", ", J), atomics_to_string(["colours of 1..6: ", J], T).
+span(colouring, 2, 1, hi, "proper: no edge joins two vertices of one colour") :- paint(_, _), \+ clash(_, _).
+span(colouring, 2, 1, hot, "an edge joins two of one colour") :- clash(_, _).
+span(colouring, 1.5, 1, note, T) :- findall(T0, (colour(C), hue_name(C, P), atomics_to_string([C, " ", P], T0)), L),
+    atomic_list_concat(L, ", ", J), atomics_to_string(["the colours: ", J], T).
+span(colouring, 3, 1, plain, T) :- colourings(N), atomics_to_string(["colourings(", N, "): cnt summed over the last table"], T).

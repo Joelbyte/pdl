@@ -1,0 +1,19 @@
+lp_bell_what bell_rain, bell_in_shrine
+lp_bell_bare lydia_hunts_bell, bell_looks
+lp_name_bare name_from_ship, lydia_kept_name
+lp_home_like oshiren_looks
+lp_home_bare oshiren_seasons
+lp_sea_what_like sea_honest
+lp_sea_bare year_at_sea, name_from_ship
+lp_lord_who ensai_who, lydia_served_ensai
+lp_lord_bare ensai_who
+lp_hoyu_bare hoyu_who, hoyu_old
+lp_sword_what lydia_swords
+lp_sword_bare lydia_swords
+lp_stance_what still_water_what
+lp_stance_bare still_water_what, still_water_saying
+lp_warden_what warden_take_back, warden_never_sleeps
+lp_ember_what ember_guest, ember_never_cools
+lp_hathe_who hathe_greedy, hathe_set_miners_dig, hathe_bought_bell
+lp_corwin_who lydia_promise, corwin_went_fifth
+lp_family_what lydia_mother_what

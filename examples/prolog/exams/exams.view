@@ -1,0 +1,182 @@
+% exams.view - the page of exams.lp (and of exams.pl, which runs it from SWI-Prolog): the
+% conflict graph exams.lp derives from the enrolments, and a timetable coloured by slot.
+% exams.pl gives exams.lp who takes what and the prerequisites, then lets CLP(FD) find the
+% fewest slots; here the view gives it the same facts (takes/2 and prereq/2: its inputs, the
+% view's state) and places the exams by a rule of thumb instead: in prerequisite order, each
+% in the first slot that clashes with no exam placed before and comes after its
+% prerequisites (first fit, stage-indexed: an exam a round). Change who takes what, or move an
+% exam to another slot yourself: a clash is drawn bright and thick.
+% Drawn in PLATO's look (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: a slot is a
+% number, not a hue - each exam in the conflict graph carries its slot's number, so two that clash
+% show the same one - the timetable a row a slot; what is broken drawn hot and thick, marked "!".
+:- use_view(plato).
+:- include('exams.lp').
+
+% ================================================================ the state
+% exams.pl's instance: who takes what, the prerequisites
+takes(ann, algebra). takes(ann, analysis). takes(ann, physics).
+takes(bob, algebra). takes(bob, programming).
+takes(cid, analysis). takes(cid, programming). takes(cid, databases).
+takes(dan, physics). takes(dan, databases).
+takes(eve, algebra). takes(eve, databases).
+prereq(algebra, analysis). prereq(analysis, physics). prereq(programming, databases).
+:- state takes/2, prereq/2.                % (exams.lp's inputs: the view gives them)
+student(S) :- takes(S, _).                 % (the students shown: those enrolled, and those added)
+student(S) :- added(S).
+:- state added/1.                           % added(S): a student added by name
+:- state known/1.                           % known(C): a course added by name
+:- state sel/1.                             % the exam touched
+:- state moved/2.                           % moved(C, S): an exam put in slot S by hand
+
+add takes(S, C) :- clicked(enrol, t(S, C)), \+ takes(S, C).
+del takes(S, C) :- clicked(enrol, t(S, C)), takes(S, C).
+add added(S) :- typed(enrol, student, T), atom_string(S, T), S \== ''.
+add known(C) :- typed(enrol, course, T), atom_string(C, T), C \== ''.
+add sel(C) :- clicked(node, g(C)).
+add sel(C) :- clicked(node, t(C)).
+del sel(_) :- clicked(node, _).
+add moved(C, S) :- sel(C), clicked(slots, S), integer(S).
+add moved(C, S) :- sel(C), pressed(K), digit(K, S).
+del moved(C, _) :- sel(C), clicked(slots, S), integer(S), moved(C, _).
+del moved(C, _) :- sel(C), pressed(K), digit(K, _), moved(C, _).
+del moved(C, S) :- moved(C, S), clicked(slots, auto).
+del moved(C, S) :- moved(C, S), pressed(a).
+digit('1', 1). digit('2', 2). digit('3', 3). digit('4', 4). digit('5', 5). digit('6', 6). digit('7', 7). digit('8', 8). digit('9', 9).
+key(K) :- digit(K, _).
+key(a).
+
+% ================================================================ the timetable, first fit
+% the exams in prerequisite order: by level (the longest chain of prerequisites below), then
+% by name; exam I+1 goes in the first slot free of clashes with exams 1..I, after its
+% prerequisites (exams.lp's after/2)
+:- table level(_, max), courses(sum).
+level(C, 0) :- course(C).
+level(C, L) :- prereq(A, C), level(A, L0), L is L0 + 1, L < 50.
+courses(1) :- course(_).
+before(D, C) :- course(C), course(D), level(C, LC), level(D, LD), LD < LC.
+before(D, C) :- course(C), course(D), level(C, L), level(D, L), D @< C.
+ord(C, I) :- course(C), aggregate_all(count, before(_, C), K), I is K + 1.
+slot_no(S) :- courses(N), between(1, N, S).
+has(0, none, 0) :- courses(_).
+clash(T, C, S) :- has(T, D, S), conflict(C, D).
+early(T, C, S) :- has(T, A, SA), after(C, A), slot_no(S), S =< SA.
+cand(T, C, S) :- has(T, none, 0), T1 is T + 1, ord(C, T1), slot_no(S), \+ clash(T, C, S), \+ early(T, C, S).
+:- table first_fit(_, _, min).
+first_fit(T, C, S) :- cand(T, C, S).
+has(T1, C, S) :- first_fit(T, C, S), T1 is T + 1.
+has(T1, C, S) :- has(T, C, S), courses(N), T < N, T1 is T + 1.
+greedy(C, S) :- courses(N), has(N, C, S), C \== none.
+% the slots shown: the hand's, else first fit's
+slot(C, S) :- moved(C, S), course(C).
+slot(C, S) :- greedy(C, S), \+ moved(C, _).
+:- table slots(max).
+slots(S) :- slot(_, S).
+clashing(A, B) :- conflict(A, B), slot(A, S), slot(B, S).
+too_early(A, B) :- prereq(A, B), slot(A, SA), slot(B, SB), SB =< SA.
+too_early(A, B) :- after(B, A), slot(A, SA), slot(B, SB), SB =< SA.
+wrong(C) :- clashing(C, _).
+wrong(C) :- too_early(_, C).
+broken(c(A, B)) :- clashing(A, B), A @< B.
+broken(e(A, B)) :- too_early(A, B).
+conflicts(N) :- aggregate_all(count, (conflict(A, B), A @< B), N).
+clashes(N) :- aggregate_all(count, broken(_), N).
+same_slot(C, D) :- slot(C, S), slot(D, S).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: slots as numbers, the rest lines and characters)
+title("Exam timetable").
+subtitle("exams.lp derives who must not sit together (a student takes both) and what comes after what; each exam then takes the first slot that fits.").
+status(T) :- courses(N), conflicts(K), slots(S), clashes(0), \+ moved(_, _),
+    atomics_to_string([N, " exams · ", K, " conflicts · ", S, " slots, first fit · touch an exam, then 1-9: its slot"], T).
+status(T) :- courses(N), conflicts(K), slots(S), clashes(0), moved(_, _),
+    atomics_to_string([N, " exams · ", K, " conflicts · ", S, " slots, by hand: no clash · a: first fit again"], T).
+status(T) :- courses(N), conflicts(K), slots(S), clashes(B), B > 0,
+    atomics_to_string([N, " exams · ", K, " conflicts · ", S, " slots · ", B, " broken: drawn bright · a: first fit again"], T).
+
+% the conflict graph: the exams on a circle, each with its slot's number
+region(graph, -1.35, 1.35, 1.35, -1.35).  region_order(graph, 0).
+node(graph, g(C), X, Y) :- ord(C, I), courses(N), A is 2 * pi * (I - 1) / N + pi / 2, X is cos(A), Y is sin(A).
+label(g(C), C) :- course(C).
+% (a pair that conflicts and is ordered: the arrow alone, solid - two edges between them lay one on the other)
+edge(g(A), g(B)) :- conflict(A, B), A @< B, \+ prereq(A, B), \+ prereq(B, A).
+edge(g(A), g(B)) :- prereq(A, B), course(A), course(B).
+edge_style(g(A), g(B), arrow) :- prereq(A, B), course(A), course(B).
+edge_style(g(A), g(B), lit) :- sel(C), edge(g(A), g(B)), C == A.
+edge_style(g(A), g(B), lit) :- sel(C), edge(g(A), g(B)), C == B.
+style(e(g(A), g(B)), tone, hot) :- clashing(A, B), A @< B.
+style(e(g(A), g(B)), width, 2.4) :- clashing(A, B), A @< B.
+style(e(g(A), g(B)), tone, hot) :- prereq(A, B), course(A), course(B), clashing(B, A), B @< A.
+style(e(g(A), g(B)), width, 2.4) :- prereq(A, B), course(A), course(B), clashing(B, A), B @< A.
+style(e(g(A), g(B)), tone, hot) :- too_early(A, B), course(A), course(B).
+style(e(g(A), g(B)), width, 2.4) :- too_early(A, B), course(A), course(B).
+style(e(g(A), g(B)), dash, [4, 3]) :- prereq(A, B), course(A), course(B), \+ conflict(A, B).
+% the timetable: a row a slot, the exams in it side by side (each with room for its name)
+region(table, -1.3, 0.3, X1, Y1) :- slots(S), Y1 is S + 0.7, aggregate_all(max(K), row(_, K), M), X1 is 3.4 * max(2, M) - 0.6.
+region_order(table, 1).
+row(C, K) :- slot(C, _), aggregate_all(count, (same_slot(C, D), D @< C), K0), K is K0 + 1.
+node(table, t(C), X, S) :- slot(C, S), row(C, K), X is 3.4 * (K - 1).
+label(t(C), C) :- course(C).
+box(table, col(S), -0.45, Y0, X1, Y1) :- slots(M), between(1, M, S), Y0 is S - 0.38, Y1 is S + 0.38,
+    aggregate_all(max(K), row(_, K), R), X1 is 3.4 * max(2, R) - 0.8.
+style(col(S), tone, faint) :- slot_no(S).
+style(col(S), round, 0.08) :- slot_no(S).
+text(table, head(S), -0.7, S, T) :- slots(M), between(1, M, S), atomics_to_string(["slot ", S], T).
+style(head(S), anchor, end) :- slot_no(S).
+style(head(S), tone, hi) :- slot_no(S).
+style(head(S), size, 17) :- slot_no(S).
+% the looks: in the graph a ring with the slot's number in it, in the timetable a lit disc; the exam
+% touched; what is broken (in the timetable a "!" in the disc, in the graph its reason under the name)
+look(g(C), C) :- course(C).
+look(t(C), C) :- course(C).
+mark(g(C), T) :- slot(C, S), atom_number(T, S).
+fill(t(C)) :- course(C), \+ wrong(C).
+mark(t(C), "!") :- wrong(C).
+sublabel(g(C), "! clashes") :- clashing(C, _).
+sublabel(g(C), "! too early") :- too_early(_, C), \+ clashing(C, _).
+size(N, 1.3) :- look(N, _), N = t(_).
+size(g(C), 1.8) :- course(C).
+cursor(N) :- look(N, C), sel(C).
+halo(N) :- look(N, C), sel(D), conflict(C, D).
+dim(N) :- look(N, C), sel(D), C \== D, \+ conflict(C, D), \+ after(C, D), \+ after(D, C).
+flash(N) :- look(N, C), moved(C, _).
+tween(600).
+
+% ================================================================ the panels
+panel(slots, "", 1).  bar(slots).
+span(slots, 1, 0, key, "move to slot") :- sel(_).
+span(slots, 1, 0, note, "touch an exam to move it") :- \+ sel(_).
+button(slots, 1, S, S, S) :- sel(_), slots(M), M1 is M + 1, between(1, M1, S).
+button_note(slots, S, K) :- sel(_), digit(K, S).
+on(slots, S) :- sel(C), slot(C, S).
+button(slots, 1, 99, auto, "First fit").  button_note(slots, auto, "a").
+off(slots, auto) :- \+ moved(_, _).
+% the exam touched
+panel(exam, "Exam", 2).
+span(exam, 0, 1, note, "touch an exam: its conflicts and prerequisites") :- \+ sel(_).
+span(exam, 1, 1, big, C) :- sel(C).
+span(exam, 2, 1, key, "slot") :- sel(_).
+span(exam, 2, 2, strong, S) :- sel(C), slot(C, S).
+span(exam, 2, 3, note, "(by hand)") :- sel(C), moved(C, _).
+span(exam, 2, 3, note, "(first fit)") :- sel(C), \+ moved(C, _).
+span(exam, 3, 1, key, "not with") :- sel(_).
+span(exam, 3, 2, plain, L) :- sel(C), aggregate_all(set(D), conflict(C, D), L).
+span(exam, 4, 1, key, "after") :- sel(_).
+span(exam, 4, 2, plain, L) :- sel(C), aggregate_all(set(A), after(C, A), L), L \== [].
+span(exam, 4, 2, plain, "-") :- sel(C), \+ after(C, _).
+span(exam, 5, 1, key, "taken by") :- sel(_).
+span(exam, 5, 2, plain, L) :- sel(C), aggregate_all(set(S), takes(S, C), L).
+span(exam, 6, 1, hot, T) :- sel(C), clashing(C, D), atomics_to_string(["clashes with ", D, ": a student takes both"], T).
+span(exam, 7, 1, hot, T) :- sel(C), too_early(A, C), atomics_to_string(["not after ", A], T).
+% who takes what: a cell a student and course, touch to change
+panel(enrol, "Who takes what", 3).
+course_shown(C) :- course(C).
+course_shown(C) :- known(C).
+course_shown(C) :- prereq(C, _).
+course_shown(C) :- prereq(_, C).
+span(enrol, s(S), 0, key, S) :- student(S).
+cell(enrol, s(S), C, t(S, C), C, X) :- student(S), course_shown(C), takes(S, C), X = "✓".
+cell(enrol, s(S), C, t(S, C), C, X) :- student(S), course_shown(C), \+ takes(S, C), X = "·".
+on(enrol, t(S, C)) :- takes(S, C).
+span(enrol, z(1), 1, note, "a cell: enrol or not; exams.lp's conflicts follow") :- student(_).
+field(enrol, z(2), 1, student, "a new student").
+field(enrol, z(2), 2, course, "a new course").

@@ -1,0 +1,554 @@
+{"text": "Thou hast a kind heart, merchant.", "intent": "praise", "persona": "role-player"}
+{"text": "what kind of creatures should I watch out for?", "intent": "ask_about", "persona": "cautious"}
+{"text": "why on earth is it that much", "intent": "ask_why", "persona": "rude"}
+{"text": "Let the coin weigh lighter, keeper, and I'll sing your name.", "intent": "haggle", "persona": "poet"}
+{"text": "What would a potion set me back?", "intent": "ask_price", "persona": "polite"}
+{"text": "It's chhilly tonight.", "intent": "small_talk", "persona": "polite"}
+{"text": "Are you well, keeper of quiet things?", "intent": "ask_how", "persona": "poet"}
+{"text": "you seem trustworthy", "intent": "praise", "persona": "cautious"}
+{"text": "y expensive", "intent": "ask_why", "persona": "speedrunner"}
+{"text": "The rain outside sings a soft song tonight.", "intent": "small_talk", "persona": "poet"}
+{"text": "where do you live? here?", "intent": "ask_self", "persona": "kid"}
+{"text": "What fine steel hangeth upon thy walls?", "intent": "ask_wares", "persona": "role-player"}
+{"text": "Tell me of thy yoth, merchant.", "intent": "ask_self", "persona": "role-player"}
+{"text": "my condolences", "intent": "sympathy"}
+{"text": "what is price for sword?", "intent": "ask_price", "persona": "non-native"}
+{"text": "Greetings, merchant. I hope I'm not interrupting.", "intent": "greet", "persona": "polite"}
+{"text": "I'll be back once I've seen the ember. Farewell.", "intent": "bye", "persona": "lore-seeker"}
+{"text": "9 gold final", "intent": "haggle", "persona": "speedrunner"}
+{"text": "Hody!", "intent": "greet", "persona": "polite"}
+{"text": "you must miss him a lot", "intent": "sympathy"}
+{"text": "i feel like crying", "intent": "feeling"}
+{"text": "why is so expensive?", "intent": "ask_why", "persona": "non-native"}
+{"text": "Are there secret passages on the lower floors?", "intent": "ask_about", "persona": "lore-seeker"}
+{"text": "wait who are you", "intent": "ask_name", "persona": "confused"}
+{"text": "uh, goodbye I think", "intent": "bye", "persona": "confused"}
+{"text": "potion is how much money?", "intent": "ask_price", "persona": "non-native"}
+{"text": "How should I address you?", "intent": "ask_name", "persona": "polite"}
+{"text": "why price high", "intent": "ask_why", "persona": "speedrunner"}
+{"text": "i want a sword like a real knight", "intent": "buy", "persona": "kid"}
+{"text": "you look like a moldy potato", "intent": "insult", "persona": "rude"}
+{"text": "What's the price tag on that pointy thing?", "intent": "ask_price", "persona": "comedian"}
+{"text": "I'm heading into the dungeon now. Goodbye!", "intent": "bye", "persona": "polite"}
+{"text": "do you have tiktok", "intent": "offworld"}
+{"text": "i'm a knight from the south", "intent": "tell_self"}
+{"text": "that was so fun", "intent": "feeling"}
+{"text": "Hello! Am I the first customer this century?", "intent": "greet", "persona": "comedian"}
+{"text": "i am called aldric", "intent": "tell_self", "name": "Aldric"}
+{"text": "who even are you, like, really", "intent": "ask_self", "persona": "rude"}
+{"text": "I'm taikng the sword, ring it up", "intent": "buy", "persona": "rude"}
+{"text": "pass, unless you lower it", "intent": "decline", "persona": "haggler"}
+{"text": "what is your name, mister?", "intent": "ask_name", "persona": "non-native"}
+{"text": "i'll report back", "intent": "promise"}
+{"text": "What brought you here?", "intent": "ask_self", "persona": "polite"}
+{"text": "The moon is a coin someone forgot to spend.", "intent": "small_talk", "persona": "poet"}
+{"text": "stairs where", "intent": "ask_about", "persona": "speedrunner"}
+{"text": "you're a swindler", "intent": "insult", "persona": "haggler"}
+{"text": "i lkie the candles", "intent": "small_talk", "persona": "kid"}
+{"text": "how many coins for the sword?", "intent": "ask_price", "persona": "kid"}
+{"text": "i'm the youngest of five", "intent": "tell_self"}
+{"text": "cheerio", "intent": "bye", "persona": "polite"}
+{"text": "Doth thy trade prosper, good sir?", "intent": "ask_how", "persona": "role-player"}
+{"text": "How much are the swords?", "intent": "ask_price", "persona": "polite"}
+{"text": "Maybe another time.", "intent": "decline", "persona": "polite"}
+{"text": "okay, 20 gold, i accept", "intent": "accept", "persona": "non-native"}
+{"text": "h-hello. you're not a monster, right?", "intent": "greet", "persona": "cautious"}
+{"text": "I love the smell of old wood.", "intent": "small_talk", "persona": "polite"}
+{"text": "what's your price on the healing potion?", "intent": "ask_price", "persona": "haggler"}
+{"text": "i found a key", "intent": "boast"}
+{"text": "Thanks, really appreciate that.", "intent": "thanks", "persona": "polite"}
+{"text": "nice shop 10/10", "intent": "praise", "persona": "speedrunner"}
+{"text": "Your potions taste like swamp water.", "intent": "insult", "persona": "rude"}
+{"text": "what's the ember? is it a thing or a person?", "intent": "ask_about", "persona": "confused"}
+{"text": "i feel sick", "intent": "feeling"}
+{"text": "Where did you come from?", "intent": "ask_self", "persona": "polite"}
+{"text": "how's it going, grumpy", "intent": "ask_how", "persona": "rude"}
+{"text": "what things you are selling?", "intent": "ask_wares", "persona": "non-native"}
+{"text": "i fought five kobolds at once and won", "intent": "boast"}
+{"text": "Is it better to buy a sword or potions first?", "intent": "ask_help", "persona": "polite"}
+{"text": "i'm sorry that happened to you", "intent": "sympathy"}
+{"text": "hi quick", "intent": "greet", "persona": "speedrunner"}
+{"text": "Your so-called lore is nonsense.", "intent": "insult", "persona": "lore-seeker"}
+{"text": "Who do I have the pleasure of speaking with?", "intent": "ask_name", "persona": "polite"}
+{"text": "i scared off a whole pack of kobolds", "intent": "boast"}
+{"text": "You are a lantern in the dark, keeper.", "intent": "praise", "persona": "poet"}
+{"text": "you are stupid", "intent": "insult", "persona": "non-native"}
+{"text": "see you, and remember I'm your best customer", "intent": "bye", "persona": "haggler"}
+{"text": "what monster is in the dungeon?", "intent": "ask_about", "persona": "non-native"}
+{"text": "i swear i'll find him", "intent": "promise"}
+{"text": "where am I supposed to go?", "intent": "ask_help", "persona": "confused"}
+{"text": "Fair and honest art thou, good sir.", "intent": "praise", "persona": "role-player"}
+{"text": "Anything I should know about the warden?", "intent": "ask_about", "persona": "polite"}
+{"text": "let's say thirteen gold for the blade.", "intent": "haggle", "persona": "haggler"}
+{"text": "What fate set thee behind this counter?", "intent": "ask_self", "persona": "role-player"}
+{"text": "potion x3", "intent": "buy", "persona": "speedrunner"}
+{"text": "fine, fifteen gold, deal", "intent": "accept", "persona": "haggler"}
+{"text": "i'm nine", "intent": "tell_self"}
+{"text": "make it six and we shake on it", "intent": "haggle", "persona": "haggler"}
+{"text": "I think not, merchant.", "intent": "decline", "persona": "role-player"}
+{"text": "thank you, thatt's reassuring", "intent": "thanks", "persona": "cautious"}
+{"text": "The night is soft, like velvet on the hills.", "intent": "small_talk", "persona": "poet"}
+{"text": "alexa play music", "intent": "offworld"}
+{"text": "you're kind of rude, aren't you?", "intent": "insult", "persona": "confused"}
+{"text": "Can we talk about that price?", "intent": "haggle", "persona": "haggler"}
+{"text": "the spiders freak me out", "intent": "feeling"}
+{"text": "Let us leave it unspoken. No.", "intent": "decline", "persona": "poet"}
+{"text": "Your voice is warm as summer bread.", "intent": "praise", "persona": "poet"}
+{"text": "What's for sale? Besides my dignity, I already lost that.", "intent": "ask_wares", "persona": "comedian"}
+{"text": "how do i beat the monsters", "intent": "ask_help", "persona": "kid"}
+{"text": "Thy blades are the envy of every knight.", "intent": "praise", "persona": "role-player"}
+{"text": "How fares your heart, keeper, in this cold stone hall?", "intent": "ask_how", "persona": "poet"}
+{"text": "did you fight a dragon once?", "intent": "ask_self", "persona": "kid"}
+{"text": "I'd like to buy some potions.", "intent": "buy", "persona": "polite"}
+{"text": "wat is ur name", "intent": "ask_name", "persona": "kid"}
+{"text": "not happening", "intent": "decline", "persona": "rude"}
+{"text": "oh, thanks? I think?", "intent": "thanks", "persona": "confused"}
+{"text": "have you ever been hurt by something frm the dungeon?", "intent": "ask_self", "persona": "cautious"}
+{"text": "ma name is ruby", "intent": "tell_self", "name": "Ruby"}
+{"text": "What kind of items do you carry?", "intent": "ask_wares", "persona": "polite"}
+{"text": "It's quite cozy in here.", "intent": "small_talk", "persona": "polite"}
+{"text": "fine. thanks.", "intent": "thanks", "persona": "rude"}
+{"text": "do you have a pet", "intent": "ask_self", "persona": "kid"}
+{"text": "How should I prepare?", "intent": "ask_help", "persona": "polite"}
+{"text": "You'e the best shopkeeper around.", "intent": "praise", "persona": "polite"}
+{"text": "ur bad", "intent": "insult", "persona": "speedrunner"}
+{"text": "you're a bad shopkeeper, right?", "intent": "insult", "persona": "confused"}
+{"text": "ez, i beat level one", "intent": "boast"}
+{"text": "i have so much gold now", "intent": "boast"}
+{"text": "you should've seen me, i was amazing", "intent": "boast"}
+{"text": "how much for this junk potion", "intent": "ask_price", "persona": "rude"}
+{"text": "Why must every treasure have so steep a price?", "intent": "ask_why", "persona": "poet"}
+{"text": "Can you do it for 15?", "intent": "haggle", "persona": "haggler"}
+{"text": "Tell me about the ember.", "intent": "ask_about", "persona": "lore-seeker"}
+{"text": "tell me your name", "intent": "ask_name", "persona": "polite"}
+{"text": "do you havve candy?", "intent": "ask_wares", "persona": "kid"}
+{"text": "i'm nervous about the warden", "intent": "feeling"}
+{"text": "Okay, goodbye then.", "intent": "bye", "persona": "polite"}
+{"text": "You'd lose a staring contest to a rock.", "intent": "insult", "persona": "comedian"}
+{"text": "wait, do you live here?", "intent": "ask_self", "persona": "confused"}
+{"text": "i'm shook", "intent": "feeling"}
+{"text": "i hope he's alive", "intent": "sympathy"}
+{"text": "that's terrible", "intent": "sympathy"}
+{"text": "my name is aurelia", "intent": "tell_self", "name": "Aurelia"}
+{"text": "i fel sad", "intent": "feeling"}
+{"text": "Are you married?", "intent": "ask_self", "persona": "polite"}
+{"text": "what am I supposed to do here?", "intent": "ask_help", "persona": "confused"}
+{"text": "i will not fail you", "intent": "promise"}
+{"text": "please tell me the rumours", "intent": "ask_about", "persona": "non-native"}
+{"text": "buy 2 potion", "intent": "buy", "persona": "speedrunner"}
+{"text": "How much for two potions?", "intent": "ask_price", "persona": "polite"}
+{"text": "Do you have anything for a cut? I'll buy it.", "intent": "buy", "persona": "polite"}
+{"text": "you're the reason people die down there", "intent": "insult", "persona": "rude"}
+{"text": "why so much? I've seen it cheapr", "intent": "ask_why", "persona": "haggler"}
+{"text": "what should I do if I meet the warden?", "intent": "ask_help", "persona": "cautious"}
+{"text": "i'm yuki", "intent": "tell_self", "name": "Yuki"}
+{"text": "um, hello? is this place open?", "intent": "greet", "persona": "cautious"}
+{"text": "i'll keep your secret", "intent": "promise"}
+{"text": "you gonna help or not", "intent": "ask_help", "persona": "rude"}
+{"text": "too much money for me, please less", "intent": "haggle", "persona": "non-native"}
+{"text": "fine, 4 gold, deal", "intent": "accept", "persona": "haggler"}
+{"text": "cya", "intent": "bye", "persona": "speedrunner"}
+{"text": "do you have a cool shield", "intent": "ask_wares", "persona": "kid"}
+{"text": "Could you give me some advice?", "intent": "ask_help", "persona": "polite"}
+{"text": "for me this place is frightening", "intent": "feeling"}
+{"text": "ok deal!!", "intent": "accept", "persona": "kid"}
+{"text": "I am Aldric of the north. And thou?", "intent": "ask_name", "persona": "role-player"}
+{"text": "are there ghosts down there?", "intent": "ask_about", "persona": "kid"}
+{"text": "got anything worth buying?", "intent": "ask_wares", "persona": "rude"}
+{"text": "thanks", "intent": "thanks", "persona": "speedrunner"}
+{"text": "You are the kindest stone in this cold wall.", "intent": "praise", "persona": "poet"}
+{"text": "why is it so many coins? can I give fewer?", "intent": "haggle", "persona": "confused"}
+{"text": "cheaper?", "intent": "haggle", "persona": "speedrunner"}
+{"text": "How are you keeping?", "intent": "ask_how", "persona": "polite"}
+{"text": "why is it priced like that? it's just a potion", "intent": "ask_why", "persona": "haggler"}
+{"text": "bye bye shop man", "intent": "bye", "persona": "kid"}
+{"text": "What do you have in the way of potions?", "intent": "ask_wares", "persona": "polite"}
+{"text": "No thanks. I'd rather hear more about the ember.", "intent": "decline", "persona": "lore-seeker"}
+{"text": "buy", "intent": "buy", "persona": "speedrunner"}
+{"text": "are you made by openai", "intent": "offworld"}
+{"text": "Okay, let's do it.", "intent": "accept", "persona": "polite"}
+{"text": "The torchlight dances on your shelves like little dreams.", "intent": "small_talk", "persona": "poet"}
+{"text": "life's been cruel to you", "intent": "sympathy"}
+{"text": "backstory pls", "intent": "ask_self", "persona": "speedrunner"}
+{"text": "Lower your price as the sun lowers into the sea.", "intent": "haggle", "persona": "poet"}
+{"text": "thanks bye", "intent": "thanks", "persona": "speedrunner"}
+{"text": "What dost thou ask for the sword?", "intent": "ask_price", "persona": "role-player"}
+{"text": "what are the stairs? where are they?", "intent": "ask_about", "persona": "confused"}
+{"text": "are you having a good day?", "intent": "ask_how", "persona": "kid"}
+{"text": "um, hi there. just me.", "intent": "greet", "persona": "cautious"}
+{"text": "The old stones by the road are covered in moss.", "intent": "small_talk", "persona": "lore-seeker"}
+{"text": "I'll leave it, thanks.", "intent": "decline", "persona": "polite"}
+{"text": "I'm gratefl, thank you.", "intent": "thanks", "persona": "polite"}
+{"text": "Bye for now.", "intent": "bye", "persona": "polite"}
+{"text": "Thanks! I'll write you a glowing review on a cave wall.", "intent": "thanks", "persona": "comedian"}
+{"text": "got a name or what", "intent": "ask_name", "persona": "rude"}
+{"text": "I'll buy a potion. Make it a large.", "intent": "buy", "persona": "comedian"}
+{"text": "You have a wonderful shop.", "intent": "praise", "persona": "polite"}
+{"text": "i lost my grandpa too, i know how it feels", "intent": "sympathy"}
+{"text": "nice day, isn't it? perfect for a discount", "intent": "small_talk", "persona": "haggler"}
+{"text": "What did you do before you opened this shop?", "intent": "ask_self", "persona": "polite"}
+{"text": "You run a fantastic shop.", "intent": "praise", "persona": "polite"}
+{"text": "i'm ada", "intent": "tell_self", "name": "Ada"}
+{"text": "I need to heal up.", "intent": "buy", "persona": "polite"}
+{"text": "how goes the shop today?", "intent": "ask_how", "persona": "non-native"}
+{"text": "i found a chest of gold", "intent": "boast"}
+{"text": "What's in the shop?", "intent": "ask_wares", "persona": "polite"}
+{"text": "Why is the blade worth more than the potion?", "intent": "ask_why", "persona": "lore-seeker"}
+{"text": "The torches burn brigght this eve.", "intent": "small_talk", "persona": "role-player"}
+{"text": "No, but I appreciate the enthusiasm.", "intent": "decline", "persona": "comedian"}
+{"text": "i'm gonna beat the warden", "intent": "boast"}
+{"text": "Thnak you, I owe you one.", "intent": "thanks", "persona": "polite"}
+{"text": "Thy hands bear a warrior's calluses. Whence came they?", "intent": "ask_self", "persona": "role-player"}
+{"text": "what about the blade?", "intent": "ask_price", "persona": "polite"}
+{"text": "What about the sword?", "intent": "ask_price", "persona": "polite"}
+{"text": "how long u been here", "intent": "ask_self", "persona": "speedrunner"}
+{"text": "nice weather", "intent": "small_talk", "persona": "speedrunner"}
+{"text": "price. now.", "intent": "ask_price", "persona": "rude"}
+{"text": "Thank you for the potion.", "intent": "thanks", "persona": "polite"}
+{"text": "What do you sell?", "intent": "ask_wares", "persona": "polite"}
+{"text": "Deal! My wallet weeps, but deal.", "intent": "accept", "persona": "comedian"}
+{"text": "sup", "intent": "greet", "persona": "speedrunner"}
+{"text": "this game is buggy", "intent": "offworld"}
+{"text": "tell me your name already", "intent": "ask_name", "persona": "rude"}
+{"text": "I want the sword.", "intent": "buy", "persona": "polite"}
+{"text": "Fare thee well, and keep thy candle lit.", "intent": "bye", "persona": "role-player"}
+{"text": "thank you shop man!", "intent": "thanks", "persona": "kid"}
+{"text": "thanks, friend, you're a fair one", "intent": "thanks", "persona": "haggler"}
+{"text": "hello my friend, good to meet", "intent": "greet", "persona": "non-native"}
+{"text": "buisness good?", "intent": "ask_how", "persona": "speedrunner"}
+{"text": "nervous lol", "intent": "feeling"}
+{"text": "Where do the stairs lead?", "intent": "ask_about", "persona": "lore-seeker"}
+{"text": "i like you a lot", "intent": "praise", "persona": "kid"}
+{"text": "no way I'm paying that, drop it", "intent": "haggle", "persona": "rude"}
+{"text": "if i find anything of his i'll bring it back", "intent": "promise"}
+{"text": "Why so much? Is there a tiny wizard inside the bottle?", "intent": "ask_why", "persona": "comedian"}
+{"text": "i opened a locked chest", "intent": "boast"}
+{"text": "how much is the red potion?", "intent": "ask_price", "persona": "kid"}
+{"text": "How much is the sword?", "intent": "ask_price", "persona": "polite"}
+{"text": "No, I'm only hree for the stories.", "intent": "decline", "persona": "lore-seeker"}
+{"text": "i'll keep you company sometimes", "intent": "promise"}
+{"text": "I need something to heal my wounds.", "intent": "buy", "persona": "polite"}
+{"text": "why is that one more expensive than the other?", "intent": "ask_why", "persona": "cautious"}
+{"text": "k thx", "intent": "thanks", "persona": "rude"}
+{"text": "how's business, slow as always?", "intent": "ask_how", "persona": "rude"}
+{"text": "Greetings. I've heard much about this shop.", "intent": "greet", "persona": "lore-seeker"}
+{"text": "Nine gold. That's generous and you know it.", "intent": "haggle", "persona": "haggler"}
+{"text": "what is the lower floors?", "intent": "ask_about", "persona": "confused"}
+{"text": "I'd comment on the weather, but there's no sky in here.", "intent": "small_talk", "persona": "comedian"}
+{"text": "i'll get the ember", "intent": "boast"}
+{"text": "you name please?", "intent": "ask_name", "persona": "non-native"}
+{"text": "what's your name mister?", "intent": "ask_name", "persona": "kid"}
+{"text": "Adieu, kind keeper.", "intent": "bye", "persona": "role-player"}
+{"text": "the price, please, of blade?", "intent": "ask_price", "persona": "non-native"}
+{"text": "i won't die, promise", "intent": "promise"}
+{"text": "can you tell me what to do if I get hurt?", "intent": "ask_help", "persona": "cautious"}
+{"text": "i will come back, promise", "intent": "promise"}
+{"text": "The wind is strong today.", "intent": "small_talk", "persona": "polite"}
+{"text": "Do you know any legends about this place?", "intent": "ask_about", "persona": "polite"}
+{"text": "Name, rank and favorite potion, please.", "intent": "ask_name", "persona": "comedian"}
+{"text": "Hail and farewell!", "intent": "bye", "persona": "role-player"}
+{"text": "i feel alone down here", "intent": "feeling"}
+{"text": "i'll bring back his sword if i find it", "intent": "promise"}
+{"text": "Is that your best price?", "intent": "haggle", "persona": "polite"}
+{"text": "i beet a skeleton", "intent": "boast"}
+{"text": "wow, you're nice. is that allowed?", "intent": "praise", "persona": "confused"}
+{"text": "i found a gem", "intent": "boast"}
+{"text": "i beat my record", "intent": "boast"}
+{"text": "I'm curious, why so expensive?", "intent": "ask_why", "persona": "polite"}
+{"text": "got any cool swords", "intent": "ask_wares", "persona": "kid"}
+{"text": "I offer thee my heartfelt thanks.", "intent": "thanks", "persona": "role-player"}
+{"text": "i feel kind of lost", "intent": "feeling"}
+{"text": "finer blade price", "intent": "ask_price", "persona": "speedrunner"}
+{"text": "how do i find the treasure?", "intent": "ask_help", "persona": "kid"}
+{"text": "how do I... ok, bye", "intent": "bye", "persona": "confused"}
+{"text": "Twelve gold, and my eternal goodwill.", "intent": "haggle", "persona": "role-player"}
+{"text": "hey hi", "intent": "greet", "persona": "speedrunner"}
+{"text": "A fine eve for travel, is it not?", "intent": "small_talk", "persona": "role-player"}
+{"text": "nice weather lol", "intent": "small_talk", "persona": "speedrunner"}
+{"text": "bye already", "intent": "bye", "persona": "rude"}
+{"text": "why don't you have cheaper stuff?", "intent": "ask_why", "persona": "haggler"}
+{"text": "how's business? good enough to give me a deal?", "intent": "ask_how", "persona": "haggler"}
+{"text": "Who is the warden, and why does it guard the ember?", "intent": "ask_about", "persona": "lore-seeker"}
+{"text": "Were you ever an adventuerr yourself?", "intent": "ask_self", "persona": "polite"}
+{"text": "You're too kind, thanks.", "intent": "thanks", "persona": "polite"}
+{"text": "i must go, farewell", "intent": "bye", "persona": "non-native"}
+{"text": "Do you have any hobbies?", "intent": "ask_self", "persona": "polite"}
+{"text": "thanks heaps", "intent": "thanks", "persona": "polite"}
+{"text": "im so hapy", "intent": "feeling"}
+{"text": "please, why this price?", "intent": "ask_why", "persona": "non-native"}
+{"text": "1 potion", "intent": "buy", "persona": "speedrunner"}
+{"text": "i promise to bring him back", "intent": "promise"}
+{"text": "okay, 9 gold, i accept", "intent": "accept", "persona": "non-native"}
+{"text": "Wherefore hath the price risen so?", "intent": "ask_why", "persona": "role-player"}
+{"text": "sorry the warden took him", "intent": "sympathy"}
+{"text": "i'm a girl knight", "intent": "tell_self"}
+{"text": "Thank you, that's perfect.", "intent": "thanks", "persona": "polite"}
+{"text": "no. stop asking.", "intent": "decline", "persona": "rude"}
+{"text": "i won't tell anyone", "intent": "promise"}
+{"text": "greeting to you sir", "intent": "greet", "persona": "non-native"}
+{"text": "what about the lower floors, huh", "intent": "ask_about", "persona": "rude"}
+{"text": "rigth, thanks", "intent": "thanks", "persona": "rude"}
+{"text": "i feel ill at ease here", "intent": "feeling"}
+{"text": "thanks for help, very good", "intent": "thanks", "persona": "non-native"}
+{"text": "lower the price or I walk", "intent": "haggle", "persona": "rude"}
+{"text": "Do you sell weapons?", "intent": "ask_wares", "persona": "polite"}
+{"text": "Your soul is a rusted coin.", "intent": "insult", "persona": "poet"}
+{"text": "you're a big meanie", "intent": "insult", "persona": "kid"}
+{"text": "gg bye", "intent": "bye", "persona": "speedrunner"}
+{"text": "*hugs*", "intent": "sympathy"}
+{"text": "beforre I buy anything, who are you?", "intent": "ask_name", "persona": "cautious"}
+{"text": "i'll look up now and then", "intent": "promise"}
+{"text": "i'll train hard and then go down", "intent": "promise"}
+{"text": "i tricked a kobold into a pit", "intent": "boast"}
+{"text": "Fie upon thee, tohu miserly wretch!", "intent": "insult", "persona": "role-player"}
+{"text": "your blades couldn't cut butter", "intent": "insult", "persona": "rude"}
+{"text": "you're awesome!", "intent": "praise", "persona": "kid"}
+{"text": "what's your favourite video game", "intent": "offworld"}
+{"text": "Good evening, I'm off.", "intent": "bye", "persona": "polite"}
+{"text": "Your shop is a poem of glass and steel.", "intent": "praise", "persona": "poet"}
+{"text": "npc name?", "intent": "ask_name", "persona": "speedrunner"}
+{"text": "the stars are very nice tonight", "intent": "small_talk", "persona": "non-native"}
+{"text": "Thanks, but no.", "intent": "decline", "persona": "polite"}
+{"text": "items?", "intent": "ask_wares", "persona": "speedrunner"}
+{"text": "do you sell potiosn? the red ones?", "intent": "ask_wares", "persona": "kid"}
+{"text": "Thank goodness for shops like yours.", "intent": "praise", "persona": "polite"}
+{"text": "i am fearful of the deep", "intent": "feeling"}
+{"text": "he sounds brav", "intent": "sympathy"}
+{"text": "gg merchant", "intent": "praise", "persona": "speedrunner"}
+{"text": "i don't want it", "intent": "decline", "persona": "kid"}
+{"text": "Have you heard any rumours about the dungeon?", "intent": "ask_about", "persona": "lore-seeker"}
+{"text": "I'm afraid that's beyond my budget. Could you do eleven?", "intent": "haggle", "persona": "polite"}
+{"text": "Your potions saved my life.", "intent": "praise", "persona": "polite"}
+{"text": "The road was muddy.", "intent": "small_talk", "persona": "polite"}
+{"text": "Until next time!", "intent": "bye", "persona": "polite"}
+{"text": "Later! Keep the lights on for me.", "intent": "bye", "persona": "comedian"}
+{"text": "i'm a student wizard from the tower", "intent": "tell_self"}
+{"text": "you'rre a cheapskate", "intent": "insult", "persona": "rude"}
+{"text": "I need a new sworrd.", "intent": "buy", "persona": "polite"}
+{"text": "yes, ok", "intent": "accept", "persona": "non-native"}
+{"text": "it's ok to be sad", "intent": "sympathy"}
+{"text": "okay, five gold, i accept", "intent": "accept", "persona": "non-native"}
+{"text": "you're nice miter", "intent": "praise", "persona": "kid"}
+{"text": "Light my way, keeper. What should I do?", "intent": "ask_help", "persona": "poet"}
+{"text": "do I know you? what's your name?", "intent": "ask_name", "persona": "confused"}
+{"text": "i will be the greatest delver ever", "intent": "boast"}
+{"text": "Show me the bottled light and the singing steel.", "intent": "ask_wares", "persona": "poet"}
+{"text": "so what's down there, spit it out", "intent": "ask_about", "persona": "rude"}
+{"text": "You've got yourself a deal.", "intent": "accept", "persona": "polite"}
+{"text": "Tell me about your past.", "intent": "ask_self", "persona": "polite"}
+{"text": "best shop ever!!", "intent": "praise", "persona": "kid"}
+{"text": "i'm 10 years old", "intent": "tell_self"}
+{"text": "Your shop is the best in town.", "intent": "praise", "persona": "polite"}
+{"text": "you have name? i am called anna", "intent": "ask_name", "persona": "non-native"}
+{"text": "no thanks mister", "intent": "decline", "persona": "kid"}
+{"text": "are you okay? you look like a shopkeeper", "intent": "ask_how", "persona": "confused"}
+{"text": "May the stars light thy path. Farewell.", "intent": "bye", "persona": "role-player"}
+{"text": "my name is ahmed", "intent": "tell_self", "name": "Ahmed"}
+{"text": "i'm frustrated", "intent": "feeling"}
+{"text": "Anything new in stock?", "intent": "ask_wares", "persona": "polite"}
+{"text": "I'm leaving now.", "intent": "bye", "persona": "rude"}
+{"text": "thank you, I guess that helps", "intent": "thanks", "persona": "confused"}
+{"text": "Agreed, good merchant.", "intent": "accept", "persona": "role-player"}
+{"text": "I shall decline, though I thank thee.", "intent": "decline", "persona": "role-player"}
+{"text": "you're dumb", "intent": "insult", "persona": "rude"}
+{"text": "You're very kind.", "intent": "praise", "persona": "polite"}
+{"text": "can i get two potions?", "intent": "buy", "persona": "kid"}
+{"text": "How many adventurers have you seen go in and never come back?", "intent": "ask_self", "persona": "lore-seeker"}
+{"text": "skibidi toilet", "intent": "offworld"}
+{"text": "can i buy ten potions", "intent": "buy", "persona": "kid"}
+{"text": "hru", "intent": "ask_how", "persona": "speedrunner"}
+{"text": "poor thing", "intent": "sympathy"}
+{"text": "If boring were a potion, you'd be sold out.", "intent": "insult", "persona": "comedian"}
+{"text": "Any news from the dungeon lately?", "intent": "ask_about", "persona": "polite"}
+{"text": "why so much? is something wrong with the supply?", "intent": "ask_why", "persona": "cautious"}
+{"text": "but why though?", "intent": "ask_why", "persona": "confused"}
+{"text": "why price so high, i ask", "intent": "ask_why", "persona": "non-native"}
+{"text": "Busy road out there today.", "intent": "small_talk", "persona": "polite"}
+{"text": "how do i win", "intent": "ask_help", "persona": "kid"}
+{"text": "are you a bot", "intent": "offworld"}
+{"text": "You're really nice.", "intent": "praise", "persona": "polite"}
+{"text": "Cheers, mate.", "intent": "thanks", "persona": "polite"}
+{"text": "fine, I'll taek one potion", "intent": "buy", "persona": "haggler"}
+{"text": "I'm low on health, I need a potion.", "intent": "buy", "persona": "polite"}
+{"text": "that was horrible", "intent": "feeling"}
+{"text": "I must aawy. Farewell.", "intent": "bye", "persona": "role-player"}
+{"text": "It's been a long day.", "intent": "small_talk", "persona": "polite"}
+{"text": "i found a cool rock", "intent": "small_talk", "persona": "kid"}
+{"text": "much obliged", "intent": "thanks", "persona": "polite"}
+{"text": "Many thanks, kind sir.", "intent": "thanks", "persona": "role-player"}
+{"text": "I'm going to say no.", "intent": "decline", "persona": "polite"}
+{"text": "Tell me a rumour.", "intent": "ask_about", "persona": "polite"}
+{"text": "bad shop lol", "intent": "insult", "persona": "speedrunner"}
+{"text": "morning!", "intent": "greet", "persona": "polite"}
+{"text": "today i kill big spider", "intent": "boast"}
+{"text": "Who goes down those stairs?", "intent": "ask_about", "persona": "polite"}
+{"text": "why is the shiny sword so expensive", "intent": "ask_why", "persona": "kid"}
+{"text": "I really appreciate it.", "intent": "thanks", "persona": "polite"}
+{"text": "sup, how are ya", "intent": "ask_how", "persona": "speedrunner"}
+{"text": "tell me abbout the stairs, I'm not asking twice", "intent": "ask_about", "persona": "rude"}
+{"text": "Where are you from?", "intent": "ask_self", "persona": "polite"}
+{"text": "Hello there!", "intent": "greet", "persona": "polite"}
+{"text": "What a fine collection of wares.", "intent": "praise", "persona": "polite"}
+{"text": "are you happy today?", "intent": "ask_how", "persona": "kid"}
+{"text": "nah pass", "intent": "decline", "persona": "speedrunner"}
+{"text": "i found a shiny thing", "intent": "boast"}
+{"text": "I'm good, thanks.", "intent": "decline", "persona": "polite"}
+{"text": "fine, 5 gold, deal", "intent": "accept", "persona": "haggler"}
+{"text": "you're a silly goose", "intent": "insult", "persona": "kid"}
+{"text": "bet business is booming with these prices, huh?", "intent": "ask_how", "persona": "haggler"}
+{"text": "um thanks, I guess I owe you?", "intent": "thanks", "persona": "confused"}
+{"text": "how many contenents are there", "intent": "offworld"}
+{"text": "why does it cost all my coins", "intent": "ask_why", "persona": "kid"}
+{"text": "I've heard of you, but never your name. Whta is it?", "intent": "ask_name", "persona": "lore-seeker"}
+{"text": "thx m8", "intent": "thanks", "persona": "speedrunner"}
+{"text": "hi, hello, nice to meeting you", "intent": "greet", "persona": "non-native"}
+{"text": "is it always this dark?", "intent": "small_talk", "persona": "confused"}
+{"text": "Nay, I think not.", "intent": "decline", "persona": "role-player"}
+{"text": "are you stupid or am I?", "intent": "insult", "persona": "confused"}
+{"text": "if i see corwin i'll tell him you're waiting", "intent": "promise"}
+{"text": "What sum dost thou require?", "intent": "ask_price", "persona": "role-player"}
+{"text": "thanks, you're a reasonable merchant after all", "intent": "thanks", "persona": "haggler"}
+{"text": "i'm so tired", "intent": "feeling"}
+{"text": "you're kind of a cheat, aren't you?", "intent": "insult", "persona": "cautious"}
+{"text": "i got to levle 3", "intent": "boast"}
+{"text": "aren't you scared, living here?", "intent": "ask_self", "persona": "cautious"}
+{"text": "I would purchase a couple of of thy potions.", "intent": "buy", "persona": "role-player"}
+{"text": "how many gold for this?", "intent": "ask_price", "persona": "non-native"}
+{"text": "I'll take the blade. Something tells me I'll need it for the warden.", "intent": "buy", "persona": "lore-seeker"}
+{"text": "Do you know anything about the warden?", "intent": "ask_about", "persona": "polite"}
+{"text": "you are selling potion yes?", "intent": "ask_wares", "persona": "non-native"}
+{"text": "You shine like a lantern in a storm.", "intent": "praise", "persona": "poet"}
+{"text": "A shadow has more warmth thaan you.", "intent": "insult", "persona": "poet"}
+{"text": "ty, gotta go", "intent": "thanks", "persona": "speedrunner"}
+{"text": "you're a stinky goblin", "intent": "insult", "persona": "kid"}
+{"text": "how is going the business?", "intent": "ask_how", "persona": "non-native"}
+{"text": "i'm a barbarian from the frozen hills", "intent": "tell_self"}
+{"text": "Thou art a marvel, merchant.", "intent": "praise", "persona": "role-player"}
+{"text": "Nay, keep thy wares.", "intent": "decline", "persona": "role-player"}
+{"text": "you must have made a fortune here. how'd you start?", "intent": "ask_self", "persona": "haggler"}
+{"text": "you'e pretty great, I think", "intent": "praise", "persona": "confused"}
+{"text": "8?", "intent": "haggle", "persona": "speedrunner"}
+{"text": "i hate the dark", "intent": "feeling"}
+{"text": "hey there mister!! hi!!", "intent": "greet", "persona": "kid"}
+{"text": "Put me down for one sword.", "intent": "buy", "persona": "polite"}
+{"text": "Give me the sword. I promise to point the sharp end away from me.", "intent": "buy", "persona": "comedian"}
+{"text": "cold here", "intent": "small_talk", "persona": "speedrunner"}
+{"text": "yea", "intent": "accept", "persona": "speedrunner"}
+{"text": "My yes is yours, keeper.", "intent": "accept", "persona": "poet"}
+{"text": "What reason hast thou for such a price?", "intent": "ask_why", "persona": "role-player"}
+{"text": "6 7", "intent": "offworld"}
+{"text": "fine, 18 gold, deal", "intent": "accept", "persona": "haggler"}
+{"text": "why is it this price and not another price?", "intent": "ask_why", "persona": "confused"}
+{"text": "i one-shot a kobold", "intent": "boast"}
+{"text": "Tell me about the deeper floors.", "intent": "ask_about", "persona": "polite"}
+{"text": "okay, 5 gold, i accept", "intent": "accept", "persona": "non-native"}
+{"text": "Were you once an adventurer, until you took an arrow somewhere?", "intent": "ask_self", "persona": "comedian"}
+{"text": "you born here, near dungeon?", "intent": "ask_self", "persona": "non-native"}
+{"text": "um what's ur name", "intent": "ask_name", "persona": "confused"}
+{"text": "info on the monsters?", "intent": "ask_about", "persona": "speedrunner"}
+{"text": "I offer thee 3 gold, merchant.", "intent": "haggle", "persona": "role-player"}
+{"text": "warden. what is it. talk.", "intent": "ask_about", "persona": "rude"}
+{"text": "i'm terrified", "intent": "feeling"}
+{"text": "yes, I suppose so.", "intent": "accept", "persona": "cautious"}
+{"text": "later o7", "intent": "bye", "persona": "speedrunner"}
+{"text": "pinky promise i'll come back", "intent": "promise"}
+{"text": "It must be peaceful here at night.", "intent": "small_talk", "persona": "polite"}
+{"text": "stuff. shhow it.", "intent": "ask_wares", "persona": "rude"}
+{"text": "A pittance less, good merchant, and the deal is struck.", "intent": "haggle", "persona": "role-player"}
+{"text": "What manner of life didst thou lead ere this shop?", "intent": "ask_self", "persona": "role-player"}
+{"text": "why?? i not understand", "intent": "ask_why", "persona": "non-native"}
+{"text": "Could I see your wares?", "intent": "ask_wares", "persona": "polite"}
+{"text": "thank you kindly, pleasure doing business", "intent": "thanks", "persona": "haggler"}
+{"text": "Let me gaze upon thy merchandise.", "intent": "ask_wares", "persona": "role-player"}
+{"text": "i need heal please", "intent": "buy", "persona": "non-native"}
+{"text": "Why did the price go up after the warden woke?", "intent": "ask_why", "persona": "lore-seeker"}
+{"text": "Count me in.", "intent": "accept", "persona": "polite"}
+{"text": "Would you take 4 gold for it?", "intent": "haggle", "persona": "polite"}
+{"text": "Hello, I've traveled far to speak wiith you.", "intent": "greet", "persona": "lore-seeker"}
+{"text": "what are you doing here exactly?", "intent": "ask_self", "persona": "confused"}
+{"text": "how are you feeling, all alone down here?", "intent": "ask_how", "persona": "cautious"}
+{"text": "May I ask why?", "intent": "ask_why", "persona": "polite"}
+{"text": "nope, no thank you", "intent": "decline", "persona": "kid"}
+{"text": "Hark! A merchant! Greetings!", "intent": "greet", "persona": "role-player"}
+{"text": "What's the price of that blade?", "intent": "ask_price", "persona": "polite"}
+{"text": "the name's rook", "intent": "tell_self", "name": "Rook"}
+{"text": "i cleared the whole first level", "intent": "boast"}
+{"text": "ur past?", "intent": "ask_self", "persona": "speedrunner"}
+{"text": "mabye hes still alive", "intent": "sympathy"}
+{"text": "i'm a paladin", "intent": "tell_self"}
+{"text": "I heard birds singing on the way here.", "intent": "small_talk", "persona": "polite"}
+{"text": "hi", "intent": "greet", "persona": "speedrunner"}
+{"text": "This shop feels very old.", "intent": "small_talk", "persona": "lore-seeker"}
+{"text": "you have my word", "intent": "promise"}
+{"text": "take sword", "intent": "buy", "persona": "speedrunner"}
+{"text": "your shop is a pile of junk", "intent": "insult", "persona": "rude"}
+{"text": "No, I'll keep my glod for now.", "intent": "decline", "persona": "lore-seeker"}
+{"text": "wares", "intent": "ask_wares", "persona": "speedrunner"}
+{"text": "I admrie your work.", "intent": "praise", "persona": "polite"}
+{"text": "I'm off. Thanks, bye!", "intent": "bye", "persona": "polite"}
+{"text": "thank you, I feel a little safer now", "intent": "thanks", "persona": "cautious"}
+{"text": "what's your rizz", "intent": "offworld"}
+{"text": "No, I'm alright.", "intent": "decline", "persona": "polite"}
+{"text": "okay, we make deal", "intent": "accept", "persona": "non-native"}
+{"text": "who's the warden? the guy at the door?", "intent": "ask_about", "persona": "confused"}
+{"text": "Ten out of ten shop. Would get lost in dungeon again.", "intent": "praise", "persona": "comedian"}
+{"text": "stupid shopkeeper", "intent": "insult", "persona": "rude"}
+{"text": "i was a baker before this", "intent": "tell_self"}
+{"text": "Do you carry anything that once came from the dungeon?", "intent": "ask_wares", "persona": "lore-seeker"}
+{"text": "How has business been since the dungeon reopened?", "intent": "ask_how", "persona": "lore-seeker"}
+{"text": "that sounds really hard", "intent": "sympathy"}
+{"text": "Do you have a name the old adventurers knew you by?", "intent": "ask_name", "persona": "lore-seeker"}
+{"text": "have you ever ridden a bike", "intent": "offworld"}
+{"text": "You're useless.", "intent": "insult", "persona": "rude"}
+{"text": "What do you know about the slimes?", "intent": "ask_about", "persona": "polite"}
+{"text": "Counsel me, friend.", "intent": "ask_help", "persona": "role-player"}
+{"text": "you're a dumb dumb", "intent": "insult", "persona": "kid"}
+{"text": "you're so brave to keep going", "intent": "sympathy"}
+{"text": "can i have the sword please please please", "intent": "buy", "persona": "kid"}
+{"text": "i give you 10 gold, okay?", "intent": "haggle", "persona": "non-native"}
+{"text": "would six gold be okay? it is all I have", "intent": "haggle", "persona": "cautious"}
+{"text": "i'll be careful, don't worry", "intent": "promise"}
+{"text": "You're cooler than a frost potion.", "intent": "praise", "persona": "comedian"}
+{"text": "sending hugs", "intent": "sympathy"}
+{"text": "why can't it be cheaper", "intent": "ask_why", "persona": "kid"}
+{"text": "why the sword cost more?", "intent": "ask_why", "persona": "non-native"}
+{"text": "is it usually this cold?", "intent": "small_talk", "persona": "cautious"}
+{"text": "where you are from?", "intent": "ask_self", "persona": "non-native"}
+{"text": "Thy aid is most welcome. I thank thee.", "intent": "thanks", "persona": "role-player"}
+{"text": "ur slow", "intent": "insult", "persona": "speedrunner"}
+{"text": "I heard strange noises on the way here", "intent": "small_talk", "persona": "cautious"}
+{"text": "what is new york", "intent": "offworld"}
+{"text": "is everything fine with you?", "intent": "ask_how", "persona": "cautious"}
+{"text": "Gramercy, good keeper!", "intent": "thanks", "persona": "role-player"}
+{"text": "that's a lot to carry", "intent": "sympathy"}
+{"text": "i want the potion!!", "intent": "buy", "persona": "kid"}
+{"text": "bye gotta speedrun", "intent": "bye", "persona": "speedrunner"}
+{"text": "What do you know about the old knights?", "intent": "ask_about", "persona": "polite"}
+{"text": "You know nothing, old fool.", "intent": "insult", "persona": "lore-seeker"}
+{"text": "bye", "intent": "bye", "persona": "rude"}
+{"text": "You're the nicest merchant I've met.", "intent": "praise", "persona": "polite"}
+{"text": "i kill many monsters today", "intent": "boast"}
+{"text": "i lit up the whole room with a spell", "intent": "boast"}
+{"text": "call me fen", "intent": "tell_self", "name": "Fen"}
+{"text": "any rumours about treasure I could sell?", "intent": "ask_about", "persona": "haggler"}
+{"text": "that was awesome", "intent": "feeling"}
+{"text": "call me tor", "intent": "tell_self", "name": "Tor"}
+{"text": "You're so awesome even the warden would buy from you.", "intent": "praise", "persona": "comedian"}
+{"text": "$?", "intent": "ask_price", "persona": "speedrunner"}
+{"text": "Why is the potion priced like a star?", "intent": "ask_why", "persona": "poet"}
+{"text": "why does thta cost more?", "intent": "ask_why", "persona": "confused"}
+{"text": "you are lazy man", "intent": "insult", "persona": "non-native"}
+{"text": "Tell me, keeper, what name was given you at birth?", "intent": "ask_name", "persona": "poet"}
+{"text": "thanks!! :D", "intent": "thanks", "persona": "kid"}
+{"text": "What's new with you?", "intent": "ask_how", "persona": "polite"}
+{"text": "how is the business? is that what I ask?", "intent": "ask_how", "persona": "confused"}
+{"text": "why so much gold", "intent": "ask_why", "persona": "speedrunner"}
+{"text": "thank you for being honest with me", "intent": "thanks", "persona": "cautious"}
+{"text": "i can see the things you sell?", "intent": "ask_wares", "persona": "non-native"}
+{"text": "Farewell, shopkeeper.", "intent": "bye", "persona": "polite"}
+{"text": "What do I need to know before facing the warden?", "intent": "ask_help", "persona": "lore-seeker"}
+{"text": "Thou art a doddering old fool!", "intent": "insult", "persona": "role-player"}
+{"text": "Do you get many visitors?", "intent": "small_talk", "persona": "polite"}
+{"text": "Wherefore dost thou ask so much?", "intent": "ask_why", "persona": "role-player"}
+{"text": "hewwo", "intent": "greet", "persona": "kid"}
+{"text": "Never mind, forget I asked.", "intent": "decline", "persona": "polite"}

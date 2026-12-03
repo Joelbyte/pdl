@@ -1,0 +1,148 @@
+% monsters/skeleton.view - the skeleton archer as a figure (pdl/views/figure.view; figures.view uses
+% it), and its poses: the bow drawn, the arrow loosed, a step. Grid 64, y down, facing the viewer,
+% turned a little to the right (its bow that way).
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the skeleton
+% an old archer that never laid down its bow: a grinning skull under a dented kettle helm, a spark in
+% each socket; a ribcage, the spine, the pelvis; long bones with a gap at every joint; the bow held
+% upright at its side, its string taut; a quiver of arrows on its back
+fig_grid(skeleton, 64).
+% the skull: the sockets (a spark in each), the nose, the grin
+fig_part(skeleton, skull, 100, fill). fig_round(skeleton, skull, 2).
+    fig_pt(skeleton, skull, 0, 25.6, 9.6). fig_pt(skeleton, skull, 1, 39, 9.6). fig_pt(skeleton, skull, 2, 39.4, 13). fig_pt(skeleton, skull, 3, 37.8, 16.4).
+    fig_pt(skeleton, skull, 4, 36.6, 20.2). fig_pt(skeleton, skull, 5, 29, 20.2). fig_pt(skeleton, skull, 6, 27.4, 16.6). fig_pt(skeleton, skull, 7, 25.4, 13).
+fig_part(skeleton, socket_l, 110, cut). fig_oval(skeleton, socket_l, 29.8, 12.6, 2.1, 1.9).
+fig_part(skeleton, socket_r, 120, cut). fig_oval(skeleton, socket_r, 35.6, 12.6, 2, 1.9).
+fig_part(skeleton, spark_l, 130, join). fig_oval(skeleton, spark_l, 30, 12.8, 0.55, 0.55).
+fig_part(skeleton, spark_r, 140, join). fig_oval(skeleton, spark_r, 35.6, 12.8, 0.55, 0.55).
+fig_part(skeleton, nose, 150, cut). fig_pt(skeleton, nose, 0, 32.8, 14.4). fig_pt(skeleton, nose, 1, 34, 16.6). fig_pt(skeleton, nose, 2, 31.8, 16.6).
+fig_part(skeleton, grin, 160, cut). fig_line(skeleton, grin, 0.6). fig_pt(skeleton, grin, 0, 28.8, 18). fig_pt(skeleton, grin, 1, 32.8, 18.4). fig_pt(skeleton, grin, 2, 36.8, 17.8).
+fig_part(skeleton, tooth_1, 170, cut). fig_line(skeleton, tooth_1, 0.4). fig_pt(skeleton, tooth_1, 0, 30.6, 17.2). fig_pt(skeleton, tooth_1, 1, 30.6, 20).
+fig_part(skeleton, tooth_2, 180, cut). fig_line(skeleton, tooth_2, 0.4). fig_pt(skeleton, tooth_2, 0, 32.8, 17.4). fig_pt(skeleton, tooth_2, 1, 32.8, 20.4).
+fig_part(skeleton, tooth_3, 190, cut). fig_line(skeleton, tooth_3, 0.4). fig_pt(skeleton, tooth_3, 0, 35, 17.2). fig_pt(skeleton, tooth_3, 1, 35, 20).
+% the helm: an iron kettle hat with a brim, a band and a dent (its gap from the skull)
+fig_part(skeleton, helm, 200, fill). fig_round(skeleton, helm, 2).
+    fig_pt(skeleton, helm, 0, 22.4, 10). fig_pt(skeleton, helm, 1, 23.6, 8). fig_pt(skeleton, helm, 2, 25.6, 7.6). fig_pt(skeleton, helm, 3, 26.4, 3.6).
+    fig_pt(skeleton, helm, 4, 30.6, 1). fig_pt(skeleton, helm, 5, 35.6, 1.8). fig_pt(skeleton, helm, 6, 38.4, 5.2). fig_pt(skeleton, helm, 7, 39, 7.6).
+    fig_pt(skeleton, helm, 8, 41.4, 8). fig_pt(skeleton, helm, 9, 42.4, 10).
+fig_part(skeleton, helm_band, 210, cut). fig_line(skeleton, helm_band, 0.5). fig_pt(skeleton, helm_band, 0, 25.8, 6.4). fig_pt(skeleton, helm_band, 1, 38.6, 6.2).
+fig_part(skeleton, helm_dent, 220, cut). fig_line(skeleton, helm_dent, 0.45). fig_pt(skeleton, helm_dent, 0, 33.4, 2.6). fig_pt(skeleton, helm_dent, 1, 35, 4.6).
+% the neck, the ribcage (the breastbone, three ribs a side, the arch under them), the spine, the pelvis
+fig_part(skeleton, neck, 300, fill). fig_limb(skeleton, neck, 32.6, 20.6, 32.4, 22.6, 1.3, 1.3, 0).
+fig_part(skeleton, ribcage, 310, fill). fig_round(skeleton, ribcage, 2).
+    fig_pt(skeleton, ribcage, 0, 25.4, 23.2). fig_pt(skeleton, ribcage, 1, 39.4, 23.2). fig_pt(skeleton, ribcage, 2, 40.8, 28). fig_pt(skeleton, ribcage, 3, 39, 33.8).
+    fig_pt(skeleton, ribcage, 4, 35.6, 35.8). fig_pt(skeleton, ribcage, 5, 29.4, 35.8). fig_pt(skeleton, ribcage, 6, 26, 33.8). fig_pt(skeleton, ribcage, 7, 24.2, 28).
+fig_part(skeleton, rib_l_1, 320, cut). fig_line(skeleton, rib_l_1, 0.75). fig_pt(skeleton, rib_l_1, 0, 31.2, 26). fig_pt(skeleton, rib_l_1, 1, 27.6, 25.2). fig_pt(skeleton, rib_l_1, 2, 25, 27).
+fig_part(skeleton, rib_l_2, 330, cut). fig_line(skeleton, rib_l_2, 0.75). fig_pt(skeleton, rib_l_2, 0, 31.2, 29). fig_pt(skeleton, rib_l_2, 1, 27.4, 28.2). fig_pt(skeleton, rib_l_2, 2, 24.8, 30).
+fig_part(skeleton, rib_l_3, 340, cut). fig_line(skeleton, rib_l_3, 0.75). fig_pt(skeleton, rib_l_3, 0, 31.2, 32). fig_pt(skeleton, rib_l_3, 1, 28, 31.4). fig_pt(skeleton, rib_l_3, 2, 25.8, 33).
+fig_part(skeleton, rib_r_1, 350, cut). fig_line(skeleton, rib_r_1, 0.75). fig_pt(skeleton, rib_r_1, 0, 33.6, 26). fig_pt(skeleton, rib_r_1, 1, 37.2, 25.2). fig_pt(skeleton, rib_r_1, 2, 40, 27).
+fig_part(skeleton, rib_r_2, 360, cut). fig_line(skeleton, rib_r_2, 0.75). fig_pt(skeleton, rib_r_2, 0, 33.6, 29). fig_pt(skeleton, rib_r_2, 1, 37.4, 28.2). fig_pt(skeleton, rib_r_2, 2, 40.2, 30).
+fig_part(skeleton, rib_r_3, 370, cut). fig_line(skeleton, rib_r_3, 0.75). fig_pt(skeleton, rib_r_3, 0, 33.6, 32). fig_pt(skeleton, rib_r_3, 1, 36.8, 31.4). fig_pt(skeleton, rib_r_3, 2, 39, 33).
+fig_part(skeleton, rib_arch, 380, cut). fig_round(skeleton, rib_arch, 1).
+    fig_pt(skeleton, rib_arch, 0, 29.4, 36.4). fig_pt(skeleton, rib_arch, 1, 32.4, 32.6). fig_pt(skeleton, rib_arch, 2, 35.4, 36.4).
+fig_part(skeleton, spine, 390, fill). fig_limb(skeleton, spine, 32.4, 35.4, 32.4, 40, 1.4, 1.4, 0).
+fig_part(skeleton, vertebra_1, 400, cut). fig_line(skeleton, vertebra_1, 0.45). fig_pt(skeleton, vertebra_1, 0, 30.8, 37.6). fig_pt(skeleton, vertebra_1, 1, 34, 37.6).
+fig_part(skeleton, pelvis, 410, fill). fig_round(skeleton, pelvis, 1).
+    fig_pt(skeleton, pelvis, 0, 26.2, 40.4). fig_pt(skeleton, pelvis, 1, 38.6, 40.4). fig_pt(skeleton, pelvis, 2, 39.4, 43.4).
+    fig_pt(skeleton, pelvis, 3, 36.4, 45.8). fig_pt(skeleton, pelvis, 4, 28.4, 45.8). fig_pt(skeleton, pelvis, 5, 25.4, 43.4).
+fig_part(skeleton, hip_l, 420, cut). fig_oval(skeleton, hip_l, 29.4, 43, 1.4, 1.1).
+fig_part(skeleton, hip_r, 430, cut). fig_oval(skeleton, hip_r, 35.4, 43, 1.4, 1.1).
+% the legs, set wide: thigh bone, knee, shin bone, foot - a gap at each joint
+fig_part(skeleton, femur_l, 500, fill). fig_limb(skeleton, femur_l, 29, 45.6, 25, 52.6, 1.95, 1.61, 0).
+fig_part(skeleton, knee_l, 510, fill). fig_oval(skeleton, knee_l, 24.6, 53.6, 2, 1.8).
+fig_part(skeleton, shin_l, 520, fill). fig_limb(skeleton, shin_l, 24.4, 55.6, 22.6, 60, 1.72, 1.38, 0).
+fig_part(skeleton, foot_l, 530, fill). fig_round(skeleton, foot_l, 1).
+    fig_pt(skeleton, foot_l, 0, 19, 60.8). fig_pt(skeleton, foot_l, 1, 24.4, 60.6). fig_pt(skeleton, foot_l, 2, 25.4, 63.4). fig_pt(skeleton, foot_l, 3, 16.8, 63.4).
+fig_part(skeleton, femur_r, 540, fill). fig_limb(skeleton, femur_r, 35.8, 45.6, 39.8, 52.6, 1.95, 1.61, 0).
+fig_part(skeleton, knee_r, 550, fill). fig_oval(skeleton, knee_r, 40.2, 53.6, 2, 1.8).
+fig_part(skeleton, shin_r, 560, fill). fig_limb(skeleton, shin_r, 40.4, 55.6, 42.2, 60, 1.72, 1.38, 0).
+fig_part(skeleton, foot_r, 570, fill). fig_round(skeleton, foot_r, 1).
+    fig_pt(skeleton, foot_r, 0, 40.4, 60.6). fig_pt(skeleton, foot_r, 1, 45.8, 60.8). fig_pt(skeleton, foot_r, 2, 48, 63.4). fig_pt(skeleton, foot_r, 3, 39.4, 63.4).
+% the right arm, hanging: shoulder, upper bone, elbow, forearm, the bony hand
+fig_part(skeleton, shoulder_l, 600, fill). fig_oval(skeleton, shoulder_l, 24.4, 24.2, 2, 1.9).
+fig_part(skeleton, humerus_l, 610, fill). fig_limb(skeleton, humerus_l, 23.2, 26.6, 20.6, 32.2, 1.72, 1.49, 0).
+fig_part(skeleton, elbow_l, 620, fill). fig_oval(skeleton, elbow_l, 20.2, 33.6, 1.6, 1.5).
+fig_part(skeleton, fore_l, 630, fill). fig_limb(skeleton, fore_l, 19.8, 35.2, 18.8, 40.2, 1.49, 1.26, 0).
+fig_part(skeleton, hand_l, 640, fill). fig_oval(skeleton, hand_l, 18.6, 42, 1.6, 1.9).
+fig_part(skeleton, fingers_l, 650, cut). fig_line(skeleton, fingers_l, 0.4). fig_pt(skeleton, fingers_l, 0, 18.6, 42). fig_pt(skeleton, fingers_l, 1, 18.6, 44).
+% the bow arm, the bow upright at its side: two limbs curving out from the grip, the string taut
+fig_part(skeleton, shoulder_r, 700, fill). fig_oval(skeleton, shoulder_r, 40.4, 24.2, 2, 1.9).
+fig_part(skeleton, humerus_r, 710, fill). fig_limb(skeleton, humerus_r, 41.6, 26.6, 44.6, 32, 1.72, 1.49, 0).
+fig_part(skeleton, elbow_r, 720, fill). fig_oval(skeleton, elbow_r, 45.4, 33.4, 1.6, 1.5).
+fig_part(skeleton, fore_r, 730, fill). fig_limb(skeleton, fore_r, 46.4, 34.8, 49.2, 38.2, 1.49, 1.26, 0).
+fig_part(skeleton, bow_up, 740, fill). fig_bend(skeleton, bow_up, 52, 39, 57.4, 22, 50.4, 5.6, 1.4, 0.6).
+fig_part(skeleton, bow_down, 750, fill). fig_bend(skeleton, bow_down, 52, 39, 57.4, 56, 50.4, 62.6, 1.4, 0.6).
+fig_part(skeleton, string, 760, fill). fig_line(skeleton, string, 0.5). fig_pt(skeleton, string, 0, 50.4, 5.6). fig_pt(skeleton, string, 1, 50.4, 62.6).
+fig_part(skeleton, hand_r, 770, fill). fig_oval(skeleton, hand_r, 51.4, 39, 1.8, 2).
+fig_part(skeleton, fingers_r, 780, cut). fig_line(skeleton, fingers_r, 0.4). fig_pt(skeleton, fingers_r, 0, 49.8, 38.4). fig_pt(skeleton, fingers_r, 1, 52.8, 38.4).
+% the quiver on its back, behind all: three arrows' fletchings over its shoulder
+fig_part(skeleton, quiver, 900, behind). fig_round(skeleton, quiver, 1).
+    fig_pt(skeleton, quiver, 0, 16.2, 12.6). fig_pt(skeleton, quiver, 1, 20.2, 11.2). fig_pt(skeleton, quiver, 2, 24.8, 25.6). fig_pt(skeleton, quiver, 3, 21.2, 27.2).
+fig_part(skeleton, quiver_band, 910, cut). fig_line(skeleton, quiver_band, 0.5). fig_pt(skeleton, quiver_band, 0, 16.8, 15.8). fig_pt(skeleton, quiver_band, 1, 21.2, 14.4).
+fig_part(skeleton, fletch_1, 920, behind). fig_pt(skeleton, fletch_1, 0, 17, 12). fig_pt(skeleton, fletch_1, 1, 14, 6.4). fig_pt(skeleton, fletch_1, 2, 14.6, 4.6). fig_pt(skeleton, fletch_1, 3, 16.4, 7.4). fig_pt(skeleton, fletch_1, 4, 18.2, 11.6).
+fig_part(skeleton, fletch_2, 930, behind). fig_pt(skeleton, fletch_2, 0, 18.8, 11.4). fig_pt(skeleton, fletch_2, 1, 17.6, 4.8). fig_pt(skeleton, fletch_2, 2, 18.8, 3.2). fig_pt(skeleton, fletch_2, 3, 19.6, 7). fig_pt(skeleton, fletch_2, 4, 20, 11.2).
+
+% ---------------------------------------------------------------- the skeleton's poses
+% the arms and the bow, as each pose puts them elsewhere
+skeleton_bow_arm(humerus_r). skeleton_bow_arm(elbow_r). skeleton_bow_arm(fore_r). skeleton_bow_arm(hand_r). skeleton_bow_arm(fingers_r).
+skeleton_bow_arm(bow_up). skeleton_bow_arm(bow_down). skeleton_bow_arm(string).
+skeleton_draw_arm(humerus_l). skeleton_draw_arm(elbow_l). skeleton_draw_arm(fore_l). skeleton_draw_arm(hand_l). skeleton_draw_arm(fingers_l).
+
+% the bow drawn: the bow arm straight out to the right, the bow bent, the string pulled back to its
+% chest by the other hand, an arrow nocked
+fig_like(skeleton_coil, skeleton).
+fig_drop(skeleton_coil, I) :- skeleton_bow_arm(I).
+fig_drop(skeleton_coil, I) :- skeleton_draw_arm(I).
+fig_part(skeleton_coil, p_humerus_r, 710, fill). fig_limb(skeleton_coil, p_humerus_r, 42.4, 24.8, 47.4, 25.8, 1.72, 1.49, 0).
+fig_part(skeleton_coil, p_elbow_r, 720, fill). fig_oval(skeleton_coil, p_elbow_r, 49, 26.2, 1.5, 1.5).
+fig_part(skeleton_coil, p_fore_r, 730, fill). fig_limb(skeleton_coil, p_fore_r, 50.6, 26.6, 55, 27.2, 1.49, 1.26, 0).
+fig_part(skeleton_coil, p_bow_up, 740, fill). fig_bend(skeleton_coil, p_bow_up, 57, 27.4, 63, 11, 51, 1.4, 1.4, 0.6).
+fig_part(skeleton_coil, p_bow_down, 750, fill). fig_bend(skeleton_coil, p_bow_down, 57, 27.4, 63, 44, 51, 53.4, 1.4, 0.6).
+fig_part(skeleton_coil, p_string, 760, fill). fig_line(skeleton_coil, p_string, 0.5).
+    fig_pt(skeleton_coil, p_string, 0, 51, 1.4). fig_pt(skeleton_coil, p_string, 1, 31, 26). fig_pt(skeleton_coil, p_string, 2, 51, 53.4).
+fig_part(skeleton_coil, p_arrow, 765, fill). fig_line(skeleton_coil, p_arrow, 0.8). fig_pt(skeleton_coil, p_arrow, 0, 30, 26). fig_pt(skeleton_coil, p_arrow, 1, 59, 26).
+fig_part(skeleton_coil, p_arrowhead, 766, fill). fig_pt(skeleton_coil, p_arrowhead, 0, 58.6, 24.2). fig_pt(skeleton_coil, p_arrowhead, 1, 63.4, 26). fig_pt(skeleton_coil, p_arrowhead, 2, 58.6, 27.8).
+fig_part(skeleton_coil, p_hand_r, 770, fill). fig_oval(skeleton_coil, p_hand_r, 56.6, 27.6, 1.8, 2).
+fig_part(skeleton_coil, p_humerus_l, 610, fill). fig_limb(skeleton_coil, p_humerus_l, 22.6, 25.4, 17.4, 23.8, 1.72, 1.49, 0).
+fig_part(skeleton_coil, p_elbow_l, 620, fill). fig_oval(skeleton_coil, p_elbow_l, 15.8, 23.6, 1.6, 1.5).
+fig_part(skeleton_coil, p_fore_l, 630, fill). fig_limb(skeleton_coil, p_fore_l, 17.6, 24.2, 27.6, 25.8, 1.49, 1.26, 0).
+fig_part(skeleton_coil, p_hand_l, 640, fill). fig_oval(skeleton_coil, p_hand_l, 29.6, 26, 1.7, 1.8).
+
+% the arrow loosed: the string snapped straight, the drawing hand flung back open, the arrow away past
+% the bow with speed lines behind it
+fig_like(skeleton_strike, skeleton).
+fig_drop(skeleton_strike, I) :- skeleton_bow_arm(I).
+fig_drop(skeleton_strike, I) :- skeleton_draw_arm(I).
+fig_part(skeleton_strike, p_humerus_r, 710, fill). fig_limb(skeleton_strike, p_humerus_r, 42.4, 24.8, 47.4, 25.8, 1.72, 1.49, 0).
+fig_part(skeleton_strike, p_elbow_r, 720, fill). fig_oval(skeleton_strike, p_elbow_r, 49, 26.2, 1.5, 1.5).
+fig_part(skeleton_strike, p_fore_r, 730, fill). fig_limb(skeleton_strike, p_fore_r, 50.6, 26.6, 55, 27.2, 1.49, 1.26, 0).
+fig_part(skeleton_strike, p_bow_up, 740, fill). fig_bend(skeleton_strike, p_bow_up, 57, 27.4, 61.4, 12, 55, -0.4, 1.4, 0.6).
+fig_part(skeleton_strike, p_bow_down, 750, fill). fig_bend(skeleton_strike, p_bow_down, 57, 27.4, 61.4, 43, 55, 55.2, 1.4, 0.6).
+fig_part(skeleton_strike, p_string, 760, fill). fig_line(skeleton_strike, p_string, 0.5).
+    fig_pt(skeleton_strike, p_string, 0, 55, -0.4). fig_pt(skeleton_strike, p_string, 1, 55, 55.2).
+fig_part(skeleton_strike, p_hand_r, 770, fill). fig_oval(skeleton_strike, p_hand_r, 56.6, 27.6, 1.8, 2).
+fig_part(skeleton_strike, p_arrow, 780, fill). fig_line(skeleton_strike, p_arrow, 0.8). fig_pt(skeleton_strike, p_arrow, 0, 44, 21.6). fig_pt(skeleton_strike, p_arrow, 1, 60, 21.6).
+fig_part(skeleton_strike, p_arrowhead, 785, fill). fig_pt(skeleton_strike, p_arrowhead, 0, 59.6, 19.8). fig_pt(skeleton_strike, p_arrowhead, 1, 64, 21.6). fig_pt(skeleton_strike, p_arrowhead, 2, 59.6, 23.4).
+fig_part(skeleton_strike, p_speed_1, 790, fill). fig_line(skeleton_strike, p_speed_1, 0.5). fig_pt(skeleton_strike, p_speed_1, 0, 44, 18.2). fig_pt(skeleton_strike, p_speed_1, 1, 52, 18.2).
+fig_part(skeleton_strike, p_speed_2, 795, fill). fig_line(skeleton_strike, p_speed_2, 0.5). fig_pt(skeleton_strike, p_speed_2, 0, 47, 15.2). fig_pt(skeleton_strike, p_speed_2, 1, 53, 15.2).
+fig_part(skeleton_strike, p_humerus_l, 610, fill). fig_limb(skeleton_strike, p_humerus_l, 22.6, 25, 17.2, 21.4, 1.72, 1.49, 0).
+fig_part(skeleton_strike, p_elbow_l, 620, fill). fig_oval(skeleton_strike, p_elbow_l, 15.8, 20.4, 1.6, 1.5).
+fig_part(skeleton_strike, p_fore_l, 630, fill). fig_limb(skeleton_strike, p_fore_l, 14.4, 19.4, 9.6, 16, 1.49, 1.26, 0).
+fig_part(skeleton_strike, p_hand_l, 640, fill). fig_oval(skeleton_strike, p_hand_l, 8, 14.8, 1.7, 1.8).
+fig_part(skeleton_strike, p_finger_1, 650, fill). fig_line(skeleton_strike, p_finger_1, 0.6). fig_pt(skeleton_strike, p_finger_1, 0, 7, 13.2). fig_pt(skeleton_strike, p_finger_1, 1, 5.4, 10.8).
+fig_part(skeleton_strike, p_finger_2, 655, fill). fig_line(skeleton_strike, p_finger_2, 0.6). fig_pt(skeleton_strike, p_finger_2, 0, 6.4, 14.6). fig_pt(skeleton_strike, p_finger_2, 1, 3.8, 13.6).
+
+% a step: the left leg lifted at the knee, the hanging arm swung forward
+fig_like(skeleton_step, skeleton).
+fig_drop(skeleton_step, I) :- skeleton_draw_arm(I).
+fig_drop(skeleton_step, femur_l). fig_drop(skeleton_step, knee_l). fig_drop(skeleton_step, shin_l). fig_drop(skeleton_step, foot_l).
+fig_part(skeleton_step, p_femur_l, 500, fill). fig_limb(skeleton_step, p_femur_l, 29, 45.6, 23.4, 49.8, 1.95, 1.61, 0).
+fig_part(skeleton_step, p_knee_l, 510, fill). fig_oval(skeleton_step, p_knee_l, 22, 50.8, 2, 1.8).
+fig_part(skeleton_step, p_shin_l, 520, fill). fig_limb(skeleton_step, p_shin_l, 22, 52.8, 21.4, 56.4, 1.72, 1.38, 0).
+fig_part(skeleton_step, p_foot_l, 530, fill). fig_round(skeleton_step, p_foot_l, 1).
+    fig_pt(skeleton_step, p_foot_l, 0, 17.6, 57.4). fig_pt(skeleton_step, p_foot_l, 1, 23, 57). fig_pt(skeleton_step, p_foot_l, 2, 23.6, 59.6). fig_pt(skeleton_step, p_foot_l, 3, 15.6, 60.4).
+fig_part(skeleton_step, p_humerus_l, 610, fill). fig_limb(skeleton_step, p_humerus_l, 23.4, 26.6, 22.4, 32.4, 1.72, 1.49, 0).
+fig_part(skeleton_step, p_elbow_l, 620, fill). fig_oval(skeleton_step, p_elbow_l, 22.6, 34, 1.6, 1.5).
+fig_part(skeleton_step, p_fore_l, 630, fill). fig_limb(skeleton_step, p_fore_l, 23.4, 35.6, 26.4, 39.6, 1.49, 1.26, 0).
+fig_part(skeleton_step, p_hand_l, 640, fill). fig_oval(skeleton_step, p_hand_l, 27.4, 41.6, 1.6, 1.9).

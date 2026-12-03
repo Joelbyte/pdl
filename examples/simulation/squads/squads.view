@@ -1,0 +1,238 @@
+% squads.view - the page of squads.lp, flow fields for many squads, as rules. terrain.lp makes the
+% demo's terrain (a 64 x 64 sample of its world); squads.lp runs beside the page, and the view
+% gives it what the game gives it - terrain/4, each squad's goal/3 and the cells you block
+% (blocked/2): the fields of all the squads come from one fixpoint (0.2-0.3 s; new goals or
+% blocked cells run it again, and the page shows the last fields meanwhile). The view moves
+% each unit (unit/4) a cell along its way/2 over those fields, a tick at a time - squads.lp's
+% rule, restated here: a tick asks the program nothing, a tick with only new
+% unit cells computes just the steps. Forest slows the units down, rock more; water stops
+% them. New orders every 15 seconds, or where you click.
+% Drawn with the PLATO kit (pdl/views/plato.view; docs/plato.md), one bit a dot and no hues: the
+% ground a few dots lit (more the dearer it is to cross; water rows, blocked cells lit through),
+% the shown squad's field as lines where its cost crosses a step, each squad a shape (a disc, a
+% block, a triangle, ...: lit for the squad shown, dim for the rest) on a dark plate, and its
+% goal a flag with that shape on it (16 x 16 dots, squads_dots.py).
+:- use_view(plato).
+:- program(fl, 'squads.lp', [], []).
+:- include('../wildfire/terrain.lp').
+
+% ================================================================ the state
+:- state terrain/4, goal/3, blocked/2, unit/4.   % squads.lp's inputs (the first three given it below)
+squads(4).
+units(160).
+tool(goals).            % goals, block, erase
+shown(0).               % the squad whose field is drawn
+tick(0).
+:- state on/1.          % on(paused), on(arrows)
+want_map.               % (the map and the units to be made)
+want_units.
+:- state orders/1.      % orders(N): the orders given so far (each a new place for every goal)
+
+% the map: terrain.lp's ground, once it is there
+add terrain(X, Y, K, L) :- want_map, ground(X, Y, K, L).
+del want_map :- want_map, ground(_, _, _, _).
+land(X, Y) :- terrain(X, Y, K, _), K =\= 2.
+side(S) :- map_side(S).
+% the units: squads in turn, each on a land cell picked by a hash (the first of 12 tries)
+respawn :- slid(controls, units, _).
+respawn :- slid(controls, squads, _).
+add want_units :- respawn.
+add units(N) :- slid(controls, units, N).
+del units(_) :- slid(controls, units, _).
+add squads(K) :- slid(controls, squads, K).
+del squads(_) :- slid(controls, squads, _).
+del unit(U, S, X, Y) :- respawn, unit(U, S, X, Y).
+try(U, I, X, Y) :- want_units, units(N), N1 is N - 1, between(0, N1, U), between(0, 11, I), side(W),
+    X is 2 + (U * 7919 + I * 104729 + 13) * 40503 mod 1000003 mod (W - 4),
+    Y is 2 + (U * 15485863 + I * 1299709 + 7) * 40503 mod 1000003 mod (W - 4).
+:- table spawn_at(_, min).
+spawn_at(U, I) :- try(U, I, X, Y), land(X, Y).
+add unit(U, S, X, Y) :- want_units, land(_, _), spawn_at(U, I), try(U, I, X, Y), squads(K), S is U mod K.
+del want_units :- want_units, land(_, _).
+% orders: every squad a goal on land near a point (the middle of the map, or a click), within R
+order_at(X, Y, R) :- want_units, land(_, _), side(W), X is W // 2, Y is W // 2, R is W // 2.
+order_at(X, Y, R) :- ticked(walk), tick(T), T > 0, T mod 100 =:= 0, side(W), X is W // 2, Y is W // 2, R is W // 2.
+order_at(X, Y, 7) :- tool(goals), down(map, A, B), X is floor(A), Y is floor(B), \+ on_flag(A, B).
+on_flag(A, B) :- down(map, A, B), goal(_, X, Y), (X + 0.5 - A) ** 2 + (Y + 0.5 - B) ** 2 < 2.   % (a touch on a flag: its squad)
+order_at(X, Y, R) :- clicked(controls, orders), side(W), X is W // 2, Y is W // 2, R is W // 2.
+next_orders(N) :- orders(N0), N is N0 + 1.
+next_orders(1) :- \+ orders(_).
+% each squad's goal near a slot of its own round the place ordered (corners first, then sides),
+% the slots Sp cells apart and the goal within J of its slot - J growing a cell every 8 tries
+% (water, a block): flags at least a flag's width apart (drawn anywhere within R, they piled up)
+slot(0, -1, -1). slot(1, 1, -1). slot(2, -1, 1). slot(3, 1, 1). slot(4, 0, -1). slot(5, 0, 1). slot(6, -1, 0). slot(7, 1, 0).
+goal_try(S, I, X, Y) :- order_at(CX, CY, R), next_orders(N), squads(K), K1 is K - 1, between(0, K1, S), between(0, 39, I),
+    H1 is (N * 7919 + S * 131 + I * 104729) * 40503 mod 1000003, H2 is (I * 7919 + N * 131 + S * 1299709) * 40503 mod 1000003,
+    Sl is S mod 8, slot(Sl, OX, OY), Sp is max(6, R * 6 // 10), J is max(0, (Sp - 6) // 2) + I // 8,
+    side(W), X is max(1, min(W - 2, CX + OX * Sp + H1 mod (2 * J + 1) - J)), Y is max(1, min(W - 2, CY + OY * Sp + H2 mod (2 * J + 1) - J)).
+:- table goal_pick(_, min).
+goal_pick(S, I) :- goal_try(S, I, X, Y), land(X, Y), \+ blocked(X, Y).
+new_goal(S, X, Y) :- goal_pick(S, I), goal_try(S, I, X, Y).
+del goal(S, X, Y) :- new_goal(_, _, _), goal(S, X, Y).
+add goal(S, X, Y) :- new_goal(S, X, Y).
+add orders(N) :- new_goal(_, _, _), next_orders(N).
+del orders(N) :- new_goal(_, _, _), orders(N).
+
+% ================================================================ squads.lp, beside
+'fl:terrain'(X, Y, K, L) :- terrain(X, Y, K, L).
+'fl:goal'(S, X, Y) :- goal(S, X, Y).
+'fl:blocked'(X, Y) :- blocked(X, Y).
+'fl:blocked'(W, W) :- side(W).   % (a cell off the map: none blocked is a row too - no rows would leave the last ones)
+dist(S, X, Y, D) :- fl:dist(S, X, Y, D).
+step(Dir, DX, DY) :- fl:step(Dir, DX, DY).
+% each unit's next step: squads.lp's way/2 over its fields (the neighbour closest to the goal)
+:- table way(_, min).
+way(U, Q) :- unit(U, S, X, Y), dist(S, X, Y, D), step(Dir, DX, DY),
+    X2 is X + DX - 1, Y2 is Y + DY - 1, dist(S, X2, Y2, D2), D2 < D, Q is D2 * 4 + Dir.
+
+% ================================================================ the walk: a tick, a cell
+timer(walk, 150) :- \+ on(paused).
+add tick(T1) :- ticked(walk), tick(T), T1 is T + 1.
+del tick(T) :- ticked(walk), tick(T).
+% (squads.lp's way(U, Q): Q = D2 * 4 + Dir, Dir its step/3; forest every second tick, rock every third)
+pace(0, 1). pace(1, 2). pace(3, 3).
+walks(U, X2, Y2) :- ticked(walk), tick(T), unit(U, _, X, Y), way(U, Q), terrain(X, Y, K, _), pace(K, P),
+    (T + U) mod P =:= 0, Dir is Q mod 4, step(Dir, DX, DY), X2 is X + DX - 1, Y2 is Y + DY - 1,
+    land(X2, Y2), \+ blocked(X2, Y2).   % (as way/2 has it - unless its answer is a moment behind)
+del unit(U, S, X, Y) :- walks(U, _, _), unit(U, S, X, Y).
+add unit(U, S, X, Y) :- walks(U, X, Y), unit(U, S, _, _).
+
+% ================================================================ what you do
+pointer(map).
+cell_at(X, Y) :- down(map, A, B), X is floor(A), Y is floor(B).
+cell_at(X, Y) :- drag(map, A, B), X is floor(A), Y is floor(B).
+brush(X, Y) :- cell_at(X0, Y0), between(-1, 1, DX), between(-1, 1, DY), X is X0 + DX, Y is Y0 + DY, land(X, Y).
+add blocked(X, Y) :- tool(block), brush(X, Y), \+ goal(_, X, Y).
+del blocked(X, Y) :- tool(erase), brush(X, Y), blocked(X, Y).
+del blocked(X, Y) :- blocked(X, Y), clicked(controls, clear).
+tool_def(1, goals, "Goals", '1'). tool_def(2, block, "Block", '2'). tool_def(3, erase, "Erase", '3').
+key(K) :- tool_def(_, _, _, K).
+key(space). key(a). key(o).
+add tool(T) :- tool_def(_, T, _, K), pressed(K).
+add tool(T) :- clicked(tools, T), tool_def(_, T, _, _).
+del tool(_) :- tool_def(_, _, _, K), pressed(K).
+del tool(_) :- clicked(tools, T), tool_def(_, T, _, _).
+flip(paused) :- pressed(space).
+flip(arrows) :- pressed(a).
+flip(T) :- clicked(tools, T), member(T, [paused, arrows]).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T).
+add shown(S) :- clicked(squad, S).
+del shown(_) :- clicked(squad, _).
+add shown(S) :- clicked(node, g(S)).
+del shown(_) :- clicked(node, g(_)).
+del shown(S) :- shown(S), squads(K), S >= K.
+add shown(0) :- shown(S), squads(K), S >= K.
+
+panel(tools, "", 1).  bar(tools).
+button(tools, 1, I, T, L) :- tool_def(I, T, L, _).
+button_note(tools, T, K) :- tool_def(_, T, _, K).
+on(tools, T) :- tool(T).
+tip(tools, goals, "a click: every squad a new goal near it").
+tip(tools, block, "drag: cells on fire, say - every field goes around them").
+button(tools, 1, 5, arrows, "Arrows").  button_note(tools, arrows, "a").
+on(tools, arrows) :- on(arrows).
+button(tools, 1, 6, paused, "Pause") :- \+ on(paused).
+button(tools, 1, 6, paused, "Play") :- on(paused).
+button_note(tools, paused, "space").
+panel(controls, "", 2).  bar(controls).
+button(controls, 1, 1, orders, "New orders").  button_note(controls, orders, "o").
+button(controls, 1, 2, clear, "Unblock").
+span(controls, 1, 3, key, "squads").
+range(controls, 1, 4, squads, 1, 8, K) :- squads(K).
+span(controls, 1, 5, key, "units").
+range(controls, 1, 6, units, 20, 400, N) :- units(N).
+order_at(X, Y, R) :- pressed(o), side(W), X is W // 2, Y is W // 2, R is W // 2.
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: the ground's kinds are patterns, a squad is a shape and a flag - no hue carries anything)
+title("Flow fields").
+subtitle("Every squad's walking cost to its goal, all squads in one fixpoint (squads.lp), and every unit's next step from it.").
+:- table cells_reached(_, sum), far(_, max), arrived(sum).
+cells_reached(S, 1) :- dist(S, _, _, _).
+far(S, D) :- dist(S, _, _, D).
+arrived(1) :- unit(U, S, X, Y), goal(S, X, Y), U >= 0.
+status(T) :- squads(K), units(N), shown(S), cells_reached(S, C), far(S, F), arrived_n(A), tick(I),
+    R is (100 - I mod 100) * 15 // 100,
+    atomics_to_string([K, " squads · ", N, " units, ", A, " at their goal · new orders in ", R, " s"], T).   % (each field's size: the panel)
+arrived_n(A) :- arrived(A).
+arrived_n(0) :- \+ arrived(_).
+status("making the map…") :- want_map.
+region(map, 0, 0, W, W) :- side(W).
+% the ground, quieter than wildfire.view's (here the units matter most): the dear the ground, the
+% more of its dots lit - grass 6%, forest 18%, rock 35% - and water, which no one crosses, rows; a
+% blocked cell lit nearly through. (Every value a name - a series or a tone, its share of dots
+% the cells' alpha: a raster that mixes names and numbers can keep stale cells when patched.)
+kind_tex(0, grass, line).  kind_tex(1, forest, line).  kind_tex(2, water, s4).  kind_tex(3, rock, line).
+cells(map, L, X, Y, V) :- terrain(X, Y, K, _), kind_tex(K, L, V), \+ blocked(X, Y).
+style(grass, alpha, 0.03).  style(forest, alpha, 0.09).  style(rock, alpha, 0.2).   % (sparse: the units, flags and arrows on it must read)
+cells(map, blocked, X, Y, mid) :- blocked(X, Y).
+% the shown squad's field as lines: where its walking cost crosses a step (a twelfth of the
+% farthest), along the cells' edges - rings round its goal, close where the way is dear
+band(Q) :- shown(S), far(S, F), Q is max(1, F // 12).
+fcell(X, Y, B) :- shown(S), band(Q), dist(S, X, Y, D), B is D // Q.
+% (the field's bands, or its arrows - not both: one drawing of the field on the ground at a time)
+line(map, field, X1, Y, X1, Y1) :- \+ on(arrows), fcell(X, Y, B), X1 is X + 1, fcell(X1, Y, B1), B1 =\= B, Y1 is Y + 1.
+line(map, field, X, Y1, X1, Y1) :- \+ on(arrows), fcell(X, Y, B), Y1 is Y + 1, fcell(X, Y1, B1), B1 =\= B, X1 is X + 1.
+style(field, tone, dim).  style(field, width, 1).  style(field, glow, false).
+% the arrows (A): the shown squad's best step from every fourth cell
+:- table arrow_q(_, _, min).
+arrow_q(X, Y, Q) :- on(arrows), shown(S), dist(S, X, Y, D), X mod 4 =:= 2, Y mod 4 =:= 2, step(Dir, DX, DY),
+    X2 is X + DX - 1, Y2 is Y + DY - 1, dist(S, X2, Y2, D2), D2 < D, Q is D2 * 4 + Dir.
+line(map, arrows, A, B, C, D) :- arrow_q(X, Y, Q), Dir is Q mod 4, step(Dir, DX, DY),
+    A is X + 0.5 - (DX - 1) * 1.4, B is Y + 0.5 - (DY - 1) * 1.4, C is X + 0.5 + (DX - 1) * 1.4, D is Y + 0.5 + (DY - 1) * 1.4.
+arrow(arrows).  style(arrows, tone, hi).  style(arrows, width, 0.9).
+% the units: a shape a squad (one bit has no hues: squad 0 a disc, 1 a block, 2 a triangle, ...),
+% lit for the squad shown, dim for the rest; the goals: each squad's flag, its emblem that shape
+% (squads_dots.py)
+squad_shape(0, circle). squad_shape(1, square). squad_shape(2, triangle). squad_shape(3, diamond).
+squad_shape(4, ring). squad_shape(5, square_open). squad_shape(6, cross). squad_shape(7, star).
+squad_of(S) :- squads(K), K1 is K - 1, between(0, K1, S).
+shape_of(S, Sh) :- squad_of(S), I is S mod 8, squad_shape(I, Sh).
+node(map, u(U), PX, PY) :- unit(U, _, X, Y), PX is X + 0.5, PY is Y + 0.5.
+shape(u(U), Sh) :- unit(U, S, _, _), shape_of(S, Sh).
+color(u(U), line) :- unit(U, S, _, _), shown(S).
+color(u(U), dim) :- unit(U, S, _, _), shown(S0), S =\= S0.
+size(u(U), 0.9) :- unit(U, _, _, _).
+% (a dark plate under each unit and flag, as a PLATO character's cell is cleared: clear ground
+% for what stands on the patterns)
+node(map, plate(U), PX, PY) :- unit(U, _, X, Y), PX is X + 0.5, PY is Y + 0.5.
+node(map, plate(g(S)), PX, PY) :- goal(S, X, Y), PX is X + 0.5, PY is Y + 0.5.
+color(plate(P), bg) :- node(map, plate(P), _, _).
+size(plate(U), 1.6) :- unit(U, _, _, _).
+shape(plate(g(S)), square) :- goal(S, _, _).
+size(plate(g(S)), 4.4) :- goal(S, _, _).   % (a square plate of size 2.1 F is as wide as a picture of size F)
+style(plate(U), z, -1) :- unit(U, _, _, _).
+style(plate(g(S)), z, 0.5) :- goal(S, _, _).   % (a flag over the units at its goal)
+style(g(S), z, 1) :- goal(S, _, _).
+node(map, g(S), PX, PY) :- goal(S, X, Y), PX is X + 0.5, PY is Y + 0.5.
+glyph(g(S), F) :- goal(S, _, _), I is S mod 8, atom_concat(flag_, I, F).
+style(g(S), tone, hi) :- goal(S, _, _), shown(S).
+style(g(S), tone, line) :- goal(S, _, _), shown(S0), S =\= S0.
+size(g(S), 2.2) :- goal(S, _, _).
+cursor(g(S)) :- shown(S), goal(S, _, _).
+point_size(map, 2.2).
+tween(150).
+box(map, frame, 0, 0, W, W) :- side(W).
+style(frame, tone, dim).  style(frame, width, 0.4).
+
+% the squads: touch one (or its flag) to see its field
+panel(squad, "Squads", 1).
+icon(squad, S, 1, Sh, line) :- shape_of(S, Sh).
+link(squad, S, 2, S, N) :- squad_of(S), atomics_to_string(["squad ", S], N).
+span(squad, S, 3, key, T) :- squad_of(S), cells_reached(S, C), far(S, F), atomics_to_string([C, " cells · farthest ", F], T).
+span(squad, S, 3, key, "no way to its goal") :- squad_of(S), \+ cells_reached(S, _).
+span(squad, S, 4, hot, "◂ shown") :- shown(S).
+span(squad, z, 1, note, "a step costs the cell it enters (grass 2, forest 5, rock 8) and the climb; water and blocked cells: no way") :- squads(_).
+
+% the squads' flags (16 x 16 dots: two of PLATO's 8 x 16 characters each)
+% @dots begin (made by squads_dots.py: python -m pdl.dots write squads_dots.py squads.view - and flocks.view)
+dots(flag_0, 0, "................"). dots(flag_0, 1, "..#############."). dots(flag_0, 2, "..#...........#."). dots(flag_0, 3, "..#.....###...#."). dots(flag_0, 4, "..#....#####..#."). dots(flag_0, 5, "..#....#####..#."). dots(flag_0, 6, "..#....#####..#."). dots(flag_0, 7, "..#.....###...#."). dots(flag_0, 8, "..#...........#."). dots(flag_0, 9, "..#############."). dots(flag_0, 10, "..#............."). dots(flag_0, 11, "..#............."). dots(flag_0, 12, "..#............."). dots(flag_0, 13, "..#............."). dots(flag_0, 14, "..#............."). dots(flag_0, 15, "######..........").
+dots(flag_1, 0, "................"). dots(flag_1, 1, "..#############."). dots(flag_1, 2, "..#...........#."). dots(flag_1, 3, "..#....#####..#."). dots(flag_1, 4, "..#....#####..#."). dots(flag_1, 5, "..#....#####..#."). dots(flag_1, 6, "..#....#####..#."). dots(flag_1, 7, "..#....#####..#."). dots(flag_1, 8, "..#...........#."). dots(flag_1, 9, "..#############."). dots(flag_1, 10, "..#............."). dots(flag_1, 11, "..#............."). dots(flag_1, 12, "..#............."). dots(flag_1, 13, "..#............."). dots(flag_1, 14, "..#............."). dots(flag_1, 15, "######..........").
+dots(flag_2, 0, "................"). dots(flag_2, 1, "..#############."). dots(flag_2, 2, "..#...........#."). dots(flag_2, 3, "..#......#....#."). dots(flag_2, 4, "..#......#....#."). dots(flag_2, 5, "..#.....###...#."). dots(flag_2, 6, "..#.....###...#."). dots(flag_2, 7, "..#....#####..#."). dots(flag_2, 8, "..#...........#."). dots(flag_2, 9, "..#############."). dots(flag_2, 10, "..#............."). dots(flag_2, 11, "..#............."). dots(flag_2, 12, "..#............."). dots(flag_2, 13, "..#............."). dots(flag_2, 14, "..#............."). dots(flag_2, 15, "######..........").
+dots(flag_3, 0, "................"). dots(flag_3, 1, "..#############."). dots(flag_3, 2, "..#...........#."). dots(flag_3, 3, "..#......#....#."). dots(flag_3, 4, "..#.....###...#."). dots(flag_3, 5, "..#....#####..#."). dots(flag_3, 6, "..#.....###...#."). dots(flag_3, 7, "..#......#....#."). dots(flag_3, 8, "..#...........#."). dots(flag_3, 9, "..#############."). dots(flag_3, 10, "..#............."). dots(flag_3, 11, "..#............."). dots(flag_3, 12, "..#............."). dots(flag_3, 13, "..#............."). dots(flag_3, 14, "..#............."). dots(flag_3, 15, "######..........").
+dots(flag_4, 0, "................"). dots(flag_4, 1, "..#############."). dots(flag_4, 2, "..#...........#."). dots(flag_4, 3, "..#.....###...#."). dots(flag_4, 4, "..#....#...#..#."). dots(flag_4, 5, "..#....#...#..#."). dots(flag_4, 6, "..#....#...#..#."). dots(flag_4, 7, "..#.....###...#."). dots(flag_4, 8, "..#...........#."). dots(flag_4, 9, "..#############."). dots(flag_4, 10, "..#............."). dots(flag_4, 11, "..#............."). dots(flag_4, 12, "..#............."). dots(flag_4, 13, "..#............."). dots(flag_4, 14, "..#............."). dots(flag_4, 15, "######..........").
+dots(flag_5, 0, "................"). dots(flag_5, 1, "..#############."). dots(flag_5, 2, "..#...........#."). dots(flag_5, 3, "..#....#####..#."). dots(flag_5, 4, "..#....#...#..#."). dots(flag_5, 5, "..#....#...#..#."). dots(flag_5, 6, "..#....#...#..#."). dots(flag_5, 7, "..#....#####..#."). dots(flag_5, 8, "..#...........#."). dots(flag_5, 9, "..#############."). dots(flag_5, 10, "..#............."). dots(flag_5, 11, "..#............."). dots(flag_5, 12, "..#............."). dots(flag_5, 13, "..#............."). dots(flag_5, 14, "..#............."). dots(flag_5, 15, "######..........").
+dots(flag_6, 0, "................"). dots(flag_6, 1, "..#############."). dots(flag_6, 2, "..#...........#."). dots(flag_6, 3, "..#....#...#..#."). dots(flag_6, 4, "..#.....#.#...#."). dots(flag_6, 5, "..#......#....#."). dots(flag_6, 6, "..#.....#.#...#."). dots(flag_6, 7, "..#....#...#..#."). dots(flag_6, 8, "..#...........#."). dots(flag_6, 9, "..#############."). dots(flag_6, 10, "..#............."). dots(flag_6, 11, "..#............."). dots(flag_6, 12, "..#............."). dots(flag_6, 13, "..#............."). dots(flag_6, 14, "..#............."). dots(flag_6, 15, "######..........").
+dots(flag_7, 0, "................"). dots(flag_7, 1, "..#############."). dots(flag_7, 2, "..#...........#."). dots(flag_7, 3, "..#......#....#."). dots(flag_7, 4, "..#....#####..#."). dots(flag_7, 5, "..#.....###...#."). dots(flag_7, 6, "..#.....#.#...#."). dots(flag_7, 7, "..#....#...#..#."). dots(flag_7, 8, "..#...........#."). dots(flag_7, 9, "..#############."). dots(flag_7, 10, "..#............."). dots(flag_7, 11, "..#............."). dots(flag_7, 12, "..#............."). dots(flag_7, 13, "..#............."). dots(flag_7, 14, "..#............."). dots(flag_7, 15, "######..........").
+% @dots end

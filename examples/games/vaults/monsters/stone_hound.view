@@ -1,0 +1,119 @@
+% monsters/stone_hound.view - the stone hound, a summons: a hound of grey stone, sturdy; it stays at the
+% wizard's side and guards. Grid 64, y down, side on, facing right. Poses: coil, strike (the bite), step,
+% guard (standing square, head up, the hackles of stone raised).
+% (Laid out with imagegen_trials/brannoc_quests/summons.py, which writes this file.)
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the stone hound
+% a mastiff hewn from rock: a blocky body, the haunch a block of its own, legs like pillars on broad
+% paws, a heavy square head with a deep jaw, a cropped ear, an eye that glows; cracks and chisel marks
+% across it, and the binding rune on its flank
+fig_grid(stone_hound, 64).
+fig_part(stone_hound, tail, 10, fill). fig_bend(stone_hound, tail, 12, 29, 5.5, 26, 5, 18.5, 2.4, 1.5).
+fig_part(stone_hound, leg_far_back, 20, fill). fig_limb(stone_hound, leg_far_back, 19, 40, 17.5, 57.5, 3.3, 2.9, 0).
+fig_part(stone_hound, paw_far_back, 30, join). fig_round(stone_hound, paw_far_back, 1).
+    fig_pt(stone_hound, paw_far_back, 0, 13.5, 56.5). fig_pt(stone_hound, paw_far_back, 1, 21, 56.5). fig_pt(stone_hound, paw_far_back, 2, 21.5, 61). fig_pt(stone_hound, paw_far_back, 3, 13, 61).
+fig_part(stone_hound, leg_far_front, 40, fill). fig_limb(stone_hound, leg_far_front, 45, 40, 46.5, 57.5, 3.3, 2.9, 0).
+fig_part(stone_hound, paw_far_front, 50, join). fig_round(stone_hound, paw_far_front, 1).
+    fig_pt(stone_hound, paw_far_front, 0, 42.5, 56.5). fig_pt(stone_hound, paw_far_front, 1, 50.5, 56.5). fig_pt(stone_hound, paw_far_front, 2, 51, 61). fig_pt(stone_hound, paw_far_front, 3, 42, 61).
+fig_part(stone_hound, body, 60, fill). fig_round(stone_hound, body, 1).
+    fig_pt(stone_hound, body, 0, 11, 27). fig_pt(stone_hound, body, 1, 18, 22.5). fig_pt(stone_hound, body, 2, 30, 21). fig_pt(stone_hound, body, 3, 42, 21). fig_pt(stone_hound, body, 4, 49, 23.5). fig_pt(stone_hound, body, 5, 53, 31). fig_pt(stone_hound, body, 6, 52, 40). fig_pt(stone_hound, body, 7, 45, 45). fig_pt(stone_hound, body, 8, 30, 44.5). fig_pt(stone_hound, body, 9, 17, 45). fig_pt(stone_hound, body, 10, 10.5, 38).
+fig_part(stone_hound, crack_1, 70, cut). fig_line(stone_hound, crack_1, 0.6).
+    fig_pt(stone_hound, crack_1, 0, 27, 23). fig_pt(stone_hound, crack_1, 1, 29.5, 28.5). fig_pt(stone_hound, crack_1, 2, 27, 33). fig_pt(stone_hound, crack_1, 3, 28.5, 37).
+fig_part(stone_hound, crack_2, 80, cut). fig_line(stone_hound, crack_2, 0.6). fig_pt(stone_hound, crack_2, 0, 39, 22). fig_pt(stone_hound, crack_2, 1, 37.5, 27). fig_pt(stone_hound, crack_2, 2, 41, 31).
+fig_part(stone_hound, crack_3, 90, cut). fig_line(stone_hound, crack_3, 0.55). fig_pt(stone_hound, crack_3, 0, 40, 37.5). fig_pt(stone_hound, crack_3, 1, 44, 41.5). fig_pt(stone_hound, crack_3, 2, 43, 44.5).
+fig_part(stone_hound, rune, 100, cut). fig_oval(stone_hound, rune, 34.5, 33, 3.8, 3.8).
+fig_part(stone_hound, rune_core, 110, join). fig_oval(stone_hound, rune_core, 34.5, 33, 2.6, 2.6).
+fig_part(stone_hound, rune_mark, 120, cut). fig_pt(stone_hound, rune_mark, 0, 34.5, 30.6). fig_pt(stone_hound, rune_mark, 1, 36.5, 34.3). fig_pt(stone_hound, rune_mark, 2, 32.5, 34.3).
+fig_part(stone_hound, haunch, 130, fill). fig_round(stone_hound, haunch, 1).
+    fig_pt(stone_hound, haunch, 0, 9, 28.5). fig_pt(stone_hound, haunch, 1, 21.5, 27). fig_pt(stone_hound, haunch, 2, 25.5, 37). fig_pt(stone_hound, haunch, 3, 23, 47). fig_pt(stone_hound, haunch, 4, 13.5, 47.5). fig_pt(stone_hound, haunch, 5, 8.5, 40).
+fig_part(stone_hound, chisel_1, 140, cut). fig_line(stone_hound, chisel_1, 0.55). fig_pt(stone_hound, chisel_1, 0, 12, 33). fig_pt(stone_hound, chisel_1, 1, 15.5, 31.5).
+fig_part(stone_hound, chisel_2, 150, cut). fig_line(stone_hound, chisel_2, 0.55). fig_pt(stone_hound, chisel_2, 0, 13, 38). fig_pt(stone_hound, chisel_2, 1, 17, 36.5).
+fig_part(stone_hound, leg_back, 160, fill). fig_limb(stone_hound, leg_back, 17.5, 45, 19.5, 57.5, 4, 3.4, 0).
+fig_part(stone_hound, paw_back, 170, join). fig_round(stone_hound, paw_back, 1).
+    fig_pt(stone_hound, paw_back, 0, 14.5, 56.5). fig_pt(stone_hound, paw_back, 1, 24.5, 56.5). fig_pt(stone_hound, paw_back, 2, 25, 62.5). fig_pt(stone_hound, paw_back, 3, 14, 62.5).
+fig_part(stone_hound, toes_back, 180, cut). fig_line(stone_hound, toes_back, 0.5). fig_pt(stone_hound, toes_back, 0, 19, 59.3). fig_pt(stone_hound, toes_back, 1, 19, 62.5).
+fig_part(stone_hound, leg_front, 190, fill). fig_limb(stone_hound, leg_front, 46.5, 41, 46.5, 57.5, 4.2, 3.4, 0).
+fig_part(stone_hound, paw_front, 200, join). fig_round(stone_hound, paw_front, 1).
+    fig_pt(stone_hound, paw_front, 0, 41.5, 56.5). fig_pt(stone_hound, paw_front, 1, 52, 56.5). fig_pt(stone_hound, paw_front, 2, 52.5, 62.5). fig_pt(stone_hound, paw_front, 3, 41, 62.5).
+fig_part(stone_hound, toes_front, 210, cut). fig_line(stone_hound, toes_front, 0.5). fig_pt(stone_hound, toes_front, 0, 47, 59.3). fig_pt(stone_hound, toes_front, 1, 47, 62.5).
+fig_part(stone_hound, chisel_3, 220, cut). fig_line(stone_hound, chisel_3, 0.55). fig_pt(stone_hound, chisel_3, 0, 45, 47). fig_pt(stone_hound, chisel_3, 1, 48, 49).
+fig_part(stone_hound, neck, 300, join). fig_limb(stone_hound, neck, 43, 28, 49, 21, 6.2, 5.2, 0).
+fig_part(stone_hound, head, 310, fill). fig_round(stone_hound, head, 1).
+    fig_pt(stone_hound, head, 0, 45, 15). fig_pt(stone_hound, head, 1, 50, 10.5). fig_pt(stone_hound, head, 2, 55.5, 11). fig_pt(stone_hound, head, 3, 58, 15). fig_pt(stone_hound, head, 4, 63.5, 16). fig_pt(stone_hound, head, 5, 63.8, 23.5). fig_pt(stone_hound, head, 6, 62, 29). fig_pt(stone_hound, head, 7, 56, 31). fig_pt(stone_hound, head, 8, 48.5, 29.5). fig_pt(stone_hound, head, 9, 44.5, 23).
+fig_part(stone_hound, jaw_line, 320, cut). fig_line(stone_hound, jaw_line, 0.6). fig_pt(stone_hound, jaw_line, 0, 53.5, 25). fig_pt(stone_hound, jaw_line, 1, 58, 24.6). fig_pt(stone_hound, jaw_line, 2, 63.2, 25.2).
+fig_part(stone_hound, jowl, 330, cut). fig_line(stone_hound, jowl, 0.55). fig_pt(stone_hound, jowl, 0, 52, 22.5). fig_pt(stone_hound, jowl, 1, 53.5, 25). fig_pt(stone_hound, jowl, 2, 52.5, 28.5).
+fig_part(stone_hound, ear, 340, behind). fig_round(stone_hound, ear, 1). fig_pt(stone_hound, ear, 0, 46.5, 15). fig_pt(stone_hound, ear, 1, 47.5, 8.5). fig_pt(stone_hound, ear, 2, 52.5, 11).
+fig_part(stone_hound, brow, 350, cut). fig_line(stone_hound, brow, 0.7). fig_pt(stone_hound, brow, 0, 50.5, 14.6). fig_pt(stone_hound, brow, 1, 56.5, 15.6).
+fig_part(stone_hound, eye, 360, cut). fig_oval(stone_hound, eye, 53.6, 18, 1.9, 1.3).
+fig_part(stone_hound, spark, 370, join). fig_oval(stone_hound, spark, 53.9, 18, 0.6, 0.6).
+fig_part(stone_hound, nose, 380, cut).
+    fig_pt(stone_hound, nose, 0, 61, 15.6). fig_pt(stone_hound, nose, 1, 64, 15.8). fig_pt(stone_hound, nose, 2, 64, 19). fig_pt(stone_hound, nose, 3, 61.4, 18.6).
+
+% ---------------------------------------------------------------- the stone hound's poses
+% the coil: sunk low on its legs (the paws where they were), the head down, the jaw shut
+fig_moved(stone_hound_coil, stone_hound, -1, 4.2, 1.02, 0.93).
+fig_drop(stone_hound_coil, Id) :- stone_hound_coil_part(Id).
+stone_hound_coil_part(neck). stone_hound_coil_part(head). stone_hound_coil_part(ear). stone_hound_coil_part(eye). stone_hound_coil_part(spark). stone_hound_coil_part(brow). stone_hound_coil_part(jaw_line). stone_hound_coil_part(nose). stone_hound_coil_part(jowl).
+fig_part(stone_hound_coil, p_neck, 300, join). fig_limb(stone_hound_coil, p_neck, 43, 28, 47.6, 27.3, 6.2, 5.2, 0).
+fig_part(stone_hound_coil, p_head, 310, fill). fig_round(stone_hound_coil, p_head, 1).
+    fig_pt(stone_hound_coil, p_head, 0, 43, 24). fig_pt(stone_hound_coil, p_head, 1, 48, 19.5). fig_pt(stone_hound_coil, p_head, 2, 53.5, 20). fig_pt(stone_hound_coil, p_head, 3, 56, 24). fig_pt(stone_hound_coil, p_head, 4, 61.5, 25). fig_pt(stone_hound_coil, p_head, 5, 61.8, 32.5). fig_pt(stone_hound_coil, p_head, 6, 60, 38). fig_pt(stone_hound_coil, p_head, 7, 54, 40). fig_pt(stone_hound_coil, p_head, 8, 46.5, 38.5). fig_pt(stone_hound_coil, p_head, 9, 42.5, 32).
+fig_part(stone_hound_coil, p_jaw_line, 320, cut). fig_line(stone_hound_coil, p_jaw_line, 0.6). fig_pt(stone_hound_coil, p_jaw_line, 0, 51.5, 34). fig_pt(stone_hound_coil, p_jaw_line, 1, 56, 33.6). fig_pt(stone_hound_coil, p_jaw_line, 2, 61.2, 34.2).
+fig_part(stone_hound_coil, p_jowl, 330, cut). fig_line(stone_hound_coil, p_jowl, 0.55). fig_pt(stone_hound_coil, p_jowl, 0, 50, 31.5). fig_pt(stone_hound_coil, p_jowl, 1, 51.5, 34). fig_pt(stone_hound_coil, p_jowl, 2, 50.5, 37.5).
+fig_part(stone_hound_coil, p_ear, 340, behind). fig_round(stone_hound_coil, p_ear, 1). fig_pt(stone_hound_coil, p_ear, 0, 44.5, 24). fig_pt(stone_hound_coil, p_ear, 1, 45.5, 17.5). fig_pt(stone_hound_coil, p_ear, 2, 50.5, 20).
+fig_part(stone_hound_coil, p_brow, 350, cut). fig_line(stone_hound_coil, p_brow, 0.7). fig_pt(stone_hound_coil, p_brow, 0, 48.5, 23.6). fig_pt(stone_hound_coil, p_brow, 1, 54.5, 24.6).
+fig_part(stone_hound_coil, p_eye, 360, cut). fig_oval(stone_hound_coil, p_eye, 51.6, 27, 1.9, 1.3).
+fig_part(stone_hound_coil, p_spark, 370, join). fig_oval(stone_hound_coil, p_spark, 51.9, 27, 0.6, 0.6).
+fig_part(stone_hound_coil, p_nose, 380, cut).
+    fig_pt(stone_hound_coil, p_nose, 0, 59, 24.6). fig_pt(stone_hound_coil, p_nose, 1, 62, 24.8). fig_pt(stone_hound_coil, p_nose, 2, 62, 28). fig_pt(stone_hound_coil, p_nose, 3, 59.4, 27.6).
+% the strike: lunging, the head thrust forward, the jaws wide; speed lines behind
+fig_moved(stone_hound_strike, stone_hound, 2, 1, 0.96, 0.98).
+fig_drop(stone_hound_strike, Id) :- stone_hound_strike_part(Id).
+stone_hound_strike_part(neck). stone_hound_strike_part(head). stone_hound_strike_part(ear). stone_hound_strike_part(eye). stone_hound_strike_part(spark). stone_hound_strike_part(brow). stone_hound_strike_part(jaw_line). stone_hound_strike_part(nose). stone_hound_strike_part(jowl).
+fig_part(stone_hound_strike, p_neck, 300, join). fig_limb(stone_hound_strike, p_neck, 43, 28, 49, 22.4, 6.2, 5.2, 0).
+fig_part(stone_hound_strike, p_head, 310, fill). fig_round(stone_hound_strike, p_head, 1).
+    fig_pt(stone_hound_strike, p_head, 0, 45, 17). fig_pt(stone_hound_strike, p_head, 1, 50, 12.5). fig_pt(stone_hound_strike, p_head, 2, 55.5, 13). fig_pt(stone_hound_strike, p_head, 3, 58, 16.5). fig_pt(stone_hound_strike, p_head, 4, 63.5, 17). fig_pt(stone_hound_strike, p_head, 5, 63.8, 22.5). fig_pt(stone_hound_strike, p_head, 6, 57, 24). fig_pt(stone_hound_strike, p_head, 7, 63, 27.5). fig_pt(stone_hound_strike, p_head, 8, 62, 32.5). fig_pt(stone_hound_strike, p_head, 9, 55.5, 33). fig_pt(stone_hound_strike, p_head, 10, 48.5, 31). fig_pt(stone_hound_strike, p_head, 11, 44.5, 25).
+fig_part(stone_hound_strike, p_fang_1, 320, join). fig_pt(stone_hound_strike, p_fang_1, 0, 58.5, 23). fig_pt(stone_hound_strike, p_fang_1, 1, 59.5, 25.8). fig_pt(stone_hound_strike, p_fang_1, 2, 60.5, 23.2).
+fig_part(stone_hound_strike, p_fang_2, 330, join). fig_pt(stone_hound_strike, p_fang_2, 0, 59, 28.4). fig_pt(stone_hound_strike, p_fang_2, 1, 60, 25.8). fig_pt(stone_hound_strike, p_fang_2, 2, 61, 28).
+fig_part(stone_hound_strike, p_ear, 340, behind). fig_round(stone_hound_strike, p_ear, 1). fig_pt(stone_hound_strike, p_ear, 0, 46.5, 17). fig_pt(stone_hound_strike, p_ear, 1, 47.5, 10.5). fig_pt(stone_hound_strike, p_ear, 2, 52.5, 13).
+fig_part(stone_hound_strike, p_brow, 350, cut). fig_line(stone_hound_strike, p_brow, 0.7). fig_pt(stone_hound_strike, p_brow, 0, 50.5, 16.6). fig_pt(stone_hound_strike, p_brow, 1, 56.5, 17.6).
+fig_part(stone_hound_strike, p_eye, 360, cut). fig_oval(stone_hound_strike, p_eye, 53.6, 20, 1.9, 1.3).
+fig_part(stone_hound_strike, p_spark, 370, join). fig_oval(stone_hound_strike, p_spark, 53.9, 20, 0.6, 0.6).
+fig_part(stone_hound_strike, p_nose, 380, cut).
+    fig_pt(stone_hound_strike, p_nose, 0, 61, 17.6). fig_pt(stone_hound_strike, p_nose, 1, 64, 17.8). fig_pt(stone_hound_strike, p_nose, 2, 64, 21). fig_pt(stone_hound_strike, p_nose, 3, 61.4, 20.6).
+fig_part(stone_hound_strike, p_speed_1, 600, fill). fig_line(stone_hound_strike, p_speed_1, 0.8). fig_pt(stone_hound_strike, p_speed_1, 0, 0.5, 20). fig_pt(stone_hound_strike, p_speed_1, 1, 6.5, 20).
+fig_part(stone_hound_strike, p_speed_2, 610, fill). fig_line(stone_hound_strike, p_speed_2, 0.8). fig_pt(stone_hound_strike, p_speed_2, 0, 2, 28). fig_pt(stone_hound_strike, p_speed_2, 1, 8, 28).
+fig_part(stone_hound_strike, p_speed_3, 620, fill). fig_line(stone_hound_strike, p_speed_3, 0.8). fig_pt(stone_hound_strike, p_speed_3, 0, 0.5, 36). fig_pt(stone_hound_strike, p_speed_3, 1, 6.5, 36).
+% the step: the legs in the other phase, the near hind and far fore forward
+fig_like(stone_hound_step, stone_hound).
+fig_drop(stone_hound_step, Id) :- stone_hound_step_part(Id).
+stone_hound_step_part(leg_far_back). stone_hound_step_part(paw_far_back). stone_hound_step_part(leg_far_front). stone_hound_step_part(paw_far_front). stone_hound_step_part(leg_back). stone_hound_step_part(paw_back). stone_hound_step_part(toes_back). stone_hound_step_part(leg_front). stone_hound_step_part(paw_front). stone_hound_step_part(toes_front).
+fig_part(stone_hound_step, p_leg_far_back, 20, fill). fig_limb(stone_hound_step, p_leg_far_back, 19, 40, 13, 57, 3.3, 2.9, 0).
+fig_part(stone_hound_step, p_paw_far_back, 30, join). fig_round(stone_hound_step, p_paw_far_back, 1).
+    fig_pt(stone_hound_step, p_paw_far_back, 0, 9, 56). fig_pt(stone_hound_step, p_paw_far_back, 1, 16.5, 56.5). fig_pt(stone_hound_step, p_paw_far_back, 2, 16.5, 61). fig_pt(stone_hound_step, p_paw_far_back, 3, 8.5, 60.5).
+fig_part(stone_hound_step, p_leg_far_front, 40, fill). fig_limb(stone_hound_step, p_leg_far_front, 45, 40, 51.5, 56.5, 3.3, 2.9, 0).
+fig_part(stone_hound_step, p_paw_far_front, 50, join). fig_round(stone_hound_step, p_paw_far_front, 1).
+    fig_pt(stone_hound_step, p_paw_far_front, 0, 48, 56). fig_pt(stone_hound_step, p_paw_far_front, 1, 56, 56.5). fig_pt(stone_hound_step, p_paw_far_front, 2, 56, 61). fig_pt(stone_hound_step, p_paw_far_front, 3, 47.5, 61).
+fig_part(stone_hound_step, p_leg_back, 170, fill). fig_limb(stone_hound_step, p_leg_back, 17.5, 45, 24, 57, 4, 3.4, 0).
+fig_part(stone_hound_step, p_paw_back, 175, join). fig_round(stone_hound_step, p_paw_back, 1).
+    fig_pt(stone_hound_step, p_paw_back, 0, 19.5, 56.5). fig_pt(stone_hound_step, p_paw_back, 1, 29.5, 56.5). fig_pt(stone_hound_step, p_paw_back, 2, 30, 62.5). fig_pt(stone_hound_step, p_paw_back, 3, 19, 62.5).
+fig_part(stone_hound_step, p_leg_front, 190, fill). fig_limb(stone_hound_step, p_leg_front, 46.5, 41, 41.5, 57, 4.2, 3.4, 0).
+fig_part(stone_hound_step, p_paw_front, 195, join). fig_round(stone_hound_step, p_paw_front, 1).
+    fig_pt(stone_hound_step, p_paw_front, 0, 36, 56.5). fig_pt(stone_hound_step, p_paw_front, 1, 46.5, 56.5). fig_pt(stone_hound_step, p_paw_front, 2, 47, 62.5). fig_pt(stone_hound_step, p_paw_front, 3, 35.5, 62.5).
+% the guard: standing square at the wizard's side, the head up and watching, the hackles of stone raised
+fig_like(stone_hound_guard, stone_hound).
+fig_drop(stone_hound_guard, Id) :- stone_hound_guard_part(Id).
+stone_hound_guard_part(neck). stone_hound_guard_part(head). stone_hound_guard_part(ear). stone_hound_guard_part(eye). stone_hound_guard_part(spark). stone_hound_guard_part(brow). stone_hound_guard_part(jaw_line). stone_hound_guard_part(nose). stone_hound_guard_part(jowl).
+fig_part(stone_hound_guard, p_neck, 300, join). fig_limb(stone_hound_guard, p_neck, 43, 28, 48.3, 18.2, 6.2, 5.2, 0).
+fig_part(stone_hound_guard, p_head, 310, fill). fig_round(stone_hound_guard, p_head, 1).
+    fig_pt(stone_hound_guard, p_head, 0, 44, 11). fig_pt(stone_hound_guard, p_head, 1, 49, 6.5). fig_pt(stone_hound_guard, p_head, 2, 54.5, 7). fig_pt(stone_hound_guard, p_head, 3, 57, 11). fig_pt(stone_hound_guard, p_head, 4, 62.5, 12). fig_pt(stone_hound_guard, p_head, 5, 62.8, 19.5). fig_pt(stone_hound_guard, p_head, 6, 61, 25). fig_pt(stone_hound_guard, p_head, 7, 55, 27). fig_pt(stone_hound_guard, p_head, 8, 47.5, 25.5). fig_pt(stone_hound_guard, p_head, 9, 43.5, 19).
+fig_part(stone_hound_guard, p_jaw_line, 320, cut). fig_line(stone_hound_guard, p_jaw_line, 0.6). fig_pt(stone_hound_guard, p_jaw_line, 0, 52.5, 21). fig_pt(stone_hound_guard, p_jaw_line, 1, 57, 20.6). fig_pt(stone_hound_guard, p_jaw_line, 2, 62.2, 21.2).
+fig_part(stone_hound_guard, p_jowl, 330, cut). fig_line(stone_hound_guard, p_jowl, 0.55). fig_pt(stone_hound_guard, p_jowl, 0, 51, 18.5). fig_pt(stone_hound_guard, p_jowl, 1, 52.5, 21). fig_pt(stone_hound_guard, p_jowl, 2, 51.5, 24.5).
+fig_part(stone_hound_guard, p_ear, 340, behind). fig_round(stone_hound_guard, p_ear, 1). fig_pt(stone_hound_guard, p_ear, 0, 45.5, 11). fig_pt(stone_hound_guard, p_ear, 1, 46.5, 4.5). fig_pt(stone_hound_guard, p_ear, 2, 51.5, 7).
+fig_part(stone_hound_guard, p_brow, 350, cut). fig_line(stone_hound_guard, p_brow, 0.7). fig_pt(stone_hound_guard, p_brow, 0, 49.5, 10.6). fig_pt(stone_hound_guard, p_brow, 1, 55.5, 11.6).
+fig_part(stone_hound_guard, p_eye, 360, cut). fig_oval(stone_hound_guard, p_eye, 52.6, 14, 1.9, 1.3).
+fig_part(stone_hound_guard, p_spark, 370, join). fig_oval(stone_hound_guard, p_spark, 52.9, 14, 0.6, 0.6).
+fig_part(stone_hound_guard, p_nose, 380, cut).
+    fig_pt(stone_hound_guard, p_nose, 0, 60, 11.6). fig_pt(stone_hound_guard, p_nose, 1, 63, 11.8). fig_pt(stone_hound_guard, p_nose, 2, 63, 15). fig_pt(stone_hound_guard, p_nose, 3, 60.4, 14.6).
+fig_part(stone_hound_guard, p_hackles, 700, behind).
+    fig_pt(stone_hound_guard, p_hackles, 0, 16, 23). fig_pt(stone_hound_guard, p_hackles, 1, 18, 15.5). fig_pt(stone_hound_guard, p_hackles, 2, 21, 21). fig_pt(stone_hound_guard, p_hackles, 3, 24, 13.5). fig_pt(stone_hound_guard, p_hackles, 4, 27, 20.5). fig_pt(stone_hound_guard, p_hackles, 5, 30.5, 13). fig_pt(stone_hound_guard, p_hackles, 6, 33.5, 20). fig_pt(stone_hound_guard, p_hackles, 7, 37, 13.5). fig_pt(stone_hound_guard, p_hackles, 8, 40, 20.5). fig_pt(stone_hound_guard, p_hackles, 9, 43, 15.5). fig_pt(stone_hound_guard, p_hackles, 10, 44, 22). fig_pt(stone_hound_guard, p_hackles, 11, 30, 22.5).

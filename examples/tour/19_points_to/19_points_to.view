@@ -1,0 +1,171 @@
+% 19_points_to.view - the page of 19_points_to.lp, as rules: a context-sensitive points-to
+% analysis of a small Java program. The variables of main (left) and of the methods (right)
+% point to the objects (middle) by vpt/2, the analysis's answer with the contexts dropped; an
+% object's field f points on (dotted). k (the call-site depth) and h (the heap-context depth)
+% are facts in the program and the view's state here (parameters): choose them, and watch
+% precision come and go - with h = 0 the two boxes make() returns are one, and u and w each see
+% both a and c. (With k = 0, push/3 asks take(-1, ...), which has no answer: no call is analysed.)
+% Click a variable: its points-to facts per context; the Java line it comes from is lit.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: each object
+% a 16 x 16 dot picture of its class (19_points_to_dots.py: a Box a box, A and C a cube, the
+% Factory a factory) on cleared ground, the variables plain points, a variable of main that sees
+% two objects hot and framed, the methods' edges dim, a field's edge dotted.
+:- use_view(plato).
+:- include('19_points_to.lp').
+plato_theme(plato1).   % (one bit a dot: points, pictures and lines - nothing here needs a shade)
+
+% ================================================================ the state
+:- state k/1.
+:- state h/1.
+:- state who/1.        % the variable clicked
+
+add k(K) :- clicked(depth, k(K)).
+del k(_) :- clicked(depth, k(_)).
+add h(N) :- clicked(depth, h(N)).
+del h(_) :- clicked(depth, h(_)).
+add who(V) :- clicked(node, v(V)).
+del who(_) :- clicked(node, _).
+
+% ================================================================ the program analysed: its lines, its variables
+java(1, "main() {", []).
+java(2, "  Box b1 = new Box();  Box b2 = new Box();", [b1, b2]).
+java(3, "  Object a = new A();  Object c = new C();", [a, c]).
+java(4, "  b1.set(a);  /* s1 */    b2.set(c);  /* s2 */", []).
+java(5, "  Object x = b1.get();  /* s3 */  Object y = b2.get();  /* s4 */", [x, y]).
+java(6, "  Factory fac = new Factory();", [fac]).
+java(7, "  Box p = fac.make();  /* s5 */  Box q = fac.make();  /* s6 */", [p, q]).
+java(8, "  p.set(a);  /* s7 */    q.set(c);  /* s8 */", []).
+java(9, "  Object u = p.get();  /* s9 */  Object w = q.get();  /* s10 */", [u, w]).
+java(10, "  Object z = x; }", [z]).
+java(11, "class Box { Object f;  void set(Object v) { this.f = v; }  Object get() { return this.f; } }", [set_this, set_v, get_this, get_r]).
+java(12, "class Factory { Box make() { return new Box(); } }", [make_this, make_r]).
+in_main(V, I) :- java(I, _, Vs), I =< 10, member(V, Vs).
+in_method(V, I) :- java(I, _, Vs), I > 10, member(V, Vs).
+avar(V) :- pt(V, _, _, _).
+
+% ================================================================ the picture: three columns
+main_slot(V, J) :- in_main(V, I), java(I, _, Vs), nth0(K, Vs, V), aggregate_all(count, (in_main(W, I2), I2 < I), N), J is N + K.
+meth_slot(V, J) :- in_method(V, I), java(I, _, Vs), nth0(K, Vs, V), aggregate_all(count, (in_method(W, I2), I2 < I), N), J is N + K.
+obj_slot(H, J) :- object(H), aggregate_all(count, (object(G), G @< H), J).
+% (the objects in the middle: main's edges come from the left, the methods' from the right, and
+% none crosses a column of names)
+region(graph, -1.4, -0.8, 7.8, 10.4).
+point_size(graph, 0.3).   % (points scale with the region, as its words do: they keep their room)
+node(graph, v(V), 0, Y) :- main_slot(V, J), Y is J * 0.85.
+node(graph, v(V), 6.2, Y) :- meth_slot(V, J), Y is 1 + J * 1.3.
+node(graph, o(H), 2.5, Y) :- obj_slot(H, J), Y is 1 + J * 1.55.
+text(graph, col(1), 0, -0.6, "main").  text(graph, col(2), 6.2, -0.6, "methods").  text(graph, col(3), 2.5, -0.6, "objects").
+style(col(I), anchor, middle) :- between(1, 3, I).
+style(col(I), tone, mid) :- between(1, 3, I).
+style(col(I), size, 14) :- between(1, 3, I).
+% (main's names on the left of its points, where no edge goes; the methods' on the right; words
+% of the region, as the points are: they keep their room at any size)
+text(graph, vname(V), -0.5, Y, V) :- in_main(V, _), node(graph, v(V), _, Y0), Y is Y0 + 0.12.
+style(vname(V), anchor, end) :- in_main(V, _).
+style(vname(V), tone, hi) :- in_main(V, _), \+ imprecise(V), \+ who(V).
+style(vname(V), tone, hot) :- in_main(V, _), imprecise(V).
+style(vname(V), tone, hot) :- who(V).
+style(vname(V), size, 15) :- in_main(V, _).
+text(graph, vname(V), 6.55, Y, V) :- in_method(V, _), node(graph, v(V), _, Y0), Y is Y0 + 0.12.
+style(vname(V), tone, hi) :- in_method(V, _), \+ who(V).
+style(vname(V), size, 15) :- in_method(V, _).
+% (an object's name and class as words of the region, on its cleared plate: they shrink with it)
+text(graph, on(H), 2.98, Y, H) :- object(H), obj_slot(H, J), Y is 1.05 + J * 1.55.
+text(graph, oc(H), 2.98, Y, C) :- object(H), htype(H, C), obj_slot(H, J), Y is 1.42 + J * 1.55.
+style(on(H), tone, hi) :- object(H).  style(on(H), size, 14) :- object(H).
+style(oc(H), tone, mid) :- object(H).  style(oc(H), size, 12) :- object(H).
+glyph(o(H), P) :- object(H), htype(H, C), picture(C, P).
+picture(box, o_box). picture(a, o_thing). picture(c, o_thing). picture(factory, o_factory).
+size(o(H), 2.7) :- object(H).
+style(o(H), tone, line) :- object(H).
+% (cleared ground under each picture and its name, as a PLATO character's cell was: the edges stop
+% at its edge, and none runs through a name)
+node(graph, plate(H), X, Y) :- node(graph, o(H), X, Y).
+shape(plate(H), square) :- object(H).
+color(plate(H), bg) :- object(H).
+size(plate(H), 3) :- object(H).
+style(plate(H), z, -1) :- object(H).
+box(graph, oname(H), 2.85, Y0, 4.34, Y1) :- object(H), obj_slot(H, J), Y0 is 0.5 + J * 1.55, Y1 is 1.55 + J * 1.55.
+style(oname(H), tone, bg) :- object(H).
+style(oname(H), fill, bg) :- object(H).
+style(oname(H), fill_alpha, 1) :- object(H).
+
+size(v(V), 1.8) :- avar(V).
+% imprecise: a variable of main that sees more than one object of one type it never holds both of
+:- table seen(_, sum).
+seen(V, 1) :- vpt(V, _).
+style(v(V), tone, hot) :- imprecise(V).
+frame(v(V)) :- imprecise(V).
+imprecise(V) :- in_main(V, _), seen(V, N), N > 1.
+cursor(v(V)) :- who(V).
+fill(v(V)) :- who(V).
+% (each points-to fact a line of the page's own, its head at the object's edge: main's at the
+% picture's left side, the methods' at its name's right side - an edge to the point's centre ran
+% through the picture and its name, its head hidden under them)
+line(graph, pv(V, H), X0, Y0, X1, Y1) :- vpt(V, H), in_main(V, _), node(graph, v(V), _, Y0), node(graph, o(H), _, Y1),
+    X0 is 0.12, X1 is 2.02.
+line(graph, pv(V, H), X0, Y0, X1, Y1) :- vpt(V, H), in_method(V, _), node(graph, v(V), _, Y0), node(graph, o(H), _, Y1),
+    X0 is 6.08, X1 is 4.42.
+arrow(pv(V, H)) :- vpt(V, H), shown_var(V).
+shown_var(V) :- in_main(V, _).
+shown_var(V) :- in_method(V, _).
+style(pv(V, H), tone, line) :- vpt(V, H), in_main(V, _), \+ who(V).
+style(pv(V, H), tone, dim) :- vpt(V, H), in_method(V, _), \+ who(V).
+style(pv(V, H), tone, hot) :- vpt(V, H), who(V).
+style(pv(V, H), width, 1.6) :- vpt(V, H), who(V).
+% (an object's field f: a dotted arc on the left of the column, from the holder's picture to the
+% held one's, bowed the wider the farther it reaches, so it passes clear of the pictures between;
+% its f beside the arc, on cleared ground)
+fbow(B, H, S, W) :- field(B, H), obj_slot(B, JB), obj_slot(H, JH), S is sign(JH - JB), W is 0.22 + 0.06 * abs(JH - JB).
+curve(graph, fo(B, H), 2.12, Y0, 2.12, Y1, Bow) :- fbow(B, H, S, W), node(graph, o(B), _, YB), node(graph, o(H), _, YH),
+    Y0 is YB + 0.3 * S, Y1 is YH - 0.3 * S, Bow is S * W.
+arrow(fo(B, H)) :- field(B, H).
+style(fo(B, H), tone, mid) :- field(B, H).
+style(fo(B, H), dash, [2, 3]) :- field(B, H).
+% (three quarters along its arc: two arcs whose middles meet keep their marks apart)
+fmark_at(B, H, X, Y) :- fbow(B, H, _, W), node(graph, o(B), _, YB), node(graph, o(H), _, YH), X is 2.07 - 0.75 * W,
+    Y is YB + 0.75 * (YH - YB).
+text(graph, fm(B, H), X, Y, "f") :- fmark_at(B, H, X, Y).
+style(fm(B, H), anchor, end) :- field(B, H).
+style(fm(B, H), tone, mid) :- field(B, H).
+style(fm(B, H), size, 12) :- field(B, H).
+box(graph, fmp(B, H), X0, Y0, X1, Y1) :- fmark_at(B, H, X, Y), X0 is X - 0.26, X1 is X + 0.02, Y0 is Y - 0.2, Y1 is Y + 0.2.
+style(fmp(B, H), tone, bg) :- field(B, H).
+style(fmp(B, H), fill, bg) :- field(B, H).
+style(fmp(B, H), fill_alpha, 1) :- field(B, H).
+
+% ================================================================ the panels
+title("Points-to analysis").
+subtitle("which objects each variable of a Java program may point to: k-call-site contexts as lists, cut by take/3.").
+status(T) :- k(K), h(H), aggregate_all(count, pt(_, _, _, _), N), aggregate_all(count, vpt(_, _), M),
+    atomics_to_string(["k = ", K, ", h = ", H, ": ", N, " pt facts, ", M, " vpt · framed: a variable of main that sees two objects · click a variable"], T).
+
+panel(depth, "Contexts", 1).
+span(depth, 1, 1, key, "k, call sites").
+button(depth, 1, K, k(K), K) :- len(K).
+on(depth, k(K)) :- k(K).
+span(depth, 2, 1, key, "h, heap").
+button(depth, 2, N, h(N), N) :- between(0, 1, N).
+on(depth, h(N)) :- h(N).
+span(depth, 3, 1, note, "h = 0: the two boxes make() returns are one object, so u and w see both a and c").
+span(depth, 4, 1, hot, "k = 0: push/3 asks take(-1, C, T), which has no answer - no call is analysed") :- k(0).
+
+panel(code, "The program", 2).
+span(code, I, 1, Tn, L) :- java(I, L, Vs), tone_of(Vs, Tn).
+tone_of(Vs, hot) :- java(_, _, Vs), who(V), member(V, Vs).
+tone_of(Vs, plain) :- java(_, _, Vs), \+ holds_who(Vs).
+holds_who(Vs) :- java(_, _, Vs), who(V), member(V, Vs).
+
+panel(var, "Variable", 3).
+span(var, 1, 1, note, "click a variable") :- \+ who(_).
+span(var, 1, 1, big, V) :- who(V).
+span(var, p(C, H), 1, plain, T) :- who(V), pt(V, C, H, HC), term_to_atom(C, CA), term_to_atom(HC, HA),
+    atomics_to_string(["pt(", V, ", ", CA, ", ", H, ", ", HA, ")"], T).
+span(var, z, 1, note, "pt(V, Context, Object, HeapContext)") :- who(_).
+
+% the objects' pictures (16 x 16 dots: two of PLATO's 8 x 16 characters each)
+% @dots begin the objects' pictures: 19_points_to_dots.py (python -m pdl.dots write ...)
+dots(o_box, 0, "................"). dots(o_box, 1, "................"). dots(o_box, 2, "..############.."). dots(o_box, 3, ".#............#."). dots(o_box, 4, "################"). dots(o_box, 5, "#..............#"). dots(o_box, 6, "#..............#"). dots(o_box, 7, "#....######....#"). dots(o_box, 8, "#....#....#....#"). dots(o_box, 9, "#....######....#"). dots(o_box, 10, "#..............#"). dots(o_box, 11, "#..............#"). dots(o_box, 12, "################"). dots(o_box, 13, "................"). dots(o_box, 14, "................"). dots(o_box, 15, "................").
+dots(o_thing, 0, "................"). dots(o_thing, 1, "................"). dots(o_thing, 2, ".......##......."). dots(o_thing, 3, ".....##..##....."). dots(o_thing, 4, "...##......##..."). dots(o_thing, 5, ".##..........##."). dots(o_thing, 6, ".#.##......##.#."). dots(o_thing, 7, ".#...##..##...#."). dots(o_thing, 8, ".#.....##.....#."). dots(o_thing, 9, ".#......#.....#."). dots(o_thing, 10, ".#......#.....#."). dots(o_thing, 11, ".##.....#....##."). dots(o_thing, 12, "...##...#..##..."). dots(o_thing, 13, ".....##.#.##...."). dots(o_thing, 14, ".......###......"). dots(o_thing, 15, "................").
+dots(o_factory, 0, "................"). dots(o_factory, 1, ".............##."). dots(o_factory, 2, ".............##."). dots(o_factory, 3, ".............##."). dots(o_factory, 4, ".............##."). dots(o_factory, 5, ".#.....#.....##."). dots(o_factory, 6, ".##....##....##."). dots(o_factory, 7, ".#.#...#.#...##."). dots(o_factory, 8, ".#..#..#..#..##."). dots(o_factory, 9, ".#...#.#...#.##."). dots(o_factory, 10, ".#....##....###."). dots(o_factory, 11, ".#............#."). dots(o_factory, 12, ".#.##..##..##.#."). dots(o_factory, 13, ".#.##..##..##.#."). dots(o_factory, 14, ".#............#."). dots(o_factory, 15, ".##############.").
+% @dots end

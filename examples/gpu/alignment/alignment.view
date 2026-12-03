@@ -1,0 +1,173 @@
+% alignment.view - read mapping's page, as rules. alignment.lp computes the Smith-Waterman
+% matrix of 300 read/window pairs at once (h/4, in the (max, +) semiring, 3.6 million cells);
+% it runs beside the page, once (about 0.5 s on the GPU), and the view only reads it. For the
+% pair chosen it draws the matrix as a raster (brighter: a higher local score), the bases of
+% the read (down) and of the window (across), and traces the best local alignment back from
+% the highest cell - each step to the neighbour its value came from (a match or mismatch on
+% the diagonal, a gap across or down) - and writes it out. Below, every pair's score: the
+% copied reads (even pairs) above the 100 that maps them, the random ones (odd) far below.
+% Drawn in PLATO IV's look (the PLATO kit, docs/plato.md) in shades of its orange, not one bit:
+% the matrix is a fine heat map, its scores graded, and dither would lose them. The bases are
+% four shades along the edges, the alignment a white-hot line cut into the heat (a dark
+% border under it), the copied reads' scores bright and the random ones' dim.
+:- use_view(plato).
+:- program(aln, 'alignment.lp', [], []).
+% (no `%! device` here: alignment.lp runs on its own, the GPU - 0.5 s, against 6 s on the CPU - and the
+% view on the server's device, the CPU by default: a new pair takes some 60-100 ms there, twice that on the GPU)
+
+% ================================================================ the state
+chosen(0).             % the pair shown
+
+% ================================================================ what you do
+key(arrowleft). key(arrowright).
+pick(S) :- slid(controls, pair, S).
+pick(S) :- chose(pairs, S), integer(S).
+pick(S) :- chose(pairs, worst), worst_copied(S).
+pick(S) :- chose(pairs, best), best_random(S).
+pick(S) :- pressed(arrowright), chosen(S0), last_pair(L), S is min(L, S0 + 1).
+pick(S) :- pressed(arrowleft), chosen(S0), S is max(0, S0 - 1).
+pick(S) :- down(scores, X, _), S is floor(X), aln:score(S, _).
+pointer(scores).
+add chosen(S) :- pick(S).
+del chosen(S0) :- pick(_), chosen(S0).
+:- table last_pair(max).
+last_pair(S) :- aln:score(S, _).
+% the copied read that scores least, the random one that scores most
+:- table low_copied(min), high_random(max).
+low_copied(K) :- aln:score(S, V), S mod 2 =:= 0, K is V * 1000 + S.
+high_random(K) :- aln:score(S, V), S mod 2 =:= 1, K is V * 1000 + S.
+worst_copied(S) :- low_copied(K), S is K mod 1000.
+best_random(S) :- high_random(K), S is K mod 1000.
+
+panel(controls, "", 1).  bar(controls).
+span(controls, 1, 0, key, "pair").
+range(controls, 1, 1, pair, 0, L, S) :- last_pair(L), chosen(S).
+span(controls, 1, 2, strong, S) :- chosen(S).
+tip(controls, pair, "← →: the pair before, after · or click a score below").
+panel(pairs, "", 2).  bar(pairs).
+option(pairs, 1, none, "Pairs…").
+option(pairs, 1, 0, "0: a copied read").
+option(pairs, 1, 1, "1: a random read").
+option(pairs, 1, worst, Tx) :- worst_copied(S), atomics_to_string([S, ": the copied read that scores least"], Tx).
+option(pairs, 1, best, Tx) :- best_random(S), atomics_to_string([S, ": the random read that scores most"], Tx).
+
+% ================================================================ the pair chosen
+hs(I, J, V) :- chosen(S), aln:h(S, I, J, V).
+ra(I, C) :- chosen(S), aln:a(S, I, C).          % base I of the read (0..3: A C G T)
+wb(J, C) :- chosen(S), aln:b(S, J, C).          % base J of the window
+score(V) :- chosen(S), aln:score(S, V).
+copied :- chosen(S), S mod 2 =:= 0.
+% the best cell (the first, if several)
+:- table best(min).
+best(K) :- score(V), hs(I, J, V), K is I * 1000 + J.
+% where each cell's value came from: the diagonal (a match +2, a mismatch -1), above or left (a gap, -2)
+diag(I, J) :- hs(I, J, V), V > 0, I0 is I - 1, J0 is J - 1, hs(I0, J0, H), ra(I0, C), wb(J0, C), V =:= H + 2.
+diag(I, J) :- hs(I, J, V), V > 0, I0 is I - 1, J0 is J - 1, hs(I0, J0, H), ra(I0, C), wb(J0, D), C =\= D, V =:= H - 1.
+up(I, J) :- hs(I, J, V), V > 0, J > 0, I0 is I - 1, hs(I0, J, H), V =:= H - 2.
+left(I, J) :- hs(I, J, V), V > 0, I > 0, J0 is J - 1, hs(I, J0, H), V =:= H - 2.
+back(I, J, I0, J0, d) :- diag(I, J), I0 is I - 1, J0 is J - 1.
+back(I, J, I0, J, u) :- up(I, J), \+ diag(I, J), I0 is I - 1.
+back(I, J, I, J0, l) :- left(I, J), \+ diag(I, J), \+ up(I, J), J0 is J - 1.
+% the alignment, from the best cell back to a 0: path(K, I, J), K steps back
+path(0, I, J) :- best(K), I is K // 1000, J is K mod 1000.
+path(K1, I0, J0) :- path(K, I, J), back(I, J, I0, J0, _), K1 is K + 1.
+:- table steps(max).
+steps(K) :- path(K, _, _).
+% its columns from the start, P = 0..: the read's base, the window's (or a gap: -), and a mark
+base(0, 'A'). base(1, 'C'). base(2, 'G'). base(3, 'T').
+column(P, R, M, W) :- path(K, I, J), back(I, J, _, _, d), steps(N), P is N - 1 - K, I0 is I - 1, J0 is J - 1,
+    ra(I0, C), wb(J0, D), base(C, R), base(D, W), mark(C, D, M).
+column(P, R, ' ', '-') :- path(K, I, J), back(I, J, _, _, u), steps(N), P is N - 1 - K, I0 is I - 1, ra(I0, C), base(C, R).
+column(P, '-', ' ', W) :- path(K, I, J), back(I, J, _, _, l), steps(N), P is N - 1 - K, J0 is J - 1, wb(J0, D), base(D, W).
+mark(C, C, '|') :- base(C, _).
+mark(C, D, '.') :- base(C, _), base(D, _), C =\= D.
+:- table matches(sum), mismatches(sum), gaps(sum).
+matches(N) :- column(_, _, '|', _), N = 1.
+mismatches(N) :- column(_, _, '.', _), N = 1.
+gaps(N) :- column(_, _, ' ', _), N = 1.
+% the alignment written out, 40 columns a line: line(Row, P, Read, Marks, Window) - the text so far
+line(Q, P, R, M, W) :- column(P, R, M, W), P mod 40 =:= 0, Q is P // 40.
+line(Q, P, R, M, W) :- line(Q, P0, R0, M0, W0), P is P0 + 1, P mod 40 =\= 0, column(P, R1, M1, W1),
+    atom_concat(R0, R1, R), atom_concat(M0, M1, M), atom_concat(W0, W1, W).
+:- table line_end(_, max).
+line_end(Q, P) :- line(Q, P, _, _, _).
+
+% ================================================================ the panels
+panel(pair, "", 1).
+span(pair, 1, 1, big, V) :- score(V).
+span(pair, 1, 2, note, "the best local score") :- score(_).
+span(pair, 2, 1, hot, "mapped (≥ 100)") :- score(V), V >= 100.
+span(pair, 2, 1, dim, "not mapped (< 100)") :- score(V), V < 100.
+span(pair, 3, 1, note, Tx) :- copied, chosen(S), O is S mod 17, atomics_to_string(["the read was copied from the window at ", O, ", about one base in ten changed"], Tx).
+span(pair, 3, 1, note, "the read is random") :- \+ copied, chosen(_).
+span(pair, 4, 1, key, "matches").  span(pair, 4, 2, strong, N) :- matches(N).
+span(pair, 4, 3, key, "mismatches").  span(pair, 4, 4, strong, N) :- mismatches(N).
+span(pair, 4, 5, key, "gaps").  span(pair, 4, 6, strong, N) :- gaps(N).
+span(pair, 4, 6, strong, 0) :- \+ gaps(_), matches(_).
+span(pair, 4, 4, strong, 0) :- \+ mismatches(_), matches(_).
+span(pair, 5, 1, note, "alignment.lp is filling 300 matrices…") :- \+ score(_).
+span(pair, 6, 1, note, "along the edges the bases, A brightest, then C, G, T") :- score(_).
+panel(all, "All pairs", 2).
+span(all, 1, 1, key, "mapped").  span(all, 1, 2, strong, Tx) :- aln:mapped_pairs(N), atomics_to_string([N, " of 300"], Tx).
+span(all, 2, 1, key, "random reads mapped").  span(all, 2, 2, strong, N) :- aln:false_hits(N).
+span(all, 2, 2, strong, 0) :- aln:mapped_pairs(_), \+ aln:false_hits(_).
+span(all, 1, 3, note, "· in the chart: copied reads bright, random ones dim").
+
+% ================================================================ the picture
+title("Read mapping").
+subtitle("Smith-Waterman local alignment of 300 read/window pairs at once: the recurrence as rules in the (max, +) semiring (alignment.lp).").
+status(Tx) :- chosen(S), score(V), steps(N), atomics_to_string(["pair ", S, " · score ", V, " · ", N, " columns · read down (100 bases) · window across (120)"], Tx).
+% the matrix: H(I, J) at column J, row I (I read bases and J window bases consumed)
+region(matrix, -3, -3, 121.5, 101.5).  region_order(matrix, 0).
+:- table top(max).
+top(V) :- aln:score(_, V).
+cells(matrix, h, J, I, V) :- hs(I, J, H), top(T), V is (H / T) ** 0.8.
+ramp(h, heat).  style(h, fade, true).
+% the bases, a shade each (A brightest, then C, G, T): the read's down the left, the window's along the top
+cells(matrix, bases, -2, Y, V) :- ra(I, C), Y is I + 1, shade(C, V).
+cells(matrix, bases, X, -2, V) :- wb(J, C), X is J + 1, shade(C, V).
+ramp(bases, heat).
+shade(0, 1.0). shade(1, 0.72). shade(2, 0.5). shade(3, 0.3).
+% the alignment traced back: a white-hot line, a dark border under it (it runs through the heat)
+% (the border as lines, the line as a polyline: every line is drawn before every polyline,
+% whatever order the rows come in)
+line(matrix, trace(0), X0, Y0, X1, Y1) :- path(K, I, J), K1 is K + 1, path(K1, I1, J1),
+    X0 is J + 0.5, Y0 is I + 0.5, X1 is J1 + 0.5, Y1 is I1 + 0.5.
+polyline(matrix, trace(1), K, X, Y) :- path(K, I, J), X is J + 0.5, Y is I + 0.5.
+style(trace(0), tone, bg).  style(trace(0), width, 4.2).  style(trace(0), glow, false).
+style(trace(1), tone, hot).  style(trace(1), width, 1.4).
+node(matrix, top_cell, X, Y) :- best(K), X is K mod 1000 + 0.5, Y is K // 1000 + 0.5.
+color(top_cell, hot).  size(top_cell, 1.2).  halo(top_cell).
+box(matrix, frame, 0, 0, 121, 101).
+style(frame, tone, dim).  style(frame, glow, false).
+% the alignment, written out
+region(written, 0, 0, 62, 22).  region_order(written, 1).
+text(written, row(Q, 0), 0, Y, "read") :- line_end(Q, _), Y is Q * 7.4 + 1.
+text(written, row(Q, 2), 0, Y, "window") :- line_end(Q, _), Y is Q * 7.4 + 5.8.
+text(written, seq(Q, 0), 7.5, Y, R) :- line_end(Q, P), line(Q, P, R, _, _), Y is Q * 7.4 + 1.
+text(written, seq(Q, 1), 7.5, Y, M) :- line_end(Q, P), line(Q, P, _, M, _), Y is Q * 7.4 + 3.4.
+text(written, seq(Q, 2), 7.5, Y, W) :- line_end(Q, P), line(Q, P, _, _, W), Y is Q * 7.4 + 5.8.
+style(row(Q, K), tone, mid) :- line_end(Q, _), between(0, 2, K).
+style(seq(Q, 0), tone, hi) :- line_end(Q, _).
+style(seq(Q, 1), tone, hot) :- line_end(Q, _).
+style(seq(Q, 2), tone, line) :- line_end(Q, _).
+style(seq(Q, K), font, mono) :- line_end(Q, _), between(0, 2, K).
+style(seq(Q, K), size, 15) :- line_end(Q, _), between(0, 2, K).
+style(row(Q, K), size, 14) :- line_end(Q, _), between(0, 2, K).
+% every pair's score: copied reads bright, random ones dim; the line at 100 maps a read
+% (a score V drawn V / 2 high: a flat chart, so that its text and the alignment's can be large)
+region(scores, -2, 112, 392, -8).  region_order(scores, 2).
+line(scores, copied_bar, X, 0, X, Y) :- aln:score(S, V), S mod 2 =:= 0, X is S + 0.5, Y is V / 2.
+line(scores, random_bar, X, 0, X, Y) :- aln:score(S, V), S mod 2 =:= 1, X is S + 0.5, Y is V / 2.
+style(copied_bar, tone, line).  style(copied_bar, width, 0.9).  style(copied_bar, glow, false).
+style(random_bar, tone, dim).  style(random_bar, width, 0.9).  style(random_bar, glow, false).
+line(scores, threshold, 0, 50, 300, 50).
+style(threshold, tone, mid).  style(threshold, dash, [4, 4]).
+text(scores, threshold_label, 304, 50, "100: mapped").
+style(threshold_label, tone, mid).  style(threshold_label, size, 15).
+% (a polyline: drawn after the bars, which are lines)
+polyline(scores, pick, 0, X, -6) :- chosen(S), X is S + 0.5.
+polyline(scores, pick, 1, X, 101) :- chosen(S), X is S + 0.5.
+style(pick, tone, hot).  style(pick, width, 1.2).
+text(scores, scores_label, 0, 107, "every pair's score (click: that pair)").
+style(scores_label, tone, mid).  style(scores_label, size, 15).

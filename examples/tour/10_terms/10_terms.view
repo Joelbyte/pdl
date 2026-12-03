@@ -1,0 +1,104 @@
+% 10_terms.view - the page of 10_terms.lp, as rules: terms as values. Above, the roads and the
+% routes the program builds as lists (route/4, at most four roads): click a place to start
+% from, then one to go to; every route between them is listed, simple or not (a route that
+% visits a place twice), and the one chosen is drawn along the roads, its stops numbered.
+% Below, the shapes of shape/1, records taken apart by area/2: each drawn to scale, with its area.
+% Drawn in PLATO's look (the kit: pdl/views/plato.view, docs/plato.md), one bit a dot: names and
+% stop numbers outside the map; the shapes filled with PLATO's patterns (series s1, s2, s4).
+:- use_view(plato).
+plato_theme(plato1).   % (one bit a dot)
+:- include('10_terms.lp').
+
+% ================================================================ the state
+from(a).               % the route's start
+to(d).                 % its end
+next_click(from).      % what a click on a place sets next
+:- state pick/1.       % the route chosen (a list)
+
+add from(X) :- clicked(node, X), place(X), next_click(from).
+del from(_) :- clicked(node, X), place(X), next_click(from).
+add to(X) :- clicked(node, X), place(X), next_click(to).
+del to(_) :- clicked(node, X), place(X), next_click(to).
+add next_click(to) :- clicked(node, X), place(X), next_click(from).
+add next_click(from) :- clicked(node, X), place(X), next_click(to).
+del next_click(_) :- clicked(node, X), place(X).
+del pick(_) :- clicked(node, X), place(X).
+add pick(R) :- clicked(routes, R).
+del pick(_) :- clicked(routes, _).
+
+% ================================================================ the routes
+place(X) :- road(X, _).
+place(X) :- road(_, X).
+spot(a, 0, 0). spot(b, 2, 0). spot(c, 3, 1.3). spot(d, 1, 1.6).
+asked(R, N) :- from(X), to(Y), route(X, Y, R, N).
+shown(R) :- pick(R), asked(R, _).
+shown(R) :- \+ pick(_), from(X), to(Y), aggregate_all(min(N), route(X, Y, _, N), M), route(X, Y, R, M).
+stop(R, I, X) :- shown(R), length(R, L), L1 is L - 1, between(0, L1, I), nth0(I, R, X).
+region(roads, -0.75, -0.65, 3.75, 2.25).
+region_order(roads, 0).
+node(roads, X, PX, PY) :- place(X), spot(X, PX, PY).
+% each name outside the map, away from its middle (where no road runs near it); under it, the
+% numbers of the stops the chosen route makes there (a place twice: two numbers)
+name_at(X, TX, TY, A) :- spot(X, PX, PY), PX < 1.5, TX is PX - 0.2, TY is PY + 0.22 * sign(PY - 0.8) - 0.03, A = end.
+name_at(X, TX, TY, A) :- spot(X, PX, PY), PX >= 1.5, TX is PX + 0.2, TY is PY + 0.22 * sign(PY - 0.8) - 0.03, A = start.
+text(roads, name(X), TX, TY, X) :- place(X), name_at(X, TX, TY, _).
+style(name(X), anchor, A) :- name_at(X, _, _, A).
+style(name(X), size, 21) :- place(X).
+style(name(X), tone, hi) :- place(X).
+size(X, 1.5) :- place(X).
+cursor(X) :- from(X).
+frame(X) :- to(X).
+edge(X, Y) :- road(X, Y).
+edge_style(X, Y, arrow) :- road(X, Y).
+edge_style(X, Y, lit) :- shown(R), stop(R, I, X), I1 is I + 1, stop(R, I1, Y).
+% the route chosen, its stops numbered under the names (a place twice: two numbers)
+stops_at(X, T) :- shown(R), place(X), findall(I1, (stop(R, I, X), I1 is I + 1), L), L \== [], atomic_list_concat(L, " · ", T).
+text(roads, n(X), TX, TY, T) :- stops_at(X, T), name_at(X, TX, Y0, _), TY is Y0 + 0.16.
+style(n(X), anchor, A) :- name_at(X, _, _, A).
+style(n(X), tone, hot) :- place(X).
+style(n(X), size, 17) :- place(X).
+
+% ================================================================ the shapes, to scale
+region(shapes, -0.5, -0.5, 25, 7.5).
+region_order(shapes, 1).
+region_scale(shapes, 0.8).
+arc(shapes, circle, 2, 3, R, 0, 359.9) :- shape(circle(R)).
+box(shapes, rect, 7.5, 1, X1, Y1) :- shape(rect(W, H)), X1 is 7.5 + W, Y1 is 1 + H.
+box(shapes, square, 13.5, 0, X1, S) :- shape(square(S)), X1 is 13.5 + S.
+text(shapes, label, 19.5, 2.5, "label(big)") :- named(label(big)).
+% under each shape, centred: the term, and its area on a line of its own
+text(shapes, a(T), X, 5.85, TA) :- area(T, _), at_x(T, X), term_to_atom(T, TA).
+text(shapes, av(T), X, 6.95, L) :- area(T, A), at_x(T, X), atomics_to_string(["area ", A], L).
+at_x(circle(R), 2) :- shape(circle(R)).
+at_x(rect(W, H), X) :- shape(rect(W, H)), X is 7.5 + W / 2.
+at_x(square(S), X) :- shape(square(S)), X is 13.5 + S / 2.
+style(a(T), anchor, middle) :- area(T, _).
+style(av(T), anchor, middle) :- area(T, _).
+style(av(T), tone, line) :- area(T, _).
+style(av(T), size, 19) :- area(T, _).
+style(circle, tone, line).  style(circle, fill, s1).  style(circle, fill_alpha, 0.12).
+style(rect, tone, line).  style(rect, fill, s2).  style(rect, fill_alpha, 0.12).
+style(square, tone, line).  style(square, fill, s4).  style(square, fill_alpha, 0.12).
+style(label, tone, hi).
+style(a(T), tone, mid) :- area(T, _).
+style(a(T), size, 19) :- area(T, _).
+style(label, size, 20).
+
+% ================================================================ the panels
+title("Terms and lists").
+subtitle("compound terms and lists are values: routes built as lists (bounded by length), taken apart by suffix/2.").
+status(T) :- from(X), to(Y), next_click(W), atomics_to_string(["routes from ", X, " to ", Y, " · click a place: the route's ", W, " · click a route: drawn"], T).
+
+panel(routes, "Routes", 1).
+span(routes, 0, 1, key, T) :- from(X), to(Y), atomics_to_string(["route(", X, ", ", Y, ", R, N)"], T).
+link(routes, r(N, R), 1, R, T) :- asked(R, N), term_to_atom(R, A), atomics_to_string(["R = ", A, ", N = ", N], T).
+span(routes, r(N, R), 2, mid, "simple") :- asked(R, N), simple(R).
+span(routes, r(N, R), 2, hot, "visits a place twice") :- asked(R, N), \+ simple(R).
+on(routes, R) :- shown(R).
+span(routes, z, 1, note, "none within four roads") :- from(_), \+ asked(_, _).
+span(routes, z2, 1, note, "simple(R) :- route(_, _, R, _), \\+ repeated(R).   repeated(R) :- suffix([X|T], R), visits(T, X).").
+
+panel(terms, "Shapes", 2).
+span(terms, a(T), 1, plain, L) :- area(T, A), term_to_atom(T, TA), atomics_to_string(["area(", TA, ", ", A, ")"], L).
+span(terms, b, 1, plain, "named(label(big)): atom(big) holds") :- named(label(big)).
+span(terms, c, 1, note, "area(circle(R), A) :- shape(circle(R)), A is 3 * R * R.").

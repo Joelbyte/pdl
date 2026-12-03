@@ -1,0 +1,184 @@
+% tsp.view - the page of tsp.lp, as rules: the cities, every distance between them, and the
+% shortest tour (the program's Held-Karp: path(S, X, C) over sets S, its tour/1), lit. The
+% view walks path/3 back from tour/1 to find the tour's order; every cost is the program's.
+% n/1 and dist/3, the program's facts, are the view's state (parameters): drag a city and the
+% distances become the map's (tenths of the first map's unit), click an empty spot for a new
+% city (up to 7), and the program answers again.
+% Drawn as a PLATO map (the kit, pdl/views/plato.view; docs/plato.md), one bit a dot: each town a
+% 16 x 16 dot picture (tsp_dots.py; home, where the tour starts, a house with its flag up), the
+% tour in bright lines, the other roads dotted and dim, the map's frame faint.
+:- use_view(plato).
+:- include('tsp.lp').
+
+% ================================================================ the state
+% home(C, X, Y): where city C is drawn at first (tsp.lp's distances fit these places, roughly)
+home(0, 250, 300). home(1, 700, 300). home(2, 700, 620). home(3, 250, 620).
+:- state city/3.
+:- state n/1.          % the number of cities (tsp.lp's own, as it starts)
+:- state dist/3.       % the distances (tsp.lp's own; the map's, once a city has moved)
+:- state mapped/0.     % the distances are the map's
+:- state stale/0.      % the places changed: the distances follow
+:- state grab/1.       % the city being dragged
+:- state orig/3.       % (tsp.lp's own distances, to go back to)
+:- state booted/0.
+
+add booted :- \+ booted.
+add city(C, X, Y) :- \+ booted, home(C, X, Y).
+add orig(I, J, D) :- \+ booted, dist(I, J, D).
+
+pointer(map).
+near(C) :- down(map, X, Y), city(C, CX, CY), (X - CX) ** 2 + (Y - CY) ** 2 < 1600.
+:- table near_one(min).
+near_one(C) :- near(C).
+add grab(C) :- near_one(C).
+del grab(C) :- up(map, _, _), grab(C).
+% a drag's points since the last step: the one farthest along (from where the city is)
+:- table reach2(max).
+reach2(D) :- grab(C), city(C, CX, CY), drag(map, X, Y), D is (X - CX) ** 2 + (Y - CY) ** 2.
+moved_to(C, X, Y) :- grab(C), city(C, CX, CY), drag(map, X, Y), reach2(D), (X - CX) ** 2 + (Y - CY) ** 2 =:= D.
+:- table moved_x(min).
+moved_x(X) :- moved_to(_, X, _).
+move(C, PX, PY) :- moved_to(C, X, Y), moved_x(X), PX is max(20, min(980, round(X))), PY is max(20, min(780, round(Y))).
+:- table move_one(min).
+move_one(C) :- move(C, _, _).
+del city(C, X, Y) :- move_one(C), city(C, X, Y).
+add city(C, X, Y) :- move_one(C), move(C, X, Y).
+% a new city: a press away from every city
+new_city(N, PX, PY) :- down(map, X, Y), \+ near(_), n(N), N < 7, PX is round(X), PY is round(Y).
+add city(N, X, Y) :- new_city(N, X, Y).
+add n(N1) :- new_city(N, _, _), N1 is N + 1.
+del n(N) :- new_city(N, _, _).
+% the last city goes
+add n(N1) :- clicked(tools, remove), n(N), N > 3, N1 is N - 1.
+del n(N) :- clicked(tools, remove), n(N), N > 3.
+del city(C, X, Y) :- clicked(tools, remove), n(N), N > 3, C is N - 1, city(C, X, Y).
+% any change of the map: the distances are the map's (tenths of 150 units)
+changed :- move_one(_).
+changed :- new_city(_, _, _).
+changed :- clicked(tools, remove), n(N), N > 3.
+add stale :- changed.
+add mapped :- changed.
+del stale :- stale.
+del dist(I, J, D) :- stale, dist(I, J, D).
+add dist(I, J, D) :- stale, n(N), city(I, XI, YI), city(J, XJ, YJ), I < J, J < N,
+    D is max(1, round(sqrt((XI - XJ) ** 2 + (YI - YJ) ** 2) / 15)).
+% back to tsp.lp's own
+del city(C, X, Y) :- clicked(tools, reset), city(C, X, Y).
+add city(C, X, Y) :- clicked(tools, reset), home(C, X, Y).
+del n(N) :- clicked(tools, reset), n(N).
+add n(4) :- clicked(tools, reset).
+del mapped :- clicked(tools, reset).
+del dist(I, J, D) :- clicked(tools, reset), dist(I, J, D).
+add dist(I, J, D) :- clicked(tools, reset), orig(I, J, D).
+
+% ================================================================ the tour, walked back through path/3
+% the full set's paths that close the cheapest tour; then, from the last city back to 0, at
+% each step the city before (the least, where two tie) whose path costs the rest exactly
+full(S) :- n(N), path(S, _, _), card(S) =:= N.
+:- table last_city(min).
+last_city(X) :- full(S), path(S, X, C0), X =\= 0, d(X, 0, D), tour(T), C0 + D =:= T.
+:- table before(_, _, min).
+before(S, X, Y) :- path(S, X, C), X =\= 0, S0 is S \ {X}, path(S0, Y, C0), d(Y, X, D), C0 + D =:= C.
+back(S, X) :- full(S), last_city(X).
+back(S0, Y) :- back(S, X), X =\= 0, before(S, X, Y), S0 is S \ {X}.
+leg(Y, X) :- back(S, X), X =\= 0, before(S, X, Y).
+leg(X, 0) :- last_city(X).
+on_tour(A, B) :- leg(A, B).
+on_tour(B, A) :- leg(A, B).
+order(0, 0).
+order(K, X) :- order(K0, Y), leg(Y, X), X =\= 0, n(N), K0 < N, K is K0 + 1.   % (at most the cities: legs may close a cycle)
+seq(0, "0").
+seq(K, T) :- seq(K0, T0), K is K0 + 1, order(K, X), atomics_to_string([T0, " → ", X], T).
+tour_text(T) :- n(N), K is N - 1, seq(K, T0), atomics_to_string([T0, " → 0"], T).
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: towns, roads and words are lines and characters - nothing here needs a shade)
+title("Travelling salesman").
+subtitle("Held-Karp over finite sets in the (min, +) semiring: tsp.lp's path(S, X, C), the shortest tour, and the Hamiltonian paths counted.").
+status(T) :- tour(C), n(N), hamiltonian(H), unit(U),
+    atomics_to_string(["shortest tour ", C, U, " · ", N, " cities, ", H, " Hamiltonian paths from 0 · drag a city · click an empty spot: a new one"], T).
+unit("") :- \+ mapped.
+unit(" tenths") :- mapped.
+region(map, 0, 0, 1000, 800).
+point_size(map, 50).               % (a point of size 1: 50 of the map's units - a town, its plate and its name all in them)
+box(map, frame, 4, 4, 996, 796).   % (the map's edge: quiet)
+style(frame, tone, faint).
+% the towns: dot pictures (below), home the start
+node(map, C, X, Y) :- n(N), city(C, X, Y), C < N.
+glyph(C, town) :- n(N), city(C, _, _), C < N, C > 0.
+glyph(0, home).
+size(C, 1.6) :- n(N), city(C, _, _), C < N.
+style(C, tone, line) :- n(N), city(C, _, _), C < N.
+% (a dark plate under each, as a PLATO character's cell is cleared: the roads stop at its edge; the
+% town's number on it, under the picture - over it near the map's foot. As points' labels the
+% numbers went to the first spot clear of other points: on a road)
+town(C, X, Y) :- n(N), city(C, X, Y), C < N.
+name_of(0, "0 start").
+name_of(C, T) :- town(C, _, _), C > 0, atomics_to_string([C], T).
+name_dy(C, 62) :- town(C, _, Y), Y =< 700.
+name_dy(C, -62) :- town(C, _, Y), Y > 700.
+half_w(0, 66).
+half_w(C, 46) :- town(C, _, _), C > 0.
+box(map, plate(C), X0, Y0, X1, Y1) :- town(C, X, Y), half_w(C, W), name_dy(C, DY), X0 is X - W, X1 is X + W,
+    Y0 is Y + min(-46, DY - 18), Y1 is Y + max(46, DY + 18).
+style(plate(C), tone, bg) :- town(C, _, _).
+style(plate(C), fill, bg) :- town(C, _, _).
+style(plate(C), fill_alpha, 1) :- town(C, _, _).
+text(map, tn(C), X, Y1, T) :- town(C, X, Y), name_of(C, T), name_dy(C, DY), Y1 is Y + DY.
+style(tn(C), anchor, middle) :- town(C, _, _).
+style(tn(C), size, 15) :- town(C, _, _).
+style(tn(C), tone, hi) :- town(C, _, _).
+cursor(C) :- grab(C).
+% the roads: the tour lit, the rest dotted and dim
+edge(I, J) :- d(I, J, _), I < J.
+edge_style(I, J, straight) :- d(I, J, _), I < J.
+edge_style(I, J, lit) :- on_tour(I, J), I < J.
+% (each road's length on a plate of its own, on the road: a tour's at its middle, another's 0.4 of
+% the way from its lower city - the page's edge marks sat on their own line, and the crossing
+% diagonals of a square map put both at one spot)
+marked(I, J, D) :- d(I, J, D), I < J, n(N), N =< 5.
+marked(I, J, D) :- d(I, J, D), I < J, n(N), N > 5, on_tour(I, J).
+mark_t(I, J, 0.5) :- marked(I, J, _), on_tour(I, J).
+mark_t(I, J, 0.4) :- marked(I, J, _), \+ on_tour(I, J).
+mark_at(I, J, X, Y, D) :- marked(I, J, D), mark_t(I, J, T), city(I, XI, YI), city(J, XJ, YJ),
+    X is XI + T * (XJ - XI), Y is YI + T * (YJ - YI).
+box(map, mp(I, J), X0, Y0, X1, Y1) :- mark_at(I, J, X, Y, D), atom_length(D, L), W is 8 + 9 * L,
+    X0 is X - W, X1 is X + W, Y0 is Y - 17, Y1 is Y + 17.
+style(mp(I, J), tone, bg) :- marked(I, J, _).
+style(mp(I, J), fill, bg) :- marked(I, J, _).
+style(mp(I, J), fill_alpha, 1) :- marked(I, J, _).
+text(map, mt(I, J), X, Y, D) :- mark_at(I, J, X, Y, D).
+style(mt(I, J), anchor, middle) :- marked(I, J, _).
+style(mt(I, J), size, 13) :- marked(I, J, _).
+style(mt(I, J), tone, hi) :- marked(I, J, _), on_tour(I, J).
+style(mt(I, J), tone, mid) :- marked(I, J, _), \+ on_tour(I, J).
+style(e(I, J), tone, dim) :- d(I, J, _), I < J, \+ on_tour(I, J).
+style(e(I, J), dash, [1, 4]) :- d(I, J, _), I < J, \+ on_tour(I, J).
+style(e(I, J), width, 1.8) :- on_tour(I, J), I < J.
+
+% the towns' pictures (16 x 16 dots: two of PLATO's 8 x 16 characters each)
+% @dots begin (made by tsp_dots.py: python -m pdl.dots write tsp_dots.py tsp.view)
+dots(town, 0, "................"). dots(town, 1, ".......##......."). dots(town, 2, ".......##......."). dots(town, 3, "......#..#......"). dots(town, 4, "......#..#......"). dots(town, 5, "......####......"). dots(town, 6, "..#...#..#...#.."). dots(town, 7, ".#.#..#..#..#.#."). dots(town, 8, "#...#.#..#.#...#"). dots(town, 9, "#####.#..#.#####"). dots(town, 10, "#...#.#..#.#...#"). dots(town, 11, "#.#.#.#..#.#.#.#"). dots(town, 12, "#####.####.#####"). dots(town, 13, "................"). dots(town, 14, "................"). dots(town, 15, "................").
+dots(home, 0, "...........#...."). dots(home, 1, "...........###.."). dots(home, 2, "...........####."). dots(home, 3, "...........#...."). dots(home, 4, "......##...#...."). dots(home, 5, ".....####..#...."). dots(home, 6, "....######.#...."). dots(home, 7, "...##########..."). dots(home, 8, "..############.."). dots(home, 9, ".##############."). dots(home, 10, "...#........#..."). dots(home, 11, "...#.##..##.#..."). dots(home, 12, "...#.##..##.#..."). dots(home, 13, "...#.....##.#..."). dots(home, 14, "...#.....##.#..."). dots(home, 15, "...##########...").
+% @dots end
+
+% ================================================================ the panels
+panel(tools, "", 1).  bar(tools).
+button(tools, 1, 1, remove, "Remove the last city").
+off(tools, remove) :- n(N), N =< 3.
+button(tools, 1, 2, reset, "Reset").
+panel(facts, "What tsp.lp derives", 2).
+span(facts, 1, 1, key, "tour(C)").
+span(facts, 1, 2, hot, C) :- tour(C).
+span(facts, 2, 1, key, "tour2(C)").
+span(facts, 2, 2, plain, C) :- tour2(C).
+span(facts, 2, 3, note, "(the same, as a body aggregate)").
+span(facts, 3, 1, key, "the tour").
+span(facts, 3, 2, strong, T) :- tour_text(T).
+span(facts, 4, 1, key, "hamiltonian(K)").
+span(facts, 4, 2, plain, K) :- hamiltonian(K).
+span(facts, 4, 3, note, "(paths from 0 through every city: the counting semiring)").
+span(facts, 5, 1, key, "path(S, X, C)").
+span(facts, 5, 2, plain, T) :- aggregate_all(count, path(_, _, _), K), atomics_to_string([K, " states: a set of cities visited, the last"], T).
+span(facts, 6, 1, note, "distances: tsp.lp's own") :- \+ mapped.
+span(facts, 6, 1, note, "distances: the map's, in tenths of a unit") :- mapped.

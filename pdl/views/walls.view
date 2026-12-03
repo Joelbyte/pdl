@@ -1,0 +1,37 @@
+% walls.view - walls, doors and floor as figures (pdl/views/figure.view), in the Game & Watch manner:
+% a view library (use_view(walls)), part of the PLATO kit (pdl/views/plato.view brings it, and
+% its board/5 draws a board with it). A wall is LCD segments, one a side of a floor square, pointed at
+% both ends as a digit's segments are - where two meet at a corner, a gap and the points' bevel, as
+% on the glass; the floor a small square segment a tile; a door a slab across its passage. Grid 64,
+% y down. A wall segment is shown centred on the side it stands on, so its bar lies along the
+% grid's middle: wall_h on a north or south side, wall_v on an east or west one. (Ember Vaults'
+% map is drawn with these: vaults.view's wseg, flr and door points.)
+:- use_view(figure).
+
+% a side running across (north, south): a bar from point to point
+fig_grid(wall_h, 64).
+fig_part(wall_h, bar, 10, fill).
+fig_pt(wall_h, bar, 0, 3, 32). fig_pt(wall_h, bar, 1, 6, 29.2). fig_pt(wall_h, bar, 2, 58, 29.2).
+fig_pt(wall_h, bar, 3, 61, 32). fig_pt(wall_h, bar, 4, 58, 34.8). fig_pt(wall_h, bar, 5, 6, 34.8).
+
+% a side running down (east, west): the same bar, upright
+fig_grid(wall_v, 64).
+fig_part(wall_v, bar, 10, fill).
+fig_pt(wall_v, bar, 0, 32, 3). fig_pt(wall_v, bar, 1, 34.8, 6). fig_pt(wall_v, bar, 2, 34.8, 58).
+fig_pt(wall_v, bar, 3, 32, 61). fig_pt(wall_v, bar, 4, 29.2, 58). fig_pt(wall_v, bar, 5, 29.2, 6).
+
+% the floor: a small square segment, its corners eased, in the middle of the tile
+fig_grid(floor, 64).
+fig_part(floor, tile, 10, fill). fig_round(floor, tile, 1).
+fig_pt(floor, tile, 0, 28.6, 28.6). fig_pt(floor, tile, 1, 35.4, 28.6). fig_pt(floor, tile, 2, 35.4, 35.4). fig_pt(floor, tile, 3, 28.6, 35.4).
+
+% a door: a slab across the passage, between the walls' segments, a round knob cut in it - door_v
+% across a passage running east and west, door_h across one running north and south
+fig_grid(door_v, 64).
+fig_part(door_v, slab, 10, fill).
+fig_pt(door_v, slab, 0, 28.2, 9). fig_pt(door_v, slab, 1, 35.8, 9). fig_pt(door_v, slab, 2, 38, 11.2). fig_pt(door_v, slab, 3, 38, 52.8). fig_pt(door_v, slab, 4, 35.8, 55). fig_pt(door_v, slab, 5, 28.2, 55). fig_pt(door_v, slab, 6, 26, 52.8). fig_pt(door_v, slab, 7, 26, 11.2).
+fig_part(door_v, knob, 20, cut). fig_oval(door_v, knob, 32, 37, 2, 2).
+fig_grid(door_h, 64).
+fig_part(door_h, slab, 10, fill).
+fig_pt(door_h, slab, 0, 9, 28.2). fig_pt(door_h, slab, 1, 9, 35.8). fig_pt(door_h, slab, 2, 11.2, 38). fig_pt(door_h, slab, 3, 52.8, 38). fig_pt(door_h, slab, 4, 55, 35.8). fig_pt(door_h, slab, 5, 55, 28.2). fig_pt(door_h, slab, 6, 52.8, 26). fig_pt(door_h, slab, 7, 11.2, 26).
+fig_part(door_h, knob, 20, cut). fig_oval(door_h, knob, 37, 32, 2, 2).

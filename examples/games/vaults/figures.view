@@ -1,0 +1,1225 @@
+% figures.view - the heroes as figures: parts in order, each a fill, a join, a cut or behind
+% (pdl/views/figure.view says what each means and how a page draws them). Edit a number and the
+% figure changes - in the game and in pdl/figure.py's pictures alike. The grid is 64 units a
+% side, y down; l and r are as you look at the figure.
+:- use_view(figure).
+
+% ---------------------------------------------------------------- the barbarian
+fig_grid(barbarian, 64).
+% the axe: its haft, two blades, the edge cut in one
+fig_part(barbarian, axe_haft, 10, fill). fig_limb(barbarian, axe_haft, 16, 40, 10, 62, 1, 1, 0).
+fig_part(barbarian, axe_blade_l, 20, fill). fig_round(barbarian, axe_blade_l, 2).
+    fig_pt(barbarian, axe_blade_l, 0, 10.5, 49). fig_pt(barbarian, axe_blade_l, 1, 5, 46).
+    fig_pt(barbarian, axe_blade_l, 2, 2, 51). fig_pt(barbarian, axe_blade_l, 3, 2, 56).
+    fig_pt(barbarian, axe_blade_l, 4, 5, 61). fig_pt(barbarian, axe_blade_l, 5, 10, 58).
+    fig_pt(barbarian, axe_blade_l, 6, 10.5, 56).
+fig_part(barbarian, axe_blade_r, 30, fill). fig_round(barbarian, axe_blade_r, 2).
+    fig_pt(barbarian, axe_blade_r, 0, 11.5, 49). fig_pt(barbarian, axe_blade_r, 1, 16, 47).
+    fig_pt(barbarian, axe_blade_r, 2, 18, 51). fig_pt(barbarian, axe_blade_r, 3, 17, 56).
+    fig_pt(barbarian, axe_blade_r, 4, 15, 59). fig_pt(barbarian, axe_blade_r, 5, 11.5, 56).
+fig_part(barbarian, axe_edge, 40, cut). fig_line(barbarian, axe_edge, 0.6). fig_pt(barbarian, axe_edge, 0, 4, 50).
+    fig_pt(barbarian, axe_edge, 1, 3, 54). fig_pt(barbarian, axe_edge, 2, 5, 58).
+
+% one skin (join: no gap between them): legs, torso, neck, face, arms
+fig_part(barbarian, thigh_l, 50, join). fig_limb(barbarian, thigh_l, 27, 38, 23.5, 50, 4.4, 3, 0.5).
+fig_part(barbarian, shin_l, 60, join). fig_limb(barbarian, shin_l, 23.5, 50, 21.5, 56, 2.9, 2.2, 0.7).
+fig_part(barbarian, thigh_r, 70, join). fig_limb(barbarian, thigh_r, 34, 38, 37.5, 50, 4.4, 3, 0.5).
+fig_part(barbarian, shin_r, 80, join). fig_limb(barbarian, shin_r, 37.5, 50, 40.5, 56, 2.9, 2.2, 0.7).
+fig_part(barbarian, torso, 90, join). fig_round(barbarian, torso, 3). fig_pt(barbarian, torso, 0, 22, 21).
+    fig_pt(barbarian, torso, 1, 39, 21). fig_pt(barbarian, torso, 2, 39.5, 24). fig_pt(barbarian, torso, 3, 38, 28).
+    fig_pt(barbarian, torso, 4, 34.5, 31). fig_pt(barbarian, torso, 5, 35, 34). fig_pt(barbarian, torso, 6, 37, 38).
+    fig_pt(barbarian, torso, 7, 35, 40). fig_pt(barbarian, torso, 8, 26, 40). fig_pt(barbarian, torso, 9, 24, 38).
+    fig_pt(barbarian, torso, 10, 26, 34). fig_pt(barbarian, torso, 11, 26.5, 31).
+    fig_pt(barbarian, torso, 12, 23, 28). fig_pt(barbarian, torso, 13, 21.5, 24).
+fig_part(barbarian, neck, 100, join). fig_limb(barbarian, neck, 30.5, 15, 30.5, 21, 2.1, 2.1, 0).
+fig_part(barbarian, face, 110, join). fig_round(barbarian, face, 3). fig_pt(barbarian, face, 0, 25.6, 9).
+    fig_pt(barbarian, face, 1, 26.5, 6). fig_pt(barbarian, face, 2, 30.5, 4.6). fig_pt(barbarian, face, 3, 34.5, 6).
+    fig_pt(barbarian, face, 4, 35.4, 9). fig_pt(barbarian, face, 5, 35, 12.5).
+    fig_pt(barbarian, face, 6, 33.3, 15.5). fig_pt(barbarian, face, 7, 30.5, 17).
+    fig_pt(barbarian, face, 8, 27.7, 15.5). fig_pt(barbarian, face, 9, 26, 12.5).
+fig_part(barbarian, arm_l, 120, join). fig_limb(barbarian, arm_l, 22.5, 22.5, 18.5, 31, 3, 2.4, 0.9).
+fig_part(barbarian, arm_l_fore, 130, join). fig_limb(barbarian, arm_l_fore, 18.5, 31, 16.5, 38, 2.4, 2, 0).
+fig_part(barbarian, fist_l, 140, join). fig_oval(barbarian, fist_l, 16.5, 40, 2.4, 2.3).
+fig_part(barbarian, arm_r, 150, join). fig_limb(barbarian, arm_r, 38.5, 22.5, 44.5, 29, 3, 2.4, 0.9).
+fig_part(barbarian, arm_r_fore, 160, fill). fig_limb(barbarian, arm_r_fore, 44.5, 29, 38.5, 34, 2.4, 2, 0).
+fig_part(barbarian, elbow_r, 170, join). fig_oval(barbarian, elbow_r, 44.5, 29, 2.3, 2.3).
+fig_part(barbarian, fist_r, 180, fill). fig_oval(barbarian, fist_r, 37.5, 35, 2.2, 2.1).
+
+% muscle and bone: short cuts
+fig_part(barbarian, biceps_l, 190, cut). fig_line(barbarian, biceps_l, 0.6).
+    fig_pt(barbarian, biceps_l, 0, 20.5, 26). fig_pt(barbarian, biceps_l, 1, 21.5, 29).
+fig_part(barbarian, biceps_r, 200, cut). fig_line(barbarian, biceps_r, 0.6).
+    fig_pt(barbarian, biceps_r, 0, 41, 25.5). fig_pt(barbarian, biceps_r, 1, 42.5, 28).
+fig_part(barbarian, abs_l, 210, cut). fig_line(barbarian, abs_l, 0.6). fig_pt(barbarian, abs_l, 0, 29.2, 30.5).
+    fig_pt(barbarian, abs_l, 1, 29.2, 32).
+fig_part(barbarian, abs_r, 220, cut). fig_line(barbarian, abs_r, 0.6). fig_pt(barbarian, abs_r, 0, 31.8, 30.5).
+    fig_pt(barbarian, abs_r, 1, 31.8, 32).
+fig_part(barbarian, navel, 230, cut). fig_oval(barbarian, navel, 30.5, 33.2, 0.55, 0.55).
+fig_part(barbarian, knee_l, 240, cut). fig_line(barbarian, knee_l, 0.6). fig_pt(barbarian, knee_l, 0, 22.5, 49.5).
+    fig_pt(barbarian, knee_l, 1, 25, 49.5).
+fig_part(barbarian, knee_r, 250, cut). fig_line(barbarian, knee_r, 0.6). fig_pt(barbarian, knee_r, 0, 36.5, 49.5).
+    fig_pt(barbarian, knee_r, 1, 39, 49.5).
+fig_part(barbarian, calf_l, 260, cut). fig_line(barbarian, calf_l, 0.6). fig_pt(barbarian, calf_l, 0, 21, 52).
+    fig_pt(barbarian, calf_l, 1, 21.5, 54).
+fig_part(barbarian, calf_r, 270, cut). fig_line(barbarian, calf_r, 0.6). fig_pt(barbarian, calf_r, 0, 40.5, 52).
+    fig_pt(barbarian, calf_r, 1, 40, 54).
+fig_part(barbarian, collarbone_l, 280, cut). fig_line(barbarian, collarbone_l, 0.6).
+    fig_pt(barbarian, collarbone_l, 0, 27, 21.6). fig_pt(barbarian, collarbone_l, 1, 29.3, 22.4).
+fig_part(barbarian, collarbone_r, 290, cut). fig_line(barbarian, collarbone_r, 0.6).
+    fig_pt(barbarian, collarbone_r, 0, 34, 21.6). fig_pt(barbarian, collarbone_r, 1, 31.7, 22.4).
+
+% the fur top, the belt and its buckle
+fig_part(barbarian, top_hem, 300, cut). fig_line(barbarian, top_hem, 0.6).
+    fig_pt(barbarian, top_hem, 0, 24.5, 26.5). fig_pt(barbarian, top_hem, 1, 26.5, 28.3).
+    fig_pt(barbarian, top_hem, 2, 29.5, 28). fig_pt(barbarian, top_hem, 3, 30.5, 27).
+    fig_pt(barbarian, top_hem, 4, 31.5, 28). fig_pt(barbarian, top_hem, 5, 34.5, 28.3).
+    fig_pt(barbarian, top_hem, 6, 36.5, 26.5).
+fig_part(barbarian, top_neck, 310, cut). fig_line(barbarian, top_neck, 0.6).
+    fig_pt(barbarian, top_neck, 0, 26, 23.5). fig_pt(barbarian, top_neck, 1, 30.5, 26.5).
+    fig_pt(barbarian, top_neck, 2, 35, 23.5).
+fig_part(barbarian, top_fur, 320, cut). fig_line(barbarian, top_fur, 0.6). fig_pt(barbarian, top_fur, 0, 25, 29.2).
+    fig_pt(barbarian, top_fur, 1, 26.375, 30). fig_pt(barbarian, top_fur, 2, 27.75, 29.2).
+    fig_pt(barbarian, top_fur, 3, 29.125, 30). fig_pt(barbarian, top_fur, 4, 30.5, 29.2).
+    fig_pt(barbarian, top_fur, 5, 31.875, 30). fig_pt(barbarian, top_fur, 6, 33.25, 29.2).
+    fig_pt(barbarian, top_fur, 7, 34.625, 30). fig_pt(barbarian, top_fur, 8, 36, 29.2).
+fig_part(barbarian, belt_top, 330, cut). fig_line(barbarian, belt_top, 0.6).
+    fig_pt(barbarian, belt_top, 0, 25.5, 35.5). fig_pt(barbarian, belt_top, 1, 35.5, 35.5).
+fig_part(barbarian, belt_bottom, 340, cut). fig_line(barbarian, belt_bottom, 0.6).
+    fig_pt(barbarian, belt_bottom, 0, 25.5, 37.6). fig_pt(barbarian, belt_bottom, 1, 35.5, 37.6).
+fig_part(barbarian, buckle, 350, cut). fig_oval(barbarian, buckle, 30.5, 36.5, 0.8, 0.8).
+
+% the loincloth, the boots and their fur, the bracers
+fig_part(barbarian, loincloth, 360, fill). fig_round(barbarian, loincloth, 1).
+    fig_pt(barbarian, loincloth, 0, 27, 38.5). fig_pt(barbarian, loincloth, 1, 34, 38.5).
+    fig_pt(barbarian, loincloth, 2, 34, 43). fig_pt(barbarian, loincloth, 3, 32.25, 46.6).
+    fig_pt(barbarian, loincloth, 4, 30.5, 45). fig_pt(barbarian, loincloth, 5, 28.75, 46.6).
+    fig_pt(barbarian, loincloth, 6, 27, 43).
+fig_part(barbarian, boot_l, 370, fill). fig_round(barbarian, boot_l, 1). fig_pt(barbarian, boot_l, 0, 17, 55).
+    fig_pt(barbarian, boot_l, 1, 25, 55). fig_pt(barbarian, boot_l, 2, 25, 61).
+    fig_pt(barbarian, boot_l, 3, 25, 63). fig_pt(barbarian, boot_l, 4, 14, 63).
+    fig_pt(barbarian, boot_l, 5, 17, 61).
+fig_part(barbarian, boot_l_fur, 380, cut). fig_line(barbarian, boot_l_fur, 0.6).
+    fig_pt(barbarian, boot_l_fur, 0, 17, 57). fig_pt(barbarian, boot_l_fur, 1, 18.333, 58.2).
+    fig_pt(barbarian, boot_l_fur, 2, 19.667, 57). fig_pt(barbarian, boot_l_fur, 3, 21, 58.2).
+    fig_pt(barbarian, boot_l_fur, 4, 22.333, 57). fig_pt(barbarian, boot_l_fur, 5, 23.667, 58.2).
+    fig_pt(barbarian, boot_l_fur, 6, 25, 57).
+fig_part(barbarian, boot_r, 390, fill). fig_round(barbarian, boot_r, 1). fig_pt(barbarian, boot_r, 0, 37, 55).
+    fig_pt(barbarian, boot_r, 1, 45, 55). fig_pt(barbarian, boot_r, 2, 45, 61).
+    fig_pt(barbarian, boot_r, 3, 48, 63). fig_pt(barbarian, boot_r, 4, 37, 63).
+    fig_pt(barbarian, boot_r, 5, 37, 61).
+fig_part(barbarian, boot_r_fur, 400, cut). fig_line(barbarian, boot_r_fur, 0.6).
+    fig_pt(barbarian, boot_r_fur, 0, 37, 57). fig_pt(barbarian, boot_r_fur, 1, 38.333, 58.2).
+    fig_pt(barbarian, boot_r_fur, 2, 39.667, 57). fig_pt(barbarian, boot_r_fur, 3, 41, 58.2).
+    fig_pt(barbarian, boot_r_fur, 4, 42.333, 57). fig_pt(barbarian, boot_r_fur, 5, 43.667, 58.2).
+    fig_pt(barbarian, boot_r_fur, 6, 45, 57).
+fig_part(barbarian, bracer_l, 410, cut). fig_line(barbarian, bracer_l, 0.6). fig_pt(barbarian, bracer_l, 0, 15, 35).
+    fig_pt(barbarian, bracer_l, 1, 19, 35).
+fig_part(barbarian, bracer_r, 420, cut). fig_line(barbarian, bracer_r, 0.6).
+    fig_pt(barbarian, bracer_r, 0, 41.5, 30.5). fig_pt(barbarian, bracer_r, 1, 43.5, 33).
+
+% the face, in detail: brows, lids, eyes, lashes, the nose's shadow, lips (and, on a fine screen, the lower lip and cheekbones)
+fig_part(barbarian, brow_l, 430, cut). fig_line(barbarian, brow_l, 0.65). fig_pt(barbarian, brow_l, 0, 26.6, 8.3).
+    fig_pt(barbarian, brow_l, 1, 29.6, 9.4).
+fig_part(barbarian, brow_r, 440, cut). fig_line(barbarian, brow_r, 0.65). fig_pt(barbarian, brow_r, 0, 34.4, 8.3).
+    fig_pt(barbarian, brow_r, 1, 31.4, 9.4).
+fig_part(barbarian, lid_l, 450, cut). fig_line(barbarian, lid_l, 0.55). fig_pt(barbarian, lid_l, 0, 27, 11).
+    fig_pt(barbarian, lid_l, 1, 28.3, 10.4). fig_pt(barbarian, lid_l, 2, 29.6, 11).
+fig_part(barbarian, eye_l, 460, cut). fig_oval(barbarian, eye_l, 28.3, 11.3, 0.62, 0.62).
+fig_part(barbarian, lash_l, 470, cut). fig_line(barbarian, lash_l, 0.5). fig_pt(barbarian, lash_l, 0, 27, 11).
+    fig_pt(barbarian, lash_l, 1, 26.4, 10.4).
+fig_part(barbarian, lid_r, 480, cut). fig_line(barbarian, lid_r, 0.55). fig_pt(barbarian, lid_r, 0, 31.4, 11).
+    fig_pt(barbarian, lid_r, 1, 32.7, 10.4). fig_pt(barbarian, lid_r, 2, 34, 11).
+fig_part(barbarian, eye_r, 490, cut). fig_oval(barbarian, eye_r, 32.7, 11.3, 0.62, 0.62).
+fig_part(barbarian, lash_r, 500, cut). fig_line(barbarian, lash_r, 0.5). fig_pt(barbarian, lash_r, 0, 34, 11).
+    fig_pt(barbarian, lash_r, 1, 34.6, 10.4).
+fig_part(barbarian, nose, 510, cut). fig_line(barbarian, nose, 0.5). fig_pt(barbarian, nose, 0, 30.9, 11.5).
+    fig_pt(barbarian, nose, 1, 31.2, 13.3). fig_pt(barbarian, nose, 2, 30.5, 13.6).
+fig_part(barbarian, lip_upper, 520, cut). fig_line(barbarian, lip_upper, 0.5).
+    fig_pt(barbarian, lip_upper, 0, 29.2, 14.6). fig_pt(barbarian, lip_upper, 1, 30.5, 14.3).
+    fig_pt(barbarian, lip_upper, 2, 31.8, 14.6).
+fig_part(barbarian, lip_lower, 530, cut). fig_line(barbarian, lip_lower, 0.5).
+    fig_pt(barbarian, lip_lower, 0, 29.8, 15.5). fig_pt(barbarian, lip_lower, 1, 31.2, 15.5).
+    fig_fine(barbarian, lip_lower).
+fig_part(barbarian, cheek_l, 540, cut). fig_line(barbarian, cheek_l, 0.5).
+    fig_pt(barbarian, cheek_l, 0, 27.2, 12.2). fig_pt(barbarian, cheek_l, 1, 27.8, 14).
+    fig_fine(barbarian, cheek_l).
+fig_part(barbarian, cheek_r, 550, cut). fig_line(barbarian, cheek_r, 0.5).
+    fig_pt(barbarian, cheek_r, 0, 33.8, 12.2). fig_pt(barbarian, cheek_r, 1, 33.2, 14).
+    fig_fine(barbarian, cheek_r).
+
+% the fringe over the brow; the throat again (over the fringe's gap)
+fig_part(barbarian, fringe, 560, fill). fig_round(barbarian, fringe, 1). fig_pt(barbarian, fringe, 0, 25, 8.5).
+    fig_pt(barbarian, fringe, 1, 25.8, 4.5). fig_pt(barbarian, fringe, 2, 30.5, 2.6).
+    fig_pt(barbarian, fringe, 3, 35.2, 4.5). fig_pt(barbarian, fringe, 4, 36, 8.5).
+    fig_pt(barbarian, fringe, 5, 34.2, 6.4). fig_pt(barbarian, fringe, 6, 32.3, 7.5).
+    fig_pt(barbarian, fringe, 7, 30.5, 5.8). fig_pt(barbarian, fringe, 8, 28.7, 7.5).
+    fig_pt(barbarian, fringe, 9, 26.8, 6.4).
+fig_part(barbarian, throat, 570, join). fig_limb(barbarian, throat, 30.5, 16.5, 30.5, 21, 2.1, 2.1, 0).
+
+% the mane: behind all of her, a gap from her; strands cut through it
+fig_part(barbarian, mane, 580, behind). fig_round(barbarian, mane, 2). fig_pt(barbarian, mane, 0, 23, 9).
+    fig_pt(barbarian, mane, 1, 24.5, 3). fig_pt(barbarian, mane, 2, 30, 0.5). fig_pt(barbarian, mane, 3, 36.5, 1.5).
+    fig_pt(barbarian, mane, 4, 41, 4.5). fig_pt(barbarian, mane, 5, 47, 5.5). fig_pt(barbarian, mane, 6, 44.5, 8.5).
+    fig_pt(barbarian, mane, 7, 51, 11.5). fig_pt(barbarian, mane, 8, 45.5, 13). fig_pt(barbarian, mane, 9, 49, 18).
+    fig_pt(barbarian, mane, 10, 42.5, 17.5). fig_pt(barbarian, mane, 11, 42, 24).
+    fig_pt(barbarian, mane, 12, 37.5, 20). fig_pt(barbarian, mane, 13, 36.5, 17).
+    fig_pt(barbarian, mane, 14, 25, 18). fig_pt(barbarian, mane, 15, 21.5, 22).
+    fig_pt(barbarian, mane, 16, 21.5, 15).
+fig_part(barbarian, strand_1, 590, cut). fig_line(barbarian, strand_1, 0.5). fig_pt(barbarian, strand_1, 0, 38, 4).
+    fig_pt(barbarian, strand_1, 1, 43, 7.5). fig_pt(barbarian, strand_1, 2, 47, 10).
+fig_part(barbarian, strand_2, 600, cut). fig_line(barbarian, strand_2, 0.5).
+    fig_pt(barbarian, strand_2, 0, 37.5, 8.5). fig_pt(barbarian, strand_2, 1, 42, 11.5).
+    fig_pt(barbarian, strand_2, 2, 46, 15.5).
+fig_part(barbarian, strand_3, 610, cut). fig_line(barbarian, strand_3, 0.5). fig_pt(barbarian, strand_3, 0, 37, 13).
+    fig_pt(barbarian, strand_3, 1, 40.5, 16.5). fig_pt(barbarian, strand_3, 2, 41.5, 21).
+fig_part(barbarian, strand_4, 620, cut). fig_line(barbarian, strand_4, 0.5).
+    fig_pt(barbarian, strand_4, 0, 24.8, 7). fig_pt(barbarian, strand_4, 1, 23.2, 12).
+    fig_pt(barbarian, strand_4, 2, 23, 18).
+fig_part(barbarian, strand_5, 630, cut). fig_line(barbarian, strand_5, 0.5). fig_pt(barbarian, strand_5, 0, 33, 2).
+    fig_pt(barbarian, strand_5, 1, 38.5, 3.5).
+
+% earrings: hoops, a hole in each
+fig_part(barbarian, earring_l, 640, fill). fig_oval(barbarian, earring_l, 25.8, 13.4, 0.9, 1.1).
+fig_part(barbarian, earring_l_hole, 650, cut). fig_oval(barbarian, earring_l_hole, 25.8, 13.4, 0.45, 0.45).
+fig_part(barbarian, earring_r, 660, fill). fig_oval(barbarian, earring_r, 35.2, 13.4, 0.9, 1.1).
+fig_part(barbarian, earring_r_hole, 670, cut). fig_oval(barbarian, earring_r_hole, 35.2, 13.4, 0.45, 0.45).
+
+
+% ---------------------------------------------------------------- the knight
+fig_grid(knight, 64).
+% the torso: a breastplate, a ridge down it, the belt and its buckle
+fig_part(knight, breastplate, 10, fill). fig_round(knight, breastplate, 3). fig_pt(knight, breastplate, 0, 24, 17).
+    fig_pt(knight, breastplate, 1, 37, 17). fig_pt(knight, breastplate, 2, 38.5, 22).
+    fig_pt(knight, breastplate, 3, 36.5, 30). fig_pt(knight, breastplate, 4, 35.5, 34).
+    fig_pt(knight, breastplate, 5, 25.5, 34). fig_pt(knight, breastplate, 6, 24.5, 30).
+    fig_pt(knight, breastplate, 7, 22.5, 22).
+fig_part(knight, ridge, 20, cut). fig_line(knight, ridge, 0.5). fig_pt(knight, ridge, 0, 30.5, 19).
+    fig_pt(knight, ridge, 1, 30.5, 30).
+fig_part(knight, plate_line, 30, cut). fig_line(knight, plate_line, 0.5). fig_pt(knight, plate_line, 0, 25, 24).
+    fig_pt(knight, plate_line, 1, 30.5, 27.5). fig_pt(knight, plate_line, 2, 36, 24).
+fig_part(knight, belt, 40, fill). fig_round(knight, belt, 1). fig_pt(knight, belt, 0, 25, 31.5).
+    fig_pt(knight, belt, 1, 36, 31.5). fig_pt(knight, belt, 2, 36, 34.5). fig_pt(knight, belt, 3, 25, 34.5).
+fig_part(knight, buckle_rim, 50, cut). fig_oval(knight, buckle_rim, 30.5, 33, 1.3, 1).
+fig_part(knight, buckle, 60, join). fig_oval(knight, buckle, 30.5, 33, 0.7, 0.5).
+
+% the mail skirt, its hem ragged
+fig_part(knight, mail_skirt, 70, fill). fig_round(knight, mail_skirt, 1). fig_pt(knight, mail_skirt, 0, 24.5, 35.5).
+    fig_pt(knight, mail_skirt, 1, 36.5, 35.5). fig_pt(knight, mail_skirt, 2, 38, 41).
+    fig_pt(knight, mail_skirt, 3, 35.857, 44.6). fig_pt(knight, mail_skirt, 4, 33.714, 43).
+    fig_pt(knight, mail_skirt, 5, 31.571, 44.6). fig_pt(knight, mail_skirt, 6, 29.429, 43).
+    fig_pt(knight, mail_skirt, 7, 27.286, 44.6). fig_pt(knight, mail_skirt, 8, 25.143, 43).
+    fig_pt(knight, mail_skirt, 9, 23, 41).
+% the mail's rings: three rows of holes, every other row set half a ring over, kept within the
+% skirt as it narrows (a rule: one fact a row and one a column, not one a ring)
+mail_row(0, 37.2). mail_row(1, 39.2). mail_row(2, 41.2).
+mail_col(0). mail_col(1). mail_col(2). mail_col(3). mail_col(4). mail_col(5). mail_col(6). mail_col(7).
+mail_ring(Id, X, Y) :- mail_row(R, Y), mail_col(C), X is 25 + C * 1.7 + 0.85 * (R mod 2),
+    X > 24 + R * 0.5, X < 37 - R * 0.3, Id is 100 + R * 10 + C.
+fig_part(knight, Id, 75, cut) :- mail_ring(Id, _, _).
+fig_oval(knight, Id, X, Y, 0.38, 0.38) :- mail_ring(Id, X, Y).
+
+% the legs, wide in a fighting crouch: thigh plates, greaves, knee cops, sabatons
+fig_part(knight, thigh_l, 290, fill). fig_limb(knight, thigh_l, 27, 42, 20.5, 48.5, 3.6, 3, 0).
+fig_part(knight, shin_l, 300, fill). fig_limb(knight, shin_l, 20, 50, 17.5, 57.5, 2.8, 2.4, 0).
+fig_part(knight, knee_l, 310, fill). fig_oval(knight, knee_l, 20.2, 49.3, 2.6, 2.4).
+fig_part(knight, knee_l_rivet, 320, cut). fig_oval(knight, knee_l_rivet, 20.2, 49.3, 0.7, 0.7).
+fig_part(knight, thigh_r, 330, fill). fig_limb(knight, thigh_r, 34.5, 42, 41.5, 48, 3.6, 3, 0).
+fig_part(knight, shin_r, 340, fill). fig_limb(knight, shin_r, 42, 49.5, 43.5, 57, 2.8, 2.4, 0).
+fig_part(knight, knee_r, 350, fill). fig_oval(knight, knee_r, 41.8, 48.8, 2.6, 2.4).
+fig_part(knight, knee_r_rivet, 360, cut). fig_oval(knight, knee_r_rivet, 41.8, 48.8, 0.7, 0.7).
+fig_part(knight, sabaton_l, 370, fill). fig_round(knight, sabaton_l, 1). fig_pt(knight, sabaton_l, 0, 14.5, 58.5).
+    fig_pt(knight, sabaton_l, 1, 20.5, 58.5). fig_pt(knight, sabaton_l, 2, 21, 61.5).
+    fig_pt(knight, sabaton_l, 3, 19, 63). fig_pt(knight, sabaton_l, 4, 11, 63).
+    fig_pt(knight, sabaton_l, 5, 11.5, 61).
+fig_part(knight, sabaton_r, 380, fill). fig_round(knight, sabaton_r, 1). fig_pt(knight, sabaton_r, 0, 41, 58).
+    fig_pt(knight, sabaton_r, 1, 46.5, 58). fig_pt(knight, sabaton_r, 2, 49.5, 61).
+    fig_pt(knight, sabaton_r, 3, 50.5, 63). fig_pt(knight, sabaton_r, 4, 42, 63).
+    fig_pt(knight, sabaton_r, 5, 41, 61).
+
+% the helm: a great helm, the visor's slit, the breaths (and, on a fine screen, its rim)
+fig_part(knight, helm, 390, fill). fig_round(knight, helm, 3). fig_pt(knight, helm, 0, 25.5, 6).
+    fig_pt(knight, helm, 1, 27, 2.5). fig_pt(knight, helm, 2, 30.5, 1.3). fig_pt(knight, helm, 3, 34, 2.5).
+    fig_pt(knight, helm, 4, 35.5, 6). fig_pt(knight, helm, 5, 35.8, 12). fig_pt(knight, helm, 6, 35, 15.5).
+    fig_pt(knight, helm, 7, 26, 15.5). fig_pt(knight, helm, 8, 25.2, 12).
+fig_part(knight, visor, 400, cut). fig_line(knight, visor, 0.9). fig_pt(knight, visor, 0, 26, 8.3).
+    fig_pt(knight, visor, 1, 35.2, 8.3).
+fig_part(knight, helm_crest, 410, cut). fig_line(knight, helm_crest, 0.5). fig_pt(knight, helm_crest, 0, 30.5, 2).
+    fig_pt(knight, helm_crest, 1, 30.5, 7.3).
+fig_part(knight, helm_chin, 420, cut). fig_line(knight, helm_chin, 0.5). fig_pt(knight, helm_chin, 0, 30.5, 9.4).
+    fig_pt(knight, helm_chin, 1, 30.5, 15).
+fig_part(knight, breath_1, 430, cut). fig_oval(knight, breath_1, 32.2, 11, 0.4, 0.4).
+fig_part(knight, breath_2, 440, cut). fig_oval(knight, breath_2, 33.6, 11, 0.4, 0.4).
+fig_part(knight, breath_3, 450, cut). fig_oval(knight, breath_3, 32.2, 12.6, 0.4, 0.4).
+fig_part(knight, breath_4, 460, cut). fig_oval(knight, breath_4, 33.6, 12.6, 0.4, 0.4).
+fig_part(knight, breath_5, 470, cut). fig_oval(knight, breath_5, 32.9, 14, 0.4, 0.4).
+fig_part(knight, helm_rim, 480, cut). fig_line(knight, helm_rim, 0.5). fig_pt(knight, helm_rim, 0, 25.6, 13.5).
+    fig_pt(knight, helm_rim, 1, 35.4, 13.5). fig_fine(knight, helm_rim).
+
+% the pauldrons, layered plates
+fig_part(knight, pauldron_l, 490, fill). fig_oval(knight, pauldron_l, 21.8, 19.5, 4.6, 3.6).
+fig_part(knight, pauldron_l_plate, 500, cut). fig_line(knight, pauldron_l_plate, 0.5).
+    fig_pt(knight, pauldron_l_plate, 0, 25.4, 20.5). fig_pt(knight, pauldron_l_plate, 1, 21.8, 22.2).
+    fig_pt(knight, pauldron_l_plate, 2, 19, 21.2).
+fig_part(knight, pauldron_l_rivet, 510, cut). fig_oval(knight, pauldron_l_rivet, 21.3, 18.4, 0.55, 0.55).
+fig_part(knight, pauldron_r, 520, fill). fig_oval(knight, pauldron_r, 39.2, 19.5, 4.6, 3.6).
+fig_part(knight, pauldron_r_plate, 530, cut). fig_line(knight, pauldron_r_plate, 0.5).
+    fig_pt(knight, pauldron_r_plate, 0, 35.6, 20.5). fig_pt(knight, pauldron_r_plate, 1, 39.2, 22.2).
+    fig_pt(knight, pauldron_r_plate, 2, 42, 21.2).
+fig_part(knight, pauldron_r_rivet, 540, cut). fig_oval(knight, pauldron_r_rivet, 39.7, 18.4, 0.55, 0.55).
+
+% the sword arm: down at the hip
+fig_part(knight, arm, 550, fill). fig_limb(knight, arm, 20.5, 22.5, 17.5, 28.5, 2.6, 2.3, 0).
+fig_part(knight, arm_fore, 560, fill). fig_limb(knight, arm_fore, 18, 29.5, 21.5, 32.5, 2.3, 2.1, 0).
+fig_part(knight, elbow_cop, 570, cut). fig_line(knight, elbow_cop, 0.5). fig_pt(knight, elbow_cop, 0, 16, 27.5).
+    fig_pt(knight, elbow_cop, 1, 19.5, 29.6).
+
+% the shield: a heater, rivets round its rim, a bend across its field and two roundels
+fig_part(knight, shield, 580, fill). fig_round(knight, shield, 1). fig_pt(knight, shield, 0, 40.5, 21).
+    fig_pt(knight, shield, 1, 56, 21). fig_pt(knight, shield, 2, 56.5, 31). fig_pt(knight, shield, 3, 54, 39).
+    fig_pt(knight, shield, 4, 48.3, 46). fig_pt(knight, shield, 5, 42.5, 39). fig_pt(knight, shield, 6, 40, 31).
+fig_part(knight, shield_rim, 590, cut). fig_line(knight, shield_rim, 0.45).
+    fig_pt(knight, shield_rim, 0, 42.3, 22.8). fig_pt(knight, shield_rim, 1, 54.2, 22.8).
+    fig_pt(knight, shield_rim, 2, 54.6, 31). fig_pt(knight, shield_rim, 3, 52.4, 38).
+    fig_pt(knight, shield_rim, 4, 48.3, 43.5). fig_pt(knight, shield_rim, 5, 44.2, 38).
+    fig_pt(knight, shield_rim, 6, 41.9, 31). fig_pt(knight, shield_rim, 7, 42.3, 22.8).
+fig_part(knight, rivet_1, 600, cut). fig_oval(knight, rivet_1, 41.3, 22, 0.42, 0.42).
+fig_part(knight, rivet_2, 610, cut). fig_oval(knight, rivet_2, 48.3, 22, 0.42, 0.42).
+fig_part(knight, rivet_3, 620, cut). fig_oval(knight, rivet_3, 55.3, 22, 0.42, 0.42).
+fig_part(knight, rivet_4, 630, cut). fig_oval(knight, rivet_4, 55.6, 31, 0.42, 0.42).
+fig_part(knight, rivet_5, 640, cut). fig_oval(knight, rivet_5, 41, 31, 0.42, 0.42).
+fig_part(knight, rivet_6, 650, cut). fig_oval(knight, rivet_6, 52.5, 40, 0.42, 0.42).
+fig_part(knight, rivet_7, 660, cut). fig_oval(knight, rivet_7, 44.1, 40, 0.42, 0.42).
+fig_part(knight, bend, 670, cut). fig_line(knight, bend, 0.6). fig_pt(knight, bend, 0, 43, 25).
+    fig_pt(knight, bend, 1, 53, 37).
+fig_part(knight, roundel_1, 680, fill). fig_oval(knight, roundel_1, 51.5, 27.5, 1.6, 1.6).
+fig_part(knight, roundel_2, 690, fill). fig_oval(knight, roundel_2, 45, 34, 1.4, 1.4).
+
+% the sword: the blade rising across him (a fuller on a fine screen), the guard, the fist round the grip, the pommel
+fig_part(knight, blade, 700, fill). fig_pt(knight, blade, 0, 23.6, 29.2). fig_pt(knight, blade, 1, 25.2, 30.8).
+    fig_pt(knight, blade, 2, 50.8, 9.6). fig_pt(knight, blade, 3, 51.8, 7.2). fig_pt(knight, blade, 4, 49.4, 8.2).
+fig_part(knight, fuller, 710, cut). fig_line(knight, fuller, 0.5). fig_pt(knight, fuller, 0, 25.5, 29.6).
+    fig_pt(knight, fuller, 1, 48.5, 10.4). fig_fine(knight, fuller).
+fig_part(knight, guard, 720, fill). fig_limb(knight, guard, 21.2, 27.6, 25.8, 33.2, 0.8, 0.8, 0).
+fig_part(knight, fist, 730, fill). fig_oval(knight, fist, 21.8, 32.4, 2.2, 2).
+fig_part(knight, finger_1, 740, cut). fig_line(knight, finger_1, 0.5). fig_pt(knight, finger_1, 0, 20.5, 31.3).
+    fig_pt(knight, finger_1, 1, 21.4, 33.6).
+fig_part(knight, finger_2, 750, cut). fig_line(knight, finger_2, 0.5). fig_pt(knight, finger_2, 0, 22.2, 31.2).
+    fig_pt(knight, finger_2, 1, 23.1, 33.4).
+fig_part(knight, pommel, 760, fill). fig_oval(knight, pommel, 19, 35, 1.1, 1.1).
+
+% the cloak: behind all, torn at its hem
+fig_part(knight, cloak, 770, behind). fig_round(knight, cloak, 1). fig_pt(knight, cloak, 0, 21, 17).
+    fig_pt(knight, cloak, 1, 17, 22). fig_pt(knight, cloak, 2, 13.5, 31). fig_pt(knight, cloak, 3, 10.5, 40).
+    fig_pt(knight, cloak, 4, 8.5, 47). fig_pt(knight, cloak, 5, 11, 45.5). fig_pt(knight, cloak, 6, 12, 49).
+    fig_pt(knight, cloak, 7, 14, 46). fig_pt(knight, cloak, 8, 16, 50.5). fig_pt(knight, cloak, 9, 17.5, 45).
+    fig_pt(knight, cloak, 10, 22, 41). fig_pt(knight, cloak, 11, 24, 30). fig_pt(knight, cloak, 12, 25, 20).
+fig_part(knight, cloak_fold_1, 780, cut). fig_line(knight, cloak_fold_1, 0.5).
+    fig_pt(knight, cloak_fold_1, 0, 16.5, 26). fig_pt(knight, cloak_fold_1, 1, 12.5, 40).
+fig_part(knight, cloak_fold_2, 790, cut). fig_line(knight, cloak_fold_2, 0.5).
+    fig_pt(knight, cloak_fold_2, 0, 19.5, 29). fig_pt(knight, cloak_fold_2, 1, 16.5, 43).
+
+% ---------------------------------------------------------------- the wizard
+fig_grid(wizard, 64).
+% the staff: gnarled, tall, a knot at its head
+fig_part(wizard, staff, 10, fill). fig_pt(wizard, staff, 0, 11.2, 7). fig_pt(wizard, staff, 1, 12.8, 6.8).
+    fig_pt(wizard, staff, 2, 14.2, 18). fig_pt(wizard, staff, 3, 19.6, 60). fig_pt(wizard, staff, 4, 18, 60.3).
+    fig_pt(wizard, staff, 5, 12.4, 18.2).
+fig_part(wizard, staff_knot, 20, fill). fig_round(wizard, staff_knot, 2). fig_pt(wizard, staff_knot, 0, 10, 5.5).
+    fig_pt(wizard, staff_knot, 1, 10.6, 2). fig_pt(wizard, staff_knot, 2, 12.6, 0.6).
+    fig_pt(wizard, staff_knot, 3, 14.6, 1.8). fig_pt(wizard, staff_knot, 4, 14.8, 5).
+    fig_pt(wizard, staff_knot, 5, 13.6, 7.6). fig_pt(wizard, staff_knot, 6, 11.2, 7.8).
+fig_part(wizard, knot_hole, 30, cut). fig_oval(wizard, knot_hole, 12.6, 3.8, 0.7, 0.7).
+fig_part(wizard, gnarl_1, 40, cut). fig_line(wizard, gnarl_1, 0.5). fig_pt(wizard, gnarl_1, 0, 12.6, 13).
+    fig_pt(wizard, gnarl_1, 1, 13.6, 15.5).
+fig_part(wizard, gnarl_2, 50, cut). fig_line(wizard, gnarl_2, 0.5). fig_pt(wizard, gnarl_2, 0, 15, 34).
+    fig_pt(wizard, gnarl_2, 1, 15.8, 36.5).
+
+% the robe: wrapped, a sash and its tail, folds; a pouch on a cord; pointed shoes
+fig_part(wizard, robe, 60, fill). fig_round(wizard, robe, 3). fig_pt(wizard, robe, 0, 25, 17).
+    fig_pt(wizard, robe, 1, 37, 17). fig_pt(wizard, robe, 2, 40, 22). fig_pt(wizard, robe, 3, 42, 33).
+    fig_pt(wizard, robe, 4, 45.5, 44). fig_pt(wizard, robe, 5, 50, 52). fig_pt(wizard, robe, 6, 47.5, 54.5).
+    fig_pt(wizard, robe, 7, 48, 58.5). fig_pt(wizard, robe, 8, 41, 58). fig_pt(wizard, robe, 9, 36, 60).
+    fig_pt(wizard, robe, 10, 28, 59.5). fig_pt(wizard, robe, 11, 22, 60.5). fig_pt(wizard, robe, 12, 17.5, 59).
+    fig_pt(wizard, robe, 13, 19.5, 52). fig_pt(wizard, robe, 14, 22, 44). fig_pt(wizard, robe, 15, 23, 33).
+    fig_pt(wizard, robe, 16, 22, 22).
+fig_part(wizard, wrap_l, 70, cut). fig_line(wizard, wrap_l, 0.5). fig_pt(wizard, wrap_l, 0, 26, 18.5).
+    fig_pt(wizard, wrap_l, 1, 33.5, 30).
+fig_part(wizard, wrap_r, 80, cut). fig_line(wizard, wrap_r, 0.5). fig_pt(wizard, wrap_r, 0, 36, 18.5).
+    fig_pt(wizard, wrap_r, 1, 31.5, 25).
+fig_part(wizard, sash, 90, fill). fig_round(wizard, sash, 1). fig_pt(wizard, sash, 0, 22.6, 29.5).
+    fig_pt(wizard, sash, 1, 40.4, 29.5). fig_pt(wizard, sash, 2, 40.8, 33.2). fig_pt(wizard, sash, 3, 22.4, 33.2).
+fig_part(wizard, sash_line, 100, cut). fig_line(wizard, sash_line, 0.5). fig_pt(wizard, sash_line, 0, 22.6, 31.3).
+    fig_pt(wizard, sash_line, 1, 40.6, 31.3).
+fig_part(wizard, sash_tail, 110, fill). fig_round(wizard, sash_tail, 1). fig_pt(wizard, sash_tail, 0, 33, 33.5).
+    fig_pt(wizard, sash_tail, 1, 35.5, 33.5). fig_pt(wizard, sash_tail, 2, 38, 42).
+    fig_pt(wizard, sash_tail, 3, 36, 44). fig_pt(wizard, sash_tail, 4, 33.6, 41.5).
+fig_part(wizard, fold_1, 120, cut). fig_line(wizard, fold_1, 0.5). fig_pt(wizard, fold_1, 0, 26, 35).
+    fig_pt(wizard, fold_1, 1, 24.5, 47). fig_pt(wizard, fold_1, 2, 22.5, 57).
+fig_part(wizard, fold_2, 130, cut). fig_line(wizard, fold_2, 0.5). fig_pt(wizard, fold_2, 0, 30, 35).
+    fig_pt(wizard, fold_2, 1, 29.6, 47). fig_pt(wizard, fold_2, 2, 28.5, 58).
+fig_part(wizard, fold_3, 140, cut). fig_line(wizard, fold_3, 0.5). fig_pt(wizard, fold_3, 0, 39, 36).
+    fig_pt(wizard, fold_3, 1, 41.5, 46). fig_pt(wizard, fold_3, 2, 45, 53).
+fig_part(wizard, fold_4, 150, cut). fig_line(wizard, fold_4, 0.5). fig_pt(wizard, fold_4, 0, 35, 46).
+    fig_pt(wizard, fold_4, 1, 37.5, 52). fig_pt(wizard, fold_4, 2, 39.5, 57).
+fig_part(wizard, pouch_cord, 160, join). fig_limb(wizard, pouch_cord, 25.2, 33.6, 24.6, 36.4, 0.35, 0.35, 0).
+fig_part(wizard, pouch, 170, fill). fig_round(wizard, pouch, 1). fig_pt(wizard, pouch, 0, 23, 36.5).
+    fig_pt(wizard, pouch, 1, 26.8, 36.5). fig_pt(wizard, pouch, 2, 27.2, 39.5). fig_pt(wizard, pouch, 3, 25, 41).
+    fig_pt(wizard, pouch, 4, 22.6, 39.5).
+fig_part(wizard, pouch_flap, 180, cut). fig_line(wizard, pouch_flap, 0.5). fig_pt(wizard, pouch_flap, 0, 23, 37.8).
+    fig_pt(wizard, pouch_flap, 1, 27, 37.8).
+fig_part(wizard, shoe_l, 190, fill). fig_round(wizard, shoe_l, 1). fig_pt(wizard, shoe_l, 0, 18, 60.5).
+    fig_pt(wizard, shoe_l, 1, 24, 60). fig_pt(wizard, shoe_l, 2, 25, 62.8). fig_pt(wizard, shoe_l, 3, 14, 63).
+    fig_pt(wizard, shoe_l, 4, 15.5, 61.5).
+fig_part(wizard, shoe_r, 200, fill). fig_round(wizard, shoe_r, 1). fig_pt(wizard, shoe_r, 0, 41, 59.5).
+    fig_pt(wizard, shoe_r, 1, 46, 59.5). fig_pt(wizard, shoe_r, 2, 47, 62.8). fig_pt(wizard, shoe_r, 3, 40.5, 63).
+
+% the staff arm: a wide sleeve, the hand round the staff
+fig_part(wizard, sleeve_l, 210, fill). fig_round(wizard, sleeve_l, 2). fig_pt(wizard, sleeve_l, 0, 24, 18).
+    fig_pt(wizard, sleeve_l, 1, 26.5, 21.5). fig_pt(wizard, sleeve_l, 2, 23, 27).
+    fig_pt(wizard, sleeve_l, 3, 19.5, 31.5). fig_pt(wizard, sleeve_l, 4, 16, 31).
+    fig_pt(wizard, sleeve_l, 5, 17.5, 27). fig_pt(wizard, sleeve_l, 6, 20.5, 21).
+fig_part(wizard, sleeve_l_fold, 220, cut). fig_line(wizard, sleeve_l_fold, 0.5).
+    fig_pt(wizard, sleeve_l_fold, 0, 22.5, 21.5). fig_pt(wizard, sleeve_l_fold, 1, 19, 28).
+fig_part(wizard, hand_l, 230, fill). fig_oval(wizard, hand_l, 14.6, 26.5, 2.1, 2.5).
+fig_part(wizard, knuckles_1, 240, cut). fig_line(wizard, knuckles_1, 0.5). fig_pt(wizard, knuckles_1, 0, 13, 25.4).
+    fig_pt(wizard, knuckles_1, 1, 16.3, 25).
+fig_part(wizard, knuckles_2, 250, cut). fig_line(wizard, knuckles_2, 0.5). fig_pt(wizard, knuckles_2, 0, 13, 27).
+    fig_pt(wizard, knuckles_2, 1, 16.3, 26.6).
+
+% the casting arm: flung out, the sleeve swept back, the fingers spread
+fig_part(wizard, sleeve_r, 260, fill). fig_round(wizard, sleeve_r, 2). fig_pt(wizard, sleeve_r, 0, 37, 17.5).
+    fig_pt(wizard, sleeve_r, 1, 42, 15). fig_pt(wizard, sleeve_r, 2, 47, 13). fig_pt(wizard, sleeve_r, 3, 49, 15.5).
+    fig_pt(wizard, sleeve_r, 4, 46.5, 19). fig_pt(wizard, sleeve_r, 5, 49, 27).
+    fig_pt(wizard, sleeve_r, 6, 45, 25.5). fig_pt(wizard, sleeve_r, 7, 41.5, 24).
+    fig_pt(wizard, sleeve_r, 8, 39, 22).
+fig_part(wizard, sleeve_r_fold_1, 270, cut). fig_line(wizard, sleeve_r_fold_1, 0.5).
+    fig_pt(wizard, sleeve_r_fold_1, 0, 40, 19). fig_pt(wizard, sleeve_r_fold_1, 1, 46.5, 15.5).
+fig_part(wizard, sleeve_r_fold_2, 280, cut). fig_line(wizard, sleeve_r_fold_2, 0.5).
+    fig_pt(wizard, sleeve_r_fold_2, 0, 42, 21.5). fig_pt(wizard, sleeve_r_fold_2, 1, 47, 25).
+fig_part(wizard, hand_r, 290, fill). fig_oval(wizard, hand_r, 51.2, 13.2, 2, 1.8).
+fig_part(wizard, finger_1, 300, join). fig_limb(wizard, finger_1, 52.5, 11.8, 55, 8.6, 0.62, 0.48, 0).
+fig_part(wizard, finger_2, 310, join). fig_limb(wizard, finger_2, 53.2, 12.6, 56.6, 10.6, 0.62, 0.48, 0).
+fig_part(wizard, finger_3, 320, join). fig_limb(wizard, finger_3, 53.3, 13.8, 57, 13.4, 0.62, 0.48, 0).
+fig_part(wizard, finger_4, 330, join). fig_limb(wizard, finger_4, 52.8, 14.8, 55.6, 16.6, 0.62, 0.48, 0).
+fig_part(wizard, thumb, 340, join). fig_limb(wizard, thumb, 50.2, 11.6, 50.6, 8.8, 0.62, 0.48, 0).
+
+% the spell: sparks and bolts flying off the fingers
+fig_part(wizard, spark_1, 350, fill). fig_oval(wizard, spark_1, 59.5, 6.5, 0.8, 0.8).
+fig_part(wizard, spark_2, 360, fill). fig_oval(wizard, spark_2, 61.5, 11, 0.65, 0.65).
+fig_part(wizard, spark_3, 370, fill). fig_oval(wizard, spark_3, 59.3, 15.5, 0.75, 0.75).
+fig_part(wizard, spark_4, 380, fill). fig_oval(wizard, spark_4, 62.5, 3.5, 0.5, 0.5).
+fig_part(wizard, spark_5, 390, fill). fig_oval(wizard, spark_5, 57.5, 3, 0.55, 0.55).
+fig_part(wizard, spark_6, 400, fill). fig_oval(wizard, spark_6, 62.5, 17, 0.5, 0.5).
+fig_part(wizard, spark_7, 410, fill). fig_oval(wizard, spark_7, 56.8, 19.3, 0.45, 0.45).
+fig_part(wizard, bolt_1, 420, fill). fig_line(wizard, bolt_1, 0.55). fig_pt(wizard, bolt_1, 0, 57.5, 5.5).
+    fig_pt(wizard, bolt_1, 1, 58.5, 4). fig_pt(wizard, bolt_1, 2, 59.5, 4.8). fig_pt(wizard, bolt_1, 3, 61, 2).
+fig_part(wizard, bolt_2, 430, fill). fig_line(wizard, bolt_2, 0.55). fig_pt(wizard, bolt_2, 0, 59, 9.5).
+    fig_pt(wizard, bolt_2, 1, 60.5, 8.5). fig_pt(wizard, bolt_2, 2, 61, 9.5). fig_pt(wizard, bolt_2, 3, 63.5, 7.5).
+fig_part(wizard, bolt_3, 440, fill). fig_line(wizard, bolt_3, 0.55). fig_pt(wizard, bolt_3, 0, 59, 13).
+    fig_pt(wizard, bolt_3, 1, 60.5, 13.8). fig_pt(wizard, bolt_3, 2, 61.3, 13).
+    fig_pt(wizard, bolt_3, 3, 63.5, 14.5).
+
+% the hood, the face in it: a scowl, a hooked nose; the long beard; the cloak's clasp
+fig_part(wizard, hood, 450, fill). fig_round(wizard, hood, 3). fig_pt(wizard, hood, 0, 24.5, 13).
+    fig_pt(wizard, hood, 1, 25, 6). fig_pt(wizard, hood, 2, 28, 2). fig_pt(wizard, hood, 3, 31.5, 1).
+    fig_pt(wizard, hood, 4, 35, 2.5). fig_pt(wizard, hood, 5, 37.5, 6.5). fig_pt(wizard, hood, 6, 38.5, 13).
+    fig_pt(wizard, hood, 7, 38, 19). fig_pt(wizard, hood, 8, 24.6, 19).
+fig_part(wizard, face, 460, fill). fig_round(wizard, face, 3). fig_pt(wizard, face, 0, 27.6, 7.2).
+    fig_pt(wizard, face, 1, 31.2, 5.6). fig_pt(wizard, face, 2, 34.8, 7.2). fig_pt(wizard, face, 3, 35, 11).
+    fig_pt(wizard, face, 4, 33.5, 14). fig_pt(wizard, face, 5, 28.6, 14). fig_pt(wizard, face, 6, 27.4, 11).
+fig_part(wizard, brow_l, 470, cut). fig_line(wizard, brow_l, 0.55). fig_pt(wizard, brow_l, 0, 28, 8.4).
+    fig_pt(wizard, brow_l, 1, 30.6, 9.6).
+fig_part(wizard, brow_r, 480, cut). fig_line(wizard, brow_r, 0.55). fig_pt(wizard, brow_r, 0, 34.6, 8.4).
+    fig_pt(wizard, brow_r, 1, 32, 9.6).
+fig_part(wizard, eye_l, 490, cut). fig_oval(wizard, eye_l, 29.6, 10.6, 0.5, 0.5).
+fig_part(wizard, eye_r, 500, cut). fig_oval(wizard, eye_r, 33, 10.6, 0.5, 0.5).
+fig_part(wizard, nose, 510, cut). fig_line(wizard, nose, 0.5). fig_pt(wizard, nose, 0, 31.3, 10.2).
+    fig_pt(wizard, nose, 1, 31.8, 12.4). fig_pt(wizard, nose, 2, 31, 12.6).
+fig_part(wizard, beard, 520, fill). fig_round(wizard, beard, 2). fig_pt(wizard, beard, 0, 27.6, 12.2).
+    fig_pt(wizard, beard, 1, 29.8, 13). fig_pt(wizard, beard, 2, 31.3, 12.6). fig_pt(wizard, beard, 3, 32.8, 13).
+    fig_pt(wizard, beard, 4, 35, 12.2). fig_pt(wizard, beard, 5, 35.2, 16). fig_pt(wizard, beard, 6, 34, 21).
+    fig_pt(wizard, beard, 7, 32.6, 25). fig_pt(wizard, beard, 8, 31.3, 29). fig_pt(wizard, beard, 9, 30, 25).
+    fig_pt(wizard, beard, 10, 28.5, 21). fig_pt(wizard, beard, 11, 27.3, 16).
+fig_part(wizard, mouth, 530, cut). fig_line(wizard, mouth, 0.5). fig_pt(wizard, mouth, 0, 29.6, 13.9).
+    fig_pt(wizard, mouth, 1, 31.3, 14.6). fig_pt(wizard, mouth, 2, 33, 13.9).
+fig_part(wizard, beard_strand_1, 540, cut). fig_line(wizard, beard_strand_1, 0.5).
+    fig_pt(wizard, beard_strand_1, 0, 29.2, 16). fig_pt(wizard, beard_strand_1, 1, 29.8, 21).
+    fig_pt(wizard, beard_strand_1, 2, 31, 26).
+fig_part(wizard, beard_strand_2, 550, cut). fig_line(wizard, beard_strand_2, 0.5).
+    fig_pt(wizard, beard_strand_2, 0, 33.4, 16). fig_pt(wizard, beard_strand_2, 1, 32.8, 21).
+    fig_pt(wizard, beard_strand_2, 2, 31.6, 26).
+fig_part(wizard, beard_strand_3, 560, cut). fig_line(wizard, beard_strand_3, 0.5).
+    fig_pt(wizard, beard_strand_3, 0, 31.3, 17). fig_pt(wizard, beard_strand_3, 1, 31.3, 23).
+fig_part(wizard, clasp, 570, fill). fig_oval(wizard, clasp, 26.4, 19.5, 1.1, 1.1).
+fig_part(wizard, clasp_hole, 580, cut). fig_oval(wizard, clasp_hole, 26.4, 19.5, 0.45, 0.45).
+
+% the cloak behind, blown wide on both sides
+fig_part(wizard, cloak_l, 590, behind). fig_round(wizard, cloak_l, 2). fig_pt(wizard, cloak_l, 0, 24, 18).
+    fig_pt(wizard, cloak_l, 1, 19, 26). fig_pt(wizard, cloak_l, 2, 16, 36). fig_pt(wizard, cloak_l, 3, 10.5, 46).
+    fig_pt(wizard, cloak_l, 4, 14, 47.5). fig_pt(wizard, cloak_l, 5, 12, 52). fig_pt(wizard, cloak_l, 6, 17.5, 50).
+    fig_pt(wizard, cloak_l, 7, 21.5, 40).
+fig_part(wizard, cloak_r, 600, behind). fig_round(wizard, cloak_r, 2). fig_pt(wizard, cloak_r, 0, 38, 18).
+    fig_pt(wizard, cloak_r, 1, 43, 24). fig_pt(wizard, cloak_r, 2, 47, 33). fig_pt(wizard, cloak_r, 3, 53.5, 41).
+    fig_pt(wizard, cloak_r, 4, 49.5, 42). fig_pt(wizard, cloak_r, 5, 54, 48.5).
+    fig_pt(wizard, cloak_r, 6, 47.5, 46). fig_pt(wizard, cloak_r, 7, 42, 36).
+
+
+% ---------------------------------------------------------------- a torch, held up (a part for any figure)
+% fig_torch(F, X, Y): F holds a burning torch up in a fist at X, Y - the haft through the fist, the
+% rag-wrapped head above it, the flame (hollow at its heart) and two sparks. Laid last, each with its
+% gap, so it stands in front of all the figure is.
+fig_part(F, I, O, Op) :- fig_torch(F, _, _), torch_part(I, O, Op).
+torch_part(torch_haft, 900, fill).  torch_part(torch_fist, 910, fill).  torch_part(torch_head, 920, fill).
+torch_part(torch_rag_1, 930, cut).  torch_part(torch_rag_2, 940, cut).  torch_part(torch_flame, 950, fill).
+torch_part(torch_heart, 960, cut).  torch_part(torch_spark_1, 970, fill).  torch_part(torch_spark_2, 980, fill).
+torch_scale(1.5).   % (the torch's size: its offsets below are for 1)
+fig_limb(F, torch_haft, X1, Y1, X2, Y2, R1, R2, 0) :- fig_torch(F, X, Y), torch_scale(S), X1 is X - 0.3 * S, Y1 is Y + 4.5 * S,
+    X2 is X + 0.3 * S, Y2 is Y - 5 * S, R1 is 0.8 * S, R2 is 0.7 * S.
+fig_oval(F, torch_fist, X, Y, RX, RY) :- fig_torch(F, X, Y), torch_scale(S), RX is 1.6 * S, RY is 1.45 * S.
+fig_oval(F, torch_head, HX, HY, RX, RY) :- fig_torch(F, X, Y), torch_scale(S), HX is X + 0.4 * S, HY is Y - 5.6 * S, RX is 1.4 * S, RY is 1.7 * S.
+fig_line(F, torch_rag_1, W) :- fig_torch(F, _, _), torch_scale(S), W is 0.35 * S.
+fig_line(F, torch_rag_2, W) :- fig_torch(F, _, _), torch_scale(S), W is 0.35 * S.
+fig_pt(F, torch_rag_1, I, PX, PY) :- fig_torch(F, X, Y), torch_scale(S), torch_rag(1, I, DX, DY), PX is X + DX * S, PY is Y + DY * S.
+fig_pt(F, torch_rag_2, I, PX, PY) :- fig_torch(F, X, Y), torch_scale(S), torch_rag(2, I, DX, DY), PX is X + DX * S, PY is Y + DY * S.
+torch_rag(1, 0, -1, -6.4). torch_rag(1, 1, 1.8, -5.6).
+torch_rag(2, 0, -1, -5.1). torch_rag(2, 1, 1.8, -4.3).
+fig_round(F, torch_flame, 2) :- fig_torch(F, _, _).
+fig_pt(F, torch_flame, I, PX, PY) :- fig_torch(F, X, Y), torch_scale(S), flame_pt(I, DX, DY), PX is X + DX * S, PY is Y + DY * S.
+flame_pt(0, -1.3, -7.6). flame_pt(1, -2.1, -9.6). flame_pt(2, -1.2, -11.6). flame_pt(3, -0.6, -10.8). flame_pt(4, 0.3, -14).
+flame_pt(5, 1.2, -11.4). flame_pt(6, 2.1, -12.2). flame_pt(7, 2.5, -9.4). flame_pt(8, 1.9, -7.6).
+fig_oval(F, torch_heart, HX, HY, RX, RY) :- fig_torch(F, X, Y), torch_scale(S), HX is X + 0.4 * S, HY is Y - 9.6 * S, RX is 0.6 * S, RY is 1.2 * S.
+fig_oval(F, torch_spark_1, SX, SY, R, R) :- fig_torch(F, X, Y), torch_scale(S), SX is X - 2.6 * S, SY is Y - 13 * S, R is 0.4 * S.
+fig_oval(F, torch_spark_2, SX, SY, R, R) :- fig_torch(F, X, Y), torch_scale(S), SX is X + 3.4 * S, SY is Y - 14.6 * S, R is 0.35 * S.
+
+% ---------------------------------------------------------------- the heroes holding a torch
+% (the game's gear1(torch, on): held up in the free hand - the picture's right; the knight's
+% shield goes on his back, the wizard's casting hand closes round the haft, the barbarian lifts
+% hers from her hip)
+fig_like(knight_torch, knight).
+fig_drop(knight_torch, I) :- knight_shield(I).
+knight_shield(shield). knight_shield(shield_rim). knight_shield(bend). knight_shield(roundel_1). knight_shield(roundel_2).
+knight_shield(rivet_1). knight_shield(rivet_2). knight_shield(rivet_3). knight_shield(rivet_4). knight_shield(rivet_5).
+knight_shield(rivet_6). knight_shield(rivet_7).
+fig_part(knight_torch, arm_up, 515, fill). fig_limb(knight_torch, arm_up, 40.5, 22, 45.5, 28.5, 2.6, 2.3, 0).
+fig_part(knight_torch, arm_up_fore, 516, fill). fig_limb(knight_torch, arm_up_fore, 45.5, 28.5, 52.5, 27.2, 2.3, 2, 0).
+fig_part(knight_torch, elbow_cop_r, 517, cut). fig_line(knight_torch, elbow_cop_r, 0.4).
+    fig_pt(knight_torch, elbow_cop_r, 0, 44, 30.5). fig_pt(knight_torch, elbow_cop_r, 1, 47.2, 27.2).
+fig_part(knight_torch, shield_back, 785, behind). fig_round(knight_torch, shield_back, 1).
+    fig_pt(knight_torch, shield_back, 0, 36, 9.5). fig_pt(knight_torch, shield_back, 1, 49.5, 9.5).
+    fig_pt(knight_torch, shield_back, 2, 50, 18). fig_pt(knight_torch, shield_back, 3, 47.5, 26).
+    fig_pt(knight_torch, shield_back, 4, 42.8, 31). fig_pt(knight_torch, shield_back, 5, 38, 26).
+fig_torch(knight_torch, 53, 27).
+
+fig_like(wizard_torch, wizard).
+fig_drop(wizard_torch, I) :- wizard_spell_hand(I).
+wizard_spell_hand(finger_1). wizard_spell_hand(finger_2). wizard_spell_hand(finger_3). wizard_spell_hand(finger_4).
+wizard_spell_hand(thumb). wizard_spell_hand(hand_r). wizard_spell_hand(bolt_1). wizard_spell_hand(bolt_2). wizard_spell_hand(bolt_3).
+wizard_spell_hand(spark_1). wizard_spell_hand(spark_2). wizard_spell_hand(spark_3). wizard_spell_hand(spark_4).
+wizard_spell_hand(spark_5). wizard_spell_hand(spark_6). wizard_spell_hand(spark_7).
+fig_torch(wizard_torch, 52.5, 22.5).
+
+fig_like(barbarian_torch, barbarian).
+fig_drop(barbarian_torch, arm_r_fore). fig_drop(barbarian_torch, fist_r). fig_drop(barbarian_torch, bracer_r).
+fig_part(barbarian_torch, arm_r_up, 165, join). fig_limb(barbarian_torch, arm_r_up, 44.5, 29, 48, 23.5, 2.4, 2, 0).
+fig_torch(barbarian_torch, 48.3, 22.5).
+
+
+% ---------------------------------------------------------------- the heroes' moves, as poses
+% A move is a few poses in turn, as a Game & Watch plays one (fig_seq, below; the page plays them): a
+% blow (the weapon raised, the strike, its swoosh), the knight's shield (braced and rammed out, or
+% raised to block), the wizard's bolt (the staff brought up and levelled, a starburst at its head),
+% the barbarian's leap (a crouch, the whole of her in the air, the crouch again) and whirlwind (the axe
+% out left, low in front, out right, twice round, a sweep of light with it). Each pose is the hero -
+% at rest, or holding a torch - with some parts put elsewhere: pose_* facts per hero and pose
+% (vaults_poses.py writes them, below), laid on each base by these rules; or the figure moved whole
+% (fig_moved).
+pose_base(knight, knight). pose_base(knight_torch, knight). pose_base(wizard, wizard). pose_base(wizard_torch, wizard).
+pose_base(barbarian, barbarian). pose_base(barbarian_torch, barbarian).
+pose_kind(H, P) :- pose_part(H, P, _, _, _).
+pose_skip(knight_torch, brace). pose_skip(knight_torch, bash). pose_skip(knight_torch, block).   % (the shield on his back)
+pose_fig(F, B, H, P) :- pose_base(B, H), pose_kind(H, P), \+ pose_skip(B, P), atom_concat(B, '_', B1), atom_concat(B1, P, F).
+fig_like(F, B) :- pose_fig(F, B, _, _).
+fig_drop(F, I) :- pose_fig(F, _, H, P), pose_drop(H, P, I).
+fig_part(F, I, O, Op) :- pose_fig(F, _, H, P), pose_part(H, P, I, O, Op).
+fig_limb(F, I, X1, Y1, X2, Y2, R1, R2, B) :- pose_fig(F, _, H, P), pose_limb(H, P, I, X1, Y1, X2, Y2, R1, R2, B).
+fig_oval(F, I, X, Y, RX, RY) :- pose_fig(F, _, H, P), pose_oval(H, P, I, X, Y, RX, RY).
+fig_bend(F, I, X1, Y1, CX, CY, X2, Y2, R1, R2) :- pose_fig(F, _, H, P), pose_bend(H, P, I, X1, Y1, CX, CY, X2, Y2, R1, R2).
+fig_pt(F, I, J, X, Y) :- pose_fig(F, _, H, P), pose_pt(H, P, I, J, X, Y).
+fig_round(F, I, K) :- pose_fig(F, _, H, P), pose_round(H, P, I, K).
+fig_line(F, I, W) :- pose_fig(F, _, H, P), pose_line(H, P, I, W).
+% the leap: squashed into a crouch (her feet where they were); in the air, the axe up, the whole of her
+% lifted
+fig_moved(barbarian_crouch, barbarian, 0, 3.8, 1, 0.94).  fig_moved(barbarian_torch_crouch, barbarian_torch, 0, 3.8, 1, 0.94).
+fig_moved(barbarian_air, barbarian_raise, 0, -6, 1, 1).  fig_moved(barbarian_torch_air, barbarian_torch_raise, 0, -6, 1, 1).
+% the moves (ms a pose; then back at rest)
+fig_seq(swing, 1, raise, 110).  fig_seq(swing, 2, strike, 230).
+fig_seq(bash, 1, brace, 90).  fig_seq(bash, 2, bash, 260).
+fig_seq(block, 1, block, 700).
+fig_seq(bolt, 1, aim, 100).  fig_seq(bolt, 2, cast, 260).
+fig_seq(leap, 1, crouch, 90).  fig_seq(leap, 2, air, 300).  fig_seq(leap, 3, crouch, 110).
+fig_seq(whirl, 1, whirl_1, 75).  fig_seq(whirl, 2, whirl_2, 75).  fig_seq(whirl, 3, whirl_3, 75).
+fig_seq(attack, 1, coil, 100).  fig_seq(attack, 2, strike, 220).   % (a monster's blow)
+fig_seq(step, 1, step, 170).   % (a monster's step)
+fig_seq(dart, 1, coil, 70).  fig_seq(dart, 2, strike, 150).  fig_seq(dart, 3, back, 160).   % (the ember imp: in, bite, out again)
+fig_seq(guard, 1, guard, 700).   % (the stone hound standing guard at the wizard's side)
+fig_seq(heavy, 1, coil, 200).  fig_seq(heavy, 2, strike, 300).   % (the moss troll's slow blow)
+fig_seq(whirl, 4, whirl_1, 75).  fig_seq(whirl, 5, whirl_2, 75).  fig_seq(whirl, 6, whirl_3, 90).
+% (the things that live - a torch's flicker, the vortex's spin, water's life - loop by the generic
+% loops of pdl/views/figure.view: flicker, spin, spin_fast, life)
+% @poses begin (vaults_poses.py writes these: the heroes' raise and strike poses)
+% knight
+pose_part(knight, raise, p_blade, 700, fill).
+pose_pt(knight, raise, p_blade, 0, 17.51, 16.12).
+pose_pt(knight, raise, p_blade, 1, 18.44, 14.79).
+pose_pt(knight, raise, p_blade, 2, 0.22, -0.72).
+pose_pt(knight, raise, p_blade, 3, -1.61, -1.13).
+pose_pt(knight, raise, p_blade, 4, -0.6, 0.44).
+pose_part(knight, raise, p_fuller, 710, cut).
+pose_line(knight, raise, p_fuller, 0.4).
+pose_pt(knight, raise, p_fuller, 0, 17.55, 14.73).
+pose_pt(knight, raise, p_fuller, 1, 1.07, 0.81).
+pose_part(knight, raise, p_guard, 720, fill).
+pose_limb(knight, raise, p_guard, 16.67, 18.02, 20.07, 14.06, 0.58, 0.58, 0).
+pose_part(knight, raise, p_fist, 730, fill).
+pose_oval(knight, raise, p_fist, 20, 17, 1.87, 1.7).
+pose_part(knight, raise, p_finger_1, 740, cut).
+pose_line(knight, raise, p_finger_1, 0.4).
+pose_pt(knight, raise, p_finger_1, 0, 19.38, 18.06).
+pose_pt(knight, raise, p_finger_1, 1, 20.9, 17.13).
+pose_part(knight, raise, p_finger_2, 750, cut).
+pose_line(knight, raise, p_finger_2, 0.4).
+pose_pt(knight, raise, p_finger_2, 0, 19.1, 16.87).
+pose_pt(knight, raise, p_finger_2, 1, 20.55, 15.95).
+pose_part(knight, raise, p_pommel, 760, fill).
+pose_oval(knight, raise, p_pommel, 22.19, 18.66, 0.94, 0.94).
+pose_part(knight, raise, p_arm, 550, fill). pose_limb(knight, raise, p_arm, 20.5, 22.5, 14.85, 18.26, 2.6, 2.3, 0).
+pose_part(knight, raise, p_arm_fore, 560, fill). pose_limb(knight, raise, p_arm_fore, 14.85, 18.26, 20, 17, 2.3, 2.1, 0).
+pose_drop(knight, raise, blade).
+pose_drop(knight, raise, fuller).
+pose_drop(knight, raise, guard).
+pose_drop(knight, raise, fist).
+pose_drop(knight, raise, finger_1).
+pose_drop(knight, raise, finger_2).
+pose_drop(knight, raise, pommel).
+pose_drop(knight, raise, arm).
+pose_drop(knight, raise, arm_fore).
+pose_drop(knight, raise, elbow_cop).
+pose_part(knight, strike, p_blade, 700, fill).
+pose_pt(knight, strike, p_blade, 0, 12.08, 36.08).
+pose_pt(knight, strike, p_blade, 1, 10.45, 35.99).
+pose_pt(knight, strike, p_blade, 2, 6.95, 59.67).
+pose_pt(knight, strike, p_blade, 3, 7.57, 61.43).
+pose_pt(knight, strike, p_blade, 4, 8.38, 59.74).
+pose_part(knight, strike, p_fuller, 710, cut).
+pose_line(knight, strike, p_fuller, 0.4).
+pose_pt(knight, strike, p_fuller, 0, 10.87, 36.78).
+pose_pt(knight, strike, p_fuller, 1, 7.8, 58.13).
+pose_part(knight, strike, p_guard, 720, fill).
+pose_limb(knight, strike, p_guard, 14.13, 35.78, 8.97, 35, 0.58, 0.58, 0).
+pose_part(knight, strike, p_fist, 730, fill).
+pose_oval(knight, strike, p_fist, 11.5, 33.5, 1.87, 1.7).
+pose_part(knight, strike, p_finger_1, 740, cut).
+pose_line(knight, strike, p_finger_1, 0.4).
+pose_pt(knight, strike, p_finger_1, 0, 12.73, 33.46).
+pose_pt(knight, strike, p_finger_1, 1, 11.14, 32.67).
+pose_part(knight, strike, p_finger_2, 750, cut).
+pose_line(knight, strike, p_finger_2, 0.4).
+pose_pt(knight, strike, p_finger_2, 0, 11.86, 34.33).
+pose_pt(knight, strike, p_finger_2, 1, 10.32, 33.59).
+pose_part(knight, strike, p_pommel, 760, fill).
+pose_oval(knight, strike, p_pommel, 11.75, 30.76, 0.94, 0.94).
+pose_part(knight, strike, p_arm, 550, fill). pose_limb(knight, strike, p_arm, 20.5, 22.5, 15.14, 28.61, 2.6, 2.3, 0).
+pose_part(knight, strike, p_arm_fore, 560, fill). pose_limb(knight, strike, p_arm_fore, 15.14, 28.61, 11.5, 33.5, 2.3, 2.1, 0).
+pose_drop(knight, strike, blade).
+pose_drop(knight, strike, fuller).
+pose_drop(knight, strike, guard).
+pose_drop(knight, strike, fist).
+pose_drop(knight, strike, finger_1).
+pose_drop(knight, strike, finger_2).
+pose_drop(knight, strike, pommel).
+pose_drop(knight, strike, arm).
+pose_drop(knight, strike, arm_fore).
+pose_drop(knight, strike, elbow_cop).
+pose_part(knight, brace, p_shield, 580, fill).
+pose_round(knight, brace, p_shield, 1).
+pose_pt(knight, brace, p_shield, 0, 35.97, 22.72).
+pose_pt(knight, brace, p_shield, 1, 50.54, 22.72).
+pose_pt(knight, brace, p_shield, 2, 51.01, 32.12).
+pose_pt(knight, brace, p_shield, 3, 48.66, 39.64).
+pose_pt(knight, brace, p_shield, 4, 43.3, 46.22).
+pose_pt(knight, brace, p_shield, 5, 37.85, 39.64).
+pose_pt(knight, brace, p_shield, 6, 35.5, 32.12).
+pose_part(knight, brace, p_shield_rim, 590, cut).
+pose_line(knight, brace, p_shield_rim, 0.42).
+pose_pt(knight, brace, p_shield_rim, 0, 37.66, 24.41).
+pose_pt(knight, brace, p_shield_rim, 1, 48.85, 24.41).
+pose_pt(knight, brace, p_shield_rim, 2, 49.22, 32.12).
+pose_pt(knight, brace, p_shield_rim, 3, 47.15, 38.7).
+pose_pt(knight, brace, p_shield_rim, 4, 43.3, 43.87).
+pose_pt(knight, brace, p_shield_rim, 5, 39.45, 38.7).
+pose_pt(knight, brace, p_shield_rim, 6, 37.28, 32.12).
+pose_pt(knight, brace, p_shield_rim, 7, 37.66, 24.41).
+pose_part(knight, brace, p_bend, 670, cut).
+pose_line(knight, brace, p_bend, 0.56).
+pose_pt(knight, brace, p_bend, 0, 38.32, 26.48).
+pose_pt(knight, brace, p_bend, 1, 47.72, 37.76).
+pose_part(knight, brace, p_roundel_1, 680, fill).
+pose_oval(knight, brace, p_roundel_1, 46.31, 28.83, 1.5, 1.5).
+pose_part(knight, brace, p_roundel_2, 690, fill).
+pose_oval(knight, brace, p_roundel_2, 40.2, 34.94, 1.32, 1.32).
+pose_part(knight, brace, p_rivet_1, 600, cut).
+pose_oval(knight, brace, p_rivet_1, 36.72, 23.66, 0.39, 0.39).
+pose_part(knight, brace, p_rivet_2, 610, cut).
+pose_oval(knight, brace, p_rivet_2, 43.3, 23.66, 0.39, 0.39).
+pose_part(knight, brace, p_rivet_3, 620, cut).
+pose_oval(knight, brace, p_rivet_3, 49.88, 23.66, 0.39, 0.39).
+pose_part(knight, brace, p_rivet_4, 630, cut).
+pose_oval(knight, brace, p_rivet_4, 50.16, 32.12, 0.39, 0.39).
+pose_part(knight, brace, p_rivet_5, 640, cut).
+pose_oval(knight, brace, p_rivet_5, 36.44, 32.12, 0.39, 0.39).
+pose_part(knight, brace, p_rivet_6, 650, cut).
+pose_oval(knight, brace, p_rivet_6, 47.25, 40.58, 0.39, 0.39).
+pose_part(knight, brace, p_rivet_7, 660, cut).
+pose_oval(knight, brace, p_rivet_7, 39.35, 40.58, 0.39, 0.39).
+pose_drop(knight, brace, shield).
+pose_drop(knight, brace, shield_rim).
+pose_drop(knight, brace, bend).
+pose_drop(knight, brace, roundel_1).
+pose_drop(knight, brace, roundel_2).
+pose_drop(knight, brace, rivet_1).
+pose_drop(knight, brace, rivet_2).
+pose_drop(knight, brace, rivet_3).
+pose_drop(knight, brace, rivet_4).
+pose_drop(knight, brace, rivet_5).
+pose_drop(knight, brace, rivet_6).
+pose_drop(knight, brace, rivet_7).
+pose_part(knight, bash, p_shield, 580, fill).
+pose_round(knight, bash, p_shield, 1).
+pose_pt(knight, bash, p_shield, 0, 44.44, 17.6).
+pose_pt(knight, bash, p_shield, 1, 63.04, 17.6).
+pose_pt(knight, bash, p_shield, 2, 63.64, 29.6).
+pose_pt(knight, bash, p_shield, 3, 60.64, 39.2).
+pose_pt(knight, bash, p_shield, 4, 53.8, 47.6).
+pose_pt(knight, bash, p_shield, 5, 46.84, 39.2).
+pose_pt(knight, bash, p_shield, 6, 43.84, 29.6).
+pose_part(knight, bash, p_shield_rim, 590, cut).
+pose_line(knight, bash, p_shield_rim, 0.54).
+pose_pt(knight, bash, p_shield_rim, 0, 46.6, 19.76).
+pose_pt(knight, bash, p_shield_rim, 1, 60.88, 19.76).
+pose_pt(knight, bash, p_shield_rim, 2, 61.36, 29.6).
+pose_pt(knight, bash, p_shield_rim, 3, 58.72, 38).
+pose_pt(knight, bash, p_shield_rim, 4, 53.8, 44.6).
+pose_pt(knight, bash, p_shield_rim, 5, 48.88, 38).
+pose_pt(knight, bash, p_shield_rim, 6, 46.12, 29.6).
+pose_pt(knight, bash, p_shield_rim, 7, 46.6, 19.76).
+pose_part(knight, bash, p_bend, 670, cut).
+pose_line(knight, bash, p_bend, 0.72).
+pose_pt(knight, bash, p_bend, 0, 47.44, 22.4).
+pose_pt(knight, bash, p_bend, 1, 59.44, 36.8).
+pose_part(knight, bash, p_roundel_1, 680, fill).
+pose_oval(knight, bash, p_roundel_1, 57.64, 25.4, 1.92, 1.92).
+pose_part(knight, bash, p_roundel_2, 690, fill).
+pose_oval(knight, bash, p_roundel_2, 49.84, 33.2, 1.68, 1.68).
+pose_part(knight, bash, p_rivet_1, 600, cut).
+pose_oval(knight, bash, p_rivet_1, 45.4, 18.8, 0.5, 0.5).
+pose_part(knight, bash, p_rivet_2, 610, cut).
+pose_oval(knight, bash, p_rivet_2, 53.8, 18.8, 0.5, 0.5).
+pose_part(knight, bash, p_rivet_3, 620, cut).
+pose_oval(knight, bash, p_rivet_3, 62.2, 18.8, 0.5, 0.5).
+pose_part(knight, bash, p_rivet_4, 630, cut).
+pose_oval(knight, bash, p_rivet_4, 62.56, 29.6, 0.5, 0.5).
+pose_part(knight, bash, p_rivet_5, 640, cut).
+pose_oval(knight, bash, p_rivet_5, 45.04, 29.6, 0.5, 0.5).
+pose_part(knight, bash, p_rivet_6, 650, cut).
+pose_oval(knight, bash, p_rivet_6, 58.84, 40.4, 0.5, 0.5).
+pose_part(knight, bash, p_rivet_7, 660, cut).
+pose_oval(knight, bash, p_rivet_7, 48.76, 40.4, 0.5, 0.5).
+pose_drop(knight, bash, shield).
+pose_drop(knight, bash, shield_rim).
+pose_drop(knight, bash, bend).
+pose_drop(knight, bash, roundel_1).
+pose_drop(knight, bash, roundel_2).
+pose_drop(knight, bash, rivet_1).
+pose_drop(knight, bash, rivet_2).
+pose_drop(knight, bash, rivet_3).
+pose_drop(knight, bash, rivet_4).
+pose_drop(knight, bash, rivet_5).
+pose_drop(knight, bash, rivet_6).
+pose_drop(knight, bash, rivet_7).
+pose_part(knight, bash, p_motion_0, 990, fill). pose_line(knight, bash, p_motion_0, 0.8). pose_pt(knight, bash, p_motion_0, 0, 34, 25). pose_pt(knight, bash, p_motion_0, 1, 40.5, 25.4).
+pose_part(knight, bash, p_motion_1, 990, fill). pose_line(knight, bash, p_motion_1, 0.8). pose_pt(knight, bash, p_motion_1, 0, 32.5, 33). pose_pt(knight, bash, p_motion_1, 1, 40, 33).
+pose_part(knight, bash, p_motion_2, 990, fill). pose_line(knight, bash, p_motion_2, 0.8). pose_pt(knight, bash, p_motion_2, 0, 34, 41). pose_pt(knight, bash, p_motion_2, 1, 40.5, 40.6).
+pose_part(knight, block, p_shield, 580, fill).
+pose_round(knight, block, p_shield, 1).
+pose_pt(knight, block, p_shield, 0, 32.11, 7.4).
+pose_pt(knight, block, p_shield, 1, 48.38, 7.4).
+pose_pt(knight, block, p_shield, 2, 48.91, 17.9).
+pose_pt(knight, block, p_shield, 3, 46.28, 26.3).
+pose_pt(knight, block, p_shield, 4, 40.3, 33.65).
+pose_pt(knight, block, p_shield, 5, 34.21, 26.3).
+pose_pt(knight, block, p_shield, 6, 31.59, 17.9).
+pose_part(knight, block, p_shield_rim, 590, cut).
+pose_line(knight, block, p_shield_rim, 0.47).
+pose_pt(knight, block, p_shield_rim, 0, 34, 9.29).
+pose_pt(knight, block, p_shield_rim, 1, 46.5, 9.29).
+pose_pt(knight, block, p_shield_rim, 2, 46.91, 17.9).
+pose_pt(knight, block, p_shield_rim, 3, 44.6, 25.25).
+pose_pt(knight, block, p_shield_rim, 4, 40.3, 31.02).
+pose_pt(knight, block, p_shield_rim, 5, 36, 25.25).
+pose_pt(knight, block, p_shield_rim, 6, 33.58, 17.9).
+pose_pt(knight, block, p_shield_rim, 7, 34, 9.29).
+pose_part(knight, block, p_bend, 670, cut).
+pose_line(knight, block, p_bend, 0.63).
+pose_pt(knight, block, p_bend, 0, 34.73, 11.6).
+pose_pt(knight, block, p_bend, 1, 45.23, 24.2).
+pose_part(knight, block, p_roundel_1, 680, fill).
+pose_oval(knight, block, p_roundel_1, 43.66, 14.23, 1.68, 1.68).
+pose_part(knight, block, p_roundel_2, 690, fill).
+pose_oval(knight, block, p_roundel_2, 36.84, 21.05, 1.47, 1.47).
+pose_part(knight, block, p_rivet_1, 600, cut).
+pose_oval(knight, block, p_rivet_1, 32.95, 8.45, 0.44, 0.44).
+pose_part(knight, block, p_rivet_2, 610, cut).
+pose_oval(knight, block, p_rivet_2, 40.3, 8.45, 0.44, 0.44).
+pose_part(knight, block, p_rivet_3, 620, cut).
+pose_oval(knight, block, p_rivet_3, 47.65, 8.45, 0.44, 0.44).
+pose_part(knight, block, p_rivet_4, 630, cut).
+pose_oval(knight, block, p_rivet_4, 47.97, 17.9, 0.44, 0.44).
+pose_part(knight, block, p_rivet_5, 640, cut).
+pose_oval(knight, block, p_rivet_5, 32.63, 17.9, 0.44, 0.44).
+pose_part(knight, block, p_rivet_6, 650, cut).
+pose_oval(knight, block, p_rivet_6, 44.71, 27.35, 0.44, 0.44).
+pose_part(knight, block, p_rivet_7, 660, cut).
+pose_oval(knight, block, p_rivet_7, 35.89, 27.35, 0.44, 0.44).
+pose_drop(knight, block, shield).
+pose_drop(knight, block, shield_rim).
+pose_drop(knight, block, bend).
+pose_drop(knight, block, roundel_1).
+pose_drop(knight, block, roundel_2).
+pose_drop(knight, block, rivet_1).
+pose_drop(knight, block, rivet_2).
+pose_drop(knight, block, rivet_3).
+pose_drop(knight, block, rivet_4).
+pose_drop(knight, block, rivet_5).
+pose_drop(knight, block, rivet_6).
+pose_drop(knight, block, rivet_7).
+pose_part(knight, strike, p_swoosh, 5, fill). pose_bend(knight, strike, p_swoosh, -1.61, -1.13, -10.61, 30.15, 7.57, 61.43, 0.8, 2.2).
+% wizard
+pose_part(wizard, raise, p_staff, 10, fill).
+pose_pt(wizard, raise, p_staff, 0, 25.06, 1.62).
+pose_pt(wizard, raise, p_staff, 1, 26.04, 2.24).
+pose_pt(wizard, raise, p_staff, 2, 21.68, 9.1).
+pose_pt(wizard, raise, p_staff, 3, 5.41, 34.89).
+pose_pt(wizard, raise, p_staff, 4, 4.38, 34.32).
+pose_pt(wizard, raise, p_staff, 5, 20.59, 8.38).
+pose_part(wizard, raise, p_staff_knot, 20, fill).
+pose_round(wizard, raise, p_staff_knot, 2).
+pose_pt(wizard, raise, p_staff_knot, 0, 25.08, 0.24).
+pose_pt(wizard, raise, p_staff_knot, 1, 27.02, -1.43).
+pose_pt(wizard, raise, p_staff_knot, 2, 28.77, -1.29).
+pose_pt(wizard, raise, p_staff_knot, 3, 29.33, 0.29).
+pose_pt(wizard, raise, p_staff_knot, 4, 27.97, 2.16).
+pose_pt(wizard, raise, p_staff_knot, 5, 26.11, 3.05).
+pose_pt(wizard, raise, p_staff_knot, 6, 24.69, 2.06).
+pose_part(wizard, raise, p_knot_hole, 30, cut).
+pose_oval(wizard, raise, p_knot_hole, 27.3, 0.48, 0.59, 0.59).
+pose_part(wizard, raise, p_gnarl_1, 40, cut).
+pose_line(wizard, raise, p_gnarl_1, 0.4).
+pose_pt(wizard, raise, p_gnarl_1, 0, 23.08, 5.59).
+pose_pt(wizard, raise, p_gnarl_1, 1, 22.49, 7.44).
+pose_part(wizard, raise, p_gnarl_2, 50, cut).
+pose_line(wizard, raise, p_gnarl_2, 0.4).
+pose_pt(wizard, raise, p_gnarl_2, 0, 14.78, 18.35).
+pose_pt(wizard, raise, p_gnarl_2, 1, 14.08, 20.1).
+pose_part(wizard, raise, p_hand_l, 230, fill).
+pose_oval(wizard, raise, p_hand_l, 18, 14, 1.78, 2.12).
+pose_part(wizard, raise, p_knuckles_1, 240, cut).
+pose_line(wizard, raise, p_knuckles_1, 0.4).
+pose_pt(wizard, raise, p_knuckles_1, 0, 17.62, 12.66).
+pose_pt(wizard, raise, p_knuckles_1, 1, 19.63, 13.95).
+pose_part(wizard, raise, p_knuckles_2, 250, cut).
+pose_line(wizard, raise, p_knuckles_2, 0.4).
+pose_pt(wizard, raise, p_knuckles_2, 0, 16.88, 13.54).
+pose_pt(wizard, raise, p_knuckles_2, 1, 18.9, 14.84).
+pose_part(wizard, raise, p_arm, 210, fill). pose_limb(wizard, raise, p_arm, 23.5, 19.5, 15.3, 19.36, 3.1, 2.7, 0).
+pose_part(wizard, raise, p_arm_fore, 211, fill). pose_limb(wizard, raise, p_arm_fore, 15.3, 19.36, 18, 14, 2.7, 2.3, 0).
+pose_drop(wizard, raise, staff).
+pose_drop(wizard, raise, staff_knot).
+pose_drop(wizard, raise, knot_hole).
+pose_drop(wizard, raise, gnarl_1).
+pose_drop(wizard, raise, gnarl_2).
+pose_drop(wizard, raise, hand_l).
+pose_drop(wizard, raise, knuckles_1).
+pose_drop(wizard, raise, knuckles_2).
+pose_drop(wizard, raise, sleeve_l).
+pose_drop(wizard, raise, sleeve_l_fold).
+pose_part(wizard, strike, p_staff, 10, fill).
+pose_pt(wizard, strike, p_staff, 0, -2.37, 35.95).
+pose_pt(wizard, strike, p_staff, 1, -2.72, 34.84).
+pose_pt(wizard, strike, p_staff, 2, 5.03, 32.39).
+pose_pt(wizard, strike, p_staff, 3, 34.07, 23.09).
+pose_pt(wizard, strike, p_staff, 4, 34.49, 24.19).
+pose_pt(wizard, strike, p_staff, 5, 5.41, 33.64).
+pose_part(wizard, strike, p_staff_knot, 20, fill).
+pose_round(wizard, strike, p_staff_knot, 2).
+pose_pt(wizard, strike, p_staff_knot, 0, -3.27, 36.99).
+pose_pt(wizard, strike, p_staff_knot, 1, -5.83, 37.02).
+pose_pt(wizard, strike, p_staff_knot, 2, -7.08, 35.79).
+pose_pt(wizard, strike, p_staff_knot, 3, -6.49, 34.22).
+pose_pt(wizard, strike, p_staff_knot, 4, -4.25, 33.66).
+pose_pt(wizard, strike, p_staff_knot, 5, -2.25, 34.17).
+pose_pt(wizard, strike, p_staff_knot, 6, -1.8, 35.84).
+pose_part(wizard, strike, p_knot_hole, 30, cut).
+pose_oval(wizard, strike, p_knot_hole, -4.81, 35.37, 0.59, 0.59).
+pose_part(wizard, strike, p_gnarl_1, 40, cut).
+pose_line(wizard, strike, p_gnarl_1, 0.4).
+pose_pt(wizard, strike, p_gnarl_1, 0, 1.7, 34.18).
+pose_pt(wizard, strike, p_gnarl_1, 1, 3.34, 33.14).
+pose_part(wizard, strike, p_gnarl_2, 50, cut).
+pose_line(wizard, strike, p_gnarl_2, 0.4).
+pose_pt(wizard, strike, p_gnarl_2, 0, 16.26, 29.74).
+pose_pt(wizard, strike, p_gnarl_2, 1, 17.92, 28.85).
+pose_part(wizard, strike, p_hand_l, 230, fill).
+pose_oval(wizard, strike, p_hand_l, 11, 31, 1.78, 2.12).
+pose_part(wizard, strike, p_knuckles_1, 240, cut).
+pose_line(wizard, strike, p_knuckles_1, 0.4).
+pose_pt(wizard, strike, p_knuckles_1, 0, 10.43, 32.28).
+pose_pt(wizard, strike, p_knuckles_1, 1, 9.72, 29.99).
+pose_part(wizard, strike, p_knuckles_2, 250, cut).
+pose_line(wizard, strike, p_knuckles_2, 0.4).
+pose_pt(wizard, strike, p_knuckles_2, 0, 11.56, 32.07).
+pose_pt(wizard, strike, p_knuckles_2, 1, 10.85, 29.78).
+pose_part(wizard, strike, p_arm, 210, fill). pose_limb(wizard, strike, p_arm, 23.5, 19.5, 16.07, 25.91, 3.1, 2.7, 0).
+pose_part(wizard, strike, p_arm_fore, 211, fill). pose_limb(wizard, strike, p_arm_fore, 16.07, 25.91, 11, 31, 2.7, 2.3, 0).
+pose_drop(wizard, strike, staff).
+pose_drop(wizard, strike, staff_knot).
+pose_drop(wizard, strike, knot_hole).
+pose_drop(wizard, strike, gnarl_1).
+pose_drop(wizard, strike, gnarl_2).
+pose_drop(wizard, strike, hand_l).
+pose_drop(wizard, strike, knuckles_1).
+pose_drop(wizard, strike, knuckles_2).
+pose_drop(wizard, strike, sleeve_l).
+pose_drop(wizard, strike, sleeve_l_fold).
+pose_part(wizard, aim, p_staff, 10, fill).
+pose_pt(wizard, aim, p_staff, 0, 14.45, 9.98).
+pose_pt(wizard, aim, p_staff, 1, 15.6, 9.83).
+pose_pt(wizard, aim, p_staff, 2, 16.67, 17.88).
+pose_pt(wizard, aim, p_staff, 3, 20.78, 48.09).
+pose_pt(wizard, aim, p_staff, 4, 19.63, 48.32).
+pose_pt(wizard, aim, p_staff, 5, 15.37, 18.04).
+pose_part(wizard, aim, p_staff_knot, 20, fill).
+pose_round(wizard, aim, p_staff_knot, 2).
+pose_pt(wizard, aim, p_staff_knot, 0, 13.58, 8.91).
+pose_pt(wizard, aim, p_staff_knot, 1, 13.99, 6.38).
+pose_pt(wizard, aim, p_staff_knot, 2, 15.42, 5.36).
+pose_pt(wizard, aim, p_staff_knot, 3, 16.87, 6.22).
+pose_pt(wizard, aim, p_staff_knot, 4, 17.03, 8.52).
+pose_pt(wizard, aim, p_staff_knot, 5, 16.18, 10.4).
+pose_pt(wizard, aim, p_staff_knot, 6, 14.45, 10.55).
+pose_part(wizard, aim, p_knot_hole, 30, cut).
+pose_oval(wizard, aim, p_knot_hole, 15.44, 7.67, 0.59, 0.59).
+pose_part(wizard, aim, p_gnarl_1, 40, cut).
+pose_line(wizard, aim, p_gnarl_1, 0.4).
+pose_pt(wizard, aim, p_gnarl_1, 0, 15.49, 14.29).
+pose_pt(wizard, aim, p_gnarl_1, 1, 16.22, 16.09).
+pose_part(wizard, aim, p_gnarl_2, 50, cut).
+pose_line(wizard, aim, p_gnarl_2, 0.4).
+pose_pt(wizard, aim, p_gnarl_2, 0, 17.33, 29.4).
+pose_pt(wizard, aim, p_gnarl_2, 1, 17.92, 31.19).
+pose_part(wizard, aim, p_hand_l, 230, fill).
+pose_oval(wizard, aim, p_hand_l, 17, 24, 1.78, 2.12).
+pose_part(wizard, aim, p_knuckles_1, 240, cut).
+pose_line(wizard, aim, p_knuckles_1, 0.4).
+pose_pt(wizard, aim, p_knuckles_1, 0, 15.84, 23.22).
+pose_pt(wizard, aim, p_knuckles_1, 1, 18.22, 22.91).
+pose_part(wizard, aim, p_knuckles_2, 250, cut).
+pose_line(wizard, aim, p_knuckles_2, 0.4).
+pose_pt(wizard, aim, p_knuckles_2, 0, 15.85, 24.37).
+pose_pt(wizard, aim, p_knuckles_2, 1, 18.22, 24.06).
+pose_part(wizard, aim, p_arm, 210, fill). pose_limb(wizard, aim, p_arm, 23.5, 19.5, 15.4, 18.22, 3.1, 2.7, 0).
+pose_part(wizard, aim, p_arm_fore, 211, fill). pose_limb(wizard, aim, p_arm_fore, 15.4, 18.22, 17, 24, 2.7, 2.3, 0).
+pose_drop(wizard, aim, staff).
+pose_drop(wizard, aim, staff_knot).
+pose_drop(wizard, aim, knot_hole).
+pose_drop(wizard, aim, gnarl_1).
+pose_drop(wizard, aim, gnarl_2).
+pose_drop(wizard, aim, hand_l).
+pose_drop(wizard, aim, knuckles_1).
+pose_drop(wizard, aim, knuckles_2).
+pose_drop(wizard, aim, sleeve_l).
+pose_drop(wizard, aim, sleeve_l_fold).
+pose_part(wizard, cast, p_staff, 10, fill).
+pose_pt(wizard, cast, p_staff, 0, 5.78, 11.13).
+pose_pt(wizard, cast, p_staff, 1, 6.7, 10.43).
+pose_pt(wizard, cast, p_staff, 2, 11.65, 16.87).
+pose_pt(wizard, cast, p_staff, 3, 30.32, 40.98).
+pose_pt(wizard, cast, p_staff, 4, 29.44, 41.74).
+pose_pt(wizard, cast, p_staff, 5, 10.61, 17.65).
+pose_part(wizard, cast, p_staff_knot, 20, fill).
+pose_round(wizard, cast, p_staff_knot, 2).
+pose_pt(wizard, cast, p_staff_knot, 0, 4.49, 10.64).
+pose_pt(wizard, cast, p_staff_knot, 1, 3.58, 8.25).
+pose_pt(wizard, cast, p_staff_knot, 2, 4.31, 6.65).
+pose_pt(wizard, cast, p_staff_knot, 3, 5.99, 6.67).
+pose_pt(wizard, cast, p_staff_knot, 4, 7.28, 8.58).
+pose_pt(wizard, cast, p_staff_knot, 5, 7.49, 10.63).
+pose_pt(wizard, cast, p_staff_knot, 6, 6.07, 11.63).
+pose_part(wizard, cast, p_knot_hole, 30, cut).
+pose_oval(wizard, cast, p_knot_hole, 5.48, 8.64, 0.59, 0.59).
+pose_part(wizard, cast, p_gnarl_1, 40, cut).
+pose_line(wizard, cast, p_gnarl_1, 0.4).
+pose_pt(wizard, cast, p_gnarl_1, 0, 8.84, 14.35).
+pose_pt(wizard, cast, p_gnarl_1, 1, 10.37, 15.54).
+pose_part(wizard, cast, p_gnarl_2, 50, cut).
+pose_line(wizard, cast, p_gnarl_2, 0.4).
+pose_pt(wizard, cast, p_gnarl_2, 0, 17.98, 26.51).
+pose_pt(wizard, cast, p_gnarl_2, 1, 19.39, 27.77).
+pose_part(wizard, cast, p_hand_l, 230, fill).
+pose_oval(wizard, cast, p_hand_l, 15, 22, 1.78, 2.12).
+pose_part(wizard, cast, p_knuckles_1, 240, cut).
+pose_line(wizard, cast, p_knuckles_1, 0.4).
+pose_pt(wizard, cast, p_knuckles_1, 0, 13.61, 21.9).
+pose_pt(wizard, cast, p_knuckles_1, 1, 15.51, 20.45).
+pose_part(wizard, cast, p_knuckles_2, 250, cut).
+pose_line(wizard, cast, p_knuckles_2, 0.4).
+pose_pt(wizard, cast, p_knuckles_2, 0, 14.19, 22.89).
+pose_pt(wizard, cast, p_knuckles_2, 1, 16.09, 21.44).
+pose_part(wizard, cast, p_arm, 210, fill). pose_limb(wizard, cast, p_arm, 23.5, 19.5, 16.04, 16.09, 3.1, 2.7, 0).
+pose_part(wizard, cast, p_arm_fore, 211, fill). pose_limb(wizard, cast, p_arm_fore, 16.04, 16.09, 15, 22, 2.7, 2.3, 0).
+pose_drop(wizard, cast, staff).
+pose_drop(wizard, cast, staff_knot).
+pose_drop(wizard, cast, knot_hole).
+pose_drop(wizard, cast, gnarl_1).
+pose_drop(wizard, cast, gnarl_2).
+pose_drop(wizard, cast, hand_l).
+pose_drop(wizard, cast, knuckles_1).
+pose_drop(wizard, cast, knuckles_2).
+pose_drop(wizard, cast, sleeve_l).
+pose_drop(wizard, cast, sleeve_l_fold).
+pose_part(wizard, cast, p_ray_0, 980, fill). pose_line(wizard, cast, p_ray_0, 0.7). pose_pt(wizard, cast, p_ray_0, 0, 6.19, 7.62). pose_pt(wizard, cast, p_ray_0, 1, 8.7, 8.3).
+pose_part(wizard, cast, p_ray_1, 980, fill). pose_line(wizard, cast, p_ray_1, 0.7). pose_pt(wizard, cast, p_ray_1, 0, 5.06, 8.75). pose_pt(wizard, cast, p_ray_1, 1, 5.73, 11.27).
+pose_part(wizard, cast, p_ray_2, 980, fill). pose_line(wizard, cast, p_ray_2, 0.7). pose_pt(wizard, cast, p_ray_2, 0, 3.51, 8.34). pose_pt(wizard, cast, p_ray_2, 1, 1.67, 10.18).
+pose_part(wizard, cast, p_ray_3, 980, fill). pose_line(wizard, cast, p_ray_3, 0.7). pose_pt(wizard, cast, p_ray_3, 0, 3.1, 6.79). pose_pt(wizard, cast, p_ray_3, 1, 0.59, 6.12).
+pose_part(wizard, cast, p_ray_4, 980, fill). pose_line(wizard, cast, p_ray_4, 0.7). pose_pt(wizard, cast, p_ray_4, 0, 4.23, 5.66). pose_pt(wizard, cast, p_ray_4, 1, 3.56, 3.15).
+pose_part(wizard, cast, p_ray_5, 980, fill). pose_line(wizard, cast, p_ray_5, 0.7). pose_pt(wizard, cast, p_ray_5, 0, 5.77, 6.08). pose_pt(wizard, cast, p_ray_5, 1, 7.61, 4.24).
+pose_part(wizard, cast, p_spark, 985, fill). pose_oval(wizard, cast, p_spark, 4.64, 7.21, 1.1, 1.1).
+pose_part(wizard, strike, p_swoosh, 5, fill). pose_bend(wizard, strike, p_swoosh, 28.36, -0.79, -15.44, 17.44, -6.44, 35.67, 0.8, 2.2).
+% barbarian
+pose_part(barbarian, raise, p_axe_haft, 10, fill).
+pose_limb(barbarian, raise, p_axe_haft, 18.64, 14.67, 5.65, 4.62, 0.72, 0.72, 0).
+pose_part(barbarian, raise, p_axe_blade_l, 20, fill).
+pose_round(barbarian, raise, p_axe_blade_l, 2).
+pose_pt(barbarian, raise, p_axe_blade_l, 0, 14.16, 8.53).
+pose_pt(barbarian, raise, p_axe_blade_l, 1, 17.67, 5.7).
+pose_pt(barbarian, raise, p_axe_blade_l, 2, 15.17, 2.33).
+pose_pt(barbarian, raise, p_axe_blade_l, 3, 11.84, 0.95).
+pose_pt(barbarian, raise, p_axe_blade_l, 4, 7.69, 1.57).
+pose_pt(barbarian, raise, p_axe_blade_l, 5, 8.31, 5.72).
+pose_pt(barbarian, raise, p_axe_blade_l, 6, 9.5, 6.61).
+pose_part(barbarian, raise, p_axe_blade_r, 30, fill).
+pose_round(barbarian, raise, p_axe_blade_r, 2).
+pose_pt(barbarian, raise, p_axe_blade_r, 0, 13.89, 9.2).
+pose_pt(barbarian, raise, p_axe_blade_r, 1, 13.98, 12.74).
+pose_pt(barbarian, raise, p_axe_blade_r, 2, 10.77, 12.97).
+pose_pt(barbarian, raise, p_axe_blade_r, 3, 7.72, 10.93).
+pose_pt(barbarian, raise, p_axe_blade_r, 4, 6.27, 8.78).
+pose_pt(barbarian, raise, p_axe_blade_r, 5, 9.23, 7.27).
+pose_part(barbarian, raise, p_axe_edge, 40, cut).
+pose_line(barbarian, raise, p_axe_edge, 0.43).
+pose_pt(barbarian, raise, p_axe_edge, 0, 15.28, 3.93).
+pose_pt(barbarian, raise, p_axe_edge, 1, 12.9, 2.17).
+pose_pt(barbarian, raise, p_axe_edge, 2, 9.69, 2.4).
+pose_part(barbarian, raise, p_fist_l, 140, join).
+pose_oval(barbarian, raise, p_fist_l, 18.5, 15, 2.04, 1.95).
+pose_part(barbarian, raise, p_arm, 120, join). pose_limb(barbarian, raise, p_arm, 22.5, 22.5, 13.1, 22.45, 3, 2.4, 0).
+pose_part(barbarian, raise, p_arm_fore, 130, join). pose_limb(barbarian, raise, p_arm_fore, 13.1, 22.45, 18.5, 15, 2.4, 2, 0).
+pose_drop(barbarian, raise, axe_haft).
+pose_drop(barbarian, raise, axe_blade_l).
+pose_drop(barbarian, raise, axe_blade_r).
+pose_drop(barbarian, raise, axe_edge).
+pose_drop(barbarian, raise, fist_l).
+pose_drop(barbarian, raise, arm_l).
+pose_drop(barbarian, raise, arm_l_fore).
+pose_drop(barbarian, raise, bracer_l).
+pose_part(barbarian, strike, p_axe_haft, 10, fill).
+pose_limb(barbarian, strike, p_axe_haft, 14.16, 33.39, 5.04, 47.04, 0.72, 0.72, 0).
+pose_part(barbarian, strike, p_axe_blade_l, 20, fill).
+pose_round(barbarian, strike, p_axe_blade_l, 2).
+pose_pt(barbarian, strike, p_axe_blade_l, 0, 8.35, 38.28).
+pose_pt(barbarian, strike, p_axe_blade_l, 1, 5.28, 34.98).
+pose_pt(barbarian, strike, p_axe_blade_l, 2, 2.09, 37.71).
+pose_pt(barbarian, strike, p_axe_blade_l, 3, 0.95, 41.12).
+pose_pt(barbarian, strike, p_axe_blade_l, 4, 1.86, 45.22).
+pose_pt(barbarian, strike, p_axe_blade_l, 5, 5.96, 44.31).
+pose_pt(barbarian, strike, p_axe_blade_l, 6, 6.75, 43.06).
+pose_part(barbarian, strike, p_axe_blade_r, 30, fill).
+pose_round(barbarian, strike, p_axe_blade_r, 2).
+pose_pt(barbarian, strike, p_axe_blade_r, 0, 9.03, 38.51).
+pose_pt(barbarian, strike, p_axe_blade_r, 1, 12.56, 38.17).
+pose_pt(barbarian, strike, p_axe_blade_r, 2, 13.02, 41.35).
+pose_pt(barbarian, strike, p_axe_blade_r, 3, 11.19, 44.54).
+pose_pt(barbarian, strike, p_axe_blade_r, 4, 9.14, 46.13).
+pose_pt(barbarian, strike, p_axe_blade_r, 5, 7.44, 43.29).
+pose_part(barbarian, strike, p_axe_edge, 40, cut).
+pose_line(barbarian, strike, p_axe_edge, 0.43).
+pose_pt(barbarian, strike, p_axe_edge, 0, 3.68, 37.48).
+pose_pt(barbarian, strike, p_axe_edge, 1, 2.09, 39.98).
+pose_pt(barbarian, strike, p_axe_edge, 2, 2.54, 43.17).
+pose_part(barbarian, strike, p_fist_l, 140, join).
+pose_oval(barbarian, strike, p_fist_l, 14.5, 33.5, 2.04, 1.95).
+pose_part(barbarian, strike, p_arm, 120, join). pose_limb(barbarian, strike, p_arm, 22.5, 22.5, 13.29, 24.38, 3, 2.4, 0).
+pose_part(barbarian, strike, p_arm_fore, 130, join). pose_limb(barbarian, strike, p_arm_fore, 13.29, 24.38, 14.5, 33.5, 2.4, 2, 0).
+pose_drop(barbarian, strike, axe_haft).
+pose_drop(barbarian, strike, axe_blade_l).
+pose_drop(barbarian, strike, axe_blade_r).
+pose_drop(barbarian, strike, axe_edge).
+pose_drop(barbarian, strike, fist_l).
+pose_drop(barbarian, strike, arm_l).
+pose_drop(barbarian, strike, arm_l_fore).
+pose_drop(barbarian, strike, bracer_l).
+pose_part(barbarian, whirl_1, p_axe_haft, 10, fill).
+pose_limb(barbarian, whirl_1, p_axe_haft, 11.81, 28.69, -3.95, 33.3, 0.72, 0.72, 0).
+pose_part(barbarian, whirl_1, p_axe_blade_l, 20, fill).
+pose_round(barbarian, whirl_1, p_axe_blade_l, 2).
+pose_pt(barbarian, whirl_1, p_axe_blade_l, 0, 4.22, 28.71).
+pose_pt(barbarian, whirl_1, p_axe_blade_l, 1, 3.99, 24.2).
+pose_pt(barbarian, whirl_1, p_axe_blade_l, 2, -0.21, 24.24).
+pose_pt(barbarian, whirl_1, p_axe_blade_l, 3, -3.28, 26.13).
+pose_pt(barbarian, whirl_1, p_axe_blade_l, 4, -5.22, 29.85).
+pose_pt(barbarian, whirl_1, p_axe_blade_l, 5, -1.49, 31.79).
+pose_pt(barbarian, whirl_1, p_axe_blade_l, 6, -0.08, 31.34).
+pose_part(barbarian, whirl_1, p_axe_blade_r, 30, fill).
+pose_round(barbarian, whirl_1, p_axe_blade_r, 2).
+pose_pt(barbarian, whirl_1, p_axe_blade_r, 0, 4.59, 29.32).
+pose_pt(barbarian, whirl_1, p_axe_blade_r, 1, 7.52, 31.33).
+pose_pt(barbarian, whirl_1, p_axe_blade_r, 2, 5.81, 34.06).
+pose_pt(barbarian, whirl_1, p_axe_blade_r, 3, 2.37, 35.33).
+pose_pt(barbarian, whirl_1, p_axe_blade_r, 4, -0.22, 35.24).
+pose_pt(barbarian, whirl_1, p_axe_blade_r, 5, 0.3, 31.96).
+pose_part(barbarian, whirl_1, p_axe_edge, 40, cut).
+pose_line(barbarian, whirl_1, p_axe_edge, 0.43).
+pose_pt(barbarian, whirl_1, p_axe_edge, 0, 1.16, 25.1).
+pose_pt(barbarian, whirl_1, p_axe_edge, 1, -1.68, 25.99).
+pose_pt(barbarian, whirl_1, p_axe_edge, 2, -3.38, 28.72).
+pose_part(barbarian, whirl_1, p_fist_l, 140, join).
+pose_oval(barbarian, whirl_1, p_fist_l, 12, 29, 2.04, 1.95).
+pose_part(barbarian, whirl_1, p_arm, 120, join). pose_limb(barbarian, whirl_1, p_arm, 22.5, 22.5, 13.46, 19.92, 3, 2.4, 0).
+pose_part(barbarian, whirl_1, p_arm_fore, 130, join). pose_limb(barbarian, whirl_1, p_arm_fore, 13.46, 19.92, 12, 29, 2.4, 2, 0).
+pose_drop(barbarian, whirl_1, axe_haft).
+pose_drop(barbarian, whirl_1, axe_blade_l).
+pose_drop(barbarian, whirl_1, axe_blade_r).
+pose_drop(barbarian, whirl_1, axe_edge).
+pose_drop(barbarian, whirl_1, fist_l).
+pose_drop(barbarian, whirl_1, arm_l).
+pose_drop(barbarian, whirl_1, arm_l_fore).
+pose_drop(barbarian, whirl_1, bracer_l).
+pose_part(barbarian, whirl_1, p_motion_0, 5, fill). pose_bend(barbarian, whirl_1, p_motion_0, 8, 44, 31, 66, 54, 44, 0.6, 1.8).
+pose_part(barbarian, whirl_2, p_axe_haft, 10, fill).
+pose_limb(barbarian, whirl_2, p_axe_haft, 18.68, 36.17, 22.17, 52.21, 0.72, 0.72, 0).
+pose_part(barbarian, whirl_2, p_axe_blade_l, 20, fill).
+pose_round(barbarian, whirl_2, p_axe_blade_l, 2).
+pose_pt(barbarian, whirl_2, p_axe_blade_l, 0, 18.17, 43.74).
+pose_pt(barbarian, whirl_2, p_axe_blade_l, 1, 13.66, 43.66).
+pose_pt(barbarian, whirl_2, p_axe_blade_l, 2, 13.4, 47.85).
+pose_pt(barbarian, whirl_2, p_axe_blade_l, 3, 15.07, 51.04).
+pose_pt(barbarian, whirl_2, p_axe_blade_l, 4, 18.65, 53.24).
+pose_pt(barbarian, whirl_2, p_axe_blade_l, 5, 20.84, 49.66).
+pose_pt(barbarian, whirl_2, p_axe_blade_l, 6, 20.5, 48.21).
+pose_part(barbarian, whirl_2, p_axe_blade_r, 30, fill).
+pose_round(barbarian, whirl_2, p_axe_blade_r, 2).
+pose_pt(barbarian, whirl_2, p_axe_blade_r, 0, 18.8, 43.41).
+pose_pt(barbarian, whirl_2, p_axe_blade_r, 1, 21.01, 40.64).
+pose_pt(barbarian, whirl_2, p_axe_blade_r, 2, 23.62, 42.52).
+pose_pt(barbarian, whirl_2, p_axe_blade_r, 3, 24.65, 46.05).
+pose_pt(barbarian, whirl_2, p_axe_blade_r, 4, 24.37, 48.63).
+pose_pt(barbarian, whirl_2, p_axe_blade_r, 5, 21.13, 47.88).
+pose_part(barbarian, whirl_2, p_axe_edge, 40, cut).
+pose_line(barbarian, whirl_2, p_axe_edge, 0.43).
+pose_pt(barbarian, whirl_2, p_axe_edge, 0, 14.35, 46.55).
+pose_pt(barbarian, whirl_2, p_axe_edge, 1, 15.04, 49.43).
+pose_pt(barbarian, whirl_2, p_axe_edge, 2, 17.65, 51.32).
+pose_part(barbarian, whirl_2, p_fist_l, 140, join).
+pose_oval(barbarian, whirl_2, p_fist_l, 19, 36, 2.04, 1.95).
+pose_part(barbarian, whirl_2, p_arm, 120, join). pose_limb(barbarian, whirl_2, p_arm, 22.5, 22.5, 14.76, 27.83, 3, 2.4, 0).
+pose_part(barbarian, whirl_2, p_arm_fore, 130, join). pose_limb(barbarian, whirl_2, p_arm_fore, 14.76, 27.83, 19, 36, 2.4, 2, 0).
+pose_drop(barbarian, whirl_2, axe_haft).
+pose_drop(barbarian, whirl_2, axe_blade_l).
+pose_drop(barbarian, whirl_2, axe_blade_r).
+pose_drop(barbarian, whirl_2, axe_edge).
+pose_drop(barbarian, whirl_2, fist_l).
+pose_drop(barbarian, whirl_2, arm_l).
+pose_drop(barbarian, whirl_2, arm_l_fore).
+pose_drop(barbarian, whirl_2, bracer_l).
+pose_part(barbarian, whirl_2, p_motion_0, 5, fill). pose_bend(barbarian, whirl_2, p_motion_0, 56, 40, 60, 14, 38, 6, 0.6, 1.8).
+pose_part(barbarian, whirl_3, p_axe_haft, 10, fill).
+pose_limb(barbarian, whirl_3, p_axe_haft, 37.2, 31.3, 52.79, 26.15, 0.72, 0.72, 0).
+pose_part(barbarian, whirl_3, p_axe_blade_l, 20, fill).
+pose_round(barbarian, whirl_3, p_axe_blade_l, 2).
+pose_pt(barbarian, whirl_3, p_axe_blade_l, 0, 44.79, 31.02).
+pose_pt(barbarian, whirl_3, p_axe_blade_l, 1, 45.18, 35.51).
+pose_pt(barbarian, whirl_3, p_axe_blade_l, 2, 49.37, 35.33).
+pose_pt(barbarian, whirl_3, p_axe_blade_l, 3, 52.37, 33.34).
+pose_pt(barbarian, whirl_3, p_axe_blade_l, 4, 54.18, 29.55).
+pose_pt(barbarian, whirl_3, p_axe_blade_l, 5, 50.39, 27.74).
+pose_pt(barbarian, whirl_3, p_axe_blade_l, 6, 48.99, 28.24).
+pose_part(barbarian, whirl_3, p_axe_blade_r, 30, fill).
+pose_round(barbarian, whirl_3, p_axe_blade_r, 2).
+pose_pt(barbarian, whirl_3, p_axe_blade_r, 0, 44.39, 30.42).
+pose_pt(barbarian, whirl_3, p_axe_blade_r, 1, 41.4, 28.52).
+pose_pt(barbarian, whirl_3, p_axe_blade_r, 2, 43, 25.72).
+pose_pt(barbarian, whirl_3, p_axe_blade_r, 3, 46.4, 24.34).
+pose_pt(barbarian, whirl_3, p_axe_blade_r, 4, 49, 24.34).
+pose_pt(barbarian, whirl_3, p_axe_blade_r, 5, 48.59, 27.64).
+pose_part(barbarian, whirl_3, p_axe_edge, 40, cut).
+pose_line(barbarian, whirl_3, p_axe_edge, 0.43).
+pose_pt(barbarian, whirl_3, p_axe_edge, 0, 47.97, 34.52).
+pose_pt(barbarian, whirl_3, p_axe_edge, 1, 50.77, 33.53).
+pose_pt(barbarian, whirl_3, p_axe_edge, 2, 52.38, 30.74).
+pose_part(barbarian, whirl_3, p_fist_l, 140, join).
+pose_oval(barbarian, whirl_3, p_fist_l, 37, 31, 2.04, 1.95).
+pose_part(barbarian, whirl_3, p_arm, 120, join). pose_limb(barbarian, whirl_3, p_arm, 22.5, 22.5, 27.83, 30.24, 3, 2.4, 0).
+pose_part(barbarian, whirl_3, p_arm_fore, 130, join). pose_limb(barbarian, whirl_3, p_arm_fore, 27.83, 30.24, 37, 31, 2.4, 2, 0).
+pose_drop(barbarian, whirl_3, axe_haft).
+pose_drop(barbarian, whirl_3, axe_blade_l).
+pose_drop(barbarian, whirl_3, axe_blade_r).
+pose_drop(barbarian, whirl_3, axe_edge).
+pose_drop(barbarian, whirl_3, fist_l).
+pose_drop(barbarian, whirl_3, arm_l).
+pose_drop(barbarian, whirl_3, arm_l_fore).
+pose_drop(barbarian, whirl_3, bracer_l).
+pose_part(barbarian, whirl_3, p_motion_0, 5, fill). pose_bend(barbarian, whirl_3, p_motion_0, 24, 5, 2, 10, 6, 34, 0.6, 1.8).
+pose_part(barbarian, strike, p_swoosh, 5, fill). pose_bend(barbarian, strike, p_swoosh, 10.86, 5.22, -3.73, 23.51, 5.27, 41.81, 0.8, 2.2).
+% @poses end
+
+% ================================================================ the monsters
+% Each in a file of its own, monsters/KIND.view: its figure at rest and its poses (KIND_coil, KIND_strike,
+% KIND_step; vaults.view plays them). Side on where a beast goes on four legs (facing right), as the
+% heroes otherwise. On the map each takes the place of its picture of dots (the figure is the kind's name).
+:- use_view('monsters/rat').
+:- use_view('monsters/kobold').
+:- use_view('monsters/spider').
+:- use_view('monsters/beetle').
+:- use_view('monsters/skeleton').
+:- use_view('monsters/ghoul').
+:- use_view('monsters/ogre').
+:- use_view('monsters/wraith').
+:- use_view('monsters/warden').
+:- use_view('monsters/keeper').
+:- use_view('monsters/samurai').
+:- use_view('monsters/ember_imp').     % (the wizard's summons)
+:- use_view('monsters/stone_hound').
+:- use_view('monsters/bone_archer').
+:- use_view('monsters/frost_wisp').
+:- use_view('monsters/moss_troll').
+% ================================================================ the things
+% things/*.view: what lies on the map (map), the gear and the food (the pack, and the floor), the spell
+% book's symbols, the gifts' emblems, the ground's textures - each named as the game draws it
+:- use_view('things/map').
+:- use_view('things/gear').
+:- use_view('things/food').
+:- use_view('things/spells').
+:- use_view('things/emblems').
+:- use_view('things/terrain').
+:- use_view('things/quest').     % (Brannoc's quests: his stolen things, Corwin's)
+:- use_view('things/wares').     % (the barbarian's hide armour; Brannoc's special wares)
+:- use_view(walls).   % (the walls, doors and floor: pdl/views/walls.view, the PLATO kit's tile set)

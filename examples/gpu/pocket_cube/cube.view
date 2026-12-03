@@ -1,0 +1,209 @@
+% cube.view - the pocket cube's page, as rules. pocket_cube.lp knows how far each of the
+% 3,674,160 positions is from solved (d/8: one breadth-first search, on the GPU); it runs beside
+% the page. The view keeps the cube - where each corner cubie is, where its stickers face -
+% turns it, draws it in 3-D and unfolded, and asks the program the distances of the position
+% shown and of its 9 neighbours (its ask/8 facts, its at/2 answers): Solve makes a move that
+% gets one closer, until the distance is 0 - an optimal solution, a move at a time.
+% Drawn with the PLATO kit (pdl/views/plato.view; docs/plato.md), one bit a dot: each face's colour
+% is one of the series s0..s5, and in one bit a fill pattern (U solid, L checker, B hatched /,
+% R hatched \, F rows, D columns), so a solved face reads at a glance in 3-D and unfolded.
+:- use_view(plato).
+:- program(cube, 'pocket_cube.lp', [], []).
+% In a visitor's browser (the static site, GitHub Pages) the search is not run: its table of every
+% position needs arrays of 20 million entries, more than a browser's Python holds. The cube turns
+% and scrambles there all the same; the distance and Solve need pdl on one's own machine.
+%! local_only cube
+
+% ================================================================ the state
+:- state at/4.          % at(Cubie, X, Y, Z): each corner cubie's place (x right, y up, z front: +-1)
+:- state sticker/5.     % sticker(Cubie, Face, DX, DY, DZ): where its stickers face (Face: its colour)
+:- state queue/3.       % queue(I, Move, Ms): moves still to make (a scramble), in I's order
+:- state trail/2.       % trail(N, Move): the solution so far
+:- state solving/0.
+:- state booted/0.
+:- state last/3.        % last(N, Move, Ms): the N-th move, the last one made (drawn turning, Ms ms)
+last(0, none, 0).
+
+% the 8 places: slot(I, X, Y, Z), UFR UFL UBL UBR DFR DFL DBR DBL (cubie I is at home in slot I;
+% DBL never moves: it fixes the cube's orientation, as in pocket_cube.lp)
+slot(0, 1, 1, 1). slot(1, -1, 1, 1). slot(2, -1, 1, -1). slot(3, 1, 1, -1).
+slot(4, 1, -1, 1). slot(5, -1, -1, 1). slot(6, 1, -1, -1). slot(7, -1, -1, -1).
+home_sticker(C, u, 0, 1, 0) :- slot(C, _, 1, _).
+home_sticker(C, d, 0, -1, 0) :- slot(C, _, -1, _).
+home_sticker(C, r, 1, 0, 0) :- slot(C, 1, _, _).
+home_sticker(C, l, -1, 0, 0) :- slot(C, -1, _, _).
+home_sticker(C, f, 0, 0, 1) :- slot(C, _, _, 1).
+home_sticker(C, b, 0, 0, -1) :- slot(C, _, _, -1).
+home :- \+ booted.
+home :- restart.
+add booted :- \+ booted.
+del at(C, X, Y, Z) :- home, at(C, X, Y, Z).
+add at(C, X, Y, Z) :- home, slot(C, X, Y, Z).
+del sticker(C, F, DX, DY, DZ) :- home, sticker(C, F, DX, DY, DZ).
+add sticker(C, F, DX, DY, DZ) :- home, home_sticker(C, F, DX, DY, DZ).
+
+% ================================================================ the moves
+% move(M, Label, Axis, Quarters, K): a quarter turn clockwise (seen from the face), a half turn,
+% or a quarter turn back; K numbers it (the neighbour it gives is ask K)
+move(u, "U", y, 1, 1). move(u2, "U2", y, 2, 2). move(u_, "U'", y, 3, 3).
+move(r, "R", x, 1, 4). move(r2, "R2", x, 2, 5). move(r_, "R'", x, 3, 6).
+move(f, "F", z, 1, 7). move(f2, "F2", z, 2, 8). move(f_, "F'", z, 3, 9).
+axis(x, 1, 0, 0). axis(y, 0, 1, 0). axis(z, 0, 0, 1).
+cs(1, 0, -1). cs(2, -1, 0). cs(3, 0, 1).      % cos, sin of -90 degrees a quarter (clockwise)
+deg(1, -90). deg(2, -180). deg(3, 90).          % (the turn drawn: the short way)
+turned(A, C) :- at(C, X, Y, Z), axis(A, AX, AY, AZ), AX * X + AY * Y + AZ * Z =:= 1.   % (in A's layer)
+% after(M, C, X, Y, Z), after_sticker(M, C, F, DX, DY, DZ): the cube after move M (now: as it is)
+after(now, C, X, Y, Z) :- at(C, X, Y, Z).
+after(M, C, X, Y, Z) :- move(M, _, A, _, _), at(C, X, Y, Z), \+ turned(A, C).
+after(M, C, X, Y1, Z1) :- move(M, _, x, Q, _), turned(x, C), at(C, X, Y, Z), cs(Q, Co, Si), Y1 is Co * Y - Si * Z, Z1 is Si * Y + Co * Z.
+after(M, C, X1, Y, Z1) :- move(M, _, y, Q, _), turned(y, C), at(C, X, Y, Z), cs(Q, Co, Si), X1 is Co * X + Si * Z, Z1 is Co * Z - Si * X.
+after(M, C, X1, Y1, Z) :- move(M, _, z, Q, _), turned(z, C), at(C, X, Y, Z), cs(Q, Co, Si), X1 is Co * X - Si * Y, Y1 is Si * X + Co * Y.
+after_sticker(now, C, F, X, Y, Z) :- sticker(C, F, X, Y, Z).
+after_sticker(M, C, F, X, Y, Z) :- move(M, _, A, _, _), sticker(C, F, X, Y, Z), \+ turned(A, C).
+after_sticker(M, C, F, X, Y1, Z1) :- move(M, _, x, Q, _), turned(x, C), sticker(C, F, X, Y, Z), cs(Q, Co, Si), Y1 is Co * Y - Si * Z, Z1 is Si * Y + Co * Z.
+after_sticker(M, C, F, X1, Y, Z1) :- move(M, _, y, Q, _), turned(y, C), sticker(C, F, X, Y, Z), cs(Q, Co, Si), X1 is Co * X + Si * Z, Z1 is Co * Z - Si * X.
+after_sticker(M, C, F, X1, Y1, Z) :- move(M, _, z, Q, _), turned(z, C), sticker(C, F, X, Y, Z), cs(Q, Co, Si), X1 is Co * X - Si * Y, Y1 is Si * X + Co * Y.
+
+% a move made: make(M, Ms) (one a step)
+make(M, 250) :- mine(M).
+make(M, Ms) :- ticked(turns), first_queued(I), queue(I, M, Ms).
+make(M, 320) :- ticked(solve), solving, \+ queue(_, _, _), best(M).
+del at(C, X, Y, Z) :- make(_, _), at(C, X, Y, Z).
+add at(C, X, Y, Z) :- make(M, _), after(M, C, X, Y, Z).
+del sticker(C, F, X, Y, Z) :- make(_, _), sticker(C, F, X, Y, Z).
+add sticker(C, F, X, Y, Z) :- make(M, _), after_sticker(M, C, F, X, Y, Z).
+del last(N, M, Ms) :- make(_, _), last(N, M, Ms).
+add last(N1, M, Ms) :- make(M, Ms), last(N, _, _), N1 is N + 1.
+
+% ================================================================ the program: how far, and Solve
+% the program's columns: slot I's cubie and its twist (which of the slot's facets shows the
+% cubie's U/D sticker: 0 the U/D one, 1 the next clockwise seen from outside, 2 the one after)
+% (P: the sign of X * Y * Z tells which way round the slot's facets go)
+code(M, I, V) :- in_slot(M, I, C, _, _, DY, _), DY =\= 0, V is 3 * C.
+code(M, I, V) :- in_slot(M, I, C, P, DX, _, _), DX =\= 0, V is 3 * C + 1 + (1 - P) // 2.
+code(M, I, V) :- in_slot(M, I, C, P, _, _, DZ), DZ =\= 0, V is 3 * C + 2 - (1 - P) // 2.
+in_slot(M, I, C, P, DX, DY, DZ) :- slot(I, X, Y, Z), I < 7, after(M, C, X, Y, Z), updown(M, C, DX, DY, DZ), P is X * Y * Z.
+updown(M, C, DX, DY, DZ) :- after_sticker(M, C, F, DX, DY, DZ), member(F, [u, d]).
+asked(now, 0).
+asked(M, K) :- move(M, _, _, _, K).
+'cube:ask'(K, V1, V2, V3, V4, V5, V6, V7) :- asked(M, K),
+    code(M, 0, V1), code(M, 1, V2), code(M, 2, V3), code(M, 3, V4), code(M, 4, V5), code(M, 5, V6), code(M, 6, V7).
+far(N) :- cube:at(0, N).
+:- table best_k(min).
+best_k(K) :- far(D), D > 0, move(_, _, _, _, K), cube:at(K, N), N =:= D - 1.
+best(M) :- best_k(K), move(M, _, _, _, K).
+
+% Solve: a move that gets one closer, a step at a time, until 0
+solve :- clicked(controls, solve).
+solve :- pressed(enter).
+add solving :- solve, \+ solving, far(D), D > 0.
+del solving :- solve, solving.
+del solving :- solving, far(0).
+del solving :- stop, solving.
+timer(solve, 380) :- solving.
+add trail(N1, M) :- ticked(solve), solving, \+ queue(_, _, _), best(M), last(N, _, _), N1 is N + 1.
+del trail(N, M) :- trail(N, M), solve, \+ solving.
+del trail(N, M) :- trail(N, M), stop.
+
+% ================================================================ what you do
+mine(M) :- clicked(moves, M), move(M, _, _, _, _).
+mine(M) :- pressed(K), key_move(K, M).
+key_move(u, u). key_move('U', u_). key_move(r, r). key_move('R', r_). key_move(f, f). key_move('F', f_).
+key(K) :- key_move(K, _).
+key(s). key(enter). key(escape).
+scramble :- clicked(controls, scramble).
+scramble :- pressed(s).
+restart :- clicked(controls, reset).
+restart :- pressed(escape).
+stop :- mine(_).
+stop :- scramble.
+stop :- restart.
+% a scramble: 16 moves, no face twice in a row (seed/1: the page's random number)
+add queue(I, M, 110) :- scramble, pick(I, M).
+del queue(I, M, Ms) :- stop, queue(I, M, Ms).
+del queue(I, M, Ms) :- ticked(turns), first_queued(I), queue(I, M, Ms).
+:- table first_queued(min).
+first_queued(I) :- queue(I, _, _).
+timer(turns, 130) :- queue(_, _, _).
+face_i(y, 0). face_i(x, 1). face_i(z, 2).
+pick(1, M) :- scramble, seed(S), K is S mod 9 + 1, move(M, _, _, _, K).
+pick(I, M) :- pick(I0, M0), I0 < 16, I is I0 + 1, seed(S), H is (S + I * 104729) * 7919 mod 1000003 mod 6,
+    move(M0, _, A0, _, _), face_i(A0, F0), F is (F0 + 1 + H // 3) mod 3, face_i(A, F), Q is H mod 3 + 1, move(M, _, A, Q, _).
+
+panel(moves, "", 1).  bar(moves).
+button(moves, 1, K, M, L) :- move(M, L, _, _, K).
+on(moves, M) :- last(_, M, _).
+panel(controls, "", 2).  bar(controls).
+button(controls, 1, 1, scramble, "Scramble").  button_note(controls, scramble, "s").
+button(controls, 1, 2, solve, "Solve") :- \+ solving, \+ in_browser.
+button(controls, 1, 2, solve, "Stop") :- solving.
+button_note(controls, solve, "enter").
+button(controls, 1, 3, reset, "Reset").  button_note(controls, reset, "esc").
+tip(moves, M, "a quarter turn clockwise (u r f; shift: back)") :- move(M, _, _, 1, _).
+panel(distance, "", 1).
+span(distance, 1, 1, big, N) :- far(N).
+span(distance, 1, 1, big, "…") :- \+ far(_), \+ in_browser.
+span(distance, 2, 1, note, "solved") :- far(0).
+span(distance, 2, 1, note, "move from solved") :- far(1).
+span(distance, 2, 1, note, "moves from solved") :- far(N), N > 1.
+span(distance, 2, 1, note, "pdl is searching all 3,674,160 positions…") :- \+ far(_), \+ in_browser.
+span(distance, 1, 1, key, "distance: on your own machine") :- in_browser.
+span(distance, 2, 1, note, "the search covers all 3,674,160 positions - more than a browser can hold") :- in_browser.
+span(distance, 3, 1, note, "with pdl installed: pdl web, then this page") :- in_browser.
+panel(solution, "Solution", 2).
+span(solution, 1, N, strong, L) :- trail(N, M), move(M, L, _, _, _).
+span(solution, 1, 0, note, "Solve plays one, a move at a time: each one closer") :- \+ trail(_, _), \+ in_browser.
+span(solution, 1, 0, note, "Solve needs the distances: run pdl on your own machine") :- in_browser.
+
+% ================================================================ the picture
+plato_theme(plato1).   % (one bit a dot: the six sticker colours are six patterns - no shade needed)
+title("Pocket cube").
+subtitle("The 2×2×2 Rubik's cube: every position's distance from solved, one breadth-first search in Datalog (pocket_cube.lp).").
+status("drag the cube to look around · double-click: the front view · u r f turn it (shift: back)").
+region(cube, -2, 2, 2, -2).  region_order(cube, 0).
+view3(cube, -38, 30).
+% each cubie: a black body (hairline edges), its stickers in the six series (in one bit: six patterns), lit
+dir(px, 1, 0, 0, 0, 1, 0, 0, 0, 1). dir(nx, -1, 0, 0, 0, 0, 1, 0, 1, 0).
+dir(py, 0, 1, 0, 0, 0, 1, 1, 0, 0). dir(ny, 0, -1, 0, 1, 0, 0, 0, 0, 1).
+dir(pz, 0, 0, 1, 1, 0, 0, 0, 1, 0). dir(nz, 0, 0, -1, 0, 1, 0, 1, 0, 0).   % (normal, then two sides: counter-clockwise)
+corner(1, 1, 1). corner(2, -1, 1). corner(3, -1, -1). corner(4, 1, -1).
+poly3(cube, body(C, D), I, X, Y, Z) :- at(C, PX, PY, PZ), dir(D, NX, NY, NZ, AX, AY, AZ, BX, BY, BZ), corner(I, S, T),
+    X is 0.5 * PX + 0.497 * (NX + S * AX + T * BX), Y is 0.5 * PY + 0.497 * (NY + S * AY + T * BY),
+    Z is 0.5 * PZ + 0.497 * (NZ + S * AZ + T * BZ).
+poly3(cube, face(C, F), I, X, Y, Z) :- at(C, PX, PY, PZ), sticker(C, F, NX, NY, NZ), dir(_, NX, NY, NZ, AX, AY, AZ, BX, BY, BZ),
+    corner(I, S, T), X is 0.5 * PX + 0.499 * NX + 0.4 * (S * AX + T * BX),
+    Y is 0.5 * PY + 0.499 * NY + 0.4 * (S * AY + T * BY), Z is 0.5 * PZ + 0.499 * NZ + 0.4 * (S * AZ + T * BZ).
+solid(body(C, D), C) :- at(C, _, _, _), dir(D, _, _, _, _, _, _, _, _, _).
+solid(face(C, F), C) :- sticker(C, F, _, _, _).
+tone(u, s0). tone(r, s3). tone(f, s4). tone(l, s1). tone(b, s2). tone(d, s5).
+style(body(C, D), K, V) :- at(C, _, _, _), dir(D, _, _, _, _, _, _, _, _, _), body_style(K, V).
+body_style(tone, faint). body_style(fill, bg). body_style(fill_alpha, 1). body_style(width, 0.8).
+style(face(C, F), K, V) :- sticker(C, F, _, _, _), face_style(F, K, V).
+face_style(F, tone, T) :- tone(F, T).
+face_style(F, fill, T) :- tone(F, T).
+face_style(F, fill_alpha, 0.3) :- tone(F, _).
+face_style(F, width, 1.3) :- tone(F, _).
+face_style(F, lit, true) :- tone(F, _).
+% the last move, turning
+turn3(N, C, AX, AY, AZ, Deg, Ms) :- last(N, M, Ms), move(M, _, A, Q, _), axis(A, AX, AY, AZ), turned(A, C), deg(Q, Deg).
+% the net: every face unfolded (U above F; L F R B in a row; D below F); each face's four stickers
+% leave a cross between them, its letter at the centre on dark ground
+region(net, 0, 0, 8, 6).  region_order(net, 1).  region_scale(net, 0.7).
+% net(Face, Column, Row, its right, its down)
+net(u, 1, 0, 1, 0, 0, 0, 0, 1).  net(l, 0, 1, 0, 0, 1, 0, -1, 0).  net(f, 1, 1, 1, 0, 0, 0, -1, 0).
+net(r, 2, 1, 0, 0, -1, 0, -1, 0).  net(b, 3, 1, -1, 0, 0, 0, -1, 0).  net(d, 1, 2, 1, 0, 0, 0, 0, -1).
+facing(u, 0, 1, 0). facing(d, 0, -1, 0). facing(r, 1, 0, 0). facing(l, -1, 0, 0). facing(f, 0, 0, 1). facing(b, 0, 0, -1).
+box(net, flat(C, F), X0, Y0, X1, Y1) :- sticker(C, F, NX, NY, NZ), facing(W, NX, NY, NZ),
+    net(W, Col, Row, RX, RY, RZ, DX, DY, DZ), at(C, PX, PY, PZ),
+    I is (1 + sign(PX * RX + PY * RY + PZ * RZ)) // 2, J is (1 + sign(PX * DX + PY * DY + PZ * DZ)) // 2,
+    X0 is Col * 2 + 1.15 * I + 0.1, Y0 is Row * 2 + 1.15 * J + 0.1, X1 is X0 + 0.65, Y1 is Y0 + 0.65.
+style(flat(C, F), K, V) :- sticker(C, F, _, _, _), flat_style(F, K, V).
+flat_style(F, tone, T) :- tone(F, T).
+flat_style(F, fill, T) :- tone(F, T).
+flat_style(F, fill_alpha, 0.24) :- tone(F, _).
+box(net, side(W), X0, Y0, X1, Y1) :- net(W, Col, Row, _, _, _, _, _, _), X0 is Col * 2, Y0 is Row * 2, X1 is X0 + 2, Y1 is Y0 + 2.
+style(side(W), tone, dim) :- net(W, _, _, _, _, _, _, _, _).
+text(net, letter(W), X, Y, L) :- net(W, Col, Row, _, _, _, _, _, _), X is Col * 2 + 1, Y is Row * 2 + 1, upcase_atom(W, L).
+style(letter(W), anchor, middle) :- net(W, _, _, _, _, _, _, _, _).
+style(letter(W), tone, hi) :- net(W, _, _, _, _, _, _, _, _).
+style(letter(W), size, 24) :- net(W, _, _, _, _, _, _, _, _).

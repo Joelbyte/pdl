@@ -1,0 +1,2 @@
+lt_soc_sorry its second reply (Next time, slower.) fits no apology for shouting or rudeness; replaced by r1c_sorry_plain and r1c_sorry_shout
+lp_stairs_alone says On this floor, yes in every scene, and Lydia really comes one room below; replaced by r1c_deeper_ally/part/alone/wait
