@@ -1429,7 +1429,7 @@ class Engine:
         self.small = os.environ.get("PDL_SMALL", "1") != "0"
         self.small_first = os.environ.get("PDL_SMALL_FIRST", "1") != "0"   # (see _eval_small_first)
         self.rule_reuse = os.environ.get("PDL_RULE_REUSE", "1") != "0"     # (see _rule_reuse_ok)
-        self._kept_rows, self._rule_reads_memo, self._reuse_ctx, self.rules_reused = {}, {}, False, 0
+        self._rule_reads_memo, self._reuse_ctx, self.rules_reused = {}, False, 0
         self.small_first_strata = 0
         self.small_steps = 0          # derivation steps the small path ran (in the last run)
         # a min / max stratum whose inputs changed a little starts from its last table (see
@@ -5533,7 +5533,8 @@ class Engine:
     def _eval_small_first(self, scc, rules) -> int | None:
         """The stratum on the small path, from its base facts: the iterations, or None (it
         stays on the tensor path)."""
-        if not (self.small and self.small_first and self.device.type == "cpu" and not self._in_stages):
+        if not (self.small and self.small_first and self.main_device.type == "cpu" and not self._in_stages) \
+                or self._run_cache is None:
             return None
         from . import small as small_path
         fs, key = frozenset(scc), (tuple(id(r) for r in rules), self.symbols.off)
@@ -5576,12 +5577,18 @@ class Engine:
     RULE_REUSE_ROWS = 100_000
 
     def _rule_reuse_ok(self, scc, rules) -> bool:
-        if not (self.rule_reuse and self.memo and self.device.type == "cpu" and not self.fused):
+        if not (self.rule_reuse and self.memo and self.main_device.type == "cpu" and not self.fused) \
+                or self._run_cache is None or self._in_stages:   # (a stage's relations change within a run)
             return False
         preds = set(scc)
         if preds & (self.agg.keys() | self.sums.keys() | self.clp.keys() | self.wclp.keys()):
             return False
         return not any(id(r) in self.clp_rules or self._rule_reads(r) & preds for r in rules)
+
+    def _kept_rows(self) -> dict:
+        """The rules' kept rows: in the run cache, so they go when it goes (update() changes
+        relations in place, a new key width or new rules make a new cache)."""
+        return self._run_cache.setdefault("rules", {}) if self._run_cache is not None else {}
 
     def _rule_reads(self, r) -> frozenset:
         """The predicates a rule's body reads (atoms, negations, collections' goals)."""
@@ -7156,10 +7163,11 @@ class Engine:
             live_out = {}   # pred -> [(rows, live mask or None)] of the rules run together
             reuse = self._reuse_ctx
             keys = {}
+            kept = self._kept_rows()
             for r in rules:
                 if reuse:   # (its inputs as they were: the rows it gave then - see _rule_reuse_ok)
                     keys[id(r)] = k = self._rule_key(r)
-                    got = self._kept_rows.get(id(r))
+                    got = kept.get(id(r))
                     if got is not None and got[0] is r and got[1] == k:
                         if got[2] is not None:
                             rows_out.setdefault(r.head.pred, []).append(got[2])
@@ -7182,7 +7190,7 @@ class Engine:
                 if reuse:
                     rows = None if res is None else res[0] if res[1] is None else res[0][res[1]]
                     if rows is None or len(rows) <= self.RULE_REUSE_ROWS:
-                        self._kept_rows[id(r)] = (r, keys[id(r)], rows)
+                        kept[id(r)] = (r, keys[id(r)], rows)
                 if res is not None:
                     live_out.setdefault(r.head.pred, []).append(res)
             used = [p for p in preds if p in used and p in self._out]

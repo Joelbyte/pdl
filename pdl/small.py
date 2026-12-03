@@ -344,6 +344,7 @@ class Stratum:
         self.full = []        # (full: per rule, its whole body over the full relations - a first pass:
                               # (function, its output list's name, its head's pid, the rule))
         self.kept = {}        # (output name -> (the rule's key, its rows): Engine._rule_key)
+        self.kept_in = None   # (the run cache they belong to)
         src = []
         for r in rules:
             for i, lit in enumerate(r.body):
@@ -699,7 +700,7 @@ class Stratum:
         row set, or its index on cols (and parts of terms): kept on the engine for the next run
         while the relation is the same object (unchanged relations are reused from run to run)."""
         rel = self.e.rels.get(pred)
-        memo = self.e.__dict__.setdefault("_small_host", {})
+        memo = self.e._run_cache.setdefault("small_host", {})   # (gone with the run cache: update(), rules)
         m = memo.get(pred)
         if m is None or m[0] is not rel or (rel is not None and m[1] != len(rel)):
             rows = [tuple(x) for x in rel.rows.cpu().tolist()] if rel is not None and len(rel) else []
@@ -738,7 +739,7 @@ class Stratum:
     def reads_rows(self) -> int:
         """The rows of the relations it reads that are not on the host yet (what a first pass
         here would copy over)."""
-        memo = self.e.__dict__.get("_small_host", {})
+        memo = (self.e._run_cache or {}).get("small_host", {})
         n = 0
         for p in {q for q, _, _ in self.indexes} | set(self.lists) | set(self.sets) | self.preds:
             rel = self.e.rels.get(p)
@@ -777,6 +778,8 @@ class Stratum:
             # (a rule none of whose inputs changed since its last first pass: the rows it gave -
             # a stratum that does not recurse, Engine._rule_key)
             keep = e.rule_reuse and not any(self.variants.values())
+            if self.kept_in is not e._run_cache:   # (kept rows go with the run cache, as the engine's do)
+                self.kept, self.kept_in = {}, e._run_cache
             for f, o, pid, r in self.full:
                 k = e._rule_key(r) if keep else None
                 got = self.kept.get(o) if keep else None
