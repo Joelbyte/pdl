@@ -375,7 +375,7 @@ def _fused_kernel(calls, nbuf: int, sidx: int, stop_c: str):
     threadgroup runs the calls in order, a barrier after each, iteration after iteration until
     `stop_c` (a C condition on the STATE words, buffer `sidx`) or the budget G_LOOPK. Returns
     (fn, threadgroup size), or None if it cannot be built."""
-    key = (tuple(calls), nbuf, sidx, stop_c, fused.OFF)
+    key = (tuple(calls), nbuf, sidx, stop_c, fused.offset())
     if key in _FUSED:
         return _FUSED[key]
     _FUSED[key] = None
@@ -424,7 +424,7 @@ def _merged_kernel(calls, nbuf: int):
     be built. Kernels qualify if none reads what another writes in the same launch (rule
     kernels of one iteration: they read relations and append candidates), or if each thread
     reads only what it wrote itself (a log-only claim, then its commit)."""
-    key = ("merged", tuple(calls), nbuf, fused.OFF)
+    key = ("merged", tuple(calls), nbuf, fused.offset())
     if key in _FUSED:
         return _FUSED[key]
     _FUSED[key] = None

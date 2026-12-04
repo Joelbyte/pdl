@@ -100,7 +100,9 @@ and derives a **scene**; `pdl/web/static/view.js`, which knows no app, draws it.
   `point(R, X, Y)` (X, Y always floats: `floor/1` makes a cell of them); the clock's `ticked(Id)` and `rang(Id)` (below). The page sends them one
   step each, in order; a timer's tick, the pointer's place and a drag's points wait only once.
 - **Time.** Every step has `now(T)` (the page's clock, ms) and `seed(S)` (a random number).
-  `timer(Id, Ms)` in the scene makes the page send `ticked(Id)` every Ms ms while it holds;
+  `timer(Id, Ms)` in the scene makes the page send `ticked(Id)` every Ms ms while it holds (4 ms
+  at least; a tick that finds one still waiting is dropped, so a clock faster than the steps runs
+  as fast as they do - `examples/games/rush` ticks at up to ~190 a second);
   `alarm(Id, T)` sends `rang(Id)` once, at time T (keep T in a state: an alarm is withdrawn
   when it no longer holds).
 - **State.** Relations kept from step to step, changed by

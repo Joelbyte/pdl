@@ -62,27 +62,42 @@ to rounding, not bit for bit.
 
 Facts may also be given as an array (Engine.set_table): a Table from the start, never rows
 unless a rule reads them so - a network's weights, loaded without a row of ids each.
+
+A simulation's grid (examples/games/rush/rush.lp: a heat diffusion, step after step) stays a
+table throughout: a sum's sparse parts - a few sources, the cells along a wall - are added into
+the dense part's table (Table.add_rows), not each made a box of its own; a map's box is cut to
+the range of every positive atom it looks up (_Box.narrow: a stencil's shifted copies stay on
+the board, run after run, rather than growing by a cell a step); a stratum that reads a table
+goes to the dense path before the tuple path (and the Rust loop hands it back); integer division
+by a variable masks a zero divisor instead of reading it; and a carry from a table carries the
+table (Engine._table_corners: two rows stand for it among the facts), so no step makes rows.
+On a GPU each counting predicate's rules that fit are one Metal kernel instead, a thread a cell
+(dense_kernel.py): the tensor operations here cost a launch each, which a modest grid cannot pay.
 """
 from __future__ import annotations
 
 import math
+import weakref
 
 import torch
 
 from .arith import FLOAT1
+from .hostio import upload
 from .parser import Atom, Cmp, Const, Expr, Neg, Var, term_vars
 
 MAX_CELLS = 1 << 24      # the largest box of one atom (or of a result)
 MIN_FILL = 8             # an atom's rows fill at least 1 / MIN_FILL of its box
 MIN_WORK = 1 << 10       # smaller rules stay on the tensor path (on the CPU)
 MIN_WORK_GPU = 0         # (on a GPU the tensor path's small rules cost more: their reads, launches)
+HOST_ROWS = 4096         # an atom of at most so many base facts kept on the host too is read there
+ROW_DIM = 128            # a map's atom of at most so many rows, its columns all new, may add a dimension of them
 
 
 def _min_work(dev) -> int:
     return MIN_WORK if dev.type == "cpu" else MIN_WORK_GPU
 I64 = torch.int64
 _BIN = {"+": torch.add, "-": torch.sub, "*": torch.mul, "/": torch.div}
-# integer division and remainder by a nonzero integer constant (no cell fails): mod and div
+# integer division and remainder by a nonzero integer (no cell fails; a variable divisor is checked): mod and div
 # floor (the divisor's sign), // and rem truncate (toward zero)
 _IDIV = {"mod": torch.remainder, "div": lambda a, b: torch.div(a, b, rounding_mode="floor"),
          "//": lambda a, b: torch.div(a, b, rounding_mode="trunc"), "rem": torch.fmod}
@@ -112,9 +127,10 @@ def _supported(e) -> bool:
     if isinstance(e, (Var, Const)):
         return not isinstance(e, Const) or isinstance(e.value, (int, float)) and not isinstance(e.value, bool)
     if isinstance(e, Expr):
-        if e.op in _IDIV:
+        if e.op in _IDIV:   # (by a variable too - a grid's scale: a zero is checked as it runs)
             b = e.args[1]
-            return isinstance(b, Const) and type(b.value) is int and b.value != 0 and _supported(e.args[0])
+            return (isinstance(b, Var) or isinstance(b, Const) and type(b.value) is int and b.value != 0) and \
+                _supported(e.args[0])
         return (e.op in _BIN or e.op in FLOAT1 or e.op in ("neg", "abs", "max", "min", "sign")) and all(map(_supported, e.args))
     return False
 
@@ -135,8 +151,15 @@ def _eval(e, env, dev):
             return a[0].to(torch.float32) / a[1].to(torch.float32)
         return _BIN[e.op](a[0], a[1])
     if e.op in _IDIV:
-        if a[0].is_floating_point():
+        if a[0].is_floating_point() or a[1].is_floating_point():
             raise _NotInt()
+        if not isinstance(e.args[1], Const):   # (a variable divisor: a zero fails its cell, as a row fails)
+            z = a[1] == 0
+            if isinstance(env, _Env):   # (in a map's box: masked - no read of the device)
+                env.box.restrict(~z.expand(env.box.shape()))
+            elif bool(z.any()):
+                raise _NotInt()   # (elsewhere: not a map - the tensor path, which fails those rows)
+            return _IDIV[e.op](a[0], torch.where(z, torch.ones_like(a[1]), a[1]))
         return _IDIV[e.op](a[0], a[1])
     if e.op == "neg":
         return -a[0]
@@ -309,6 +332,9 @@ def _encode(v, kind, off):
     return ids_of_float(v) if kind == "f" else 2 * (v.to(I64) + off)
 
 
+_EXTENTS: dict = {}   # id of rows added to a table (Table.add_rows) -> (a weak reference to them, keys, their Doms)
+
+
 class Table:
     """A dense relation: keys (column positions, in the box's dimension order), their Doms, the
     value columns ({column: (tensor of the box's shape, "f" float32 | "i" int64)}), the mask of
@@ -423,6 +449,45 @@ class Table:
         tot = (va.to(torch.float32) + vb.to(torch.float32)) if self.vals[c][1] == "f" or o.vals[c][1] == "f" else va + vb
         mask = (a.full_mask() | b.full_mask()) & (tot != 0)
         return a.like(a.keys, doms, {c: (tot, "f" if tot.is_floating_point() else "i")}, mask)
+
+    def add_rows(self, rows, kinds=None):
+        """This sum table plus rows of its relation, added cell by cell into its box - grown to
+        hold them, by at most MIN_FILL cells a row: a sparse part of a sum (a few sources, the
+        cells along a wall) need fill no box of its own, as Table.from_rows asks, only add to a
+        dense one. Zero totals dropped. None: they do not fit (a key no integer, a value no
+        number, the box too big)."""
+        if not len(rows):
+            return self
+        if not self._ranged() or len(self.vals) != 1:
+            return None
+        es = _EXTENTS.get(id(rows))
+        if es is None or es[0]() is not rows or es[1] != tuple(self.keys):   # (rows kept from run to run: read once)
+            if len(_EXTENTS) > 256:
+                _EXTENTS.clear()
+            es = _EXTENTS[id(rows)] = (weakref.ref(rows), tuple(self.keys), Dom.each([rows[:, k] for k in self.keys]))
+        doms = [d.join(e) for d, e in zip(self.doms, es[2])]
+        if any(d is None for d in doms):
+            return None
+        shape = [d.size() for d in doms]
+        cells = math.prod(shape)
+        if cells > MAX_CELLS or cells > self.cells() + MIN_FILL * len(rows):
+            return None
+        (c,) = self.vals
+        v = _numbers(rows[:, c], self.off, kinds[c] if kinds else None)
+        if v is None:
+            return None
+        a = self.placed(doms)
+        va, ka = a.vals[c]
+        fl = ka == "f" or v.is_floating_point()
+        tot = (va.to(torch.float32) if fl else va).reshape(-1).clone()
+        flat = torch.zeros(len(rows), dtype=I64, device=rows.device)
+        for k, d, n in zip(self.keys, doms, shape):
+            flat = flat * n + d.index(rows[:, k])
+        tot.index_add_(0, flat, v.to(tot.dtype))
+        mask = a.full_mask().reshape(-1).clone()
+        mask[flat] = True
+        mask &= tot != 0
+        return a.like(a.keys, doms, {c: (tot.reshape(shape), "f" if fl else "i")}, mask.reshape(shape))
 
     def union(self, o):
         """The union of two sets of rows (None: a cell in both with different values)."""
@@ -849,7 +914,11 @@ def product(eng, r, pl, sources):
             T = T.to(dev)
             data.append((pa, None, T))
             continue
-        R = src.to(dev)
+        rel = eng.rels.get(lit.pred)
+        if i not in sources and rel is not None and rel.host is not None and len(rel.host) <= HOST_ROWS:
+            R = rel.host   # (a few facts given from the host - a step's sources: worked on there, no reads)
+        else:
+            R = src.to(dev)
         keep = None
         for kind, c, v in pa["cols"]:
             if kind == "const":
@@ -868,6 +937,14 @@ def product(eng, r, pl, sources):
             if len(R) == 0:
                 return empty
         data.append((pa, R, None))
+    if dev.type != "cpu" and any(R is not None and R.device != dev for _, R, _ in data):
+        # (rows worked on the host only as the one rows operand among tables of ranges: else their
+        # dimensions meet rows or sorted values on the device - they go there too)
+        # (and its index columns integers - a range: strings would make sorted values on the host)
+        if sum(R is not None for _, R, _ in data) > 1 or any(T is not None and not T._ranged() for _, _, T in data) \
+                or any(R is not None and R.device != dev and bool((R[:, c] & 1).any())
+                       for pa, R, _ in data for kind, c, _ in pa["cols"] if kind == "idx"):
+            data = [(pa, R.to(dev) if R is not None else None, T) for pa, R, T in data]
     # the dimensions: each index variable's root, its range the values every atom with it has
     # (the join matches no other); a table's range is its own, cut by the comparisons. Rows
     # with another value are dropped, which can narrow other ranges in turn: to a fixpoint.
@@ -936,16 +1013,17 @@ def product(eng, r, pl, sources):
                 dims.append((letter[root], doms[root].size()))
                 idx.append(doms[root].index(R[:, c] - 2 * off if off else R[:, c]))
         extras = [c for kind, c, _ in pa["cols"] if kind == "extra"]
-        flat = _flat(idx, [d for _, d in dims], len(R), dev)
-        if extras and not _unique(flat, math.prod(d for _, d in dims)):
+        rd = R.device   # (the host, for rows kept there: the operand made there, then sent)
+        flat = _flat(idx, [d for _, d in dims], len(R), rd)
+        if extras and len(R) > 1 and not _unique(flat, math.prod(d for _, d in dims)):
             # (the index columns are no key: the extra columns count derivations - dimensions too)
             for c in extras:
                 u, inv = torch.unique(R[:, c], return_inverse=True)
                 dims.append((next(letters), len(u)))
                 idx.append(inv)
-            flat = _flat(idx, [d for _, d in dims], len(R), dev)
+            flat = _flat(idx, [d for _, d in dims], len(R), rd)
         cells = math.prod(d for _, d in dims)
-        if cells > MAX_CELLS or len(R) * MIN_FILL < cells or not _unique(flat, cells):
+        if cells > MAX_CELLS or len(R) * MIN_FILL < cells or len(R) > 1 and not _unique(flat, cells):
             return None   # (too big, too sparse, or two rows in one cell: values differ)
         env = {}
         for kind, c, v in pa["cols"]:
@@ -953,12 +1031,12 @@ def product(eng, r, pl, sources):
                 env[v] = float_of_ids(R[:, c], off0)
             elif kind == "idx":
                 env[v[2]] = float_of_ids(R[:, c], off0)
-        val = torch.ones(len(R), dtype=torch.float32, device=dev)
+        val = torch.ones(len(R), dtype=torch.float32, device=rd)
         for f in pa["factors"]:
-            val = val * _eval(f, env, dev)
-        T2 = torch.zeros(cells, dtype=torch.float32, device=dev)
+            val = val * _eval(f, env, rd)
+        T2 = torch.zeros(cells, dtype=torch.float32, device=rd)
         T2[flat] = val
-        operands.append(T2.reshape([d for _, d in dims]))
+        operands.append(upload(T2.reshape([d for _, d in dims]), dev))
         specs.append("".join(l for l, _ in dims))
     out_roots = [root for _, root, _ in pl["head"]]
     if math.prod(doms[root].size() for root in out_roots) > MAX_CELLS:
@@ -1170,6 +1248,9 @@ def unroll_picks(eng, r, cands, sources):
             continue
         if len(rel) <= SMALL_ATOM:
             picks.append(i)
+    big = [i for i, lit in enumerate(r.body) if isinstance(lit, Atom) and i not in picks]
+    if not big:   # (nothing big left to contract over: copies would only go to rows - a few sources)
+        return None
     return picks or None
 
 
@@ -1285,6 +1366,21 @@ class _Box:
     def restrict(self, m):
         self.mask = m if self.mask is None else self.mask & m
 
+    def narrow(self, j, dom) -> bool:
+        """Dimension j cut to the range dom (within its own): values and mask sliced along it.
+        False: not done (a value of another shape)."""
+        d, nd = self.doms[j], len(self.doms)
+        ts = list(self.env.values()) + ([self.mask] if self.mask is not None else [])
+        if any(t.dim() not in (0, nd) for t in ts):
+            return False
+        start, n = d.at(dom), dom.size()
+        cut = lambda t: t.narrow(j, start, n) if t.dim() == nd and t.shape[j] == d.size() != 1 else t
+        self.env = {k: cut(v) for k, v in self.env.items()}
+        if self.mask is not None:
+            self.mask = cut(self.mask)
+        self.doms = self.doms[:j] + [dom] + self.doms[j + 1:]
+        return True
+
     def add_dim(self, name, dom):
         """A new last dimension (a variable over dom): values and mask so far the same along it."""
         n = len(self.doms)
@@ -1317,15 +1413,18 @@ def mapped(eng, r, sources, sum_pos=None, red="sum"):
     # (rows may drive where the rule reads a table already, or on a GPU when they are many
     # base facts - densified once and kept, they spare the GPU-resident loop's reads; rows
     # derived afresh every stage are left alone)
-    # (and a simulation's state, set by a carry: made a table once, it stays one - see _scatter)
-    rows_ok = tabled or dev.type != "cpu"
+    # (and a simulation's state, set by a carry: made a table once, it stays one - see _scatter;
+    # and outside stages a large derived relation - a cave's floor: made a table once per contents,
+    # on the CPU too, when the rule reads a few rows besides - a step's lights, a dimension of them
+    # (_apply): one broadcast, not a copy of the rule per light)
+    rows_ok = tabled or dev.type != "cpu" or _row_dim_rule(eng, lits, sources)
     cands = []
     for i, lit in enumerate(lits):
         if isinstance(lit, Atom):
             src = _input(eng, lit, i, sources)
             state = lit.pred in getattr(eng, "_carried_rows", ()) and getattr(eng, "dense_stencils", False)
             if not isinstance(src, Table) and (rows_ok or state) and i not in sources and len(src) and \
-                    (tabled or len(src) >= MIN_WORK and lit.pred in eng.base):
+                    (tabled or len(src) >= MIN_WORK and (lit.pred in eng.base or not getattr(eng, "_in_stages", False))):
                 src = _drive_rows(eng, eng.rels[lit.pred], lit)
             if isinstance(src, Table) and src._ranged():
                 cands.append((src.cells(), i, src))
@@ -1346,6 +1445,23 @@ def mapped(eng, r, sources, sum_pos=None, red="sum"):
             if out is not None:
                 return out
     return None
+
+
+def _row_dim_rule(eng, lits, sources) -> bool:
+    """Does the rule read, besides large relations, an atom of a few rows (at most ROW_DIM) whose
+    variables no other atom has - a dimension of its rows (see _apply)?"""
+    atoms = [(i, lit) for i, lit in enumerate(lits) if isinstance(lit, Atom)]
+    for i, lit in atoms:
+        if i in sources or lit.pred not in eng.rels or not 0 < len(eng.rels[lit.pred]) <= ROW_DIM:
+            continue
+        mine = {t.name for t in lit.args if isinstance(t, Var) and not _anon(t)}
+        others = set()
+        for j, l in atoms:
+            if j != i:
+                others |= {t.name for t in l.args if isinstance(t, Var)}
+        if mine and not mine & others:
+            return True
+    return False
 
 
 def _map_over(eng, r, lits, bi, T, sources, sum_pos, grow=False, red="sum"):
@@ -1525,6 +1641,16 @@ def _apply(eng, box, lit, sources, i, expand=False):
         return _gathered(eng, box, T, on, consts, byval, new, neg)
     if byval:
         return _gathered(eng, box, T, on, consts, byval, new, neg) if T is not None else None
+    if T is not None and not neg and T._ranged():
+        # (a cell whose key is outside the table's range has no row: the box cut to it - a
+        # stencil's shifted copies stay within the board they read, run after run)
+        for c, j, k in on:
+            if c in T.keys and box.doms[j].ranged:
+                m = box.doms[j].meet(T.doms[T.keys.index(c)].shifted(-k))
+                if m.size() == 0:
+                    return "empty"
+                if m.size() < box.doms[j].size():
+                    box.narrow(j, m)
     if T is not None:
         got = _aligned(eng, box, T, on, consts)
         if got == "none":   # (no row matches)
@@ -1540,6 +1666,35 @@ def _apply(eng, box, lit, sources, i, expand=False):
                 box.env[name] = vals[c]
             box.restrict(present)
             return True
+    if not neg and not on and not byval and new and src is not None and not isinstance(src, Table) \
+            and 0 < len(src) <= ROW_DIM:
+        if not expand:
+            return "later"   # (another literal may bind its columns; else a dimension of its rows)
+        # (a few rows none of whose columns the box has - a step's lights: each row a place along a
+        # new dimension, their columns its values; the head sums it away - every cell lit by every
+        # light in one broadcast, not one copy of the rule a light)
+        rel = eng.rels.get(atom.pred)
+        rows = rel.host if i not in sources and rel is not None and rel.host is not None and \
+            len(rel.host) == len(src) else src
+        for c, v in consts:
+            rows = rows[rows[:, c] == eng.symbols.intern(v)]
+        n = len(rows)
+        if n == 0:
+            return "empty"
+        if math.prod(box.shape()) * n > MAX_CELLS:
+            return None
+        vals = []
+        for c, name in new:
+            v = _numbers(rows[:, c], off)
+            if v is None:
+                return None
+            vals.append((name, v))
+        box.add_dim(f"__row{i}", Dom(0, n))
+        at = [1] * len(box.doms)
+        at[-1] = n
+        for name, v in vals:
+            box.env[name] = upload(v, dev).reshape(at) if v.device != dev else v.reshape(at)
+        return True
     if src is None:
         rows = torch.empty((0, atom.arity), dtype=I64, device=dev)
     else:

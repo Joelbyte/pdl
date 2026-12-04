@@ -7,6 +7,13 @@ import pytest
 
 from pdl.engine import Engine
 
+
+@pytest.fixture(autouse=True)
+def _loop_here(monkeypatch):
+    """These tests are of the engine's incremental updates and kept results: the run's loop here
+    (Engine._visit), not in Rust - whose strata are evaluated again, a tuple at a time."""
+    monkeypatch.setenv("PDL_RUSTLOOP", "0")
+
 GRAPH = """
 :- dynamic e/2, blocked/1, w/2.
 node(X) :- e(X, _).

@@ -779,10 +779,11 @@ def test_the_language_model_tells_a_story_as_a_view():
     assert story(play({"typed": [["controls", "text", {"s": "The cat"}]]})) == "<s>·The·cat"
 
 
-def test_a_setting_seen_before_comes_from_the_engines_kept_results():
+def test_a_setting_seen_before_comes_from_the_engines_kept_results(monkeypatch):
     """Facts set back to rows they had (a slider moved back) are the same version: the strata that
     read them take the result kept for it, nothing is evaluated again. A simulation's carried
     state (volatile) keeps none."""
+    monkeypatch.setenv("PDL_RUSTLOOP", "0")   # (the engine's kept results: its loop here, not in Rust)
     from pdl.engine import Engine
     e = Engine("n(3).\nr(X) :- n(N), between(1, N, X).\nc(K) :- aggregate_all(count, r(_), K).", device="cpu")
     e.run()

@@ -304,5 +304,304 @@ fn pdl_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<CoreRel>()?;
     m.add_class::<CoreStratum>()?;
     m.add_class::<CoreTerms>()?;
+    m.add_class::<CoreProgram>()?;
     Ok(())
+}
+
+// ----------------------------------------------------------------------------- the run's loop
+/// A Rust stratum of a program: its compiled stratum, its host (terms, calls), its inputs' and
+/// own predicates' ids, and the narrow columns of its own predicates (the key-width check).
+struct Member {
+    st: Py<CoreStratum>,
+    host: Py<PyAny>,
+    inputs: Vec<usize>,
+    narrow: Vec<Vec<usize>>,
+}
+
+struct Entry {
+    own: Vec<usize>,
+    rust: Option<Member>,
+}
+
+/// A program's run loop in Rust (pdl/engine.py: Engine._rust_loop): the strata in order, those
+/// Rust runs compiled; which strata read each predicate; and a store of the relations as the
+/// engine has them (each a CoreRel: a Rust stratum's result, or a copy of the engine's, asked for
+/// once and kept until the engine says it changed). A run looks only at the strata it is given
+/// and those reading what changed, in order: a Rust stratum it evaluates here, keeping the result
+/// if its rows changed; any other stratum the engine looks at (visit), after it has been told
+/// what the Rust strata did (apply).
+#[pyclass(module = "pdl_core")]
+pub struct CoreProgram {
+    names: Vec<String>,
+    ids: HashMap<String, usize>,
+    strata: Vec<Entry>,
+    readers: Vec<Vec<usize>>,
+    store: Vec<Option<Py<CoreRel>>>,
+    base: Vec<bool>,
+    rows_max: usize,
+}
+
+type Event = (usize, Vec<(String, Option<Py<CoreRel>>, i64, usize)>, u64, f64);
+
+#[pymethods]
+impl CoreProgram {
+    /// names: every predicate; strata: per stratum (own ids, read ids, None | (CoreStratum, host,
+    /// narrow columns per own predicate)); rows_max: a Rust stratum reading more rows is the
+    /// engine's (tensors).
+    #[new]
+    fn new(py: Python<'_>, names: Vec<String>, strata: Vec<(Vec<usize>, Vec<usize>, Option<(Py<CoreStratum>, Py<PyAny>, Vec<Vec<usize>>)>)>,
+           rows_max: usize) -> PyResult<Self> {
+        let ids: HashMap<String, usize> = names.iter().enumerate().map(|(i, n)| (n.clone(), i)).collect();
+        let mut readers = vec![Vec::new(); names.len()];
+        let mut out = Vec::new();
+        for (k, (own, reads, rust)) in strata.into_iter().enumerate() {
+            for &q in &reads {
+                readers[q].push(k);
+            }
+            let rust = match rust {
+                None => None,
+                Some((st, host, narrow)) => {
+                    let inputs = st.borrow(py).st.inputs.iter()
+                        .map(|p| ids.get(p).copied().ok_or_else(|| PyValueError::new_err(format!("no id for {p}"))))
+                        .collect::<PyResult<Vec<usize>>>()?;
+                    Some(Member { st, host, inputs, narrow })
+                }
+            };
+            out.push(Entry { own, rust });
+        }
+        let n = names.len();
+        Ok(CoreProgram { names, ids, strata: out, readers, store: (0..n).map(|_| None).collect(), base: vec![false; n], rows_max })
+    }
+
+    /// Forget every relation kept (the engine's relations are not what they were).
+    fn reset(&mut self) {
+        for s in self.store.iter_mut() {
+            *s = None;
+        }
+    }
+
+    /// The predicates that have base facts of their own (an own predicate's: given to the run).
+    fn set_base(&mut self, preds: Vec<String>) {
+        self.base.iter_mut().for_each(|b| *b = false);
+        for p in preds {
+            if let Some(&i) = self.ids.get(&p) {
+                self.base[i] = true;
+            }
+        }
+    }
+
+    /// One run: start (strata to look at), dirty (predicates changed since the last run); visit(k)
+    /// -> the predicates whose results the engine's look at k changed; apply(events) -> the
+    /// predicates whose volatility changed; rel_of(name) -> its CoreRel as the engine has it;
+    /// base_of(name) -> its base facts (rows). Returns the strata looked at, in order.
+    #[pyo3(signature = (start, dirty, needed, off, limit, timeout, budget, visit, apply, rel_of, base_of, terms, full=false))]
+    #[allow(clippy::too_many_arguments)]
+    fn run<'py>(&mut self, py: Python<'py>, start: Vec<usize>, dirty: Vec<String>, needed: Option<Vec<bool>>, off: i64,
+                limit: Option<u64>, timeout: Option<f64>, budget: usize, visit: Bound<'py, PyAny>, apply: Bound<'py, PyAny>,
+                rel_of: Bound<'py, PyAny>, base_of: Bound<'py, PyAny>, terms: Bound<'py, CoreTerms>,
+                full: bool) -> PyResult<Vec<usize>> {
+        use std::cmp::Reverse;
+        use std::collections::BinaryHeap;
+        let mut heap: BinaryHeap<Reverse<usize>> = start.into_iter().map(Reverse).collect();
+        for p in &dirty {
+            if let Some(&i) = self.ids.get(p) {
+                self.store[i] = None;
+                heap.extend(self.readers[i].iter().map(|&k| Reverse(k)));
+            }
+        }
+        let mut done = vec![false; self.strata.len()];
+        let mut looked = Vec::new();
+        let mut events: Vec<Event> = Vec::new();
+        let lim = CoreStratum::limits(limit, timeout);
+        {
+            let mut t = terms.borrow_mut();
+            if t.off != off {
+                *t = CoreTerms::new();
+                t.off = off;
+            }
+        }
+        while let Some(Reverse(k)) = heap.pop() {
+            if done[k] {
+                continue;
+            }
+            done[k] = true;
+            looked.push(k);
+            let wanted = needed.as_ref().map_or(true, |n| n[k]);
+            let mut python = self.strata[k].rust.is_none() || !wanted;
+            if !python {
+                let mut more = Vec::new();
+                match self.eval(py, k, off, &lim, budget, &rel_of, &base_of, &terms, &apply, &mut events, &mut more, full)? {
+                    Some((ev, changed)) => {
+                        for &q in changed.iter().chain(more.iter()) {
+                            heap.extend(self.readers[q].iter().map(|&j| Reverse(j)));
+                        }
+                        events.push(ev);
+                    }
+                    None => {
+                        for &q in &more {
+                            heap.extend(self.readers[q].iter().map(|&j| Reverse(j)));
+                        }
+                        python = true   // (too large, or over its budget: the engine's)
+                    }
+                }
+            }
+            if python {
+                for q in self.flush(py, &apply, &mut events)? {
+                    heap.extend(self.readers[q].iter().map(|&j| Reverse(j)));
+                }
+                let changed: Vec<String> = visit.call1((k,))?.extract()?;
+                for &q in &self.strata[k].own {
+                    self.store[q] = None;
+                }
+                for p in changed {
+                    if let Some(&q) = self.ids.get(&p) {
+                        self.store[q] = None;
+                        heap.extend(self.readers[q].iter().map(|&j| Reverse(j)));
+                    }
+                }
+            }
+        }
+        for q in self.flush(py, &apply, &mut events)? {
+            // (volatility that changed at the end: its readers are the engine's next run's to look at)
+            let _ = q;
+        }
+        Ok(looked)
+    }
+}
+
+impl CoreProgram {
+    /// Hand the engine what the Rust strata did since it was last told; the predicates whose
+    /// volatility changed (their readers to look at too).
+    fn flush<'py>(&mut self, py: Python<'py>, apply: &Bound<'py, PyAny>, events: &mut Vec<Event>) -> PyResult<Vec<usize>> {
+        if events.is_empty() {
+            return Ok(Vec::new());
+        }
+        let evs = std::mem::take(events);
+        let more: Vec<String> = apply.call1((evs,))?.extract()?;
+        let _ = py;
+        Ok(more.iter().filter_map(|p| self.ids.get(p).copied()).collect())
+    }
+
+    /// The relation of predicate q as the engine has it (kept, or asked for). A collect table is
+    /// folded by the engine from its aux relation: the engine is told first what the Rust strata
+    /// did (the aux relation may be one of theirs); more: the predicates whose volatility that
+    /// changed.
+    #[allow(clippy::too_many_arguments)]
+    fn rel_told<'py>(&mut self, py: Python<'py>, q: usize, rel_of: &Bound<'py, PyAny>, apply: &Bound<'py, PyAny>,
+                     events: &mut Vec<Event>, more: &mut Vec<usize>) -> PyResult<Option<Py<CoreRel>>> {
+        if self.store[q].is_none() && self.names[q].starts_with("@collect/") {
+            more.extend(self.flush(py, apply, events)?);
+        }
+        self.rel(py, q, rel_of)
+    }
+
+    /// The relation of predicate q as the engine has it (kept, or asked for); None: the engine
+    /// keeps it as a dense table (a grid) - a stratum reading it is the engine's, a map over it.
+    fn rel<'py>(&mut self, py: Python<'py>, q: usize, rel_of: &Bound<'py, PyAny>) -> PyResult<Option<Py<CoreRel>>> {
+        if let Some(r) = &self.store[q] {
+            return Ok(Some(r.clone_ref(py)));
+        }
+        let r: Option<Py<CoreRel>> = rel_of.call1((self.names[q].as_str(),))?.extract()?;
+        if let Some(r) = &r {
+            if !self.names[q].starts_with("@collect/") {   // (a collect table: asked for each time - the engine keeps it)
+                self.store[q] = Some(r.clone_ref(py));
+            }
+        }
+        Ok(r)
+    }
+
+    /// Evaluate Rust stratum k: Some((its event, its predicates whose rows changed)), or None if
+    /// it is the engine's this time (reads too many rows, or derived more than budget).
+    #[allow(clippy::too_many_arguments)]
+    fn eval<'py>(&mut self, py: Python<'py>, k: usize, off: i64, lim: &Limits, budget: usize, rel_of: &Bound<'py, PyAny>,
+                 base_of: &Bound<'py, PyAny>, terms: &Bound<'py, CoreTerms>, apply: &Bound<'py, PyAny>,
+                 events: &mut Vec<Event>, more: &mut Vec<usize>, full: bool) -> PyResult<Option<(Event, Vec<usize>)>> {
+        let t0 = Instant::now();
+        let (inputs, own) = {
+            let m = self.strata[k].rust.as_ref().unwrap();
+            (m.inputs.clone(), self.strata[k].own.clone())
+        };
+        let mut rels: Vec<Py<CoreRel>> = Vec::with_capacity(inputs.len());
+        let mut rows = 0usize;
+        for &q in &inputs {
+            let Some(r) = self.rel_told(py, q, rel_of, apply, events, more)? else {
+                return Ok(None);   // (a table: the engine's)
+            };
+            rows += r.borrow(py).rel.n;
+            rels.push(r);
+        }
+        if rows > self.rows_max {
+            return Ok(None);
+        }
+        // (a large result last time: the engine's - its incremental updates and kept results may
+        // beat evaluating it again here)
+        let mut last = 0usize;
+        for &q in &own {
+            if let Some(r) = &self.store[q] {
+                last += r.borrow(py).rel.n;
+            }
+        }
+        if last > self.rows_max / 2 {
+            return Ok(None);
+        }
+        let mut base: Vec<Vec<Id>> = Vec::with_capacity(own.len());
+        for &q in &own {
+            if self.base[q] {
+                let a: Option<PyReadonlyArray2<'py, i64>> = base_of.call1((self.names[q].as_str(),))?.extract()?;
+                base.push(match a {
+                    Some(a) => ids(&a)?.to_vec(),
+                    None => Vec::new(),
+                });
+            } else {
+                base.push(Vec::new());
+            }
+        }
+        let m = self.strata[k].rust.as_ref().unwrap();
+        let st = m.st.borrow(py);
+        let bound: Vec<Bound<'py, CoreRel>> = rels.iter().map(|r| r.bind(py).clone()).collect();
+        let in_ix = st.prepare(&bound)?;
+        let refs: Vec<PyRef<'py, CoreRel>> = bound.iter().map(|r| r.borrow()).collect();
+        let inp: Vec<&Rel> = refs.iter().map(|r| &r.rel).collect();
+        let own_rows: Vec<&[Id]> = base.iter().map(|v| v.as_slice()).collect();
+        let ar = Arith::new(off);
+        let host = m.host.bind(py).clone();
+        let mut t = terms.borrow_mut();
+        let mut h = PyHost { py, obj: &host, terms: &mut t, err: None };
+        let res = st.st.run_full(&ar, &mut h, &inp, &in_ix, &own_rows, &[], false, budget, lim, true);
+        if let Some(e) = h.err.take() {
+            return Err(e);
+        }
+        drop(refs);
+        let out = match res {
+            Ok(o) => o,
+            Err(Stop::Budget) => return Ok(None),
+            Err(Stop::Rebias(v)) => return Err(pyo3::exceptions::PyArithmeticError::new_err(("rebias", v as i64))),
+            Err(Stop::Limit(d)) => return Err(PyValueError::new_err(("limit", d as i64))),
+            Err(Stop::Timeout) => return Err(pyo3::exceptions::PyTimeoutError::new_err("timeout")),
+            Err(Stop::Host) => return Err(PyValueError::new_err("host")),
+        };
+        let narrow = m.narrow.clone();
+        drop(st);
+        let mut changed = Vec::new();
+        let mut preds = Vec::with_capacity(own.len());
+        for (j, rel) in out.rels.into_iter().enumerate() {
+            let q = own[j];
+            let top = rel.top(&narrow[j]);
+            let gained = out.gained[j];
+            // (a full run: every result the engine's anew - it has no relation of its own for them yet)
+            let same = !full && match self.rel(py, q, rel_of)? {
+                Some(old) => old.borrow(py).rel.same_set(&rel),
+                None => false,
+            };
+            if same {
+                preds.push((self.names[q].clone(), None, top, gained));
+            } else {
+                let h = Py::new(py, CoreRel { rel })?;
+                self.store[q] = Some(h.clone_ref(py));
+                preds.push((self.names[q].clone(), Some(h), top, gained));
+                changed.push(q);
+            }
+        }
+        Ok(Some(((k, preds, out.levels, t0.elapsed().as_secs_f64()), changed)))
+    }
 }

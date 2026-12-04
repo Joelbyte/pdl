@@ -1,7 +1,9 @@
 """The run's schedule (Engine._run): a run like the last one looks only at the strata whose inputs
 changed (and their readers, as their results change), starting from the relations the last run
-ended with. Run after run, with facts that change, it must give exactly what looking at every
-stratum gives (PDL_SCHED=0) - relations, and the statistics' strata."""
+ended with - in Rust where the Rust core is there (pdl_core.CoreProgram: the loop, its strata
+evaluated there, the others here), else here (PDL_RUSTLOOP=0). Run after run, with facts that
+change, it must give exactly what looking at every stratum gives (PDL_SCHED=0) - relations, and
+the statistics' strata."""
 from pathlib import Path
 
 import pytest
@@ -26,8 +28,9 @@ PROGRAMS = {
 }
 
 
-def runs(src, sched, monkeypatch, n=6, want=None):
+def runs(src, sched, monkeypatch, n=6, want=None, rustloop=True):
     monkeypatch.setenv("PDL_SCHED", "1" if sched else "0")
+    monkeypatch.setenv("PDL_RUSTLOOP", "1" if rustloop else "0")
     e = Engine(src, device="cpu")
     if want:
         e.wanted = want
@@ -47,7 +50,22 @@ def runs(src, sched, monkeypatch, n=6, want=None):
         out.append(({p: sorted(map(repr, e.tuples(p))) for p in e.rels if not p.startswith("_")},
                     sorted(",".join(sorted(st.preds)) for st in e.stats)))
         looked.append(e.looked_strata < len(e._strata_plan()))
+        e.ran_rust = getattr(e, "ran_rust", False) or any(st.why == "the Rust loop" for st in e.stats)
+    runs.last = e
     return out, any(looked)
+
+
+@pytest.mark.parametrize("name", sorted(PROGRAMS))
+def test_rust_loop_the_same(name, monkeypatch):
+    """The loop in Rust and the loop here: the same relations and statistics, run after run."""
+    pytest.importorskip("pdl_core")
+    rust, _ = runs(PROGRAMS[name], True, monkeypatch, rustloop=True)
+    ran = runs.last.ran_rust
+    here, _ = runs(PROGRAMS[name], True, monkeypatch, rustloop=False)
+    every, _ = runs(PROGRAMS[name], False, monkeypatch)
+    assert rust == here == every
+    if name in ("chain", "collect", "deep_chain", "min_max", "calls"):
+        assert ran   # (and the Rust loop ran its strata)
 
 
 @pytest.mark.parametrize("name", sorted(PROGRAMS))
@@ -66,8 +84,9 @@ def test_vaults_walk_the_same(monkeypatch):
     monkeypatch.setenv("PDL_LLM", "off")
     seq = ["enter"] + ["arrowright"] * 4 + ["arrowdown"] * 3 + ["arrowleft"] * 4 + ["space"] * 2 + ["arrowup"] * 3
 
-    def walk(sched):
+    def walk(sched, rustloop=True):
         monkeypatch.setenv("PDL_SCHED", "1" if sched else "0")
+        monkeypatch.setenv("PDL_RUSTLOOP", "1" if rustloop else "0")
         ws = Workspace([ROOT / "examples" / "games", ROOT / "examples" / "tour"], "cpu")
         c, info = api(ws, "POST", "/api/view/open", {}, {"name": "games/vaults/vaults.view"})
         assert c == 200, info
@@ -91,3 +110,5 @@ def test_vaults_walk_the_same(monkeypatch):
     every, none = walk(False)
     assert sched == every
     assert skipped and not none
+    here, _ = walk(True, rustloop=False)   # (the schedule's loop here, not in Rust: the same too)
+    assert here == every

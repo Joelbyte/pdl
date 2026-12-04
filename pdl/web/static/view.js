@@ -2485,7 +2485,7 @@ function clocks() {
   const want = new Map(rowsOf(A.timer).map(([id, ms]) => [K(id), [id, num(ms)]]));
   for (const [k, t] of timers) if (!want.has(k) || want.get(k)[1] !== t.ms) { clearInterval(t.h); timers.delete(k); }
   for (const [k, [id, ms]] of want) if (!timers.has(k) && ms > 0)
-    timers.set(k, { ms, h: setInterval(() => step({ ticked: [[id]] }), Math.max(16, ms)) });
+    timers.set(k, { ms, h: setInterval(() => step({ ticked: [[id]] }), Math.max(4, ms)) });   // (4: the browser's own floor; a tick that finds one waiting is dropped)
   const now = performance.now(), due = new Map(rowsOf(A.alarm).map(([id, at]) => [K(id) + "@" + K(at), [id, num(at)]]));
   for (const [k, h] of alarms) if (!due.has(k)) { clearTimeout(h); alarms.delete(k); }
   for (const [k, [id, at]] of due) if (!alarms.has(k))

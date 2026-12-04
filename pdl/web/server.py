@@ -721,7 +721,11 @@ def _same(a, b) -> bool:
     import torch
     if off != off0:   # (the offset grew: the old integer ids as they are now)
         y = torch.where((y >= 0) & ((y & 1) == 0), y + 2 * (off - off0), y)
-    return bool(torch.equal(x, y))
+    if torch.equal(x, y):
+        return True
+    if x.dim() != 2 or not x.shape[0]:   # (rows are a set: the same rows in another order are the same)
+        return False
+    return bool(torch.equal(torch.unique(x, dim=0), torch.unique(y, dim=0)))
 
 
 def _run_sub(sub) -> bool:
@@ -1361,6 +1365,8 @@ class Workspace:
         before, shown = set(), False   # (the actions that held in the run before: one comes to hold, it runs)
         waited = [(sub["steps"][0], self._advance(sub, *sub.pop("steps")[1:]))   # (steps an earlier step left for
                   for sub in v["subs"].values() if sub.get("steps")]             # this one: taken first)
+        waited += [sub.pop("ran_apart") for sub in v["subs"].values()   # (steps taken apart, done since)
+                   if sub.get("ran_apart") is not None and not _running_apart(sub)]
         if waited and ran in e.arity:
             e.set_facts(ran, waited, arity=2)
             shown = True
@@ -1396,6 +1402,11 @@ class Workspace:
                     self._restart(sub)
                 elif kind == "refresh":   # (a run, no step: its answers for its state as it is now)
                     _run_sub(sub)
+                elif sub.get("limit") is not None and not _is_proxy(sub["engine"]):   # (a program that runs apart:
+                    if _running_apart(sub):   # its steps too - still busy: this request's steps skipped, the next
+                        continue              # are taken when it is free; ran(P, K) comes when they are done)
+                    self._give(sub)(e, True)
+                    self._advance_apart(sub, t)
                 else:
                     self._give(sub)(e, True)
                     if sub.get("defer") and (self._asks(sub) or (str(t[0]),) in later):   # (one that asks a model -
@@ -1502,6 +1513,26 @@ class Workspace:
             n += 1
         sub["regive"] = set(sub["carry"])   # (its state moved: what the view gives it is given again)
         return n
+
+    def _advance_apart(self, sub, t):
+        """A program beside's steps (run(P, Most, Ms)) in a thread of its own, as its runs with a
+        time limit are (_apart): the view's step does not wait for them, a request while they run
+        takes none, and ran(P, K) holds in the view's first run after they are done."""
+        sub["engine"].stop = False
+        sub.pop("cancel", None)
+
+        def work():
+            try:
+                n = self._advance(sub, t[1], t[2])
+            except Exception as x:   # (an error: its answers are none, the view is told - failed(P, Text))
+                traceback.print_exc()
+                sub["engine"].timed_out = True
+                sub["cut"] = sub["cut_new"] = ("error", f"{type(x).__name__}: {x}")
+                n = 0
+            sub["ran_apart"] = (t[0], n)
+            sub["ran_now"] = True
+        th = sub["thread"] = threading.Thread(target=work, daemon=True, name="program beside, steps apart")
+        _start(th)
 
     @staticmethod
     def _restart(sub):

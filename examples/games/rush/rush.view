@@ -1,0 +1,257 @@
+% rush.view - Ember Rush: Ember Vaults' delver in a cave under the keep, a horde pouring in from
+% the edges, and a real-time loop - a stress test of pdl's game path (the Rust core: strata a
+% tuple at a time, the run's loop in Rust). The clock ticks 60 times a second (a slider: up to
+% 250), and as games do, not everything is done every tick:
+%   every tick       bolts fly a cell; what they hit; the clock
+%   every 4 ticks    the hero walks a cell (keys set the heading, as in a maze game)
+%   every 8 ticks    each monster steps a cell along the flow field toward the hero - staggered:
+%                    monster I on the ticks where (T + I) mod 8 = 0, an eighth of the horde a
+%                    tick, so the work is even from tick to tick
+%   on a new cell    the flow field (every cell's walking distance to the hero, a min recursion)
+%                    again - only when the hero has entered another cell
+%   every 4 ticks    a step of the heat (rush.lp beside: a diffusion over the whole floor, on the
+%                    GPU where there is one, apart - the ticks use the last step done)
+%   every 30 ticks   the horde made up to its size, from gates on the edges
+% Between ticks the page glides each unit from cell to cell (tween) and the embers rise frame by
+% frame (a swarm): the picture runs at the display's rate whatever the clock's. ?perf=1 after the
+% page's address shows frames and steps a second and where a step's time goes.
+:- use_view(plato).
+:- program(heat, 'rush.lp', [heat - heat1], [src]).
+time_limit(heat, 250).   % (apart: in a thread of its own - the game's ticks never wait for the heat)
+
+% ================================================================ the state
+:- state horde/1, heading/1, mon/4, bolt/4, burn/2.
+tick(0).
+tick_ms(16).                    % the clock (a slider: 4 ms - 250 ticks a second - to 33)
+cave(2).                        % the cave: 1 small, 2 medium, 3 large
+kills(0).  hits(0).  next_id(0).
+want_map.
+on(auto).                       % auto-fire: a bolt every 6 ticks
+rate(0, 0).                     % (the tick and the page's time when the ticks a second were last counted)
+tps(0).
+% monsters wanted (a slider): 400 to start, 150 in a browser (its Python is slower)
+start_horde(400) :- \+ in_browser.
+start_horde(150) :- in_browser.
+add horde(N) :- \+ horde(_), start_horde(N).
+side(64, 40) :- cave(1).
+side(96, 60) :- cave(2).
+side(160, 100) :- cave(3).
+
+% ================================================================ the cave
+cell(X, Y) :- want_map, side(W, H), W1 is W - 1, H1 is H - 1, between(0, W1, X), between(0, H1, Y).
+border(X, Y) :- cell(X, Y), X =:= 0.
+border(X, Y) :- cell(X, Y), Y =:= 0.
+border(X, Y) :- cell(X, Y), side(W, _), X =:= W - 1.
+border(X, Y) :- cell(X, Y), side(_, H), Y =:= H - 1.
+% rocks: clusters round seeds a hash picks, kept off the middle (where the hero starts)
+seed_rock(X, Y) :- cell(X, Y), side(W, H), X > 3, Y > 3, X < W - 4, Y < H - 4,
+    (X * 7919 + Y * 104729 + 13) * 40503 mod 1000003 mod 100 < 1.
+rock(X, Y) :- seed_rock(A, B), between(-2, 2, DX), between(-2, 2, DY), DX * DX + DY * DY =< 5,
+    X is A + DX, Y is B + DY, (X * 31 + Y * 17 + A) mod 5 =\= 0.
+middle(X, Y) :- rock(X, Y), side(W, H), abs(X - W // 2) < 6, abs(Y - H // 2) < 5.
+add wall(X, Y) :- border(X, Y).
+add wall(X, Y) :- rock(X, Y), \+ middle(X, Y).
+add hero(X, Y) :- want_map, side(W, H), X is W // 2, Y is H // 2.
+del want_map :- want_map.
+% a new cave (another size): walls, hero, horde and bolts made again
+remake :- slid(controls, cave, _).
+add want_map :- remake.
+del wall(X, Y) :- remake, wall(X, Y).
+del hero(X, Y) :- remake, hero(X, Y).
+del mon(I, X, Y, H) :- remake, mon(I, X, Y, H).
+del bolt(I, X, Y, D) :- remake, bolt(I, X, Y, D).
+add cave(S) :- slid(controls, cave, S).
+del cave(S0) :- slid(controls, cave, _), cave(S0).
+
+open(X, Y) :- side(W, H), W1 is W - 1, H1 is H - 1, between(0, W1, X), between(0, H1, Y), \+ wall(X, Y).
+
+% ================================================================ the clock
+timer(tick, M) :- tick_ms(M), \+ on(paused).
+now_tick(T) :- ticked(tick), tick(T).                % (the tick being run: only on the clock's steps)
+add tick(T1) :- now_tick(T), T1 is T + 1.
+del tick(T) :- now_tick(T).
+% ticks a second, counted every 60 ticks (from the page's clock)
+add tps(N) :- now_tick(T), T mod 60 =:= 0, rate(T0, M0), M0 > 0, now(M), M > M0, N is (T - T0) * 1000 // (M - M0).
+del tps(N) :- now_tick(T), T mod 60 =:= 0, rate(_, M0), M0 > 0, now(M), M > M0, tps(N).
+add rate(T, M) :- now_tick(T), T mod 60 =:= 0, now(M).
+del rate(T0, M0) :- now_tick(T), T mod 60 =:= 0, rate(T0, M0).
+
+% ================================================================ the hero
+dirv(0, 1, 0). dirv(1, -1, 0). dirv(2, 0, 1). dirv(3, 0, -1).   % right, left, down, up
+key_dir(arrowright, 0). key_dir(d, 0). key_dir(arrowleft, 1). key_dir(a, 1).
+key_dir(arrowdown, 2). key_dir(s, 2). key_dir(arrowup, 3). key_dir(w, 3).
+key(K) :- key_dir(K, _).
+key(space). key(f). key(p).
+add heading(D) :- key_dir(K, D), pressed(K).
+del heading(D0) :- key_dir(K, _), pressed(K), heading(D0).
+mon_at(X, Y) :- mon(_, X, Y, _).
+hero_beat :- now_tick(T), T mod 4 =:= 0.
+hero_to(X2, Y2) :- hero_beat, hero(X, Y), heading(D), dirv(D, DX, DY), X2 is X + DX, Y2 is Y + DY,
+    open(X2, Y2), \+ mon_at(X2, Y2).
+del hero(X, Y) :- hero_to(_, _), hero(X, Y).
+add hero(X, Y) :- hero_to(X, Y).
+
+% the flow field: every open cell's walking distance to the hero (made again when the hero is
+% in another cell - its only input that changes)
+:- table dist(_, _, min).
+dist(X, Y, 0) :- hero(X, Y).
+dist(X2, Y, D) :- dist(X, Y, D0), X2 is X + 1, open(X2, Y), D is D0 + 1.
+dist(X2, Y, D) :- dist(X, Y, D0), X2 is X - 1, open(X2, Y), D is D0 + 1.
+dist(X, Y2, D) :- dist(X, Y, D0), Y2 is Y + 1, open(X, Y2), D is D0 + 1.
+dist(X, Y2, D) :- dist(X, Y, D0), Y2 is Y - 1, open(X, Y2), D is D0 + 1.
+
+% ================================================================ bolts
+facing(D) :- heading(D).
+facing(0) :- \+ heading(_).
+fires :- pressed(space).
+fires :- on(auto), now_tick(T), T mod 6 =:= 0.
+add bolt(I, X, Y, D) :- fires, hero(X, Y), facing(D), next_id(I).
+add next_id(I1) :- fires, next_id(I), I1 is I + 1.
+del next_id(I) :- fires, next_id(I).
+bolt_to(I, X2, Y2) :- now_tick(_), bolt(I, X, Y, D), dirv(D, DX, DY), X2 is X + DX, Y2 is Y + DY.
+hit(I, M) :- bolt_to(I, X, Y), mon(M, X, Y, _).
+hit(I, M) :- now_tick(_), bolt(I, X, Y, _), mon(M, X, Y, _).    % (a monster stepped onto it)
+spent(I) :- hit(I, _).
+spent(I) :- bolt_to(I, X, Y), \+ open(X, Y).
+del bolt(I, X, Y, D) :- now_tick(_), bolt(I, X, Y, D).
+add bolt(I, X, Y, D) :- bolt_to(I, X, Y), \+ spent(I), bolt(I, _, _, D).
+
+% ================================================================ the horde
+% each monster steps every 8 ticks, staggered by its number: toward the hero along the field, to
+% a free neighbour - nearer the hero if one is free, else one as near (a step aside, round the
+% crowd in front), ties broken by the monster's number so a crowd fans out; one monster a cell
+% (the lowest number of those that want it)
+beat(I) :- now_tick(T), mon(I, _, _, _), (T + I) mod 8 =:= 0.
+:- table want_q(_, min).
+want_q(I, Q) :- beat(I), mon(I, X, Y, _), dist(X, Y, D), dirv(Dir, DX, DY), X2 is X + DX, Y2 is Y + DY,
+    dist(X2, Y2, D2), D2 =< D, \+ mon_at(X2, Y2), \+ hero(X2, Y2),
+    Q is (D2 - D + 1) * 16 + (Dir + I) mod 4 * 4 + Dir.
+want(I, X2, Y2) :- want_q(I, Q), mon(I, X, Y, _), Dir is Q mod 4, dirv(Dir, DX, DY),
+    X2 is X + DX, Y2 is Y + DY.
+:- table claim(_, _, min).
+claim(X, Y, I) :- want(I, X, Y).
+moves(I, X, Y) :- claim(X, Y, I).
+% a monster next to the hero bites on its beat (the hero takes it: a stress test has no end)
+bites(I) :- beat(I), mon(I, X, Y, _), hero(HX, HY), abs(X - HX) + abs(Y - HY) =:= 1.
+:- table bitten(sum).
+bitten(1) :- bites(_).
+add hits(N) :- bitten(B), hits(N0), N is N0 + B.
+del hits(N0) :- bitten(_), hits(N0).
+% damage: a bolt's hit, and the heat - a monster on a cell hotter than 4 burns on its beat
+hot(X, Y) :- heat:coarse(X, Y, T), T > 4.0.
+:- table dmg(_, sum).
+dmg(M, 1) :- hit(_, M).
+dmg(M, 1) :- beat(M), mon(M, X, Y, _), hot(X, Y).
+pos1(I, X, Y) :- moves(I, X, Y).
+pos1(I, X, Y) :- touched(I), mon(I, X, Y, _), \+ moves(I, _, _).
+hp1(I, H) :- touched(I), mon(I, _, _, H0), dmg(I, D), H is H0 - D.
+hp1(I, H) :- touched(I), mon(I, _, _, H), \+ dmg(I, _).
+touched(I) :- moves(I, _, _).
+touched(I) :- dmg(I, _).
+del mon(I, X, Y, H) :- touched(I), mon(I, X, Y, H).
+add mon(I, X, Y, H) :- pos1(I, X, Y), hp1(I, H), H > 0.
+dies(I, X, Y) :- pos1(I, X, Y), hp1(I, H), H =< 0.
+:- table died(sum).
+died(1) :- dies(_, _, _).
+add kills(N) :- died(K), kills(N0), N is N0 + K.
+del kills(N0) :- died(_), kills(N0).
+% the horde made up to its size twice a second, from gates on the edges: each newcomer on a free
+% cell near one of four gates (the first of 12 tries a hash picks; one a cell)
+:- table horde_n(sum).
+horde_n(1) :- mon(_, _, _, _).
+alive(N) :- horde_n(N).
+alive(0) :- \+ mon(_, _, _, _).
+spawning(K) :- now_tick(T), T mod 30 =:= 0, horde(N), alive(C), K is min(80, N - C), K > 0.
+gate(0, 2, 2). gate(1, 2, 0). gate(2, 0, 2). gate(3, 1, 1).   % (as shares of the cave: corners and a side)
+try(J, A, X, Y) :- spawning(K), K1 is K - 1, between(0, K1, J), between(0, 11, A), side(W, H),
+    G is J mod 4, gate(G, GX, GY), CX is 2 + GX * (W - 5) // 2, CY is 2 + GY * (H - 5) // 2,
+    X is max(1, min(W - 2, CX + (J * 7919 + A * 104729) mod 9 - 4)),
+    Y is max(1, min(H - 2, CY + (J * 104729 + A * 7919) mod 7 - 3)).
+:- table spawn_try(_, min).
+spawn_try(J, A) :- try(J, A, X, Y), dist(X, Y, _), \+ mon_at(X, Y), \+ hero(X, Y), \+ claim(X, Y, _).   % (not where a monster steps this tick)
+:- table spawn_claim(_, _, min).
+spawn_claim(X, Y, J) :- spawn_try(J, A), try(J, A, X, Y).
+add mon(I, X, Y, 3) :- spawn_claim(X, Y, J), now_tick(T), I is T * 100 + J.   % (a number no other newcomer has)
+
+% ================================================================ the heat, beside
+heat_beat :- now_tick(T), T mod 4 =:= 2.
+run(heat, 1, 200) :- heat_beat.
+'heat:size'(W, H) :- side(W, H).
+heat_scale(4) :- \+ in_browser.       % (a finer grain than the game's, where the GPU pays: rush.lp)
+heat_scale(1) :- in_browser.
+'heat:scale'(S) :- heat_scale(S).
+'heat:wall'(X, Y) :- wall(X, Y).
+heat_src(X, Y, 6.0) :- heat_beat, hero(X, Y).                         % the hero's torch
+heat_src(X, Y, 1.5) :- heat_beat, bolt(_, X, Y, _).                   % the bolts' embers
+add burn(X, Y) :- dies(_, X, Y).                                      % a monster burning out: a burst
+del burn(X, Y) :- heat_beat, burn(X, Y).                              % (at the heat's next step: given then,
+heat_src(X, Y, 30.0) :- heat_beat, burn(X, Y).                        %  so the heat runs only on its beat)
+'heat:src'(FX, FY, V) :- heat_src(X, Y, V), heat_scale(S),            % (at the middle of the game cell, in
+    FX is X * S + S // 2, FY is Y * S + S // 2.                       %  heat cells: the heat's step adds them as they are)
+heat_lamp(X, Y, 8.0) :- heat_beat, hero(X, Y).                       % the lights: the hero's torch,
+heat_lamp(X, Y, 3.0) :- heat_beat, bolt(_, X, Y, _).                 % the bolts,
+heat_lamp(X, Y, 12.0) :- heat_beat, burn(X, Y).                      % a monster burning out
+'heat:lamp'(FX, FY, P) :- heat_lamp(X, Y, P), heat_scale(S), FX is X * S + S // 2, FY is Y * S + S // 2.
+
+% ================================================================ what you do
+flip(paused) :- pressed(p).
+flip(auto) :- pressed(f).
+flip(T) :- clicked(controls, T), member(T, [paused, auto]).
+add on(T) :- flip(T), \+ on(T).
+del on(T) :- flip(T), on(T).
+add horde(N) :- slid(controls, horde, N).
+del horde(N0) :- slid(controls, horde, _), horde(N0).
+add tick_ms(M) :- slid(controls, tick, M).
+del tick_ms(M0) :- slid(controls, tick, _), tick_ms(M0).
+
+panel(controls, "", 1).  bar(controls).
+button(controls, 1, 1, auto, "Auto-fire").  button_note(controls, auto, "f").
+on(controls, auto) :- on(auto).
+button(controls, 1, 2, paused, "Pause") :- \+ on(paused).
+button(controls, 1, 2, paused, "Play") :- on(paused).
+button_note(controls, paused, "p").
+span(controls, 1, 3, key, "horde").
+range(controls, 1, 4, horde, 0, 3000, N) :- horde(N).
+span(controls, 1, 5, key, "tick ms").
+range(controls, 1, 6, tick, 4, 33, M) :- tick_ms(M).
+span(controls, 1, 7, key, "cave").
+range(controls, 1, 8, cave, 1, 3, S) :- cave(S).
+
+% ================================================================ the picture
+plato_theme(plato).
+title("Ember Rush").
+subtitle("A real-time stress test: the horde walks a flow field, the heat diffuses on the GPU beside, the clock ticks 60 times a second (arrows or WASD: walk; space: fire).").
+status(S) :- alive(N), horde(W), kills(K), hits(B), tps(R), tick_ms(M), heat_ms(HM),
+    atomics_to_string([N, " / ", W, " monsters · ", K, " burnt · ", B, " bites · ", R, " ticks a second (clock ", M, " ms) · heat step ", HM, " ms"], S).
+heat_ms(M) :- last_ms(heat, M).
+heat_ms("-") :- \+ last_ms(heat, _).
+region(map, 0, 0, W, H) :- side(W, H).
+point_size(map, 1.0).
+tween(T) :- tick_ms(M), T is M * 6.
+% the cave: rock dim, the heat a glow over it
+cells(map, lit, X, Y, V) :- heat:lit(X, Y, L), L > 0.05, V is min(0.45, L / 2.0).   % the light: the cave
+ramp(lit, tint(dim)).                                                               % dark but where lit
+cells(map, rock, X, Y, mid) :- wall(X, Y).
+style(rock, alpha, 0.35).
+cells(map, heat, X, Y, V) :- heat:coarse(X, Y, T), T > 0.25, V is min(0.8, T / 3.0).   % (below 1: figures stay legible on it)
+ramp(heat, glow).  style(heat, blend, add).  style(heat, flicker, 0.25).
+% the hero, the horde, the bolts
+node(map, hero, PX, PY) :- hero(X, Y), PX is X + 0.5, PY is Y + 0.5.
+shape(hero, star).  size(hero, 4.5).  color(hero, hi).
+node(map, m(I), PX, PY) :- mon(I, X, Y, _), PX is X + 0.5, PY is Y + 0.5.
+shape(m(I), circle) :- mon(I, _, _, H), H >= 2.
+shape(m(I), ring) :- mon(I, _, _, 1).
+size(m(I), 2.4) :- mon(I, _, _, _).      % (a shape of size 1: 0.38 of a cell across)
+color(m(I), line) :- mon(I, _, _, _).
+node(map, b(I), PX, PY) :- bolt(I, X, Y, _), PX is X + 0.5, PY is Y + 0.5.
+shape(b(I), diamond) :- bolt(I, _, _, _).
+size(b(I), 1.8) :- bolt(I, _, _, _).
+color(b(I), hot) :- bolt(I, _, _, _).
+% embers rising from the hero's torch and where monsters burn (moved by the page, frame by frame)
+swarm(map, embers, 300).
+swarm_source(embers, X, Y, 40) :- hero(A, B), X is A + 0.5, Y is B + 0.5.
+swarm_source(embers, X, Y, 200) :- hot(A, B), (A * 7 + B * 3) mod 11 =:= 0, X is A + 0.5, Y is B + 0.5.
+swarm_life(embers, 1).  swarm_drift(embers, 0, -1.2).  swarm_jitter(embers, 0.6).
+swarm_still(embers) :- on(paused).
+box(map, frame, 0, 0, W, H) :- side(W, H).
+style(frame, tone, dim).  style(frame, width, 0.4).

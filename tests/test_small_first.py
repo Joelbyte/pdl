@@ -62,6 +62,7 @@ def fast(monkeypatch, on: bool):
     monkeypatch.setenv("PDL_RULE_REUSE", "1" if on else "0")
     from pdl import core   # (rows kept per rule on the Rust path too, however cheap its runs: the mechanism is tested)
     monkeypatch.setattr(core.Stratum, "KEEP_ABOVE", 0.0)
+    monkeypatch.setenv("PDL_RUSTLOOP", "0")   # (the run's loop here: its strata go through these paths)
 
 
 def rounds(src, small_first: bool, monkeypatch, n=5):

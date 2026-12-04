@@ -68,6 +68,62 @@ def _collect_table(name: str):
     return aux, kind, int(k), int(f)
 
 
+def rel_for(engine, name, arity):
+    """A relation as the engine has it, for the Rust loop (CoreProgram): a Rust result itself,
+    else its rows copied into Rust (kept on the run cache while it is the same); a collect table
+    (@collect/aux/kind/k/f) folded from its aux relation, kept likewise."""
+    e = engine
+    src = _collect_table(name)[0] if name.startswith("@collect/") else name
+    rel = e.rels.get(src)
+    if src is name and rel is not None and rel.core is not None:
+        return rel.core
+    if rel is not None and rel.dense is not None and e.dense_sums:   # (a table - a simulation's grid:
+        return None   # the stratum reading it is the engine's, a map over it, not its rows copied here)
+    cache = e._run_cache
+    memo = cache.setdefault("core_host", {}) if cache is not None else {}
+    m = memo.get(name)
+    n = len(rel) if rel is not None else 0
+    off = e.symbols.off
+    if m is None or m[0] is not rel or m[1] != n or m[3] != off:
+        if name.startswith("@collect/"):
+            rows = fold_table(e, name, rel)
+        else:
+            rows = _np(rel.rows if rel is not None and n else None, arity)
+        m = memo[name] = [rel, n, _rs.CoreRel(arity, rows), off]
+    return m[2]
+
+
+def fold_table(e, name, rel) -> np.ndarray:
+    """A collect table: the aux relation's rows grouped by keys and free variables, each group
+    folded (findall's list, the count, the sum, ...), as the tensor path folds them
+    (Engine._collect_g): rows (keys.., free.., result)."""
+    from .builtins import fold_group
+    _, kind, k, f = _collect_table(name)
+    width = k + f
+    if rel is None or not len(rel):
+        return np.empty((0, width + 1), np.int64)
+    rows = _np(rel.rows, rel.arity)
+    gu, ginv = np.unique(rows[:, :width], axis=0, return_inverse=True)
+    ginv = ginv.reshape(-1)
+    order = np.argsort(ginv, kind="stable")
+    bounds = np.searchsorted(ginv[order], np.arange(len(gu) + 1))
+    out = []
+    for j, g in enumerate(gu):
+        res = fold_group(kind, e.symbols, rows[order[bounds[j]:bounds[j + 1]], width:])
+        if res is not None:
+            out.append([int(x) for x in g] + [int(e._intern(res))])
+    return np.array(out, np.int64).reshape(-1, width + 1)
+
+
+def terms_of(engine):
+    """The Rust side's cache of the engine's terms (CoreTerms), kept on its symbol table."""
+    s = engine.symbols
+    t = s.__dict__.get("_core_terms")
+    if t is None:
+        t = s._core_terms = _rs.CoreTerms()
+    return t
+
+
 class Handles(dict):
     """run_full's result kept in Rust: pred -> (CoreRel, its largest narrow id, rows gained)."""
     handles = True
@@ -164,11 +220,7 @@ class Stratum:
         self._reads_set = self.preds | set(self.inputs)
 
     def _terms(self):
-        s = self.e.symbols
-        t = s.__dict__.get("_core_terms")
-        if t is None:
-            t = s._core_terms = _rs.CoreTerms()
-        return t
+        return terms_of(self.e)
 
     # -- the relations
     def _rows(self, p) -> np.ndarray:
@@ -194,25 +246,7 @@ class Stratum:
         return m[2]
 
     def _fold(self, name, rel) -> np.ndarray:
-        """A collect table: the aux relation's rows grouped by keys and free variables, each
-        group folded (findall's list, the count, the sum, ...), as the tensor path folds them
-        (Engine._collect_g): rows (keys.., free.., result)."""
-        from .builtins import fold_group
-        _, kind, k, f = _collect_table(name)
-        width = k + f
-        if rel is None or not len(rel):
-            return np.empty((0, width + 1), np.int64)
-        rows = _np(rel.rows, rel.arity)
-        gu, ginv = np.unique(rows[:, :width], axis=0, return_inverse=True)
-        ginv = ginv.reshape(-1)
-        order = np.argsort(ginv, kind="stable")
-        bounds = np.searchsorted(ginv[order], np.arange(len(gu) + 1))
-        out = []
-        for j, g in enumerate(gu):
-            res = fold_group(kind, self.e.symbols, rows[order[bounds[j]:bounds[j + 1]], width:])
-            if res is not None:
-                out.append([int(x) for x in g] + [int(self.e._intern(res))])
-        return np.array(out, np.int64).reshape(-1, width + 1)
+        return fold_table(self.e, name, rel)
 
     def _cached(self, p) -> bool:
         m = ((self.e._run_cache or {}).get("core_host") or {}).get(p)

@@ -6,8 +6,9 @@ Programs whose rules run behind an interactive page:
 
 - **King's Siege**, a real-time strategy game.
 - **Ember Vaults**, a turn-based dungeon crawl whose fights are a board: every monster shows where it will strike.
+- **Ember Rush**, a real-time stress test: Ember Vaults' delver in a cave, a horde of hundreds, a heat simulation on the GPU beside.
 
-Each page is a view (`siege.view`, `vaults.view`): rules too, which run the
+Each page is a view (`siege.view`, `vaults.view`, `rush.view`): rules too, which run the
 program beside the page, give it what the player does and derive what the page draws (pdl's
 renderer, `pdl/web/static/view.js`, knows no game; see `docs/pages.md`). Editing the rules - the
 program's or the view's - on the page changes the running game. Simulations that run on their
@@ -513,3 +514,40 @@ staff bolt's two squares, the leap and the whirlwind, an ogre's four squares, th
 lifted while its warden stands, the axe's three squares and lightning's line, each set up by hand; a spell spent, and given back by rests; a rest eating its food (auto
 and by hand) and barred by a monster near; cover, a beetle's chain of bursts, and cinders
 burning out; and that the same seed plays the same way.
+
+
+# Ember Rush: a real-time stress test
+
+    pdl web examples/games      # then open #rush/rush.lp, its page: rush.view (add ?perf=1 for the meter)
+
+The delver of Ember Vaults in a cave under the keep, a horde pouring in from gates on the edges,
+bolts fired every few ticks, and the heat of the hero's torch, the bolts' embers and burning
+monsters spreading over the floor. It is there to find out how fast a game whose every rule is
+Datalog can tick, and what it takes: the sliders set the horde (up to 3000), the clock (4 to 33 ms
+a tick) and the cave (64 x 40, 96 x 60 or 160 x 100 cells).
+
+It does what a real-time game does - not everything every tick:
+
+| | how often | how |
+|---|---|---|
+| the clock, bolts, bites | every tick | the view's rules (`rush.view`) |
+| the hero's step | every 4 ticks | `heading/1`, the arrows or WASD |
+| each monster's step | every 8 ticks, staggered by its number | to a free neighbour nearer the hero along the flow field, else one as near; one a cell |
+| the flow field (`dist/3`, every cell's walking distance to the hero) | when the hero changes cell | a `min` table; the scheduler runs it only then |
+| the horde made up | every 30 ticks | newcomers near the gates, off cells claimed by a move |
+| the heat (`rush.lp`, beside) | every 4 ticks, in a thread of its own | a diffusion on a grid 4 x finer than the cave (92 160 cells in the medium cave): `%! device mps`; the game reads the last step done, as a game uses its last physics pass |
+| the light (`rush.lp`, beside) | with the heat | every floor cell lit by every lamp (the torch, the bolts, monsters burning out): cells times lamps, a GPU's kind of work |
+| drawing | every frame | the page tweens between ticks; embers are a swarm the page moves |
+
+Measured on an M-series Mac (pdl web, the medium cave, 400 monsters):
+
+| | |
+|---|---|
+| a tick on the server | 6-8 ms: Python 5-6 (the view's run 3-4, reading 1), HTTP 1-2 |
+| ticks a second | 62 on the 16 ms clock; 189 on the 4 ms clock (the server is then the limit) |
+| drawing a frame | 1.1-1.4 ms (400 monsters, 1000 rock cells, 700 heat cells, the swarm) |
+| a heat and light step | about 4 ms on MPS whatever the lamps (each counting predicate one GPU kernel); on the CPU 4 ms with one lamp, 8 with 16, 11 with 64; 6-8 ms in the page, sharing Python with the ticks |
+
+`tests/test_rush.py` plays it through the server: one monster a cell, on open ground, the horde
+no larger than asked, the flow field reaching the cave, heat from the program beside, and the run
+loop in Rust and in Python giving the same game tick for tick.

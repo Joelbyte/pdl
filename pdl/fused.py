@@ -30,6 +30,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import threading
+
 import torch
 
 from .hostio import upload
@@ -61,12 +63,27 @@ class Widen(Exception):
 # float operand the operation is float32 (signed); / is always float32. PDL_OFF is the
 # engine's offset, compiled in (see with_offset). Shared by the host-loop and GPU-resident
 # kernels.
-OFF = 0   # the offset kernels are compiled with now (set by the engine before it compiles)
+_OFF = threading.local()   # the offset kernels are compiled with now, per thread (set by the engine
+# running there before it compiles: engines in other threads - a program beside running apart, with
+# its own offset - compile with theirs)
+
+
+def offset() -> int:
+    """The integer offset kernels compiled now (in this thread) hold."""
+    return getattr(_OFF, "v", 0)
+
+
+def set_offset(v: int) -> int:
+    """Kernels compiled from now on in this thread hold offset v; the offset before."""
+    old = getattr(_OFF, "v", 0)
+    _OFF.v = v
+    return old
 
 
 def with_offset(src: str) -> str:
     """A kernel source with the current integer offset compiled in."""
-    return src.replace("#define PDL_OFF 0L\n", f"#define PDL_OFF {OFF}L\n") if OFF else src
+    off = offset()
+    return src.replace("#define PDL_OFF 0L\n", f"#define PDL_OFF {off}L\n") if off else src
 
 
 ARITH = r"""

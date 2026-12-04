@@ -8,6 +8,13 @@ import pytest
 
 from pdl.engine import Engine
 
+
+@pytest.fixture(autouse=True)
+def _loop_here(monkeypatch):
+    """These tests are of the engine's incremental updates and kept results: the run's loop here
+    (Engine._visit), not in Rust - whose strata are evaluated again, a tuple at a time."""
+    monkeypatch.setenv("PDL_RUSTLOOP", "0")
+
 FLOW = (Path(__file__).resolve().parents[1] / "examples" / "simulation" / "flow_field" / "flow_field.lp").read_text()
 
 

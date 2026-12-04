@@ -94,7 +94,7 @@ read, each where its `PDL_*` name is not set.)
 | `PDL_WORKERS` | live worker processes for programs beside a page (default 4; `0`: in the server's own process) |
 | `PDL_TORCH=numpy` | run on the NumPy stand-in for PyTorch (the browser's engine) |
 | `PDL_LLM` | `off`: Ember Vaults' characters talk by rules only (the language model is parked in `llm/`) |
-| `PDL_SMALL`, `PDL_MEMO`, `PDL_INCREMENTAL`, `PDL_DENSE_SUMS`, `PDL_STENCILS` | `0` switches one of the engine's optimisations off (to compare; all on by default) |
+| `PDL_SMALL`, `PDL_MEMO`, `PDL_INCREMENTAL`, `PDL_DENSE_SUMS`, `PDL_STENCILS`, `PDL_DENSE_KERNELS` | `0` switches one of the engine's optimisations off (to compare; all on by default) |
 | `PDL_IVM`, `PDL_IVM_STAGES` | `1` switches incremental view maintenance on (off by default) |
 | `PDL_TRACE` | print the GPU-resident loop's steps |
 | `PDL_PYTHON`, `PDL_ROOT` | for the C and C++ bindings: the Python to embed and the folder holding the `pdl` package |
