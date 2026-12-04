@@ -15,6 +15,17 @@ async function init({ root, pyodide, roots }) {
   py = await loadPyodide({ indexURL: pyodide });
   postMessage({ status: "loading NumPy…" });
   await py.loadPackage("numpy");
+  // pdl's Rust core for Pyodide (core/, built by the site's workflow), if the site has it: the
+  // tuple path in WebAssembly - without it, the same in Python (pdl/small.py)
+  try {
+    const got = await fetch(root + "pdl_core.json");
+    if (got.ok) {
+      postMessage({ status: "loading pdl's core…" });
+      await py.loadPackage(new URL(root + (await got.json()).wheel, self.location.href).href);
+    }
+  } catch (err) {
+    console.warn("pdl: no Rust core, the tuple path in Python", err);
+  }
   postMessage({ status: "loading pdl…" });
   const zip = await (await fetch(root + "pdl.zip")).arrayBuffer();
   py.unpackArchive(zip, "zip", { extractDir: "/pdl" });

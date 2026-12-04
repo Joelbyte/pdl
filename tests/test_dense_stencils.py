@@ -7,6 +7,13 @@ import pytest
 
 from pdl.engine import Engine
 
+
+@pytest.fixture(autouse=True)
+def _array_paths(monkeypatch):
+    """These tests are of dense tables: the array paths, not the tuple path the cost model
+    would choose for their small programs (pdl/paths.py)."""
+    monkeypatch.setenv("PDL_PATH", "tensor")
+
 LIFE = """
 side(%(s)d).
 gens(%(g)d).

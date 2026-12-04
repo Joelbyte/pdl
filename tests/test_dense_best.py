@@ -12,6 +12,13 @@ import torch
 
 from pdl import Engine, resident
 
+
+@pytest.fixture(autouse=True)
+def _array_paths(monkeypatch):
+    """These tests are of dense tables: the array paths, not the tuple path the cost model
+    would choose for their small programs (pdl/paths.py)."""
+    monkeypatch.setenv("PDL_PATH", "tensor")
+
 MPS = torch.backends.mps.is_available()
 needs_mps = pytest.mark.skipif(not MPS, reason="needs MPS")
 

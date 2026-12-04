@@ -27,6 +27,23 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - run: pip install -e . --no-deps
+      # pdl's Rust core for Pyodide (core/; Pyodide 0.27.7 - the toolchains it was built with):
+      # the site works without it if this fails, the tuple path then in Python
+      - uses: dtolnay/rust-toolchain@master
+        continue-on-error: true
+        with:
+          toolchain: nightly-2025-02-01
+          targets: wasm32-unknown-emscripten
+      - uses: mymindstorm/setup-emsdk@v14
+        continue-on-error: true
+        with:
+          version: 3.1.58
+      - name: pdl's Rust core for Pyodide
+        continue-on-error: true
+        run: |
+          pip install "pyodide-build==0.30.9"
+          pyodide xbuildenv install 0.27.7
+          cd core && RUSTUP_TOOLCHAIN=nightly-2025-02-01 pyodide build
       - run: python -m pdl.web --export site
       - uses: actions/upload-pages-artifact@v3
         with:

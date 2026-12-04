@@ -9,6 +9,8 @@ dist/
 # native builds (make -C fastfd / bindings)
 fastfd/*.so
 bindings/build/
+core/target/
+core/dist/
 *.o
 *.a
 *.dylib

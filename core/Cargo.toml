@@ -1,0 +1,28 @@
+[package]
+name = "pdl-core"
+version = "0.1.0"
+edition = "2021"
+description = "PDL's tuple-at-a-time path in Rust"
+license = "MIT"
+
+[lib]
+name = "pdl_core"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# the Python module (maturin builds with it: core/pyproject.toml)
+python = ["dep:pyo3", "dep:numpy"]
+
+[dependencies]
+hashbrown = "0.15"
+rustc-hash = "2"
+serde_json = "1"
+pyo3 = { version = "0.30", optional = true, features = ["extension-module"] }
+numpy = { version = "0.30", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false

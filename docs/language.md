@@ -1102,6 +1102,32 @@ inferred pictures (a program's workings, not its subject); they stay in the tabl
 The device `pdl web` evaluates the program on, unless the page's menu says otherwise. A
 device the machine lacks falls back to the server's default.
 
+### %! path
+
+```syntax
+%! path auto | tuple | tensor | gpu
+%! path tuple | tensor | gpu  pred/n, pred, ...
+```
+
+How the engine evaluates a stratum. `tuple`: a tuple at a time, in Rust where the native
+module (`core/`) is built and can run the stratum, else in Python - a game's step, Prolog-like
+recursion, relations of a few rows. `tensor`: semi-naive iterations on arrays - large
+parallel work (on a GPU: the program's device). `gpu`: the same, never the tuple path.
+`auto` (the default): the cheaper of tuple and tensor, by a cost model the stratum's own runs
+correct. With predicates, the hint is for their strata only; a name alone means each of its
+arities. A stratum the path cannot run (the tuple path and an aggregated head, say) falls back
+to tensors; `Engine.stats` says per stratum which path ran it and why. `PDL_PATH=...` overrides
+the hints, for every stratum; `PDL_CORE=python` leaves Rust out.
+
+### %! realtime
+
+```syntax
+%! realtime
+```
+
+The program is a loop of small steps - a fixpoint, a few facts changed, again: latency comes
+first. As `%! path tuple` for every stratum without a hint of its own.
+
 ### %! queries off
 
 ```syntax

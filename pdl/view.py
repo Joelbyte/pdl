@@ -393,7 +393,7 @@ def build(text: str, base: str, sources: dict | None = None):
             params[(p, n)] = rs
     if params:
         prog = Program([r for r in prog.rules if (r.head.pred, len(r.head.args)) not in params],
-                       frozenset(prog.dynamic) | set(params), prog.syntax)
+                       frozenset(prog.dynamic) | set(params), prog.syntax, prog.hints)
     defined = {(r.head.pred, len(r.head.args)) for r in prog.rules}
     inputs = set(prog.dynamic)   # (what the program reads: its dynamic predicates, its bodies' atoms)
     for r in prog.rules:
@@ -444,7 +444,7 @@ def build(text: str, base: str, sources: dict | None = None):
         if not any((r.head.pred, len(r.head.args)) == key and not r.body for r in view.rules):
             rules += facts
     merged = Program(prog.rules + rules, frozenset(prog.dynamic) | {(name(p, n), n) for p, n in view.dynamic}
-                     | reads | set(params), prog.syntax | view.syntax)
+                     | reads | set(params), prog.syntax | view.syntax, prog.hints + view.hints)
     names = {f"{p}/{n}": name(p, n) for p, n in own}
     for ev, n in {**EVENTS, **INPUTS}.items():
         names[f"{ev}/{n}"] = name(ev, n)

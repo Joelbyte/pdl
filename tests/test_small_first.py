@@ -44,12 +44,24 @@ MORE = {
         msg(X, miss) :- c(X), \\+ b(X).
         msg(T, tag) :- d(_, T).
         """,
+    # (new terms in a first pass, one of more than three arguments - the symbol table's dict -
+    # then one of the sorted tables: numbered one after the other, never the same entry)
+    "terms_mixed": """
+        big(1, 2, 3, 4). big(5, 6, 7, 8). big(9, 10, 11, 12). small(1). small(2). small(3).
+        n(N) :- aggregate_all(count, small(_), A), aggregate_all(count, big(_, _, _, _), B), N is 10 * A + B.
+        k(1, b(A, B, C, D, N)) :- big(A, B, C, D), n(N).
+        k(2, s(X, N)) :- small(X), n(N).
+        back(A, N) :- k(_, b(A, _, _, _, N)).
+        one(X, N) :- k(_, s(X, N)).
+        """,
 }
 
 
 def fast(monkeypatch, on: bool):
     monkeypatch.setenv("PDL_SMALL_FIRST", "1" if on else "0")
     monkeypatch.setenv("PDL_RULE_REUSE", "1" if on else "0")
+    from pdl import core   # (rows kept per rule on the Rust path too, however cheap its runs: the mechanism is tested)
+    monkeypatch.setattr(core.Stratum, "KEEP_ABOVE", 0.0)
 
 
 def rounds(src, small_first: bool, monkeypatch, n=5):
@@ -87,6 +99,29 @@ def test_same_models_run_after_run(name, monkeypatch):
         assert used[0] > 0   # (and the small path ran)
     if name == "unions":
         assert used[1] > 0   # (and rules kept their rows: strata of several rules, one input changed)
+
+
+def test_new_terms_of_both_kinds_in_one_session():
+    """A term of more than three arguments (the symbol table's dict) made in a session before
+    one of three or fewer (numbered in advance, written at the flush): different entries, each
+    taken apart as itself - the second once took the first's entry (Ember Vaults: a monster kept
+    with a level lost on the way back, its record read as taken(_))."""
+    from pdl.parser import Compound
+    from pdl.small import Terms
+    e = Engine("p(1).", device="cpu")
+    s = e.symbols
+    t = Terms.of(s)
+    t.begin()
+    ids = [s.intern(v) for v in (101, 102, 103, 104, 105)]
+    big = t.make(t.code("b", 5), tuple(ids))
+    small = t.make(t.code("s", 1), (ids[0],))
+    small2 = t.make(t.code("s", 2), (ids[0], ids[1]))
+    t.flush()
+    assert len({big, small, small2}) == 3
+    assert s.decode(big) == Compound("b", (101, 102, 103, 104, 105))
+    assert s.decode(small) == Compound("s", (101,)) and s.decode(small2) == Compound("s", (101, 102))
+    assert t.apart(big) == (t.code("b", 5), tuple(ids)) and t.apart(small) == (t.code("s", 1), (ids[0],))
+    assert s.lookup(Compound("s", (101,))) == small
 
 
 def test_vaults_walk_the_same(monkeypatch):

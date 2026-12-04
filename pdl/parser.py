@@ -574,6 +574,7 @@ class Program:
     rules: list[Rule]
     dynamic: frozenset = frozenset()
     syntax: frozenset = frozenset()   # constraint families its constraints are written in
+    hints: tuple = ()   # its path hints (%! path, %! realtime: pdl/paths.py)
 
     @property
     def facts(self) -> list[Atom]:
@@ -2181,7 +2182,7 @@ def by_arity(program: Program, multi: set | None = None) -> Program:
     def lit(l):
         return ren(l) if isinstance(l, Atom) else Neg(ren(l.atom)) if isinstance(l, Neg) else l
     return Program([Rule(ren(r.head), [lit(l) for l in r.body], r.demand_only, r.line) for r in program.rules],
-                   program.dynamic)
+                   program.dynamic, hints=program.hints)
 
 
 def disjoint_unions(program: Program) -> Program:
@@ -2226,7 +2227,7 @@ def disjoint_unions(program: Program) -> Program:
                             changed = True
             body = new
         rules.append(r if body is r.body else Rule(r.head, body, r.demand_only, r.line))
-    return Program(rules, program.dynamic) if changed else program
+    return Program(rules, program.dynamic, hints=program.hints) if changed else program
 
 
 def resolve_builtins(program: Program, defined: set | None = None, conditional: bool = False,
@@ -2259,7 +2260,7 @@ def resolve_builtins(program: Program, defined: set | None = None, conditional: 
             r = Rule(r.head, body, r.demand_only, r.line)
             _check_calls(r, conditional)
         rules.append(r)
-    return Program(rules, program.dynamic) if changed else program
+    return Program(rules, program.dynamic, hints=program.hints) if changed else program
 
 
 def _check_calls(rule: Rule, conditional: bool) -> None:
@@ -2361,7 +2362,11 @@ def parse(text: str, conditional: bool = False, ops: Ops | None = None, defined=
     defined elsewhere (a query's program: those win over built-ins of the same name)."""
     p = _Parser(text, conditional, ops)
     p.defined = set(defined)
-    return p.program()
+    prog = p.program()
+    if "%!" in text:
+        from .paths import scan
+        prog.hints = scan(text)
+    return prog
 
 
 def program_ops(text: str) -> Ops | None:

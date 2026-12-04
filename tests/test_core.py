@@ -1,0 +1,217 @@
+"""The Rust path (pdl/core.py, core/): strata a tuple at a time in Rust where the small path
+would run them in Python. Run after run, with facts that change, it must give exactly the model
+the small path and the tensor iterations give - and it must actually run."""
+from pathlib import Path
+
+import pytest
+
+from pdl import Engine
+
+from test_small import PROGRAMS
+from test_small_first import MORE
+
+pytest.importorskip("pdl_core")
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# what the Rust path takes: arithmetic of every kind (ints, floats, mixed - in columns of one
+# type: where a column holds both, the tensor path stores its integers as floats and the small
+# path does not, before Rust as now), a rerun with a
+# larger integer offset, negation on some columns, long recursive chains
+CORE = {
+    "rebias": """
+        n(5). n(3).
+        m(X) :- n(Y), X is Y - 10.
+        k(X) :- m(Y), X is Y * 2.
+        lo(X) :- k(X), X < -12.
+        """,
+    "deep_chain": """
+        n(0).
+        n(J) :- n(I), I < 300, J is I + 1.
+        sq(I, S) :- n(I), S is I * I.
+        big(I) :- sq(I, S), S > 40000.
+        """,
+    "mixed_numbers": """
+        w(1). w(-3). w(7). w(2).
+        f(2.5). f(0.25). f(-1.5).
+        lt(X, Y) :- w(X), f(Y), X < Y.
+        sum(Z) :- w(X), f(Y), Z is X + Y.
+        mx(Z) :- w(X), f(Y), Z is max(X, Y).
+        mn(Z) :- w(X), f(Y), Z is min(X, Y) * 2.
+        q(Z) :- w(X), w(Y), Y != 0, Z is X / Y.
+        rt(Z) :- w(X), X > 0, Z is sqrt(X).
+        fl(Z, W) :- f(X), Z is floor(X), W is round(X).
+        """,
+    "integer_ops": """
+        n(-7). n(-2). n(3). n(12). n(5).
+        dm(X, Y, D, M) :- n(X), n(Y), Y != 0, D is X div Y, M is X mod Y.
+        tr(X, Y, D, R) :- n(X), n(Y), Y != 0, D is X // Y, R is X rem Y.
+        bits(X, Y, A, B) :- n(X), n(Y), Y >= 0, Y < 5, A is X << Y, B is X >> Y.
+        xg(X, Y, Z, G) :- n(X), n(Y), Z is X xor Y, G is gcd(X, Y).
+        ab(X, A, S) :- n(X), A is abs(X), S is sign(X).
+        p(X, Y, P) :- n(X), n(Y), Y >= 0, P is X ^ Y.
+        """,
+    "terms_and_types": """
+        v(1). v(a). v(f(2)). v([x]). v("s"). v(g(a, b, c, d)). v(7).
+        fv(2.5). fv(0.5).
+        kinds(X, K) :- v(X), integer(X), K = 0.
+        kinds(X, K) :- v(X), atom(X), K = 1.
+        kinds(X, K) :- v(X), compound(X), K = 2.
+        fkind(X, K) :- fv(X), float(X), K = 3.
+        pair(P) :- v(X), integer(X), P = p(X, X).
+        wrap(W) :- v(X), W = w(X, X, X, X, X).
+        un(A, B) :- wrap(W), W = w(A, B, _, _, _).
+        firsts(A) :- v(T), T = g(A, _, _, _).
+        """,
+    "calls": """
+        n(1). n(2). n(3). n(0).
+        r(X, Y) :- n(X), between(1, X, Y).
+        s(X, S) :- n(X), atom_concat(abc, X, S).
+        len(X, L) :- s(X, S), atom_length(S, L).
+        up(U) :- s(_, S), upcase_atom(S, U).
+        nope(X) :- n(X), \\+ between(2, 3, X).
+        same(X) :- n(X), succ(X, Y), succ(X, Y).
+        """,
+    "collect": """
+        n(1). n(2). n(3). n(4).
+        e(1, 2). e(1, 3). e(2, 3). e(4, 4).
+        deg(X, N) :- n(X), aggregate_all(count, e(X, _), N).
+        out(X, L) :- n(X), findall(Y, e(X, Y), L).
+        tot(S) :- aggregate_all(sum(Y), e(_, Y), S).
+        top(X, M) :- n(X), aggregate_all(max(Y), e(X, Y), M).
+        """,
+    "min_max": """
+        e(1, 2, 4). e(1, 3, 1). e(3, 2, 1). e(2, 4, 2). e(4, 5, 3). e(3, 5, 9). e(5, 1, 1).
+        dist(1, 0).
+        dist(Y, min(D)) :- dist(X, D0), e(X, Y, C), D is D0 + C.
+        heavy(X, max(C)) :- e(X, _, C).
+        cheap(X, Y, min(C)) :- e(X, Y, C).
+        cheap(X, Z, min(C)) :- e(X, Y, A), e(Y, Z, B), C is A + B.
+        far(X) :- dist(X, D), D > 2.
+        """,
+    "mixed_column": """
+        w(1). w(-3). w(7). w(2).
+        v(X) :- w(X).
+        v(2.5). v(0.5).
+        best(min(X)) :- v(X).
+        top(max(X)) :- v(X).
+        low(X) :- v(X), X < 1.
+        """,
+    "negation_columns": """
+        e(1, 2). e(2, 3). e(3, 4). e(4, 1).
+        h(1, a). h(3, b).
+        g(X, Y) :- e(X, Y), \\+ h(X, _).
+        g2(X, Y) :- e(X, Y), \\+ h(Y, b), \\+ e(Y, X).
+        """,
+}
+
+CONFIGS = {
+    "rust": {"PDL_CORE": "rust"},
+    "python": {"PDL_CORE": "python"},
+    "tensors": {"PDL_SMALL": "0", "PDL_SMALL_FIRST": "0"},
+    "rust_tail": {"PDL_CORE": "rust", "PDL_SMALL_FIRST": "0"},   # (Rust only in a recursion's tail)
+}
+
+
+def setenv(monkeypatch, cfg):
+    for k in ("PDL_CORE", "PDL_SMALL", "PDL_SMALL_FIRST"):
+        monkeypatch.delenv(k, raising=False)
+    for k, v in CONFIGS[cfg].items():
+        monkeypatch.setenv(k, v)
+
+
+def rounds(src, cfg, monkeypatch, n=4):
+    """The models of n runs, one fact of a fact predicate gone before each after the first;
+    and the strata the Rust path ran."""
+    setenv(monkeypatch, cfg)
+    e = Engine(src, device="cpu")
+    full, out, core = None, [], 0
+    for k in range(n):
+        if k:
+            ps = sorted(p for p, rows in full.items() if len(rows) > 1)
+            if ps:
+                p = ps[k % len(ps)]
+                rows = full[p]
+                e.set_facts(p, [r for i, r in enumerate(rows) if i != k % len(rows)])
+        e.run()
+        if full is None:
+            full = {p: e.tuples(p) for p in e.base if not p.startswith("_") and len(e.base[p])}
+            full = {p: rows for p, rows in full.items() if all(isinstance(v, (int, str)) for r in rows for v in r)}
+        out.append({p: sorted(map(repr, e.tuples(p))) for p in e.rels if not p.startswith("_")})
+        core += e.core_strata
+    return out, core
+
+
+ALL = {**PROGRAMS, **MORE, **CORE}
+
+
+@pytest.mark.parametrize("name", sorted(ALL))
+def test_same_models(name, monkeypatch):
+    src = ALL[name]
+    rust, ran = rounds(src, "rust", monkeypatch)
+    python, none = rounds(src, "python", monkeypatch)
+    tensors, _ = rounds(src, "tensors", monkeypatch)
+    assert rust == python == tensors
+    assert none == 0
+    if name in CORE or name in MORE:
+        assert ran > 0   # (the Rust path ran)
+
+
+@pytest.mark.parametrize("name", ["deep_chain", "graph", "chain_arith", "grid"])
+def test_recursive_tail(name, monkeypatch):
+    """A recursive stratum's tiny deltas, expanded in Rust (Engine._semi_naive)."""
+    src = ALL[name]
+    rust, ran = rounds(src, "rust_tail", monkeypatch)
+    tensors, _ = rounds(src, "tensors", monkeypatch)
+    assert rust == tensors
+    assert ran > 0
+
+
+def test_divergence_still_stops(monkeypatch):
+    setenv(monkeypatch, "rust")
+    e = Engine("c(0).\nc(X) :- c(Y), X is Y + 1.\n", device="cpu", max_iterations=50)
+    with pytest.raises(RuntimeError, match="no fixpoint"):
+        e.run()
+
+
+def test_off(monkeypatch):
+    setenv(monkeypatch, "python")
+    e = Engine(CORE["deep_chain"], device="cpu")
+    e.run()
+    assert e.core_strata == 0 and len(e.tuples("n")) == 301
+
+
+def test_vaults_walk_the_same(monkeypatch):
+    """Ember Vaults, as a page plays it on the CPU: the game's state, step by step, the same
+    with the Rust path and without."""
+    from pdl.web.server import Workspace, api
+    monkeypatch.setenv("PDL_LLM", "off")
+    seq = ["enter"] + ["arrowright"] * 4 + ["arrowdown"] * 3 + ["arrowleft"] * 4 + ["space"] * 2 + ["arrowup"] * 3
+
+    def walk(cfg):
+        setenv(monkeypatch, cfg)
+        ws = Workspace([ROOT / "examples" / "games", ROOT / "examples" / "tour"], "cpu")
+        c, info = api(ws, "POST", "/api/view/open", {}, {"name": "games/vaults/vaults.view"})
+        assert c == 200, info
+        sess = ws.sessions[info["id"]]
+        out, ran = [], 0
+
+        def step(k):
+            facts = dict({"pressed": [[k]]} if k else {}, seed=[[7]], now=[[1000]])
+            c, r = api(ws, "POST", "/api/session/run", {}, {"id": info["id"], "facts": facts, "want": ["status/1"],
+                                                            "once": info["events"], "settle": info["state"], "later": True})
+            while c == 200 and r.get("later"):
+                c, r = api(ws, "POST", "/api/session/run", {}, {"id": info["id"], "facts": {"seed": [[7]]}, "want": ["status/1"],
+                                                                "once": info["events"], "settle": info["state"], "later": False})
+            assert c == 200, r
+        for k in [None] + seq:
+            step(k)
+            g = sess["view"]["subs"]["game"]["engine"]
+            ran += g.core_strata + sess["engine"].core_strata
+            out.append({p: sorted(map(repr, g.tuples(p))) for p in ("hpos1", "mon", "hero", "event", "item", "lit", "seen1")
+                        if p in g.arity})
+        return out, ran
+    rust, ran = walk("rust")
+    python, none = walk("python")
+    assert rust == python
+    assert ran > 0 and none == 0

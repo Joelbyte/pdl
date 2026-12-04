@@ -1,0 +1,946 @@
+//! A stratum compiled from the IR (pdl/core_ir.py) and run a tuple at a time, as pdl/small.py's
+//! Stratum: `run_full` - each rule's first pass over the full relations, then every new tuple
+//! expanded through the rule variants that read it (a FIFO worklist) to the fixpoint - and
+//! `run_delta` - a recursive stratum's tiny delta expanded, until the work grows past `exit`.
+//!
+//! A tuple carries its depth (the iteration it would have been derived in), so the engine's
+//! iteration limit still stops programs that never reach a fixpoint.
+
+use std::cell::{Cell, RefCell};
+use std::collections::VecDeque;
+use std::rc::Rc;
+use std::time::Instant;
+
+use rustc_hash::FxHashMap;
+
+use serde_json::Value;
+
+use crate::rel::Rel;
+use crate::value::{Arith, Cmp, Id, Op};
+
+pub const MAXKEY: usize = 16;
+pub const MAXREG: usize = 64;
+pub const MAX_SOLUTIONS: i64 = 1 << 24;   // (pdl/builtins.py's: one call's solutions)
+
+#[derive(Debug)]
+pub enum E {
+    R(usize),
+    K(Id),
+    F(Op, Box<E>, Box<E>),
+    /// a term: functor code, arguments (made through the host if new)
+    Make(u32, Vec<E>),
+    /// typeof: 0 integer, 1 atom, 2 compound term, 3 float, 4 string
+    Typeof(Box<E>),
+}
+
+/// What a run asks of the engine around it (pdl/core.py): terms and built-in calls. None: an
+/// error, kept by the host (the run stops; the engine raises it).
+pub trait Host {
+    /// the id of the term (functor code, argument ids), made if new
+    fn make(&mut self, code: u32, args: &[Id]) -> Option<Id>;
+    /// a term's functor code and arguments (Some(None): not a term)
+    fn apart(&mut self, id: Id) -> Option<Option<(u32, Vec<Id>)>>;
+    /// typeof of an id that is not a number: 1 atom, 2 compound term, 4 string
+    fn kind(&mut self, id: Id) -> Option<i64>;
+    /// a built-in call's solutions: per solution, the values of its free arguments in order
+    fn call(&mut self, site: usize, args: &[Option<Id>]) -> Option<Vec<Vec<Id>>>;
+}
+
+/// A host for runs without terms or calls.
+pub struct NoHost;
+
+impl Host for NoHost {
+    fn make(&mut self, _: u32, _: &[Id]) -> Option<Id> { None }
+    fn apart(&mut self, _: Id) -> Option<Option<(u32, Vec<Id>)>> { None }
+    fn kind(&mut self, _: Id) -> Option<i64> { None }
+    fn call(&mut self, _: usize, _: &[Option<Id>]) -> Option<Vec<Vec<Id>>> { None }
+}
+
+#[derive(Debug)]
+pub enum CArg {
+    Bound(E),
+    Free(usize),
+}
+
+/// A run's link to its host: the host, the calls' solutions so far (per site and input), and
+/// whether the host failed.
+pub struct RunCx<'h> {
+    host: RefCell<&'h mut dyn Host>,
+    memo: RefCell<FxHashMap<(usize, Vec<Option<Id>>), Rc<Vec<Vec<Id>>>>>,
+    err: Cell<bool>,
+}
+
+impl<'h> RunCx<'h> {
+    pub fn new(host: &'h mut dyn Host) -> Self {
+        RunCx { host: RefCell::new(host), memo: RefCell::new(FxHashMap::default()), err: Cell::new(false) }
+    }
+}
+
+#[derive(Debug)]
+pub enum M {
+    Bind(usize, usize),
+    Eq(usize, E),
+}
+
+/// A relation: the stratum's own k, or input slot k. With an index: its number among the own
+/// relation's indexes, or among the input slot's (resolved to the input relation's at a run).
+#[derive(Clone, Copy, Debug)]
+pub enum Src {
+    Own(usize),
+    In(usize),
+}
+
+#[derive(Debug)]
+pub enum Step {
+    Delta(Vec<M>),
+    Scan(Src, Vec<M>),
+    Probe(Src, usize, Vec<E>, Vec<M>),
+    NegAll(Src, Vec<E>),
+    NegIx(Src, usize, Vec<E>),
+    Test(Cmp, E, E),
+    Let(usize, E),
+    /// a term of this functor code, its arguments matched
+    Apart(E, u32, Vec<M>),
+    /// a built-in call: site, between in Rust, arguments, negated
+    Call(usize, bool, Vec<CArg>, bool),
+    /// findall & co: the folded table (an input), its index on the k keys, keys, the other
+    /// columns matched, the row when no group (count 0: [keys.., default])
+    Collect(Src, usize, Vec<E>, Vec<M>, Option<Id>),
+    Head(usize, Vec<E>),
+}
+
+pub struct Variant {
+    pub steps: Vec<Step>,
+}
+
+pub struct Rule {
+    pub head: usize,
+    pub full: Variant,
+}
+
+pub struct Stratum {
+    pub calls: Vec<(String, usize)>,
+    /// per own predicate: a min / max head's (column, min?)
+    pub agg: Vec<Option<(usize, bool)>>,
+    /// per own predicate: the columns that may hold floats (an integer there is stored as a
+    /// float, as the engine's tensors store it: Engine._floatify)
+    pub floats: Vec<Vec<usize>>,
+    pub own: Vec<String>,
+    pub own_arity: Vec<usize>,
+    pub own_ix: Vec<Vec<Vec<usize>>>,
+    /// the input relations, by slot: their names and arities (as the IR uses them)
+    pub inputs: Vec<String>,
+    pub in_arity: Vec<usize>,
+    /// per input slot, the index columns its steps use
+    pub in_ix: Vec<Vec<Vec<usize>>>,
+    pub rules: Vec<Rule>,
+    pub variants: Vec<Vec<Variant>>,
+}
+
+#[derive(Debug)]
+pub struct Unsupported(pub String);
+
+/// Why a run stopped short.
+#[derive(Debug)]
+pub enum Stop {
+    /// more new rows than the budget (the engine: tensors)
+    Budget,
+    /// an integer below the run's offset (the engine starts over with a larger one)
+    Rebias(i128),
+    /// past the iteration limit, at this depth
+    Limit(u64),
+    /// past the deadline
+    Timeout,
+    /// the host failed (its error is the run's)
+    Host,
+}
+
+fn num(v: &Value) -> Result<u64, Unsupported> {
+    v.as_u64().ok_or_else(|| Unsupported(format!("not an id: {v}")))
+}
+
+fn cols_of(v: &Value) -> Result<Vec<usize>, Unsupported> {
+    let c: Vec<usize> = v.as_array().unwrap().iter().map(|c| c.as_u64().unwrap() as usize).collect();
+    if c.len() > MAXKEY {
+        return Err(Unsupported("key too wide".into()));
+    }
+    Ok(c)
+}
+
+fn find_or_push(l: &mut Vec<Vec<usize>>, cols: Vec<usize>) -> usize {
+    match l.iter().position(|c| *c == cols) {
+        Some(i) => i,
+        None => {
+            l.push(cols);
+            l.len() - 1
+        }
+    }
+}
+
+struct Compiler<'a> {
+    st: Stratum,
+    arity: &'a dyn Fn(&str) -> Option<usize>,
+    regs: usize,
+}
+
+impl<'a> Compiler<'a> {
+    fn src(&mut self, pred: &str) -> Result<Src, Unsupported> {
+        if let Some(k) = self.st.own.iter().position(|p| p == pred) {
+            return Ok(Src::Own(k));
+        }
+        if let Some(k) = self.st.inputs.iter().position(|p| p == pred) {
+            return Ok(Src::In(k));
+        }
+        let a = (self.arity)(pred).ok_or_else(|| Unsupported(format!("no arity for {pred}")))?;
+        self.st.inputs.push(pred.to_string());
+        self.st.in_arity.push(a);
+        self.st.in_ix.push(Vec::new());
+        Ok(Src::In(self.st.inputs.len() - 1))
+    }
+
+    fn arity_of(&self, s: Src) -> usize {
+        match s {
+            Src::Own(k) => self.st.own_arity[k],
+            Src::In(k) => self.st.in_arity[k],
+        }
+    }
+
+    fn index(&mut self, s: Src, cols: Vec<usize>) -> usize {
+        match s {
+            Src::Own(k) => find_or_push(&mut self.st.own_ix[k], cols),
+            Src::In(k) => find_or_push(&mut self.st.in_ix[k], cols),
+        }
+    }
+
+    fn reg(&mut self, r: usize) -> Result<usize, Unsupported> {
+        if r >= MAXREG {
+            return Err(Unsupported(format!("more than {MAXREG} variables")));
+        }
+        self.regs = self.regs.max(r + 1);
+        Ok(r)
+    }
+
+    fn e(&mut self, v: &Value) -> Result<E, Unsupported> {
+        if let Some(r) = v.get("r") {
+            return Ok(E::R(self.reg(num(r)? as usize)?));
+        }
+        if let Some(k) = v.get("k") {
+            return Ok(E::K(num(k)?));
+        }
+        if let Some(t) = v.get("t") {
+            return Ok(E::Make(num(t)? as u32, self.es(&v["args"])?));
+        }
+        let f = v["f"].as_str().unwrap_or("");
+        if f == "typeof" {
+            return Ok(E::Typeof(Box::new(self.e(&v["a"])?)));
+        }
+        let op = Op::parse(f).ok_or_else(|| Unsupported(format!("op {f}")))?;
+        Ok(E::F(op, Box::new(self.e(&v["a"])?), Box::new(self.e(&v["b"])?)))
+    }
+
+    fn es(&mut self, v: &Value) -> Result<Vec<E>, Unsupported> {
+        v.as_array().unwrap().iter().map(|x| self.e(x)).collect()
+    }
+
+    fn m(&mut self, v: &Value) -> Result<Vec<M>, Unsupported> {
+        let mut out = Vec::new();
+        for x in v.as_array().unwrap() {
+            let col = num(&x[0])? as usize;
+            if x[1] == "bind" {
+                let r = self.reg(num(&x[2])? as usize)?;
+                out.push(M::Bind(col, r));
+            } else {
+                let e = self.e(&x[2])?;
+                out.push(M::Eq(col, e));
+            }
+        }
+        Ok(out)
+    }
+
+    fn variant(&mut self, ops: &Value, head: usize) -> Result<Variant, Unsupported> {
+        self.regs = 0;
+        let mut steps = Vec::new();
+        for o in ops.as_array().unwrap() {
+            let pred = o.get("pred").and_then(|p| p.as_str());
+            let step = match o["op"].as_str().unwrap() {
+                "delta" => Step::Delta(self.m(&o["m"])?),
+                "scan" => {
+                    let s = self.src(pred.unwrap())?;
+                    Step::Scan(s, self.m(&o["m"])?)
+                }
+                "probe" => {
+                    let s = self.src(pred.unwrap())?;
+                    let ix = self.index(s, cols_of(&o["cols"])?);
+                    Step::Probe(s, ix, self.es(&o["key"])?, self.m(&o["m"])?)
+                }
+                "neg" => {
+                    let s = self.src(pred.unwrap())?;
+                    let cols = cols_of(&o["cols"])?;
+                    if cols.len() == self.arity_of(s) && cols.iter().enumerate().all(|(i, &c)| i == c) {
+                        Step::NegAll(s, self.es(&o["key"])?)
+                    } else {
+                        let ix = self.index(s, cols);
+                        Step::NegIx(s, ix, self.es(&o["key"])?)
+                    }
+                }
+                "test" => {
+                    let c = Cmp::parse(o["cmp"].as_str().unwrap()).ok_or_else(|| Unsupported("cmp".into()))?;
+                    Step::Test(c, self.e(&o["a"])?, self.e(&o["b"])?)
+                }
+                "let" => {
+                    let r = self.reg(num(&o["reg"])? as usize)?;
+                    Step::Let(r, self.e(&o["e"])?)
+                }
+                "apart" => {
+                    let e = self.e(&o["e"])?;
+                    Step::Apart(e, num(&o["code"])? as u32, self.m(&o["m"])?)
+                }
+                "call" => {
+                    let site = num(&o["site"])? as usize;
+                    let mut args = Vec::new();
+                    for a in o["args"].as_array().unwrap() {
+                        args.push(match a.get("free") {
+                            Some(r) => CArg::Free(self.reg(num(r)? as usize)?),
+                            None => CArg::Bound(self.e(a)?),
+                        });
+                    }
+                    if args.len() > MAXKEY {
+                        return Err(Unsupported("call too wide".into()));
+                    }
+                    let native = self.st.calls.get(site).map_or(false, |(n, k)| n == "between" && *k == 3);
+                    Step::Call(site, native, args, o["neg"].as_bool().unwrap_or(false))
+                }
+                "collect" => {
+                    let s = self.src(pred.unwrap())?;
+                    let k = num(&o["k"])? as usize;
+                    if k > MAXKEY {
+                        return Err(Unsupported("collect: too many keys".into()));
+                    }
+                    let ix = self.index(s, (0..k).collect());
+                    let key = self.es(&o["key"])?;
+                    let m = self.m(&o["m"])?;
+                    Step::Collect(s, ix, key, m, o["default"].as_u64())
+                }
+                "head" => Step::Head(head, self.es(&o["args"])?),
+                x => return Err(Unsupported(format!("step {x}"))),
+            };
+            steps.push(step);
+        }
+        Ok(Variant { steps })
+    }
+}
+
+/// The output of a run: per own predicate, its new rows (flat).
+pub struct Out {
+    pub levels: u64,
+    pub new: Vec<Vec<Id>>,
+    /// run_delta: per own predicate, the rows left to expand (flat)
+    pub left: Vec<Vec<Id>>,
+    /// run_full with keep: per rule, the rows its first pass gave (None: it was given them)
+    pub rule_rows: Vec<Option<Vec<Id>>>,
+    /// run_full with give: the stratum's relations themselves (a min / max head's: its bests)
+    pub rels: Vec<Rel>,
+    /// per own predicate, the rows it gained
+    pub gained: Vec<usize>,
+}
+
+/// Limits of a run.
+pub struct Limits {
+    pub limit: Option<u64>,
+    pub deadline: Option<Instant>,
+}
+
+impl Stratum {
+    /// Compile a stratum's IR ({"preds", "rules": [{"head", "full", "deltas"}]}). arity: of
+    /// any predicate it names (its own and its inputs). calls: per site, (name, arity).
+    pub fn compile(ir: &Value, arity: &dyn Fn(&str) -> Option<usize>) -> Result<Stratum, Unsupported> {
+        let own: Vec<String> = ir["preds"].as_array().unwrap().iter().map(|p| p.as_str().unwrap().to_string()).collect();
+        let n = own.len();
+        let mut own_arity = Vec::new();
+        for p in &own {
+            let a = arity(p).ok_or_else(|| Unsupported(format!("no arity for {p}")))?;
+            if a > 256 {
+                return Err(Unsupported("arity over 256".into()));
+            }
+            own_arity.push(a);
+        }
+        let calls = ir.get("calls").and_then(|c| c.as_array()).map(|c| c.iter()
+            .map(|x| (x["name"].as_str().unwrap_or("").to_string(), x["arity"].as_u64().unwrap_or(0) as usize)).collect())
+            .unwrap_or_default();
+        let agg = own.iter().map(|p| ir.get("agg").and_then(|a| a.get(p)).and_then(|x| {
+            Some((x[0].as_u64()? as usize, x[1].as_str()? == "min"))
+        })).collect();
+        let floats = own.iter().map(|p| ir.get("floats").and_then(|f| f.get(p)).and_then(|c| c.as_array())
+            .map(|c| c.iter().filter_map(|x| x.as_u64().map(|v| v as usize)).collect()).unwrap_or_default()).collect();
+        let st = Stratum {
+            floats,
+            agg,
+            calls,
+            own,
+            own_arity,
+            own_ix: vec![Vec::new(); n],
+            inputs: Vec::new(),
+            in_arity: Vec::new(),
+            in_ix: Vec::new(),
+            rules: Vec::new(),
+            variants: (0..n).map(|_| Vec::new()).collect(),
+        };
+        let mut c = Compiler { st, arity, regs: 0 };
+        for r in ir["rules"].as_array().unwrap() {
+            let head = c.st.own.iter().position(|p| p == r["head"].as_str().unwrap()).unwrap();
+            let full = c.variant(&r["full"], head)?;
+            c.st.rules.push(Rule { head, full });
+            for d in r["deltas"].as_array().unwrap() {
+                let p = c.st.own.iter().position(|q| q == d["pred"].as_str().unwrap()).unwrap();
+                let v = c.variant(&d["ops"], head)?;
+                c.st.variants[p].push(v);
+            }
+        }
+        Ok(c.st)
+    }
+
+    pub fn recursive(&self) -> bool {
+        self.variants.iter().any(|v| !v.is_empty())
+    }
+
+    /// The input relations' indexes this stratum uses, made on them if missing: per slot, the
+    /// relation's index numbers (pass to the runs).
+    pub fn prepare(&self, inputs: &mut [&mut Rel]) -> Vec<Vec<usize>> {
+        inputs.iter_mut().enumerate().map(|(k, r)| self.in_ix[k].iter().map(|c| r.index(c)).collect()).collect()
+    }
+
+    fn own_rels(&self, own: &[&[Id]]) -> Vec<Rel> {
+        let mut rels: Vec<Rel> = self.own_arity.iter().zip(&self.agg).map(|(&a, g)| match g {
+            Some((pos, min)) => Rel::with_best(a, *pos, *min),
+            None => Rel::new(a),
+        }).collect();
+        for (k, r) in rels.iter_mut().enumerate() {
+            for cols in &self.own_ix[k] {
+                r.index(cols);
+            }
+            let a = self.own_arity[k];
+            if a > 0 {
+                for t in own[k].chunks_exact(a) {
+                    if r.has_best() {
+                        r.offer(t);
+                    } else {
+                        r.insert(t);
+                    }
+                }
+            }
+        }
+        rels
+    }
+
+    /// The rows a run gives back per own predicate: the new ones; a min / max head's, the best
+    /// row of every group (the relation's whole contents).
+    fn give(&self, rels: &[Rel], base: &[usize]) -> Vec<Vec<Id>> {
+        rels.iter().zip(base).map(|(r, &b)| if r.has_best() { r.best_rows() } else { r.rows[b * r.arity..].to_vec() }).collect()
+    }
+
+    /// The stratum from its base facts (own: per own predicate, flat rows) to the fixpoint.
+    /// kept: per rule, rows its first pass gave last time (its inputs unchanged) - used instead
+    /// of running it; keep: return each run rule's rows (to keep). budget: at most this many new
+    /// rows (else Stop::Budget).
+    fn floatify(&self, ar: &Arith, out: &mut [Vec<Id>]) {
+        for (k, cols) in self.floats.iter().enumerate() {
+            if cols.is_empty() || out[k].is_empty() {
+                continue;
+            }
+            let a = self.own_arity[k];
+            for row in out[k].chunks_exact_mut(a) {
+                for &c in cols {
+                    if row[c] & 1 == 0 {
+                        let n = (row[c] >> 1) as i64 - ar.off;
+                        row[c] = 4 * crate::value::f32_key(n as f32) + 3;
+                    }
+                }
+            }
+        }
+    }
+
+    pub fn run_full(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
+                    kept: &[Option<&[Id]>], keep: bool, budget: usize, lim: &Limits, give: bool) -> Result<Out, Stop> {
+        let rc = RunCx::new(host);
+        let mut rels = self.own_rels(own);
+        let base: Vec<usize> = rels.iter().map(|r| r.n).collect();
+        let recursive = self.recursive();
+        let mut work: VecDeque<(u32, u32, u64)> = VecDeque::new();
+        if recursive {
+            for (k, r) in rels.iter().enumerate() {
+                for i in 0..r.n {
+                    work.push_back((k as u32, i as u32, 1));
+                }
+            }
+        }
+        let mut out: Vec<Vec<Id>> = vec![Vec::new(); self.own.len()];
+        let mut regs = [0u64; MAXREG];
+        let mut rule_rows = Vec::with_capacity(if keep { self.rules.len() } else { 0 });
+        let new_count = |rels: &[Rel]| rels.iter().zip(&base).map(|(r, b)| r.n - b).sum::<usize>();
+        // (the first passes all read the base facts only - as a semi-naive iteration's rules
+        // do - their rows added together after: tuples' depths are the iterations they would
+        // have been derived in, and the levels the iterations)
+        for (i, rule) in self.rules.iter().enumerate() {
+            let start = out[rule.head].len();
+            match kept.get(i).copied().flatten() {
+                Some(rows) => {
+                    out[rule.head].extend_from_slice(rows);
+                    if keep {
+                        rule_rows.push(None);
+                    }
+                }
+                None => {
+                    let cx = Cx { ar, own: &rels, inp: inputs, in_ix, rc: &rc };
+                    cx.exec(&rule.full.steps, 0, &mut regs, &[], &mut out);
+                    if keep {
+                        rule_rows.push(Some(out[rule.head][start..].to_vec()));
+                    }
+                }
+            }
+            if let Some(v) = ar.rebias.get() {
+                return Err(Stop::Rebias(v));
+            }
+            if rc.err.get() {
+                return Err(Stop::Host);
+            }
+            let pending: usize = out.iter().zip(&self.own_arity).map(|(o, &a)| o.len() / a.max(1)).sum();
+            if pending > budget.saturating_mul(4) {   // (rows not added yet: repeats among them)
+                return Err(Stop::Budget);
+            }
+        }
+        self.floatify(ar, &mut out);
+        flush(&mut rels, &mut out, &mut work, recursive, 1);
+        if new_count(&rels) > budget {
+            return Err(Stop::Budget);
+        }
+        let mut top = 1;
+        let mut expanded = false;
+        let mut delta = [0u64; 256];
+        while let Some((k, i, d)) = work.pop_front() {
+            let vs = &self.variants[k as usize];
+            if vs.is_empty() {
+                continue;
+            }
+            expanded = true;
+            if d > top {
+                top = d;
+                check(lim, d)?;
+                if new_count(&rels) > budget {
+                    return Err(Stop::Budget);
+                }
+            }
+            let a = self.own_arity[k as usize];
+            delta[..a].copy_from_slice(rels[k as usize].row(i as usize));
+            for v in vs {
+                let cx = Cx { ar, own: &rels, inp: inputs, in_ix, rc: &rc };
+                cx.exec(&v.steps, 0, &mut regs, &delta[..a], &mut out);
+            }
+            self.floatify(ar, &mut out);
+            flush(&mut rels, &mut out, &mut work, true, d + 1);
+            if let Some(v) = ar.rebias.get() {
+                return Err(Stop::Rebias(v));
+            }
+            if rc.err.get() {
+                return Err(Stop::Host);
+            }
+        }
+        let levels = if expanded { top + 1 } else { top };   // (the iterations semi-naive would count: its last, empty one too)
+        let gained: Vec<usize> = rels.iter().zip(&base).map(|(r, &b)| r.n - b).collect();
+        if give {   // (the relations themselves: a min / max head's, its bests alone)
+            let rels = rels.into_iter().map(|r| if r.has_best() { Rel::from_flat(r.arity, &r.best_rows()) } else { r }).collect();
+            return Ok(Out { levels, new: Vec::new(), left: Vec::new(), rule_rows, rels, gained });
+        }
+        let new = self.give(&rels, &base);
+        Ok(Out { levels, new, left: Vec::new(), rule_rows, rels: Vec::new(), gained })
+    }
+
+    /// A recursive stratum's delta expanded (own: its relations now, the delta's rows among
+    /// them; delta: per own predicate, flat rows) until no work is left or more than `exit`
+    /// tuples wait. depth0: the delta's depth.
+    pub fn run_delta(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
+                     delta: &[&[Id]], depth0: u64, exit: usize, lim: &Limits) -> Result<Out, Stop> {
+        let rc = RunCx::new(host);
+        let mut rels = self.own_rels(own);
+        let mut work: VecDeque<(u32, u32, u64)> = VecDeque::new();
+        for (k, flat) in delta.iter().enumerate() {
+            let a = self.own_arity[k];
+            if a == 0 {
+                continue;
+            }
+            for t in flat.chunks_exact(a) {
+                let i = match rels[k].find(t) {
+                    Some(i) => i,
+                    None => {
+                        rels[k].insert(t);
+                        (rels[k].n - 1) as u32
+                    }
+                };
+                work.push_back((k as u32, i, depth0));
+            }
+        }
+        let base: Vec<usize> = rels.iter().map(|r| r.n).collect();   // (the delta is not new)
+        let processed = !work.is_empty();
+        let mut out: Vec<Vec<Id>> = vec![Vec::new(); self.own.len()];
+        let mut regs = [0u64; MAXREG];
+        let mut top = depth0;
+        let mut row = [0u64; 256];
+        while work.len() <= exit {
+            let Some((k, i, d)) = work.pop_front() else { break };
+            if d > top {
+                top = d;
+                check(lim, d)?;
+            }
+            let vs = &self.variants[k as usize];
+            let a = self.own_arity[k as usize];
+            row[..a].copy_from_slice(rels[k as usize].row(i as usize));
+            for v in vs {
+                let cx = Cx { ar, own: &rels, inp: inputs, in_ix, rc: &rc };
+                cx.exec(&v.steps, 0, &mut regs, &row[..a], &mut out);
+            }
+            self.floatify(ar, &mut out);
+            flush(&mut rels, &mut out, &mut work, true, d + 1);
+            if let Some(v) = ar.rebias.get() {
+                return Err(Stop::Rebias(v));
+            }
+            if rc.err.get() {
+                return Err(Stop::Host);
+            }
+        }
+        let new = self.give(&rels, &base);
+        let mut left: Vec<Vec<Id>> = vec![Vec::new(); self.own.len()];
+        for (k, i, _) in work {
+            left[k as usize].extend_from_slice(rels[k as usize].row(i as usize));
+        }
+        let gained = vec![0; self.own.len()];
+        Ok(Out { levels: if processed { top - depth0 + 1 } else { 0 }, new, left, rule_rows: Vec::new(), rels: Vec::new(), gained })
+    }
+}
+
+fn check(lim: &Limits, d: u64) -> Result<(), Stop> {
+    if let Some(l) = lim.limit {
+        if d > l {
+            return Err(Stop::Limit(d));
+        }
+    }
+    if let Some(t) = lim.deadline {
+        if Instant::now() > t {
+            return Err(Stop::Timeout);
+        }
+    }
+    Ok(())
+}
+
+fn flush(rels: &mut [Rel], out: &mut [Vec<Id>], work: &mut VecDeque<(u32, u32, u64)>, push: bool, depth: u64) {
+    for (k, buf) in out.iter_mut().enumerate() {
+        if buf.is_empty() {
+            continue;
+        }
+        let a = rels[k].arity;
+        let best = rels[k].has_best();
+        if a > 0 {
+            for t in buf.chunks_exact(a) {
+                let added = if best { rels[k].offer(t) } else { rels[k].insert(t) };
+                if added && push {
+                    work.push_back((k as u32, (rels[k].n - 1) as u32, depth));
+                }
+            }
+        }
+        buf.clear();
+    }
+}
+
+struct Cx<'a, 'h> {
+    ar: &'a Arith,
+    own: &'a [Rel],
+    inp: &'a [&'a Rel],
+    in_ix: &'a [Vec<usize>],
+    rc: &'a RunCx<'h>,
+}
+
+impl<'a, 'h> Cx<'a, 'h> {
+    #[inline]
+    fn rel(&self, s: Src) -> &'a Rel {
+        match s {
+            Src::Own(k) => &self.own[k],
+            Src::In(k) => self.inp[k],
+        }
+    }
+
+    #[inline]
+    fn ix(&self, s: Src, j: usize) -> usize {
+        match s {
+            Src::Own(_) => j,
+            Src::In(k) => self.in_ix[k][j],
+        }
+    }
+
+    #[inline]
+    fn ev(&self, e: &E, regs: &[u64]) -> Option<Id> {
+        match e {
+            E::R(r) => Some(regs[*r]),
+            E::K(k) => Some(*k),
+            E::F(op, a, b) => {
+                let x = self.ev(a, regs)?;
+                let y = if op.unary() { x } else { self.ev(b, regs)? };
+                self.ar.apply(*op, x, y)
+            }
+            E::Make(code, args) => {
+                let mut buf = [0u64; MAXKEY];
+                if args.len() > MAXKEY {
+                    return None;
+                }
+                for (i, a) in args.iter().enumerate() {
+                    buf[i] = self.ev(a, regs)?;
+                }
+                let got = self.rc.host.borrow_mut().make(*code, &buf[..args.len()]);
+                if got.is_none() {
+                    self.rc.err.set(true);
+                }
+                got
+            }
+            E::Typeof(a) => {
+                let x = self.ev(a, regs)?;
+                let t = if x & 1 == 0 {
+                    0
+                } else if x & 3 == 3 {
+                    3
+                } else {
+                    match self.rc.host.borrow_mut().kind(x) {
+                        Some(k) => k,
+                        None => {
+                            self.rc.err.set(true);
+                            return None;
+                        }
+                    }
+                };
+                self.ar.iid(t as i128)
+            }
+        }
+    }
+
+    #[inline]
+    fn matches(&self, m: &[M], row: &[Id], regs: &mut [u64]) -> bool {
+        for x in m {
+            match x {
+                M::Bind(c, r) => regs[*r] = row[*c],
+                M::Eq(c, e) => match self.ev(e, regs) {
+                    Some(v) if v == row[*c] => {}
+                    _ => return false,
+                },
+            }
+        }
+        true
+    }
+
+    #[inline]
+    fn key(&self, es: &[E], regs: &[u64], buf: &mut [Id; MAXKEY]) -> bool {
+        for (i, e) in es.iter().enumerate() {
+            match self.ev(e, regs) {
+                Some(v) => buf[i] = v,
+                None => return false,
+            }
+        }
+        true
+    }
+
+    fn exec(&self, steps: &[Step], pc: usize, regs: &mut [u64; MAXREG], delta: &[Id], out: &mut [Vec<Id>]) {
+        match &steps[pc] {
+            Step::Delta(m) => {
+                if self.matches(m, delta, regs) {
+                    self.exec(steps, pc + 1, regs, delta, out);
+                }
+            }
+            Step::Scan(s, m) => {
+                let rel = self.rel(*s);
+                for i in 0..rel.n {
+                    if self.rc.err.get() {
+                        return;
+                    }
+                    if self.matches(m, rel.row(i), regs) {
+                        self.exec(steps, pc + 1, regs, delta, out);
+                    }
+                }
+            }
+            Step::Probe(s, j, key, m) => {
+                let rel = self.rel(*s);
+                let mut buf = [0u64; MAXKEY];
+                if !self.key(key, regs, &mut buf) {
+                    return;
+                }
+                for &i in rel.lookup(self.ix(*s, *j), &buf[..key.len()]) {
+                    if self.matches(m, rel.row(i as usize), regs) {
+                        self.exec(steps, pc + 1, regs, delta, out);
+                    }
+                }
+            }
+            Step::NegAll(s, key) => {
+                let mut buf = [0u64; MAXKEY];
+                if !self.key(key, regs, &mut buf) {
+                    return;
+                }
+                if !self.rel(*s).contains(&buf[..key.len()]) {
+                    self.exec(steps, pc + 1, regs, delta, out);
+                }
+            }
+            Step::NegIx(s, j, key) => {
+                let mut buf = [0u64; MAXKEY];
+                if !self.key(key, regs, &mut buf) {
+                    return;
+                }
+                if self.rel(*s).lookup(self.ix(*s, *j), &buf[..key.len()]).is_empty() {
+                    self.exec(steps, pc + 1, regs, delta, out);
+                }
+            }
+            Step::Test(c, a, b) => {
+                if let (Some(x), Some(y)) = (self.ev(a, regs), self.ev(b, regs)) {
+                    if self.ar.cmp(*c, x, y) {
+                        self.exec(steps, pc + 1, regs, delta, out);
+                    }
+                }
+            }
+            Step::Let(r, e) => {
+                if let Some(v) = self.ev(e, regs) {
+                    regs[*r] = v;
+                    self.exec(steps, pc + 1, regs, delta, out);
+                }
+            }
+            Step::Apart(e, code, m) => {
+                let Some(x) = self.ev(e, regs) else { return };
+                if x & 3 != 1 {
+                    return;
+                }
+                let got = self.rc.host.borrow_mut().apart(x);
+                match got {
+                    None => self.rc.err.set(true),
+                    Some(Some((c, args))) if c == *code => {
+                        if self.matches(m, &args, regs) {
+                            self.exec(steps, pc + 1, regs, delta, out);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            Step::Call(site, native, args, neg) => {
+                let mut vals: [Option<Id>; MAXKEY] = [None; MAXKEY];
+                for (i, a) in args.iter().enumerate() {
+                    if let CArg::Bound(e) = a {
+                        match self.ev(e, regs) {
+                            Some(v) => vals[i] = Some(v),
+                            None => return,
+                        }
+                    }
+                }
+                let vals = &vals[..args.len()];
+                if *native && !*neg {
+                    // between(L, H, X), integers: here
+                    if let (Some(lo), Some(hi)) = (vals[0], vals[1]) {
+                        if lo & 1 == 0 && hi & 1 == 0 {
+                            let (l, h) = ((lo >> 1) as i64 - self.ar.off, (hi >> 1) as i64 - self.ar.off);
+                            match (&args[2], vals[2]) {
+                                (_, Some(x)) => {
+                                    if x & 1 == 0 {
+                                        let v = (x >> 1) as i64 - self.ar.off;
+                                        if l <= v && v <= h {
+                                            self.exec(steps, pc + 1, regs, delta, out);
+                                        }
+                                    }
+                                    return;
+                                }
+                                (CArg::Free(r), None) if h - l < MAX_SOLUTIONS => {
+                                    for v in l..=h {
+                                        if self.rc.err.get() {
+                                            return;
+                                        }
+                                        match self.ar.iid(v as i128) {
+                                            Some(id) => regs[*r] = id,
+                                            None => return,
+                                        }
+                                        self.exec(steps, pc + 1, regs, delta, out);
+                                    }
+                                    return;
+                                }
+                                _ => {}
+                            }
+                        }
+                    }
+                }
+                let key = (*site, vals.to_vec());
+                let sols = {
+                    let hit = self.rc.memo.borrow().get(&key).cloned();
+                    match hit {
+                        Some(s) => s,
+                        None => {
+                            let got = self.rc.host.borrow_mut().call(*site, vals);
+                            match got {
+                                Some(rows) => {
+                                    let rows = Rc::new(rows);
+                                    self.rc.memo.borrow_mut().insert(key, rows.clone());
+                                    rows
+                                }
+                                None => {
+                                    self.rc.err.set(true);
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                };
+                if *neg {
+                    if sols.is_empty() {
+                        self.exec(steps, pc + 1, regs, delta, out);
+                    }
+                    return;
+                }
+                for sol in sols.iter() {
+                    let mut j = 0;
+                    for a in args {
+                        if let CArg::Free(r) = a {
+                            regs[*r] = sol[j];
+                            j += 1;
+                        }
+                    }
+                    self.exec(steps, pc + 1, regs, delta, out);
+                }
+            }
+            Step::Collect(s, j, key, m, default) => {
+                let rel = self.rel(*s);
+                let mut buf = [0u64; MAXKEY + 1];
+                let k = key.len();
+                for (i, e) in key.iter().enumerate() {
+                    match self.ev(e, regs) {
+                        Some(v) => buf[i] = v,
+                        None => return,
+                    }
+                }
+                let rows = rel.lookup(self.ix(*s, *j), &buf[..k]);
+                if rows.is_empty() {
+                    if let Some(d) = default {
+                        buf[k] = *d;
+                        if self.matches(m, &buf[..k + 1], regs) {
+                            self.exec(steps, pc + 1, regs, delta, out);
+                        }
+                    }
+                    return;
+                }
+                for &i in rows {
+                    if self.matches(m, rel.row(i as usize), regs) {
+                        self.exec(steps, pc + 1, regs, delta, out);
+                    }
+                }
+            }
+            Step::Head(h, args) => {
+                let o = &mut out[*h];
+                let start = o.len();
+                for e in args {
+                    match self.ev(e, regs) {
+                        Some(v) => o.push(v),
+                        None => {
+                            o.truncate(start);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

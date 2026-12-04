@@ -114,6 +114,7 @@ class Terms:
         else:   # (the symbol table's dict: the session's new terms written first)
             self._write()
             i = 4 * s._entry((functor, args)) + 1
+            self.base = len(s.strings)   # (_entry may have added one: the next new term after it)
         self.made[(code, args)] = i
         self.parts[i] = (code, args)
         return i
@@ -138,6 +139,9 @@ class Terms:
     def _write(self):
         """The session's new terms into the symbol table (numbered base, base + 1, ...)."""
         if self.new:
+            if len(self.s.strings) != self.base:   # (numbered from base: entries added since would
+                raise RuntimeError(                #  be taken - wrong terms, a row lost or made up)
+                    f"small path: {len(self.s.strings) - self.base} entries added under the session's new terms")
             self.s._add_terms([c for c, _ in self.new], [a for _, a in self.new])
         self.base, self.new = len(self.s.strings), []
 
@@ -510,11 +514,17 @@ class Stratum:
         for t in r.head.args:
             if isinstance(t, Var) and t.name not in bound:
                 raise _Unplannable(f"{r}: head variable {t.name} unbound")
+        fl = self.e.float_cols.get(r.head.pred, ())   # (an integer in a column that may hold floats: a float,
+        head = "".join((f"FLOATIFY({expr(t)})" if c in fl else expr(t)) + ", "   # as tensors store it)
+                       for c, t in enumerate(r.head.args))
+        if fl and "FLOATIFY" not in self.ns:
+            off = self.e.symbols.off
+            self.ns["FLOATIFY"] = lambda a: _fid(_f(a, off)) if a & 1 == 0 else a
         if delta is None:   # (a first pass: into its own list - kept for the next run, see run_full)
-            line(f"O{k}.append(({''.join(expr(t) + ', ' for t in r.head.args)}))")
+            line(f"O{k}.append(({head}))")
             self.full.append((f"V{k}", f"O{k}", self._pid(r.head.pred), rule))
         else:
-            line(f"A_{self._pid(r.head.pred)}(({''.join(expr(t) + ', ' for t in r.head.args)}), d)")
+            line(f"A_{self._pid(r.head.pred)}(({head}), d)")
             self.variants[delta.pred].append(f"V{k}")
         return "\n".join(out)
 
@@ -674,20 +684,22 @@ class Stratum:
                 work.extend((pid, tuple(t), depth0) for t in d.cpu().tolist())
         variants = [self.variants[p] for p in self.scc]
         top, processed = depth0, bool(work)
-        while work:
-            if len(work) > EXIT:
-                break
-            pid, t, d = work.popleft()
-            if d > top:
-                top = d
-                e._tick()   # (a run's deadline: checked at each level)
-                if limit is not None and d > limit:
-                    raise RuntimeError(f"no fixpoint for {self.scc} after {d} iterations "
-                                       "(diverging arithmetic, max over a growing cycle, or terms that "
-                                       "keep growing: bound the recursion, or evaluate on demand?)")
-            for f in variants[pid]:
-                f(t, d)
-        self.terms.flush()
+        try:   # (the session's new terms written even if it stops: their ids are in the caches)
+            while work:
+                if len(work) > EXIT:
+                    break
+                pid, t, d = work.popleft()
+                if d > top:
+                    top = d
+                    e._tick()   # (a run's deadline: checked at each level)
+                    if limit is not None and d > limit:
+                        raise RuntimeError(f"no fixpoint for {self.scc} after {d} iterations "
+                                           "(diverging arithmetic, max over a growing cycle, or terms that "
+                                           "keep growing: bound the recursion, or evaluate on demand?)")
+                for f in variants[pid]:
+                    f(t, d)
+        finally:
+            self.terms.flush()
         left = {p: [] for p in self.scc}
         for pid, t, _ in work:
             left[self.scc[pid]].append(t)
@@ -750,6 +762,22 @@ class Stratum:
                 n += len(rel)
         return n
 
+    def sizes(self) -> tuple[int, int]:
+        """(reads_rows, mirror_rows), in one pass."""
+        memo = (self.e._run_cache or {}).get("small_host", {})
+        reads = every = 0
+        rels = self.e.rels
+        for p in {q for q, _, _ in self.indexes} | set(self.lists) | set(self.sets) | self.preds:
+            rel = rels.get(p)
+            if rel is None:
+                continue
+            n = len(rel)
+            every += n
+            m = memo.get(p)
+            if p in self.preds or m is None or m[0] is not rel or m[1] != n:
+                reads += n
+        return reads, every
+
     def run_full(self, limit, budget: int):
         """The stratum from its base facts to the fixpoint, a tuple at a time: each rule's first
         pass over the full relations, then the new tuples expanded. Returns (the levels, {pred:
@@ -780,6 +808,10 @@ class Stratum:
             keep = e.rule_reuse and not any(self.variants.values())
             if self.kept_in is not e._run_cache:   # (kept rows go with the run cache, as the engine's do)
                 self.kept, self.kept_in = {}, e._run_cache
+            # (the first passes all read the base facts only - as a semi-naive iteration's rules
+            # do - their rows added together after: tuples' depths are the iterations they would
+            # have been derived in, and the levels the iterations)
+            firsts = []
             for f, o, pid, r in self.full:
                 k = e._rule_key(r) if keep else None
                 got = self.kept.get(o) if keep else None
@@ -791,17 +823,22 @@ class Stratum:
                     f(0)
                     if keep:
                         self.kept[o] = (k, rows)
+                firsts.append((pid, rows))
+                if sum(len(x) for _, x in firsts) > 4 * budget:
+                    return None
+            for pid, rows in firsts:
                 add = ns[f"A_{pid}"]
                 for h in rows:
                     add(h, 0)
-                if sum(len(x) for x in new.values()) > budget:
-                    return None
+            if sum(len(x) for x in new.values()) > budget:
+                return None
             variants = [self.variants[p] for p in self.scc]
-            top, count = 1, 0
+            top, expanded = 1, False
             while work:
                 pid, t, d = work.popleft()
                 if not variants[pid]:
                     continue
+                expanded = True
                 if d > top:
                     top = d
                     e._tick()
@@ -813,7 +850,7 @@ class Stratum:
                         return None
                 for f in variants[pid]:
                     f(t, d)
-            return top, new
+            return (top + 1 if expanded else top), new   # (the iterations semi-naive would count: its last, empty one too)
         finally:
             self.terms.flush()
             for name in [k for k in ns if k[:1] in ("L", "S") and k[1:].isdigit() or k.startswith("IX")]:

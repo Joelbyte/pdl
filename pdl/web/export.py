@@ -104,6 +104,15 @@ def export(out: Path, roots: list[Path], device: str = "cpu", pyodide: str = PYO
                                 python.add(arc)
                                 z.write(py, arc)
     (out / "pdl.zip").write_bytes(buf.getvalue())
+    # pdl's Rust core for Pyodide, if it was built (core/: pyodide build - the site's workflow does):
+    # the worker loads the wheel it names (static/worker.js); without it, the tuple path in Python
+    wheels = sorted((PACKAGE.parent / "core" / "dist").glob("pdl_core-*-pyodide_*wasm32.whl"))
+    for old in out.glob("pdl_core*"):
+        old.unlink()
+    if wheels:
+        shutil.copy(wheels[-1], out / wheels[-1].name)
+        (out / "pdl_core.json").write_text(json.dumps({"wheel": wheels[-1].name}))
+        log(f"pdl web: with pdl's Rust core ({wheels[-1].name})")
     (out / ".nojekyll").write_text("")   # (GitHub Pages: serve the files as they are)
     log(f"pdl web: the site is in {out} ({len(listing)} programs, pdl.zip {len(buf.getvalue()) // 1024} KB)")
     return out
