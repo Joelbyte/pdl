@@ -547,6 +547,7 @@ Measured on an M-series Mac (pdl web, the medium cave, 400 monsters):
 | ticks a second | 62 on the 16 ms clock; 189 on the 4 ms clock (the server is then the limit) |
 | drawing a frame | 1.1-1.4 ms (400 monsters, 1000 rock cells, 700 heat cells, the swarm) |
 | a heat and light step | about 4 ms on MPS whatever the lamps (each counting predicate one GPU kernel); on the CPU 4 ms with one lamp, 8 with 16, 11 with 64; 6-8 ms in the page, sharing Python with the ticks |
+| in a browser (the site: Pyodide, the Rust core) | a tick 3.7 ms (median); a heat and light step 4.7 ms on the site's smaller cave (96 x 60 heat cells, 7 lamps) - the light a map over the floor, the lamps a dimension, not a cell at a time - in the tick it falls on (no threads there) |
 
 `tests/test_rush.py` plays it through the server: one monster a cell, on open ground, the horde
 no larger than asked, the flow field reaching the cave, heat from the program beside, and the run

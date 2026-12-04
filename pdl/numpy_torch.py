@@ -319,6 +319,12 @@ class Tensor(np.ndarray):
     def expand_as(self, other):
         return self.expand(other.shape)
 
+    def narrow(self, dim, start, length):
+        """A view of length entries along dim, from start (as PyTorch's)."""
+        idx = [slice(None)] * self.ndim
+        idx[dim] = slice(int(start), int(start) + int(length))
+        return self[tuple(idx)]
+
     def clamp(self, min=None, max=None):   # noqa: A002
         return clamp(self, min, max)
 

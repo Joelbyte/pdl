@@ -4472,7 +4472,7 @@ class Engine:
                             names.append(q)
                             ar[q] = st.arity[q]
                     narrow = [[c for c in range(st.arity[p]) if c not in self.wide_cols.get(p, ())] for p in scc]
-                    rust = (st.st, st.host, narrow)
+                    rust = (st.st, st.host, narrow, dense.MIN_WORK if self._dense_sum_stratum(scc, rules) else None)
                     keep.append(st)
                     any_rust = True
             for q in list(scc) + list(reads):
@@ -7394,6 +7394,21 @@ class Engine:
                 return t
         # (rows: summed with the rest of the stratum's)
         return torch.cat([x.rows() if isinstance(x, dense.Table) else x for x in outs])
+
+    def _dense_sum_stratum(self, scc, rules) -> bool:
+        """A counting stratum the dense path takes whole - each rule a contraction of tables or
+        rows, or a map over its large atom summing floats (as _dense_sum_rows tries them)? Then the
+        Rust loop keeps it only while its inputs are small (dense.MIN_WORK rows): over a grid - a
+        light falling on every floor cell from a few lamps - a cell at a time loses to the map."""
+        if not self.dense_sums or not set(scc) & self.sums.keys() or not rules:
+            return False
+        for r in rules:
+            ent = self._dense_plan_of(r)
+            p = r.head.pred
+            if not (ent[1] is not None and not ent[1]["count"]
+                    or ent[2] is not None and self.sums.get(p) in self.float_cols.get(p, ())):
+                return False
+        return True
 
     def _dense_plan_of(self, r):
         """(rule, its dense.plan, its dense.map_plan), made once."""

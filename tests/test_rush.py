@@ -167,3 +167,47 @@ def test_heat_on_tables_as_on_rows(monkeypatch):
     t = e.rels["heat"].dense
     assert t is not None and e.rels["heat1"].dense is not None and e.rels["coarse"].dense is not None
     assert t.shape[0] <= 80 and t.shape[1] <= 48   # (within the floor: 40 x 24 cells at scale 2)
+
+
+def light_steps(monkeypatch, dense_on, steps=4):
+    """rush.lp's light and the coarse cells' light (lit), lamps moving step to step, on the CPU
+    with the Rust loop: each step's {cell: value} of both, and the engine."""
+    from pdl import Engine
+    monkeypatch.setenv("PDL_DENSE_SUMS", "1" if dense_on else "0")
+    monkeypatch.setenv("PDL_RUSTLOOP", "1")
+    e = Engine((ROOT / "examples" / "games" / "rush" / "rush.lp").read_text(), device="cpu")
+    W, H = 64, 40
+    e.set_facts("size", [(W, H)])
+    e.set_facts("scale", [(1,)])
+    e.set_facts("wall", [(x, y) for x in range(W) for y in range(H) if x in (0, W - 1) or y in (0, H - 1) or (x * 7 + y * 13) % 17 == 0])
+    e.set_facts("heat", [], arity=3)
+    e.set_facts("src", [(30, 20, 6.0)])
+    out = []
+    for k in range(steps):
+        e.set_facts("lamp", [(20 + 3 * k, 18, 8.0), (45, 10 + k, 3.0), (5 + k, 30, 3.0)])
+        e.run()
+        out.append(({(x, y): v for x, y, v in e.tuples("light")}, {(x, y): v for x, y, v in e.tuples("lit")}))
+    return out, e
+
+
+def test_light_over_the_floor_is_a_map_not_a_cell_at_a_time(monkeypatch):
+    """The light falling on every floor cell from a few lamps: the Rust loop hands it - a counting
+    stratum the dense path takes whole, over a grid's rows - to the dense path (a map over the
+    floor, the lamps a dimension), and it gives what rows give."""
+    pytest.importorskip("pdl_core")
+    got, e = light_steps(monkeypatch, True)
+    want, _ = light_steps(monkeypatch, False)
+    for k, ((la, ca), (lb, cb)) in enumerate(zip(got, want)):
+        assert la and close(la, lb) and close(ca, cb), k
+    paths = {s.preds[0]: s.path for s in e.stats if s.path != "cache"}
+    assert not paths.get("light", "").startswith("tuple") and not paths.get("lit", "").startswith("tuple"), paths
+
+
+def test_numpy_stand_in_narrows_as_torch():
+    """pdl/numpy_torch.py (the browser's torch): Tensor.narrow, which the dense path's boxes use."""
+    import numpy as np
+    import torch
+    import pdl.numpy_torch as nt
+    a = np.arange(24).reshape(4, 6)
+    for dim, start, n in [(0, 1, 2), (1, 2, 3), (1, 0, 6)]:
+        assert np.array_equal(np.asarray(nt.tensor(a).narrow(dim, start, n)), torch.tensor(a).narrow(dim, start, n).numpy())

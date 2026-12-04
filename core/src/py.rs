@@ -384,6 +384,7 @@ struct Member {
     host: Py<PyAny>,
     inputs: Vec<usize>,
     narrow: Vec<Vec<usize>>,
+    rows_max: Option<usize>,   // (its own limit: a counting stratum the dense path does better on a grid)
 }
 
 struct Entry {
@@ -414,10 +415,10 @@ type Event = (usize, Vec<(String, Option<Py<CoreRel>>, i64, usize)>, u64, f64);
 #[pymethods]
 impl CoreProgram {
     /// names: every predicate; strata: per stratum (own ids, read ids, None | (CoreStratum, host,
-    /// narrow columns per own predicate)); rows_max: a Rust stratum reading more rows is the
-    /// engine's (tensors).
+    /// narrow columns per own predicate, its own rows_max or None)); rows_max: a Rust stratum
+    /// reading more rows is the engine's (tensors).
     #[new]
-    fn new(py: Python<'_>, names: Vec<String>, strata: Vec<(Vec<usize>, Vec<usize>, Option<(Py<CoreStratum>, Py<PyAny>, Vec<Vec<usize>>)>)>,
+    fn new(py: Python<'_>, names: Vec<String>, strata: Vec<(Vec<usize>, Vec<usize>, Option<(Py<CoreStratum>, Py<PyAny>, Vec<Vec<usize>>, Option<usize>)>)>,
            rows_max: usize) -> PyResult<Self> {
         let ids: HashMap<String, usize> = names.iter().enumerate().map(|(i, n)| (n.clone(), i)).collect();
         let mut readers = vec![Vec::new(); names.len()];
@@ -428,11 +429,11 @@ impl CoreProgram {
             }
             let rust = match rust {
                 None => None,
-                Some((st, host, narrow)) => {
+                Some((st, host, narrow, lim)) => {
                     let inputs = st.borrow(py).st.inputs.iter()
                         .map(|p| ids.get(p).copied().ok_or_else(|| PyValueError::new_err(format!("no id for {p}"))))
                         .collect::<PyResult<Vec<usize>>>()?;
-                    Some(Member { st, host, inputs, narrow })
+                    Some(Member { st, host, inputs, narrow, rows_max: lim })
                 }
             };
             out.push(Entry { own, rust });
@@ -585,9 +586,9 @@ impl CoreProgram {
                  base_of: &Bound<'py, PyAny>, terms: &Bound<'py, CoreTerms>, apply: &Bound<'py, PyAny>,
                  events: &mut Vec<Event>, more: &mut Vec<usize>, full: bool) -> PyResult<Option<(Event, Vec<usize>)>> {
         let t0 = Instant::now();
-        let (inputs, own) = {
+        let (inputs, own, rows_max) = {
             let m = self.strata[k].rust.as_ref().unwrap();
-            (m.inputs.clone(), self.strata[k].own.clone())
+            (m.inputs.clone(), self.strata[k].own.clone(), m.rows_max.unwrap_or(self.rows_max))
         };
         let mut rels: Vec<Py<CoreRel>> = Vec::with_capacity(inputs.len());
         let mut rows = 0usize;
@@ -598,7 +599,7 @@ impl CoreProgram {
             rows += r.borrow(py).rel.n;
             rels.push(r);
         }
-        if rows > self.rows_max {
+        if rows > rows_max {
             return Ok(None);
         }
         // (a large result last time: the engine's - its incremental updates and kept results may
@@ -609,7 +610,7 @@ impl CoreProgram {
                 last += r.borrow(py).rel.n;
             }
         }
-        if last > self.rows_max / 2 {
+        if last > rows_max / 2 {
             return Ok(None);
         }
         let mut base: Vec<Vec<Id>> = Vec::with_capacity(own.len());
