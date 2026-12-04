@@ -4459,7 +4459,8 @@ class Engine:
         entries, keep, any_rust = [], [], False
         for k, (scc, fs, rules, reads, inputs) in enumerate(plan):
             rust = None
-            if set(scc) & self.agg.keys():   # (a minimax recursion is refused, as _eval_stratum_here does)
+            if set(scc) & self.agg.keys() and fs not in self._staged:   # (a minimax recursion is refused,
+                # as _eval_stratum_here does; a stage-indexed one is no recursion: _eval_staged)
                 self._check_minmax_rules(scc, rules)
             if fs not in self._staged and self.paths.of(scc, self.arity)[0] in ("auto", "tuple") \
                     and not set(scc) & (self.clp.keys() | self.wclp.keys()):   # (sums: the planner says which)

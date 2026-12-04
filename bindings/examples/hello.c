@@ -28,7 +28,8 @@ int main(void) {
     roads[2].cost = 1.0f;
     pdl_set(p, "road", 4, rc, 3);
     n = pdl_get(p, "dist", oc, 2, 8);   /* (runs first: the facts changed) */
-    printf("after the new road: town 3 at %.2f\n", out[3].dist);
+    for (long i = 0; i < n; i++)   /* (rows come in no set order) */
+        if (out[i].town == 3) printf("after the new road: town 3 at %.2f\n", out[i].dist);
     pdl_close(p);
 
     /* the regions of a 6 x 4 map (1: land), cells stored row by row: x, y are index columns */

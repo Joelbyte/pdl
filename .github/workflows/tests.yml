@@ -10,14 +10,21 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MALLOC_ARENA_MAX: "2"   # (glibc: fewer arenas, less memory kept by the tests' threads)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy pytest torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install numpy pytest pytest-timeout torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - run: pip install -e . --no-deps
       - run: pip install ./core   # (pdl's Rust core: maturin, the runner's Rust)
-      - run: python -m pytest -q tests
+      # (the runner has 16 GB: a line a minute on its memory - a runner that dies from want of it
+      # says so first; a test that hangs is stopped after 10 minutes, with its stack)
+      - run: |
+          (while sleep 60; do echo "[mem $(date +%H:%M) used $(free -m | awk 'NR==2{print $3}') of $(free -m | awk 'NR==2{print $2}') MB, swap $(free -m | awk 'NR==3{print $3}') MB]" >&2; done) &
+          python -m pytest -q --timeout=600 -p no:cacheprovider tests
       - run: PDL_CORE=python python -m pytest -q tests/test_small.py tests/test_small_first.py tests/test_paths.py tests/test_schedule.py tests/test_tour.py
       - run: PDL_TORCH=numpy python -m pytest -q tests/test_engine.py tests/test_floats.py tests/test_games.py tests/test_reference.py tests/test_tour.py

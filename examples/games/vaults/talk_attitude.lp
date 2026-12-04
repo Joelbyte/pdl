@@ -39,10 +39,13 @@
 % (failed lines in a row), pline/2 (the player's recent lines, as words), insulted/1 (the turns
 % with an insult), pleased/2 (the turns with praise, thanks or sympathy, by kind).
 
-:- dynamic att/3, att_shift/3, gseen/3, chat_seed/1, att_game/2, att_start/1, strain/1, pline/2, insulted/1, pleased/2, flattery_line/2, att_dislike/2, att_like/2, att_opener/3, att_jab/2, insult_line/3.
+:- dynamic att/3, att_shift/3, gseen/3, chat_seed/1, att_game/2, att_start/1, strain/1, pline/2, insulted/1, pleased/2, flattery_line/2, att_dislike/2, att_like/2, att_opener/3, att_jab/2, insult_line/3, chat_turn/1.
 
 game_seed(S) :- chat_seed(S).
 game_seed(0) :- \+ chat_seed(_).
+% (for the page: the game and the turn this run was given - its opener is shown only from such a
+% run, not from one in an earlier talk or game, which would ask after a quest never told)
+seen_at(S, T) :- game_seed(S), chat_turn(T).
 att_mine :- game_seed(S), att(S, _, _).
 att_now(L, H) :- game_seed(S), att(S, L, H).
 att_now(L, 0.0) :- \+ att_mine, att_start(L).

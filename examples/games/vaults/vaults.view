@@ -1332,6 +1332,9 @@ talker(brannoc, "Brannoc Ashby", "Escape: leave the shop's counter").
 talker(lydia, "Lydia", "Escape: back to the vaults").
 t_opener(W, O) :- npc:opener(W, O), \+ held_back(W).
 held_back(lydia) :- lyd_behind.   % (Lydia's opener once Lydia's program has seen the scene)
+held_back(W) :- talking(W), seed_now(S), game:turn1(T), \+ npc:seen_at(W, S, T).   % (and anyone's once its
+% program has run on this game and this turn: its answers from the talk before - another game's, the
+% quest told there - are not its first words now)
 t_reply(W, R) :- ran(W, _), npc:reply(W, R).
 t_move(W, M) :- ran(W, _), npc:move(W, M).
 t_lex(W, A, T) :- npc:lex(W, A, topic(T)).
@@ -1382,6 +1385,7 @@ npc:heard(W, T) :- talking(W), typed(talkbox, say, T).
 npc:pc(W, C, HP, Max, G, L) :- talking(W), phase(play), chosen(C), game:hero1(_, _, HP, Max, L, _, G).
 npc:met(W) :- talking(W).   % (its opener is shown when the talk opens: it does not greet again)
 npc:chat_seed(W, S) :- talking(W), seed_now(S).   % (the game's seed: another game, other answers - talk_mem.lp)
+npc:chat_turn(W, T) :- talking(W), game:turn1(T).   % (and its turn: held_back/1)
 run(W, 1, 0) :- talking(W), typed(talkbox, say, _).
 npc:gfact(W, K, V) :- talking(W), gfact_now(K, V).
 npc:pheard(W, R, Who) :- talking(W), journal(Who, R, _, _), Who \== W.

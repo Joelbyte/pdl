@@ -450,6 +450,50 @@ def test_T_beside_brannoc_opens_the_talk_and_walking_into_him_does_not():
     assert a.get("talking") == [["brannoc"]] and ["talkbox", "Brannoc Ashby  ·  neutral", 0] in a.get("panel", [])
 
 
+def test_a_new_game_brannoc_does_not_ask_for_what_he_never_told_of():
+    """The kobolds' theft told in one game; in the next (N, another seed) his first words are not
+    "Did you find my ...?" - an opener comes from a run of his program on this game and turn, not
+    from his answers in the talk before (vaults.view: held_back/1)."""
+    from pdl.web.server import Workspace
+    ws = Workspace([GAMES], "cpu")
+    info = ws.open_view("vaults.view")
+    seed = [2024]
+
+    def play(e):
+        return ws.run_session(info["id"], dict(e, seed=[[seed[0]]]), ["chat/3", "game:hpos1/2"],
+                              once=info["events"], settle=info["state"])["answers"]
+    keys = {(0, -1): "arrowup", (0, 1): "arrowdown", (-1, 0): "arrowleft", (1, 0): "arrowright",
+            (-1, -1): "y", (1, -1): "u", (-1, 1): "b", (1, 1): "n"}
+
+    def talk(first, line=None):
+        one = Vaults(seed[0])
+        (_, bx, by), = one.a["npc"]
+        floor = set(one.a["floor"])
+        a = play(first)
+        for _ in range(120):
+            (hx, hy), = [tuple(h) for h in a["game:hpos1"]]
+            if max(abs(bx - hx), abs(by - hy)) == 1:
+                break
+            a = play({"pressed": [[keys[_step_to(floor, (hx, hy), (bx, by))]]]})
+        a = play({"pressed": [["t"]]})
+        for _ in range(150):   # (his program is built beside, the first time: the opener when it is)
+            if a.get("chat"):
+                break
+            time.sleep(0.2)
+            a = play({})
+        if line:
+            play({"typed": [["talkbox", "say", {"s": line}]]})
+            a = play({})
+        play({"pressed": [["escape"]]})
+        return [t for _, w, t in sorted(a.get("chat", [])) if w == "him"]
+    play({})
+    said = talk({"pressed": [["enter"]]}, "what did the kobolds take?")
+    assert "kobolds" in said[-1].lower() and "find" not in said[0].lower()   # (the theft told)
+    seed[0] = 777
+    said = talk({"pressed": [["N"]]})
+    assert said and "did you find" not in said[0].lower() and "kobold" in said[0].lower(), said
+
+
 def test_the_talk_panel_speaks_as_lydia():
     from pdl.web.server import Workspace
     ws = Workspace([GAMES], "cpu")
