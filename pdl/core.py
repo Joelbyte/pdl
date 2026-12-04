@@ -19,7 +19,7 @@ import time
 
 import numpy as np
 
-from . import core_ir
+from . import core_ir, dense
 
 try:   # (the native module: `maturin develop --release` in core/)
     import pdl_core as _rs
@@ -45,7 +45,10 @@ def compile_stratum(engine, scc, rules) -> "Stratum | None":
     """The stratum for the Rust path, or None (not available, or the IR cannot express it).
     Memoized on the engine per stratum (the rules, the integers' offset)."""
     memo = engine.__dict__.setdefault("_core_strata", {})
-    fs, off = frozenset(scc), engine.symbols.off
+    fs = frozenset(scc)
+    # (and the float columns of its own predicates: an integer there is stored as a float, a sum
+    # head's column summed as floats - a column that came to hold floats compiles it again)
+    off = (engine.symbols.off, tuple(sorted((p, tuple(sorted(engine.float_cols.get(p, ())))) for p in scc)))
     m = memo.get(fs)
     if m is not None and m[1] == off and len(m[0]) == len(rules) and all(a is b for a, b in zip(m[0], rules)):
         return m[2]
@@ -77,8 +80,10 @@ def rel_for(engine, name, arity):
     rel = e.rels.get(src)
     if src is name and rel is not None and rel.core is not None:
         return rel.core
-    if rel is not None and rel.dense is not None and e.dense_sums:   # (a table - a simulation's grid:
-        return None   # the stratum reading it is the engine's, a map over it, not its rows copied here)
+    if rel is not None and e.dense_sums and (rel.dense is not None or
+                                             src in e._carried_rows and len(rel) >= dense.MIN_WORK):
+        return None   # (a table - a simulation's grid, or its state carried as rows, of a grid's size:
+                      #  the stratum reading it is the engine's, the dense path - not its rows copied here)
     cache = e._run_cache
     memo = cache.setdefault("core_host", {}) if cache is not None else {}
     m = memo.get(name)

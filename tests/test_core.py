@@ -103,6 +103,26 @@ CORE = {
         g(X, Y) :- e(X, Y), \\+ h(X, _).
         g2(X, Y) :- e(X, Y), \\+ h(Y, b), \\+ e(Y, X).
         """,
+    # sum heads (in strata without recursion): counts, a zero total (no row), a value that is no
+    # number (left out), negative totals (a larger offset), float sums with an integer among
+    # them, a total of everything, a sum head's own fact, sum(V) in the head
+    "sums": """
+        :- table cnt(_, sum).
+        :- table tot(_, sum).
+        :- table neg(_, sum).
+        :- table ftot(_, sum).
+        :- table every(sum).
+        e(a, 1). e(a, 2). e(b, 5). e(b, -5). e(c, 3). e(c, x). e(d, 4).
+        w(a, 0.5). w(a, 0.25). w(b, 1.5). w(c, 2).
+        cnt(G, 1) :- e(G, _).
+        cnt(z, 7).
+        tot(G, V) :- e(G, V).
+        neg(G, V) :- e(G, V0), V is V0 - 20.
+        ftot(G, V) :- w(G, V).
+        every(V) :- e(_, V).
+        as_sum(G, sum(V)) :- w(G, V).
+        big(G) :- cnt(G, N), N > 1.
+        """,
 }
 
 CONFIGS = {

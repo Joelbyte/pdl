@@ -122,6 +122,9 @@ pub struct Stratum {
     pub calls: Vec<(String, usize)>,
     /// per own predicate: a min / max head's (column, min?)
     pub agg: Vec<Option<(usize, bool)>>,
+    /// per own predicate: a sum head's (column, a float column?) - in a stratum without
+    /// recursion: its base facts and every derivation's value summed per group (sum_rows)
+    pub sums: Vec<Option<(usize, bool)>>,
     /// per own predicate: the columns that may hold floats (an integer there is stored as a
     /// float, as the engine's tensors store it: Engine._floatify)
     pub floats: Vec<Vec<usize>>,
@@ -370,11 +373,15 @@ impl Stratum {
         let agg = own.iter().map(|p| ir.get("agg").and_then(|a| a.get(p)).and_then(|x| {
             Some((x[0].as_u64()? as usize, x[1].as_str()? == "min"))
         })).collect();
+        let sums = own.iter().map(|p| ir.get("sums").and_then(|a| a.get(p)).and_then(|x| {
+            Some((x[0].as_u64()? as usize, x[1].as_bool()?))
+        })).collect();
         let floats = own.iter().map(|p| ir.get("floats").and_then(|f| f.get(p)).and_then(|c| c.as_array())
             .map(|c| c.iter().filter_map(|x| x.as_u64().map(|v| v as usize)).collect()).unwrap_or_default()).collect();
         let st = Stratum {
             floats,
             agg,
+            sums,
             calls,
             own,
             own_arity,
@@ -463,7 +470,7 @@ impl Stratum {
                     kept: &[Option<&[Id]>], keep: bool, budget: usize, lim: &Limits, give: bool) -> Result<Out, Stop> {
         let rc = RunCx::new(host);
         let mut rels = self.own_rels(own);
-        let base: Vec<usize> = rels.iter().map(|r| r.n).collect();
+        let mut base: Vec<usize> = rels.iter().map(|r| r.n).collect();
         let recursive = self.recursive();
         let mut work: VecDeque<(u32, u32, u64)> = VecDeque::new();
         if recursive {
@@ -476,7 +483,7 @@ impl Stratum {
         let mut out: Vec<Vec<Id>> = vec![Vec::new(); self.own.len()];
         let mut regs = [0u64; MAXREG];
         let mut rule_rows = Vec::with_capacity(if keep { self.rules.len() } else { 0 });
-        let new_count = |rels: &[Rel]| rels.iter().zip(&base).map(|(r, b)| r.n - b).sum::<usize>();
+        let new_count = |rels: &[Rel], base: &[usize]| rels.iter().zip(base).map(|(r, b)| r.n - b).sum::<usize>();
         // (the first passes all read the base facts only - as a semi-naive iteration's rules
         // do - their rows added together after: tuples' depths are the iterations they would
         // have been derived in, and the levels the iterations)
@@ -509,8 +516,23 @@ impl Stratum {
             }
         }
         self.floatify(ar, &mut out);
+        for (k, g) in self.sums.iter().enumerate() {   // (a sum head: its facts and derivations, one row a group)
+            if let Some((pos, float)) = *g {
+                let a = self.own_arity[k];
+                let mut all = rels[k].rows[..rels[k].n * a].to_vec();
+                all.extend_from_slice(&out[k]);
+                out[k] = sum_rows(ar, a, pos, float, &all)?;
+                let mut fresh = Rel::new(a);
+                for cols in &self.own_ix[k] {
+                    fresh.index(cols);
+                }
+                rels[k] = fresh;
+                base[k] = 0;
+            }
+        }
+        let base = base;
         flush(&mut rels, &mut out, &mut work, recursive, 1);
-        if new_count(&rels) > budget {
+        if new_count(&rels, &base) > budget {
             return Err(Stop::Budget);
         }
         let mut top = 1;
@@ -525,7 +547,7 @@ impl Stratum {
             if d > top {
                 top = d;
                 check(lim, d)?;
-                if new_count(&rels) > budget {
+                if new_count(&rels, &base) > budget {
                     return Err(Stop::Budget);
                 }
             }
@@ -628,6 +650,60 @@ fn check(lim: &Limits, d: u64) -> Result<(), Stop> {
         }
     }
     Ok(())
+}
+
+/// A sum head's rows: per group (the other columns) the sum of the values in column pos - as
+/// the engine's _sum_reduce: a float column sums integers and floats (in float32, summed here
+/// in f64 and rounded once), an integer column integers only; values that are no numbers are
+/// left out, and groups whose total is zero have no row. A total out of range (or not finite):
+/// Stop::Budget - the engine's own path then raises as it does; one below -off: Stop::Rebias.
+fn sum_rows(ar: &Arith, a: usize, pos: usize, float: bool, rows: &[Id]) -> Result<Vec<Id>, Stop> {
+    use crate::value::{f32_key, Num};
+    let mut ix: FxHashMap<Vec<Id>, usize> = FxHashMap::default();
+    let mut acc: Vec<(Vec<Id>, f64, i128)> = Vec::new();
+    if a == 0 {
+        return Ok(Vec::new());
+    }
+    for t in rows.chunks_exact(a) {
+        let (f, i) = match ar.num(t[pos]) {
+            Some(Num::I(i)) => (i as f64, i as i128),
+            Some(Num::F(f)) if float => (f as f64, 0),
+            _ => continue,
+        };
+        let key: Vec<Id> = (0..a).filter(|&c| c != pos).map(|c| t[c]).collect();
+        let j = *ix.entry(key.clone()).or_insert_with(|| {
+            acc.push((key, 0.0, 0));
+            acc.len() - 1
+        });
+        acc[j].1 += f;
+        acc[j].2 += i;
+    }
+    let mut out = Vec::with_capacity(acc.len() * a);
+    for (key, f, i) in acc {
+        let v = if float {
+            let x = f as f32;
+            if !x.is_finite() {
+                return Err(Stop::Budget);
+            }
+            if x == 0.0 {
+                continue;
+            }
+            (f32_key(x) << 2) | 3
+        } else {
+            if i == 0 {
+                continue;
+            }
+            match ar.iid(i) {
+                Some(v) => v,
+                None => return Err(match ar.rebias.get() { Some(r) => Stop::Rebias(r), None => Stop::Budget }),
+            }
+        };
+        let mut k = key.into_iter();
+        for c in 0..a {
+            out.push(if c == pos { v } else { k.next().unwrap() });
+        }
+    }
+    Ok(out)
 }
 
 fn flush(rels: &mut [Rel], out: &mut [Vec<Id>], work: &mut VecDeque<(u32, u32, u64)>, push: bool, depth: u64) {

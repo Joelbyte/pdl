@@ -65,12 +65,18 @@ def why_not(engine, scc, rules) -> str | None:
     preds = set(scc)
     if any(engine.agg[p][1] not in ("min", "max") for p in preds & engine.agg.keys()):
         return "aggregate"
-    if preds & (engine.sums.keys() | engine.clp.keys() | engine.wclp.keys()):
+    if preds & (engine.clp.keys() | engine.wclp.keys()):
         return "weights/constraints"
+    if preds & engine.sums.keys():   # (a sum head: in a stratum without recursion - summed whole, once)
+        if frozenset(scc) in getattr(engine, "_wskel", {}):
+            return "weights"
+        if any(isinstance(lit, (Atom, Neg)) and (lit.atom if isinstance(lit, Neg) else lit).pred in preds
+               for r in rules for lit in r.body):
+            return "recursive sum"
     for r in rules:
         if id(r) in engine.clp_rules or r.head.split is not None:
             return "constraints"
-        if not all(isinstance(t, (Var, Const)) or isinstance(t, Agg) and t.op in ("min", "max") for t in r.head.args):
+        if not all(isinstance(t, (Var, Const)) or isinstance(t, Agg) and t.op in ("min", "max", "sum") for t in r.head.args):
             return "head term"
         for lit in r.body:
             if isinstance(lit, (Atom, Neg)):
@@ -424,4 +430,5 @@ def stratum_ir(engine, scc, rules) -> dict:
         out.append({"head": r.head.pred, "full": plan.variant(r, None), "deltas": deltas})
     agg = {p: list(engine.agg[p]) for p in scc if p in engine.agg}   # (pred: [column, min | max])
     floats = {p: sorted(engine.float_cols[p]) for p in scc if engine.float_cols.get(p)}   # (integers there: as floats)
-    return {"preds": list(scc), "rules": out, "calls": plan.calls, "agg": agg, "floats": floats}
+    sums = {p: [engine.sums[p], engine.sums[p] in engine.float_cols.get(p, ())] for p in scc if p in engine.sums}
+    return {"preds": list(scc), "rules": out, "calls": plan.calls, "agg": agg, "floats": floats, "sums": sums}

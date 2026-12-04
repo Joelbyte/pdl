@@ -3624,8 +3624,14 @@ class Engine:
         that hold floats, the columns marked (may_hold_floats, may_be_wide) - a page's step
         changes facts, rarely their types."""
         memo = self.__dict__.setdefault("_fl_memo", {})   # (a chunk's flags: its float columns, once)
+        per = self.__dict__.setdefault("_fl_pred", {})    # (a predicate's: while its chunks are the same)
         base = {}
         for p, stats in self._base_stats.items():
+            got = per.get(p)
+            if got is not None and got[0] is stats and got[1] == len(stats):
+                if got[2]:
+                    base[p] = set(got[2])
+                continue
             cols = set()
             for st in stats:
                 fl = st[0]
@@ -3633,6 +3639,7 @@ class Engine:
                 if got is None or got[0] is not fl:
                     got = memo[id(fl)] = (fl, frozenset(i for i, f in enumerate(fl.tolist()) if f))
                 cols |= got[1]
+            per[p] = (stats, len(stats), frozenset(cols))
             if cols:
                 base[p] = cols
         if len(memo) > 4 * sum(len(s) for s in self._base_stats.values()) + 64:   # (chunks gone: forgotten)
@@ -4455,7 +4462,7 @@ class Engine:
             if set(scc) & self.agg.keys():   # (a minimax recursion is refused, as _eval_stratum_here does)
                 self._check_minmax_rules(scc, rules)
             if fs not in self._staged and self.paths.of(scc, self.arity)[0] in ("auto", "tuple") \
-                    and not set(scc) & (self.sums.keys() | self.clp.keys() | self.wclp.keys()):
+                    and not set(scc) & (self.clp.keys() | self.wclp.keys()):   # (sums: the planner says which)
                 st = core.compile_stratum(self, scc, rules)
                 if st is not None:
                     for q in st.inputs:
@@ -4752,17 +4759,27 @@ class Engine:
         least what earlier runs had to widen to."""
         max_id = max(self.symbols.max_string_id, self._rule_max_id)
         memo = self.__dict__.setdefault("_bits_memo", {})   # (a chunk's largest id: once per chunk)
+        per = self.__dict__.setdefault("_bits_pred", {})    # (a predicate's: while its chunks are the same)
+        flag = bool(self.has_floats or self.wide_cols)
         n = 0
         for p, stats in self._base_stats.items():
-            narrow = tuple(c for c in range(self.arity[p]) if c not in self.wide_cols.get(p, ()))
+            n += len(stats)
+            wide = self.wide_cols.get(p, ())
+            got = per.get(p)
+            if got is not None and got[0] is stats and got[1] == len(stats) and got[2] == flag and got[3] == wide:
+                max_id = max(max_id, got[4])
+                continue
+            narrow = tuple(c for c in range(self.arity[p]) if c not in wide)
+            top = -1
             for _, nf, allmax, _, _ in stats:
-                a = nf if self.has_floats or self.wide_cols else allmax
-                n += 1
-                got = memo.get(id(a))
-                if got is None or got[0] is not a or got[1] != narrow:
+                a = nf if flag else allmax
+                g = memo.get(id(a))
+                if g is None or g[0] is not a or g[1] != narrow:
                     m = a[list(narrow)]
-                    got = memo[id(a)] = (a, narrow, int(m.max()) if len(m) else -1)
-                max_id = max(max_id, got[2])
+                    g = memo[id(a)] = (a, narrow, int(m.max()) if len(m) else -1)
+                top = max(top, g[2])
+            per[p] = (stats, len(stats), flag, wide, top)
+            max_id = max(max_id, top)
         if len(memo) > 4 * n + 64:   # (chunks gone: forgotten)
             live = {id(st[1]) for s in self._base_stats.values() for st in s} | \
                    {id(st[2]) for s in self._base_stats.values() for st in s}

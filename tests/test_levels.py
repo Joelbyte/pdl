@@ -87,8 +87,11 @@ def test_each_world_is_unlike_the_one_before(made):
 
 
 def test_a_level_is_made_in_good_time(made):
-    """(The first level of a landscape in a process also pays the engine's warm-up: about a second.)"""
-    assert max(lv["secs"] for (s, _), lv in made.items() if s > 0) < 1.0
+    """(The first level of a landscape in a process also pays the engine's warm-up: about a second.)
+    Under a second here (the slowest some 0.25 s on an M-series Mac); a CI runner's two shared
+    cores take up to 7 times as long (1.6 s seen on GitHub's), so there the bound is 4 s."""
+    limit = 4.0 if os.environ.get("CI") else 1.0
+    assert max(lv["secs"] for (s, _), lv in made.items() if s > 0) < limit
 
 
 def _with(e, seed, depth, *pd):

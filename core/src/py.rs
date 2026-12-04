@@ -12,7 +12,7 @@ use pyo3::prelude::*;
 use rustc_hash::FxHashMap;
 
 use crate::eval::{Host, Limits, Out, Stop, Stratum};
-use crate::rel::Rel;
+use crate::rel::{hash_vals, Rel};
 use crate::value::{Arith, Id};
 
 fn ids<'a>(a: &'a PyReadonlyArray2<'_, i64>) -> PyResult<&'a [Id]> {
@@ -60,6 +60,26 @@ impl CoreRel {
     /// The same rows as another (as sets)?
     fn same_set(&self, other: &CoreRel) -> bool {
         self.rel.same_set(&other.rel)
+    }
+
+    /// What changed since an earlier version of it: (its rows that old lacks, old's rows it
+    /// lacks), each n x arity - a page's scene sent as a difference, a hash lookup a row.
+    fn diff<'py>(&self, py: Python<'py>, old: &CoreRel) -> PyResult<(Bound<'py, PyArray2<i64>>, Bound<'py, PyArray2<i64>>)> {
+        let a = self.rel.arity;
+        let side = |x: &Rel, y: &Rel| -> Vec<Id> {
+            let mut out = Vec::new();
+            for i in 0..x.n {
+                let t = x.row(i);
+                if !y.contains(t) {
+                    out.extend_from_slice(t);
+                }
+            }
+            out
+        };
+        let (new, gone) = if old.rel.arity == a { (side(&self.rel, &old.rel), side(&old.rel, &self.rel)) } else {
+            (self.rel.rows[..self.rel.n * a].to_vec(), Vec::new())
+        };
+        Ok((array(py, new, a)?, array(py, gone, a)?))
     }
 }
 
@@ -299,8 +319,56 @@ impl CoreStratum {
     }
 }
 
+/// A page's state after a run (pdl/web/server.py's _next_state): cur's rows less gone's, plus
+/// add's that it does not hold - None if that is cur as it is; else (the rows: cur's kept, in
+/// their order, then the new ones; a fingerprint of the set - its size and two sums of row
+/// hashes, the same for the same rows in any order: the facts' version).
+#[pyfunction]
+#[pyo3(signature = (arity, cur, add=None, gone=None))]
+#[allow(clippy::type_complexity)]
+fn next_state<'py>(py: Python<'py>, arity: usize, cur: PyReadonlyArray2<'py, i64>, add: Option<PyRef<'py, CoreRel>>,
+                   gone: Option<PyRef<'py, CoreRel>>) -> PyResult<Option<(Bound<'py, PyArray2<i64>>, (usize, i64, i64))>> {
+    let c = ids(&cur)?;
+    let n = if arity == 0 { 0 } else { c.len() / arity };
+    let mut out: Vec<Id> = Vec::with_capacity(c.len());
+    let mut kept = Rel::new(arity);
+    let mut dropped = false;
+    for i in 0..n {
+        let t = &c[i * arity..(i + 1) * arity];
+        if gone.as_ref().is_some_and(|g| g.rel.arity == arity && g.rel.contains(t)) {
+            dropped = true;
+            continue;
+        }
+        if kept.insert(t) {
+            out.extend_from_slice(t);
+        }
+    }
+    let mut grew = false;
+    if let Some(a) = add.as_ref().filter(|a| a.rel.arity == arity) {
+        for i in 0..a.rel.n {
+            let t = a.rel.row(i);
+            if kept.insert(t) {
+                out.extend_from_slice(t);
+                grew = true;
+            }
+        }
+    }
+    if !dropped && !grew {
+        return Ok(None);
+    }
+    let rows = out.len() / arity.max(1);
+    let (mut s1, mut s2) = (0u64, 0u64);
+    for i in 0..rows {
+        let h = hash_vals(out[i * arity..(i + 1) * arity].iter().copied());
+        s1 = s1.wrapping_add(h);
+        s2 = s2.wrapping_add((h ^ (h >> 29)).wrapping_mul(0xBF58476D1CE4E5B9));
+    }
+    Ok(Some((array(py, out, arity)?, (rows, s1 as i64, s2 as i64))))
+}
+
 #[pymodule]
 fn pdl_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(next_state, m)?)?;
     m.add_class::<CoreRel>()?;
     m.add_class::<CoreStratum>()?;
     m.add_class::<CoreTerms>()?;

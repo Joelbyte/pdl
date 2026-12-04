@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
+import collections
 import json
 import os
 import re
@@ -102,6 +103,30 @@ def dec(v):
     return v
 
 
+def rows_json(e, rows) -> list:
+    """Rows of ids (an n x k int64 array or tensor) as the page's rows of values (enc's), column
+    by column: integers and floats decoded by arithmetic, other ids (symbols, terms) by the
+    symbol table once each - not a Python decode a value (a scene's changed rows, each tick)."""
+    import numpy as np
+    from ..engine import f32_of_keys
+    r = rows.cpu().numpy() if hasattr(rows, "cpu") else np.asarray(rows)
+    if r.ndim != 2 or not len(r):
+        return []
+    off, cols = e.symbols.off, []
+    for c in range(r.shape[1]):
+        x = r[:, c]
+        even, fl = (x & 1) == 0, ((x & 3) == 3) & (x >= 0)
+        if even.all():
+            cols.append(((x >> 1) - off).tolist())
+        elif fl.all():
+            cols.append([{"f": v} for v in f32_of_keys(x >> 2).astype(np.float64).tolist()])
+        else:
+            u, inv = np.unique(x, return_inverse=True)
+            vals = [enc(e.symbols.decode(int(v))) for v in u.tolist()]
+            cols.append([vals[i] for i in inv.tolist()])
+    return [list(t) for t in zip(*cols)]
+
+
 def col_json(e, pred, rows=None) -> dict:
     """A relation's answers (or these rows of ids of it) as columns for a page: integers as
     base64 int8, int16 or int32 (the smallest that holds them; float64 when none does), floats
@@ -148,8 +173,24 @@ def _next_state(e, p, q):
     board, a cache) costs a pass over its rows, no rule evaluation, no row decoded. None: it
     stays as it is. (q: p__next, the rules' own name for it, not evaluated.)"""
     import torch
+    an, dn = q.replace("__next", "__add", 1), q.replace("__next", "__del", 1)
+    size = lambda name: len(e.rels[name]) if name in e.rels else 0
+    if not size(an) and not (size(dn) and size(p)):   # (nothing added, nothing taken: no rows made - a
+        return None                                    #  Rust result's are copied out only when read)
+    from .. import core as pcore
+    if pcore.available() and e.device.type == "cpu" and hasattr(pcore._rs, "next_state"):   # (in Rust:
+        import numpy as np                       # p__add and p__del read as the handles they are)
+        k = e.arity.get(p, e.arity.get(q, 1))
+        handle = lambda name: (None if name not in e.rels or not len(e.rels[name]) else e.rels[name].core
+                               if e.rels[name].core is not None else pcore._rs.CoreRel(k, pcore._np(e.rels[name].rows, k)))
+        cur = e.rels[p].rows if p in e.rels and len(e.rels[p]) else None
+        got = pcore._rs.next_state(k, np.ascontiguousarray(cur.numpy()) if cur is not None else np.zeros((0, k), np.int64),
+                                   handle(an), handle(dn))
+        if got is None:
+            return None
+        return torch.from_numpy(got[0]), ("rows",) + tuple(got[1])
     rel = lambda name: e.rels[name].rows if name in e.rels else None
-    cur, add, gone = rel(p), rel(q.replace("__next", "__add", 1)), rel(q.replace("__next", "__del", 1))
+    cur, add, gone = rel(p), rel(an), rel(dn)
     k = e.arity.get(p, e.arity.get(q, 1))
     empty = lambda: torch.empty((0, k), dtype=torch.int64, device=e.device)
     cur = empty() if cur is None else cur
@@ -723,9 +764,11 @@ def _same(a, b) -> bool:
         y = torch.where((y >= 0) & ((y & 1) == 0), y + 2 * (off - off0), y)
     if torch.equal(x, y):
         return True
-    if x.dim() != 2 or not x.shape[0]:   # (rows are a set: the same rows in another order are the same)
-        return False
-    return bool(torch.equal(torch.unique(x, dim=0), torch.unique(y, dim=0)))
+    if x.dim() != 2 or not x.shape[0]:   # (rows are a set: the same rows in another order are the same -
+        return False                     #  by a fingerprint of row hashes, no sort: see _same_set)
+    hx, hy = _row_hash(x.cpu()), _row_hash(y.cpu())
+    mix = lambda h: ((h ^ (h >> 29)) * -4658895280553007687).sum()
+    return bool(hx.sum() == hy.sum()) and bool(mix(hx) == mix(hy))
 
 
 def _run_sub(sub) -> bool:
@@ -1438,25 +1481,36 @@ class Workspace:
         rows replace q's facts; none leave them as they are. Then it runs. True: it changed."""
         def give(e, steps=False):   # (steps: before its steps - its once inputs too)
             se, dirty = sub["engine"], False
+            came = sub.setdefault("given_from", {})   # (the relation each was given from: the same one, unchanged)
+
+            def same_rel(mine, theirs):
+                last = came.get(theirs)
+                return last is not None and last[0] is e.rels.get(mine) and last[1] == e.symbols.off \
+                    and theirs in sub["given"]
             if _running_apart(sub):   # (running apart: given nothing meanwhile - a change cancels the run)
                 for mine, theirs in sub["write"]:
-                    rows = e.rels[mine].rows if mine in e.rels else None
-                    if rows is None or not len(rows) or theirs in sub["once"]:
+                    if mine not in e.rels or not len(e.rels[mine]) or theirs in sub["once"] or same_rel(mine, theirs):
                         continue
+                    rows = e.rels[mine].rows
                     if theirs not in sub["given"] or not _same((rows, e.symbols.off), sub["given"][theirs]):
                         sub["cancel"] = True
                         se.stop = True
                         break
                 return False
             for mine, theirs in sub["write"]:
-                rows = e.rels[mine].rows if mine in e.rels else None
-                if rows is None or not len(rows):
+                if mine not in e.rels or not len(e.rels[mine]):
                     continue
                 if theirs in sub["once"]:
                     if steps:
                         se.set_from(theirs, e, mine)
                     continue
+                if same_rel(mine, theirs):   # (not changed since given: no rows made, none compared)
+                    if theirs in sub.get("regive", ()):
+                        se.set_from(theirs, e, mine)
+                    continue
+                rows = e.rels[mine].rows
                 now = (rows, e.symbols.off)
+                came[theirs] = (e.rels[mine], e.symbols.off)
                 if theirs not in sub["given"] or not _same(now, sub["given"][theirs]):
                     se.set_from(theirs, e, mine)
                     sub["given"][theirs] = now
@@ -1620,9 +1674,16 @@ class Workspace:
                     sub["got"][mine] = "cut"
                     changed = True
             return changed
+        came = sub.setdefault("got_from", {})   # (the relation each came from: the same one, unchanged)
         for mine, theirs in sub["read"]:
-            rows = se.rels[theirs].rows if theirs in se.rels else None
+            rel = se.rels.get(theirs)
+            last = came.get(mine)
+            if last is not None and last[0] is rel and last[1] == se.symbols.off and mine in sub["got"] \
+                    and sub["got"][mine] != "cut":
+                continue   # (not run since, or its stratum's result kept: no rows made, none compared)
+            rows = rel.rows if rel is not None else None
             now = (rows, se.symbols.off)
+            came[mine] = (rel, se.symbols.off)
             if mine in sub["got"] and sub["got"][mine] != "cut" and _same(now, sub["got"][mine]):
                 continue
             e.set_from(mine, se, theirs)
@@ -1637,15 +1698,37 @@ class Workspace:
         cols = set(columns) if isinstance(columns, (list, tuple)) else set()
         sent = s.setdefault("view", {}).setdefault("sent", {})
         out = {}
-        bases = [p.partition("/")[0] for p in want]
+        bases = collections.Counter(p.partition("/")[0] for p in want)
         for p in want:
             base, _, n = p.partition("/")
-            key = p if bases.count(base) > 1 else base   # (node/3 and node/4 both asked: each by its arity)
+            key = p if bases[base] > 1 else base   # (node/3 and node/4 both asked: each by its arity)
             q = names[p] if p in names else p if p in e.arity else base if not n or e.arity.get(base) == int(n) else None
             as_cols = base in cols or p in cols
+            core = e.rels[q].core if delta and q in e.rels else None
+            if core is not None:   # (a Rust result: the handle sent last is the answer then - the same
+                prev = sent.get(key)  # handle, nothing changed; else the difference, found there)
+                off = e.symbols.off
+                if prev is not None and isinstance(prev[0], str) and prev[2] == off:
+                    if prev[1] is core:
+                        continue
+                    new, gone = core.diff(prev[1])
+                    sent[key] = ("core", core, off)
+                    if not len(new) and not len(gone):
+                        continue
+                    if 2 * (len(new) + len(gone)) < len(core):
+                        import torch
+                        part = (lambda r: col_json(e, q, torch.from_numpy(r))) if as_cols else (lambda r: rows_json(e, r))
+                        out[key] = {"diff": 1, "add": part(new), "del": part(gone)}
+                        continue
+                sent[key] = ("core", core, off)
+                out[key] = col_json(e, q) if as_cols else rows_json(e, e.rels[q].rows)
+                continue
             if delta:   # (only what changed: the answer, or - few rows of many changed - those rows)
                 rows = e.rels[q].rows.cpu() if q in e.rels else None
                 prev = sent.get(key)
+                if prev is not None and isinstance(prev[0], str):   # (sent from Rust last time: not comparable here)
+                    sent.pop(key)
+                    prev = None
                 now = (rows, e.symbols.off)
                 if key in sent and _same(now, prev[:2]):
                     continue
@@ -1659,14 +1742,13 @@ class Workspace:
                     gone, new = ~_members(_row_hash(prev[0]), hs), ~_members(h, prev[2])
                     n_gone, n_new = int(gone.sum()), int(new.sum())
                     if 2 * (n_gone + n_new) < len(rows):
-                        part = (lambda r: col_json(e, q, r)) if as_cols else \
-                            (lambda r: [[enc(e.symbols.decode(int(v))) for v in row] for row in r.tolist()])
+                        part = (lambda r: col_json(e, q, r)) if as_cols else (lambda r: rows_json(e, r))
                         out[key] = {"diff": 1, "add": part(rows[new]), "del": part(prev[0][gone])}
                         continue
             if as_cols:
                 out[key] = col_json(e, q) if q in e.arity else {"n": 0, "columns": []}
             else:
-                out[key] = [[enc(v) for v in row] for row in e.tuples(q)] if q in e.arity else []
+                out[key] = rows_json(e, e.rels[q].rows) if q in e.rels else []
         return out
 
     def watch(self, period=0.4):
