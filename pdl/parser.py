@@ -808,6 +808,15 @@ def _rvars_ordered(t) -> list:
     return out
 
 
+def _rename_vars(t, names: dict):
+    """A read term with its variables renamed by names."""
+    if isinstance(t, RVar):
+        return RVar(names.get(t.name, t.name))
+    if isinstance(t, RComp) and t.args:
+        return RComp(t.name, tuple(_rename_vars(a, names) for a in t.args), t.split, op=t.op)
+    return t
+
+
 def _rvars(t) -> set:
     """The named variables of a read term."""
     out, stack = set(), [t]
@@ -1472,6 +1481,7 @@ class _Parser:
         """The literals of one alternative. A negated goal that is not a single atom or
         comparison becomes the negation of an auxiliary predicate (after the others, which may
         bind its variables)."""
+        goals = self._collects_apart(goals, head_t)
         out, later, colls = [], [], []
         for g in goals:
             neg = self._negated(g)
@@ -1542,6 +1552,35 @@ class _Parser:
                 context += more
             self.extra.append(self.finish_rule(self.atom(head_r, head=True), context + body, self.line))
         return Collect(pred, kind, len(keys), tuple(Var(k) for k in keys + free) + (self.term(result, eq=True),))
+
+    def _collects_apart(self, goals: list, head_t) -> list:
+        """goals with the variables that occur only inside one findall/aggregate_all/bagof/setof
+        renamed apart: they are local to it (Prolog leaves them unbound), so two aggregates
+        may use the same name. Shared: the head's, the other goals', each collection's result
+        and bagof/setof's free variables (these the call binds)."""
+        idx = [i for i, g in enumerate(goals) if isinstance(g, RComp) and (g.name, len(g.args)) in _COLLECT]
+        if len(idx) < 2:
+            return goals
+        shared = _rvars(head_t)
+        for i, g in enumerate(goals):
+            if i not in idx:
+                shared |= _rvars(g)
+                continue
+            tmpl, goal, result = g.args
+            shared |= _rvars(result)
+            if g.name in ("bagof", "setof"):
+                exist = set()
+                while isinstance(goal, RComp) and goal.name == "^" and len(goal.args) == 2:
+                    exist |= _rvars(goal.args[0])
+                    goal = goal.args[1]
+                shared |= _rvars(goal) - _rvars(tmpl) - exist
+        out = list(goals)
+        for i in idx:
+            self.anon += 1
+            names = {v: f"_{v}__c{self.anon}" for v in _rvars(goals[i]) - shared}
+            if names:
+                out[i] = _rename_vars(goals[i], names)
+        return out
 
     def _name_anon(self, t):
         """t with each anonymous variable _ named apart (a solution per binding of it)."""

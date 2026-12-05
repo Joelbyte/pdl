@@ -47,7 +47,8 @@ PROGRAMS = {
                "byw(W, L) :- bagof(X, w(X, W), L).\nallw(L) :- setof(W, X^w(X, W), L).\n"
                "pairs(L) :- setof(X-Y, e(X, Y), L).\nbag(L) :- aggregate_all(bag(W), w(_, W), L).\n"
                "set(L) :- aggregate_all(set(W), w(_, W), L).\nleaf(X) :- node(X), findall(Y, e(X, Y), []).\n"
-               "alt(L) :- findall(X, (e(X, c) ; w(X, 5)), L).\n",
+               "alt(L) :- findall(X, (e(X, c) ; w(X, 5)), L).\n"
+               "span(Lo, Hi) :- aggregate_all(min(W), w(_, W), Lo), aggregate_all(max(W), w(_, W), Hi).\n",
 }
 
 
@@ -85,6 +86,20 @@ def test_values():
     assert values(PROGRAMS["collect"], "none") == ["0"] and values(PROGRAMS["collect"], "nonel") == ["[]"]
     assert values(PROGRAMS["collect"], "nomax") == []
     assert values(PROGRAMS["collect"], "low") == ["-2"]
+    assert values(PROGRAMS["collect"], "span") == ["(-1, 5)"]
+
+
+def test_collect_variables_are_local():
+    """A variable that occurs only inside one aggregate is local to it, so two aggregates in a
+    rule may use the same name (as in SWI-Prolog); a result variable is still shared."""
+    src = """c(r, l, 1, 5). c(r, l, 3, 2).
+    box(R, L, X0, X1) :- c(R, L, _, _), aggregate_all(min(X), c(R, L, X, _), X0),
+                         aggregate_all(max(X), c(R, L, X, _), X1).
+    both(A, B) :- findall(X, c(_, _, X, _), A), findall(X, c(_, _, _, X), B).
+    k(N, M) :- aggregate_all(count, c(_, _, _, _), N), aggregate_all(count, c(_, _, N, _), M)."""
+    assert values(src, "box") == ["('r', 'l', 1, 3)"]
+    assert values(src, "both") == ["([1, 3], [2, 5])"]   # (bags sorted)
+    assert values(src, "k") == ["(2, 0)"]
 
 
 def test_text_from_parts():
