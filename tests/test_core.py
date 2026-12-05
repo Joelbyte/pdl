@@ -296,7 +296,8 @@ def _step_game(extra=""):
 
 
 def _state(e):
-    return {p: e.tuples(p) for p in ("mon", "hero", "score", "tick", "mon_next", "caught", "pos")}
+    return {p: e.tuples(p) for p in ("mon", "hero", "score", "tick", "mon_next", "caught", "pos", "xmove", "ymove",
+                                     "xm", "ym")}   # (xm, ym: read by no stratum - deferred to a batch's end)
 
 
 @pytest.mark.parametrize("extra", ["", "far(I) :- mon(I, X, _), X @> 9.\n", "neg(V) :- tick(T), V is 3 - T.\n"])

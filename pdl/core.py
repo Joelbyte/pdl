@@ -309,12 +309,14 @@ class Stratum:
                 if hasattr(a, "pred"):
                     arity[a.pred] = len(a.args)
         arity.update({p: n for p, n in engine.arity.items() if p in arity})
-        for r in ir["rules"]:   # (collect tables: keys, free variables and the result)
-            for ops in [r["full"]] + [d["ops"] for d in r["deltas"]]:
-                for o in ops:
+        for r in ir["rules"]:   # (collect tables: keys, free variables and the result; and what the plan
+            for ops in [r["full"]] + [d["ops"] for d in r["deltas"]]:   # reads besides its atoms - a negated
+                for o in ops:                                            # projection's source)
                     if o["op"] == "collect":
                         _, _, k, f = _collect_table(o["pred"])
                         arity[o["pred"]] = k + f + 1
+                    elif "pred" in o and o["pred"] not in arity and o["pred"] in engine.arity:
+                        arity[o["pred"]] = engine.arity[o["pred"]]
         self.arity = arity
         self.st = _rs.CoreStratum(json.dumps(ir), arity)
         self.inputs = list(self.st.inputs)

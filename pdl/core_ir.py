@@ -57,6 +57,48 @@ class Unsupported(Exception):
     pass
 
 
+def projections(engine) -> dict:
+    """Predicates that are a projection of another: p(X1..Xk) :- q(..), its only rule, the body one
+    atom of variables (each once) and constants, every head variable in it, p no facts of its own -
+    p -> (q, the q column of each head argument, [(q column, constant)]). A negated p(..) is then
+    a lookup in q (Plan.variant): the projection's stratum is not read, nor waited for."""
+    m = engine.__dict__.get("_proj_memo")
+    sig = engine._rules_sig()
+    if m is not None and m[0] == sig:
+        return m[1]
+    by_head: dict = {}
+    for r in engine.rules:
+        by_head.setdefault(r.head.pred, []).append(r)
+    out = {}
+    for p, rs in by_head.items():
+        if len(rs) != 1 or engine.base.get(p) or p in engine.agg or p in engine.sums or p in engine.clp \
+                or p in engine.wclp:
+            continue
+        r = rs[0]
+        if len(r.body) != 1 or not isinstance(r.body[0], Atom) or r.body[0].pred == p:
+            continue
+        b = r.body[0]
+        if b.split is not None or r.head.split is not None:
+            continue
+        place, consts, ok = {}, [], True
+        for c, t in enumerate(b.args):
+            if isinstance(t, Const):
+                consts.append((c, t.value))
+            elif isinstance(t, Var):
+                if t.name in place:
+                    ok = False
+                if not t.name.startswith("_#"):
+                    place[t.name] = c
+            else:
+                ok = False
+        hv = [t.name if isinstance(t, Var) else None for t in r.head.args]
+        if not ok or None in hv or len(set(hv)) != len(hv) or not set(hv) <= place.keys():
+            continue
+        out[p] = (b.pred, [place[v] for v in hv], consts)
+    engine._proj_memo = (sig, out)
+    return out
+
+
 def _term_ok(t) -> bool:
     if isinstance(t, (Var, Const)):
         return True
@@ -141,6 +183,7 @@ class _Plan:
         self.e = engine
         self.calls = []   # per call site: {"name", "arity"}
         self.single = single_rows(engine)
+        self.proj = projections(engine)
 
     def _native_consts(self, name, k):
         """compare/3: the ids of <, = and >; msort/2, sort/2: the list cell's code and []'s id;
@@ -204,6 +247,22 @@ class _Plan:
             rest.remove(lit)
             if isinstance(lit, Neg):
                 a = lit.atom
+                pj = self.proj.get(a.pred)
+                if pj is not None and len(a.args) == len(pj[1]):
+                    # (a projection, p(X..) :- q(.., X, ..): no p(..) is no q(..) with those columns - q
+                    # looked up, p's own stratum not read)
+                    q, pos, consts = pj
+                    cols, key = [], []
+                    for i, t in enumerate(a.args):
+                        if not (isinstance(t, Var) and t.name.startswith("_#")):
+                            cols.append(pos[i])
+                            key.append(expr(t))
+                    for c, v in consts:
+                        cols.append(c)
+                        key.append(self.const(v))
+                    order = sorted(range(len(cols)), key=lambda j: cols[j])
+                    ops.append({"op": "neg", "pred": q, "cols": [cols[j] for j in order], "key": [key[j] for j in order]})
+                    continue
                 cols = [p for p, t in enumerate(a.args) if not (isinstance(t, Var) and t.name.startswith("_#"))]
                 ops.append({"op": "neg", "pred": a.pred, "cols": cols, "key": [expr(a.args[p]) for p in cols]})
             elif isinstance(lit, Atom):

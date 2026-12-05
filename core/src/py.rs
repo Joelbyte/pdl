@@ -670,24 +670,40 @@ impl CoreStratum {
         Limits { limit, deadline: timeout.map(|s| Instant::now() + Duration::from_secs_f64(s.max(0.0))) }
     }
 
-    /// prepare, for handles as the Rust loop keeps them (no Bound made for each).
     fn prepare_py(&self, py: Python<'_>, inputs: &[Py<CoreRel>]) -> PyResult<Vec<Vec<usize>>> {
+        let bound: Vec<Bound<'_, CoreRel>> = inputs.iter().map(|r| r.bind(py).clone()).collect();
+        self.prepare(&bound)
+    }
+
+    /// prepare, for handles as the Rust loop keeps them, into out (its vectors reused).
+    fn prepare_into(&self, py: Python<'_>, inputs: &[Py<CoreRel>], out: &mut Vec<Vec<usize>>) -> PyResult<()> {
         if inputs.len() != self.st.inputs.len() {
             return Err(PyValueError::new_err("one CoreRel per input, in the order of .inputs"));
         }
-        let mut out: Vec<Vec<usize>> = vec![Vec::new(); inputs.len()];
+        out.resize_with(inputs.len(), Vec::new);
+        out.truncate(inputs.len());
+        for o in out.iter_mut() {
+            o.clear();
+        }
+        if inputs.len() > 128 {
+            let got = self.prepare_py(py, inputs)?;
+            *out = got;
+            return Ok(());
+        }
+        let mut done: u128 = 0;   // (slots filled)
         for k in 0..inputs.len() {
-            if !out[k].is_empty() || self.st.in_ix[k].is_empty() {
+            if done >> k & 1 == 1 || self.st.in_ix[k].is_empty() {
                 continue;
             }
-            let mut r = inputs[k].borrow_mut(py);
+            let mut r = inputs[k].borrow_mut(py);   // (a relation in several slots: borrowed once)
             for j in k..inputs.len() {
                 if j == k || inputs[j].as_ptr() == inputs[k].as_ptr() {
-                    out[j] = self.st.in_ix[j].iter().map(|c| r.rel.index(c)).collect();
+                    out[j].extend(self.st.in_ix[j].iter().map(|c| r.rel.index(c)));
+                    done |= 1 << j;
                 }
             }
         }
-        Ok(out)
+        Ok(())
     }
 
     fn prepare(&self, inputs: &[Bound<'_, CoreRel>]) -> PyResult<Vec<Vec<usize>>> {
@@ -1045,6 +1061,15 @@ pub struct CoreProgram {
     pypool: Vec<Option<Py<CoreRel>>>,
     /// in steps: the engine is not told between strata - a collect table not folded here ends the step
     in_steps: bool,
+    /// the last steps left a deferred stratum the engine must evaluate (Engine._rust_steps: a full run)
+    stale: bool,
+    /// an evaluation's vectors, kept for the next (a game's steps: none made); per stratum, its
+    /// run's output buffers
+    scratch_rels: Vec<Py<CoreRel>>,
+    scratch_base: Vec<Vec<Id>>,
+    scratch_pool: Vec<Option<Rel>>,
+    scratch_ix: Vec<Vec<usize>>,
+    outbufs: Vec<Vec<Vec<Id>>>,
     /// in steps: the store's entries as they were before this step changed them (undone if the
     /// step is the engine's; else their relations reused - the pool)
     undo: Option<Vec<(usize, Option<Py<CoreRel>>)>>,
@@ -1085,8 +1110,12 @@ impl CoreProgram {
             out.push(Entry { own: own.into(), rust });
         }
         let n = names.len();
+        let nstrata = out.len();
         Ok(CoreProgram { names, ids, strata: out, readers, store: (0..n).map(|_| None).collect(), base: vec![false; n], rows_max,
                          pool: (0..n).map(|_| None).collect(), pypool: (0..n).map(|_| None).collect(), in_steps: false,
+                         stale: false,
+                         scratch_rels: Vec::new(), scratch_base: Vec::new(), scratch_pool: Vec::new(), scratch_ix: Vec::new(),
+                         outbufs: (0..nstrata).map(|_| Vec::new()).collect(),
                          undo: None, seen: Vec::new(), stamp: 0,
                          heap: std::collections::BinaryHeap::new() })
     }
@@ -1109,6 +1138,12 @@ impl CoreProgram {
             }
         }
         false
+    }
+
+    /// Did the last steps leave a deferred stratum to the engine (it runs in full then)?
+    #[getter]
+    fn stale(&self) -> bool {
+        self.stale
     }
 
     /// Forget every relation kept (the engine's relations are not what they were).
@@ -1250,6 +1285,14 @@ impl CoreProgram {
         }
         let mut heap = std::mem::take(&mut self.heap);
         let mut step_ev: Vec<(usize, u64, f64, Vec<(i64, usize)>)> = Vec::new();
+        // (a stratum no other reads, none of whose predicates is a next state carried: its value at
+        // the end alone matters - evaluated once, after the last step, not every step)
+        let defer: Vec<bool> = (0..self.strata.len()).map(|k| {
+            self.strata[k].rust.is_some() && self.strata[k].own.iter().all(|&q| {
+                self.readers[q].iter().all(|&j| j == k) && !moves.iter().any(|&(_, src)| src == q)
+            })
+        }).collect();
+        let mut pending = vec![false; self.strata.len()];
         'steps: for _ in 0..n {
             undo_buf.clear();
             self.undo = Some(std::mem::take(&mut undo_buf));
@@ -1289,6 +1332,10 @@ impl CoreProgram {
                 if self.strata[k].rust.is_none() {
                     ok = false;   // (a stratum of the engine's)
                     break;
+                }
+                if defer[k] && n > 1 {
+                    pending[k] = true;   // (after the last step)
+                    continue;
                 }
                 let (mut evs, mut more) = (Vec::new(), Vec::new());
                 let res = self.eval(py, k, off, lim, budget, rel_of, base_of, terms, none, &mut evs, &mut more, false);
@@ -1347,6 +1394,26 @@ impl CoreProgram {
         }
         self.undo = None;
         self.heap = heap;
+        // (the deferred strata, on the state the steps ended with; one the engine must do: the
+        // engine is told - stale - and runs in full)
+        let mut stale = false;
+        if done_steps > 0 {
+            for k in 0..self.strata.len() {
+                if !pending[k] {
+                    continue;
+                }
+                let (mut evs, mut more) = (Vec::new(), Vec::new());
+                match self.eval(py, k, off, lim, budget, rel_of, base_of, terms, none, &mut evs, &mut more, false) {
+                    Ok(Some(((_, preds, levels, secs), _))) => {
+                        last[k] = Some((levels, secs, preds.iter().map(|(_, _, top, gained)| (*top, *gained)).collect()));
+                    }
+                    Ok(None) => stale = true,
+                    Err(e) if e.is_instance_of::<pyo3::exceptions::PyArithmeticError>(py) => stale = true,
+                    Err(e) => return Err(e),
+                }
+            }
+        }
+        self.stale = stale;
         let mut events = Vec::new();
         for (k, l) in last.into_iter().enumerate() {
             let Some((levels, secs, tops)) = l else { continue };
@@ -1466,7 +1533,8 @@ impl CoreProgram {
             let m = self.strata[k].rust.as_ref().unwrap();
             (m.inputs.clone(), self.strata[k].own.clone(), m.rows_max.unwrap_or(self.rows_max))
         };
-        let mut rels: Vec<Py<CoreRel>> = Vec::with_capacity(inputs.len());
+        let mut rels: Vec<Py<CoreRel>> = std::mem::take(&mut self.scratch_rels);
+        rels.clear();
         let mut rows = 0usize;
         for &q in inputs.iter() {
             let Some(r) = self.rel_told(py, q, rel_of, apply, events, more, terms, off)? else {
@@ -1489,7 +1557,8 @@ impl CoreProgram {
         if last > rows_max / 2 {
             return Ok(None);
         }
-        let mut base: Vec<Vec<Id>> = Vec::with_capacity(own.len());
+        let mut base: Vec<Vec<Id>> = std::mem::take(&mut self.scratch_base);
+        base.clear();
         for &q in own.iter() {
             if self.base[q] {
                 let a: Option<PyReadonlyArray2<'py, i64>> = base_of.call1((self.names[q].as_str(),))?.extract()?;
@@ -1503,22 +1572,35 @@ impl CoreProgram {
         }
         let m = self.strata[k].rust.as_ref().unwrap();
         let st = m.st.borrow(py);
-        let in_ix = st.prepare_py(py, &rels)?;
+        let mut in_ix = std::mem::take(&mut self.scratch_ix);
+        st.prepare_into(py, &rels, &mut in_ix)?;
         let refs: Vec<PyRef<'_, CoreRel>> = rels.iter().map(|r| r.borrow(py)).collect();
         let inp: Vec<&Rel> = refs.iter().map(|r| &r.rel).collect();
         let own_rows: Vec<&[Id]> = base.iter().map(|v| v.as_slice()).collect();
         let ar = Arith::new(off);
         let host = m.host.bind(py).clone();
-        let mut pool: Vec<Option<Rel>> = own.iter().map(|&q| self.pool[q].take()).collect();
+        let mut pool: Vec<Option<Rel>> = std::mem::take(&mut self.scratch_pool);
+        pool.clear();
+        pool.extend(own.iter().map(|&q| self.pool[q].take()));
         let mut t = terms.borrow_mut();
         let mut h = PyHost { py, obj: &host, terms: &mut t, err: None, calls: &st.st.calls };
-        let res = st.st.run_full_reusing(&ar, &mut h, &inp, &in_ix, &own_rows, &[], false, budget, lim, true, &mut pool);
+        let res = st.st.run_full_reusing(&ar, &mut h, &inp, &in_ix, &own_rows, &[], false, budget, lim, true, &mut pool,
+                                         &mut self.outbufs[k]);
         if let Some(e) = h.err.take() {
             return Err(e);
         }
         drop(h);
         drop(t);   // (the terms free again: the engine is asked for relations below - and writes Rust's terms first)
+        drop(inp);
+        drop(own_rows);
         drop(refs);
+        rels.clear();
+        self.scratch_rels = rels;
+        base.clear();
+        self.scratch_base = base;
+        pool.clear();
+        self.scratch_pool = pool;
+        self.scratch_ix = in_ix;
         let out = match res {
             Ok(o) => o,
             Err(Stop::Budget) => return Ok(None),

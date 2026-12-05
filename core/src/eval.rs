@@ -541,7 +541,7 @@ impl Stratum {
 
     pub fn run_full(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
                     kept: &[Option<&[Id]>], keep: bool, budget: usize, lim: &Limits, give: bool) -> Result<Out, Stop> {
-        self.run_full_reusing(ar, host, inputs, in_ix, own, kept, keep, budget, lim, give, &mut [])
+        self.run_full_reusing(ar, host, inputs, in_ix, own, kept, keep, budget, lim, give, &mut [], &mut Vec::new())
     }
 
     /// run_full, its relations made in pool's (per own predicate: an earlier result of this
@@ -549,7 +549,7 @@ impl Stratum {
     #[allow(clippy::too_many_arguments)]
     pub fn run_full_reusing(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
                             kept: &[Option<&[Id]>], keep: bool, budget: usize, lim: &Limits, give: bool,
-                            pool: &mut [Option<Rel>]) -> Result<Out, Stop> {
+                            pool: &mut [Option<Rel>], outbuf: &mut Vec<Vec<Id>>) -> Result<Out, Stop> {
         let recursive = self.recursive();
         if recursive && self.sums.iter().any(|s| s.is_some()) {
             return self.run_sums(ar, host, inputs, in_ix, own, budget, lim, give);
@@ -566,7 +566,14 @@ impl Stratum {
             }
         }
         // (as many rows as the relation reused had room for: the buffers grow no more than they did)
-        let mut out: Vec<Vec<Id>> = rels.iter().map(|r| Vec::with_capacity(r.rows.capacity())).collect();
+        // (the caller's buffers, their memory kept from the last run; else as many rows as the
+        // relation reused had room for)
+        let mut out: Vec<Vec<Id>> = std::mem::take(outbuf);
+        out.resize_with(self.own.len(), Vec::new);
+        for (o, r) in out.iter_mut().zip(&rels) {
+            o.clear();
+            o.reserve(r.rows.capacity());
+        }
         let mut regs = [0u64; MAXREG];
         let mut rule_rows = Vec::with_capacity(if keep { self.rules.len() } else { 0 });
         let new_count = |rels: &[Rel], base: &[usize]| rels.iter().zip(base).map(|(r, b)| r.n - b).sum::<usize>();
@@ -654,6 +661,10 @@ impl Stratum {
         }
         let levels = if expanded { top + 1 } else { top };   // (the iterations semi-naive would count: its last, empty one too)
         let gained: Vec<usize> = rels.iter().zip(&base).map(|(r, &b)| r.n - b).collect();
+        for o in out.iter_mut() {
+            o.clear();
+        }
+        *outbuf = out;   // (for the next run)
         if give {   // (the relations themselves: a min / max head's, its bests alone)
             let rels = rels.into_iter().map(|r| if r.has_best() { Rel::from_flat(r.arity, &r.best_rows()) } else { r }).collect();
             return Ok(Out { levels, new: Vec::new(), left: Vec::new(), rule_rows, rels, gained });

@@ -45,6 +45,10 @@ compiling, planning), the array paths (NumPy and torch, the GPU) and the built-i
   (`CoreRel.diff_encoded`, `EncCache`: strings and terms encoded once).
 - A program beside's facts from the view, and the view's from it (`Engine.set_from`): ids moved
   from one symbol table to the other here (`translate`, `IdMap`: each string or term met once).
+- Fewer strata a step, detected: a negated projection (`\+ xm(I)` where `xm(I) :- xmove(I, _, _)`
+  is xm's only rule) is a lookup in its source (`core_ir.projections`), and a Rust stratum's
+  readers are what its plan reads; in a batch of steps a stratum no other reads and no next state
+  is carried from is evaluated once, after the last step.
 
 Build it into the Python environment PDL runs in (Rust from rustup, and maturin):
 

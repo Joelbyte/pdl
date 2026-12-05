@@ -2695,6 +2695,10 @@ class Engine:
         cache["seen"] = (dict(self._fact_version), set(self._volatile), seen[2], frozenset(R.valid))
         cache["end"] = (dict(self.rels), plan, None, len(self.arity))
         self._steps_from = (self._fact_counter, plan, True)
+        if prog.stale:   # (a stratum deferred to the end the engine must evaluate: a run in full)
+            prog.reset()
+            self._run_cache = None
+            self.run()
         return done
 
     def _table_corners(self, p, t):
@@ -4905,6 +4909,7 @@ class Engine:
         entries, keep, any_rust = [], [], False
         for k, (scc, fs, rules, reads, inputs) in enumerate(plan):
             rust = None
+            st = None
             if set(scc) & self.agg.keys() and fs not in self._staged:   # (a minimax recursion is refused,
                 # as _eval_stratum_here does; a stage-indexed one is no recursion: _eval_staged)
                 self._check_minmax_rules(scc, rules)
@@ -4926,7 +4931,14 @@ class Engine:
                     idx[q] = len(names)
                     names.append(q)
                     ar[q] = self.arity.get(q, 1)
-            entries.append(([idx[p] for p in scc], [idx[q] for q in reads], rust))
+            if rust is not None:   # (a Rust stratum: what its plan reads - a negated projection is a lookup in
+                # its source, not a read of it: core_ir.projections - and a collect table's aux relation)
+                rd = set(st.inputs) | {core._collect_table(q)[0] for q in st.inputs if q.startswith("@collect/")} \
+                    | set(scc)   # (and its own predicates: their facts changing reruns it)
+                rd = [q for q in rd if q in idx]
+            else:
+                rd = reads
+            entries.append(([idx[p] for p in scc], [idx[q] for q in rd], rust))
         P = None
         if any_rust:
             prog = core._rs.CoreProgram(names, entries, self.SMALL_FIRST_ROWS)
