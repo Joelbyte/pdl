@@ -59,6 +59,9 @@ def runs(src, sched, monkeypatch, n=6, want=None, rustloop=True):
 def test_rust_loop_the_same(name, monkeypatch):
     """The loop in Rust and the loop here: the same relations and statistics, run after run."""
     pytest.importorskip("pdl_core")
+    from pdl import core
+    if not core.available():
+        pytest.skip("the Rust core is turned off (PDL_CORE=python)")
     rust, _ = runs(PROGRAMS[name], True, monkeypatch, rustloop=True)
     ran = runs.last.ran_rust
     here, _ = runs(PROGRAMS[name], True, monkeypatch, rustloop=False)
