@@ -13,7 +13,7 @@ An IR rule variant is a list of ops, run as nested loops:
   {"op": "probe", "pred": p, "cols": [c..], "key": [E..], "m": M}   the rows of p with those
                                                columns equal to the key
   {"op": "neg", "pred": p, "cols": [c..], "key": [E..]}   no row of p has them
-  {"op": "test", "cmp": "=|!=|<|<=|>|>=", "a": E, "b": E}
+  {"op": "test", "cmp": "=|!=|<|<=|>|>=|@<|@<=|@>|@>=", "a": E, "b": E}   (@: the standard order)
   {"op": "let", "reg": i, "e": E}              (fails if E has no value)
   {"op": "apart", "e": E, "code": c, "m": M}   E a term of functor code c, its arguments matched
   {"op": "call", "site": s, "args": [A..], "neg": bool}   a built-in (pdl/builtins.py) - between
@@ -33,9 +33,10 @@ Aggregated heads: min / max heads keep the best row per group (recursion too); s
 every derivation per group, and in a recursion (linear: one atom of the stratum per rule) iterate
 increments to the fixpoint as the tensor path does (Engine._sum_fixpoint) - "agg", "sums",
 "tolerance" and "sum_cap" in the IR.
+Built-ins: between/3, compare/3, msort/2, sort/2 and keysort/2 in Rust (the standard order:
+CoreTerms.std_cmp), the others through the host.
 What is not here (the stratum stays in Python): other head aggregates, recursive sums with
-several atoms of the stratum in one rule, weights, constraints, external predicates,
-comparisons of the standard order.
+several atoms of the stratum in one rule, weights, constraints, external predicates.
 """
 from __future__ import annotations
 
@@ -101,7 +102,7 @@ def why_not(engine, scc, rules) -> str | None:
                     if not isinstance(t, (Var, Const)):
                         return "term in atom"
             elif isinstance(lit, Cmp):
-                if lit.op not in ("=", "!=", "<", "<=", ">", ">="):
+                if lit.op not in ("=", "!=", "<", "<=", ">", ">=", "@<", "@<=", "@>", "@>="):
                     return "cmp " + lit.op
                 for t in (lit.left, lit.right):
                     if not _term_ok(t):
@@ -140,6 +141,19 @@ class _Plan:
         self.e = engine
         self.calls = []   # per call site: {"name", "arity"}
         self.single = single_rows(engine)
+
+    def _native_consts(self, name, k):
+        """compare/3: the ids of <, = and >; msort/2, sort/2: the list cell's code and []'s id;
+        keysort/2: those and -/2's code."""
+        from .parser import NIL
+        s = self.e.symbols
+        if (name, k) == ("compare", 3):
+            return [int(s.intern(x)) for x in ("<", "=", ">")]
+        if (name, k) in (("msort", 2), ("sort", 2)):
+            return [s._code("[|]", 2), int(s.intern(NIL))]
+        if (name, k) == ("keysort", 2):
+            return [s._code("[|]", 2), int(s.intern(NIL)), s._code("-", 2)]
+        return None
 
     def const(self, value) -> dict:
         return {"k": int(self.e.symbols.intern(value))}
@@ -210,6 +224,9 @@ class _Plan:
                 bound.update(t.name for t in lit.args if isinstance(t, Var))
                 self.calls.append({"name": lit.name, "arity": len(lit.args),
                                    "vars": [t.name if isinstance(t, Var) else None for t in lit.args]})
+                consts = self._native_consts(lit.name, len(lit.args))
+                if consts:   # (done in Rust: what its native form needs - eval.rs Native)
+                    self.calls[-1]["consts"] = consts
                 ops.append({"op": "call", "site": len(self.calls) - 1, "args": args, "neg": lit.neg})
             elif isinstance(lit, Collect):
                 k = lit.nkeys

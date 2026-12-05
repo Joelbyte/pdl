@@ -112,6 +112,12 @@ def fold_table(e, name, rel) -> np.ndarray:
     width = k + f
     if rel is None or not len(rel):
         return np.empty((0, width + 1), np.int64)
+    if available() and hasattr(_rs, "fold_collect") and e.device.type == "cpu":   # (folded in Rust)
+        h = rel.core if rel.core is not None else _rs.CoreRel(rel.arity, _np(rel.rows, rel.arity))
+        got = _rs.fold_collect(h, kind, k, f, e.symbols.off, sync_terms(e))
+        if got is not None:
+            flush_terms(e)   # (lists made there: in the symbol table before anyone reads them)
+            return got.rows()
     rows = _np(rel.rows, rel.arity)
     gu, ginv = np.unique(rows[:, :width], axis=0, return_inverse=True)
     ginv = ginv.reshape(-1)
@@ -132,6 +138,10 @@ def terms_of(engine):
     s = engine.symbols
     t = s.__dict__.get("_core_terms")
     if t is None:
+        from .parser import NIL
+        for name, k in (("[|]", 2), ("max", 2), ("min", 2), ("-", 2)):   # (the functors Rust builds with:
+            s._code(name, k)                                              #  lists, max(V, W), K-V)
+        s.intern(NIL)
         t = s._core_terms = _rs.CoreTerms()
         t.reset(s.off)
     return t
@@ -145,7 +155,15 @@ def entries_since(s, start):
         return None
     k = len(s._argb)
     args = np.stack([a[start:n] for a in s._argb], axis=1) if k else np.empty((n - start, 0), np.int64)
-    return start, np.ascontiguousarray(s._funb[start:n]), np.ascontiguousarray(args), [a for _, a in s._fname]
+    fun = np.ascontiguousarray(s._funb[start:n])
+    texts = []   # (atoms' and strings' texts: the standard order, in Rust)
+    for j in np.nonzero(fun < 0)[0].tolist():
+        v = s.strings[start + j]
+        if isinstance(v, str):
+            texts.append((start + j, 1, v))
+        elif hasattr(v, "text"):
+            texts.append((start + j, 2, v.text))
+    return start, fun, np.ascontiguousarray(args), [a for _, a in s._fname], [f for f, _ in s._fname], texts
 
 
 def sync_terms(engine):
@@ -219,6 +237,11 @@ class Host:
 
     def entries_since(self, start):
         return entries_since(self.s, start)
+
+    def order(self, a, b):
+        """the standard order of two ids (one the Rust mirror lacks)"""
+        from .order import compare
+        return compare(self.s.decode(a), self.s.decode(b))
 
     def make(self, code, args):
         """The term's id, made if new - where compound_ids keeps it: the sorted table of its

@@ -44,6 +44,10 @@ pub trait Host {
     fn kind(&mut self, id: Id) -> Option<i64>;
     /// a built-in call's solutions: per solution, the values of its free arguments in order
     fn call(&mut self, site: usize, args: &[Option<Id>]) -> Option<Vec<Vec<Id>>>;
+    /// the standard order of two ids (pdl/order.py: numbers < atoms < strings < compound terms)
+    fn order(&mut self, _a: Id, _b: Id) -> Option<std::cmp::Ordering> {
+        None
+    }
 }
 
 /// A host for runs without terms or calls.
@@ -60,6 +64,19 @@ impl Host for NoHost {
 pub enum CArg {
     Bound(E),
     Free(usize),
+}
+
+/// A built-in call done here, not through the host: between/3 on integers; compare/3 (the ids
+/// of <, = and >); msort/2, sort/2 and keysort/2 on lists (the list cell's code, [], and -/2's
+/// code) - in the standard order (Host::order). A case it does not cover goes to the host.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Native {
+    No,
+    Between,
+    Compare([Id; 3]),
+    MSort(u32, Id),
+    Sort(u32, Id),
+    KeySort(u32, Id, u32),
 }
 
 /// A run's link to its host: the host, the calls' solutions so far (per site and input), and
@@ -98,11 +115,13 @@ pub enum Step {
     NegAll(Src, Vec<E>),
     NegIx(Src, usize, Vec<E>),
     Test(Cmp, E, E),
+    /// the standard order: @< (0), @=< (1), @> (2), @>= (3)
+    STest(u8, E, E),
     Let(usize, E),
     /// a term of this functor code, its arguments matched
     Apart(E, u32, Vec<M>),
     /// a built-in call: site, between in Rust, arguments, negated
-    Call(usize, bool, Vec<CArg>, bool),
+    Call(usize, Native, Vec<CArg>, bool),
     /// findall & co: the folded table (an input), its index on the k keys, keys, the other
     /// columns matched, the row when no group (count 0: [keys.., default])
     Collect(Src, usize, Vec<E>, Vec<M>, Option<Id>),
@@ -122,6 +141,8 @@ pub struct Rule {
 
 pub struct Stratum {
     pub calls: Vec<(String, usize)>,
+    /// per call site: ids and functor codes its native form needs (Native)
+    pub call_consts: Vec<Vec<Id>>,
     /// per own predicate: a min / max head's (column, min?)
     pub agg: Vec<Option<(usize, bool)>>,
     /// per own predicate: a sum head's (column, a float column?) - its base facts and every
@@ -297,8 +318,13 @@ impl<'a> Compiler<'a> {
                     }
                 }
                 "test" => {
-                    let c = Cmp::parse(o["cmp"].as_str().unwrap()).ok_or_else(|| Unsupported("cmp".into()))?;
-                    Step::Test(c, self.e(&o["a"])?, self.e(&o["b"])?)
+                    let s = o["cmp"].as_str().unwrap();
+                    if let Some(k) = ["@<", "@<=", "@>", "@>="].iter().position(|&x| x == s) {
+                        Step::STest(k as u8, self.e(&o["a"])?, self.e(&o["b"])?)
+                    } else {
+                        let c = Cmp::parse(s).ok_or_else(|| Unsupported("cmp".into()))?;
+                        Step::Test(c, self.e(&o["a"])?, self.e(&o["b"])?)
+                    }
                 }
                 "let" => {
                     let r = self.reg(num(&o["reg"])? as usize)?;
@@ -320,7 +346,22 @@ impl<'a> Compiler<'a> {
                     if args.len() > MAXKEY {
                         return Err(Unsupported("call too wide".into()));
                     }
-                    let native = self.st.calls.get(site).map_or(false, |(n, k)| n == "between" && *k == 3);
+                    let consts = &self.st.call_consts[site.min(self.st.call_consts.len().saturating_sub(1))];
+                    let k = |i: usize| consts.get(i).copied();
+                    let native = match self.st.calls.get(site).map(|(n, a)| (n.as_str(), *a)) {
+                        Some(("between", 3)) => Native::Between,
+                        Some(("compare", 3)) => match (k(0), k(1), k(2)) {
+                            (Some(a), Some(b), Some(c)) => Native::Compare([a, b, c]),
+                            _ => Native::No,
+                        },
+                        Some(("msort", 2)) => k(0).zip(k(1)).map_or(Native::No, |(c, n)| Native::MSort(c as u32, n)),
+                        Some(("sort", 2)) => k(0).zip(k(1)).map_or(Native::No, |(c, n)| Native::Sort(c as u32, n)),
+                        Some(("keysort", 2)) => match (k(0), k(1), k(2)) {
+                            (Some(c), Some(n), Some(m)) => Native::KeySort(c as u32, n, m as u32),
+                            _ => Native::No,
+                        },
+                        _ => Native::No,
+                    };
                     Step::Call(site, native, args, o["neg"].as_bool().unwrap_or(false))
                 }
                 "collect" => {
@@ -377,8 +418,12 @@ impl Stratum {
             }
             own_arity.push(a);
         }
-        let calls = ir.get("calls").and_then(|c| c.as_array()).map(|c| c.iter()
+        let calls: Vec<(String, usize)> = ir.get("calls").and_then(|c| c.as_array()).map(|c| c.iter()
             .map(|x| (x["name"].as_str().unwrap_or("").to_string(), x["arity"].as_u64().unwrap_or(0) as usize)).collect())
+            .unwrap_or_default();
+        let call_consts: Vec<Vec<Id>> = ir.get("calls").and_then(|c| c.as_array()).map(|c| c.iter()
+            .map(|x| x.get("consts").and_then(|k| k.as_array())
+                .map(|k| k.iter().filter_map(|v| v.as_i64().map(|v| v as Id)).collect()).unwrap_or_default()).collect())
             .unwrap_or_default();
         let agg = own.iter().map(|p| ir.get("agg").and_then(|a| a.get(p)).and_then(|x| {
             Some((x[0].as_u64()? as usize, x[1].as_str()? == "min"))
@@ -393,6 +438,7 @@ impl Stratum {
             .unwrap_or((1e-6, 0.0));
         let sum_cap = ir.get("sum_cap").and_then(|x| x.as_u64()).unwrap_or(10_000);
         let st = Stratum {
+            call_consts: if call_consts.is_empty() { vec![Vec::new()] } else { call_consts },
             sum_cap,
             tol,
             floats,
@@ -519,7 +565,8 @@ impl Stratum {
                 }
             }
         }
-        let mut out: Vec<Vec<Id>> = vec![Vec::new(); self.own.len()];
+        // (as many rows as the relation reused had room for: the buffers grow no more than they did)
+        let mut out: Vec<Vec<Id>> = rels.iter().map(|r| Vec::with_capacity(r.rows.capacity())).collect();
         let mut regs = [0u64; MAXREG];
         let mut rule_rows = Vec::with_capacity(if keep { self.rules.len() } else { 0 });
         let new_count = |rels: &[Rel], base: &[usize]| rels.iter().zip(base).map(|(r, b)| r.n - b).sum::<usize>();
@@ -1013,6 +1060,99 @@ impl<'a, 'h> Cx<'a, 'h> {
         true
     }
 
+    /// A native built-in's answer: (the argument it gives, Some(Some(value)) | Some(None) - no
+    /// solution - | None: not covered here, the host's).
+    fn native_call(&self, nat: Native, vals: &[Option<Id>]) -> (usize, Option<Option<Id>>) {
+        use std::cmp::Ordering;
+        let mut h = self.rc.host.borrow_mut();
+        let items = |h: &mut std::cell::RefMut<'_, &mut dyn Host>, lst: Id, cons: u32, nil: Id| -> Option<Vec<Id>> {
+            let mut out = Vec::new();
+            let mut id = lst;
+            loop {
+                if id == nil {
+                    return Some(out);
+                }
+                match h.apart(id)? {
+                    Some((c, a)) if c == cons && a.len() == 2 => {
+                        out.push(a[0]);
+                        id = a[1];
+                    }
+                    _ => return None,
+                }
+            }
+        };
+        let build = |h: &mut std::cell::RefMut<'_, &mut dyn Host>, xs: &[Id], cons: u32, nil: Id| -> Option<Id> {
+            let mut acc = nil;
+            for &x in xs.iter().rev() {
+                acc = h.make(cons, &[x, acc])?;
+            }
+            Some(acc)
+        };
+        let sort_by = |h: &mut std::cell::RefMut<'_, &mut dyn Host>, xs: &mut Vec<(Id, Id)>| -> bool {
+            let mut ok = true;
+            xs.sort_by(|a, b| match h.order(a.0, b.0) {
+                Some(o) => o,
+                None => {
+                    ok = false;
+                    Ordering::Equal
+                }
+            });
+            ok
+        };
+        match nat {
+            Native::Compare(ids) => {
+                let (Some(a), Some(b)) = (vals[1], vals[2]) else { return (0, None) };
+                match h.order(a, b) {
+                    Some(Ordering::Less) => (0, Some(Some(ids[0]))),
+                    Some(Ordering::Equal) => (0, Some(Some(ids[1]))),
+                    Some(Ordering::Greater) => (0, Some(Some(ids[2]))),
+                    None => (0, None),
+                }
+            }
+            Native::MSort(cons, nil) | Native::Sort(cons, nil) => {
+                let Some(lst) = vals[0] else { return (1, None) };
+                let Some(xs) = items(&mut h, lst, cons, nil) else { return (1, None) };
+                let mut pairs: Vec<(Id, Id)> = xs.iter().map(|&x| (x, x)).collect();
+                if !sort_by(&mut h, &mut pairs) {
+                    return (1, None);
+                }
+                let mut srt: Vec<Id> = pairs.into_iter().map(|p| p.1).collect();
+                if matches!(nat, Native::Sort(..)) {
+                    let mut uniq: Vec<Id> = Vec::with_capacity(srt.len());
+                    for x in srt {
+                        match uniq.last() {
+                            Some(&u) => match h.order(u, x) {
+                                Some(Ordering::Equal) => {}
+                                Some(_) => uniq.push(x),
+                                None => return (1, None),
+                            },
+                            None => uniq.push(x),
+                        }
+                    }
+                    srt = uniq;
+                }
+                (1, build(&mut h, &srt, cons, nil).map(Some))
+            }
+            Native::KeySort(cons, nil, minus) => {
+                let Some(lst) = vals[0] else { return (1, None) };
+                let Some(xs) = items(&mut h, lst, cons, nil) else { return (1, None) };
+                let mut pairs = Vec::with_capacity(xs.len());
+                for &x in &xs {
+                    match h.apart(x) {
+                        Some(Some((c, a))) if c == minus && a.len() == 2 => pairs.push((a[0], x)),
+                        _ => return (1, None),
+                    }
+                }
+                if !sort_by(&mut h, &mut pairs) {
+                    return (1, None);
+                }
+                let srt: Vec<Id> = pairs.into_iter().map(|p| p.1).collect();
+                (1, build(&mut h, &srt, cons, nil).map(Some))
+            }
+            _ => (0, None),
+        }
+    }
+
     fn exec(&self, steps: &[Step], pc: usize, regs: &mut [u64; MAXREG], delta: &[Id], out: &mut [Vec<Id>]) {
         match &steps[pc] {
             Step::Delta(m) => {
@@ -1061,6 +1201,21 @@ impl<'a, 'h> Cx<'a, 'h> {
                     self.exec(steps, pc + 1, regs, delta, out);
                 }
             }
+            Step::STest(k, a, b) => {
+                if let (Some(x), Some(y)) = (self.ev(a, regs), self.ev(b, regs)) {
+                    use std::cmp::Ordering::*;
+                    let o = match self.rc.host.borrow_mut().order(x, y) {
+                        Some(o) => o,
+                        None => {
+                            self.rc.err.set(true);
+                            return;
+                        }
+                    };
+                    if match k { 0 => o == Less, 1 => o != Greater, 2 => o == Greater, _ => o != Less } {
+                        self.exec(steps, pc + 1, regs, delta, out);
+                    }
+                }
+            }
             Step::Test(c, a, b) => {
                 if let (Some(x), Some(y)) = (self.ev(a, regs), self.ev(b, regs)) {
                     if self.ar.cmp(*c, x, y) {
@@ -1101,7 +1256,27 @@ impl<'a, 'h> Cx<'a, 'h> {
                     }
                 }
                 let vals = &vals[..args.len()];
-                if *native && !*neg {
+                if !*neg && !matches!(native, Native::No | Native::Between) {
+                    // (compare/3, msort/2, sort/2, keysort/2 here; a case not covered: the host's)
+                    let (at, got) = self.native_call(*native, vals);
+                    if let Some(res) = got {
+                        if let Some(r) = res {
+                            match &args[at] {
+                                CArg::Free(reg) => {
+                                    regs[*reg] = r;
+                                    self.exec(steps, pc + 1, regs, delta, out);
+                                }
+                                CArg::Bound(_) => {
+                                    if vals[at] == Some(r) {
+                                        self.exec(steps, pc + 1, regs, delta, out);
+                                    }
+                                }
+                            }
+                        }
+                        return;
+                    }
+                }
+                if *native == Native::Between && !*neg {
                     // between(L, H, X), integers: here
                     if let (Some(lo), Some(hi)) = (vals[0], vals[1]) {
                         if lo & 1 == 0 && hi & 1 == 0 {

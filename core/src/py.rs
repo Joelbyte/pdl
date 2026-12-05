@@ -230,6 +230,14 @@ pub struct CoreTerms {
     /// the symbol table's entries mirrored: 0..synced (pending ones numbered from synced)
     synced: usize,
     pending: Vec<(u32, Vec<Id>)>,
+    /// atoms' and strings' texts (1 atom, 2 string) and the functors' names: the standard order
+    texts: FxHashMap<Id, (u8, String)>,
+    fnames: Vec<String>,
+    arities: Vec<usize>,
+    /// built-in calls' solutions from run to run (pdl/builtins.py's are functions of their
+    /// arguments: the same ids in, the same out - while the integer offset is the same): per
+    /// (built-in name, arity, arguments)
+    calls: FxHashMap<(String, usize, Vec<Option<Id>>), Vec<Vec<Id>>>,
 }
 
 #[pymethods]
@@ -237,7 +245,8 @@ impl CoreTerms {
     #[new]
     fn new() -> Self {
         CoreTerms { off: 0, made: FxHashMap::default(), parts: FxHashMap::default(), kinds: FxHashMap::default(),
-                    synced: 0, pending: Vec::new() }
+                    synced: 0, pending: Vec::new(), texts: FxHashMap::default(), fnames: Vec::new(), arities: Vec::new(),
+                    calls: FxHashMap::default() }
     }
 
     fn __len__(&self) -> usize {
@@ -268,10 +277,20 @@ impl CoreTerms {
 
     /// The symbol table's entries start.. (their functor codes; their arguments, a row each,
     /// -1 padded; the arity of each functor code): its terms mirrored.
+    #[pyo3(signature = (start, fun, args, arity, names=Vec::new(), texts=Vec::new()))]
     fn sync(&mut self, start: usize, fun: numpy::PyReadonlyArray1<'_, i64>, args: PyReadonlyArray2<'_, i64>,
-            arity: Vec<usize>) -> PyResult<()> {
+            arity: Vec<usize>, names: Vec<String>, texts: Vec<(usize, u8, String)>) -> PyResult<()> {
         if !self.pending.is_empty() || start != self.synced {
             return Err(PyValueError::new_err("CoreTerms.sync: terms pending, or not where it left off"));
+        }
+        if names.len() > self.fnames.len() {
+            self.fnames = names;
+        }
+        if arity.len() > self.arities.len() {
+            self.arities = arity.clone();
+        }
+        for (j, k, t) in texts {
+            self.texts.insert(4 * j as Id + 1, (k, t));
         }
         let fun = fun.as_slice()?;
         let a = args.as_array();
@@ -301,6 +320,197 @@ impl CoreTerms {
 }
 
 impl CoreTerms {
+    /// The standard order of two ids (pdl/order.py: numbers by value, an integer after an equal
+    /// float; atoms and strings by text; compound terms by arity, name, then arguments left to
+    /// right) - None if an id is not one the mirror knows.
+    fn std_cmp(&self, a: Id, b: Id) -> Option<std::cmp::Ordering> {
+        use std::cmp::Ordering::*;
+        let kind = |v: Id| -> Option<u8> {
+            let i = v as i64;
+            if i & 1 == 0 || i & 3 == 3 {
+                return Some(0);
+            }
+            if let Some(Some((_, args))) = self.parts.get(&v) {
+                return Some(if args.is_empty() { 1 } else { 3 });
+            }
+            self.texts.get(&v).map(|t| t.0)
+        };
+        let text = |v: Id| -> Option<&str> {
+            if let Some(Some((code, _))) = self.parts.get(&v) {
+                return self.fnames.get(*code as usize).map(|s| s.as_str());
+            }
+            self.texts.get(&v).map(|t| t.1.as_str())
+        };
+        let value = |v: Id| -> f64 {
+            let i = v as i64;
+            if i & 1 == 0 { ((i >> 1) - self.off) as f64 } else { crate::value::f32_of_key(v >> 2) as f64 }
+        };
+        let mut stack = vec![(a, b)];
+        while let Some((x, y)) = stack.pop() {
+            if x == y {
+                continue;
+            }
+            let (kx, ky) = (kind(x)?, kind(y)?);
+            if kx != ky {
+                return Some(kx.cmp(&ky));
+            }
+            match kx {
+                0 => {
+                    let (fx, fy) = (x & 3 == 3, y & 3 == 3);
+                    let o = if !fx && !fy { x.cmp(&y) } else { value(x).partial_cmp(&value(y))? };
+                    if o != Equal {
+                        return Some(o);
+                    }
+                    if fx != fy {
+                        return Some(if fx { Less } else { Greater });   // (an equal float first)
+                    }
+                }
+                1 | 2 => {
+                    let o = text(x)?.cmp(text(y)?);
+                    if o != Equal {
+                        return Some(o);
+                    }
+                }
+                _ => {
+                    let (Some(Some((cx, ax))), Some(Some((cy, ay)))) = (self.parts.get(&x), self.parts.get(&y)) else { return None };
+                    if ax.len() != ay.len() {
+                        return Some(ax.len().cmp(&ay.len()));
+                    }
+                    let o = self.fnames.get(*cx as usize)?.as_str().cmp(self.fnames.get(*cy as usize)?.as_str());
+                    if o != Equal {
+                        return Some(o);
+                    }
+                    for (p, q) in ax.iter().zip(ay.iter()).rev() {
+                        stack.push((*p, *q));
+                    }
+                }
+            }
+        }
+        Some(Equal)
+    }
+
+    /// The code of functor name/k, if the table has it.
+    fn code_of(&self, name: &str, k: usize) -> Option<u32> {
+        self.fnames.iter().zip(&self.arities).position(|(n, &a)| n == name && a == k).map(|c| c as u32)
+    }
+
+    /// A collect table (pdl/core.py's fold_table, builtins.fold): the aux relation's rows grouped
+    /// by keys and free variables (the first k + f columns), each group folded - count, sum, a
+    /// list in the standard order (bag), without repeats (set), the least or greatest (with its
+    /// first witness in the standard order: max_w, min_w) - rows (keys.., free.., result). None:
+    /// a group this does not fold here (an id the mirror does not know, an integer too large).
+    fn fold(&mut self, off: i64, rel: &Rel, kind: &str, k: usize, f: usize) -> Option<Rel> {
+        use std::cmp::Ordering::*;
+        let width = k + f;
+        let ar = Arith::new(off);
+        let mut ix: FxHashMap<&[Id], usize> = FxHashMap::default();
+        let mut groups: Vec<Vec<usize>> = Vec::new();
+        for i in 0..rel.n {
+            let key = &rel.row(i)[..width];
+            let g = *ix.entry(key).or_insert_with(|| {
+                groups.push(Vec::new());
+                groups.len() - 1
+            });
+            groups[g].push(i);
+        }
+        let is_num = |v: Id| v & 1 == 0 || v & 3 == 3;
+        let value = |v: Id| -> f64 { if v & 1 == 0 { ((v as i64 >> 1) - off) as f64 } else { crate::value::f32_of_key(v >> 2) as f64 } };
+        let (cons, nil) = match self.code_of("[|]", 2) {
+            Some(c) => (Some(c), self.code_of("[]", 0).and_then(|n| self.made.get(&(n, Vec::new())).copied())),
+            None => (None, None),
+        };
+        let mut out = Rel::new(width + 1);
+        for rows in groups {
+            let vals: Vec<Id> = rows.iter().map(|&i| rel.row(i)[width]).collect();
+            let res: Id = match kind {
+                "count" => ar.iid(vals.len() as i128)?,
+                "sum" => {
+                    if !vals.iter().all(|&v| is_num(v)) {
+                        continue;   // (no result: the group fails)
+                    }
+                    let (mut i, mut fl): (i128, Option<f64>) = (0, None);
+                    for &v in &vals {   // (as Python adds: integers until the first float)
+                        match fl {
+                            None if v & 1 == 0 => i += ((v as i64 >> 1) - off) as i128,
+                            None => fl = Some(i as f64 + value(v)),
+                            Some(x) => fl = Some(x + value(v)),
+                        }
+                    }
+                    match fl {
+                        None => ar.iid(i)?,
+                        Some(x) => {
+                            let x = x as f32;
+                            if !x.is_finite() {
+                                return None;
+                            }
+                            (crate::value::f32_key(x) << 2) | 3
+                        }
+                    }
+                }
+                "bag" | "bagof" | "set" | "setof" => {
+                    let mut xs = vals.clone();
+                    let mut ok = true;
+                    xs.sort_by(|a, b| self.std_cmp(*a, *b).unwrap_or_else(|| { ok = false; Equal }));
+                    if !ok {
+                        return None;
+                    }
+                    if kind.starts_with("set") {
+                        let mut u: Vec<Id> = Vec::with_capacity(xs.len());
+                        for x in xs {
+                            if u.last().map_or(true, |&l| self.std_cmp(l, x) != Some(Equal)) {
+                                u.push(x);
+                            }
+                        }
+                        xs = u;
+                    }
+                    let (c, n) = (cons?, nil?);
+                    let mut acc = n;
+                    for &x in xs.iter().rev() {
+                        acc = self.make(c, &[x, acc]);
+                    }
+                    acc
+                }
+                "max" | "min" | "max_w" | "min_w" => {
+                    let num = vals.iter().all(|&v| is_num(v));
+                    let want = if kind.starts_with("max") { Greater } else { Less };
+                    let cmp = |s: &Self, a: Id, b: Id| -> Option<std::cmp::Ordering> {
+                        if num { value(a).partial_cmp(&value(b)) } else { s.std_cmp(a, b) }
+                    };
+                    let mut best = vals[0];
+                    for &v in &vals[1..] {   // (the first of equal ones, as Python's max and min keep)
+                        if cmp(self, v, best)? == want {
+                            best = v;
+                        }
+                    }
+                    if kind.ends_with("_w") {
+                        let mut ws: Vec<Id> = Vec::new();
+                        for &i in &rows {
+                            let r = rel.row(i);
+                            if r.len() > width + 1 && cmp(self, r[width], best)? == Equal {
+                                ws.push(r[width + 1]);
+                            }
+                        }
+                        let mut w = *ws.first()?;
+                        for &x in &ws[1..] {
+                            if self.std_cmp(x, w)? == Less {
+                                w = x;
+                            }
+                        }
+                        let code = self.code_of(&kind[..3], 2)?;
+                        self.make(code, &[best, w])
+                    } else {
+                        best
+                    }
+                }
+                _ => return None,
+            };
+            let mut row: Vec<Id> = rel.row(rows[0])[..width].to_vec();
+            row.push(res);
+            out.insert(&row);
+        }
+        Some(out)
+    }
+
     /// A term's id: found, or numbered as the next new one.
     fn make(&mut self, code: u32, args: &[Id]) -> Id {
         let key = (code, args.to_vec());
@@ -322,6 +532,8 @@ struct PyHost<'a, 'py> {
     obj: &'a Bound<'py, PyAny>,
     terms: &'a mut CoreTerms,
     err: Option<PyErr>,
+    /// the stratum's call sites: (built-in name, arity)
+    calls: &'a [(String, usize)],
 }
 
 impl<'a, 'py> PyHost<'a, 'py> {
@@ -348,8 +560,10 @@ impl<'a, 'py> PyHost<'a, 'py> {
         if got.is_none() {
             return Ok(());
         }
-        let (start, fun, args, arity): (usize, numpy::PyReadonlyArray1<'_, i64>, PyReadonlyArray2<'_, i64>, Vec<usize>) = got.extract()?;
-        self.terms.sync(start, fun, args, arity)
+        #[allow(clippy::type_complexity)]
+        let (start, fun, args, arity, names, texts): (usize, numpy::PyReadonlyArray1<'_, i64>, PyReadonlyArray2<'_, i64>,
+                                                      Vec<usize>, Vec<String>, Vec<(usize, u8, String)>) = got.extract()?;
+        self.terms.sync(start, fun, args, arity, names, texts)
     }
 }
 
@@ -391,7 +605,39 @@ impl<'a, 'py> Host for PyHost<'a, 'py> {
         }
     }
 
+    fn order(&mut self, a: Id, b: Id) -> Option<std::cmp::Ordering> {
+        if let Some(o) = self.terms.std_cmp(a, b) {
+            return Some(o);
+        }
+        // (an id the mirror does not know: the engine's order - the new terms written first)
+        if let Err(e) = self.write_terms() {
+            return self.fail(e);
+        }
+        match self.obj.call_method1("order", (a as i64, b as i64)).and_then(|r| r.extract::<i64>()) {
+            Ok(c) => Some(c.cmp(&0)),
+            Err(e) => self.fail(e),
+        }
+    }
+
     fn call(&mut self, site: usize, args: &[Option<Id>]) -> Option<Vec<Vec<Id>>> {
+        let Some((name, k)) = self.calls.get(site) else { return self.call_py(site, args) };
+        let key = (name.clone(), *k, args.to_vec());
+        if let Some(rows) = self.terms.calls.get(&key) {
+            return Some(rows.clone());   // (asked before, in an earlier run: the same answer)
+        }
+        let got = self.call_py(site, args);
+        if let Some(rows) = &got {
+            if self.terms.calls.len() > 200_000 {
+                self.terms.calls.clear();
+            }
+            self.terms.calls.insert(key, rows.clone());
+        }
+        got
+    }
+}
+
+impl<'a, 'py> PyHost<'a, 'py> {
+    fn call_py(&mut self, site: usize, args: &[Option<Id>]) -> Option<Vec<Vec<Id>>> {
         let a: Vec<Option<i64>> = args.iter().map(|x| x.map(|v| v as i64)).collect();
         let _ = self.py;
         // (the terms made so far written first - the call decodes its arguments - and what the
@@ -422,6 +668,26 @@ type Status<'py> = (&'static str, Option<i64>, Option<Vec<Bound<'py, PyArray2<i6
 impl CoreStratum {
     fn limits(limit: Option<u64>, timeout: Option<f64>) -> Limits {
         Limits { limit, deadline: timeout.map(|s| Instant::now() + Duration::from_secs_f64(s.max(0.0))) }
+    }
+
+    /// prepare, for handles as the Rust loop keeps them (no Bound made for each).
+    fn prepare_py(&self, py: Python<'_>, inputs: &[Py<CoreRel>]) -> PyResult<Vec<Vec<usize>>> {
+        if inputs.len() != self.st.inputs.len() {
+            return Err(PyValueError::new_err("one CoreRel per input, in the order of .inputs"));
+        }
+        let mut out: Vec<Vec<usize>> = vec![Vec::new(); inputs.len()];
+        for k in 0..inputs.len() {
+            if !out[k].is_empty() || self.st.in_ix[k].is_empty() {
+                continue;
+            }
+            let mut r = inputs[k].borrow_mut(py);
+            for j in k..inputs.len() {
+                if j == k || inputs[j].as_ptr() == inputs[k].as_ptr() {
+                    out[j] = self.st.in_ix[j].iter().map(|c| r.rel.index(c)).collect();
+                }
+            }
+        }
+        Ok(out)
     }
 
     fn prepare(&self, inputs: &[Bound<'_, CoreRel>]) -> PyResult<Vec<Vec<usize>>> {
@@ -523,7 +789,7 @@ impl CoreStratum {
         if terms.off != off {
             return Err(PyValueError::new_err("CoreTerms: another integer offset (core.sync_terms first)"));
         }
-        let mut h = PyHost { py, obj: &host, terms: &mut terms, err: None };
+        let mut h = PyHost { py, obj: &host, terms: &mut terms, err: None, calls: &self.st.calls };
         let res = self.st.run_full(&ar, &mut h, &rels, &in_ix, &own, &kept, keep, budget, &Self::limits(limit, timeout), give);
         if let Some(e) = h.err.take() {
             return Err(e);
@@ -550,7 +816,7 @@ impl CoreStratum {
         if terms.off != off {
             return Err(PyValueError::new_err("CoreTerms: another integer offset (core.sync_terms first)"));
         }
-        let mut h = PyHost { py, obj: &host, terms: &mut terms, err: None };
+        let mut h = PyHost { py, obj: &host, terms: &mut terms, err: None, calls: &self.st.calls };
         let res = self.st.run_delta(&ar, &mut h, &rels, &in_ix, &own, &delta, depth0, exit, &Self::limits(limit, timeout));
         if let Some(e) = h.err.take() {
             return Err(e);
@@ -674,6 +940,14 @@ fn translate<'py>(py: Python<'py>, rel: PyRef<'py, CoreRel>, from_off: i64, to_o
     Ok((Some(Py::new(py, CoreRel { rel: out })?), Vec::new(), None))
 }
 
+/// A collect table folded in Rust (CoreTerms.fold) - None: the engine folds it.
+#[pyfunction]
+fn fold_collect<'py>(py: Python<'py>, rel: PyRef<'py, CoreRel>, kind: &str, k: usize, f: usize, off: i64,
+                     terms: Bound<'py, CoreTerms>) -> PyResult<Option<Py<CoreRel>>> {
+    let got = terms.borrow_mut().fold(off, &rel.rel, kind, k, f);
+    got.map(|r| Py::new(py, CoreRel { rel: r })).transpose()
+}
+
 /// next_state with the new state as a relation (pdl/web/server.py's _next_state): cur's rows (a
 /// relation - none: empty) less gone's, plus add's - None if that is cur as it is; else (the new
 /// state, its fingerprint). The state stays in Rust: the engine's facts view it (CoreRel.view).
@@ -721,6 +995,7 @@ fn pdl_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(next_state, m)?)?;
     m.add_function(wrap_pyfunction!(next_state_rel, m)?)?;
     m.add_function(wrap_pyfunction!(translate, m)?)?;
+    m.add_function(wrap_pyfunction!(fold_collect, m)?)?;
     m.add_class::<IdMap>()?;
     m.add_class::<CoreRel>()?;
     m.add_class::<EncCache>()?;
@@ -736,13 +1011,13 @@ fn pdl_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
 struct Member {
     st: Py<CoreStratum>,
     host: Py<PyAny>,
-    inputs: Vec<usize>,
-    narrow: Vec<Vec<usize>>,
+    inputs: std::sync::Arc<[usize]>,
+    narrow: std::sync::Arc<Vec<Vec<usize>>>,
     rows_max: Option<usize>,   // (its own limit: a counting stratum the dense path does better on a grid)
 }
 
 struct Entry {
-    own: Vec<usize>,
+    own: std::sync::Arc<[usize]>,
     rust: Option<Member>,
 }
 
@@ -765,6 +1040,18 @@ pub struct CoreProgram {
     /// per predicate: a relation of its stratum's that nobody holds any more, cleared and reused
     /// when the stratum next runs (a game's steps: no allocation)
     pool: Vec<Option<Rel>>,
+    /// per predicate: an emptied Python object of a relation nobody holds any more - the next
+    /// result of its stratum goes in it (a game's steps: no object made or freed)
+    pypool: Vec<Option<Py<CoreRel>>>,
+    /// in steps: the engine is not told between strata - a collect table not folded here ends the step
+    in_steps: bool,
+    /// in steps: the store's entries as they were before this step changed them (undone if the
+    /// step is the engine's; else their relations reused - the pool)
+    undo: Option<Vec<(usize, Option<Py<CoreRel>>)>>,
+    /// in steps: the strata seen in this step (stamp), the work in order (reused)
+    seen: Vec<u32>,
+    stamp: u32,
+    heap: std::collections::BinaryHeap<std::cmp::Reverse<usize>>,
 }
 
 type Event = (usize, Vec<(String, Option<Py<CoreRel>>, i64, usize)>, u64, f64);
@@ -792,14 +1079,16 @@ impl CoreProgram {
                     let inputs = st.borrow(py).st.inputs.iter()
                         .map(|p| ids.get(p).copied().ok_or_else(|| PyValueError::new_err(format!("no id for {p}"))))
                         .collect::<PyResult<Vec<usize>>>()?;
-                    Some(Member { st, host, inputs, narrow, rows_max: lim })
+                    Some(Member { st, host, inputs: inputs.into(), narrow: std::sync::Arc::new(narrow), rows_max: lim })
                 }
             };
-            out.push(Entry { own, rust });
+            out.push(Entry { own: own.into(), rust });
         }
         let n = names.len();
         Ok(CoreProgram { names, ids, strata: out, readers, store: (0..n).map(|_| None).collect(), base: vec![false; n], rows_max,
-                         pool: (0..n).map(|_| None).collect() })
+                         pool: (0..n).map(|_| None).collect(), pypool: (0..n).map(|_| None).collect(), in_steps: false,
+                         undo: None, seen: Vec::new(), stamp: 0,
+                         heap: std::collections::BinaryHeap::new() })
     }
 
     /// Does a change of these predicates reach a stratum not Rust's here (the engine's, or one
@@ -812,12 +1101,10 @@ impl CoreProgram {
             if std::mem::replace(&mut seen[k], true) {
                 continue;
             }
-            match &self.strata[k].rust {
-                None => return true,
-                Some(m) if m.inputs.iter().any(|&q| self.names[q].starts_with("@collect/")) => return true,
-                _ => {}
+            if self.strata[k].rust.is_none() {
+                return true;
             }
-            for &q in &self.strata[k].own {
+            for &q in self.strata[k].own.iter() {
                 stack.extend(self.readers[q].iter().copied());
             }
         }
@@ -899,7 +1186,7 @@ impl CoreProgram {
                     heap.extend(self.readers[q].iter().map(|&j| Reverse(j)));
                 }
                 let changed: Vec<String> = visit.call1((k,))?.extract()?;
-                for &q in &self.strata[k].own {
+                for &q in self.strata[k].own.iter() {
                     self.store[q] = None;
                 }
                 for p in changed {
@@ -934,62 +1221,83 @@ impl CoreProgram {
                   timeout: Option<f64>, budget: usize, bits: u32, rel_of: Bound<'py, PyAny>, base_of: Bound<'py, PyAny>,
                   terms: Bound<'py, CoreTerms>, given: Vec<(usize, Py<CoreRel>)>,
                   needed: Option<Vec<bool>>) -> PyResult<(usize, Vec<Event>, Vec<(String, Py<CoreRel>)>)> {
-        use std::cmp::Reverse;
-        use std::collections::{BTreeMap, BinaryHeap};
         if terms.borrow().off != off {
             return Err(PyValueError::new_err("CoreTerms: another integer offset (core.sync_terms first)"));
         }
         let lim = CoreStratum::limits(limit, timeout);
         let none = py.None().into_bound(py);   // (no events wait: eval never hands any over)
-        let mut last: BTreeMap<usize, (u64, f64, Vec<(i64, usize)>)> = BTreeMap::new();
+        self.in_steps = true;
+        let res = self.steps_here(py, moves, n, off, &lim, budget, bits, &rel_of, &base_of, &terms, given, needed, &none);
+        self.in_steps = false;
+        res
+    }
+}
+
+impl CoreProgram {
+    #[allow(clippy::too_many_arguments, clippy::type_complexity)]
+    fn steps_here<'py>(&mut self, py: Python<'py>, moves: Vec<(usize, usize)>, n: usize, off: i64, lim: &Limits, budget: usize,
+                       bits: u32, rel_of: &Bound<'py, PyAny>, base_of: &Bound<'py, PyAny>, terms: &Bound<'py, CoreTerms>,
+                       given: Vec<(usize, Py<CoreRel>)>, needed: Option<Vec<bool>>, none: &Bound<'py, PyAny>)
+                       -> PyResult<(usize, Vec<Event>, Vec<(String, Py<CoreRel>)>)> {
+        use std::cmp::Reverse;
+        // (per stratum evaluated: its last levels, seconds and (top, gained) per own predicate)
+        let mut last: Vec<Option<(u64, f64, Vec<(i64, usize)>)>> = (0..self.strata.len()).map(|_| None).collect();
+        let mut undo_buf: Vec<(usize, Option<Py<CoreRel>>)> = Vec::new();
         let mut done_steps = 0usize;
         let mut given = Some(given);
+        if self.seen.len() != self.strata.len() {
+            self.seen = vec![0; self.strata.len()];
+        }
+        let mut heap = std::mem::take(&mut self.heap);
+        let mut step_ev: Vec<(usize, u64, f64, Vec<(i64, usize)>)> = Vec::new();
         'steps: for _ in 0..n {
-            let snap: Vec<Option<Py<CoreRel>>> = self.store.iter().map(|r| r.as_ref().map(|h| h.clone_ref(py))).collect();
-            let mut heap: BinaryHeap<Reverse<usize>> = BinaryHeap::new();
+            undo_buf.clear();
+            self.undo = Some(std::mem::take(&mut undo_buf));
+            heap.clear();
+            step_ev.clear();
+            self.stamp = self.stamp.wrapping_add(1);
+            if self.stamp == 0 {
+                self.seen.iter_mut().for_each(|x| *x = 0);
+                self.stamp = 1;
+            }
             let mut ok = true;
             for (p, h) in given.take().unwrap_or_default() {   // (facts changed since the last run: the first step's)
-                self.store[p] = Some(h);
+                self.put(p, Some(h));
                 heap.extend(self.readers[p].iter().map(|&j| Reverse(j)));
             }
-            let mut moved = Vec::with_capacity(moves.len());
-            for &(_, q) in &moves {
-                match &self.store[q] {
-                    Some(h) => moved.push(h.clone_ref(py)),
+            for &(p, q) in &moves {
+                match self.store[q].as_ref().map(|h| h.clone_ref(py)) {
+                    Some(h) => {
+                        self.put(p, Some(h));
+                        heap.extend(self.readers[p].iter().map(|&j| Reverse(j)));
+                    }
                     None => {
                         ok = false;
                         break;
                     }
                 }
             }
-            if ok {
-                for (&(p, _), h) in moves.iter().zip(moved) {
-                    self.store[p] = Some(h);
-                    heap.extend(self.readers[p].iter().map(|&j| Reverse(j)));
-                }
-            }
-            let mut seen = vec![false; self.strata.len()];
-            let mut step_ev: Vec<(usize, u64, f64, Vec<(i64, usize)>)> = Vec::new();
             while ok {
                 let Some(Reverse(k)) = heap.pop() else { break };
-                if seen[k] {
+                if self.seen[k] == self.stamp {
                     continue;
                 }
-                seen[k] = true;
+                self.seen[k] = self.stamp;
                 if needed.as_ref().is_some_and(|w| !w[k]) {
                     continue;   // (not wanted: not evaluated - as run leaves it)
                 }
-                if self.strata[k].rust.as_ref().is_none_or(|m| m.inputs.iter().any(|&q| self.names[q].starts_with("@collect/"))) {
-                    ok = false;   // (a stratum of the engine's, or one reading a collect table: the engine folds
-                    break;        //  those from relations this step may have changed - it must be told first)
+                if self.strata[k].rust.is_none() {
+                    ok = false;   // (a stratum of the engine's)
+                    break;
                 }
                 let (mut evs, mut more) = (Vec::new(), Vec::new());
-                let res = self.eval(py, k, off, &lim, budget, &rel_of, &base_of, &terms, &none, &mut evs, &mut more, false);
+                let res = self.eval(py, k, off, lim, budget, rel_of, base_of, terms, none, &mut evs, &mut more, false);
                 let got = match res {
                     Ok(g) => g,
                     Err(e) if e.is_instance_of::<pyo3::exceptions::PyArithmeticError>(py) => None,   // (rebias: the engine's)
                     Err(e) => {
-                        self.store = snap;
+                        self.undo_step();
+                        self.heap = heap;
                         return Err(e);
                     }
                 };
@@ -1009,29 +1317,39 @@ impl CoreProgram {
                 }
             }
             if !ok {
-                self.store = snap;
+                self.undo_step();
                 break 'steps;
             }
-            for (k, levels, secs, tops) in step_ev {
-                last.insert(k, (levels, secs, tops));
+            for (k, levels, secs, tops) in step_ev.drain(..) {
+                last[k] = Some((levels, secs, tops));
             }
             done_steps += 1;
             // (the relations this step replaced, if nothing else holds them: their memory for the
             // strata that made them - a state's, for its next state's stratum)
-            for (q, old) in snap.into_iter().enumerate() {
+            let mut log = self.undo.take().unwrap_or_default();
+            for (q, old) in log.drain(..) {
                 let Some(old) = old else { continue };
                 if self.store[q].as_ref().is_some_and(|h| h.as_ptr() == old.as_ptr()) || old.get_refcnt(py) != 1 {
                     continue;
                 }
                 let to = moves.iter().find(|&&(p, _)| p == q).map_or(q, |&(_, src)| src);
                 if self.pool[to].is_none() {
-                    let mut b = old.bind(py).borrow_mut();
-                    self.pool[to] = Some(std::mem::replace(&mut b.rel, Rel::new(0)));
+                    {
+                        let mut b = old.bind(py).borrow_mut();
+                        self.pool[to] = Some(std::mem::replace(&mut b.rel, Rel::new(0)));
+                    }
+                    if self.pypool[to].is_none() {
+                        self.pypool[to] = Some(old);   // (the object too: emptied, for the next result)
+                    }
                 }
             }
+            undo_buf = log;
         }
-        let mut events = Vec::with_capacity(last.len());
-        for (k, (levels, secs, tops)) in last {
+        self.undo = None;
+        self.heap = heap;
+        let mut events = Vec::new();
+        for (k, l) in last.into_iter().enumerate() {
+            let Some((levels, secs, tops)) = l else { continue };
             let preds = self.strata[k].own.iter().zip(tops)
                 .map(|(&q, (top, gained))| (self.names[q].clone(), self.store[q].as_ref().map(|h| h.clone_ref(py)), top, gained))
                 .collect();
@@ -1050,6 +1368,24 @@ impl CoreProgram {
 }
 
 impl CoreProgram {
+    /// A step undone: the store as it was before it.
+    fn undo_step(&mut self) {
+        if let Some(u) = self.undo.take() {
+            for (q, old) in u.into_iter().rev() {
+                self.store[q] = old;
+            }
+        }
+    }
+
+    /// store[q] = h - logged while a step may still be undone (steps).
+    #[inline]
+    fn put(&mut self, q: usize, h: Option<Py<CoreRel>>) {
+        let old = std::mem::replace(&mut self.store[q], h);
+        if let Some(u) = self.undo.as_mut() {
+            u.push((q, old));
+        }
+    }
+
     /// Hand the engine what the Rust strata did since it was last told; the predicates whose
     /// volatility changed (their readers to look at too).
     fn flush<'py>(&mut self, py: Python<'py>, apply: &Bound<'py, PyAny>, events: &mut Vec<Event>) -> PyResult<Vec<usize>> {
@@ -1067,12 +1403,41 @@ impl CoreProgram {
     /// did (the aux relation may be one of theirs); more: the predicates whose volatility that
     /// changed.
     #[allow(clippy::too_many_arguments)]
+    #[allow(clippy::too_many_arguments)]
     fn rel_told<'py>(&mut self, py: Python<'py>, q: usize, rel_of: &Bound<'py, PyAny>, apply: &Bound<'py, PyAny>,
-                     events: &mut Vec<Event>, more: &mut Vec<usize>) -> PyResult<Option<Py<CoreRel>>> {
+                     events: &mut Vec<Event>, more: &mut Vec<usize>, terms: &Bound<'py, CoreTerms>, off: i64)
+                     -> PyResult<Option<Py<CoreRel>>> {
         if self.store[q].is_none() && self.names[q].starts_with("@collect/") {
+            // (folded here, from the aux relation as this run has it - else the engine folds it,
+            // told first what the Rust strata did)
+            if let Some(t) = self.fold_here(py, q, rel_of, terms, off)? {
+                return Ok(Some(t));
+            }
+            if self.in_steps {
+                return Ok(None);   // (the engine's - this step is undone)
+            }
             more.extend(self.flush(py, apply, events)?);
         }
         self.rel(py, q, rel_of)
+    }
+
+    /// Collect table q (@collect/aux/kind/k/f) folded from its aux relation here (CoreTerms.fold);
+    /// None: not here (no aux relation in Rust, or a group this does not fold).
+    fn fold_here<'py>(&mut self, py: Python<'py>, q: usize, rel_of: &Bound<'py, PyAny>, terms: &Bound<'py, CoreTerms>,
+                      off: i64) -> PyResult<Option<Py<CoreRel>>> {
+        let name = self.names[q]["@collect/".len()..].to_string();
+        let parts: Vec<&str> = name.rsplitn(4, '/').collect();
+        if parts.len() != 4 {
+            return Ok(None);
+        }
+        let (f, k, kind, aux) = (parts[0].parse::<usize>(), parts[1].parse::<usize>(), parts[2], parts[3]);
+        let (Ok(f), Ok(k), Some(&a)) = (f, k, self.ids.get(aux)) else { return Ok(None) };
+        let Some(arel) = self.rel(py, a, rel_of)? else { return Ok(None) };
+        if terms.borrow().off != off {
+            return Ok(None);
+        }
+        let got = terms.borrow_mut().fold(off, &arel.borrow(py).rel, kind, k, f);
+        got.map(|r| Py::new(py, CoreRel { rel: r })).transpose()
     }
 
     /// The relation of predicate q as the engine has it (kept, or asked for); None: the engine
@@ -1084,7 +1449,7 @@ impl CoreProgram {
         let r: Option<Py<CoreRel>> = rel_of.call1((self.names[q].as_str(),))?.extract()?;
         if let Some(r) = &r {
             if !self.names[q].starts_with("@collect/") {   // (a collect table: asked for each time - the engine keeps it)
-                self.store[q] = Some(r.clone_ref(py));
+                self.put(q, Some(r.clone_ref(py)));
             }
         }
         Ok(r)
@@ -1096,15 +1461,15 @@ impl CoreProgram {
     fn eval<'py>(&mut self, py: Python<'py>, k: usize, off: i64, lim: &Limits, budget: usize, rel_of: &Bound<'py, PyAny>,
                  base_of: &Bound<'py, PyAny>, terms: &Bound<'py, CoreTerms>, apply: &Bound<'py, PyAny>,
                  events: &mut Vec<Event>, more: &mut Vec<usize>, full: bool) -> PyResult<Option<(RawEvent, Vec<usize>)>> {
-        let t0 = Instant::now();
+        let t0 = if self.in_steps { None } else { Some(Instant::now()) };   // (steps: no times kept)
         let (inputs, own, rows_max) = {
             let m = self.strata[k].rust.as_ref().unwrap();
             (m.inputs.clone(), self.strata[k].own.clone(), m.rows_max.unwrap_or(self.rows_max))
         };
         let mut rels: Vec<Py<CoreRel>> = Vec::with_capacity(inputs.len());
         let mut rows = 0usize;
-        for &q in &inputs {
-            let Some(r) = self.rel_told(py, q, rel_of, apply, events, more)? else {
+        for &q in inputs.iter() {
+            let Some(r) = self.rel_told(py, q, rel_of, apply, events, more, terms, off)? else {
                 return Ok(None);   // (a table: the engine's)
             };
             rows += r.borrow(py).rel.n;
@@ -1116,7 +1481,7 @@ impl CoreProgram {
         // (a large result last time: the engine's - its incremental updates and kept results may
         // beat evaluating it again here)
         let mut last = 0usize;
-        for &q in &own {
+        for &q in own.iter() {
             if let Some(r) = &self.store[q] {
                 last += r.borrow(py).rel.n;
             }
@@ -1125,7 +1490,7 @@ impl CoreProgram {
             return Ok(None);
         }
         let mut base: Vec<Vec<Id>> = Vec::with_capacity(own.len());
-        for &q in &own {
+        for &q in own.iter() {
             if self.base[q] {
                 let a: Option<PyReadonlyArray2<'py, i64>> = base_of.call1((self.names[q].as_str(),))?.extract()?;
                 base.push(match a {
@@ -1138,16 +1503,15 @@ impl CoreProgram {
         }
         let m = self.strata[k].rust.as_ref().unwrap();
         let st = m.st.borrow(py);
-        let bound: Vec<Bound<'py, CoreRel>> = rels.iter().map(|r| r.bind(py).clone()).collect();
-        let in_ix = st.prepare(&bound)?;
-        let refs: Vec<PyRef<'py, CoreRel>> = bound.iter().map(|r| r.borrow()).collect();
+        let in_ix = st.prepare_py(py, &rels)?;
+        let refs: Vec<PyRef<'_, CoreRel>> = rels.iter().map(|r| r.borrow(py)).collect();
         let inp: Vec<&Rel> = refs.iter().map(|r| &r.rel).collect();
         let own_rows: Vec<&[Id]> = base.iter().map(|v| v.as_slice()).collect();
         let ar = Arith::new(off);
         let host = m.host.bind(py).clone();
         let mut pool: Vec<Option<Rel>> = own.iter().map(|&q| self.pool[q].take()).collect();
         let mut t = terms.borrow_mut();
-        let mut h = PyHost { py, obj: &host, terms: &mut t, err: None };
+        let mut h = PyHost { py, obj: &host, terms: &mut t, err: None, calls: &st.st.calls };
         let res = st.st.run_full_reusing(&ar, &mut h, &inp, &in_ix, &own_rows, &[], false, budget, lim, true, &mut pool);
         if let Some(e) = h.err.take() {
             return Err(e);
@@ -1181,12 +1545,18 @@ impl CoreProgram {
                 preds.push((q, None, top, gained));
                 self.pool[q] = Some(rel);   // (the same rows as before: this one's memory for the next run)
             } else {
-                let h = Py::new(py, CoreRel { rel })?;
-                self.store[q] = Some(h.clone_ref(py));
+                let h = match self.pypool[q].take() {
+                    Some(h) => {   // (an emptied object of this predicate's, held by nobody: refilled)
+                        h.borrow_mut(py).rel = rel;
+                        h
+                    }
+                    None => Py::new(py, CoreRel { rel })?,
+                };
+                self.put(q, Some(h.clone_ref(py)));
                 preds.push((q, Some(h), top, gained));
                 changed.push(q);
             }
         }
-        Ok(Some(((k, preds, out.levels, t0.elapsed().as_secs_f64()), changed)))
+        Ok(Some(((k, preds, out.levels, t0.map_or(0.0, |t| t.elapsed().as_secs_f64())), changed)))
     }
 }

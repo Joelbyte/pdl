@@ -342,3 +342,91 @@ def test_steps_take_the_loop_into_rust(monkeypatch):
     monkeypatch.setattr(Engine, "_run", lambda self: runs.append(1) or orig(self))
     e.steps(STEP_CARRY, 40)
     assert len(runs) <= 1 and next(iter(e.tuples("tick")))[0] == 40
+
+
+ORDER_SRC = r"""
+v(1). v(2). v(2.0). v(-3). v(0.5). v(a). v(b). v('B'). v("s"). v("t"). v(f(1)). v(f(a)). v(g(1, 2)). v(f(1, 1)).
+v([]). v([1, 2]). v([a]). v(f).
+lt(X, Y) :- v(X), v(Y), X @< Y.
+ge(X, Y) :- v(X), v(Y), X @>= Y.
+cmp(O, X, Y) :- v(X), v(Y), compare(O, X, Y).
+l(1, [b, 2, a, "s", 2.0, f(1), 1, a, [], g(1, 2)]).
+l(2, [z, y, x]).
+l(3, []).
+ms(K, S) :- l(K, L), msort(L, S).
+so(K, S) :- l(K, L), sort(L, S).
+kp(1, [b-2, a-1, 2-x, a-0, f(1)-y, "s"-z]).
+kp(2, [1-a, 1.0-b]).
+ks(K, S) :- kp(K, L), keysort(L, S).
+"""
+
+
+def test_standard_order_in_rust(monkeypatch):
+    """@< and the rest, compare/3, msort/2, sort/2 and keysort/2 in Rust (the standard order, on
+    the terms mirror) give what the Python path gives - numbers, an integer and an equal float,
+    atoms, strings, zero-arity terms, compound terms and lists - and those strata are Rust's."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    out = {}
+    for cfg in ("rust", "python"):
+        monkeypatch.setenv("PDL_CORE", cfg)
+        monkeypatch.setenv("PDL_PATH", "tuple")
+        e = Engine(ORDER_SRC, device="cpu")
+        e.run()
+        out[cfg] = {p: sorted(map(repr, e.tuples(p))) for p in ("lt", "ge", "cmp", "ms", "so", "ks")}
+        if cfg == "rust":
+            paths = {p: st.path for st in e.stats for p in st.preds}
+            assert all(paths[p] == "tuple:rust" for p in ("lt", "ge", "cmp", "ms", "so", "ks")), paths
+    assert out["rust"] == out["python"]
+
+
+FOLD_SRC = r"""
+s(a, 1). s(a, 2). s(a, 2). s(b, 0.5). s(b, 1). s(b, 2.5). s(c, x). s(c, y). s(c, x). s(d, f(1)). s(d, 1).
+w(a, 3, p). w(a, 3, k). w(a, 1, z). w(b, x, q). w(b, y, r). w(b, y, a).
+n(K, N) :- s(K, _), aggregate_all(count, s(K, _), N).
+t(K, S) :- s(K, _), aggregate_all(sum(V), s(K, V), S).
+bg(K, L) :- s(K, _), findall(V, s(K, V), L0), msort(L0, L).
+st(K, L) :- s(K, _), setof(V, s(K, V), L).
+mx(K, M) :- s(K, _), aggregate_all(max(V), s(K, V), M).
+mn(K, M) :- s(K, _), aggregate_all(min(V), s(K, V), M).
+mw(K, M) :- w(K, _, _), aggregate_all(max(V, W), w(K, V, W), M).
+nw(K, M) :- w(K, _, _), aggregate_all(min(V, W), w(K, V, W), M).
+"""
+
+
+def test_collect_tables_folded_in_rust(monkeypatch):
+    """findall, setof and aggregate_all's tables folded in Rust (CoreTerms.fold) - count, sums of
+    integers and of floats, lists in the standard order, sets, max and min of numbers and of
+    other terms, with witnesses - give what Python's fold gives."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    out = {}
+    for cfg in ("rust", "python"):
+        monkeypatch.setenv("PDL_CORE", cfg)
+        monkeypatch.setenv("PDL_PATH", "tuple")
+        e = Engine(FOLD_SRC, device="cpu")
+        e.run()
+        out[cfg] = {p: sorted(map(repr, e.tuples(p))) for p in ("n", "t", "bg", "st", "mx", "mn", "mw", "nw")}
+    assert out["rust"] == out["python"]
+
+
+def test_steps_keep_strata_reading_collect_tables_in_rust(monkeypatch):
+    """A game whose step counts with aggregate_all: its steps stay in Rust (the tables folded
+    there), and give what a call a step gives."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    monkeypatch.setenv("PDL_PATH", "tuple")
+    src = STEP_GAME + "busy(N) :- aggregate_all(count, mon(_, _, _), N).\nnear(L) :- findall(I, caught(I), L).\n"
+    a, b = _step_game(src[len(STEP_GAME):]), _step_game(src[len(STEP_GAME):])
+    runs = []
+    orig = Engine._run
+    monkeypatch.setattr(Engine, "_run", lambda self: runs.append(1) or orig(self))
+    a.steps(STEP_CARRY, 20)
+    assert len(runs) <= 1
+    for _ in range(20):
+        b.carry(STEP_CARRY)
+        b.run()
+    assert _state(a) == _state(b) and a.tuples("busy") == b.tuples("busy") and a.tuples("near") == b.tuples("near")

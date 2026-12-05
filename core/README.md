@@ -7,13 +7,17 @@ crate runs it natively. The Python engine stays the reference: the same plans
 `pdl/core.py`. Without the module, PDL runs in Python, as before.
 
 What it runs: rules with terms (built and taken apart), built-in calls, findall and the body
-aggregates, and aggregated heads - `min` and `max` (the best row per group, recursion too) and
+aggregates (their tables folded here too: counts, sums, lists, sets, min and max with witnesses),
+the standard order of terms (`@<` and the rest; `compare/3`, `msort/2`, `sort/2` and `keysort/2`
+done here - atoms' and strings' texts mirrored from the symbol table), and aggregated heads - `min` and `max` (the best row per group, recursion too) and
 `sum` (every derivation summed per group; in a recursion whose rules each read one atom of the
 stratum, increments iterated to the fixpoint as the tensor path does, with its tolerance for
 float sums and its error for cyclic counts). What stays on the tensor path
 (`pdl/core_ir.py:why_not` says why): other head aggregates, a recursive sum with two atoms of its
-stratum in one rule (derivation trees), weights and constraints, external predicates and
-comparisons of the standard order.
+stratum in one rule (derivation trees), weights and constraints, external predicates. The other
+built-ins are Python's (strings and numbers formatted as Python does - duplicating them would be
+large); their answers are kept from run to run (a built-in is a function of its arguments: the
+same ids in, the same out, while the integer offset is the same).
 
 A simulation's steps (`Engine.steps(carry, n)`, `CoreProgram.steps`) run here whole when every
 stratum the carried states reach is Rust's: each step the states become their next states'
