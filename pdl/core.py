@@ -27,6 +27,10 @@ except ImportError:   # pragma: no cover
     _rs = None
 
 
+SUM_CYCLE = ("no fixpoint for {scc} after {n} iterations (cyclic derivations give infinite counts; "
+             "for float sums: not converging to the tolerance)")
+
+
 def available() -> bool:
     """Is the Rust path there (built and not turned off: PDL_CORE=python)?"""
     return _rs is not None and os.environ.get("PDL_CORE", "rust") != "python"
@@ -48,7 +52,8 @@ def compile_stratum(engine, scc, rules) -> "Stratum | None":
     fs = frozenset(scc)
     # (and the float columns of its own predicates: an integer there is stored as a float, a sum
     # head's column summed as floats - a column that came to hold floats compiles it again)
-    off = (engine.symbols.off, tuple(sorted((p, tuple(sorted(engine.float_cols.get(p, ())))) for p in scc)))
+    off = (engine.symbols.off, tuple(sorted((p, tuple(sorted(engine.float_cols.get(p, ())))) for p in scc)),
+           engine.max_iterations, engine.tolerance, engine.abs_tolerance)   # (a recursive sum's: in its IR)
     m = memo.get(fs)
     if m is not None and m[1] == off and len(m[0]) == len(rules) and all(a is b for a, b in zip(m[0], rules)):
         return m[2]
@@ -121,12 +126,78 @@ def fold_table(e, name, rel) -> np.ndarray:
 
 
 def terms_of(engine):
-    """The Rust side's cache of the engine's terms (CoreTerms), kept on its symbol table."""
+    """The Rust side's terms (CoreTerms), kept on the engine's symbol table: its terms mirrored
+    (sync_terms - before a Rust run) and the new ones made in Rust written to it (flush_terms -
+    before Python reads anything, and after)."""
     s = engine.symbols
     t = s.__dict__.get("_core_terms")
     if t is None:
         t = s._core_terms = _rs.CoreTerms()
+        t.reset(s.off)
     return t
+
+
+def entries_since(s, start):
+    """(start, functor codes, arguments -1 padded, arity per functor code) of the symbol table's
+    entries start.. - None if there are none."""
+    n = len(s.strings)
+    if n <= start:
+        return None
+    k = len(s._argb)
+    args = np.stack([a[start:n] for a in s._argb], axis=1) if k else np.empty((n - start, 0), np.int64)
+    return start, np.ascontiguousarray(s._funb[start:n]), np.ascontiguousarray(args), [a for _, a in s._fname]
+
+
+def sync_terms(engine):
+    """The Rust side's mirror of the symbol table, brought up to date (a new integer offset:
+    made again)."""
+    s = engine.symbols
+    t = s.__dict__.get("_core_terms") or terms_of(engine)
+    if t.pending():
+        write_terms(s, *t.take())
+    n = len(s.strings)
+    if t.synced == n and t.off == s.off:   # (as it was: most calls - nothing to do)
+        return t
+    if t.off != s.off or t.synced > n:
+        t.reset(s.off)
+    got = entries_since(s, t.synced)
+    if got is not None:
+        t.sync(*got)
+    return t
+
+
+def write_terms(s, first, codes, args):
+    """Terms made in Rust into the symbol table, as entries first, first + 1, ... (numbered
+    there: the table must not have grown under them); a packable one in its functor's sorted
+    table, the others in the dict - where compound_ids looks."""
+    if not codes:
+        return
+    if len(s.strings) != first:
+        raise RuntimeError(f"Rust terms: {len(s.strings) - first} entries added under the run's new terms")
+    s._add_terms(list(codes), [tuple(a) for a in args])
+    packed = {}
+    for j, (code, a) in enumerate(zip(codes, args), first):
+        functor, k = s._fname[code]
+        w = 63 // k if k else 0
+        if 0 < k <= 3 and min(a) >= 0 and max(a) < 1 << w:
+            key = 0
+            for x in a:
+                key = (key << w) | x
+            ks, es = packed.setdefault((functor, k), ([], []))
+            ks.append(key)
+            es.append(j)
+        else:
+            s.index[(functor, tuple(a))] = j
+            s.strings[j] = (functor, tuple(a))
+    for (functor, k), (ks, es) in packed.items():
+        s._register_packed(functor, k, ks, es)
+
+
+def flush_terms(engine):
+    """The terms made in Rust since, written to the symbol table."""
+    t = engine.symbols.__dict__.get("_core_terms")
+    if t is not None and t.pending():
+        write_terms(engine.symbols, *t.take())
 
 
 class Handles(dict):
@@ -141,6 +212,13 @@ class Host:
 
     def __init__(self, engine, calls):
         self.e, self.s, self.calls = engine, engine.symbols, calls
+
+    def write_terms(self, first, codes, args):
+        """(a run's built-in call is next: it decodes) the terms made in Rust so far"""
+        write_terms(self.s, first, codes, args)
+
+    def entries_since(self, start):
+        return entries_since(self.s, start)
 
     def make(self, code, args):
         """The term's id, made if new - where compound_ids keeps it: the sorted table of its
@@ -219,6 +297,7 @@ class Stratum:
         self.inputs = list(self.st.inputs)
         self.recursive = self.st.recursive
         self.agg = set(ir.get("agg", {}))   # (min / max heads: their rows come back as the best per group)
+        self.sums = set(ir.get("sums", {}))
         self.host = Host(engine, ir.get("calls", []))
         self.kept, self.kept_in = {}, None   # (per rule: (its key, its rows) - see run_full)
         self.took = None   # (the last run's seconds: rows kept per rule only where runs cost)
@@ -306,6 +385,8 @@ class Stratum:
             raise RuntimeError(f"no fixpoint for {self.scc} after {value} iterations "
                                "(diverging arithmetic, max over a growing cycle, or terms that "
                                "keep growing: bound the recursion, or evaluate on demand?)")
+        if status == "cycle":
+            raise RuntimeError(SUM_CYCLE.format(scc=self.scc, n=value))
         if status == "timeout":
             self.e._tick()
             raise RuntimeError(f"{self.scc}: past the deadline")
@@ -331,9 +412,13 @@ class Stratum:
             keys.append(k)
         t0 = time.perf_counter()
         narrow = [[c for c in range(self.arity[p]) if c not in e.wide_cols.get(p, ())] for p in self.scc]
-        status, value, new, rows, handles, tops = self.st.run_full(
-            [self._host(p) for p in self.inputs], [self._rows(p) for p in self.scc], e.symbols.off,
-            limit, self._timeout(), budget, kept, keep, self.host, self._terms(), True, narrow)
+        inputs, own = [self._host(p) for p in self.inputs], [self._rows(p) for p in self.scc]
+        terms = sync_terms(e)
+        try:
+            status, value, new, rows, handles, tops = self.st.run_full(
+                inputs, own, e.symbols.off, limit, self._timeout(), budget, kept, keep, self.host, terms, True, narrow)
+        finally:
+            flush_terms(e)
         self.took = time.perf_counter() - t0
         if status == "budget":
             return None
@@ -351,16 +436,20 @@ class Stratum:
         a relation too large to index on the host."""
         from . import small
         e = self.e
-        if self.agg:   # (min / max heads in a recursion's tail: tensors keep the bests)
-            return None
+        if self.agg or self.sums:   # (min / max heads in a recursion's tail: tensors keep the bests;
+            return None             # sums: totals, not new tuples)
         for p in self.inputs:
             rel = e.rels.get(p)
             if rel is not None and len(rel) > small.LOWER_MAX:
                 return None
-        status, value, new, left, _, _ = self.st.run_delta(
-            [self._host(p) for p in self.inputs], [self._rows(p) for p in self.scc],
-            [_np(delta.get(p), self.arity[p]) for p in self.scc], e.symbols.off, depth0, small.EXIT,
-            limit, self._timeout(), self.host, self._terms())
+        inputs, own = [self._host(p) for p in self.inputs], [self._rows(p) for p in self.scc]
+        terms = sync_terms(e)
+        try:
+            status, value, new, left, _, _ = self.st.run_delta(
+                inputs, own, [_np(delta.get(p), self.arity[p]) for p in self.scc], e.symbols.off, depth0,
+                small.EXIT, limit, self._timeout(), self.host, terms)
+        finally:
+            flush_terms(e)
         self._stopped(status, value)
         e.core_strata += 1
         e._tick()

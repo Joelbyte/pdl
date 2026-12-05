@@ -49,7 +49,7 @@ def test_timeout_stops_a_run_and_the_next_run_starts_afresh():
 def test_stop_from_another_thread():
     import threading
     e = Engine(LONG, device="cpu")
-    threading.Timer(0.2, lambda: setattr(e, "stop", True)).start()
+    threading.Timer(0.05, lambda: setattr(e, "stop", True)).start()   # (the run takes ~0.3 s: stopped well before)
     with pytest.raises(Timeout):
         e.run()
     e.stop = False

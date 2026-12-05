@@ -116,15 +116,23 @@ pub struct Variant {
 pub struct Rule {
     pub head: usize,
     pub full: Variant,
+    /// it reads a predicate of the stratum (its variants start from new tuples)
+    pub rec: bool,
 }
 
 pub struct Stratum {
     pub calls: Vec<(String, usize)>,
     /// per own predicate: a min / max head's (column, min?)
     pub agg: Vec<Option<(usize, bool)>>,
-    /// per own predicate: a sum head's (column, a float column?) - in a stratum without
-    /// recursion: its base facts and every derivation's value summed per group (sum_rows)
+    /// per own predicate: a sum head's (column, a float column?) - its base facts and every
+    /// derivation's value summed per group (sum_rows); in a recursion, increments iterated
+    /// to the fixpoint (run_sums)
     pub sums: Vec<Option<(usize, bool)>>,
+    /// float sums in a recursion: an increment at most tol x its group's total (or at most
+    /// abs) is added but not propagated (Engine._sum_cut)
+    pub tol: (f64, f64),
+    /// a recursive sum's rounds at most (Engine.max_iterations, else 10000)
+    pub sum_cap: u64,
     /// per own predicate: the columns that may hold floats (an integer there is stored as a
     /// float, as the engine's tensors store it: Engine._floatify)
     pub floats: Vec<Vec<usize>>,
@@ -152,6 +160,8 @@ pub enum Stop {
     Rebias(i128),
     /// past the iteration limit, at this depth
     Limit(u64),
+    /// a recursive sum past the iteration limit (cyclic derivations: an infinite count)
+    Cycle(u64),
     /// past the deadline
     Timeout,
     /// the host failed (its error is the run's)
@@ -378,7 +388,13 @@ impl Stratum {
         })).collect();
         let floats = own.iter().map(|p| ir.get("floats").and_then(|f| f.get(p)).and_then(|c| c.as_array())
             .map(|c| c.iter().filter_map(|x| x.as_u64().map(|v| v as usize)).collect()).unwrap_or_default()).collect();
+        let tol = ir.get("tolerance").and_then(|t| t.as_array()).map(|t| (
+            t.first().and_then(|x| x.as_f64()).unwrap_or(1e-6), t.get(1).and_then(|x| x.as_f64()).unwrap_or(0.0)))
+            .unwrap_or((1e-6, 0.0));
+        let sum_cap = ir.get("sum_cap").and_then(|x| x.as_u64()).unwrap_or(10_000);
         let st = Stratum {
+            sum_cap,
+            tol,
             floats,
             agg,
             sums,
@@ -396,7 +412,8 @@ impl Stratum {
         for r in ir["rules"].as_array().unwrap() {
             let head = c.st.own.iter().position(|p| p == r["head"].as_str().unwrap()).unwrap();
             let full = c.variant(&r["full"], head)?;
-            c.st.rules.push(Rule { head, full });
+            let rec = !r["deltas"].as_array().unwrap().is_empty();
+            c.st.rules.push(Rule { head, full, rec });
             for d in r["deltas"].as_array().unwrap() {
                 let p = c.st.own.iter().position(|q| q == d["pred"].as_str().unwrap()).unwrap();
                 let v = c.variant(&d["ops"], head)?;
@@ -416,10 +433,20 @@ impl Stratum {
         inputs.iter_mut().enumerate().map(|(k, r)| self.in_ix[k].iter().map(|c| r.index(c)).collect()).collect()
     }
 
-    fn own_rels(&self, own: &[&[Id]]) -> Vec<Rel> {
-        let mut rels: Vec<Rel> = self.own_arity.iter().zip(&self.agg).map(|(&a, g)| match g {
-            Some((pos, min)) => Rel::with_best(a, *pos, *min),
-            None => Rel::new(a),
+    fn own_rels(&self, own: &[&[Id]], pool: &mut [Option<Rel>]) -> Vec<Rel> {
+        // (a relation this stratum made before and nobody holds any more: cleared and reused -
+        // no allocation; else a new one)
+        let mut rels: Vec<Rel> = self.own_arity.iter().zip(&self.agg).enumerate().map(|(k, (&a, g))| {
+            match pool.get_mut(k).and_then(|p| p.take()) {
+                Some(mut r) if r.arity == a && r.has_best() == g.is_some() => {
+                    r.clear();
+                    r
+                }
+                _ => match g {
+                    Some((pos, min)) => Rel::with_best(a, *pos, *min),
+                    None => Rel::new(a),
+                },
+            }
         }).collect();
         for (k, r) in rels.iter_mut().enumerate() {
             for cols in &self.own_ix[k] {
@@ -468,10 +495,22 @@ impl Stratum {
 
     pub fn run_full(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
                     kept: &[Option<&[Id]>], keep: bool, budget: usize, lim: &Limits, give: bool) -> Result<Out, Stop> {
-        let rc = RunCx::new(host);
-        let mut rels = self.own_rels(own);
-        let mut base: Vec<usize> = rels.iter().map(|r| r.n).collect();
+        self.run_full_reusing(ar, host, inputs, in_ix, own, kept, keep, budget, lim, give, &mut [])
+    }
+
+    /// run_full, its relations made in pool's (per own predicate: an earlier result of this
+    /// stratum's that nobody holds, or None).
+    #[allow(clippy::too_many_arguments)]
+    pub fn run_full_reusing(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
+                            kept: &[Option<&[Id]>], keep: bool, budget: usize, lim: &Limits, give: bool,
+                            pool: &mut [Option<Rel>]) -> Result<Out, Stop> {
         let recursive = self.recursive();
+        if recursive && self.sums.iter().any(|s| s.is_some()) {
+            return self.run_sums(ar, host, inputs, in_ix, own, budget, lim, give);
+        }
+        let rc = RunCx::new(host);
+        let mut rels = self.own_rels(own, pool);
+        let mut base: Vec<usize> = rels.iter().map(|r| r.n).collect();
         let mut work: VecDeque<(u32, u32, u64)> = VecDeque::new();
         if recursive {
             for (k, r) in rels.iter().enumerate() {
@@ -576,13 +615,168 @@ impl Stratum {
         Ok(Out { levels, new, left: Vec::new(), rule_rows, rels: Vec::new(), gained })
     }
 
+    /// A recursive stratum of sum heads (each rule linear: at most one atom of the stratum - the
+    /// engine sends no other), as Engine._sum_fixpoint: V1 = the base facts and the rules
+    /// without recursion, summed per group; then each round the recursive rules' variants run
+    /// on the last round's increments (one row per group: its value the increment), and their
+    /// derivations summed per group are the next increments, added to the totals - the product
+    /// rule, linear: no derivation counted twice. A float increment at most tol x its group's
+    /// new total is added but not propagated. More rounds than sum_cap: Stop::Cycle. The relations' rows: the totals, one per group (none for a total of 0).
+    fn run_sums(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
+                budget: usize, lim: &Limits, give: bool) -> Result<Out, Stop> {
+        use crate::value::{f32_key, Num};
+        let rc = RunCx::new(host);
+        let n = self.own.len();
+        let none: Vec<&[Id]> = vec![&[]; n];
+        let rels = self.own_rels(&none, &mut []);   // (the variants read no relation of the stratum but the new tuple)
+        let mut out: Vec<Vec<Id>> = vec![Vec::new(); n];
+        let mut regs = [0u64; MAXREG];
+        let stop = |rc: &RunCx| -> Result<(), Stop> {
+            if let Some(v) = ar.rebias.get() {
+                return Err(Stop::Rebias(v));
+            }
+            if rc.err.get() {
+                return Err(Stop::Host);
+            }
+            Ok(())
+        };
+        for rule in self.rules.iter().filter(|r| !r.rec) {
+            let cx = Cx { ar, own: &rels, inp: inputs, in_ix, rc: &rc };
+            cx.exec(&rule.full.steps, 0, &mut regs, &[], &mut out);
+            stop(&rc)?;
+        }
+        self.floatify(ar, &mut out);
+        // the totals: per own predicate, a group's key (the other columns) -> its index in vals
+        let mut ix: Vec<FxHashMap<Vec<Id>, usize>> = vec![FxHashMap::default(); n];
+        let mut keys: Vec<Vec<Vec<Id>>> = vec![Vec::new(); n];
+        let mut ints: Vec<Vec<i128>> = vec![Vec::new(); n];
+        let mut fls: Vec<Vec<f32>> = vec![Vec::new(); n];
+        let mut delta: Vec<Vec<Id>> = vec![Vec::new(); n];
+        let mut first = true;
+        let cap = self.sum_cap;
+        let mut iters: u64 = 1;
+        loop {
+            let mut any = false;
+            for k in 0..n {
+                let a = self.own_arity[k];
+                let Some((pos, float)) = self.sums[k] else { out[k].clear(); continue };
+                if first {
+                    let mut all = own[k].to_vec();
+                    all.extend_from_slice(&out[k]);
+                    out[k] = all;
+                }
+                let d = sum_rows(ar, a, pos, float, &out[k])?;
+                out[k].clear();
+                let mut next = Vec::new();
+                for t in d.chunks_exact(a) {
+                    let key: Vec<Id> = (0..a).filter(|&c| c != pos).map(|c| t[c]).collect();
+                    let j = match ix[k].get(&key) {
+                        Some(&j) => j,
+                        None => {
+                            ix[k].insert(key.clone(), keys[k].len());
+                            keys[k].push(key);
+                            ints[k].push(0);
+                            fls[k].push(0.0);
+                            keys[k].len() - 1
+                        }
+                    };
+                    let pass = match ar.num(t[pos]) {
+                        Some(Num::F(f)) if float => {
+                            fls[k][j] += f;
+                            let tot = fls[k][j].abs() as f64;
+                            first || (f.abs() as f64) > (self.tol.0 * tot).max(self.tol.1)   // (V1: all of it)
+                        }
+                        Some(Num::I(i)) => {
+                            ints[k][j] += i as i128;
+                            if float {
+                                fls[k][j] += i as f32;
+                            }
+                            true
+                        }
+                        _ => false,
+                    };
+                    if pass {
+                        next.extend_from_slice(t);
+                    }
+                }
+                if keys[k].len() > budget {
+                    return Err(Stop::Budget);
+                }
+                any |= !next.is_empty();
+                delta[k] = next;
+            }
+            first = false;
+            if !any {
+                break;
+            }
+            if iters >= cap {
+                return Err(Stop::Cycle(iters));
+            }
+            check(&Limits { limit: None, deadline: lim.deadline }, 0)?;
+            for k in 0..n {
+                let a = self.own_arity[k];
+                if a == 0 || self.variants[k].is_empty() {
+                    continue;
+                }
+                for row in delta[k].chunks_exact(a) {
+                    for v in &self.variants[k] {
+                        let cx = Cx { ar, own: &rels, inp: inputs, in_ix, rc: &rc };
+                        cx.exec(&v.steps, 0, &mut regs, row, &mut out);
+                    }
+                }
+                stop(&rc)?;
+                let pending: usize = out.iter().zip(&self.own_arity).map(|(o, &a)| o.len() / a.max(1)).sum();
+                if pending > budget.saturating_mul(4) {
+                    return Err(Stop::Budget);
+                }
+            }
+            self.floatify(ar, &mut out);
+            iters += 1;
+        }
+        let mut rows: Vec<Vec<Id>> = vec![Vec::new(); n];
+        for k in 0..n {
+            let a = self.own_arity[k];
+            let Some((pos, float)) = self.sums[k] else { continue };
+            for (j, key) in keys[k].iter().enumerate() {
+                let v = if float {
+                    let x = fls[k][j];
+                    if !x.is_finite() {
+                        return Err(Stop::Budget);
+                    }
+                    if x == 0.0 {
+                        continue;
+                    }
+                    (f32_key(x) << 2) | 3
+                } else {
+                    if ints[k][j] == 0 {
+                        continue;
+                    }
+                    match ar.iid(ints[k][j]) {
+                        Some(v) => v,
+                        None => return Err(match ar.rebias.get() { Some(r) => Stop::Rebias(r), None => Stop::Budget }),
+                    }
+                };
+                let mut it = key.iter();
+                for c in 0..a {
+                    rows[k].push(if c == pos { v } else { *it.next().unwrap() });
+                }
+            }
+        }
+        let gained: Vec<usize> = rows.iter().zip(&self.own_arity).map(|(r, &a)| r.len() / a.max(1)).collect();
+        if give {
+            let rels = rows.iter().zip(&self.own_arity).map(|(r, &a)| Rel::from_flat(a, r)).collect();
+            return Ok(Out { levels: iters, new: Vec::new(), left: Vec::new(), rule_rows: Vec::new(), rels, gained });
+        }
+        Ok(Out { levels: iters, new: rows, left: Vec::new(), rule_rows: Vec::new(), rels: Vec::new(), gained })
+    }
+
     /// A recursive stratum's delta expanded (own: its relations now, the delta's rows among
     /// them; delta: per own predicate, flat rows) until no work is left or more than `exit`
     /// tuples wait. depth0: the delta's depth.
     pub fn run_delta(&self, ar: &Arith, host: &mut dyn Host, inputs: &[&Rel], in_ix: &[Vec<usize>], own: &[&[Id]],
                      delta: &[&[Id]], depth0: u64, exit: usize, lim: &Limits) -> Result<Out, Stop> {
         let rc = RunCx::new(host);
-        let mut rels = self.own_rels(own);
+        let mut rels = self.own_rels(own, &mut []);
         let mut work: VecDeque<(u32, u32, u64)> = VecDeque::new();
         for (k, flat) in delta.iter().enumerate() {
             let a = self.own_arity[k];
@@ -843,7 +1037,7 @@ impl<'a, 'h> Cx<'a, 'h> {
                 if !self.key(key, regs, &mut buf) {
                     return;
                 }
-                for &i in rel.lookup(self.ix(*s, *j), &buf[..key.len()]) {
+                for i in rel.lookup(self.ix(*s, *j), &buf[..key.len()]) {
                     if self.matches(m, rel.row(i as usize), regs) {
                         self.exec(steps, pc + 1, regs, delta, out);
                     }
@@ -998,7 +1192,7 @@ impl<'a, 'h> Cx<'a, 'h> {
                     }
                     return;
                 }
-                for &i in rows {
+                for i in rows {
                     if self.matches(m, rel.row(i as usize), regs) {
                         self.exec(steps, pc + 1, regs, delta, out);
                     }

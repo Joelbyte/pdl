@@ -127,6 +127,17 @@ def rows_json(e, rows) -> list:
     return [list(t) for t in zip(*cols)]
 
 
+def _enc_cache(e):
+    """(the engine's EncCache - its strings' and terms' page values, kept in Rust - and the
+    callback that encodes one it has not met): for CoreRel.encoded / diff_encoded."""
+    from .. import core as pcore
+    s = e.symbols
+    c = s.__dict__.get("_enc_cache")
+    if c is None or c[0].off != s.off:
+        c = s._enc_cache = (pcore._rs.EncCache(s.off), lambda i: enc(s.decode(i)))
+    return c
+
+
 def col_json(e, pred, rows=None) -> dict:
     """A relation's answers (or these rows of ids of it) as columns for a page: integers as
     base64 int8, int16 or int32 (the smallest that holds them; float64 when none does), floats
@@ -178,8 +189,16 @@ def _next_state(e, p, q):
     if not size(an) and not (size(dn) and size(p)):   # (nothing added, nothing taken: no rows made - a
         return None                                    #  Rust result's are copied out only when read)
     from .. import core as pcore
-    if pcore.available() and e.device.type == "cpu" and hasattr(pcore._rs, "next_state"):   # (in Rust:
-        import numpy as np                       # p__add and p__del read as the handles they are)
+    if pcore.available() and e.device.type == "cpu" and hasattr(pcore._rs, "next_state_rel"):   # (in Rust:
+        k = e.arity.get(p, e.arity.get(q, 1))    # p, p__add and p__del read as the handles they are, and
+        handle = lambda name: (None if name not in e.rels or not len(e.rels[name]) else e.rels[name].core  # the
+                               if e.rels[name].core is not None else pcore._rs.CoreRel(k, pcore._np(e.rels[name].rows, k)))
+        got = pcore._rs.next_state_rel(k, handle(p), handle(an), handle(dn))   # new state a Rust relation: the
+        if got is None:                                                          # facts view it, no copy)
+            return None
+        return got[0], ("rows",) + tuple(got[1])
+    if pcore.available() and e.device.type == "cpu" and hasattr(pcore._rs, "next_state"):
+        import numpy as np
         k = e.arity.get(p, e.arity.get(q, 1))
         handle = lambda name: (None if name not in e.rels or not len(e.rels[name]) else e.rels[name].core
                                if e.rels[name].core is not None else pcore._rs.CoreRel(k, pcore._np(e.rels[name].rows, k)))
@@ -1280,8 +1299,13 @@ class Workspace:
                 elif rows and pred not in e.arity and f"{pred}/{len(rows[0])}" in e.arity:   # (name/n: see by_arity)
                     pred = f"{pred}/{len(rows[0])}"
                 e.set_facts(pred, [tuple(dec(v) for v in r) for r in rows], arity=None if rows else e.arity.get(pred, 1))
-            once = [q for p in once for q in ([p] if p in e.arity else [v for k, v in names.items() if k.startswith(p + "/")]
-                                            or [k for k in e.arity if k.startswith(p + "/")])]
+            key = (tuple(once), len(e.arity), len(names))   # (the events' predicates: the same each step)
+            got = s.get("once_memo")
+            if got is None or got[0] != key:
+                got = s["once_memo"] = (key, [q for p in once for q in (
+                    [p] if p in e.arity else [v for k, v in names.items() if k.startswith(p + "/")]
+                    or [k for k in e.arity if k.startswith(p + "/")])])
+            once = got[1]
             t1 = time.perf_counter()
             run = 0.0
             if settle is not None:   # (a view's step: run until the state stays - {}: a view without state)
@@ -1472,7 +1496,10 @@ class Workspace:
             if not moved and not acted and not synced:
                 return k + 1
             for p, (rows, version) in moved.items():   # (only the states that changed; a page's state may come back)
-                e._replace_facts(p, rows, check=False, version=version)
+                if hasattr(rows, "shape"):   # (rows: a tensor)
+                    e._replace_facts(p, rows, check=False, version=version)
+                else:   # (a Rust relation: the facts view it, and the next run reads it as it is)
+                    e._replace_facts_core(p, rows, version=version)
         return 32
 
     @staticmethod
@@ -1695,20 +1722,42 @@ class Workspace:
     def _scene(s, e, want, names, columns, delta) -> dict:
         """A view's answers: each wanted p/n (the view's, else the program's name, else name/n:
         see by_arity) as rows, or columns; with delta, only those that changed since the last."""
-        cols = set(columns) if isinstance(columns, (list, tuple)) else set()
         sent = s.setdefault("view", {}).setdefault("sent", {})
         out = {}
-        bases = collections.Counter(p.partition("/")[0] for p in want)
-        for p in want:
-            base, _, n = p.partition("/")
-            key = p if bases[base] > 1 else base   # (node/3 and node/4 both asked: each by its arity)
-            q = names[p] if p in names else p if p in e.arity else base if not n or e.arity.get(base) == int(n) else None
-            as_cols = base in cols or p in cols
-            core = e.rels[q].core if delta and q in e.rels else None
+        # (what each wanted p/n is - its answer's key, the engine's name, columns or rows - made once:
+        # the same every step while the wanted, the columns and the predicates are)
+        rk = (tuple(want), tuple(columns) if isinstance(columns, (list, tuple)) else None, len(e.arity), len(names))
+        res = s.get("scene_memo")
+        if res is None or res[0] != rk:
+            cols = set(columns) if isinstance(columns, (list, tuple)) else set()
+            bases = collections.Counter(p.partition("/")[0] for p in want)
+            plan = []
+            for p in want:
+                base, _, n = p.partition("/")
+                key = p if bases[base] > 1 else base   # (node/3 and node/4 both asked: each by its arity)
+                q = names[p] if p in names else p if p in e.arity else base if not n or e.arity.get(base) == int(n) else None
+                plan.append((key, q, base in cols or p in cols))
+            res = s["scene_memo"] = (rk, plan)
+        rels, off = e.rels, e.symbols.off
+        for key, q, as_cols in res[1]:
+            rel = rels.get(q) if delta else None
+            core = rel.core if rel is not None else None
             if core is not None:   # (a Rust result: the handle sent last is the answer then - the same
                 prev = sent.get(key)  # handle, nothing changed; else the difference, found there)
+                if prev is not None and prev[1] is core and prev[2] == off and isinstance(prev[0], str):
+                    continue
                 off = e.symbols.off
-                if prev is not None and isinstance(prev[0], str) and prev[2] == off:
+                coded = None if as_cols or not hasattr(core, "diff_encoded") else _enc_cache(e)
+                if prev is not None and isinstance(prev[0], str) and prev[2] == off and coded is not None:
+                    if prev[1] is core:
+                        continue
+                    got = core.diff_encoded(prev[1], coded[0], coded[1])   # (found and encoded in Rust)
+                    sent[key] = ("core", core, off)
+                    if got is not None:
+                        if len(got[0]) or len(got[1]):
+                            out[key] = {"diff": 1, "add": got[0], "del": got[1]}
+                        continue
+                elif prev is not None and isinstance(prev[0], str) and prev[2] == off:
                     if prev[1] is core:
                         continue
                     new, gone = core.diff(prev[1])
@@ -1721,7 +1770,8 @@ class Workspace:
                         out[key] = {"diff": 1, "add": part(new), "del": part(gone)}
                         continue
                 sent[key] = ("core", core, off)
-                out[key] = col_json(e, q) if as_cols else rows_json(e, e.rels[q].rows)
+                out[key] = col_json(e, q) if as_cols else core.encoded(*coded) if coded is not None \
+                    else rows_json(e, e.rels[q].rows)
                 continue
             if delta:   # (only what changed: the answer, or - few rows of many changed - those rows)
                 rows = e.rels[q].rows.cpu() if q in e.rels else None

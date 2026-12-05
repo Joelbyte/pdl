@@ -944,11 +944,30 @@ class Relation:
             r.lex = lex
         self._reset(runs, n)
 
+    @classmethod
+    def of_core(cls, name, arity, device, handle, wide):
+        """A relation of a Rust relation's rows (set_core), made without __init__'s work: the
+        attributes a new one has, copied - a Rust stratum's result, every step."""
+        proto = cls.__dict__.get("_proto")
+        if proto is None:
+            proto = Relation("", 0, None).__dict__
+            type.__setattr__(cls, "_proto", proto)
+        rel = cls.__new__(cls)
+        d = rel.__dict__
+        d.update(proto)
+        d["views"], d["wdict"], d["own_cols"], d["dense_cache"], d["index_cols"] = {}, {}, set(), {}, set()
+        d["name"], d["arity"], d["device"], d["wide"] = name, arity, device, wide
+        n = len(handle)
+        d["runs"] = [Run(None, None, lambda _: torch.from_numpy(handle.view()).to(device), n)] if n else []
+        d["_count"], d["_lazy_count"], d["_rows"], d["core"], d["dense"], d["wbits"], d["own_full"] = \
+            n, None, None, handle, None, None, False
+        return rel
+
     def set_core(self, handle, device):
         """Replace the contents by a Rust relation's (pdl_core.CoreRel): its rows copied over
         only when first needed - a Rust stratum reading it reads the handle itself."""
         n = len(handle)
-        self.set_lazy(n, lambda: torch.from_numpy(handle.rows()).to(device))
+        self.set_lazy(n, lambda: torch.from_numpy(handle.view()).to(device))   # (no copy on the CPU)
         self.core = handle
 
     def _reset(self, runs: list, n: int):
@@ -1334,6 +1353,29 @@ class _Run:
             plan, cache, needed, clean, dirty, valid, later
 
 
+class _RustStats:
+    """A StratumStats of a stratum the Rust loop evaluated: made cheaply (a game's strata, every
+    step), its sizes counted only when looked at."""
+    __slots__ = ("scc", "rels", "iterations", "seconds")
+    path = "tuple:rust"
+    why = "the Rust loop"
+
+    def __init__(self, scc, rels, iterations, seconds):
+        self.scc, self.rels, self.iterations, self.seconds = scc, rels, iterations, seconds
+
+    @property
+    def preds(self) -> list:
+        return list(self.scc)
+
+    @property
+    def sizes(self) -> dict:
+        return _Sizes({p: self.rels[p] for p in self.scc})
+
+    def __repr__(self):
+        return (f"StratumStats(preds={self.preds}, iterations={self.iterations}, seconds={self.seconds:.6f}, "
+                f"path='tuple:rust')")
+
+
 class _CachedStats:
     """A StratumStats of a stratum taken from the run cache (its inputs unchanged): most of a
     game's strata, every step - made cheaply, its sizes counted only when looked at."""
@@ -1673,6 +1715,11 @@ class Engine:
         self.dense_rule_runs = 0       # rule evaluations the dense path took
         self.dense_strata = 0          # plain strata evaluated as maps over tables
         self._carried_tables: dict = {}   # carried facts -> the dense.Table they came from
+        self._kb_dirty, self._fl_dirty = set(), set()   # predicates whose facts' statistics changed since
+        self._quick_dirty = set()                       # (and since the last run: Engine._quick_run)
+        self._fl_marks = 0                              #  _key_bits / _infer_float_cols last looked
+        self._core_base: dict = {}        # carried facts -> (the Rust relation they are, their version,
+                                          #  the columns it holds as floats): Engine.carry
         self._carried_rows: set = set()   # facts set by carry(): a relation's rows (sorted, likely)
         self._external_memo: dict = {}   # (name, arity, inputs) -> an external predicate's answers (pdl/external.py)
         self._dense_facts: dict = {}   # facts given as an array (set_table) -> (tensor, first keys, its Tables by device)
@@ -2299,16 +2346,22 @@ class Engine:
                 self._rebias(lo)
         return (t + self.symbols.off) * 2
 
-    def _note_base(self, pred: str, ids: torch.Tensor, ground: int | None = None):
+    def _note_base(self, pred: str, ids: torch.Tensor, ground: int | None = None, stats=None):
         """Statistics of a chunk of facts, taken on the CPU before it moves to the device (a run
         then needs no device reads to size keys): per column, may it hold floats, its largest
         non-float id, its largest id; and the largest integer value. Only the first `ground`
         columns hold ids (the others: a constraint's payload, raw integers, never keyed)."""
         self._fact_counter += 1
         self._fact_version[pred] = self._fact_counter
+        self._kb_dirty.add(pred)
+        self._quick_dirty.add(pred)
+        self._fl_dirty.add(pred)
         w = ids.shape[1]
         g = ids[:, :w if ground is None else ground]
-        if len(g) == 0 or g.shape[1] == 0:
+        if stats is not None:   # (a Rust relation's, from Rust: CoreRel.stats - arrays, no tensors made)
+            st = (np.array(stats[0], dtype=bool), np.array(stats[1], dtype=np.int64),
+                  np.array(stats[2], dtype=np.int64), stats[3])
+        elif len(g) == 0 or g.shape[1] == 0:
             st = (torch.zeros(g.shape[1], dtype=torch.bool), torch.full((g.shape[1],), -1, dtype=I64),
                   torch.full((g.shape[1],), -1, dtype=I64), 0)
         else:
@@ -2393,6 +2446,8 @@ class Engine:
             return self.set_facts(pred, list(other.tuples(src)), arity=other.arity.get(src))
         k = other.arity.get(src, self.arity.get(pred))
         pred = self._split_name(pred, k)
+        if self.device.type == "cpu" and other.device.type == "cpu" and src in other.rels and self._set_from_core(pred, other, src, k):
+            return
         rows = other.rels[src].rows.cpu() if src in other.rels else torch.empty((0, k), dtype=I64)
         if not len(rows):
             return self.set_facts(pred, [], arity=k)
@@ -2411,6 +2466,36 @@ class Engine:
                 self._rebias(lo)
             out[ints] = 2 * (vals + self.symbols.off)
         self._replace_facts(pred, out)
+
+    def _set_from_core(self, pred, other, src, k) -> bool:
+        """set_from in Rust (pdl_core.translate): other's relation src in this engine's ids - the
+        integers by arithmetic, strings and terms by a map kept per pair of symbol tables (each
+        met once) - and pred's facts that Rust relation, viewed. False: not here (no Rust core)."""
+        from . import core
+        if not core.available() or not hasattr(core._rs, "translate"):
+            return False
+        rel = other.rels[src]
+        h = rel.core
+        if h is None:
+            if not len(rel):
+                return False
+            h = core._rs.CoreRel(k, np.ascontiguousarray(rel.rows.cpu().numpy()))
+        maps = self.__dict__.setdefault("_id_maps", {})
+        got = maps.get(id(other.symbols))
+        if got is None or got[0] is not other.symbols:
+            got = maps[id(other.symbols)] = (other.symbols, core._rs.IdMap())
+        m = got[1]
+        for _ in range(8):
+            out, missing, low = core._rs.translate(h, other.symbols.off, self.symbols.off, m)
+            if out is not None:
+                self._fed.add(pred)
+                self._replace_facts_core(pred, out, check=True, floats=frozenset(other.float_cols.get(src, ())))
+                return True
+            if missing:   # (strings and terms first: interning may grow the integer offset)
+                m.add(missing, [self._intern(other.symbols.decode(i)) for i in missing])
+            elif low is not None:
+                self._rebias(low)
+        return False
 
     def set_columns(self, pred: str, cols):
         """Replace the facts of pred by these columns (numpy arrays of equal length). The
@@ -2471,6 +2556,9 @@ class Engine:
         if tb is not None:
             rows = tb.to(torch.device("cpu")).rows()
             self.base[pred], self._base_stats[pred] = [], []
+            self._kb_dirty.add(pred)
+            self._fl_dirty.add(pred)
+            self._quick_dirty.add(pred)
             self._note_base(pred, rows)
             self.base[pred] = [rows.to(self.device)]
 
@@ -2495,7 +2583,13 @@ class Engine:
                     self._same_carried(p, ids):
                 continue   # (a state that stayed as it was - a game's gold on a step: its version too,
                            # so what reads only such states is not run again)
-            self._replace_facts(p, ids, check=False, volatile=volatile)
+            h = self.rels[moves[p]].core if p not in tabled and moves[p] in self.rels else None
+            if h is not None and len(h) and self.device.type == "cpu" and p not in self.clp:
+                # (a Rust stratum's relation: its rows a set already, viewed not copied, their statistics
+                # read in Rust - and the next run's relation of these facts is that relation itself)
+                self._replace_facts_core(p, h, volatile=volatile, floats=self.float_cols.get(moves[p], ()))
+            else:
+                self._replace_facts(p, ids, check=False, volatile=volatile)
             self._carried_rows.add(p)
             q = moves[p]
             t = self.rels[q].dense if q in self.rels else None
@@ -2503,6 +2597,105 @@ class Engine:
                 self._carried_tables[p] = (t, self.base[p][0] if self.base.get(p) else None)
             else:
                 self._carried_tables.pop(p, None)
+
+    def steps(self, moves: dict, n: int = 1) -> int:
+        """n steps of a simulation: carry(moves), then run(), n times - the state moving on (a
+        game's monsters, its clock). Where it can, the loop runs in Rust (Engine._rust_steps):
+        each step there moves the states and evaluates the strata reading them, and only the end
+        comes back here. Detected each call, nothing declared: the states moved are Rust's own
+        relations, every stratum they reach runs in Rust, and nothing else changed since the last
+        run; a step that needs the engine ends the batch, and the rest are taken here."""
+        k = 0
+        rust = True
+        while k < n:
+            if k and rust:   # (a first step here: the relations Rust then carries are made by it)
+                got = self._rust_steps(moves, n - k)
+                if got is None:   # (the loop cannot be Rust's: the rest here)
+                    rust = False
+                elif got:
+                    k += got
+                    continue
+            # (a step here: the first, or one Rust stopped before - keys to widen, a larger
+            # integer offset, a stratum of the engine's - after which Rust may take the loop again)
+            self.carry(moves)
+            self.run()
+            k += 1
+        return n
+
+    def _rust_steps(self, moves: dict, n: int):
+        """Up to n steps of Engine.steps in the Rust loop (CoreProgram.steps): the steps taken (0:
+        the next step needs the engine), or None (the loop is not Rust's: moved states not Rust
+        relations, wanted predicates, ...)."""
+        from . import core
+        m = self.__dict__.get("_core_prog")
+        cache = self._run_cache
+        last = self.__dict__.get("_steps_from")
+        if m is None or m[1] is None or cache is None or last is None or last[1] is not m[2] or not last[2] \
+                or last[0] != self._fact_counter or "seen" not in cache or "end" not in cache:
+            return None   # (no Rust loop, or facts changed since the run it would go on from)
+        P, plan = m[1], m[2]
+        end = cache["end"]
+        if end[1] is not plan or end[2] is not None or self.device.type != "cpu":
+            return None   # (wanted predicates: their strata the engine's to choose - not here)
+        idx = P[5]
+        idb = self._later_memo[3] if self.__dict__.get("_later_memo") else {r.head.pred for r in self.rules}
+        pairs = []
+        for p, q in moves.items():
+            rel = self.rels.get(q)
+            if p == q or p in idb or p in self.clp or q not in idx or p not in idx or rel is None or rel.core is None \
+                    or self.arity.get(p) != self.arity.get(q) or self.rels.get(p) is not None and self.rels[p].dense is not None:
+                return None
+            pairs.append((idx[p], idx[q]))
+        prog, ar = P[0], P[1]
+        cap = self.max_iterations if self._max_iterations_given or self.max_iterations is None \
+            else 100 * self.max_iterations
+
+        def base_of(name):   # (an own predicate's facts: their Rust relation, viewed - made once a version)
+            core.flush_terms(self)
+            h = self._facts_core(name)
+            if h is None:
+                rel = self._base_relation(name)
+                return core._np(rel.rows, self.arity[name]) if len(rel) else None
+            return h.view() if len(h) else None
+
+        def rel_of(name):
+            core.flush_terms(self)
+            r = core.rel_for(self, name, ar[name])
+            core.sync_terms(self)
+            return r
+        d = self.deadline
+        terms = core.sync_terms(self)
+        try:
+            done, events, states = prog.steps(pairs, n, self.symbols.off, cap, None if d is None else d - time.perf_counter(),
+                                              self.SMALL_FIRST_ROWS, self.codec.B, rel_of, base_of, terms)
+        except BaseException:
+            core.flush_terms(self)
+            prog.reset()
+            raise
+        core.flush_terms(self)
+        if not done:
+            return 0
+        # (the end as the engine has it: the states' facts - those Rust relations themselves - and the
+        # strata's relations; what the next run compares with, as if it had run each step)
+        off = self.symbols.off
+        for p, h in states:
+            q = moves[p]
+            self._replace_facts_core(p, h, volatile=True, floats=self.float_cols.get(q, ()))
+            self._carried_rows.add(p)
+            rel = Relation(p, self.arity[p], self.device)
+            rel.wide = self.wide_cols.get(p, frozenset())
+            rel.set_core(h, self.device)
+            self.rels[p] = rel
+            cache["base"][p] = (self._fact_version[p], rel)
+        seen = cache["seen"]
+        R = _Run(plan, cache, None, seen[3], set(), set(seen[3]), self._later_memo[4])
+        self.stats = _Stats()
+        self.core_strata = 0
+        self._apply_core(events, R)
+        cache["seen"] = (dict(self._fact_version), set(self._volatile), seen[2], frozenset(R.valid))
+        cache["end"] = (dict(self.rels), plan, None, len(self.arity))
+        self._steps_from = (self._fact_counter, plan, True)
+        return done
 
     def _table_corners(self, p, t):
         """Two rows standing for a table among p's facts (their statistics the table's: its keys'
@@ -2534,7 +2727,7 @@ class Engine:
         return len(old) == 1 and old[0].device.type == "cpu" and old[0].shape == ids.shape and bool(torch.equal(old[0], ids))
 
     def _replace_facts(self, pred: str, ids: torch.Tensor, check: bool = True, volatile: bool = False,
-                       version=None):
+                       version=None, stats=None):
         """Make ids pred's facts (check: the same facts again change nothing)."""
         self._declare(pred, ids.shape[1])
         if check and self._same_facts(pred, ids):   # (the same facts again: nothing changes, nothing reruns)
@@ -2547,13 +2740,16 @@ class Engine:
         self._pending.pop(pred, None)
         self._replaced = True   # (update() is insert-only: it runs in full after a replacement)
         if len(ids):
-            self._note_base(pred, ids)
+            self._note_base(pred, ids, stats=stats)
             self.base[pred] = [ids.to(self.device)]
         else:   # (no facts now: a new version all the same - _note_base gives one only to rows; else
             # the run cache's base relation of the old facts, under the old version, came back:
             # Vaults' last monster on a level, slain, alive again the next turn)
             self._fact_counter += 1
             self._fact_version[pred] = self._fact_counter
+            self._kb_dirty.add(pred)
+            self._fl_dirty.add(pred)
+            self._quick_dirty.add(pred)
         # (by content: the same rows again - a slider back where it was - are the same version, so
         # the strata that read them can take a result they kept for it: _run's alternatives)
         if volatile:
@@ -2566,6 +2762,20 @@ class Engine:
         import hashlib
         h = ids.cpu().contiguous()
         self._fact_version[pred] = ("rows", tuple(h.shape), hashlib.blake2b(h.numpy().tobytes(), digest_size=16).digest())
+
+    def _replace_facts_core(self, pred: str, h, volatile: bool = False, version=None, floats=None, check: bool = False):
+        """Make a Rust relation (pdl_core.CoreRel) pred's facts: its rows viewed, not copied, their
+        statistics read in Rust, and the next run's relation of these facts that relation itself
+        (_base_relation) - a carried state, a page's next state. floats: the columns it holds as
+        floats (a Rust stratum's float columns; None: none may - else the rows are the engine's)."""
+        if check and self._same_facts(pred, torch.from_numpy(h.view())):
+            return   # (the same facts again: nothing changes, nothing reruns)
+        self._replace_facts(pred, torch.from_numpy(h.view()), check=False, volatile=volatile, version=version,
+                            stats=h.stats(self.symbols.off))
+        if floats is None and self.float_cols.get(pred):
+            self._core_base.pop(pred, None)   # (floats a column may hold as integers: floatified the usual way)
+            return
+        self._core_base[pred] = (h, self._fact_version[pred], frozenset(floats or ()))
 
     def _same_facts(self, pred: str, ids: torch.Tensor) -> bool:
         """Are these exactly pred's current facts (same rows, same order)?"""
@@ -3598,6 +3808,7 @@ class Engine:
         its cache)."""
         self._sticky_floats = getattr(self, "_sticky_floats", {})
         self._sticky_floats.setdefault(pred, set()).update(cols)
+        self._fl_marks += 1
 
     def learn_from(self, other: "Engine"):
         """Start from what another engine of the same program learned while running (the
@@ -3608,6 +3819,7 @@ class Engine:
             for p, c in getattr(other, attr, {}).items():
                 mine.setdefault(p, set()).update(c)
             setattr(self, attr, mine)
+        self._fl_marks += 1
         self._run_bits = max(self._run_bits, other._run_bits)
 
     def may_be_wide(self, pred: str, cols):
@@ -3616,6 +3828,7 @@ class Engine:
         their size widens no one else's keys - nor drops the run cache when it changes."""
         self._sticky_wide = getattr(self, "_sticky_wide", {})
         self._sticky_wide.setdefault(pred, set()).update(cols)
+        self._fl_marks += 1
 
     def _infer_float_cols(self):
         """Columns that may hold floats: from the data and float constants, through rules
@@ -3625,6 +3838,32 @@ class Engine:
         changes facts, rarely their types."""
         memo = self.__dict__.setdefault("_fl_memo", {})   # (a chunk's flags: its float columns, once)
         per = self.__dict__.setdefault("_fl_pred", {})    # (a predicate's: while its chunks are the same)
+
+        def flags(stats):
+            cols = set()
+            for st in stats:
+                fl = st[0]
+                got = memo.get(id(fl))
+                if got is None or got[0] is not fl:
+                    got = memo[id(fl)] = (fl, frozenset(i for i, f in enumerate(fl.tolist()) if f))
+                cols |= got[1]
+            return frozenset(cols)
+        # (a step changes a few predicates' facts, rarely their types: those alone looked at - if
+        # their float columns are as they were and nothing else it is made from changed, it stands)
+        tok = (self._rules_sig(), len(self.arity), self._fl_marks, len(self.clp_rules), tuple(sorted(self.sums.items())),
+               tuple(sorted((p, tuple(sorted(c))) for p, c in self._wskel_wide.items())) if self._wskel_wide else ())
+        dirty, self._fl_dirty = self._fl_dirty, set()
+        if self.memo and tok == self.__dict__.get("_fl_last"):
+            same = True
+            for p in dirty:
+                stats = self._base_stats.get(p, ())
+                cols = flags(stats)
+                old = per.get(p)
+                per[p] = (stats, len(stats), cols)
+                same = same and cols == (old[2] if old is not None else frozenset())
+            if same:
+                return
+        self._fl_last = tok
         base = {}
         for p, stats in self._base_stats.items():
             got = per.get(p)
@@ -4142,6 +4381,16 @@ class Engine:
         try:
             if self.timed_out:   # (a cut run left partial relations and caches: forget them)
                 self._forget_partial()
+            else:
+                try:
+                    if self._quick_run():   # (facts changed alone: the last run's schedule, no preparation)
+                        return self
+                except _Rebias as r:   # (as _run_retrying: a larger offset, or wider keys - then the usual run)
+                    self._close_resident(None)
+                    self._rebias(r.value)
+                except _Widen as w:
+                    if not self._widen_for(w):
+                        raise RuntimeError("key width did not grow") from None
             out = self._run_retrying()
             self.timed_out = False
             return out
@@ -4154,6 +4403,201 @@ class Engine:
         finally:
             self.deadline = saved
             fused.set_offset(off)   # (the offset of whatever ran before in this thread: its kernels)
+
+    def _quick_run(self) -> bool:
+        """A run in which only facts changed since the last one (a page's step, a game's step):
+        the last run's schedule (the strata reading what changed, in the Rust loop - its strata
+        there, any other here, Engine._visit) with none of a run's preparation - the changed facts
+        given to Rust as Rust relations (a carried or a page's state is one already). Detected each
+        run, nothing declared: what the preparation decides must stand (the strata, the facts'
+        float and wide columns, the key width, the wanted predicates), else the run is the usual
+        one. True: done."""
+        last = self.__dict__.get("_steps_from")
+        cache, m = self._run_cache, self.__dict__.get("_core_prog")
+        if last is None or not last[2] or m is None or m[1] is None or cache is None or "seen" not in cache \
+                or "end" not in cache or self._pending or self.device.type != "cpu" or self._in_stages \
+                or os.environ.get("PDL_SCHED", "1") == "0" or self._staged or self.clp or self.wclp \
+                or last[0] != self._fact_counter and not self._quick_dirty:
+            return False
+        P, plan = m[1], m[2]
+        end, seen = cache["end"], cache["seen"]
+        lm = self.__dict__.get("_later_memo")
+        if last[1] is not plan or self._strata_plan() is not plan or end[1] is not plan or end[3] != len(self.arity) \
+                or lm is None or lm[0] is not plan or seen[2] != (frozenset(self.clp), frozenset(self.wclp)):
+            return False
+        # (what a run's preparation decides from the facts must stand: their float and wide columns -
+        # the strata are compiled for them - and the key width)
+        self._infer_float_cols()
+        if m[0] != (id(plan), self.symbols.off, id(self.float_cols), id(self.wide_cols), len(self.arity)) \
+                or self._key_bits() > self._run_bits:
+            return False
+        needed = self._needed()
+        if end[2] != needed:
+            return False
+        idx, idb, later, where = P[5], lm[3], lm[4], lm[7]
+        made = {}
+        for p in self._quick_dirty:
+            if p in idb or p in self._dense_facts or p in self._carried_tables:
+                return False
+            if p in idx:
+                h = self._facts_core(p)
+                if h is None:
+                    return False
+                made[p] = h
+        fused.set_offset(self.symbols.off)
+        if len(made) == len(self._quick_dirty) and self._quick_rust(P, plan, cache, made, needed, lm):
+            return True
+        cache.pop("seen"), cache.pop("end")
+        # (the run's own state, as _run starts it)
+        self._res = _LAZY if self.use_resident else None
+        self._sum_widths, self._clp_size, self.plans = {}, {}, {}
+        self.best, self._best_unstable, self._dense, self.wbest, self.wstore = {}, set(), {}, {}, {}
+        self.stats = _Stats()
+        self.incremental_strata = self.small_first_strata = self.core_strata = self.rules_reused = 0
+        self.ivm_strata = self.same_strata = self.resident_strata = self.weighted_gpu_strata = 0
+        self.weighted_gpu_info, self._ivm_deltas, self._dense_finite, self._dense_no = [], {}, [], set()
+        fv = self._fact_version
+        facts_then = dict(fv)
+        changed = {p for p, _ in fv.items() ^ seen[0].items()}
+        dirty = changed | (self._volatile ^ seen[1])
+        clean = seen[3]
+        self.rels = dict(end[0])
+        for p in changed:   # (the changed facts' relations - Rust relations: no rows sorted or copied)
+            if p in later or p not in self.arity:
+                continue
+            if p in made:
+                h = made[p]
+                rel = Relation(p, self.arity[p], self.device)
+                rel.wide = self.wide_cols.get(p, frozenset())
+                if self.float_cols.get(p):   # (tensor readers: rows in key order, as _base_relation has them)
+                    rel.set_lazy(len(h), lambda h=h: self._dedup(torch.from_numpy(h.view()).to(self.device))[0])
+                    rel.core = h
+                else:
+                    rel.set_core(h, self.device)
+            else:
+                rel = self._base_relation(p)
+            self.rels[p] = rel
+            cache["base"][p] = (fv.get(p, 0), rel)
+        valid = set()
+        R = _Run(plan, cache, needed, clean, dirty, valid, later)
+        start = [where[fs] for fs in where.keys() - clean]
+        order = self._rust_loop(P, R, start, changed)
+        if self._dense_finite:
+            if not all(fetch([torch.stack(self._dense_finite)])[0].tolist()):
+                raise OverflowError("a float sum exceeds the float32 range (diverging recursion?)")
+        if self._min_bits > self.codec.B:
+            self._widen_codec(self._min_bits)
+        cache["codec"] = self.codec
+        done = set(order)
+        self.looked_strata = len(order)
+        valid |= clean - {plan[k][1] for k in done}
+        self.cached_strata += len(plan) - len(done)
+        self.stats.pending = (plan, done, needed, self.rels)
+        if fv == facts_then:
+            cache["seen"] = (facts_then, set(self._volatile), seen[2], frozenset(valid))
+            cache["end"] = (dict(self.rels), plan, needed, len(self.arity))
+            self._steps_from = (self._fact_counter, plan, True)
+        self._quick_dirty = set()
+        return True
+
+    def _quick_rust(self, P, plan, cache, made, needed, lm) -> bool:
+        """_quick_run's run all in Rust, when every stratum the changed facts reach is Rust's
+        (CoreProgram.reaches_engine): one step of CoreProgram.steps, the changed facts given -
+        no call back here while it runs. False: not taken (a stratum of the engine's in reach, or
+        Rust stopped: nothing changed then)."""
+        from . import core
+        prog, ar, idx = P[0], P[1], P[5]
+        ids = tuple(sorted(idx[p] for p in made))
+        memo = P[6] if len(P) > 6 else None
+        if memo is None:
+            memo = {}
+            P.append(memo)
+        far = memo.get(ids)
+        if far is None:
+            far = memo[ids] = prog.reaches_engine(list(ids))
+        if far:
+            return False
+        if needed is None:
+            mask = None
+        else:
+            mk = self.__dict__.get("_core_mask")
+            if mk is None or mk[0] is not needed or mk[1] is not plan:
+                mk = self._core_mask = (needed, plan, [bool(needed & fs) for _, fs, _, _, _ in plan])
+            mask = mk[2]
+        cap = self.max_iterations if self._max_iterations_given or self.max_iterations is None \
+            else 100 * self.max_iterations
+
+        def base_of(name):   # (an own predicate's facts: their Rust relation, viewed - made once a version)
+            core.flush_terms(self)
+            h = self._facts_core(name)
+            if h is None:
+                rel = self._base_relation(name)
+                return core._np(rel.rows, self.arity[name]) if len(rel) else None
+            return h.view() if len(h) else None
+
+        def rel_of(name):
+            core.flush_terms(self)
+            r = core.rel_for(self, name, ar[name])
+            core.sync_terms(self)
+            return r
+        d = self.deadline
+        terms = core.sync_terms(self)
+        try:
+            done, events, _ = prog.steps([], 1, self.symbols.off, cap, None if d is None else d - time.perf_counter(),
+                                         self.SMALL_FIRST_ROWS, self.codec.B, rel_of, base_of, terms,
+                                         [(idx[p], h) for p, h in made.items()], mask)
+        except BaseException:
+            core.flush_terms(self)
+            prog.reset()
+            raise
+        core.flush_terms(self)
+        if not done:
+            return False
+        fv = self._fact_version
+        seen = cache["seen"]
+        for p, h in made.items():   # (the facts' relations: those Rust relations themselves)
+            rel = Relation(p, self.arity[p], self.device)
+            rel.wide = self.wide_cols.get(p, frozenset())
+            if self.float_cols.get(p):   # (tensor readers: rows in key order, as _base_relation has them)
+                rel.set_lazy(len(h), lambda h=h: self._dedup(torch.from_numpy(h.view()).to(self.device))[0])
+                rel.core = h
+            else:
+                rel.set_core(h, self.device)
+            self.rels[p] = rel
+            cache["base"][p] = (fv.get(p, 0), rel)
+        R = _Run(plan, cache, needed, seen[3], set(), set(seen[3]), lm[4])
+        self.stats = _Stats()
+        self.core_strata = self.small_first_strata = self.incremental_strata = self.rules_reused = 0
+        self._apply_core(events, R)
+        self.stats.pending = (plan, {e[0] for e in events}, needed, self.rels)
+        self.looked_strata = len(events)
+        self.cached_strata += len(plan) - len(events)
+        cache["seen"] = (dict(fv), set(self._volatile), seen[2], frozenset(R.valid))
+        cache["end"] = (dict(self.rels), plan, needed, len(self.arity))
+        self._quick_dirty = set()
+        self._steps_from = (self._fact_counter, plan, True)
+        return True
+
+    def _facts_core(self, p):
+        """p's facts as a Rust relation (pdl_core.CoreRel): the one they are (a carry, a page's
+        state), else made from their rows - None if they cannot be one."""
+        from . import core
+        cb = self._core_base.get(p)
+        if cb is not None and cb[1] == self._fact_version.get(p) and frozenset(self.float_cols.get(p, ())) <= cb[2]:
+            return cb[0]
+        k = self.arity[p]
+        if not self.base.get(p):
+            return core._rs.CoreRel(k, np.zeros((0, k), np.int64))
+        rows = torch.cat(self.base[p]) if len(self.base[p]) > 1 else self.base[p][0]
+        if rows.device.type != "cpu":
+            return None
+        if self.float_cols.get(p):
+            rows = rows.clone()
+            for c in self.float_cols[p]:
+                rows[:, c] = self._floatify(rows[:, c])
+        h = core._rs.CoreRel(k, np.ascontiguousarray(rows.numpy()))
+        self._core_base[p] = (h, self._fact_version.get(p), frozenset(self.float_cols.get(p, ())))   # (kept: the
+        return h                                                                                     #  same facts, the same relation)
 
     def _tick(self):
         """Raise Timeout if the deadline has passed (called between iterations, stages, strata)."""
@@ -4430,6 +4874,8 @@ class Engine:
         if fv == facts_then:   # (the facts as the strata saw them: what the next run compares with)
             cache["seen"] = (facts_then, set(self._volatile), (frozenset(self.clp), frozenset(self.wclp)), frozenset(valid))
             cache["end"] = (dict(self.rels), plan, needed, len(self.arity))
+            self._steps_from = (self._fact_counter, plan, P is not None)   # (Engine.steps: the run it may go on from)
+            self._quick_dirty = set()
         if self._res is not None:  # results are back in self.rels: free the GPU hash tables
             r = self._res
             self.resident_info = {k: getattr(r, k, 0) for k in
@@ -4485,7 +4931,7 @@ class Engine:
         if any_rust:
             prog = core._rs.CoreProgram(names, entries, self.SMALL_FIRST_ROWS)
             later = set().union(*(fs for _, fs, _, _, _ in plan))
-            P = [prog, ar, None, keep, later]   # (P[2]: the own predicates with base facts, as last told)
+            P = [prog, ar, None, keep, later, idx]   # (P[2]: the own predicates with base facts, as last told)
         self._core_prog = (key, P, plan)
         return P
 
@@ -4506,27 +4952,52 @@ class Engine:
                 m = self._core_mask = (needed, R.plan, [bool(needed & fs) for _, fs, _, _, _ in R.plan])
             mask = m[2]
 
+        # (terms made in Rust: written to the symbol table before Python looks at anything, the
+        # table's own new entries mirrored after - core.sync_terms, core.flush_terms)
         def visit(k):
+            core.flush_terms(self)
             self.stats.k = k
-            return self._visit(k, R)
+            try:
+                return self._visit(k, R)
+            finally:
+                core.sync_terms(self)
 
         def apply(events):
-            return self._apply_core(events, R)
+            core.flush_terms(self)
+            try:
+                return self._apply_core(events, R)
+            finally:
+                core.sync_terms(self)
 
-        def base_of(name):
-            rel = self._base_relation(name)
-            return core._np(rel.rows, self.arity[name]) if len(rel) else None
+        def base_of(name):   # (an own predicate's facts: their Rust relation, viewed - made once a version)
+            core.flush_terms(self)
+            h = self._facts_core(name)
+            if h is None:
+                rel = self._base_relation(name)
+                return core._np(rel.rows, self.arity[name]) if len(rel) else None
+            return h.view() if len(h) else None
+
+        def rel_of(name):
+            core.flush_terms(self)
+            r = core.rel_for(self, name, ar[name])
+            core.sync_terms(self)
+            return r
         cap = self.max_iterations if self._max_iterations_given or self.max_iterations is None \
             else 100 * self.max_iterations
         d = self.deadline
+        terms = core.sync_terms(self)
         try:
-            return prog.run(start, list(R.dirty), mask, self.symbols.off, cap, None if d is None else d - time.perf_counter(),
-                            self.SMALL_FIRST_ROWS, visit, apply, lambda name: core.rel_for(self, name, ar[name]),
-                            base_of, core.terms_of(self), changed is None)
+            looked = prog.run(start, list(R.dirty), mask, self.symbols.off, cap, None if d is None else d - time.perf_counter(),
+                              self.SMALL_FIRST_ROWS, visit, apply, rel_of, base_of, terms, changed is None)
+            core.flush_terms(self)
+            return looked
         except BaseException as x:
+            core.flush_terms(self)
             prog.reset()   # (a run cut short: what Rust kept may not be the engine's)
             if isinstance(x, ArithmeticError) and len(x.args) == 2 and x.args[0] == "rebias":
                 raise _Rebias(x.args[1]) from None
+            if isinstance(x, ValueError) and len(x.args) == 2 and x.args[0] == "cycle":   # (a recursive sum's)
+                raise RuntimeError(core.SUM_CYCLE.format(scc="a counting stratum", n=x.args[1])) from None
             if isinstance(x, ValueError) and len(x.args) == 2 and x.args[0] == "limit":
                 raise RuntimeError(f"no fixpoint after {x.args[1]} iterations (diverging arithmetic, max over a "
                                    "growing cycle, or terms that keep growing: bound the recursion, or evaluate on "
@@ -4543,32 +5014,32 @@ class Engine:
         changed (their readers to look at)."""
         vol_changed = []
         cache = R.cache["strata"]
+        rels, outv, dirty, volatile, B = self.rels, self._out_version, R.dirty, self._volatile, self.codec.B
+        arity, wide, dev, agg = self.arity, self.wide_cols, self.device, self.agg
         for k, preds, levels, secs in events:
             scc, fs, rules, reads, inputs = R.plan[k]
             for p, h, top, gained in preds:
-                if top >= 0 and top >> self.codec.B:   # (term ids outgrew the keys: the run again, wider)
+                if top >= 0 and top >> B:   # (term ids outgrew the keys: the run again, wider)
                     raise _Widen(top.bit_length())
                 if h is not None:
-                    rel = Relation(p, self.arity[p], self.device)
-                    rel.wide = self.wide_cols.get(p, frozenset())
-                    rel.set_core(h, self.device)
-                    self.rels[p] = rel
+                    rels[p] = Relation.of_core(p, arity[p], dev, h, wide.get(p, frozenset()))
                     self._version_counter += 1
-                    self._out_version[p] = self._version_counter
-                    R.dirty.add(p)
-                    if p not in self.agg:
+                    outv[p] = self._version_counter
+                    dirty.add(p)
+                    if p not in agg:
                         self.small_steps += gained
-            vol = bool((reads - fs) & self._volatile)
-            for p in scc:
-                if (p in self._volatile) != vol:
-                    (self._volatile.add if vol else self._volatile.discard)(p)
-                    R.dirty.add(p)
-                    vol_changed.append(p)
+            vol = not volatile.isdisjoint(reads - fs) if volatile else False
+            if volatile or vol:
+                for p in scc:
+                    if (p in volatile) != vol:
+                        (volatile.add if vol else volatile.discard)(p)
+                        dirty.add(p)
+                        vol_changed.append(p)
             R.valid.add(fs)
-            cache[fs] = (None, {p: self.rels[p] for p in scc}, {}, None, {p: self._out_version.get(p, 0) for p in scc}, vol)
+            mine = {p: rels[p] for p in scc}   # (one dict: the run cache's and the statistics')
+            cache[fs] = (None, mine, {}, None, {p: outv.get(p, 0) for p in scc}, vol)
             self.stats.k = k
-            self.stats.append(StratumStats(list(scc), int(levels), secs, _Sizes({p: self.rels[p] for p in scc}),
-                                           "tuple:rust", "the Rust loop"))
+            self.stats.append(_RustStats(scc, mine, int(levels), secs))
             self.core_strata += 1
         return vol_changed
 
@@ -4762,8 +5233,17 @@ class Engine:
         memo = self.__dict__.setdefault("_bits_memo", {})   # (a chunk's largest id: once per chunk)
         per = self.__dict__.setdefault("_bits_pred", {})    # (a predicate's: while its chunks are the same)
         flag = bool(self.has_floats or self.wide_cols)
+        # (a step changes a few predicates' facts: those alone looked at - the width only grows from
+        # run to run, so their largest ids with the largest seen before - unless what it reads did)
+        wsig = (flag, id(self.wide_cols))   # (wide_cols is made anew when it changes)
+        kb = self.__dict__.get("_kb_last")
+        dirty, self._kb_dirty = self._kb_dirty, set()
+        full = kb is None or kb[0] != wsig
+        if not full:
+            max_id = max(max_id, kb[1])
         n = 0
-        for p, stats in self._base_stats.items():
+        for p in (self._base_stats if full else [q for q in dirty if q in self._base_stats]):
+            stats = self._base_stats[p]
             n += len(stats)
             wide = self.wide_cols.get(p, ())
             got = per.get(p)
@@ -4781,11 +5261,27 @@ class Engine:
                 top = max(top, g[2])
             per[p] = (stats, len(stats), flag, wide, top)
             max_id = max(max_id, top)
-        if len(memo) > 4 * n + 64:   # (chunks gone: forgotten)
+        self._kb_last = (wsig, max_id)
+        # (the rest is made from the largest id, the strata, the wide columns' facts and the widths
+        # earlier runs needed: as the last time, the same answer)
+        plan = self._strata_plan()
+        akey = (max_id, wsig, id(plan), self._min_bits, len(self.arity), frozenset(self.clp) | frozenset(self.wclp),
+                tuple(self._fact_version.get(p, 0) for p in self.wide_cols))
+        got = self.__dict__.get("_kb_answer")
+        if got is not None and got[0] == akey and self.memo:
+            return got[1]
+        bits = self._key_bits_rest(max_id, memo, per)
+        self._kb_answer = (akey, bits)
+        return bits
+
+    def _key_bits_rest(self, max_id, memo, per) -> int:
+        """_key_bits from the largest id on."""
+        if len(memo) > self.__dict__.get("_kb_memo_cap", 256):   # (chunks gone: forgotten)
             live = {id(st[1]) for s in self._base_stats.values() for st in s} | \
                    {id(st[2]) for s in self._base_stats.values() for st in s}
             for k in [k for k in memo if k not in live]:
                 del memo[k]
+            self._kb_memo_cap = 4 * len(memo) + 256
         bits = max_id.bit_length()
         plan = self._strata_plan()
         ckey = (plan, frozenset(self.clp) | frozenset(self.wclp))   # (_rekeyable reads them)
@@ -5304,6 +5800,20 @@ class Engine:
         if seeds and p in seeds:   # (a stage's copy of a predicate: this stage's seed rows)
             if len(seeds[p]):
                 rel.set_base(*self._dedup(seeds[p]))
+            return rel
+        cb = self._core_base.get(p)
+        if cb is not None and cb[1] == self._fact_version.get(p) and not (seeds and p in seeds) and \
+                frozenset(self.float_cols.get(p, ())) <= cb[2] and self.device.type == "cpu":
+            # (facts a carry made of a Rust relation, and only those: that relation - no rows sorted or
+            # deduplicated again, and the Rust loop reads the handle itself)
+            h = cb[0]
+            if self.float_cols.get(p) or cb[2]:
+                # (floats: a tensor stratum reading the rows sums them in their order - in key order,
+                # as the facts' own relation has them, so float sums round as they always did)
+                rel.set_lazy(len(h), lambda: self._dedup(torch.from_numpy(h.rows()).to(self.device))[0])
+                rel.core = h
+            else:
+                rel.set_core(h, self.device)
             return rel
         tb = self._dense_fact_table(p)
         if tb is not None:   # (facts given as an array: that array is the relation)
@@ -5997,6 +6507,12 @@ class Engine:
         t0 = time.perf_counter()
         preds = set(scc)
         if preds & self.sums.keys():
+            path, why = self.paths.of(scc, self.arity)
+            if path == "tuple":   # (asked: the Rust loop hands back a stratum over its budget - here it
+                iters = self._eval_small_first(scc, rules, path, why)   # runs whole, as other strata do)
+                if iters is not None:
+                    self._stratum_done(scc, iters, t0)
+                    return
             self._path_note = ("sums", "weighted sums")
             return self._eval_sum_stratum(scc, rules)
         if preds & self.agg.keys():

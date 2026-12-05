@@ -1115,8 +1115,9 @@ recursion, relations of a few rows. `tensor`: semi-naive iterations on arrays - 
 parallel work (on a GPU: the program's device). `gpu`: the same, never the tuple path.
 `auto` (the default): the cheaper of tuple and tensor, by a cost model the stratum's own runs
 correct. With predicates, the hint is for their strata only; a name alone means each of its
-arities. A stratum the path cannot run (the tuple path and an aggregated head, say) falls back
-to tensors; `Engine.stats` says per stratum which path ran it and why. `PDL_PATH=...` overrides
+arities. The tuple path takes `min` and `max` heads (recursion too) and `sum` heads; a recursive
+sum on it when each rule reads one atom of the stratum. A stratum the path cannot run (the tuple
+path and a recursive sum with two atoms of its stratum in one rule, say) falls back to tensors; `Engine.stats` says per stratum which path ran it and why. `PDL_PATH=...` overrides
 the hints, for every stratum; `PDL_CORE=python` leaves Rust out.
 
 ### %! realtime

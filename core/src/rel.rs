@@ -1,6 +1,7 @@
 //! Relations: rows of ids, stored flat (row i is rows[i*arity .. (i+1)*arity]), append-only,
 //! with a hash set of row numbers (no duplicates) and hash indexes on sets of columns, kept up
-//! to date as rows are added. No allocation per row beyond the vectors' growth.
+//! to date as rows are added. No allocation per row beyond the vectors' growth: an index's
+//! groups are chains through one array (a row's next row of its group), not a vector each.
 
 use hashbrown::HashTable;
 use rustc_hash::FxHasher;
@@ -21,7 +22,38 @@ pub fn hash_vals<I: Iterator<Item = Id>>(it: I) -> u64 {
 pub struct Index {
     pub cols: Vec<usize>,
     table: HashTable<u32>,      // group numbers
-    groups: Vec<Vec<u32>>,      // per group its rows (the first one gives the key)
+    first: Vec<u32>,            // per group its first row (it gives the key)
+    last: Vec<u32>,             // per group its last row
+    next: Vec<u32>,             // per row (by number) the next row of its group, END after the last
+}
+
+const END: u32 = u32::MAX;
+
+/// A group's rows, in the order they came: an index's chain.
+#[derive(Clone, Copy)]
+pub struct Group<'a> {
+    next: &'a [u32],
+    at: u32,
+}
+
+impl<'a> Group<'a> {
+    #[inline]
+    pub fn is_empty(&self) -> bool {
+        self.at == END
+    }
+}
+
+impl<'a> Iterator for Group<'a> {
+    type Item = u32;
+    #[inline]
+    fn next(&mut self) -> Option<u32> {
+        if self.at == END {
+            return None;
+        }
+        let i = self.at;
+        self.at = self.next[i as usize];
+        Some(i)
+    }
 }
 
 pub struct Rel {
@@ -50,6 +82,23 @@ impl Rel {
         let mut r = Rel::new(arity);
         r.best = Some(Best { pos, min, table: HashTable::new() });
         r
+    }
+
+    /// Empty again, its memory kept (its vectors' and tables' capacity, its indexes' columns):
+    /// a stratum's relation reused the next time it runs (a game's step).
+    pub fn clear(&mut self) {
+        self.n = 0;
+        self.rows.clear();
+        self.set.clear();
+        for ix in self.ixs.iter_mut() {
+            ix.table.clear();
+            ix.first.clear();
+            ix.last.clear();
+            ix.next.clear();
+        }
+        if let Some(b) = self.best.as_mut() {
+            b.table.clear();
+        }
     }
 
     pub fn has_best(&self) -> bool {
@@ -184,7 +233,8 @@ impl Rel {
         if let Some(k) = self.ixs.iter().position(|ix| ix.cols == cols) {
             return k;
         }
-        let mut ix = Index { cols: cols.to_vec(), table: HashTable::new(), groups: Vec::new() };
+        let mut ix = Index { cols: cols.to_vec(), table: HashTable::new(), first: Vec::new(), last: Vec::new(),
+                             next: Vec::with_capacity(self.n) };
         for i in 0..self.n as u32 {
             ix.add(&self.rows, self.arity, i);
         }
@@ -194,16 +244,16 @@ impl Rel {
 
     /// The rows whose index columns hold the key.
     #[inline]
-    pub fn lookup(&self, ix: usize, key: &[Id]) -> &[u32] {
+    pub fn lookup(&self, ix: usize, key: &[Id]) -> Group<'_> {
         let ix = &self.ixs[ix];
         let h = hash_vals(key.iter().copied());
-        let (rows, a, cols, groups) = (&self.rows, self.arity, &ix.cols, &ix.groups);
+        let (rows, a, cols, first) = (&self.rows, self.arity, &ix.cols, &ix.first);
         match ix.table.find(h, |&g| {
-            let f = groups[g as usize][0] as usize * a;
+            let f = first[g as usize] as usize * a;
             cols.iter().zip(key).all(|(&c, &k)| rows[f + c] == k)
         }) {
-            Some(&g) => &ix.groups[g as usize],
-            None => &[],
+            Some(&g) => Group { next: &ix.next, at: ix.first[g as usize] },
+            None => Group { next: &ix.next, at: END },
         }
     }
 }
@@ -212,19 +262,26 @@ impl Index {
     fn add(&mut self, rows: &[Id], a: usize, i: u32) {
         let base = i as usize * a;
         let h = hash_vals(self.cols.iter().map(|&c| rows[base + c]));
-        let (cols, groups) = (&self.cols, &mut self.groups);
+        debug_assert_eq!(self.next.len(), i as usize);
+        self.next.push(END);
+        let (cols, first) = (&self.cols, &self.first);
         let found = self.table.find(h, |&g| {
-            let f = groups[g as usize][0] as usize * a;
+            let f = first[g as usize] as usize * a;
             cols.iter().all(|&c| rows[f + c] == rows[base + c])
-        });
+        }).copied();
         match found {
-            Some(&g) => groups[g as usize].push(i),
+            Some(g) => {
+                let l = self.last[g as usize];
+                self.next[l as usize] = i;
+                self.last[g as usize] = i;
+            }
             None => {
-                let g = groups.len() as u32;
-                groups.push(vec![i]);
-                let groups = &self.groups;
+                let g = self.first.len() as u32;
+                self.first.push(i);
+                self.last.push(i);
+                let first = &self.first;
                 self.table.insert_unique(h, g, |&q| {
-                    let f = groups[q as usize][0] as usize * a;
+                    let f = first[q as usize] as usize * a;
                     hash_vals(cols.iter().map(|&c| rows[f + c]))
                 });
             }

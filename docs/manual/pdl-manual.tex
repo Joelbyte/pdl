@@ -540,7 +540,9 @@ variant with the join order planned once, nested loops over hash indexes (also o
 terms), and a worklist derives facts a tuple at a time, breadth-first. When the waiting tuples
 outnumber what one tensor iteration costs, the stratum goes back to tensors. The switch is per
 stratum and per iteration. Strata with aggregated heads, constraints or weights stay on
-tensors. A derivation costs about 2\,$\mu$s: quicksort of 200 numbers takes 0.02\,s instead
+tensors there. The tuple path in Rust (\code{core/}, where the native module is built) takes more:
+\code{min} and \code{max} heads, recursion too, and \code{sum} heads; a recursive sum whose rules
+each read one atom of its stratum is iterated by increments, as on tensors. A derivation costs about 2\,$\mu$s: quicksort of 200 numbers takes 0.02\,s instead
 of 2.7\,s.
 
 \subsection{Dense tables: contractions, maps and stencils}\label{sec:dense}
@@ -1016,7 +1018,12 @@ e.update()                                      # after add_facts: incremental r
 e.set_facts("piece", [(0, "king", 7, 7)])       # replace a predicate's facts, then run()
 e.set_columns("p", [xs, ys]); e.set_table("w", weights)   # replace by columns / a dense array
 e.carry({"f": "f1"})                            # a derived next state becomes f's facts (on the device)
+e.steps({"f": "f1"}, 1000)                      # carry, then run, 1000 times - the loop in Rust where it can
 \end{lstlisting}
+\code{steps} decides each call, with nothing declared: when the states carried are relations the
+Rust core made and every stratum they reach runs there, the loop runs in Rust (each step's strata
+and the moved states stay there, only the end comes back); a step that needs the engine ends that
+and the rest are taken in Python, with the same results.
 Section~\ref{sec:perf-runs} says which of these keep the run cache.
 
 \subsection{SWI-Prolog}

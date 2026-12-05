@@ -19,7 +19,8 @@ The choice, first that applies:
                                      (a fixed cost per rule, a cost per row), replaced by what the
                                      stratum's runs measured, the other path tried again now and
                                      then while its estimate is close
-A hint the path cannot follow (the tuple path and an aggregated head, say) falls back to tensors;
+A hint the path cannot follow (the tuple path and a recursive sum with two atoms of its stratum in
+one rule, say: pdl/core_ir.py:why_not) falls back to tensors;
 Engine.stats says, per stratum, which path ran it and why (StratumStats.path, .why)."""
 from __future__ import annotations
 

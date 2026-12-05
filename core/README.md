@@ -4,8 +4,43 @@ PDL evaluates each stratum on one of several paths (`pdl/paths.py`). The tuple p
 tuple at a time, is for a game's step, Prolog-like recursion and relations of a few rows. This
 crate runs it natively. The Python engine stays the reference: the same plans
 (`pdl/core_ir.py`), the same ids and the same model. The engine drives it through
-`pdl/core.py`, and falls back to `pdl/small.py` for what the Rust path cannot run yet (terms,
-built-in calls, collect, aggregated heads). Without the module, PDL runs in Python, as before.
+`pdl/core.py`. Without the module, PDL runs in Python, as before.
+
+What it runs: rules with terms (built and taken apart), built-in calls, findall and the body
+aggregates, and aggregated heads - `min` and `max` (the best row per group, recursion too) and
+`sum` (every derivation summed per group; in a recursion whose rules each read one atom of the
+stratum, increments iterated to the fixpoint as the tensor path does, with its tolerance for
+float sums and its error for cyclic counts). What stays on the tensor path
+(`pdl/core_ir.py:why_not` says why): other head aggregates, a recursive sum with two atoms of its
+stratum in one rule (derivation trees), weights and constraints, external predicates and
+comparisons of the standard order.
+
+A simulation's steps (`Engine.steps(carry, n)`, `CoreProgram.steps`) run here whole when every
+stratum the carried states reach is Rust's: each step the states become their next states'
+relations and the strata reading them run, with no Python between steps; a stratum's relation that
+nobody holds any more is cleared and reused the next time it runs. A relation carried from Rust
+(`Engine.carry`) stays itself: the next run's relation of those facts, no copy. New terms are made
+here too: the symbol table's terms mirrored (`CoreTerms.sync`), new ones numbered here and written
+to it in one batch before Python reads anything (`core.flush_terms`).
+
+Rust is the default for what happens every step; Python keeps what happens once (parsing,
+compiling, planning), the array paths (NumPy and torch, the GPU) and the built-in predicates
+(they work on Python's values: duplicating them here would be large, not faster). Every step:
+
+- A run in which only facts changed (a page's step, a game's step) skips the engine's
+  preparation: the changed facts go to Rust as Rust relations and the Rust loop takes the last
+  run's schedule (`Engine._quick_run`); when every stratum they reach is Rust's
+  (`CoreProgram.reaches_engine`) it is one call with nothing asked of Python
+  (`CoreProgram.steps` with the facts given). Detected each run: what the preparation decides -
+  the strata, the facts' float and wide columns, the key width, the wanted predicates - must
+  stand, else the run is the usual one.
+- Facts made of a Rust relation (a carried state, a page's next state - `next_state_rel` - a
+  program beside's input) view its rows (`CoreRel.view`, no copy), and the next run reads that
+  relation itself. Base facts Rust asks for are handed over as Rust relations, made once a version.
+- A page's scene: what changed since the last answer is found and encoded here
+  (`CoreRel.diff_encoded`, `EncCache`: strings and terms encoded once).
+- A program beside's facts from the view, and the view's from it (`Engine.set_from`): ids moved
+  from one symbol table to the other here (`translate`, `IdMap`: each string or term met once).
 
 Build it into the Python environment PDL runs in (Rust from rustup, and maturin):
 

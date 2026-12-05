@@ -235,3 +235,110 @@ def test_vaults_walk_the_same(monkeypatch):
     python, none = walk("python")
     assert rust == python
     assert ran > 0 and none == 0
+
+
+def test_an_atom_of_one_fact_is_planned_first():
+    """move(I, X2, Y) :- mon(I, X, Y), hero(HX, _), X2 is X + sign(HX - X), open(X2, Y): hero (one
+    fact) first, so X2 is computed and open probed on both columns - not open scanned on Y for
+    every X2 a test then throws away (parser.single_rows)."""
+    from pdl import core_ir
+    from pdl.parser import parse
+    src = "move(I, X2, Y) :- mon(I, X, Y), hero(HX, _), X2 is X + sign(HX - X), X2 != X, open(X2, Y)."
+    e = Engine(src, device="cpu")
+    e.add_facts("mon", [(1, 0, 0), (2, 5, 5)])
+    e.add_facts("hero", [(3, 3)])
+    e.add_facts("open", [(x, y) for x in range(8) for y in range(8)])
+    e.run()
+    assert e.tuples("move") == {(1, 1, 0), (2, 4, 5)}
+    rule = parse(src).rules[0]
+    ops = core_ir.stratum_ir(e, ["move"], [rule])["rules"][0]["full"]
+    seq = [(o["op"], o.get("pred"), o.get("cols")) for o in ops if o["op"] in ("scan", "probe")]
+    assert seq == [("scan", "hero", None), ("scan", "mon", None), ("probe", "open", [0, 1])]
+
+
+STEP_GAME = """
+xmove(I, X2, Y) :- mon(I, X, Y), hero(HX, HY), abs(HX - X) >= abs(HY - Y), X2 is X + sign(HX - X), X2 != X, open(X2, Y).
+xm(I) :- xmove(I, _, _).
+ymove(I, X, Y2) :- mon(I, X, Y), \\+ xm(I), hero(_, HY), Y2 is Y + sign(HY - Y), Y2 != Y, open(X, Y2).
+ym(I) :- ymove(I, _, _).
+pos(I, X, Y) :- xmove(I, X, Y).
+pos(I, X, Y) :- ymove(I, X, Y).
+pos(I, X, Y) :- mon(I, X, Y), \\+ xm(I), \\+ ym(I).
+hero_next(X, Y) :- tick(T), route_len(L), K is (T + 1) mod L, route(K, X, Y).
+caught(I) :- pos(I, X, Y), hero_next(X, Y).
+n_caught(sum(N)) :- caught(_), N = 1.
+mon_next(I, X, Y) :- pos(I, X, Y), \\+ caught(I).
+mon_next(I, X, Y) :- caught(I), start(I, X, Y).
+score_next(S) :- score(S0), n_caught(N), S is S0 + N.
+score_next(S) :- score(S), \\+ n_caught(_).
+tick_next(T) :- tick(T0), T is T0 + 1.
+"""
+STEP_CARRY = {"mon": "mon_next", "hero": "hero_next", "score": "score_next", "tick": "tick_next"}
+
+
+def _step_game(extra=""):
+    import random
+    rng = random.Random(3)
+    cells = [(x, y) for x in range(16) for y in range(10) if rng.random() >= 0.15]
+    route = [(x, 2) for x in range(2, 14)] + [(13, y) for y in range(3, 8)] + [(x, 7) for x in range(12, 1, -1)]
+    starts = [(i, *rng.choice(cells)) for i in range(12)]
+    e = Engine(STEP_GAME + extra, device="cpu")
+    e.add_facts("open", cells)
+    e.add_facts("route", [(k, x, y) for k, (x, y) in enumerate(route)])
+    e.add_facts("route_len", [(len(route),)])
+    e.add_facts("start", starts)
+    e.add_facts("mon", starts)
+    e.add_facts("hero", [route[0]])
+    e.add_facts("score", [(0,)])
+    e.add_facts("tick", [(0,)])
+    e.run()
+    return e
+
+
+def _state(e):
+    return {p: e.tuples(p) for p in ("mon", "hero", "score", "tick", "mon_next", "caught", "pos")}
+
+
+@pytest.mark.parametrize("extra", ["", "far(I) :- mon(I, X, _), X @> 9.\n", "neg(V) :- tick(T), V is 3 - T.\n"])
+def test_steps_in_rust_as_a_call_a_step(extra, monkeypatch):
+    """Engine.steps(carry, n): the loop in Rust - every step's states and relations as carry() and
+    run() n times give them; where a stratum the states reach is not Rust's (@>, the standard
+    order) or a step needs the engine (negative integers: a larger offset), as well; and facts
+    changed between calls are seen."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    monkeypatch.setenv("PDL_PATH", "tuple")
+    a, b = _step_game(extra), _step_game(extra)
+    for n in (1, 5, 30):
+        a.steps(STEP_CARRY, n)
+        for _ in range(n):
+            b.carry(STEP_CARRY)
+            b.run()
+        assert _state(a) == _state(b)
+        if extra:
+            p = extra.split("(")[0]
+            assert a.tuples(p) == b.tuples(p)
+    for e in (a, b):
+        e.set_facts("hero", [(1, 1)])
+    a.steps(STEP_CARRY, 7)
+    for _ in range(7):
+        b.carry(STEP_CARRY)
+        b.run()
+    assert _state(a) == _state(b)
+
+
+def test_steps_take_the_loop_into_rust(monkeypatch):
+    """The steps of a game every stratum of which Rust runs are taken there: the engine's own
+    run is called once at most (the first step - a run of changed facts alone is Rust's too:
+    Engine._quick_run), not once a step."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    monkeypatch.setenv("PDL_PATH", "tuple")
+    e = _step_game()
+    runs = []
+    orig = Engine._run
+    monkeypatch.setattr(Engine, "_run", lambda self: runs.append(1) or orig(self))
+    e.steps(STEP_CARRY, 40)
+    assert len(runs) <= 1 and next(iter(e.tuples("tick")))[0] == 40

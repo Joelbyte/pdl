@@ -362,6 +362,15 @@ def solve_eq(lit, bound) -> tuple[str, object] | None:
     return None
 
 
+def single_rows(engine) -> frozenset:
+    """Predicates of at most one fact and no rule (a game's hero, its tick, its score): an atom of
+    one costs nothing to scan and binds its variables at once - the tuple paths' planners take
+    such atoms first (move(I, X2, Y) :- mon(I, X, Y), hero(HX, _), X2 is X + sign(HX - X),
+    open(X2, Y): hero first, so X2 is computed and open probed on both columns)."""
+    heads = {r.head.pred for r in engine.rules}
+    return frozenset(p for p, ts in engine.base.items() if p not in heads and sum(len(t) for t in ts) <= 1)
+
+
 def binds(lit, bound) -> set | None:
     """The variables an equation binds once the variables in `bound` are bound, or None if it
     binds nothing yet. (A literal whose variables are all bound is a test, not a binding.)

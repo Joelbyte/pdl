@@ -100,7 +100,8 @@ const a = await sim.run({ spark: [[40, 3, 1.0]] }, ["u", "amount", "fuel", "burn
 // a.u -> {n: 4640, cols: [Int32Array X, Int32Array Y, Float32Array R, Float32Array UX, Float32Array UY]}
 ```
 
-(`Engine.carry({"f": "f1"})` in Python.) Editing a rule on the page and pressing ▶ Run starts a
+(`Engine.carry({"f": "f1"})` in Python; `Engine.steps({"f": "f1"}, n)` takes n steps, the loop in
+Rust where every stratum the state reaches runs there.) Editing a rule on the page and pressing ▶ Run starts a
 session on the new rules and moves the state across. For example, `buoyancy(-0.0025).` makes
 heat sink. A larger lattice, a stickier fluid (`omega`), fuel that burns hotter
 (`heat_value`) or slower (`rate`), or another combustion rule all work the same way.

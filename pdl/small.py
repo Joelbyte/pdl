@@ -32,7 +32,7 @@ from collections import deque
 import numpy as np
 
 from . import arith
-from .parser import SET_MAX, Atom, Cmp, Const, Expr, Neg, Struct, Var, binds, solve_eq, term_vars
+from .parser import SET_MAX, Atom, Cmp, Const, Expr, Neg, Struct, Var, binds, single_rows, solve_eq, term_vars
 
 ENTER = 32           # a delta of at most this many rows: the small path, after a run of such
 ROWS_PER_ITERATION = 2000   # iterations as long as the rows to copy to the host / this (copying
@@ -337,6 +337,7 @@ class Stratum:
         self.e = engine
         self.scc = list(scc)
         self.preds = set(scc)
+        self.single = single_rows(engine)   # (atoms of at most one fact: first - _next)
         self.terms = Terms.of(engine.symbols)
         self.ns = {"MAKE": self.terms.make, "APART": self.terms.apart, "PG": self.terms.parts.get,
                    "MG": self.terms.made.get}
@@ -555,7 +556,8 @@ class Stratum:
 
     def _next(self, rest, bound):
         """The next literal to run: a test whose variables are bound, else an equation that
-        binds, else the atom with the most bound arguments."""
+        binds, else the atom with the most bound arguments (after the atoms of at most one fact:
+        parser.single_rows)."""
         for lit in rest:
             if isinstance(lit, Neg):
                 if {t.name for t in lit.atom.args if isinstance(t, Var) and not t.name.startswith("_#")} <= bound:
@@ -568,8 +570,9 @@ class Stratum:
         atoms = [lit for lit in rest if isinstance(lit, Atom)]
         if not atoms:
             raise _Unplannable("no literal can run")
-        return max(atoms, key=lambda a: sum(isinstance(t, Const) or (isinstance(t, Var) and t.name in bound)
-                                            for t in a.args) + len(self._comps(a, rest, bound)))
+        return max(atoms, key=lambda a: (a.pred in self.single,
+                                         sum(isinstance(t, Const) or (isinstance(t, Var) and t.name in bound)
+                                             for t in a.args) + len(self._comps(a, rest, bound))))
 
     def _equation(self, lit, bound, v, expr, line, fail):
         """An equation that binds: a term taken apart or built, or arithmetic solved."""

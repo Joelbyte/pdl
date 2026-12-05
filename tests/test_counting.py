@@ -282,7 +282,8 @@ def test_counting_rekeys_in_place(dev, monkeypatch):
     if dev not in DEVICES:
         pytest.skip("needs MPS")
     import pdl.engine as E
-    runs = []
+    monkeypatch.setenv("PDL_RUSTLOOP", "0")   # (the tensor path's widening: on the CPU the Rust loop
+    runs = []                                  # takes this recursion, and starts over to widen)
     orig = E.Engine._run
     monkeypatch.setattr(E.Engine, "_run", lambda self: runs.append(1) or orig(self))
     e = _queens(8, dev, resident=False)   # (the host loop: the resident one widens its own way)
@@ -327,3 +328,88 @@ def test_resident_built_on_first_use(monkeypatch):
     e.run()
     assert e.tuples("c") == {(1, 2), (2, 1)} and not built
     assert e.resident_info["checkpoints"] == 0
+
+
+RUST_LINEAR = {"paths_left", "paths_right", "weighted", "single_source", "even_odd", "downstream",
+               "facts_and_mixed_values", "nonlinear_mutual"}   # (b below a: in a's stratum, one atom of it)
+
+
+@pytest.mark.parametrize("name", sorted(COUNT_PROGRAMS))
+def test_rust_loop_counts_as_tensors(name, monkeypatch):
+    """A recursive sum in the Rust loop (linear: one atom of the stratum per rule - increments
+    iterated as Engine._sum_fixpoint does) counts what the tensor path counts; a nonlinear one
+    stays on the tensor path."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    rng = random.Random(len(name))
+    edges = sorted({(i, j) for i in range(14) for j in range(i + 1, 14) if rng.random() < 0.3})
+    weighted = [(x, y, rng.randint(1, 5)) for x, y in edges]
+
+    def run(loop):
+        monkeypatch.setenv("PDL_RUSTLOOP", loop)
+        e = Engine(COUNT_PROGRAMS[name], device="cpu")
+        e.add_facts("e", edges)
+        e.add_facts("we", weighted)
+        e.run()
+        from pdl.parser import parse
+        rec = {r.head.pred for r in parse(COUNT_PROGRAMS[name]).rules
+               for l in r.body if getattr(l, "pred", None) == r.head.pred} | ({"odd", "even"} if name == "even_odd" else set())
+        rust = {p for st in e.stats if st.why == "the Rust loop" for p in st.preds}
+        return {p: e.tuples(p) for p in e.arity if not p.startswith("_")}, rec, rust
+    got, rec, rust = run("1")
+    want, _, _ = run("0")
+    assert got == want
+    if name in RUST_LINEAR:
+        assert rec <= rust
+    else:
+        assert not (rec & {"dt", "p"}) & rust   # (two atoms of the stratum: the tensor path)
+
+
+def test_rust_loop_cycles_and_float_sums(monkeypatch):
+    """In the Rust loop: a cycle's infinite count is reported as on the tensor path; a damped
+    walk's float sums converge to the same totals (increments below the tolerance not passed on)."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    monkeypatch.setenv("PDL_RUSTLOOP", "1")
+    eng = Engine(COUNT_PROGRAMS["paths_left"], device="cpu", max_iterations=200)
+    eng.add_facts("e", [(0, 1), (1, 2), (2, 0)])
+    with pytest.raises(RuntimeError, match="infinite counts"):
+        eng.run()
+    walk = """
+        pr(X, sum(P)) :- start(X), P = 1.0.
+        pr(Y, sum(P)) :- pr(X, P1), w(X, Y, W), P is P1 * W."""
+    w = [(1, 2, 0.4), (1, 3, 0.4), (2, 3, 0.2), (2, 1, 0.6), (3, 1, 0.9)]
+    out = {}
+    for loop in ("1", "0"):
+        monkeypatch.setenv("PDL_RUSTLOOP", loop)
+        e = Engine(walk, device="cpu")
+        e.add_facts("start", [(1,)])
+        e.add_facts("w", w)
+        e.run()
+        out[loop] = dict(e.tuples("pr"))
+        assert (loop == "1") == any(st.why == "the Rust loop" and "pr" in st.preds for st in e.stats)
+    assert out["1"].keys() == out["0"].keys() == {1, 2, 3}
+    for k in out["1"]:
+        assert out["1"][k] == pytest.approx(out["0"][k], rel=1e-5)
+    assert out["1"][1] == pytest.approx(1 / (1 - 0.4 * 0.6 - 0.4 * 0.9 - 0.4 * 0.2 * 0.9), rel=1e-4)
+
+
+def test_tuple_path_asked_takes_a_large_count_whole(monkeypatch):
+    """PDL_PATH=tuple: a recursive sum over the Rust loop's row budget runs whole on the tuple
+    path in Rust (as other strata do), not on tensors - the same counts."""
+    from pdl import core
+    if not core.available():
+        pytest.skip("needs the Rust core")
+    monkeypatch.setattr(Engine, "SMALL_FIRST_ROWS", 50)
+    edges = [(l * 6 + i, (l + 1) * 6 + j) for l in range(6) for i in range(6) for j in range(6) if (i + j) % 2]
+    out = {}
+    for path in ("tuple", "tensor"):
+        monkeypatch.setenv("PDL_PATH", path)
+        e = Engine(COUNT_PROGRAMS["paths_right"], device="cpu")
+        e.add_facts("e", edges)
+        e.run()
+        out[path] = e.tuples("np")
+        assert (path == "tuple") == any(getattr(st, "path", "") == "tuple:rust" for st in e.stats)
+    assert out["tuple"] == out["tensor"] and len(out["tuple"]) > 50

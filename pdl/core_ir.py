@@ -3,7 +3,8 @@
 The plan is the small path's (pdl/small.py): per rule a first pass over the full relations and,
 per body atom of the stratum, a variant that starts from one new tuple; the literals in the
 small path's order (tests as soon as their variables are bound, then equations that bind, then
-the atom with the most bound arguments). Values are the engine's ids (integers 2(n + off),
+the atom with the most bound arguments - after the atoms of at most one fact: parser.single_rows).
+Values are the engine's ids (integers 2(n + off),
 strings and terms 4j+1, floats 4k+3), so rows go to Rust and back as they are.
 
 An IR rule variant is a list of ops, run as nested loops:
@@ -28,12 +29,17 @@ E: {"r": i} | {"k": id} | {"f": op, "a": E, "b": E}  (a unary op repeats its ope
 too) | {"t": code, "args": [E..]} (a term, made if new).
 The IR's "calls": per site, {"name", "arity"}.
 
-What is not here yet (the stratum stays in Python): aggregated heads, weights, constraints,
-external predicates, comparisons of the standard order.
+Aggregated heads: min / max heads keep the best row per group (recursion too); sum heads sum
+every derivation per group, and in a recursion (linear: one atom of the stratum per rule) iterate
+increments to the fixpoint as the tensor path does (Engine._sum_fixpoint) - "agg", "sums",
+"tolerance" and "sum_cap" in the IR.
+What is not here (the stratum stays in Python): other head aggregates, recursive sums with
+several atoms of the stratum in one rule, weights, constraints, external predicates,
+comparisons of the standard order.
 """
 from __future__ import annotations
 
-from .parser import Agg, Atom, Call, Cmp, Collect, Const, Expr, Neg, Struct, Var, binds, solve_eq, term_vars
+from .parser import Agg, Atom, Call, Cmp, Collect, Const, Expr, Neg, Struct, Var, binds, single_rows, solve_eq, term_vars
 
 OPS = {"+", "-", "*", "/", "div", "mod", "min", "max",
        "bit", "range", "or", "and", "andn", "card", "smin", "smax",
@@ -67,12 +73,18 @@ def why_not(engine, scc, rules) -> str | None:
         return "aggregate"
     if preds & (engine.clp.keys() | engine.wclp.keys()):
         return "weights/constraints"
-    if preds & engine.sums.keys():   # (a sum head: in a stratum without recursion - summed whole, once)
+    if preds & engine.sums.keys():   # (a sum head: summed whole; in a recursion, linear - increments iterated)
         if frozenset(scc) in getattr(engine, "_wskel", {}):
             return "weights"
-        if any(isinstance(lit, (Atom, Neg)) and (lit.atom if isinstance(lit, Neg) else lit).pred in preds
-               for r in rules for lit in r.body):
-            return "recursive sum"
+        own = [sum(isinstance(lit, (Atom, Neg)) and (lit.atom if isinstance(lit, Neg) else lit).pred in preds
+                   for lit in r.body) for r in rules]
+        if any(own):
+            if max(own) > 1:
+                return "nonlinear recursive sum"
+            try:   # (rules the product rule cannot count: refused where they are run, as ever)
+                engine._check_sum_rules(scc, rules)
+            except ValueError:
+                return "sum rules"
     for r in rules:
         if id(r) in engine.clp_rules or r.head.split is not None:
             return "constraints"
@@ -127,6 +139,7 @@ class _Plan:
     def __init__(self, engine):
         self.e = engine
         self.calls = []   # per call site: {"name", "arity"}
+        self.single = single_rows(engine)
 
     def const(self, value) -> dict:
         return {"k": int(self.e.symbols.intern(value))}
@@ -173,7 +186,7 @@ class _Plan:
             ops.append({"op": "delta", "m": match(r.body[i], set())})
         rest = [lit for j, lit in enumerate(r.body) if j != i]
         while rest:
-            lit = _next(rest, bound)
+            lit = _next(rest, bound, self.single)
             rest.remove(lit)
             if isinstance(lit, Neg):
                 a = lit.atom
@@ -367,7 +380,7 @@ def _find(e, ok, parent=None, pkey=None) -> list:
     return out
 
 
-def _next(rest, bound):
+def _next(rest, bound, single=frozenset()):
     """small.Stratum._next (without the parts of terms), and built-in calls and collect: as
     tests once their variables are bound, as bindings once their inputs are."""
     def own(ts):
@@ -396,8 +409,9 @@ def _next(rest, bound):
     atoms = [lit for lit in rest if isinstance(lit, Atom)]
     if not atoms:
         raise Unsupported("no literal can run")
-    return max(atoms, key=lambda a: sum(isinstance(t, Const) or (isinstance(t, Var) and t.name in bound)
-                                        for t in a.args))
+    return max(atoms, key=lambda a: (a.pred in single,
+                                     sum(isinstance(t, Const) or (isinstance(t, Var) and t.name in bound)
+                                         for t in a.args)))
 
 
 def term_vars_of(a) -> set:
@@ -431,4 +445,5 @@ def stratum_ir(engine, scc, rules) -> dict:
     agg = {p: list(engine.agg[p]) for p in scc if p in engine.agg}   # (pred: [column, min | max])
     floats = {p: sorted(engine.float_cols[p]) for p in scc if engine.float_cols.get(p)}   # (integers there: as floats)
     sums = {p: [engine.sums[p], engine.sums[p] in engine.float_cols.get(p, ())] for p in scc if p in engine.sums}
-    return {"preds": list(scc), "rules": out, "calls": plan.calls, "agg": agg, "floats": floats, "sums": sums}
+    return {"preds": list(scc), "rules": out, "calls": plan.calls, "agg": agg, "floats": floats, "sums": sums,
+            "tolerance": [engine.tolerance, engine.abs_tolerance], "sum_cap": engine.max_iterations or 10_000}
